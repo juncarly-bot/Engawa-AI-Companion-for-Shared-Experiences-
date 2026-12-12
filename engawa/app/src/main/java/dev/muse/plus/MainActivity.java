@@ -58,6 +58,8 @@ public final class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         store = Store.get(this);
+        if(store.prefs.contains("voiceInterval") && !store.prefs.contains("voiceGapSeconds"))
+            store.prefs.edit().putInt("voiceGapSeconds",Math.min(3600,60*store.number("voiceInterval",4))).apply();
         voice = new Voice(this);
         handle(getIntent());
     }
@@ -131,12 +133,28 @@ public final class MainActivity extends Activity {
         chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
         root.addView(chat.view, new LinearLayout.LayoutParams(-1, 0, 1));
     }
+    private void characterOptions() {
+        base("キャラクターの詳細", true);
+        button("設定に戻る", this::settings);
+        field("話し方", "voiceStyle", CharacterProfile.ITAKO.voiceStyle());
+        field("興味", "interests", CharacterProfile.ITAKO.interests());
+        slider("お茶の好み", "teaPreference", 0, 100, 30);
+        slider("読書の好み", "readingPreference", 0, 100, 20);
+        slider("小さな身振りの頻度（100で活発）", "gestureRate", 0, 100, 75);
+        slider("身体の動きの大きさ", "gestureAmplitude", 0, 100, 75);
+        slider("感情表現の強さ", "expressionStrength", 0, 100, 60);
+        slider("まばたきの頻度（%）", "motionTempo", 50, 150, 100);
+        slider("移動距離（dp）", "restDistance", 0, 32, 18);
+        slider("読み上げ音量（%）", "voiceVolume", 0, 100, 100);
+    }
+
     private void settings() {
         if (recognizer != null) recognizer.cancel();
         page = "settings";
         base("設定", true);
         button("会話に戻る", this::home);
         button("内蔵 Qwen の管理", this::models);
+        button("一緒に楽しむ設定（感想・感情・作品の記憶をまとめて有効化）", this::enjoySetup);
         heading("常駐と権限");
         label("観察を始めるには、画面参照サービスを有効にし、許可アプリを追加して常駐を開始します。");
         button("ほかのアプリの上に表示する権限", () -> startActivity(new Intent(
@@ -172,12 +190,18 @@ public final class MainActivity extends Activity {
         heading("人格と音声");
         field("名前", "name", CharacterProfile.ITAKO.name());
         field("人格・口調・一人称・関心・学習方針・カスタム指示", "persona",
-                CharacterProfile.ITAKO.prompt());
+                CharacterProfile.ITAKO.personality());
+        toggle("VOICEVOX:東北イタコ（別途起動した端末内 127.0.0.1:50021 に読み上げ文を渡す）","itakoVoice");
         toggle("自発的な発言を読み上げる", "speakProactive");
         toggle("端末内音声認識が使えない場合に外部音声サービスを許可", "speechCloud");
         toggle("OCR を中国語に切り替える（既定は日本語）", "ocrChinese");
 
         heading("キャラクター素材");
+        try(var manifest=getAssets().open("engawa/manifest-light.json")){
+            label("内蔵 · 東北イタコ（非公式二次創作）｜キャラクター権利者 株式会社SSS LLC。素材制作 Muse。個人・非商用の試作専用。素材・素材入りAPKの再配布は禁止です。");
+            if(!store.text("characterPack","").isEmpty())
+                toggle("取り込んだ PNG より内蔵 WebP を優先","useWebp");
+        }catch(java.io.IOException absent){ /* No private pack in public builds. */ }
         button("キャラクター ZIP をインポート", () -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip");
             startActivityForResult(intent, IMPORT_CHARACTER);
@@ -192,6 +216,7 @@ public final class MainActivity extends Activity {
         label("送信前の概算を予約額に加算します。通信エラー時も予約額は残ります。");
 
         heading("キャラクターの生活");
+        button("キャラクターの詳細", this::characterOptions);
         slider("キャラクターの大きさ", "characterSize", 64, 160, 110);
         slider("キャラクターの透明度（%）", "characterOpacity", 30, 100, 100);
         toggle("呼吸の動きを停止", "disableBreathing");
@@ -209,6 +234,25 @@ public final class MainActivity extends Activity {
                 new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"});
         toggle("ゲーム・動画の画面文字と変化を定期取得", "sampleViewing");
         toggle("ゲーム・動画中は無言の反応を優先", "preferSilent");
+        button("YAMNet 音響分類モデルを取得（4.1 MB）",()->{
+            if(SoundModel.yam(this).isFile()){toast("導入済みです");return;}
+            if(store.flag("offline")){toast("初回取得には通信が必要です");return;}
+            SoundModel.installYam(getApplicationContext());
+        });
+        toggle("YAMNet で再生音を端末内分類","yamnet");
+        button(SoundModel.ready(this)?"SenseVoice 導入済み":"音声モデルを取得（約240 MB）",()->{
+            if(SoundModel.ready(this)){toast("検証済みのモデルを利用できます");return;}
+            if(store.flag("offline")){toast("取得時のみ完全オフラインを解除してください");return;}
+            new AlertDialog.Builder(this).setTitle("SenseVoice Small / FunASR")
+                    .setMessage("Hugging Face から端末へ取得します。個人・非商用向け。モデル規約をご確認ください。")
+                    .setNeutralButton("規約",(d,w)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE"))))
+                    .setPositiveButton("同意して取得",(d,w)->SoundModel.install(getApplicationContext()))
+                    .setNegativeButton("キャンセル",null).show();
+        });
+        toggle("再生音の日本語認識・音響分類（SenseVoice）", "playbackWords");
+        toggle("音響特徴・認識文を観察AIと記憶候補に利用（クラウド許可時は送信）", "audioContext");
+        button("再生音の分析を開始", this::startPlayback);
+        button("再生音の分析を終了", () -> stopService(new Intent(this,PlaybackService.class)));
         toggle("ゲーム・動画・音楽中の自発発言は吹き出しのみ", "muteViewingVoice");
         slider("気分の持続時間（分）", "moodMinutes", 5, 180, 30);
 
@@ -220,9 +264,19 @@ public final class MainActivity extends Activity {
         field("許可するパッケージ（空白・カンマ区切り）", "allow", "");
         field("観察を禁止するパッケージ", "deny", "");
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
+        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 60);
+        choice("話し方の方針", "talkStyle", new String[]{"表現豊か（よく話し、感情を大きく表す）", "控えめ（従来の静観重視）"},
+                new String[]{"lively", "calm"});
+        slider("吹き出しの最小間隔（秒・表現豊か）", "bubbleGapSeconds", 15, 300, 35);
+        slider("音声で話す最小間隔（秒・表現豊か）", "voiceGapSeconds", 20, 3600, 90);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
-        slider("吹き出しの表示時間（秒）", "bubbleSeconds", 5, 60, 20);
+        field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
+        toggle("作品ごとの物語記憶を端末に保存（人物・関係・出来事。AI の推測として記録）", "narrativeMemory");
+        button("物語記憶と関係性の確認・削除", this::narrativeWorks);
+        slider("吹き出しの文字サイズ","bubbleText",12,22,14);
+        toggle("吹き出しを淡い紫にする","lightBubble");
+        slider("吹き出しの最大表示時間（秒）", "bubbleSeconds", 5, 60, 20);
         slider("好奇心", "curiosity", 0, 100, 50);
         slider("雑談の頻度", "smallTalk", 0, 100, 35);
         slider("学習支援", "learning", 0, 100, 60);
@@ -256,6 +310,12 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
+            if(key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")){
+                Ai.cancelAll();
+                stopService(new Intent(this,PlaybackService.class));
+                refreshObservation();
+            }
+            if(key.equals("useWebp") && MuseOverlay.active!=null)MuseOverlay.active.refreshCharacterSize();
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
                     || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) refreshObservation();
@@ -362,12 +422,32 @@ public final class MainActivity extends Activity {
         button("新しい記憶を追加", this::newMemory);
         button("JSON エクスポート", () -> document(Intent.ACTION_CREATE_DOCUMENT, EXPORT));
         button("JSON インポート", () -> document(Intent.ACTION_OPEN_DOCUMENT, IMPORT));
+        List<String> shared = new ArrayList<>();
+        long now = System.currentTimeMillis();
+        store.prefs.getAll().forEach((key, value) -> {
+            if (!key.startsWith("shared:") || !(value instanceof String raw)) return;
+            var visits = SharedHistory.parse(raw);
+            if (visits.count() > 0) shared.add(key.substring(7) + " · " + visits.count() + "回 · 最終 "
+                    + java.text.DateFormat.getDateInstance().format(new java.util.Date(visits.last())));
+        });
+        if (!shared.isEmpty()) {
+            label("関係性記憶（アプリ別の共同時間。画面内容は含みません）\n" + String.join("\n", shared));
+            button("アプリ別の共同時間を消去", () -> {
+                var edit = store.prefs.edit();
+                store.prefs.getAll().keySet().stream().filter(key -> key.startsWith("shared:")).forEach(edit::remove);
+                edit.apply();
+                memories();
+            });
+        }
         List<JSONObject> rows = store.rows("memory", 300);
         for (JSONObject row : rows) {
             if (!query.isBlank() && Rules.relevance(query, row.optString("body")) == 0 && !row.optString("body").contains(query)) continue;
             String modified = java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(row.optLong("updated")));
-            button(KIND_LABELS[indexOf(KINDS, row.optString("kind"))] + " · " + row.optString("source")
-                    + " · 重要度 " + row.optInt("weight") + "\n" + row.optString("body") + "\n" + modified, () -> editMemory(row));
+            boolean off = row.optLong("disabled") != 0;
+            button((off ? "【無効】" : "") + KIND_LABELS[indexOf(KINDS, row.optString("kind"))] + " · "
+                    + MemoryRank.label(row.optString("kind"), row.optString("source"), row.optInt("confidence", 100))
+                    + " · " + row.optString("source") + " · 重要度 " + row.optInt("weight") + "\n" + row.optString("body")
+                    + "\n" + modified, () -> editMemory(row));
         }
     }
     private void newMemory() {
@@ -399,9 +479,20 @@ public final class MainActivity extends Activity {
                         memories();
                     } catch (android.database.sqlite.SQLiteException error) { toast("同じ記憶が存在するか保存できませんでした"); }
                 });
-        if (row != null) dialog.setNeutralButton("削除", (d, w) -> {
-            store.delete(row.optLong("id")); memories();
-        });
+        if (row != null) {
+            dialog.setNeutralButton("削除", (d, w) -> {
+                store.delete(row.optLong("id")); memories();
+            });
+            boolean off = row.optLong("disabled") != 0;
+            var disable = new android.widget.CheckBox(this);
+            disable.setText("この記憶を AI に渡さない（削除せず無効化）");
+            disable.setTextColor(Ui.TEXT);
+            disable.setChecked(off);
+            disable.setOnCheckedChangeListener((view, value) -> store.setDisabled(row.optLong("id"), value));
+            dialogView.addView(disable);
+            // The switch applies immediately, so refresh the list however the dialog closes.
+            dialog.setOnDismissListener(d -> { if ("memories".equals(page)) memories(); });
+        }
         dialog.show();
     }
     private void document(String action, int code) {
@@ -409,8 +500,40 @@ public final class MainActivity extends Activity {
         if (code == EXPORT) intent.putExtra(Intent.EXTRA_TITLE, "engawa-memories.json");
         startActivityForResult(intent, code);
     }
+    private String playbackApp;
+    private void startPlayback(){
+        if(MuseOverlay.active==null || !store.flag("observe") || ScreenAccess.active==null){
+            toast("常駐・画面参照・観察を有効にしてください");return;
+        }
+        if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},71);return;
+        }
+        if(store.flag("yamnet")&&!SoundModel.yam(this).isFile()){toast("先に YAMNet を取得してください");return;}
+        String allow=store.text("allow","");
+        String[] choices=java.util.Arrays.stream(allow.split("[,\\s]+"))
+                .filter(pkg->Rules.permittedPackage(pkg,allow,store.text("deny",""))).distinct().toArray(String[]::new);
+        if(choices.length==0){toast("観察対象アプリを登録してください");return;}
+        new AlertDialog.Builder(this).setTitle("再生音を分析するアプリ（録音保存なし）")
+                .setItems(choices,(dialog,index)->{
+                    playbackApp=choices[index];
+                    if(store.flag("playbackWords") && !SoundModel.ready(this)){
+                        toast("音声モデルを取得するか日本語認識をオフにしてください");return;
+                    }
+                    grantPlayback();
+                }).show();
+    }
+    private void grantPlayback(){
+                    startActivityForResult(getSystemService(android.media.projection.MediaProjectionManager.class)
+                            .createScreenCaptureIntent(),72);
+    }
+
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if(request==72){
+            if(result==RESULT_OK && data!=null && playbackApp!=null)
+                startForegroundService(new Intent(this,PlaybackService.class).putExtra("app",playbackApp).putExtra("grant",data));
+            playbackApp=null;return;
+        }
         if (result != RESULT_OK || data == null || data.getData() == null) return;
         try {
             if (request == IMPORT_CHARACTER) {
@@ -583,8 +706,28 @@ public final class MainActivity extends Activity {
         Mood mood = MuseOverlay.active == null ? new Mood(this) : MuseOverlay.active.moodState();
         TextView moodValues = Ui.text(this, mood.summary(), 14, Ui.TEXT);
         root.addView(moodValues);
-        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk"};
-        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話"};
+        try(var pack=getAssets().open("engawa/manifest-light.json")){
+            button("内蔵アニメーションを試す（16種）",()->{
+                String[] clips={"pet","win","surprise","sad","interesting","sleep","tea","read","rest","laugh","music","tense","lose","walk","stretch","idle_alive"};
+                String[] titles={"なでる","勝利","驚き","悲しみ","興味","睡眠","お茶","読書","休憩","笑い","音楽","緊張","敗北","歩行","伸び","待機"};
+                new android.app.AlertDialog.Builder(this).setItems(titles,(dialog,index)->{
+                    if(MuseOverlay.active==null || !MuseOverlay.active.previewClip(clips[index]))
+                        toast("内蔵 WebP で常駐を開始し、会話パネルを閉じてください");
+                }).show();
+            });
+        }catch(java.io.IOException absent){ /* Optional private artwork. */ }
+        try(var pack=getAssets().open("engawa/expansion/manifest-expansion.json")){
+            button("追加の演技を試す（37種）",()->{
+                String[] clips={"victory", "victory_comeback", "victory_double_jump", "laugh_shoulder", "laugh_hard", "angry", "angry_big", "frustrated", "head_shake", "sad", "cry", "moved", "emotional_silence", "startled", "scared_watch", "hide_peek", "trembling", "nervous", "curious_lean", "realization", "explain", "debate", "nod", "book_react", "book_sad", "dance", "dance_excited", "music_end", "head_bob", "walk_left", "sit_down", "stand_up", "look_around", "tea_hot", "pet_shy", "ticklish", "lifted"};
+                String[] titles={"勝利", "逆転勝利", "二段ジャンプ", "肩を揺らして笑う", "大笑い", "怒る", "激怒", "悔しがる", "首を振る", "悲しみ", "泣く", "感動", "余韻", "びっくり", "怖々見守る", "隠れてのぞく", "震える", "緊張", "身を乗り出す", "ひらめき", "解説", "意見を述べる", "うなずく", "本に夢中", "切ない読書", "ダンス", "大きく踊る", "余韻に浸る", "リズムをとる", "左歩き", "座る", "立つ", "見回す", "熱いお茶", "照れる", "くすぐったい", "持ち上げられる"};
+                new android.app.AlertDialog.Builder(this).setItems(titles,(dialog,index)->{
+                    if(MuseOverlay.active==null || !MuseOverlay.active.previewClip("extra/"+clips[index]))
+                        toast("内蔵 WebP で常駐を開始し、会話パネルを閉じてください");
+                }).show();
+            });
+        }catch(java.io.IOException absent){ /* Optional expansion. */ }
+        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk", "glance", "nod", "music", "angry","scared","moved","shy","frustrated"};
+        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話", "視線", "うなずき", "音楽に揺れる","怒り","恐れ","感動","照れ","悔しさ"};
         for (int i = 0; i < events.length; i++) {
             String event = events[i];
             button("テスト · " + names[i], () -> {
@@ -597,7 +740,9 @@ public final class MainActivity extends Activity {
         if (MuseOverlay.active != null) {
             label("生活行動 " + MuseOverlay.active.lifeStatus());
             label("共同鑑賞 " + MuseOverlay.active.viewingStatus());
+            label("認知 " + MuseOverlay.active.cognition.debug());
         }
+        button("AI の判断トレース（観測・判定・API 回数）", this::decisionTrace);
         label(new UsageBudget(store).summary());
         label("Android API " + android.os.Build.VERSION.SDK_INT);
         label("常駐 " + (MuseOverlay.active != null ? "起動中" : "停止"));
@@ -620,6 +765,124 @@ public final class MainActivity extends Activity {
         }
         if (engine.contextLength() > 0) label("コンテキスト " + engine.contextLength());
         if (engine.tokensPerSec() > 0) label(String.format(java.util.Locale.ROOT, "前回の推論 %.1f トークン/秒", engine.tokensPerSec()));
+    }
+    /**
+     * One consent dialog for the features that make shared viewing lively. Every item stays switchable
+     * in the settings; nothing is sent to a cloud service unless the existing sharing switch is on.
+     */
+    private void enjoySetup() {
+        var items = new String[]{"表現豊かな話し方（よく感想を言い、喜怒哀楽を大きく表す）",
+                "作品ごとの物語記憶（人物・関係・出来事・Engawa の気持ちを端末に保存）",
+                "会話パネルで話した感想も記録（会話の保存を含む）",
+                "自発的な感想を音声でも話す（重要な台詞や発話中は吹き出しのみ）"};
+        boolean[] chosen = {true, true, true, store.flag("speakProactive")};
+        new AlertDialog.Builder(this).setTitle("一緒に楽しむ設定")
+                .setMultiChoiceItems(items, chosen, (d, i, value) -> chosen[i] = value)
+                .setMessage(null)
+                .setPositiveButton("同意して有効化", (d, w) -> {
+                    var edit = store.prefs.edit().putString("talkStyle", chosen[0] ? "lively" : "calm")
+                            .putBoolean("narrativeMemory", chosen[1]).putBoolean("speakProactive", chosen[3]);
+                    if (chosen[2]) edit.putBoolean("history", true).putBoolean("screenCandidates", true);
+                    edit.apply();
+                    refreshObservation();
+                    new AlertDialog.Builder(this).setTitle("保存と送信について")
+                            .setMessage("物語記憶は端末内の SQLite に保存し、画面の文字・画像・音声そのものは保存しません。AI の推測は推測として記録し、"
+                                    + "設定の「物語記憶と関係性の確認・削除」でいつでも確認・削除できます。クラウドの AI を使う場合、"
+                                    + "記憶の要約が送られるのは「画面・会話履歴・関連記憶のクラウド送信を許可」がオンのときだけです。\n\n"
+                                    + "作品名は「鑑賞作品名・話数」に入力するか、画面に題名が出たときに会話パネルの「一緒に覚える」で選べます。\n\n"
+                                    + "内蔵 Qwen は1回の判断に数十秒かかり、感想が場面より遅れることがあります。よく話す使い方には外部 localhost またはクラウドのモデルが向いています。")
+                            .setPositiveButton("OK", null).show();
+                    settings();
+                })
+                .setNegativeButton("取消", null).show();
+    }
+
+    private NarrativeMemory narrativeMemory() {
+        MuseOverlay overlay = MuseOverlay.active;
+        if (overlay != null && overlay.narrative() != null) return overlay.narrative();
+        return new NarrativeMemory(store.narrative());
+    }
+
+    /** Works, their characters and facts with status, and the relationship guesses; all deletable. */
+    private void narrativeWorks() {
+        page = "narrative";
+        base("物語記憶", true);
+        button("設定に戻る", this::settings);
+        label("作品名は「鑑賞作品名・話数」で指定したものです。推測は推測として表示し、AI には推測として渡します。生の映像・音声・画面文字は保存しません。");
+        NarrativeMemory memory = narrativeMemory();
+        long now = System.currentTimeMillis();
+        String relation = memory.bond().describe(now);
+        if (!relation.isEmpty()) label("関係性（利用者の発言からの推測）\n" + relation);
+        button("関係性の推測をすべて消去", () -> new AlertDialog.Builder(this).setTitle("関係性の推測を消去")
+                .setMessage("好みの推測と繰り返し話した話題を消去します。作品の記録は残ります。").setNegativeButton("取消", null)
+                .setPositiveButton("消去", (d, w) -> { memory.bond().clear(); memory.save(); narrativeWorks(); }).show());
+        if (memory.works().isEmpty()) label("記録された作品はありません");
+        for (StoryGraph g : new ArrayList<>(memory.works())) {
+            Bond.Experience x = memory.bond().experience(g.key);
+            button(g.title + "\n最も先の位置 " + StoryGraph.describe(Math.max(0, g.frontier())) + " / 見た話 " + g.watchedEpisodes()
+                    + (x == null ? "" : " / 一緒に " + x.sessions + "回") + "\n人物 " + g.entities().size() + " / 事実 " + g.facts().size()
+                    + " / 出来事 " + g.events().size(), () -> narrativeWork(memory, g));
+        }
+    }
+
+    private void narrativeWork(NarrativeMemory memory, StoryGraph g) {
+        base(g.title, true);
+        button("物語記憶に戻る", this::narrativeWorks);
+        button("この作品の記憶を削除（派生記録と共同体験の記憶も削除）", () -> new AlertDialog.Builder(this).setTitle("作品の記憶を削除")
+                .setMessage("人物・関係・出来事・印象・感想、この作品から得た好みの推測、作品名の付いた共同体験の記憶を削除します。")
+                .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
+                    memory.deleteWork(g.key);
+                    int removed = store.deleteWorkEntries(g.title);
+                    if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
+                    toast("削除しました（共同体験の記憶 " + removed + " 件を含む）");
+                    narrativeWorks();
+                }).show());
+        heading("人物と Engawa の印象");
+        for (StoryGraph.Entity e : g.entities()) {
+            if (e.disabled) continue;
+            String im = g.hasImpression(e.id) ? " / 印象 " + NarrativeMemory.impression(g.impression(e.id)) + "（原因 " + g.impression(e.id).causes.size() + " 件）" : "";
+            label(e.label() + (e.provisional ? "（未特定の人物・他と同一視しない）" : "") + (e.aliases.isEmpty() ? "" : " 別名 " + e.aliases) + im);
+        }
+        heading("事実（状態・確信度・物語上の有効期間）");
+        for (StoryGraph.Fact f : g.facts()) {
+            if (f.retracted) { label("取り消し済み: " + g.render(f)); continue; }
+            String line = (f.disabled ? "【使わない】" : "") + g.render(f);
+            button(line, () -> new AlertDialog.Builder(this).setTitle("事実の扱い").setMessage(line)
+                    .setPositiveButton("確認済みにする", (d, w) -> { g.confirm(f.id); memory.saveWork(g); narrativeWork(memory, g); })
+                    .setNeutralButton(f.disabled ? "再び使う" : "AI に渡さない", (d, w) -> { g.disableFact(f.id, !f.disabled); memory.saveWork(g); narrativeWork(memory, g); })
+                    .setNegativeButton("閉じる", null).show());
+        }
+        heading("未解決の疑問・伏線の可能性");
+        for (StoryGraph.Event q : g.open(Long.MAX_VALUE)) label(StoryGraph.describe(q.pos) + " " + q.text);
+        heading("感想（利用者と Engawa を区別）");
+        for (StoryGraph.Event e : g.events()) if ("opinion".equals(e.kind))
+            button(("user".equals(e.holder) ? "あなた: " : "Engawa: ") + e.text + "\n" + StoryGraph.describe(e.pos), () -> {
+                memory.forgetEvent(g.key, e.id); narrativeWork(memory, g);
+            });
+        heading("話ごとの要約（元の出来事の件数）");
+        for (StoryGraph.Digest d : g.digests()) if (d.level == 2) label("第" + StoryGraph.episode(d.from) + "話（" + d.sources.size() + " 件）: " + d.text);
+        for (StoryGraph.Event e : g.events()) if ("gap".equals(e.kind)) label("未観測: " + e.text);
+    }
+
+    /** Inputs, scores, rules and results of recent observation decisions. No screen text or keys. */
+    private void decisionTrace() {
+        page = "trace";
+        base("AI の判断トレース", true);
+        button("デバッグ情報に戻る", this::diagnostics);
+        button("更新", this::decisionTrace);
+        MuseOverlay overlay = MuseOverlay.active;
+        if (overlay == null) { label("常駐が停止しています。常駐を開始すると記録されます（記録はメモリ上のみ）。"); return; }
+        TextView now = Ui.text(this, overlay.debugReport(), 13, Ui.TEXT);
+        now.setTextIsSelectable(true);
+        root.addView(now);
+        heading("最近の判断");
+        var entries = overlay.recentDecisions(40);
+        if (entries.isEmpty()) label("まだ判断はありません");
+        for (var entry : entries) {
+            TextView line = Ui.text(this, DecisionTrace.render(entry), 13, Ui.MUTED);
+            line.setTextIsSelectable(true);
+            Ui.spaced(root, line, 10);
+        }
     }
     private void confirmDelete() {
         new AlertDialog.Builder(this).setTitle("アプリ内データを削除")
@@ -704,6 +967,7 @@ public final class MainActivity extends Activity {
         toast("常駐・観察・操作を停止しました");
     }
     private void startSpeech() {
+        if(MuseOverlay.active!=null)MuseOverlay.active.userSpeaking();
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
             return;
@@ -749,6 +1013,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {
         super.onRequestPermissionsResult(request, names, results);
+        if(request==71 && results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED) startPlayback();
         if (request == MIC && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startSpeech();
     }
     private void button(String title, Runnable action) { root.addView(Ui.button(this, title, action)); }

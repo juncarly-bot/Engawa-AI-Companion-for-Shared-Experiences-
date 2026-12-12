@@ -77,7 +77,7 @@ final class PhoneTools {
                         .addStroke(new GestureDescription.StrokeDescription(path, 0, 310)).build();
                 if (!service.dispatchGesture(gesture, null, null)) throw new IllegalStateException();
             }
-            case "copy" -> c.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Muse+", arg));
+            case "copy" -> c.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Engawa", arg));
             case "search" -> {
                 if (offline) throw new IllegalStateException();
                 launch(c, new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search").buildUpon()
