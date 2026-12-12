@@ -34,12 +34,23 @@ final class MascotTrack {
     }
 
     record Frame(String path,String action,long elapsed,float strength){}
+    Expansion expansion;
+    private Expansion.Clip extra;
     private String action="";
     private long start,until;
     private float strength;
     private boolean major;
-    void clear(){until=0;action="";}
+    void clear(){extra=null;until=0;action="";}
     boolean preview(String key,long now){
+        extra=expansion==null?null:expansion.clips.get(key);
+        if(extra!=null){
+            start=now;
+            until=now+extra.duration();
+            action=key;
+            strength=1;
+            major=true;
+            return true;
+        }
         var clip=sequences.get(key);
         if(clip==null)return false;
         start=now;
@@ -49,8 +60,20 @@ final class MascotTrack {
         major=true;
         return true;
     }
-    void trigger(BodyMotion.Cue cue){
+    void trigger(BodyMotion.Cue cue){trigger(cue,"",false);}
+    void trigger(BodyMotion.Cue cue,String mode,boolean comeback){
+        if(extra!=null && cue.start()<until && !extra.interruptible())return;
         if(major && cue.start()<until && cue.reflex())return;
+        if(expansion!=null){
+            String selected=Expansion.select(cue,mode,comeback);
+            if(expansion.clips.containsKey(selected)){
+                preview(selected,cue.start());
+                strength=cue.intensity();
+                major=!cue.reflex();
+                if(extra.loop() && selected.startsWith("extra/dance"))until+=extra.duration();
+                return;
+            }
+        }
         String key=switch(cue.event()){
             case "funny" -> cue.previous().equals("funny")?"laugh_big":"laugh";
             case "scared" -> "worry";
@@ -66,6 +89,7 @@ final class MascotTrack {
         };
         Sequence clip=sequences.get(key);
         if(clip==null && !Set.of("happy","surprise_mild","curious","angry","blush","shy","pout","tear","worry","laugh_big").contains(key))return;
+        extra=null;
         start=cue.start();
         action=key;
         major=!cue.reflex();
@@ -74,6 +98,10 @@ final class MascotTrack {
     }
     Frame choose(long now,String face,String stage,long life,boolean walking,boolean speaking,String mouth){
         if(now<until && (major || !speaking)){
+            if(extra!=null){
+                var sample=extra.at(now-start);
+                if(sample!=null)return new Frame(sample.phase().path(),action,now-start,strength);
+            }
             Sequence clip=sequences.get(action);
             return new Frame(clip==null?"expressions/"+action:clip.at(now-start),action,now-start,strength);
         }

@@ -285,3 +285,6 @@
 - 事実の更新規則と状態は StoryGraph.assertFact に集約。判断を変えるときは NarrativeScenarioTest と NarrativeBench を先に変更し、比較表（MEMORY_RESEARCH.md）を更新する。`ENGAWA_BENCH=1` で 100,000 件の負荷試験。
 - 観察プロンプトの story 指示は MuseOverlay.STORY_INSTRUCTION。内蔵 Qwen には送らない。応答の検証は StoryNote と NarrativeMemory.apply（画面に無い語の「観測」を推測へ格下げ）。
 - 次の候補：実 API での story 品質評価と STORY_INSTRUCTION の調整、実機の長時間試験、シーク時の位置推定、言い換えに弱い場合の端末内埋め込みの実測比較。
+
+### 統合版 integration/engawa-experience
+main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-memory c89816a (#3) は共に integrated-cognition 05e8a1a を含む。重複する発話ゲートと怒りの定義を整理。控えめモードの上限を回帰試験に合わせ修正。追加素材の管理と再現手順は CHARACTER_SPEC.md を参照。公開 CI と個人用 APK は区別する。

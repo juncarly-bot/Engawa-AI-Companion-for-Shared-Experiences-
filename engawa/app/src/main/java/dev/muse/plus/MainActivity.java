@@ -58,6 +58,8 @@ public final class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         store = Store.get(this);
+        if(store.prefs.contains("voiceInterval") && !store.prefs.contains("voiceGapSeconds"))
+            store.prefs.edit().putInt("voiceGapSeconds",Math.min(3600,60*store.number("voiceInterval",4))).apply();
         voice = new Voice(this);
         handle(getIntent());
     }
@@ -196,7 +198,7 @@ public final class MainActivity extends Activity {
 
         heading("キャラクター素材");
         try(var manifest=getAssets().open("engawa/manifest-light.json")){
-            label("内蔵 · 東北イタコ（非公式二次創作）｜個人・非商用の試作専用。素材の再配布は禁止です。");
+            label("内蔵 · 東北イタコ（非公式二次創作）｜キャラクター権利者 株式会社SSS LLC。素材制作 Muse。個人・非商用の試作専用。素材・素材入りAPKの再配布は禁止です。");
             if(!store.text("characterPack","").isEmpty())
                 toggle("取り込んだ PNG より内蔵 WebP を優先","useWebp");
         }catch(java.io.IOException absent){ /* No private pack in public builds. */ }
@@ -266,7 +268,7 @@ public final class MainActivity extends Activity {
         choice("話し方の方針", "talkStyle", new String[]{"表現豊か（よく話し、感情を大きく表す）", "控えめ（従来の静観重視）"},
                 new String[]{"lively", "calm"});
         slider("吹き出しの最小間隔（秒・表現豊か）", "bubbleGapSeconds", 15, 300, 35);
-        slider("音声で話す最小間隔（秒・表現豊か）", "voiceGapSeconds", 20, 600, 90);
+        slider("音声で話す最小間隔（秒・表現豊か）", "voiceGapSeconds", 20, 3600, 90);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
         field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
@@ -714,6 +716,16 @@ public final class MainActivity extends Activity {
                 }).show();
             });
         }catch(java.io.IOException absent){ /* Optional private artwork. */ }
+        try(var pack=getAssets().open("engawa/expansion/manifest-expansion.json")){
+            button("追加の演技を試す（37種）",()->{
+                String[] clips={"victory", "victory_comeback", "victory_double_jump", "laugh_shoulder", "laugh_hard", "angry", "angry_big", "frustrated", "head_shake", "sad", "cry", "moved", "emotional_silence", "startled", "scared_watch", "hide_peek", "trembling", "nervous", "curious_lean", "realization", "explain", "debate", "nod", "book_react", "book_sad", "dance", "dance_excited", "music_end", "head_bob", "walk_left", "sit_down", "stand_up", "look_around", "tea_hot", "pet_shy", "ticklish", "lifted"};
+                String[] titles={"勝利", "逆転勝利", "二段ジャンプ", "肩を揺らして笑う", "大笑い", "怒る", "激怒", "悔しがる", "首を振る", "悲しみ", "泣く", "感動", "余韻", "びっくり", "怖々見守る", "隠れてのぞく", "震える", "緊張", "身を乗り出す", "ひらめき", "解説", "意見を述べる", "うなずく", "本に夢中", "切ない読書", "ダンス", "大きく踊る", "余韻に浸る", "リズムをとる", "左歩き", "座る", "立つ", "見回す", "熱いお茶", "照れる", "くすぐったい", "持ち上げられる"};
+                new android.app.AlertDialog.Builder(this).setItems(titles,(dialog,index)->{
+                    if(MuseOverlay.active==null || !MuseOverlay.active.previewClip("extra/"+clips[index]))
+                        toast("内蔵 WebP で常駐を開始し、会話パネルを閉じてください");
+                }).show();
+            });
+        }catch(java.io.IOException absent){ /* Optional expansion. */ }
         String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk", "glance", "nod", "music", "angry","scared","moved","shy","frustrated"};
         String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話", "視線", "うなずき", "音楽に揺れる","怒り","恐れ","感動","照れ","悔しさ"};
         for (int i = 0; i < events.length; i++) {

@@ -169,7 +169,12 @@ public final class MuseOverlay extends Service {
                 routineAnimation = routine == LifeEngine.Action.IDLE || routine == LifeEngine.Action.WATCH
                         ? null : CharacterPack.animation(MuseOverlay.this, routine.name().toLowerCase(java.util.Locale.ROOT));
                 if (routine == LifeEngine.Action.WATCH && restMove != null) restMove.cancel();
-                if (routine == LifeEngine.Action.REST && previous == LifeEngine.Action.IDLE) adjustRestPosition(now);
+                if (routine == LifeEngine.Action.REST && previous == LifeEngine.Action.IDLE) {
+                    adjustRestPosition(now);
+                    gesture("sit_down",true,.8f);
+                }
+                if (previous == LifeEngine.Action.REST && routine == LifeEngine.Action.IDLE)
+                    gesture("stand_up",true,.8f);
             }
             if (routine == LifeEngine.Action.SLEEP || ("idle".equals(expression) && routine != LifeEngine.Action.IDLE)) {
                 expression = switch (life.stage()) {
@@ -437,7 +442,8 @@ public final class MuseOverlay extends Service {
     private String lastStage="";
     private final BodyMotion gestures=new BodyMotion();
     private void reactMotion(String event){gesture(event,false,1);}
-    private void gesture(String event,boolean reflex,float weight){
+    private void gesture(String event,boolean reflex,float weight){gesture(event,reflex,weight,false);}
+    private void gesture(String event,boolean reflex,float weight,boolean comeback){
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive()
                 || (reflex && (speaking || life.action()==LifeEngine.Action.SLEEP || conserveObservationPower())))return;
         var cue=gestures.choose(event,SystemClock.elapsedRealtime(),reflex,store.number("gestureRate",75),
@@ -449,9 +455,9 @@ public final class MuseOverlay extends Service {
             if(celebration!=null){animation=celebration;animationStarted=cue.start();}
         }
         if(nativePack()){
-            mascot.track.trigger(cue);
+            mascot.track.trigger(cue,viewingStatus(),comeback);
             mascot.invalidateSelf();
-            if(!event.equals("nod"))return;
+            if(!event.equals("nod") || mascot.track.expansion!=null)return;
         }
         badge.startAnimation(new GestureAnimation(badge,cue));
     }
@@ -719,6 +725,8 @@ public final class MuseOverlay extends Service {
                         previewExpression("pet");
                         return true;
                     }
+                    if(action==MotionEvent.ACTION_UP && nativePack() && mascot.track.expansion!=null)
+                        gesture(params.x<startX?"walk_left":"lifted",true,.8f);
                     store.prefs.edit().putInt("x", params.x + badgeOffset).putInt("y", params.y).apply();
                     return true;
                 }
@@ -899,6 +907,10 @@ public final class MuseOverlay extends Service {
     void sound(String app,long at,SoundWindow.Cue cue){
         if(at<musicUntil && cue.busy() && cue.db()-lastDb>4 && !awareness.mediaDialogue(at))
             gesture("music",true,(float)Math.min(1,(cue.db()-lastDb)/10));
+        if(musicUntil>0 && at>musicUntil+1500 && !cue.busy() && at-soundAt>1500){
+            if(at-musicUntil<5500 && "音楽".equals(viewingStatus()))gesture("music_end",true,.65f);
+            musicUntil=0;
+        }
         lastDb=cue.db();
         if(cue.busy()){
             soundAt=at;
@@ -1119,11 +1131,11 @@ public final class MuseOverlay extends Service {
                 adjustRestPosition(now);
             }
         }
-        var round=rounds.accept(frame.app(),ViewingSession.clean(store.text("workTitle","")),
+        var round=rounds.accept(frame.app(),work==null?ViewingSession.clean(store.text("workTitle","")):work.key()+"/"+work.episode(),
                 viewingStatus(),frame.text(),frame.capturedAt());
         if(round!=null){
             mood.event(round.event());
-            gesture(round.event(),false,round.weight());
+            gesture(round.event(),false,round.weight(),round.precedingLosses()>=2);
             return;
         }
         if(signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.OUTCOME)){
@@ -1490,6 +1502,8 @@ public final class MuseOverlay extends Service {
                         bubbleSaved = store.flag("saveProactive") && store.add("chat", text, "assistant", 2) >= 0;
                         render(false);
                         if (!speechEmotion.isEmpty()) gesture(speechEmotion, false, storyFeeling.present() ? (float) storyFeeling.intensity() : score / 100f);
+                        else if ("読書".equals(actualMode)) gesture("debate",false,.72f);
+                        else if ("勉強".equals(actualMode)) gesture("explain",false,.72f);
                         state("発言中");
                         main.removeCallbacks(dismissBubble);
                         main.postDelayed(dismissBubble,Math.min(1000L*store.number("bubbleSeconds",20),4000L+text.length()*160L));

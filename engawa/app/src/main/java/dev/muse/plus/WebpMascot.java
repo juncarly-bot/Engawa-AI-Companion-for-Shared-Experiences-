@@ -32,16 +32,29 @@ final class WebpMascot extends Drawable {
         track=new MascotTrack(source.getJSONObject("animations"));
         var options=new BitmapFactory.Options();
         options.inSampleSize=2;
-        for(String folder:List.of("expressions","poses","layers")){
-            for(String path:assets.list(ROOT+folder)){
+        var folders=new ArrayList<>(List.of("expressions","poses","layers"));
+        if(Arrays.asList(assets.list("engawa")).contains("expansion")){
+            try(var stream=assets.open("engawa/expansion/manifest-expansion.json")){
+                track.expansion=new Expansion(new JSONObject(new String(stream.readAllBytes(),
+                        java.nio.charset.StandardCharsets.UTF_8)));
+            }
+            folders.add("expansion/poses");
+            folders.add("expansion/layers");
+        }
+        for(String folder:folders){
+            String base=folder.startsWith("expansion/")?"engawa/":ROOT;
+            for(String path:assets.list(base+folder)){
                 if(!path.endsWith(".webp"))continue;
-                try(var input=assets.open(ROOT+folder+"/"+path)){
+                try(var input=assets.open(base+folder+"/"+path)){
                     var bitmap=BitmapFactory.decodeStream(input,null,options);
                     if(bitmap==null)throw new java.io.IOException(path);
                     images.put(folder+"/"+path.replace(".webp",""),bitmap);
                 }
             }
         }
+        if(track.expansion!=null)for(var clip:track.expansion.clips.values())for(var phase:clip.phases())
+            if(!images.containsKey(phase.path()) || !images.keySet().containsAll(phase.layers()))
+                throw new java.io.IOException(phase.path());
         for(var clip:track.sequences.values())for(var path:clip.paths())
             if(!images.containsKey(path))throw new java.io.IOException(path);
     }
@@ -84,6 +97,30 @@ final class WebpMascot extends Drawable {
             case "tense" -> x=3*wave(t,150);
             case "walk" -> y=-14*Math.abs(wave(t,420));
         }
+        var extra=track.expansion==null?null:track.expansion.clips.get(frame.action());
+        var sample=extra==null?null:extra.at(t);
+        if(sample!=null){
+            var m=sample.phase().motion();
+            float arc=(float)Math.sin(Math.PI*sample.progress());
+            float beat=wave(t,580);
+            if(m.contains("dy -")||m.contains("sink")||m.contains("bob")){
+                int size=m.contains("60px")?60:m.contains("55px")?55:m.contains("50px")?50:
+                        m.contains("40px")?40:m.contains("35px")?35:m.contains("30px")?30:
+                        m.contains("20px")?20:m.contains("14px")?14:m.contains("10px")?10:7;
+                float pulse=m.contains("x2")?Math.abs(wave(t,sample.phase().ms())):arc;
+                if(m.contains("beat"))pulse=Math.abs(beat);
+                if(m.contains("stomp"))pulse=wave(t,Math.max(1,sample.phase().ms()/3));
+                y+=size*1.65f*pulse*(m.contains("sink")||m.contains("+8px")?1:-1);
+            }
+            if(m.contains("rotate")||m.contains("sway")){
+                int degrees=m.contains("6deg")?6:m.contains("5deg")?5:m.contains("2deg")?2:m.contains("3deg")?3:4;
+                angle+=degrees*wave(t,m.contains("0.27")?270:m.contains("fast")?360:m.contains("beat")?580:800);
+            }
+            if(m.contains("dx"))x+=wave(t,m.contains("slow")?1600:160)*(m.contains("4px")?8:4);
+            if(m.contains("scale"))zoom+=arc*(m.contains("0.9")?-.035f:m.contains("breathing")?0:.03f);
+            if(m.contains("gaze"))angle+=3*wave(t,1800);
+            if(m.contains("translate")||m.contains("screen edge"))x+=20*arc;
+        }
         int saved=c.save();
         var bounds=getBounds();
         c.translate(bounds.left,bounds.top);
@@ -95,6 +132,7 @@ final class WebpMascot extends Drawable {
         boolean gaze=GAZE.contains(key);
         if(blink && !speaking && (gaze||key.equals("expressions/sleepy")))key="expressions/blink";
         render(c,key);
+        if(sample!=null)for(String layer:sample.phase().layers())render(c,layer);
         if(gaze && !blink && !speaking){
             render(c,"layers/eyes_normal");
             int eyes=c.save();
