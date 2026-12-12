@@ -188,3 +188,9 @@
 - [x] 記憶の読書候補を嗜好補正に利用。無言の笑いに確信度の判定を適用。
 - [x] 端末なしの Gradle 単体試験、lint、端末試験のコンパイル。長時間試験は仮想時計。
 - [ ] 再配布許諾済みの完成素材での位置合わせ、実機での発熱・電池・音声・滑らかさ、嗜好補正の対象拡大。次回は CHARACTER_SPEC.md の ZIP を端末で読み、縦横回転と消灯・復帰を含めて計測。
+
+### e5210bf 検証結果
+
+- [x] Gradle testDebugUnitTest 49件成功、lintDebug エラー0・警告19（タッチのアクセシビリティ、文字列、端末容量など）。assembleDebug、assembleDebugAndroidTest 成功。ローカル APK は apksigner v2 検証成功、dev.muse.plus、arm64-v8a と x86_64。
+- [x] [GitHub Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713/artifacts/16600360416) を生成。Android 15 エミュレーターは14件成功、失敗0、スキップ1。画面テスト用アプリと周期字幕の試験も成功。前の実行では試験用依存の取得に失敗したが最終版は通過。
+- [ ] Qwen 実推論ジョブ、実 API、Motorola 実機未検証。1時間×4条件は状態遷移のシミュレーション。連続なで操作、低電池時の負荷、回転時の操作性、音声と表情の同期は実機で追加確認する。
