@@ -288,3 +288,4 @@
 
 ### 統合版 integration/engawa-experience
 main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-memory c89816a (#3) は共に integrated-cognition 05e8a1a を含む。重複する発話ゲートと怒りの定義を整理。控えめモードの上限を回帰試験に合わせ修正。追加素材の管理と再現手順は CHARACTER_SPEC.md を参照。公開 CI と個人用 APK は区別する。
+- API 35 Robolectric 4.14.1 Native Graphics でフォルダ列挙による拡張検出失敗を再現。マニフェストを直接開くよう修正後、53演技、100ms 刻みの1,374サンプルで描画範囲の試験に成功。再現は bash tools/render/run.sh "$HOME/engawa-private"。実機の滑らかさや意味の適切さは別途評価する。

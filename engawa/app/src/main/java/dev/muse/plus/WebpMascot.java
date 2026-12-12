@@ -33,14 +33,12 @@ final class WebpMascot extends Drawable {
         var options=new BitmapFactory.Options();
         options.inSampleSize=2;
         var folders=new ArrayList<>(List.of("expressions","poses","layers"));
-        if(Arrays.asList(assets.list("engawa")).contains("expansion")){
-            try(var stream=assets.open("engawa/expansion/manifest-expansion.json")){
-                track.expansion=new Expansion(new JSONObject(new String(stream.readAllBytes(),
+        try(var stream=assets.open("engawa/expansion/manifest-expansion.json")){
+            track.expansion=new Expansion(new JSONObject(new String(stream.readAllBytes(),
                         java.nio.charset.StandardCharsets.UTF_8)));
-            }
             folders.add("expansion/poses");
             folders.add("expansion/layers");
-        }
+        }catch(java.io.FileNotFoundException absent){ /* Base pack only. */ }
         for(String folder:folders){
             String base=folder.startsWith("expansion/")?"engawa/":ROOT;
             for(String path:assets.list(base+folder)){

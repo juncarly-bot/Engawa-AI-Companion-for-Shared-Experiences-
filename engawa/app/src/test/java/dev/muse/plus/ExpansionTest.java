@@ -24,9 +24,9 @@ public class ExpansionTest {
         var assets=Path.of(root,"engawa");
         var spec=assets.resolve("expansion/manifest-expansion.json");
         Assume.assumeTrue(Files.exists(spec));
-        var track=new MascotTrack(new JSONObject(Files.readString(assets.resolve("manifest-light.json")))
+        var track=new MascotTrack(new JSONObject(new String(Files.readAllBytes(assets.resolve("manifest-light.json")),java.nio.charset.StandardCharsets.UTF_8))
                 .getJSONObject("sourceManifest").getJSONObject("animations"));
-        track.expansion=new Expansion(new JSONObject(Files.readString(spec)));
+        track.expansion=new Expansion(new JSONObject(new String(Files.readAllBytes(spec),java.nio.charset.StandardCharsets.UTF_8)));
         assertEquals(37,track.expansion.clips.size());
         for(var entry:track.expansion.clips.entrySet()){
             var clip=entry.getValue();
