@@ -61,10 +61,13 @@ if (!sherpa.isFile() || !verifySherpa(sherpa)) {
 }
 dependencies {
     implementation files(sherpa)
-    implementation('org.jetbrains.kotlin:kotlin-stdlib:2.0.21') { transitive = false }
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
 }
-// Kotlin 2 includes the old JDK7/8 extension classes.
-configurations.configureEach {
-    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
-    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+// An offline build may have only the unified stdlib, not the old JDK shim artifacts.
+// Never apply this to the Android UTP test installer or any host tool.
+if (gradle.startParameter.offline) {
+    configurations.matching { it.name ==~ /(?:debug|release)(?:UnitTest|AndroidTest)?(?:Compile|Runtime)Classpath/ }.configureEach {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
 }
