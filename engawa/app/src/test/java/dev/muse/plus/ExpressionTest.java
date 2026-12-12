@@ -189,4 +189,44 @@ public class ExpressionTest {
         assertTrue(Commentary.avoid(List.of("ミナさん、ずるいですわ")).contains("「ミナさん」"));
         assertFalse(Commentary.avoid(List.of("ミナさん、ずるいですわ")).contains("ずるいですわ"));
     }
+
+    @Test public void inventedPastAndBrokenFillersAreFixed() {
+        assertEquals("ステージ2で2600点ですわね。", Commentary.dropInventedPast(
+                "ステージ2で2600点ですわね。このゲームの音は昔読んだ『星の歌』の節と似ていますわ。", "STAGE 2 SCORE 2600"));
+        assertEquals("前に見た灯台の場面、ミナが泣いていましたわ。", Commentary.dropInventedPast(
+                "前に見た灯台の場面、ミナが泣いていましたわ。", "ミナが泣いている 灯台"));
+        assertEquals("あキラさん、修理を手伝うなんて優しいですわね", Commentary.tame("あキラさん、修理を手伝うなんて優しいですわね", List.of(), ""));
+        assertEquals("アキラさん、ありがとう", Commentary.tame("あ、アキラさん、ありがとう", List.of(), ""));
+    }
+
+    @Test public void reconciliationIsReliefNotResentment() {
+        var m = film();
+        for (int i = 0; i < 6; i++) m.apply(NarrativeScenarioTest.note("ミナがアキラを助けた " + i, List.of("ミナ", "アキラ"), 70), "", 90, "", "", T0 + i);
+        m.apply(NarrativeScenarioTest.note("アキラがミナを裏切った", List.of("ミナ", "アキラ"), 90), "", 90, "", "", T0 + 5 * MIN);
+        var made = m.apply(NarrativeScenarioTest.note("ミナとアキラが和解した", List.of("ミナ", "アキラ"), 85), "", 90, "", "", T0 + 20 * MIN).detail();
+        assertEquals("relief", made.event());
+    }
+
+    @Test public void aQuestionResolvedRightAfterBeingAskedIsNotRelief() {
+        var m = film();
+        m.apply(new StoryNote("", List.of(), List.of(), "", "鍵は誰のものか", "", "", 50), "", 80, "", "", T0);
+        var quick = m.apply(new StoryNote("", List.of(), List.of(), "", "", "", "鍵は誰のものか分かった", 50), "", 80, "", "", T0 + 1000).detail();
+        assertFalse(quick.present());
+    }
+
+    @Test public void smallOnDeviceModelsKeepCalmSpeech() {
+        assertTrue(Prompts.livelySpeech("lively", "embedded", "4B"));
+        assertFalse(Prompts.livelySpeech("lively", "embedded", "2B"));
+        assertFalse(Prompts.livelySpeech("lively", "embedded", "0.8B"));
+        assertTrue(Prompts.livelySpeech("lively", "local", "0.8B"));
+        assertFalse(Prompts.livelySpeech("calm", "cloud", "4B"));
+    }
+
+    @Test public void deviceActionPhraseIsAppraisedWhenTheModelSceneOmitsIt() {
+        var m = film();
+        for (int i = 0; i < 6; i++) m.apply(NarrativeScenarioTest.note("ミナがアキラを助けた " + i, List.of("ミナ", "アキラ"), 70), "", 90, "", "", T0 + i);
+        var felt = m.apply(NarrativeScenarioTest.note("アキラが権利書を渡した", List.of("アキラ"), 80),
+                "アキラがミナを裏切った。灯台の権利書をカイに渡す", 85, "", "", T0 + 10 * MIN).detail();
+        assertEquals("disappointed", felt.event());
+    }
 }

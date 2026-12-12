@@ -18,6 +18,20 @@ final class ContextData {
     }
     static String memories(Store store, String query) { return memories(store.related(query)); }
 
+    /** The latest diary entry and up to two entries matching the message; Engawa's own records, not new facts. */
+    static String diary(Store store, String message) {
+        if (!store.flag("diary")) return "";
+        try {
+            Diary.Book book = new Diary.Book(store.narrative());
+            StringBuilder b = new StringBuilder();
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (Diary.Entry e : book.days(1)) { b.append("日記 ").append(e.date()).append(": ").append(e.preview(160)).append('\n'); seen.add(e.date()); }
+            for (Diary.Entry e : book.search(message, 2))
+                if (seen.add(e.date())) b.append("日記 ").append(e.date()).append(": ").append(e.preview(160)).append('\n');
+            return b.length() == 0 ? "" : b.insert(0, "Engawa の日記（記録のみ。内容を足さない）\n").toString();
+        } catch (RuntimeException broken) { return ""; }
+    }
+
     /** AI-inferred entries are labelled as guesses so the model does not restate them as facts. */
     static String memories(List<JSONObject> rows) {
         StringBuilder result = new StringBuilder();

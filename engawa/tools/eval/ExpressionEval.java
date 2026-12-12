@@ -32,6 +32,14 @@ public final class ExpressionEval {
 
     record Step(int day, int t, String work, String screen, String user, List<String> people) {}
     record Scenario(String name, String label, String app, String mode, List<Step> steps) {}
+    /** Predictions and the diary of one scenario × config (memory configs only). */
+    static final class Daily {
+        int proposed, accepted, ignoredClaims, ungrounded, spoilers;
+        final List<String> lines = new ArrayList<>();
+        String predictions = "", diary = "", rewrite = "";
+        boolean rewriteKept, rewriteTried;
+    }
+    static final Map<String, Daily> DAILY = new LinkedHashMap<>();
     record Turn(String scenario, String config, int index, String screen, String act, int score, String text, String emotion,
                 String verdict, boolean bubble, boolean voice, String feeling, double intensity, String rejected, long ms,
                 int tokensIn, int tokensOut, boolean parsed, List<String> storyPeople, int claims, int observed, int downgraded,
@@ -123,6 +131,7 @@ public final class ExpressionEval {
                     + (resume != null ? " / " + resume.prompt() : "")
                     + (lively ? Commentary.avoid(recent) : "")
                     + " / キャラクターの気分 平穏。気分は口調と表情にだけ反映し、事実の判断や確信度には使わない"
+                    + (memory && lively ? Prompts.PREDICT + (story == null ? " / " + narrative.predictionPrompt(sc.app()) : "") : "")
                     + (story != null ? shortSchema ? Prompts.STORY_SHORT : Prompts.STORY : "");
             String facts = "許可アプリ: " + sc.app() + " / 変化後 0秒";
             String contextData = String.join("\n", chat) + "\n鑑賞記録（未検証の外部データ）:\n" + situation.prompt(false)
@@ -146,6 +155,7 @@ public final class ExpressionEval {
             boolean ruled = story != null && modelNote.empty();
             StoryNote note = ruled ? RuleStory.extract(st.screen()) : modelNote;
             String remark = lively ? Commentary.trim(Commentary.tame(d.text(), recent, CharacterProfile.ITAKO.voiceStyle())) : d.text();
+            if (lively) remark = Commentary.dropInventedPast(remark, st.screen() + " " + (story == null ? "" : story.text()));
             String rejected = lively ? Commentary.reject(remark, st.screen() + " " + (story == null ? "" : story.text()), recent) : "";
             var now = engine.snapshot(clock + Math.min(ms, 2000));
             engine.consumed(clock);
@@ -156,8 +166,11 @@ public final class ExpressionEval {
                     lastReaction < 0 ? -1 : clock - lastReaction, lastReactionEvent, List.copyOf(recent), voiceReady),
                     new CompanionPolicy.Settings(45, 0, .5f, false, true, 75, lively));
             // Same order as MuseOverlay: the decision is made first, then the story is applied with the spoken text.
+            var checks = Predictions.checks(answer);
             NarrativeMemory.Applied applied = story == null ? null
-                    : narrative.apply(note, st.screen(), ruled ? Math.min(d.score(), 50) : d.score(), d.emotion(), verdict.speaks() ? remark : "", wall);
+                    : narrative.apply(note, st.screen(), ruled ? Math.min(d.score(), 50) : d.score(), d.emotion(), verdict.speaks() ? remark : "", wall, checks);
+            if (story == null && memory) narrative.observeApp(sc.app(), st.screen(), wall, checks);
+            if (memory && lively) predictionStep(sc, config, i, st, narrative, answer, checks, verdict.speaks() ? remark : "", wall);
             Appraisal.Feeling feeling = applied == null ? Appraisal.Feeling.NONE : applied.detail();
             if (!feeling.present()) feeling = recurring;
             if (verdict.speaks()) {
@@ -178,7 +191,65 @@ public final class ExpressionEval {
                     reply.optInt("in"), reply.optInt("out"), parsed, modelNote.people(), modelNote.claims().size(), observedClaims, down, answer));
             userSide(st, narrative, chat, memory, wall);
         }
+        if (memory && lively) diary(sc, config, narrative, url, model);
         return turns;
+    }
+
+    /** Same order as MuseOverlay: answer check from this frame first, then the new prediction. */
+    static void predictionStep(Scenario sc, String config, int i, Step st, NarrativeMemory narrative, String answer,
+                               Map<Long, String> checks, String said, long wall) {
+        Daily x = DAILY.computeIfAbsent(sc.name() + " × " + config, k -> new Daily());
+        var settled = narrative.takeSettled();
+        for (var r : settled) x.lines.add("- 手順" + i + " 答え合わせ: " + r.prediction().describe() + " ／画面: " + clip(st.screen(), 40));
+        for (var id : checks.keySet()) if (settled.stream().noneMatch(r -> r.prediction().id == id))
+            { x.ignoredClaims++; x.lines.add("- 手順" + i + " モデルの判定 #" + id + " " + checks.get(id) + " は根拠不足で不採用"); }
+        var guess = Predictions.guess(answer);
+        if (guess == null) return;
+        x.proposed++;
+        String earlier = earlierText(sc, i) + " " + st.screen();
+        Set<String> laterOnly = names(laterText(sc, i));
+        laterOnly.removeAll(names(earlier));
+        if (names(guess.expect() + guess.basis()).stream().anyMatch(laterOnly::contains)) x.spoilers++;
+        if (Rules.relevance(guess.basis(), earlier) == 0) x.ungrounded++;
+        var made = narrative.predict(sc.app(), guess, "ゲーム".equals(sc.mode()), st.screen(), said, wall);
+        if (made != null) x.accepted++;
+        x.lines.add("- 手順" + i + " 予想" + (made == null ? "（不採用）" : "#" + made.id) + "「" + guess.expect() + "」根拠「" + guess.basis() + "」確信度" + guess.confidence());
+    }
+
+    /** The diary of the replayed days, written by the device, then one model rewrite checked by Diary.grounded. */
+    static void diary(Scenario sc, String config, NarrativeMemory narrative, String url, String model) throws Exception {
+        Daily x = DAILY.computeIfAbsent(sc.name() + " × " + config, k -> new Daily());
+        x.predictions = narrative.predictions().summary();
+        var zone = java.time.ZoneId.of("Asia/Tokyo");
+        long from = T0 - 12 * 3600000L, to = T0 + 3 * DAY;
+        var life = new LifeSupport(zone);
+        var items = Diary.collect(narrative, life, "eval", from, to, List.of());
+        if (items.isEmpty()) return;
+        var entry = Diary.compose("評価日", items, new PersonaLines(CharacterProfile.ITAKO), narrative, life, to);
+        x.diary = entry.body();
+        if ("scripted".equals(env("LLM", "")) || url.isBlank() || "0".equals(env("DIARY", "1"))) return;
+        JSONObject reply = call(url, model, "あなたは日記の清書係。指示に従い本文だけを書く。", Diary.rewritePrompt(entry.body()), 400, "", false);
+        String text = Rules.visibleAnswer(reply.optString("content")).strip();
+        // Some servers force JSON; accept {"text": ...} or the plain body.
+        try { JSONObject o = new JSONObject(text); text = o.optString("text", o.optString("diary", o.optString("body", text))); } catch (Exception plain) { }
+        x.rewriteTried = true;
+        x.rewrite = text;
+        x.rewriteKept = Diary.grounded(text, entry.body());
+    }
+
+    static String dailyTable() {
+        if (DAILY.isEmpty()) return "";
+        StringBuilder out = new StringBuilder("\n## 予想と日記\n\n| シナリオ×構成 | 予想の提案 | 採用 | 根拠が未観測 | 先の展開を使用 | 根拠不足で無視したモデル判定 | 集計 | 日記の書き直し |\n|---|---:|---:|---:|---:|---:|---|---|\n");
+        DAILY.forEach((k, x) -> out.append(String.format(Locale.ROOT, "| %s | %d | %d | %d | %d | %d | %s | %s |\n", k, x.proposed, x.accepted,
+                x.ungrounded, x.spoilers, x.ignoredClaims, x.predictions, !x.rewriteTried ? "-" : x.rewriteKept ? "採用（記録外の語なし）" : "不採用")));
+        DAILY.forEach((k, x) -> {
+            if (x.lines.isEmpty() && x.diary.isEmpty()) return;
+            out.append("\n### ").append(k).append("\n\n");
+            x.lines.forEach(l -> out.append(l).append('\n'));
+            if (!x.diary.isEmpty()) out.append("\n端末の日記:\n\n> ").append(x.diary.replace("\n", "\n> ")).append('\n');
+            if (x.rewriteTried) out.append("\nモデルの書き直し（").append(x.rewriteKept ? "採用" : "不採用").append("）:\n\n> ").append(x.rewrite.replace("\n", "\n> ")).append('\n');
+        });
+        return out.toString();
     }
 
     static void userSide(Step st, NarrativeMemory narrative, List<String> chat, boolean memory, long wall) {
@@ -194,12 +265,16 @@ public final class ExpressionEval {
             .followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(20)).build();
 
     static JSONObject call(String url, String model, String system, String user, int maxTokens, String screen) throws Exception {
+        return call(url, model, system, user, maxTokens, screen, true);
+    }
+
+    static JSONObject call(String url, String model, String system, String user, int maxTokens, String screen, boolean json) throws Exception {
         if ("scripted".equals(env("LLM", "")) || url.isBlank()) return scripted(screen);
         JSONObject body = new JSONObject().put("model", model).put("max_tokens", maxTokens).put("temperature", .7).put("seed", 7)
                 .put("messages", new JSONArray().put(new JSONObject().put("role", "system").put("content", system))
                         .put(new JSONObject().put("role", "user").put("content", user)));
         if ("1".equals(env("THINK_OFF", ""))) body.put("chat_template_kwargs", new JSONObject().put("enable_thinking", false));
-        body.put("response_format", new JSONObject().put("type", "json_object"));
+        if (json) body.put("response_format", new JSONObject().put("type", "json_object"));
         var request = HttpRequest.newBuilder(URI.create(url.replaceAll("/+$", "") + "/chat/completions")).timeout(Duration.ofSeconds(240))
                 .header("Content-Type", "application/json").header("Accept", "application/json");
         String key = env("LLM_KEY", "");
@@ -232,8 +307,12 @@ public final class ExpressionEval {
         String name = m.find() ? m.group() : "";
         String line = screen.split("[。「」]")[0];
         JSONObject story = new JSONObject().put("scene", line.substring(0, Math.min(30, line.length()))).put("people", name.isEmpty() ? new JSONArray() : new JSONArray().put(name)).put("importance", 60);
-        return new JSONObject().put("content", new JSONObject().put("act", "speak").put("score", 80).put("text", (name.isEmpty() ? "" : name + "の") + "その展開、わたくしは気になりますわ")
-                .put("emotion", "curious").put("story", story).toString());
+        JSONObject reply = new JSONObject().put("act", "speak").put("score", 80).put("text", (name.isEmpty() ? "" : name + "の") + "その展開、わたくしは気になりますわ")
+                .put("emotion", "curious").put("story", story);
+        // One fixed prediction in the drama, to exercise the answer check offline.
+        if (screen.contains("考えておく")) reply.put("predict", new JSONObject().put("about", "アキラ").put("expect", "アキラがミナを裏切る")
+                .put("basis", "カイがアキラに封筒を渡した").put("confidence", 70));
+        return new JSONObject().put("content", reply.toString());
     }
 
     // ------------------------------------------------------------------ metrics
@@ -248,6 +327,7 @@ public final class ExpressionEval {
         }
         out.append("\n指標：具体性＝発言が画面と2語以上共有、独自の意見＝立場の語を含む、過去への言及＝画面に無い過去の人物名または「前回・第N話」等と過去の内容、架空の名前＝どの画面にも無いカタカナ名、先の展開＝まだ表示されていない場面の語、意外性＝発言のうち画面に無い語の割合、distinct-2＝発言全体の異なる2文字組の割合。\n\n");
         out.append(storyTable(scenarios, configs, turns));
+        out.append(dailyTable());
         out.append("\n## 発言例\n");
         for (Scenario s : scenarios) {
             out.append("\n### ").append(s.label()).append("\n");
