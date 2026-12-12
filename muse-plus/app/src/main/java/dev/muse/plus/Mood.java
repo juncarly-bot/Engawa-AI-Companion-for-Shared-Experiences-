@@ -43,8 +43,8 @@ final class Mood {
     synchronized void event(String event, Double valence, Double arousal) {
         relax(System.currentTimeMillis());
         float[] delta = switch (event) {
-            case "win", "pet", "funny" -> new float[]{.14f, .03f, 0, .08f, -.04f, 0, .03f, -.08f};
-            case "loss", "sad" -> new float[]{-.08f, 0, 0, -.04f, .12f, .03f, 0, 0};
+            case "win", "pet", "funny","moved","shy" -> new float[]{.14f, .03f, 0, .08f, -.04f, 0, .03f, -.08f};
+            case "loss", "sad","angry","scared","frustrated" -> new float[]{-.08f, 0, 0, -.04f, .12f, .03f, 0, 0};
             case "surprise" -> new float[]{.02f, .12f, -.04f, .08f, .03f, .03f, 0, -.04f};
             case "interesting" -> new float[]{.03f, .14f, 0, .02f, 0, .08f, 0, -.08f};
             case "night", "sleep" -> new float[]{0, 0, .04f, -.15f, 0, -.06f, 0, 0};
@@ -58,6 +58,8 @@ final class Mood {
         if (event.equals("rest") || event.equals("tea")) values[9] = Math.min(1, values[9] + .1f);
         double[] target = switch (event) {
             case "win", "pet", "funny" -> new double[]{.7, .65};
+            case "angry","scared","frustrated" -> new double[]{-.55,.8};
+            case "moved","shy" -> new double[]{.5,.42};
             case "loss", "sad" -> new double[]{-.6, .35};
             case "surprise" -> new double[]{.15, .8};
             case "interesting" -> new double[]{.25, .55};
@@ -88,6 +90,10 @@ final class Mood {
             return switch (emotion) {
                 case "win", "pet" -> "happy";
                 case "funny" -> "laugh";
+                case "angry","shy" -> emotion;
+                case "moved" -> "tear";
+                case "scared" -> "worry";
+                case "frustrated" -> "pout";
                 case "tea", "rest" -> "relaxed";
                 case "surprise" -> "surprise";
                 case "loss", "sad" -> "sad";

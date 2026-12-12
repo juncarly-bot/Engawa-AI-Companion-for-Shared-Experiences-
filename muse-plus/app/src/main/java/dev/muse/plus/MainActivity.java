@@ -194,6 +194,11 @@ public final class MainActivity extends Activity {
         toggle("OCR を中国語に切り替える（既定は日本語）", "ocrChinese");
 
         heading("キャラクター素材");
+        try(var manifest=getAssets().open("engawa/manifest-light.json")){
+            label("内蔵 · 東北イタコ（非公式二次創作）｜個人・非商用の試作専用。素材の再配布は禁止です。");
+            if(!store.text("characterPack","").isEmpty())
+                toggle("取り込んだ PNG より内蔵 WebP を優先","useWebp");
+        }catch(java.io.IOException absent){ /* No private pack in public builds. */ }
         button("キャラクター ZIP をインポート", () -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip");
             startActivityForResult(intent, IMPORT_CHARACTER);
@@ -257,8 +262,9 @@ public final class MainActivity extends Activity {
         field("観察を禁止するパッケージ", "deny", "");
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
         slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 40);
-        slider("発言頻度", "frequency", 0, 100, 45);
-        slider("発言の最小間隔（分）", "interval", 1, 60, 5);
+        slider("吹き出しの積極性", "frequency", 0, 100, 68);
+        slider("吹き出しの最小間隔（分）", "interval", 1, 60, 2);
+        slider("自発音声の最小間隔（分）", "voiceInterval", 1, 60, 4);
         field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
         slider("吹き出しの文字サイズ","bubbleText",12,22,14);
         toggle("吹き出しを淡い紫にする","lightBubble");
@@ -301,6 +307,7 @@ public final class MainActivity extends Activity {
                 stopService(new Intent(this,PlaybackService.class));
                 refreshObservation();
             }
+            if(key.equals("useWebp") && MuseOverlay.active!=null)MuseOverlay.active.refreshCharacterSize();
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
                     || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) refreshObservation();
@@ -691,8 +698,18 @@ public final class MainActivity extends Activity {
         Mood mood = MuseOverlay.active == null ? new Mood(this) : MuseOverlay.active.moodState();
         TextView moodValues = Ui.text(this, mood.summary(), 14, Ui.TEXT);
         root.addView(moodValues);
-        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk", "glance", "nod", "music"};
-        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話", "視線", "うなずき", "音楽に揺れる"};
+        try(var pack=getAssets().open("engawa/manifest-light.json")){
+            button("内蔵アニメーションを試す（16種）",()->{
+                String[] clips={"pet","win","surprise","sad","interesting","sleep","tea","read","rest","laugh","music","tense","lose","walk","stretch","idle_alive"};
+                String[] titles={"なでる","勝利","驚き","悲しみ","興味","睡眠","お茶","読書","休憩","笑い","音楽","緊張","敗北","歩行","伸び","待機"};
+                new android.app.AlertDialog.Builder(this).setItems(titles,(dialog,index)->{
+                    if(MuseOverlay.active==null || !MuseOverlay.active.previewClip(clips[index]))
+                        toast("内蔵 WebP で常駐を開始し、会話パネルを閉じてください");
+                }).show();
+            });
+        }catch(java.io.IOException absent){ /* Optional private artwork. */ }
+        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk", "glance", "nod", "music", "angry","scared","moved","shy","frustrated"};
+        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話", "視線", "うなずき", "音楽に揺れる","怒り","恐れ","感動","照れ","悔しさ"};
         for (int i = 0; i < events.length; i++) {
             String event = events[i];
             button("テスト · " + names[i], () -> {

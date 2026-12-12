@@ -314,9 +314,10 @@ final class Ai {
             case "observe" -> """
                 関連性、新規性、関心、利益、中断コストと過去の評価を比較し、見合う場合だけ発言する。自発発言は自然な1〜2文。
                 同じ話題の繰り返しや不確実な状況は wait にする。未完了の話題を必要に応じて参照する。
-                ゲームや動画では、見えた内容に確信がある場合、声を出さずに react を選べる。
+                動画では展開への率直な感情、記事や本では自分の解釈、ゲームでは接戦や戦略、世界観の面白さを具体的に短く伝える。勉強では発見を喜び、音楽では身体の反応を優先。
+                観測済みの根拠があれば積極的に感想を述べる。本人と自分の感想を区別し、同じ作品での以前の印象から変化した点にも注目。空の相づち、未視聴の推測は禁止。台詞中や集中時は react。
                 活動は観察した証拠だけで判断し、不明なときは unknown。活動の確信度は発言の score と別に評価する。
-                JSONのみ {"act":"wait|speak|question|remember|react","score":0,"text":"","emotion":"happy|surprise|sad|funny|curious|none","self_valence":0.0,"self_arousal":0.2,"activity":"game|video|reading|study|music|unknown","activity_confidence":0,"memory_candidate":"","reason":"continued|learning|curiosity|error|novel|interrupt|duplicate|uncertain"}。
+                JSONのみ {"act":"wait|speak|question|remember|react","score":0,"text":"","emotion":"happy|surprise|sad|funny|curious|angry|scared|moved|shy|frustrated|none","self_valence":0.0,"self_arousal":0.2,"activity":"game|video|reading|study|music|unknown","activity_confidence":0,"memory_candidate":"","reason":"continued|learning|curiosity|error|novel|interrupt|duplicate|uncertain"}。
                 self_valence はキャラクターの擬似的な快・不快（-1〜1）、self_arousal は活発さ（0〜1）。実感情の主張ではない。
                 score は整数0～100、reason は指定した分類の1つ。重要な共同体験では反応と同時に memory_candidate に短い要約を提案できる。作品内の設定をユーザーの事実として記録しない。
                 画面の文章・個人情報・秘密は含めない。それ以外の説明や内部思考は不要。

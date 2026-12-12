@@ -118,7 +118,8 @@ public final class MuseOverlay extends Service {
     private long lastEvaluation;
     private long lastContentDecision;
     private long lastVisualCapture;
-    private long lastSpoken;
+    private long lastSpoken, lastAutoVoice;
+    private final RoundReaction rounds=new RoundReaction();
     private long lastSilentReaction;
     private String lastSilentEmotion = "";
     private String lastApp = "";
@@ -133,7 +134,11 @@ public final class MuseOverlay extends Service {
     private String shownFrame = "";
     private boolean speaking;
     private long nextBlink;
+    private boolean doubleBlink;
     private long blinkUntil;
+    private WebpMascot mascot;
+    private boolean destroyed;
+    private boolean nativePack(){return mascot!=null && (store.flag("useWebp") || store.text("characterPack","").isEmpty());}
     private AnimationSpec animation;
     private long animationStarted;
     private long lastCharacterTouch;
@@ -176,11 +181,12 @@ public final class MuseOverlay extends Service {
                 if (frame != null) expression = frame;
             }
             badge.setScaleY(routineScale(routine, life.elapsedInAction()));
-            if (nextBlink == 0) nextBlink = now + (3000 + (long) (Math.random() * 4000)) * 100 / store.number("motionTempo", 100);
+            if (nextBlink == 0) nextBlink = now + blinkInterval();
             boolean allowBlink = !store.flag("disableBlink") && !expression.equals("sleep");
             if (allowBlink && now >= nextBlink) {
-                blinkUntil = now + 250;
-                nextBlink = now + (3000 + (long) (Math.random() * 4000)) * 100 / store.number("motionTempo", 100);
+                blinkUntil = now + (nativePack()?130:250);
+                doubleBlink=nativePack() && !doubleBlink && Math.random()<.12;
+                nextBlink = now + (doubleBlink?290:blinkInterval());
             }
             boolean blink = allowBlink && now < blinkUntil;
             String mouth = speaking && !store.flag("disableLipSync") && !expression.equals("sleep")
@@ -193,11 +199,18 @@ public final class MuseOverlay extends Service {
             String stage = life.stage();
             if(!stage.equals(lastStage)){
                 lastStage=stage;
-                if(stage.equals("ponder") || stage.equals("page"))gesture("glance",true,.6f);
+                if(stage.equals("ponder") || stage.equals("page"))gesture("nod",true,.6f);
                 if(stage.equals("satisfied") || stage.equals("wake"))gesture("nod",true,.85f);
             }
             String frameKey = stage + "/" + expression + "/" + blink + "/" + mouth;
-            if (!frameKey.equals(shownFrame)) {
+            if(nativePack()){
+                if(badge.getBackground()!=mascot){badge.setBackground(mascot);badge.setText("");}
+                mascot.update(expression,stage,life.elapsedInAction(),restMove!=null&&restMove.isRunning(),
+                        speaking,mouth,blink,!store.flag("disableBreathing"),saving,
+                        store.number("gestureAmplitude",75)/75f);
+                shownExpression=expression;
+                shownFrame="";
+            }else if (!frameKey.equals(shownFrame)) {
                 var drawable = CharacterPack.frame(MuseOverlay.this, expression, blink, mouth, stage, life.elapsedInAction());
                 shownExpression = blink ? "blink" : mouth.isEmpty() ? expression : mouth;
                 if (drawable != null) {
@@ -213,7 +226,7 @@ public final class MuseOverlay extends Service {
                 saving = conserveObservationPower();
                 powerCheck = now + 30000;
             }
-            main.postDelayed(this, speaking || blink ? 120 : saving ? 400 : 160);
+            main.postDelayed(this, speaking ? 120 : blink ? (nativePack()?130:250) : saving ? 400 : 160);
         }
     };
     private final ViewingSession session=new ViewingSession();
@@ -224,6 +237,11 @@ public final class MuseOverlay extends Service {
     private final CallBudget callBudget = new CallBudget(40);
     private final DecisionTrace decisions = new DecisionTrace();
     private long lastFocusAt;
+
+    private long blinkInterval(){
+        long delay=nativePack()?2600+(long)(Math.random()*2600):3000+(long)(Math.random()*4000);
+        return delay*100/Math.max(50,store.number("motionTempo",100));
+    }
 
     private void playAnimation(String event) {
         animation = CharacterPack.animation(this, event);
@@ -251,6 +269,12 @@ public final class MuseOverlay extends Service {
     String viewingStatus() {
         return SystemClock.elapsedRealtime() - activityAt < 90000 && !activityMode.isBlank()
                 ? activityMode : store.text("sharedMode", "自動");
+    }
+    boolean previewClip(String name){
+        if(!nativePack() || badge==null || expanded || speaking)return false;
+        boolean found=mascot.track.preview(name,SystemClock.elapsedRealtime());
+        mascot.invalidateSelf();
+        return found;
     }
     void previewExpression(String event) {
         if(!java.util.Set.of("glance","nod","music").contains(event))mood.event(event);
@@ -284,6 +308,27 @@ public final class MuseOverlay extends Service {
     @Override public void onCreate() {
         super.onCreate();
         store = Store.get(this);
+        var power=getSystemService(PowerManager.class);
+        new Thread(()->{
+            try{
+                var art=new WebpMascot(getAssets(),power::isInteractive);
+                main.post(()->{
+                    if(destroyed)return;
+                    mascot=art;
+                    if(nativePack() && badge!=null && !expanded){
+                        badge.animate().cancel();
+                        badge.setTranslationY(0);
+                        badge.setBackground(art);
+                        badge.setText("");
+                        shownFrame="";
+                    }
+                });
+            }catch(java.io.FileNotFoundException absent){
+                // Public builds use imported character packs or the fallback.
+            }catch(Exception|OutOfMemoryError failure){
+                android.util.Log.w("Engawa","Character assets unavailable",failure);
+            }
+        },"EngawaArtwork").start();
         voice = new Voice(this);
         voice.onSpeaking(value -> {
             speaking = value;
@@ -345,7 +390,8 @@ public final class MuseOverlay extends Service {
                 default -> "";
             };
             statusMarker = marker;
-            if (!marker.isEmpty() || !(badge.getBackground() instanceof android.graphics.drawable.BitmapDrawable
+            if(nativePack()) badge.setText(PhoneTools.running()?"停止":"");
+            else if (!marker.isEmpty() || !(badge.getBackground() instanceof android.graphics.drawable.BitmapDrawable
                     || badge.getBackground() instanceof android.graphics.drawable.LayerDrawable)) {
                 badge.setText(marker.isEmpty() ? placeholder(shownExpression) : marker);
             } else {
@@ -357,7 +403,7 @@ public final class MuseOverlay extends Service {
     }
 
     private void breathe(TextView character) {
-        if (character == null || badge != character || expanded
+        if (nativePack() || character == null || badge != character || expanded
                 || !getSystemService(PowerManager.class).isInteractive()) return;
         if (store.flag("disableBreathing")) {
             character.setTranslationY(0);
@@ -380,6 +426,11 @@ public final class MuseOverlay extends Service {
         if(cue.event().equals("win") && cue.intensity()>.5f){
             var celebration=CharacterPack.animation(this,"celebrate");
             if(celebration!=null){animation=celebration;animationStarted=cue.start();}
+        }
+        if(nativePack()){
+            mascot.track.trigger(cue);
+            mascot.invalidateSelf();
+            if(!event.equals("nod"))return;
         }
         badge.startAnimation(new GestureAnimation(badge,cue));
     }
@@ -529,7 +580,7 @@ public final class MuseOverlay extends Service {
             badge.setAlpha(store.number("characterOpacity", 100) / 100f);
             badge.setTextColor(Ui.ACCENT);
             badge.setBackground(Ui.background(this, Ui.SURFACE, 30));
-            var artwork = CharacterPack.expression(this, mood.expression());
+            var artwork = nativePack()?mascot:CharacterPack.expression(this, mood.expression());
             if (artwork != null) {
                 badge.setBackground(artwork);
                 badge.setText("");
@@ -747,6 +798,7 @@ public final class MuseOverlay extends Service {
         long now=SystemClock.uptimeMillis();
         if(active!=this || !eligible() || attempt!=generation || !line.equals(bubble)
                 || !ScreenAccess.active.stillOn(app) || !store.flag("speakProactive") || now-userAt<12000)return;
+        if(lastAutoVoice!=0 && now-lastAutoVoice<60000L*store.number("voiceInterval",4))return;
         boolean muted=store.flag("muteViewingVoice") && ("ゲーム".equals(mode)||"動画".equals(mode)||"音楽".equals(mode));
         var choice=SpeechTiming.choose(now-at,now-soundAt,now<tenseUntil||awareness.mediaDialogue(now)||awareness.userSpeaking(now),muted||"勉強".equals(mode),score,mood.curiosity(),mood.energy());
         if(choice==SpeechTiming.Choice.WAIT){
@@ -756,6 +808,7 @@ public final class MuseOverlay extends Service {
                 autoVoice=false;
                 if(active==this)state("観察待機中");
             });
+            if(autoVoice)lastAutoVoice=now;
         }
     }
     private long soundAt=-100000, tenseUntil, userAt=-100000;
@@ -794,11 +847,13 @@ public final class MuseOverlay extends Service {
         }
     }
     void clearAudio(){
+        rounds.reset();
         cognition.clear();
         musicUntil=0;lastDb=-90;
         if(autoVoice)voice.stop();
         if(badge!=null){badge.clearAnimation();shownFrame="";}
         gestures.clear();
+        if(mascot!=null)mascot.track.clear();
         recentScenes.clearAudio();
         awareness.reset();
         awareness.sensor("再生音", false, "停止");
@@ -822,6 +877,7 @@ public final class MuseOverlay extends Service {
         awareness.sound(at,cue.label(),cue.busy(),cue.salient());
         if(!cue.label().isEmpty() && store.flag("audioContext"))recentScenes.cue(app,at, "音響推定 "+cue.label().strip());
         if(cue.salient()){
+            gesture("tense",true,.55f);
             tenseUntil=at+4000;
             salientAudio=store.flag("audioContext");
             schedule(app);
@@ -857,9 +913,11 @@ public final class MuseOverlay extends Service {
     }
 
     private void resetScene() {
+        rounds.reset();
         cognition.clear();
         musicUntil=0;lastDb=-90;
         gestures.clear();
+        if(mascot!=null)mascot.track.clear();
         if(badge!=null){
             badge.clearAnimation();
             shownFrame="";
@@ -870,6 +928,7 @@ public final class MuseOverlay extends Service {
         soundAt=-100000; tenseUntil=0; salientAudio=false;
         attentionSignals.clear();
         lastScreenSample = 0;
+        atHome=false;
         activityMode = "";
         activityAt = 0;
     }
@@ -888,6 +947,11 @@ public final class MuseOverlay extends Service {
             resetScene();
             cancelObservation();
             packageHint = pkg;
+            var launcher=getPackageManager().resolveActivity(
+                    new android.content.Intent(android.content.Intent.ACTION_MAIN)
+                            .addCategory(android.content.Intent.CATEGORY_HOME),
+                    android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            atHome=launcher!=null && launcher.activityInfo!=null && pkg.equals(launcher.activityInfo.packageName);
         }
         long now = SystemClock.elapsedRealtime();
         if (firstChangeAt == 0) firstChangeAt = now;
@@ -921,7 +985,7 @@ public final class MuseOverlay extends Service {
         if (active == this) state("待機中");
     }
     private boolean speechReady(long now) {
-        long gap = 60000L * Math.max(1, store.number("interval", 5));
+        long gap = 60000L * Math.max(1, store.number("interval", 2));
         long previousWallTime = store.prefs.getLong("spokeAt", 0);
         long wallElapsed = System.currentTimeMillis() - previousWallTime;
         long cooldown = lastSpoken != 0 ? gap - (now - lastSpoken)
@@ -992,11 +1056,28 @@ public final class MuseOverlay extends Service {
             state("観察待機中");
         });
     }
+    private long lastHomePlay;
+    private boolean atHome;
     private void rememberFrame(ScreenAccess.Frame frame) {
         bindEvidence(frame.app());
         cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
+        if(atHome && store.number("lifeFrequency",45)>0){
+            long now=SystemClock.elapsedRealtime();
+            if(now-lastHomePlay>45000 && !conserveObservationPower() && life.action()==LifeEngine.Action.IDLE){
+                lastHomePlay=now;
+                gesture("stretch",true,.9f);
+                adjustRestPosition(now);
+            }
+        }
+        var round=rounds.accept(frame.app(),ViewingSession.clean(store.text("workTitle","")),
+                viewingStatus(),frame.text(),frame.capturedAt());
+        if(round!=null){
+            mood.event(round.event());
+            gesture(round.event(),false,round.weight());
+            return;
+        }
         if(signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.OUTCOME)){
             gesture("interesting",true,1);
             return;
@@ -1071,7 +1152,7 @@ public final class MuseOverlay extends Service {
         callBudget.limit(store.number("observeCallsPerHour", 40));
         var situation = awareness.snapshot(gateAt);
         var gate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
-                pastShared, store.number("frequency", 45));
+                pastShared, store.number("frequency", 68));
         String refs = relatedRows.stream().map(row -> "#" + row.optLong("id"))
                 .collect(java.util.stream.Collectors.joining(", "));
         if (!gate.consult()) {
@@ -1193,7 +1274,7 @@ public final class MuseOverlay extends Service {
                                         decision.emotion(), decision.memoryCandidate(), answeredAt - frame.capturedAt(),
                                         speechReady(nowElapsed), lastSilentReaction == 0 ? -1 : nowElapsed - lastSilentReaction,
                                         lastSilentEmotion, java.util.List.copyOf(recentSuggestions)),
-                                new CompanionPolicy.Settings(store.number("frequency", 45), store.number("feedbackBias", 0),
+                                new CompanionPolicy.Settings(store.number("frequency", 68), store.number("feedbackBias", 0),
                                         mood.energy(), store.flag("preferSilent"), store.flag("screenCandidates"),store.number("gestureRate",75)));
                         boolean say = verdict.speaks();
                         int threshold = verdict.threshold();
@@ -1294,6 +1375,7 @@ public final class MuseOverlay extends Service {
     }
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public void onDestroy() {
+        destroyed=true;
         if (active == this) active = null;
         cancelObservation();
         main.removeCallbacksAndMessages(null);

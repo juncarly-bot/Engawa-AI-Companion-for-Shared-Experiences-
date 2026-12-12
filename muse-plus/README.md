@@ -145,3 +145,14 @@ OSS 基盤比較・採用した移植部分・第三者ライセンスの詳細�
 3. 再生音分類を使う場合だけ、設定の「共同体験」で YAMNet を取得して有効にする。初回約4.1 MB、分類時はオフラインで動作する。文字起こしには別途 SenseVoice が必要。ゲーム・動画の定期取得は任意。
 4. 画面参照、観察、許可アプリを設定し、Android の再生音取得許可を与える。録音禁止アプリでは利用できない。外部への送信を避ける場合はモデル取得後に完全オフラインを有効にし、再生音の文脈共有をオフにする。音への視線反応には API キーは不要。
 5. [評価と限界](AUDIO_EVALUATION.md)、[行動調停](CO_VIEWING_SYSTEM.md)、[開発状況](PROGRESS.md) を確認。LiteRT-LM は比較試験のみ。通常のローカル推論は既存の llama.cpp を使う。
+
+### 個人用キャラクターを組み込む場合
+
+muse-plus から、提供された ZIP と未作成の作業用ディレクトリを指定する。素材と生成した個人用 APK を公開しない。通常のビルドでは既存 PNG インポートと代替表示を利用できる。
+
+```sh
+python3 tools/stage-mascot.py "$HOME/engawa-webp512.zip" "$HOME/engawa-private"
+./gradlew -PengawaPrivateAssets="$HOME/engawa-private" :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+重ねて表示する権限を許可し、常駐を開始する。PNG 設定済みなら「キャラクター素材」で「取り込んだ PNG より内蔵 WebP を優先」を有効にする。会話パネルを閉じて「デバッグ情報」から動作を選択。観察は対象アプリを許可した場合のみ。連敗後の反応を試す場合はゲームモードで作品名を指定する。端末のホームを対象に含める場合も画面情報の共有範囲を先に確認する。画面端での位置調整は任意。

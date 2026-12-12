@@ -92,3 +92,16 @@ tfliteArtifacts.each { name, sha ->
         throw new GradleException("Missing verified " + fileName)
     dependencies.add('implementation',files(dest))
 }
+
+// Optional private artwork, staged outside the checkout with tools/stage-mascot.py.
+if (providers.gradleProperty("engawaPrivateAssets").isPresent()) {
+    def privateRoot = file(providers.gradleProperty("engawaPrivateAssets").get())
+    if (!new File(privateRoot, "engawa/manifest-light.json").isFile())
+        throw new GradleException("Missing staged Engawa artwork")
+    android.sourceSets.debug.assets.srcDir(privateRoot)
+}
+if (providers.gradleProperty("engawaPrivateAssets").isPresent()) {
+    android.testOptions.unitTests.all {
+        systemProperty "mascot.root", file(providers.gradleProperty("engawaPrivateAssets").get()).absolutePath
+    }
+}

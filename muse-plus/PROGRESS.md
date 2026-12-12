@@ -257,3 +257,10 @@
 - [x] [GitHub Actions 48965017566](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) 成功。Android 15 x86_64 は21件中20件成功、失敗0、スキップ1（pinnedQwenRunsTextAndImageOffline、専用プロファイルなし）。周期字幕2件の順序と追加判断なし、ML Kit 合成多言語画面の数字・座標、YAMNet 実モデルの Speech ピーク、SenseVoice 実モデルの日本語単語、身体変換中の View の位置・寸法、口・まばたき合成、吹き出し開閉、記憶 v1 移行等。多言語の文字誤り率と実動画での反応品質は未測定。
 - [x] [Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) を取得し、展開後 APK の署名 v2 を確認。SHA-256 a59896081216069ae52b2737ffdec0ac6342f47fa1ead6157858f461dfa789cf。端末内の既存ビルドと署名が異なる場合は直接更新できないため、アンインストールの前に記憶をエクスポートし設定を控える。
 - [x] PR #1 1bc07a7 は独立した作業領域で統合確認。通常の merge-tree は追加ファイルの移転先が競合。リポジトリ直下で git -c merge.directoryRenames=true merge-tree --write-tree 301c1c4 1bc07a7 を実行し、生成したツリー b8abe16971f29aadfe181e4924c44a8bf7f033cb を git archive で一時展開。engawa/ でオフラインビルド、JVM 101件成功、lint エラー0・警告20、両 APK 生成。PR #1 統合ツリーのエミュレーター試験は未実施。実際の開発ブランチのディレクトリは muse-plus/ のまま。
+
+### 2026-12-12 · feature/webp-mascot
+
+- [x] 認知統合版 05e8a1a から分岐。提供された Compose の時間制御・視線・足元基準変形を既存の MuseOverlay に移植。私用 WebP 版は README の外部ステージ手順でビルド。素材の公開配布なし。
+- [x] 既存 BodyMotion、Mood、生活 FSM、共同鑑賞判定を接続。デバッグで16動作を試せる。新しい感情5種、明確なゲーム結果と連敗の強調、ホーム画面での伸び、活動別の感想方針、音声と吹き出しの間隔分離。既存の観察同意と音声停止を維持。
+- [ ] 実機でゲーム、読書、音楽、動画、ホームを順に試し、台詞中の抑制、全身差分の位置、操作と字幕の重なり、発熱、消費電力を記録。人物別の印象は既存の作品記憶と観察プロンプトに依存し、人物ごとの永続的な変化の追跡は未実装。音楽は音響候補や音量変化への反応で厳密な拍同期は未検証。
+- [x] 私用構成で JVM 104件成功（失敗・スキップ0）、lint エラー0・警告20、debug APK と試験 APK ビルド、v2 署名検証、WebP 103点の入力ファイルとの一致を確認。Android 15 の端末試験は別記。

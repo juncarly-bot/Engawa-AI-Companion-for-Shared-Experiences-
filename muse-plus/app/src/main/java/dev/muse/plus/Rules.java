@@ -90,6 +90,7 @@ final class Rules {
             case "surprise" -> "surprise";
             case "sad" -> "sad";
             case "curious" -> "interesting";
+            case "angry","scared","moved","shy","frustrated" -> emotion;
             default -> "";
         };
     }

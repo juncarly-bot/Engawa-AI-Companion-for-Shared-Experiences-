@@ -114,9 +114,10 @@ final class CompanionPolicy {
     /** Maximum utterances per ten minutes for each shared activity. */
     static int utteranceCap(String activity) {
         return switch (activity) {
-            case "動画", "音楽" -> 2;
-            case "勉強", "読書" -> 2;
-            case "ゲーム" -> 3;
+            case "音楽" -> 2;
+            case "動画", "読書" -> 5;
+            case "勉強" -> 2;
+            case "ゲーム" -> 5;
             default -> 4;
         };
     }
