@@ -303,7 +303,13 @@ final class NarrativeMemory {
         if (!note.foreshadow().isEmpty() && g.event("foreshadow", note.foreshadow(), note.people(), 60, Math.min(score, 70), "", pos, wall, scene == null ? 0 : scene.id, "") != null) stored++;
         boolean resolvedOne = false;
         if (!note.resolved().isEmpty()) for (StoryGraph.Event open : g.open(pos))
-            if (Rules.relevance(note.resolved(), open.text) >= 2) { g.resolveQuestion(open.id); resolvedOne = true; break; }
+            // A question counts as answered only after it stayed open for five minutes of the story;
+            // models often ask and "resolve" the same thing on consecutive observations.
+            if (Rules.relevance(note.resolved(), open.text) >= 2) {
+                g.resolveQuestion(open.id);
+                resolvedOne = open.pos <= pos - StoryGraph.SCENE_MS || StoryGraph.episode(open.pos) < StoryGraph.episode(pos);
+                break;
+            }
         if (spoken != null && !spoken.isBlank()) {
             var opinion = g.event("opinion", spoken, note.people(), 45, 100, emotion, pos, wall, scene == null ? 0 : scene.id, "engawa");
             if (opinion != null) { Bond.Experience x = bond.experience(g.key); if (x != null) x.engawaOpinions++; }

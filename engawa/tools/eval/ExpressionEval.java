@@ -146,6 +146,7 @@ public final class ExpressionEval {
             boolean ruled = story != null && modelNote.empty();
             StoryNote note = ruled ? RuleStory.extract(st.screen()) : modelNote;
             String remark = lively ? Commentary.trim(Commentary.tame(d.text(), recent, CharacterProfile.ITAKO.voiceStyle())) : d.text();
+            if (lively) remark = Commentary.dropInventedPast(remark, st.screen() + " " + (story == null ? "" : story.text()));
             String rejected = lively ? Commentary.reject(remark, st.screen() + " " + (story == null ? "" : story.text()), recent) : "";
             var now = engine.snapshot(clock + Math.min(ms, 2000));
             engine.consumed(clock);
