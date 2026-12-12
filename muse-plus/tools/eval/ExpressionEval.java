@@ -185,7 +185,8 @@ public final class ExpressionEval {
     // ------------------------------------------------------------------ model client
 
     static int errors;
-    static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
+    static final HttpClient HTTP = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+            .followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(20)).build();
 
     static JSONObject call(String url, String model, String system, String user, int maxTokens, String screen) throws Exception {
         if ("scripted".equals(env("LLM", "")) || url.isBlank()) return scripted(screen);
@@ -194,7 +195,7 @@ public final class ExpressionEval {
                         .put(new JSONObject().put("role", "user").put("content", user)));
         if ("1".equals(env("THINK_OFF", ""))) body.put("chat_template_kwargs", new JSONObject().put("enable_thinking", false));
         var request = HttpRequest.newBuilder(URI.create(url.replaceAll("/+$", "") + "/chat/completions")).timeout(Duration.ofSeconds(240))
-                .header("Content-Type", "application/json");
+                .header("Content-Type", "application/json").header("Accept", "application/json");
         String key = env("LLM_KEY", "");
         if (!key.isEmpty()) request.header("Authorization", "Bearer " + key);
         for (int attempt = 0; ; attempt++) {
@@ -208,7 +209,8 @@ public final class ExpressionEval {
             JSONObject o;
             try { o = new JSONObject(response.body().strip()); }
             catch (Exception notJson) {
-                if (errors++ < 3) System.err.println("model body: " + clip(response.body(), 300));
+                if (errors++ < 3) System.err.println("model body (" + response.statusCode() + " " + response.uri() + " "
+                        + response.headers().firstValue("content-type").orElse("") + "): " + clip(response.body(), 300));
                 return new JSONObject().put("content", "").put("error", "not json");
             }
             JSONObject usage = o.optJSONObject("usage");

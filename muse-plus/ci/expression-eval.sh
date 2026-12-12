@@ -18,6 +18,10 @@ javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java -d "$c
 if [[ "$model" == github ]]; then
   export LLM_URL=https://models.github.ai/inference LLM_MODEL="${GITHUB_MODEL:-openai/gpt-4.1-mini}" LLM_KEY="$GITHUB_TOKEN"
   export LABEL="github-${LLM_MODEL//\//-}"
+  curl -sS -o "$work/probe.json" -w 'probe HTTP %{http_code} %{content_type}\n' -X POST "$LLM_URL/chat/completions" \
+    -H "Authorization: Bearer $LLM_KEY" -H 'Content-Type: application/json' -H 'Accept: application/json' \
+    -d "{\"model\":\"$LLM_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"OK と返して\"}],\"max_tokens\":5}" || true
+  head -c 300 "$work/probe.json"; echo
 else
   src="$work/llama"
   curl -fsSL --retry 3 -o "$work/llama.tgz" https://codeload.github.com/ggml-org/llama.cpp/tar.gz/62e9a6c5690a52758c4c0e0ae2512b3f5ddb6d1c
