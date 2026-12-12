@@ -206,3 +206,15 @@
 - [ ] 実ゲーム・字幕なし動画・端末内日本語認識の外部入力対応・権限解除の実機試験・実API料金・電池・温度・主観的な自然さは未確認。次回は許可したテストプレーヤーでマイク由来の混入がないことを検証し、非対応端末向けの独立したASRを比較する。
 - [ ] 話者分離、音高や笑い声・音楽の分類、専用の吐息や笑い声の生成、作品単位の長期追跡は未実装。言葉のない映像から内容を断定しない。
 - [x] [Actions 48936613728](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728/artifacts/16600761713)。Android 15 エミュレーターの既存回帰試験14件成功、0件失敗、1件スキップ。画面 fixture と周期字幕も成功。実際の再生音キャプチャと ASR はこの試験に含まれない。
+
+## 共同鑑賞と直接 PCM 認識（5b4ee16）
+
+開始時に main 90fff54、feature/character-life 9b5467c、feature/shared-audio 23a88bc、名称変更 PR #1 の 1bc07a7 を確認。作業先は feature/shared-audio のみ。
+
+- [x] PlaybackWords の Android 音声認識サービス依存を削除。検証済みの sherpa-onnx AAR と別途取得する SenseVoice Small int8 を使用。録音ファイルの保存・生音のクラウド送信なし。UID 制限を維持。
+- [x] 文字のない Speech 推定を棄却。固定4秒から休止優先・最大8秒へ変更。手動作品名と関連性を組み合わせて過去の感想を検索。画面・会話・音響イベントを相対時刻で観察 AI に渡す。
+- [x] 発声待ち、鮮度、集中と気分、再生音再開時の中断。Android TTS の間と抑揚、任意の端末内 VOICEVOX 接続、口パク、吹き出しの文字サイズ・配色・表示時間。
+- [x] ローカル Gradle 単体61件成功、lint 0エラー19警告、debug APK と試験 APK を生成。署名 v2、arm64-v8a と x86_64、ラベル Engawa。別の作業ツリーで git -c merge.directoryRenames=true merge --no-commit --no-ff 1bc07a7 を使い、後続の変更も engawa/ に反映して61件、lint と assembleDebug に成功。PR と main は未変更。
+- [x] tools/audio/evaluate.py によるホスト音声比較。結果、失敗例、実機評価手順は AUDIO_EVALUATION.md。初回 Actions の UTP 側 Kotlin クラス欠落を修正。オンラインビルドでの全体除外を廃止し、オフライン時のみアプリの依存解決に限定。
+- [ ] 実ゲーム・実動画、話者分離、作品タイトル自動識別、長編の意味理解評価、実機上での VOICEVOX 発声と割り込み、RAM・電池・発熱と API 使用量を検証。端末内認識の遅延による区間欠落と誤認を測定し、無音反応と発話のバランスを調整する。
+- [x] 修正版 5b4ee16 [Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027/artifacts/16604144623) を生成。Android 15 で16成功・0失敗・1スキップ。XML で JNI 読込と実モデルによる日本語 PCM 認識を確認。実機のライブ再生音は未検証。
