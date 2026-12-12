@@ -37,7 +37,7 @@ jobs:
           - {model: '0.8B', configs: 'short'}
     defaults:
       run:
-        working-directory: muse-plus
+        working-directory: engawa
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -62,5 +62,5 @@ jobs:
         if: always()
         with:
           name: Engawa-eval-${{ matrix.model }}-${{ matrix.configs }}
-          path: muse-plus/build/eval/
+          path: engawa/build/eval/
           if-no-files-found: ignore

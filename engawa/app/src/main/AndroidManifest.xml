@@ -16,7 +16,7 @@
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /></intent>
     </queries>
     <application android:label="Engawa" android:allowBackup="false"
-        android:icon="@drawable/muse_icon" android:dataExtractionRules="@xml/no_backup"
+        android:icon="@drawable/engawa_icon" android:dataExtractionRules="@xml/no_backup"
         android:networkSecurityConfig="@xml/network_security" android:theme="@style/MuseTheme">
         <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" tools:node="remove" />
         <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />

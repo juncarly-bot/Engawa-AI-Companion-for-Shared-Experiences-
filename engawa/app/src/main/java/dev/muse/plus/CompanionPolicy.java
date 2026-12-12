@@ -151,7 +151,7 @@ final class CompanionPolicy {
         return switch (activity) {
             case "勉強", "読書" -> 10;
             case "動画", "音楽" -> 8;
-            case "ゲーム" -> 5;
+            case "ゲーム" -> 3;
             default -> 0;
         };
     }
@@ -160,9 +160,9 @@ final class CompanionPolicy {
     static int utteranceCap(String activity) {
         return switch (activity) {
             case "音楽" -> 2;
-            case "動画", "読書" -> 5;
+            case "動画", "読書" -> 2;
             case "勉強" -> 2;
-            case "ゲーム" -> 5;
+            case "ゲーム" -> 3;
             default -> 4;
         };
     }

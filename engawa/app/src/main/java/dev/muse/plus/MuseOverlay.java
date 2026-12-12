@@ -649,7 +649,7 @@ public final class MuseOverlay extends Service {
     /**
      * Raw-coordinate drag arbitration adapted from WhalePet PetService.java
      * (0d05fc1f7d5baec380a9c4cf619ce5be4cf03c93, MIT, copyright 2026 zhang).
-     * Uses the native Muse badge, saves its anchor, and calls only local character actions.
+     * Uses the native companion badge, saves its anchor, and calls only local character actions.
      */
     private void attachCharacterGestures(TextView character) {
         var gestures = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
@@ -1027,7 +1027,7 @@ public final class MuseOverlay extends Service {
     private boolean lively() { return !"calm".equals(store.text("talkStyle", "lively")); }
     private long lastVoiced;
     private boolean voiceReady(long now) {
-        return lastVoiced == 0 || now - lastVoiced >= 1000L * Math.max(20, store.number("voiceGapSeconds", Math.min(600,store.number("voiceInterval",0)*60)>0?Math.min(600,store.number("voiceInterval",0)*60):90));
+        return lastVoiced == 0 || now - lastVoiced >= 1000L * Math.max(20,store.number("voiceGapSeconds",90));
     }
     private boolean speechReady(long now) {
         long gap = lively() ? 1000L * Math.max(15, store.number("bubbleGapSeconds", 35))
