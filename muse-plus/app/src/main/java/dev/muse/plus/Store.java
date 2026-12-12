@@ -96,7 +96,14 @@ final class Store extends SQLiteOpenHelper {
         ArrayList<JSONObject> matches = new ArrayList<>(rows("memory", 500));
         java.util.Map<Long, Integer> scores = new java.util.HashMap<>();
         matches.removeIf(row -> {
-            int relevance = Rules.relevance(query, row.optString("body"));
+            String body=row.optString("body");
+            boolean shared=body.startsWith("共同体験（AI の推測）");
+            if(shared && !ViewingSession.matches(text("workTitle",""),body))return true;
+            int relevance = Rules.relevance(query, body);
+            if(shared){
+                String detail=query.replaceFirst("^[a-zA-Z0-9_.]+\\s*","");
+                if(Rules.relevance(detail,body.substring(body.indexOf('\n')+1))==0)return true;
+            }
             int bonus = Rules.sharedAppBonus(query, row.optString("body"));
             scores.put(row.optLong("id"), 3 * relevance + row.optInt("weight") + bonus);
             return relevance == 0 && bonus == 0 && !row.optString("kind").equals("open");

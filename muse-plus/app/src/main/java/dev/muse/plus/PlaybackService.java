@@ -93,8 +93,8 @@ public final class PlaybackService extends Service {
                     MuseOverlay.active.sound(app,at,cue);
                     if(sample!=null && at>=nextWords && Store.get(this).flag("playbackWords")
                             && !getSystemService(PowerManager.class).isPowerSaveMode()){
-                        nextWords=at+12000;
-                        words=new PlaybackWords();
+                        nextWords=at+3900;
+                        if(words==null)words=new PlaybackWords();
                         words.start(this,sample,text->{
                             if(token==generation && allowed())MuseOverlay.active.words(app,at,text);
                         });

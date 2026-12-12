@@ -186,6 +186,7 @@ public final class MainActivity extends Activity {
         field("名前", "name", CharacterProfile.ITAKO.name());
         field("人格・口調・一人称・関心・学習方針・カスタム指示", "persona",
                 CharacterProfile.ITAKO.personality());
+        toggle("VOICEVOX:東北イタコ（別途起動した端末内 127.0.0.1:50021 に読み上げ文を渡す）","itakoVoice");
         toggle("自発的な発言を読み上げる", "speakProactive");
         toggle("端末内音声認識が使えない場合に外部音声サービスを許可", "speechCloud");
         toggle("OCR を中国語に切り替える（既定は日本語）", "ocrChinese");
@@ -223,7 +224,16 @@ public final class MainActivity extends Activity {
                 new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"});
         toggle("ゲーム・動画の画面文字と変化を定期取得", "sampleViewing");
         toggle("ゲーム・動画中は無言の反応を優先", "preferSilent");
-        toggle("再生音の日本語認識（対応端末のみ・実験）", "playbackWords");
+        button(SoundModel.ready(this)?"SenseVoice 導入済み":"音声モデルを取得（約240 MB）",()->{
+            if(SoundModel.ready(this)){toast("検証済みのモデルを利用できます");return;}
+            if(store.flag("offline")){toast("取得時のみ完全オフラインを解除してください");return;}
+            new AlertDialog.Builder(this).setTitle("SenseVoice Small / FunASR")
+                    .setMessage("Hugging Face から端末へ取得します。個人・非商用向け。モデル規約をご確認ください。")
+                    .setNeutralButton("規約",(d,w)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE"))))
+                    .setPositiveButton("同意して取得",(d,w)->SoundModel.install(getApplicationContext()))
+                    .setNegativeButton("キャンセル",null).show();
+        });
+        toggle("再生音の日本語認識・音響分類（SenseVoice）", "playbackWords");
         toggle("音響特徴・認識文を観察AIと記憶候補に利用（クラウド許可時は送信）", "audioContext");
         button("再生音の分析を開始", this::startPlayback);
         button("再生音の分析を終了", () -> stopService(new Intent(this,PlaybackService.class)));
@@ -240,7 +250,10 @@ public final class MainActivity extends Activity {
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
-        slider("吹き出しの表示時間（秒）", "bubbleSeconds", 5, 60, 20);
+        field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
+        slider("吹き出しの文字サイズ","bubbleText",12,22,14);
+        toggle("吹き出しを淡い紫にする","lightBubble");
+        slider("吹き出しの最大表示時間（秒）", "bubbleSeconds", 5, 60, 20);
         slider("好奇心", "curiosity", 0, 100, 50);
         slider("雑談の頻度", "smallTalk", 0, 100, 35);
         slider("学習支援", "learning", 0, 100, 60);
@@ -447,11 +460,10 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("再生音を分析するアプリ（録音保存なし）")
                 .setItems(choices,(dialog,index)->{
                     playbackApp=choices[index];
-                    if(store.flag("playbackWords")){
-                        new AlertDialog.Builder(this).setTitle("端末内認識の注意")
-                                .setMessage("認識サービスが外部音声入力に非対応の場合、マイクを使う可能性があります。対応を確認できない場合はキャンセルし、日本語認識をオフにしてください。")
-                                .setPositiveButton("同意して続行",(d,w)->grantPlayback()).setNegativeButton("キャンセル",null).show();
-                    }else grantPlayback();
+                    if(store.flag("playbackWords") && !SoundModel.ready(this)){
+                        toast("音声モデルを取得するか日本語認識をオフにしてください");return;
+                    }
+                    grantPlayback();
                 }).show();
     }
     private void grantPlayback(){

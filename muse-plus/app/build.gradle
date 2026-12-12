@@ -41,3 +41,30 @@ dependencies {
     androidTestImplementation "androidx.test:runner:1.6.2"
     androidTestImplementation "androidx.test.ext:junit:1.2.1"
 }
+
+// Release binary is cached outside build/ so a clean build never deletes a resolved dependency.
+def sherpa = new File(gradle.gradleUserHomeDir, "engawa/sherpa-onnx-1.12.14.aar")
+def verifySherpa = { file ->
+    def digest = java.security.MessageDigest.getInstance("SHA-256")
+    file.eachByte(65536) { buf, size -> digest.update(buf, 0, size) }
+    digest.digest().encodeHex().toString() == '5a629a899888cb2760e245d9d5340858b15591aee7fa13644cf57199ff2829b9'
+}
+if (!sherpa.isFile() || !verifySherpa(sherpa)) {
+    if (gradle.startParameter.offline) throw new GradleException("Missing verified sherpa-onnx AAR")
+    sherpa.parentFile.mkdirs()
+    def part = File.createTempFile('sherpa', '.tmp', sherpa.parentFile)
+    try {
+        exec { commandLine 'curl', '--proto', '=https', '--retry', '3', '-fsSL', '-o', part, 'https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.14/sherpa-onnx-1.12.14.aar' }
+        if (!verifySherpa(part)) throw new GradleException("sherpa-onnx checksum mismatch")
+        java.nio.file.Files.move(part.toPath(), sherpa.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    } finally { part.delete() }
+}
+dependencies {
+    implementation files(sherpa)
+    implementation('org.jetbrains.kotlin:kotlin-stdlib:2.0.21') { transitive = false }
+}
+// Kotlin 2 includes the old JDK7/8 extension classes.
+configurations.configureEach {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}

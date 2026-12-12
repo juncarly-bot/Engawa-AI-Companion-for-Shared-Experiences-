@@ -69,6 +69,7 @@ else
   # Android can discard an enabled-service entry for a package that is not installed yet.
   # The isolated instrumentation run enables it after Gradle installs Muse+.
   gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.rebindFixtureService=true)
+  source ci/pcm-fixture.sh
 fi
 result=0
 ./gradlew "${gradle_args[@]}" || result=$?

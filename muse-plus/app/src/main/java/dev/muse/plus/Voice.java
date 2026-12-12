@@ -17,10 +17,13 @@ final class Voice implements SpeechOutput {
     private boolean ready;
     private boolean closed;
     private java.util.function.Consumer<Boolean> speaking = ignored -> {};
+    private final ItakoVoice itako=new ItakoVoice();
     private String currentId;
     private long rangeAt;
     private int rangeEnd;
     String mouth(long now){
+        String wave=itako.mouth();
+        if(wave!=null)return wave;
         if(now-rangeAt<300)return (rangeEnd&1)==0?"talk_large":"talk_small";
         return (now/250)%2==0?"talk_small":"talk_large";
     }
@@ -30,6 +33,15 @@ final class Voice implements SpeechOutput {
 
     @Override public boolean speak(String text, boolean offline, Runnable finished) {
         if (closed) return false;
+        var settings=Store.get(context);
+        if(settings.flag("itakoVoice")){
+            stop();
+            String face=MuseOverlay.active==null?"":MuseOverlay.active.moodState().expression();
+            itako.speak(text.substring(0,Math.min(1000,text.length())),Prosody.of(text,face),
+                    settings.number("voiceVolume",100)/100f,speaking,finished,
+                    ()->android.widget.Toast.makeText(context,"端末内の VOICEVOX:東北イタコ に接続できません",android.widget.Toast.LENGTH_SHORT).show());
+            return true;
+        }
         Utterance request = new Utterance(text, offline, finished);
         if (ready) return play(request);
         pending = request;
@@ -72,7 +84,7 @@ final class Voice implements SpeechOutput {
                 main.post(()->{if(id.equals(currentId)){rangeAt=android.os.SystemClock.elapsedRealtime();rangeEnd=end;}});
             }
             @Override public void onStart(String id) {
-                main.post(() -> { if (id.equals(currentId) && !closed) speaking.accept(true); });
+                main.post(() -> { if ((id.equals(currentId) || id.equals(currentId+"-lead")) && !closed) speaking.accept(true); });
             }
             private void end(String id) {
                 main.post(() -> {
@@ -90,25 +102,26 @@ final class Voice implements SpeechOutput {
         Store settings = Store.get(context);
         float energy = MuseOverlay.active == null ? .5f : MuseOverlay.active.moodState().energy();
         float tone = (energy - .5f) * settings.number("expressionStrength", 60) / 100f;
-        if(MuseOverlay.active!=null){
-            tone+=switch(MuseOverlay.active.moodState().expression()){
-                case "laugh","happy","surprise" -> .25f;
-                case "sad","sleepy","worry" -> -.25f;
-                default -> 0;
-            };
-        }
-        if (text.startsWith("ふふ") || text.startsWith("ちゅわ")) tone+=.12f;
-        if (text.startsWith("ほっ")) tone-=.12f;
-        engine.setSpeechRate(1 + tone * .30f);
-        engine.setPitch(1 + tone * .20f);
+        var style=Prosody.of(text,MuseOverlay.active==null?"":MuseOverlay.active.moodState().expression());
+        engine.setSpeechRate(style.speed() + tone * .22f);
+        engine.setPitch(style.pitch() + tone * .16f);
         android.os.Bundle options = new android.os.Bundle();
-        options.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, settings.number("voiceVolume", 100) / 100f);
-        boolean accepted = engine.speak(text, TextToSpeech.QUEUE_FLUSH, options, utteranceId) == TextToSpeech.SUCCESS;
+        options.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, style.volume()*settings.number("voiceVolume", 100) / 100f);
+        int punctuation=text.indexOf('、');
+        boolean split=punctuation>0 && punctuation<=6 && punctuation+1<text.length();
+        boolean accepted;
+        if(split){
+            accepted=engine.speak(text.substring(0,punctuation+1),TextToSpeech.QUEUE_FLUSH,options,utteranceId+"-lead")==TextToSpeech.SUCCESS
+                    && engine.playSilentUtterance(style.pauseMs(),TextToSpeech.QUEUE_ADD,utteranceId+"-pause")==TextToSpeech.SUCCESS
+                    && engine.speak(text.substring(punctuation+1),TextToSpeech.QUEUE_ADD,options,utteranceId)==TextToSpeech.SUCCESS;
+            if(!accepted)engine.stop();
+        }else accepted=engine.speak(text, TextToSpeech.QUEUE_FLUSH, options, utteranceId)==TextToSpeech.SUCCESS;
         if (!accepted) currentId = null;
         return accepted;
     }
 
     @Override public void stop() {
+        itako.stop();
         pending = null;
         currentId = null;
         speaking.accept(false);

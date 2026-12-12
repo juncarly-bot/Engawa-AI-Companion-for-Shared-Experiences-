@@ -1,61 +1,56 @@
 package dev.muse.plus;
 
-import android.content.*;
-import android.os.*;
-import android.speech.*;
-import java.nio.*;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import com.k2fsa.sherpa.onnx.OfflineRecognizer;
+import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig;
+import java.io.File;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
-/** On-device recognizer only. One bounded PCM pipe per request. No network fallback. */
-final class PlaybackWords implements RecognitionListener {
-    private SpeechRecognizer engine;
-    private ParcelFileDescriptor source, sink;
-    private Consumer<String> result;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    void start(Context c, short[] clip, Consumer<String> callback) {
-        if (engine!=null || !SpeechRecognizer.isOnDeviceRecognitionAvailable(c)) return;
-        try {
-            result=callback;
-            var pipe=ParcelFileDescriptor.createPipe();
-            source=pipe[0]; sink=pipe[1];
-            engine=SpeechRecognizer.createOnDeviceSpeechRecognizer(c);
-            engine.setRecognitionListener(this);
-            engine.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                    .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"ja-JP")
-                    .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE,source)
-                    .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT,1)
-                    .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING,2)
-                    .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE,16000));
-            var writer=sink;
-            new Thread(()->{
-                try(var out=new ParcelFileDescriptor.AutoCloseOutputStream(writer)){
-                    var data=ByteBuffer.allocate(clip.length*2).order(ByteOrder.LITTLE_ENDIAN);
-                    data.asShortBuffer().put(clip);
-                    out.write(data.array());
-                } catch(Exception ignored){}
-            },"PlaybackClip").start();
-            handler.postDelayed(this::close,9000);
-        } catch(Exception e){close();}
+/** No microphone or recognition service. Decode only UID-filtered PCM supplied by PlaybackService. */
+final class PlaybackWords {
+    private static final java.util.concurrent.ExecutorService worker=Executors.newSingleThreadExecutor();
+    private static final AtomicBoolean busy=new AtomicBoolean();
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private OfflineRecognizer engine;
+    private volatile boolean closed;
+    record Result(String text,String event) {}
+
+    void start(Context context, short[] pcm, Consumer<Result> callback){
+        if(closed || !SoundModel.ready(context) || !busy.compareAndSet(false,true))return;
+        worker.execute(()->{
+            try{
+                if(closed)return;
+                if(engine==null){
+                    var config=new OfflineRecognizerConfig();
+                    var model=config.getModelConfig();
+                    File folder=SoundModel.folder(context);
+                    model.setTokens(new File(folder,"tokens.txt").getPath());
+                    model.setNumThreads(2);
+                    model.getSenseVoice().setModel(new File(folder,"model.int8.onnx").getPath());
+                    model.getSenseVoice().setLanguage("ja");
+                    engine=new OfflineRecognizer(null,config);
+                }
+                if(closed)return;
+                var stream=engine.createStream();
+                try{
+                    float[] samples=new float[pcm.length];
+                    for(int i=0;i<pcm.length;i++)samples[i]=pcm[i]/32768f;
+                    stream.acceptWaveform(samples,16000);
+                    engine.decode(stream);
+                    var out=engine.getResult(stream);
+                    var result=new Result(out.getText().strip(),SoundWindow.event(out.getEvent()));
+                    main.post(()->{if(!closed)callback.accept(result);});
+                }finally{stream.release();}
+            }catch(RuntimeException | LinkageError | OutOfMemoryError e){
+                main.post(()->{if(!closed)android.widget.Toast.makeText(context,"端末内音声認識を停止しました",android.widget.Toast.LENGTH_LONG).show();});
+                worker.execute(this::release);
+            }finally{busy.set(false);}
+        });
     }
-    void close(){
-        handler.removeCallbacksAndMessages(null);
-        result=null;
-        if(engine!=null){engine.destroy(); engine=null;}
-        try{if(source!=null)source.close();}catch(Exception ignored){}
-        try{if(sink!=null)sink.close();}catch(Exception ignored){}
-    }
-    public void onResults(Bundle b){
-        var values=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-        if(result!=null && values!=null && !values.isEmpty())result.accept(values.get(0));
-        close();
-    }
-    public void onError(int e){close();}
-    public void onReadyForSpeech(Bundle b){}
-    public void onBeginningOfSpeech(){}
-    public void onEndOfSpeech(){}
-    public void onRmsChanged(float v){}
-    public void onBufferReceived(byte[] b){}
-    public void onPartialResults(Bundle b){}
-    public void onEvent(int e,Bundle b){}
+    private void release(){if(engine!=null){engine.release();engine=null;}}
+    void close(){closed=true;worker.execute(this::release);}
 }

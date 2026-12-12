@@ -3,6 +3,18 @@ package dev.muse.plus;
 /** One second of mono PCM16. Energy and zero crossings are cues, never semantic labels. */
 final class SoundWindow {
     record Cue(String label, boolean busy, boolean salient, double db) {}
+    static String event(String tag){
+        if(tag==null)return "";
+        return switch(tag.replace("<|","").replace("|>","").toLowerCase(java.util.Locale.ROOT)){
+            case "speech" -> "会話";
+            case "laughter","laugh" -> "笑い声";
+            case "applause" -> "拍手";
+            case "bgm","music" -> "音楽";
+            case "cry" -> "泣き声";
+            case "cheer" -> "歓声";
+            default -> "";
+        };
+    }
     private double previous = -90;
     private boolean heard;
     Cue analyze(short[] pcm) {
