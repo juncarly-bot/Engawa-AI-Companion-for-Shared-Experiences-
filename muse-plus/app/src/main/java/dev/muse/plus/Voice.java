@@ -18,6 +18,12 @@ final class Voice implements SpeechOutput {
     private boolean closed;
     private java.util.function.Consumer<Boolean> speaking = ignored -> {};
     private String currentId;
+    private long rangeAt;
+    private int rangeEnd;
+    String mouth(long now){
+        if(now-rangeAt<300)return (rangeEnd&1)==0?"talk_large":"talk_small";
+        return (now/250)%2==0?"talk_small":"talk_large";
+    }
 
     void onSpeaking(java.util.function.Consumer<Boolean> listener) { speaking = listener; }
     Voice(Context context) { this.context = context.getApplicationContext(); }
@@ -62,6 +68,9 @@ final class Voice implements SpeechOutput {
         String utteranceId = UUID.randomUUID().toString();
         currentId = utteranceId;
         engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override public void onRangeStart(String id,int start,int end,int frame){
+                main.post(()->{if(id.equals(currentId)){rangeAt=android.os.SystemClock.elapsedRealtime();rangeEnd=end;}});
+            }
             @Override public void onStart(String id) {
                 main.post(() -> { if (id.equals(currentId) && !closed) speaking.accept(true); });
             }
@@ -81,6 +90,15 @@ final class Voice implements SpeechOutput {
         Store settings = Store.get(context);
         float energy = MuseOverlay.active == null ? .5f : MuseOverlay.active.moodState().energy();
         float tone = (energy - .5f) * settings.number("expressionStrength", 60) / 100f;
+        if(MuseOverlay.active!=null){
+            tone+=switch(MuseOverlay.active.moodState().expression()){
+                case "laugh","happy","surprise" -> .25f;
+                case "sad","sleepy","worry" -> -.25f;
+                default -> 0;
+            };
+        }
+        if (text.startsWith("ふふ") || text.startsWith("ちゅわ")) tone+=.12f;
+        if (text.startsWith("ほっ")) tone-=.12f;
         engine.setSpeechRate(1 + tone * .30f);
         engine.setPitch(1 + tone * .20f);
         android.os.Bundle options = new android.os.Bundle();

@@ -223,6 +223,10 @@ public final class MainActivity extends Activity {
                 new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"});
         toggle("ゲーム・動画の画面文字と変化を定期取得", "sampleViewing");
         toggle("ゲーム・動画中は無言の反応を優先", "preferSilent");
+        toggle("再生音の日本語認識（対応端末のみ・実験）", "playbackWords");
+        toggle("音響特徴・認識文を観察AIと記憶候補に利用（クラウド許可時は送信）", "audioContext");
+        button("再生音の分析を開始", this::startPlayback);
+        button("再生音の分析を終了", () -> stopService(new Intent(this,PlaybackService.class)));
         toggle("ゲーム・動画・音楽中の自発発言は吹き出しのみ", "muteViewingVoice");
         slider("気分の持続時間（分）", "moodMinutes", 5, 180, 30);
 
@@ -270,6 +274,11 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
+            if(key.equals("audioContext") || key.equals("playbackWords")){
+                Ai.cancelAll();
+                stopService(new Intent(this,PlaybackService.class));
+                refreshObservation();
+            }
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
                     || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) refreshObservation();
@@ -423,8 +432,40 @@ public final class MainActivity extends Activity {
         if (code == EXPORT) intent.putExtra(Intent.EXTRA_TITLE, "muse-memories.json");
         startActivityForResult(intent, code);
     }
+    private String playbackApp;
+    private void startPlayback(){
+        if(MuseOverlay.active==null || !store.flag("observe") || ScreenAccess.active==null){
+            toast("常駐・画面参照・観察を有効にしてください");return;
+        }
+        if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},71);return;
+        }
+        String allow=store.text("allow","");
+        String[] choices=java.util.Arrays.stream(allow.split("[,\\s]+"))
+                .filter(pkg->Rules.permittedPackage(pkg,allow,store.text("deny",""))).distinct().toArray(String[]::new);
+        if(choices.length==0){toast("観察対象アプリを登録してください");return;}
+        new AlertDialog.Builder(this).setTitle("再生音を分析するアプリ（録音保存なし）")
+                .setItems(choices,(dialog,index)->{
+                    playbackApp=choices[index];
+                    if(store.flag("playbackWords")){
+                        new AlertDialog.Builder(this).setTitle("端末内認識の注意")
+                                .setMessage("認識サービスが外部音声入力に非対応の場合、マイクを使う可能性があります。対応を確認できない場合はキャンセルし、日本語認識をオフにしてください。")
+                                .setPositiveButton("同意して続行",(d,w)->grantPlayback()).setNegativeButton("キャンセル",null).show();
+                    }else grantPlayback();
+                }).show();
+    }
+    private void grantPlayback(){
+                    startActivityForResult(getSystemService(android.media.projection.MediaProjectionManager.class)
+                            .createScreenCaptureIntent(),72);
+    }
+
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if(request==72){
+            if(result==RESULT_OK && data!=null && playbackApp!=null)
+                startForegroundService(new Intent(this,PlaybackService.class).putExtra("app",playbackApp).putExtra("grant",data));
+            playbackApp=null;return;
+        }
         if (result != RESULT_OK || data == null || data.getData() == null) return;
         try {
             if (request == IMPORT_CHARACTER) {
@@ -718,6 +759,7 @@ public final class MainActivity extends Activity {
         toast("常駐・観察・操作を停止しました");
     }
     private void startSpeech() {
+        if(MuseOverlay.active!=null)MuseOverlay.active.userSpeaking();
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
             return;
@@ -763,6 +805,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {
         super.onRequestPermissionsResult(request, names, results);
+        if(request==71 && results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED) startPlayback();
         if (request == MIC && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startSpeech();
     }
     private void button(String title, Runnable action) { root.addView(Ui.button(this, title, action)); }

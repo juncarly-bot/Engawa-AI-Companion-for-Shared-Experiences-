@@ -111,6 +111,7 @@ final class ChatPanel {
         if (message.isEmpty()) return;
         if (message.length() > 4000) { status.setText("メッセージは4000文字までです"); return; }
         stop();
+        if(MuseOverlay.active!=null)MuseOverlay.active.userSpeaking();
         int attempt = generation;
         if (!screen.isChecked()) { request(message, null, attempt); return; }
         ScreenAccess access = ScreenAccess.active;
@@ -154,6 +155,7 @@ final class ChatPanel {
                     rememberForSession(name(), answer);
                     status.setText(label());
                     if (remember) {
+                        if(view.getContext() instanceof MuseOverlay overlay)overlay.sharedComment(message);
                         store.add("chat", message, "user", 2);
                         store.add("chat", frame == null ? answer : "画面を参照した回答（本文は保存しません）", "assistant", 2);
                     }

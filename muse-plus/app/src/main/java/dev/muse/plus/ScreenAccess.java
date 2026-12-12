@@ -48,6 +48,10 @@ public final class ScreenAccess extends AccessibilityService {
     }
 
     boolean gestureAllowed() { return target() != null; }
+    boolean playbackSafe(String app) {
+        Target current=target();
+        return current!=null && current.app().equals(app) && treeText(current.id())!=null;
+    }
     boolean stillOn(String app) {
         Target current = target();
         return current != null && current.app().equals(app);
