@@ -13,17 +13,33 @@ import java.util.function.Consumer;
 /** No microphone or recognition service. Decode only UID-filtered PCM supplied by PlaybackService. */
 final class PlaybackWords {
     private static final java.util.concurrent.ExecutorService worker=Executors.newSingleThreadExecutor();
-    private static final AtomicBoolean busy=new AtomicBoolean();
+    private final AtomicBoolean busy=new AtomicBoolean();
     private final Handler main=new Handler(Looper.getMainLooper());
     private OfflineRecognizer engine;
     private volatile boolean closed;
     record Result(String text,String event) {}
 
-    void start(Context context, short[] pcm, Consumer<Result> callback){
-        if(closed || !SoundModel.ready(context) || !busy.compareAndSet(false,true))return;
+    private final AudioBacklog<Consumer<Result>> queue=new AudioBacklog<>();
+    private String previous="";
+    private long previousEnd;
+    private volatile long decodeMs;
+    boolean loaded(){return queue.depth()>1 || decodeMs>3000;}
+    void start(Context c,short[] pcm,Consumer<Result> callback){
+        start(c,pcm,android.os.SystemClock.uptimeMillis(),false,callback);
+    }
+    void start(Context context,short[] pcm,long at,boolean priority,Consumer<Result> callback){
+        if(closed || !SoundModel.ready(context))return;
+        queue.offer(new AudioBacklog.Clip<>(pcm,at,priority,callback));
+        dispatch(context);
+    }
+    private void dispatch(Context context){
+        if(closed || !busy.compareAndSet(false,true))return;
         worker.execute(()->{
+            long now=android.os.SystemClock.uptimeMillis();
+            var clip=queue.poll(now);
             try{
-                if(closed)return;
+                if(closed || clip==null)return;
+                short[] pcm=clip.pcm();
                 if(engine==null){
                     var config=new OfflineRecognizerConfig();
                     var model=config.getModelConfig();
@@ -43,15 +59,22 @@ final class PlaybackWords {
                     engine.decode(stream);
                     var out=engine.getResult(stream);
                     String text=out.getText().strip();
-                    var result=new Result(text,SoundWindow.classification(out.getEvent(),text));
-                    main.post(()->{if(!closed)callback.accept(result);});
+                    decodeMs=android.os.SystemClock.uptimeMillis()-now;
+                    String novel=AudioBacklog.join(previous,text,previousEnd-clip.start());
+                    previous=text;previousEnd=clip.end();
+                    var result=new Result(novel,SoundWindow.classification(out.getEvent(),novel));
+                    main.post(()->{if(!closed)clip.delivery().accept(result);});
                 }finally{stream.release();}
             }catch(RuntimeException | LinkageError | OutOfMemoryError e){
                 main.post(()->{if(!closed)android.widget.Toast.makeText(context,"端末内音声認識を停止しました",android.widget.Toast.LENGTH_LONG).show();});
-                worker.execute(this::release);
-            }finally{busy.set(false);}
+                queue.clear();release();
+            }finally{
+                if(clip!=null)clip.erase();
+                busy.set(false);
+                if(queue.depth()>0)dispatch(context);
+            }
         });
     }
     private void release(){if(engine!=null){engine.release();engine=null;}}
-    void close(){closed=true;worker.execute(this::release);}
+    void close(){closed=true;queue.clear();worker.execute(this::release);}
 }

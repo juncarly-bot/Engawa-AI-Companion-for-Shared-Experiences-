@@ -29,10 +29,26 @@ final class SoundModel {
     private static void notify(Context c,String text){
         new android.os.Handler(android.os.Looper.getMainLooper()).post(()->android.widget.Toast.makeText(c,text,android.widget.Toast.LENGTH_LONG).show());
     }
+    static File yam(Context c){return new File(folder(c),"yamnet.tflite");}
+    static void installYam(Context c){
+        if(!busy.compareAndSet(false,true)){notify(c,"モデル取得中です");return;}
+        new Thread(()->{
+            try{
+                folder(c).mkdirs();
+                fetch(c,"yamnet.tflite",4126810,"4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+                        "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite");
+                notify(c,"YAMNet 検証完了。音響分類をオンにしてください");
+            }catch(Exception e){notify(c,"YAMNet の取得・検証に失敗しました");}
+            finally{busy.set(false);}
+        },"yamnet-install").start();
+    }
     private static void fetch(Context c,String name,int size,String expected)throws Exception{
+        fetch(c,name,size,expected,BASE+name);
+    }
+    private static void fetch(Context c,String name,int size,String expected,String address)throws Exception{
         File part=new File(folder(c),name+".part");
         var digest=MessageDigest.getInstance("SHA-256");
-        var url=new URL(BASE+name);
+        var url=new URL(address);
         try{
             for(int hop=0;hop<6;hop++){
                 if(!url.getProtocol().equals("https") || Store.get(c).flag("offline"))throw new IOException();

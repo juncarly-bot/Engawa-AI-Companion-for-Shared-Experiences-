@@ -71,3 +71,24 @@ if (gradle.startParameter.offline) {
         exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
     }
 }
+
+// Pin the Java API and JNI runtime together. No Google Play services dependency.
+def tfliteArtifacts = ['tensorflow-lite':'34b065817e294e7dd3569504e8b9454938ceae453b6a459da54d5f6e45d3c94e',
+                       'tensorflow-lite-api':'885b95bc9e47a4aa5cf8e71523aed9b05e397cfef1ea09773f13fea8b649fcee']
+tfliteArtifacts.each { name, sha ->
+    def fileName = name + '-2.16.1.aar'
+    def dest = new File(sherpa.parentFile, fileName)
+    if (!dest.exists() && !gradle.startParameter.offline) {
+        def tmp = File.createTempFile('tflite', '.tmp', dest.parentFile)
+        try {
+            exec { commandLine 'curl','--proto','=https','--retry','3','-fsSL','-o',tmp,
+                "https://repo.maven.apache.org/maven2/org/tensorflow/${name}/2.16.1/${fileName}" }
+            if(java.security.MessageDigest.getInstance("SHA-256").digest(tmp.bytes).encodeHex().toString()!=sha)
+                throw new GradleException("TFLite checksum mismatch")
+            java.nio.file.Files.move(tmp.toPath(), dest.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } finally { tmp.delete() }
+    }
+    if(!dest.isFile() || java.security.MessageDigest.getInstance("SHA-256").digest(dest.bytes).encodeHex().toString()!=sha)
+        throw new GradleException("Missing verified " + fileName)
+    dependencies.add('implementation',files(dest))
+}

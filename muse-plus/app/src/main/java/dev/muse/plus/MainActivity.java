@@ -224,6 +224,12 @@ public final class MainActivity extends Activity {
                 new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"});
         toggle("ゲーム・動画の画面文字と変化を定期取得", "sampleViewing");
         toggle("ゲーム・動画中は無言の反応を優先", "preferSilent");
+        button("YAMNet 音響分類モデルを取得（4.1 MB）",()->{
+            if(SoundModel.yam(this).isFile()){toast("導入済みです");return;}
+            if(store.flag("offline")){toast("初回取得には通信が必要です");return;}
+            SoundModel.installYam(getApplicationContext());
+        });
+        toggle("YAMNet で再生音を端末内分類","yamnet");
         button(SoundModel.ready(this)?"SenseVoice 導入済み":"音声モデルを取得（約240 MB）",()->{
             if(SoundModel.ready(this)){toast("検証済みのモデルを利用できます");return;}
             if(store.flag("offline")){toast("取得時のみ完全オフラインを解除してください");return;}
@@ -287,7 +293,7 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
-            if(key.equals("audioContext") || key.equals("playbackWords")){
+            if(key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")){
                 Ai.cancelAll();
                 stopService(new Intent(this,PlaybackService.class));
                 refreshObservation();
@@ -453,6 +459,7 @@ public final class MainActivity extends Activity {
         if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},71);return;
         }
+        if(store.flag("yamnet")&&!SoundModel.yam(this).isFile()){toast("先に YAMNet を取得してください");return;}
         String allow=store.text("allow","");
         String[] choices=java.util.Arrays.stream(allow.split("[,\\s]+"))
                 .filter(pkg->Rules.permittedPackage(pkg,allow,store.text("deny",""))).distinct().toArray(String[]::new);
@@ -664,6 +671,7 @@ public final class MainActivity extends Activity {
         if (MuseOverlay.active != null) {
             label("生活行動 " + MuseOverlay.active.lifeStatus());
             label("共同鑑賞 " + MuseOverlay.active.viewingStatus());
+            label("認知 " + MuseOverlay.active.cognition.debug());
         }
         label(new UsageBudget(store).summary());
         label("Android API " + android.os.Build.VERSION.SDK_INT);

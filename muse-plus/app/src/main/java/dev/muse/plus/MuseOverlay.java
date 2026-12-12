@@ -758,7 +758,23 @@ public final class MuseOverlay extends Service {
     boolean audioAllowed(String app){
         return eligible() && SystemClock.uptimeMillis()-userAt>12000 && !PhoneTools.running() && ScreenAccess.active.playbackSafe(app);
     }
+    final Cognition cognition=new Cognition();
+    private void bindEvidence(String app){cognition.bind(app,store.text("workTitle",""));}
+    void acoustic(String app,long at,java.util.List<AcousticEvents.Hit> hits){
+        bindEvidence(app);
+        if(cognition.sounds(at,hits) && store.flag("sampleViewing") && !conserveObservationPower()){
+            if(main.hasCallbacks(observe)){
+                main.removeCallbacks(observe);
+                main.postDelayed(observe,1000);
+            }
+        }
+        if(hits!=null && store.flag("audioContext")){
+            recentScenes.bind(app);
+            for(var hit:hits)recentScenes.cue(app,at,"YAMNet候補 "+hit.category()+" "+hit.duration()+"ms");
+        }
+    }
     void clearAudio(){
+        cognition.clear();
         if(autoVoice)voice.stop();
         recentScenes.clearAudio();
         session.bind("","",0);
@@ -781,6 +797,7 @@ public final class MuseOverlay extends Service {
     }
     void words(String app,long at,PlaybackWords.Result result){
         if(!store.flag("audioContext") || SystemClock.uptimeMillis()-at>10000)return;
+        if(!result.text().isBlank()){bindEvidence(app);cognition.speech(at);}
         if(!result.text().isBlank() || !result.event().isBlank() && !result.event().equals("音楽")){
             salientAudio=true;
             if(!main.hasCallbacks(observe) || lastContentDecision>0 &&
@@ -803,6 +820,7 @@ public final class MuseOverlay extends Service {
     }
 
     private void resetScene() {
+        cognition.clear();
         recentScenes.reset();
         session.bind("","",0);
         soundAt=-100000; tenseUntil=0; salientAudio=false;
@@ -894,7 +912,7 @@ public final class MuseOverlay extends Service {
         boolean conserve = conserveObservationPower();
         long minimum = conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
-        long sampleInterval = Rules.viewingSampleInterval(store.flag("sampleViewing"), conserve, viewing, minimum);
+        long sampleInterval = cognition.interval(Rules.viewingSampleInterval(store.flag("sampleViewing"), conserve, viewing, minimum),SystemClock.uptimeMillis());
         long wait = Rules.remainingInterval(now, sampleInterval == 0 ? lastEvaluation : lastScreenSample,
                 sampleInterval == 0 ? minimum : sampleInterval);
         if (wait > 0) {
@@ -925,6 +943,8 @@ public final class MuseOverlay extends Service {
         });
     }
     private void rememberFrame(ScreenAccess.Frame frame) {
+        bindEvidence(frame.app());
+        cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
     }
     private void evaluate(ScreenAccess.Frame frame, int attempt) {
@@ -958,7 +978,7 @@ public final class MuseOverlay extends Service {
             }, 1200);
             return;
         }
-        int significance = sameScreen ? 2 : frame.app().equals(lastApp) && textHash != lastTextHash
+        int significance = cognition.highlighted(SystemClock.uptimeMillis()) ? 5 : sameScreen ? 2 : frame.app().equals(lastApp) && textHash != lastTextHash
                 && Long.bitCount(frame.hash() ^ lastHash) >= 8 ? 4 : 3;
         attentionSignals.record(SystemClock.elapsedRealtime(), frame.app(), frame.hash() + ":" + textHash, significance);
         String recent = ContextData.recent(store);
@@ -1020,7 +1040,7 @@ public final class MuseOverlay extends Service {
                         int threshold = Math.max(25, Math.min(95, 88 - store.number("frequency", 45) / 2
                                 + store.number("feedbackBias", 0) + Math.round((.5f - mood.energy()) * 12)));
                         boolean silentPreferred = Rules.preferSilent(store.flag("preferSilent"), actualMode, act);
-                        boolean say = SystemClock.uptimeMillis()-frame.capturedAt()<12000 && SystemClock.uptimeMillis()-userAt>12000 && SystemClock.uptimeMillis()>=tenseUntil && speechReady(SystemClock.elapsedRealtime()) && !silentPreferred && Rules.maySpeak(act, score, threshold, text, "")
+                        boolean say = !cognition.talking(SystemClock.uptimeMillis()) && SystemClock.uptimeMillis()-frame.capturedAt()<12000 && SystemClock.uptimeMillis()-userAt>12000 && SystemClock.uptimeMillis()>=tenseUntil && speechReady(SystemClock.elapsedRealtime()) && !silentPreferred && Rules.maySpeak(act, score, threshold, text, "")
                                 && recentSuggestions.stream().noneMatch(previous -> Rules.duplicate(text, previous));
                         String reason = switch (decision.reason()) {
                             case "continued" -> "過去の話題との関連";

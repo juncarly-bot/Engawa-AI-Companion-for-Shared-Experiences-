@@ -1,6 +1,6 @@
 package dev.muse.plus;
 
-/** One second of mono PCM16. Energy and zero crossings are cues, never semantic labels. */
+/** Short block of mono PCM16. Energy and zero crossings are cues, never semantic labels. */
 final class SoundWindow {
     record Cue(String label, boolean busy, boolean salient, double db) {}
     static String classification(String tag,String words){
@@ -34,7 +34,7 @@ final class SoundWindow {
         String label = !busy ? (previous > -49 ? "音量低下（無音または取得不能）" : "")
                 : spike ? "音量急増（効果音等の可能性）"
                 : !heard ? "再生音あり" : Math.abs(previous-db)>7 ? "音量変化" : "";
-        if (busy && !label.isEmpty()) label += crossings>2600 ? "・高域成分の可能性" : "";
+        if (busy && !label.isEmpty()) label += crossings>pcm.length*.1625 ? "・高域成分の可能性" : "";
         previous = db;
         heard |= busy;
         return new Cue(label,busy,spike,db);

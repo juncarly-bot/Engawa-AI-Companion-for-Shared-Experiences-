@@ -15,8 +15,9 @@ public final class PlaybackService extends Service {
     private volatile int generation;
     private boolean running, closed;
 
+    private YamNet yam;
     private PlaybackWords words;
-    private long nextWords;
+    private volatile boolean loaded;
     public IBinder onBind(Intent i){return null;}
     public int onStartCommand(Intent i,int flags,int id){
         if(i==null || projection!=null){stopSelf();return START_NOT_STICKY;}
@@ -52,6 +53,7 @@ public final class PlaybackService extends Service {
     }
     private void pause(){
         running=false;generation++;
+        if(yam!=null){yam.close();yam=null;}
         if(words!=null){words.close();words=null;}
     }
     private void poll(){
@@ -75,23 +77,38 @@ public final class PlaybackService extends Service {
                     .setBufferSizeInBytes(64000).build();
             record.startRecording();
             var sound=new SoundWindow();
-            short[] block=new short[16000];
+            short[] block=new short[4000];
+            boolean priority=false;
+            var slots=new java.util.concurrent.Semaphore(5);
             PhraseBuffer phrases=new PhraseBuffer();
             while(token==generation){
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
                 var cue=sound.analyze(block);
-                short[] sample=phrases.push(block,cue.busy());
+                priority|=cue.salient();
+                short[] sample=phrases.push(block,cue.busy(),loaded);
+                boolean important=priority;
+                if(sample!=null)priority=false;
+                if(!slots.tryAcquire()){phrases=new PhraseBuffer();continue;}
                 long at=SystemClock.uptimeMillis();
+                short[] slice=Store.get(this).flag("yamnet")?block.clone():null;
                 main.post(()->{
+                    slots.release();
                     if(token!=generation)return;
                     if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
                     MuseOverlay.active.sound(app,at,cue);
-                    if(sample!=null && !MuseOverlay.active.conserveObservationPower() && at>=nextWords && Store.get(this).flag("playbackWords")
+                    if(slice!=null && !MuseOverlay.active.conserveObservationPower()){
+                        if(yam==null)yam=new YamNet(SoundModel.yam(this));
+                        yam.push(slice,at,cue.busy(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
+                            if(token==generation && allowed())MuseOverlay.active.acoustic(app,at,hits);
+                        });
+                    }
+                    if(sample!=null && !MuseOverlay.active.conserveObservationPower() && Store.get(this).flag("playbackWords")
                             && !getSystemService(PowerManager.class).isPowerSaveMode()){
-                        nextWords=at+1900;
+
                         if(words==null)words=new PlaybackWords();
-                        words.start(this,sample,text->{
+                        loaded=words.loaded();
+                        words.start(this,sample,at,important,text->{
                             if(token==generation && allowed())MuseOverlay.active.words(app,at,text);
                         });
                     }

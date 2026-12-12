@@ -23,7 +23,11 @@ import java.util.function.Consumer;
 
 public final class ScreenAccess extends AccessibilityService {
     record Target(int id, String app) {}
-    record Frame(String app, String text, long hash, String image, long capturedAt) {}
+    record Frame(String app, String text, long hash, String image, long capturedAt,String lower) {
+        Frame(String app,String text,long hash,String image,long capturedAt){
+            this(app,text,hash,image,capturedAt,null);
+        }
+    }
     static ScreenAccess active;
     private static boolean mlKitReady;
     private TextRecognizer ocr;
@@ -118,10 +122,11 @@ public final class ScreenAccess extends AccessibilityService {
                         Math.max(1, pixels.getHeight() * 1280 / edge), true);
                 if (pixels != scaled) pixels.recycle();
                 long hash = differenceHash(scaled);
+                int height=scaled.getHeight();
                 String image = includeImage ? jpeg(scaled) : "";
                 // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
                 main.removeCallbacks(timeout);
-                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", hash, image,
+                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", null, hash, image,
                         success, failure);
                 main.postDelayed(textFallback, 5500);
                 try {
@@ -141,12 +146,20 @@ public final class ScreenAccess extends AccessibilityService {
                         main.removeCallbacks(textFallback);
                         scaled.recycle();
                         String recognized = result.isSuccessful() ? result.getResult().getText() : "";
-                        completeFrame(started, timeout, target, structure, recognized, hash, image, success, failure);
+                        var lines=new java.util.LinkedHashSet<String>();
+                        if(result.isSuccessful())for(var block:result.getResult().getTextBlocks())
+                            for(var line:block.getLines()){
+                                var box=line.getBoundingBox();
+                                if(box!=null && box.centerY()*5>=height*3)
+                                    lines.add(line.getText().replaceAll("\\s+",""));
+                            }
+                        completeFrame(started, timeout, target, structure, recognized,
+                                result.isSuccessful()?String.join(" ",lines):null, hash, image, success, failure);
                     });
                 } catch (RuntimeException error) {
                     main.removeCallbacks(textFallback);
                     scaled.recycle();
-                    completeFrame(started, timeout, target, structure, "", hash, image, success, failure);
+                    completeFrame(started, timeout, target, structure, "", null, hash, image, success, failure);
                 }
             }
         }); } catch (SecurityException | IllegalStateException error) {
@@ -156,7 +169,7 @@ public final class ScreenAccess extends AccessibilityService {
     }
 
     private void completeFrame(long started, Runnable timeout, Target target, String structure,
-                               String recognized, long hash, String image, Consumer<Frame> success,
+                               String recognized, String lower, long hash, String image, Consumer<Frame> success,
                                Consumer<String> failure) {
         if (!pending(started)) return;
         finish(timeout);
@@ -165,7 +178,7 @@ public final class ScreenAccess extends AccessibilityService {
             return;
         }
         String text = structure + "\n" + recognized;
-        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started));
+        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower));
     }
 
     private boolean pending(long started) { return captureInFlight && started == lastCapture; }
