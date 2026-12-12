@@ -1,0 +1,98 @@
+package dev.muse.plus;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import java.util.Locale;
+import java.util.UUID;
+
+final class Voice {
+    private record Utterance(String text, boolean offline, Runnable finished) {}
+    private final Context context;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private TextToSpeech engine;
+    private Utterance pending;
+    private boolean ready;
+    private boolean closed;
+    private java.util.function.Consumer<Boolean> speaking = ignored -> {};
+    private String currentId;
+
+    void onSpeaking(java.util.function.Consumer<Boolean> listener) { speaking = listener; }
+    Voice(Context context) { this.context = context.getApplicationContext(); }
+
+    boolean speak(String text, boolean offline, Runnable finished) {
+        if (closed) return false;
+        Utterance request = new Utterance(text, offline, finished);
+        if (ready) return play(request);
+        pending = request;
+        if (engine == null) {
+            engine = new TextToSpeech(context, result -> main.post(() -> initialized(result)));
+        }
+        return true;
+    }
+
+    private void initialized(int result) {
+        if (closed || engine == null) return;
+        ready = result == TextToSpeech.SUCCESS;
+        if (ready) {
+            engine.setLanguage(Locale.JAPANESE);
+            var voices = engine.getVoices();
+            if (voices != null) {
+                for (var voice : voices) {
+                    if (!voice.isNetworkConnectionRequired() && voice.getLocale().getLanguage().equals("ja")) {
+                        engine.setVoice(voice);
+                        break;
+                    }
+                }
+            }
+        } else {
+            engine.shutdown();
+            engine = null;
+        }
+        Utterance request = pending;
+        pending = null;
+        if (request != null && (!ready || !play(request))) request.finished.run();
+    }
+
+    private boolean play(Utterance request) {
+        var voice = engine.getVoice();
+        if (request.offline && (voice == null || voice.isNetworkConnectionRequired())) return false;
+        String utteranceId = UUID.randomUUID().toString();
+        currentId = utteranceId;
+        engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override public void onStart(String id) {
+                main.post(() -> { if (id.equals(currentId) && !closed) speaking.accept(true); });
+            }
+            private void end(String id) {
+                main.post(() -> {
+                    if (!id.equals(currentId)) return;
+                    currentId = null;
+                    speaking.accept(false);
+                    request.finished.run();
+                });
+            }
+            @Override public void onDone(String id) { end(id); }
+            @Override public void onError(String id) { end(id); }
+            @Override public void onStop(String id, boolean interrupted) { end(id); }
+        });
+        String text = request.text.substring(0, Math.min(request.text.length(), 3900));
+        boolean accepted = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) == TextToSpeech.SUCCESS;
+        if (!accepted) currentId = null;
+        return accepted;
+    }
+
+    void stop() {
+        pending = null;
+        currentId = null;
+        speaking.accept(false);
+        if (engine != null) engine.stop();
+    }
+    void close() {
+        closed = true;
+        stop();
+        if (engine != null) engine.shutdown();
+        engine = null;
+    }
+}

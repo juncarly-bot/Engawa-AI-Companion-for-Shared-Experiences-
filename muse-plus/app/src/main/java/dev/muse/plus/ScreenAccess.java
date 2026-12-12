@@ -1,0 +1,216 @@
+package dev.muse.plus;
+
+import android.accessibilityservice.AccessibilityService;
+import android.app.KeyguardManager;
+import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.Base64;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import com.google.mlkit.common.MlKit;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions;
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayDeque;
+import java.util.function.Consumer;
+
+public final class ScreenAccess extends AccessibilityService {
+    record Target(int id, String app) {}
+    record Frame(String app, String text, long hash, String image, long capturedAt) {}
+    static ScreenAccess active;
+    private static boolean mlKitReady;
+    private TextRecognizer ocr;
+    private boolean chinese;
+    private long lastCapture;
+    private boolean captureInFlight;
+    private final Handler main = new Handler(Looper.getMainLooper());
+
+    @Override protected void onServiceConnected() { active = this; }
+    @Override public void onInterrupt() { MuseOverlay.screenInterrupted(); }
+    @Override public void onDestroy() {
+        if (active == this) active = null;
+        MuseOverlay.screenInterrupted();
+        if (ocr != null) ocr.close();
+        super.onDestroy();
+    }
+
+    @Override public void onAccessibilityEvent(AccessibilityEvent event) {
+        CharSequence pkg = event.getPackageName();
+        if (pkg == null || pkg.toString().equals(getPackageName())) return;
+        MuseOverlay.screenChanged(pkg.toString());
+    }
+
+    boolean gestureAllowed() { return target() != null; }
+    boolean stillOn(String app) {
+        Target current = target();
+        return current != null && current.app().equals(app);
+    }
+
+    private Target target() {
+        PowerManager power = getSystemService(PowerManager.class);
+        if (!power.isInteractive() || getSystemService(KeyguardManager.class).isKeyguardLocked()) return null;
+        Store store = Store.get(this);
+        for (AccessibilityWindowInfo window : getWindows()) {
+            if (window.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
+            AccessibilityNodeInfo root = window.getRoot();
+            if (root == null || root.getPackageName() == null) continue;
+            String pkg = root.getPackageName().toString();
+            if (pkg.equals(getPackageName())) return null;
+            if (!Rules.permittedPackage(pkg, store.text("allow", ""), store.text("deny", ""))) return null;
+            return new Target(window.getId(), pkg);
+        }
+        return null;
+    }
+
+    void capture(boolean includeImage, Consumer<Frame> success, Consumer<String> failure) {
+        Target target = target();
+        if (target == null) {
+            failure.accept("画面参照には Android 14 以降と許可リスト内の画面が必要です");
+            return;
+        }
+        if (captureInFlight || SystemClock.uptimeMillis() - lastCapture < 1100) {
+            failure.accept("画面の取得間隔を空けてください");
+            return;
+        }
+        captureInFlight = true;
+        lastCapture = SystemClock.uptimeMillis();
+        Runnable timeout = () -> {
+            captureInFlight = false;
+            failure.accept("画面取得がタイムアウトしました");
+        };
+        final long started = lastCapture;
+        main.postDelayed(timeout, 15000);
+        try { takeScreenshotOfWindow(target.id(), getMainExecutor(), new TakeScreenshotCallback() {
+            @Override public void onFailure(int error) {
+                if (!pending(started)) return;
+                finish(timeout);
+                failure.accept("このウィンドウは撮影できません (コード " + error + ")");
+            }
+            @Override public void onSuccess(ScreenshotResult capture) {
+                Bitmap pixels;
+                try (var buffer = capture.getHardwareBuffer()) {
+                    if (!pending(started)) return;
+                    Bitmap hardware = Bitmap.wrapHardwareBuffer(buffer, capture.getColorSpace());
+                    pixels = hardware == null ? null : hardware.copy(Bitmap.Config.ARGB_8888, false);
+                    if (hardware != null) hardware.recycle();
+                }
+                String structure = target.equals(target()) ? treeText(target.id()) : null;
+                if (pixels == null || structure == null) {
+                    if (pixels != null) pixels.recycle();
+                    finish(timeout);
+                    failure.accept("保護された画面、入力欄、または画面切替を検出しました");
+                    return;
+                }
+                int edge = Math.max(pixels.getWidth(), pixels.getHeight());
+                Bitmap scaled = edge <= 1280 ? pixels : Bitmap.createScaledBitmap(pixels,
+                        Math.max(1, pixels.getWidth() * 1280 / edge),
+                        Math.max(1, pixels.getHeight() * 1280 / edge), true);
+                if (pixels != scaled) pixels.recycle();
+                long hash = differenceHash(scaled);
+                String image = includeImage ? jpeg(scaled) : "";
+                // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
+                main.removeCallbacks(timeout);
+                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", hash, image,
+                        success, failure);
+                main.postDelayed(textFallback, 5500);
+                try {
+                    if (!mlKitReady) {
+                        MlKit.initialize(getApplicationContext());
+                        mlKitReady = true;
+                    }
+                    boolean useChinese = Store.get(ScreenAccess.this).flag("ocrChinese");
+                    if (ocr == null || chinese != useChinese) {
+                        if (ocr != null) ocr.close();
+                        ocr = null;
+                        chinese = useChinese;
+                        ocr = useChinese ? TextRecognition.getClient(new ChineseTextRecognizerOptions.Builder().build())
+                                : TextRecognition.getClient(new JapaneseTextRecognizerOptions.Builder().build());
+                    }
+                    ocr.process(InputImage.fromBitmap(scaled, 0)).addOnCompleteListener(getMainExecutor(), result -> {
+                        main.removeCallbacks(textFallback);
+                        scaled.recycle();
+                        String recognized = result.isSuccessful() ? result.getResult().getText() : "";
+                        completeFrame(started, timeout, target, structure, recognized, hash, image, success, failure);
+                    });
+                } catch (RuntimeException error) {
+                    main.removeCallbacks(textFallback);
+                    scaled.recycle();
+                    completeFrame(started, timeout, target, structure, "", hash, image, success, failure);
+                }
+            }
+        }); } catch (SecurityException | IllegalStateException error) {
+            finish(timeout);
+            failure.accept("画面参照の権限を確認してください");
+        }
+    }
+
+    private void completeFrame(long started, Runnable timeout, Target target, String structure,
+                               String recognized, long hash, String image, Consumer<Frame> success,
+                               Consumer<String> failure) {
+        if (!pending(started)) return;
+        finish(timeout);
+        if (!target.equals(target()) || treeText(target.id()) == null) {
+            failure.accept("画面が切り替わりました");
+            return;
+        }
+        String text = structure + "\n" + recognized;
+        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started));
+    }
+
+    private boolean pending(long started) { return captureInFlight && started == lastCapture; }
+    private void finish(Runnable timeout) { main.removeCallbacks(timeout); captureInFlight = false; }
+
+    private String treeText(int id) {
+        for (AccessibilityWindowInfo window : getWindows()) {
+            if (window.getId() != id) continue;
+            AccessibilityNodeInfo root = window.getRoot();
+            if (root == null) return null;
+            StringBuilder content = new StringBuilder();
+            ArrayDeque<AccessibilityNodeInfo> nodes = new ArrayDeque<>();
+            nodes.add(root);
+            int count = 0;
+            while (!nodes.isEmpty() && count++ < 600) {
+                AccessibilityNodeInfo node = nodes.removeFirst();
+                if (node.isPassword() || node.isEditable() && node.isFocused()) return null;
+                if (node.isVisibleToUser() && !node.isEditable() && content.length() < 4000) {
+                    CharSequence text = node.getText();
+                    if (text == null) text = node.getContentDescription();
+                    if (text != null) content.append(text, 0, Math.min(text.length(), 400)).append('\n');
+                }
+                for (int i = 0; i < Math.min(node.getChildCount(), 100); i++) {
+                    AccessibilityNodeInfo child = node.getChild(i);
+                    if (child != null) nodes.addLast(child);
+                }
+            }
+            return nodes.isEmpty() ? content.toString() : null;
+        }
+        return null;
+    }
+
+    private static long differenceHash(Bitmap bitmap) {
+        Bitmap tiny = Bitmap.createScaledBitmap(bitmap, 9, 8, true);
+        long hash = 0;
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 8; x++) {
+                int a = grey(tiny.getPixel(x, y));
+                int b = grey(tiny.getPixel(x + 1, y));
+                hash = (hash << 1) | (a > b ? 1 : 0);
+            }
+        }
+        if (tiny != bitmap) tiny.recycle();
+        return hash;
+    }
+    private static int grey(int argb) { return ((argb >> 16) & 255) + ((argb >> 8) & 255) + (argb & 255); }
+    private static String jpeg(Bitmap bitmap) {
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 72, stream);
+        return Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP);
+    }
+}

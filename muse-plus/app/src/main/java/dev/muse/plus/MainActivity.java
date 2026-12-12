@@ -1,0 +1,762 @@
+package dev.muse.plus;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.text.InputType;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public final class MainActivity extends Activity {
+    private static final int EXPORT = 41, IMPORT = 42, MIC = 43, NOTIFY = 44, IMPORT_MODEL = 45, IMPORT_CHARACTER = 46;
+    private static final String[] KINDS = {"long","study","episode","project","open","summary"};
+    private static final String[] KIND_LABELS = {"好み・目標","学習","エピソード","プロジェクト","未完了の話題","要約"};
+    private Store store;
+    private LinearLayout root;
+    private ChatPanel chat;
+    private Voice voice;
+    private SpeechRecognizer recognizer;
+    private Ai.Job planner;
+    private boolean overlayVoice;
+    private boolean foreground;
+    private String page = "";
+    private AlertDialog planDialog;
+    private final android.os.Handler modelUi = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable refreshModelUi = this::updateModelUi;
+    private TextView modelStatus;
+    private android.widget.ProgressBar modelProgress;
+    private android.widget.CheckBox modelVision;
+    private android.widget.Spinner modelSelector;
+    private android.widget.Button modelDownload;
+    private String modelChoice;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        store = Store.get(this);
+        voice = new Voice(this);
+        handle(getIntent());
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handle(intent);
+    }
+    private void handle(Intent intent) {
+        String action = intent.getAction();
+        if ("settings".equals(action)) settings();
+        else if ("models".equals(action)) models();
+        else if ("voice".equals(action) && MuseOverlay.consumeVoiceRequest(intent.getStringExtra("museVoiceRequest"))) {
+            home();
+            overlayVoice = true;
+            startSpeech();
+        } else home();
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        foreground = true;
+        if ("models".equals(page)) updateModelUi();
+    }
+    @Override protected void onPause() {
+        foreground = false;
+        modelUi.removeCallbacks(refreshModelUi);
+        cancelPlan();
+        super.onPause();
+    }
+    @Override protected void onDestroy() {
+        cancelPlan();
+        if (chat != null) chat.stop();
+        if (recognizer != null) recognizer.destroy();
+        voice.close();
+        super.onDestroy();
+    }
+    private void base(String title, boolean scroll) {
+        modelUi.removeCallbacks(refreshModelUi);
+        if (chat != null) chat.stop();
+        chat = null;
+        root = Ui.column(this);
+        root.setBackgroundColor(Ui.BG);
+        getWindow().getDecorView().setBackgroundColor(Ui.BG);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            var bars = insets.getInsets(android.view.WindowInsets.Type.systemBars()
+                    | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+            int x = Ui.dp(this, 18);
+            int y = Ui.dp(this, 10);
+            view.setPadding(x + bars.left, y + bars.top, x + bars.right, y + bars.bottom);
+            return insets;
+        });
+        Ui.padding(root, 18, 10);
+        if (scroll) {
+            ScrollView container = new ScrollView(this);
+            LinearLayout background = root;
+            root = Ui.column(this);
+            container.addView(root);
+            background.addView(container, new LinearLayout.LayoutParams(-1, -1));
+            setContentView(background);
+        } else setContentView(root);
+        root.addView(Ui.title(this, title, 26));
+    }
+    private void home() {
+        page = "home";
+        base("Engawa", false);
+        LinearLayout navigation = Ui.row(this);
+        navigation.addView(Ui.button(this, "設定", this::settings));
+        navigation.addView(Ui.button(this, "記憶", this::memories));
+        navigation.addView(Ui.button(this, "操作", this::tools));
+        root.addView(navigation);
+        chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
+        root.addView(chat.view, new LinearLayout.LayoutParams(-1, 0, 1));
+    }
+    private void settings() {
+        if (recognizer != null) recognizer.cancel();
+        page = "settings";
+        base("設定", true);
+        button("会話に戻る", this::home);
+        button("内蔵 Qwen の管理", this::models);
+        heading("常駐と権限");
+        label("観察を始めるには、画面参照サービスを有効にし、許可アプリを追加して常駐を開始します。");
+        button("ほかのアプリの上に表示する権限", () -> startActivity(new Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
+        button("アクセシビリティ設定", () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        button("通知を許可", () -> {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                toast("通知は許可されています");
+            } else requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFY);
+        });
+        button("常駐を開始", () -> {
+            if (!Settings.canDrawOverlays(this)) { toast("先に重ねて表示する権限を有効にしてください"); return; }
+            startForegroundService(new Intent(this, MuseOverlay.class));
+            toast("Engawa のフローティングボタンから会話できます");
+        });
+        button("常駐・観察・操作を即時停止", this::stopAll);
+
+        heading("AI モデルと API 接続");
+        choice("モデル切替", "mode", new String[]{"モック","内蔵 Qwen","外部 localhost","クラウド優先","自動切替"},
+                new String[]{"mock","embedded","local","cloud","auto"});
+        choice("クラウド API", "provider", new String[]{"OpenAI 互換","Gemini","DeepSeek Flash"},
+                new String[]{"openai","gemini","deepseek"});
+        field("ローカル URL", "localUrl", "http://127.0.0.1:8080/v1");
+        field("ローカルモデル名", "localModel", "qwen3.5");
+        toggle("ローカルモデルは画像入力対応", "localVision");
+        field("クラウド URL", "cloudUrl", "https://api.openai.com/v1");
+        field("クラウドモデル名", "cloudModel", "gpt-4.1-mini");
+        toggle("クラウドモデルは画像入力対応", "cloudVision");
+        toggle("DeepSeek へ端末内 Qwen の画像要約を渡す", "deepseekLocalVision");
+        label("画像対応 Qwen の取得と画面送信許可が必要です。送信するのは要約と画面文字です。");
+        button("クラウド API キーを登録・消去", this::apiKey);
+
+        heading("人格と音声");
+        field("名前", "name", CharacterProfile.ITAKO.name());
+        field("人格・口調・一人称・関心・学習方針・カスタム指示", "persona",
+                CharacterProfile.ITAKO.prompt());
+        toggle("自発的な発言を読み上げる", "speakProactive");
+        toggle("端末内音声認識が使えない場合に外部音声サービスを許可", "speechCloud");
+        toggle("OCR を中国語に切り替える（既定は日本語）", "ocrChinese");
+
+        heading("キャラクター素材");
+        button("キャラクター ZIP をインポート", () -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip");
+            startActivityForResult(intent, IMPORT_CHARACTER);
+        });
+        label("manifest.json と透過 PNG を含む ZIP を選択します。");
+
+        heading("自動観察の API 予算");
+        label("DeepSeek の手動利用も概算に含め、上限到達時は自動観察を停止します。画像や実際の料金は異なる場合があります。");
+        label(new UsageBudget(store).summary());
+        slider("日額上限（セント）", "dailyBudgetCents", 0, 1000, 100);
+        slider("月額上限（セント）", "monthlyBudgetCents", 0, 10000, 1000);
+        label("送信前の概算を予約額に加算します。通信エラー時も予約額は残ります。");
+
+        heading("キャラクターの生活");
+        slider("キャラクターの大きさ", "characterSize", 64, 160, 110);
+        slider("キャラクターの透明度（%）", "characterOpacity", 30, 100, 100);
+        toggle("呼吸の動きを停止", "disableBreathing");
+        toggle("まばたきを停止", "disableBlink");
+        toggle("音声に合わせた口パクを停止", "disableLipSync");
+        slider("生活行動の頻度（0で停止）", "lifeFrequency", 0, 100, 45);
+        toggle("お茶を飲む行動を休止", "disableTea");
+        toggle("読書する行動を休止", "disableReading");
+        toggle("うたた寝を休止", "disableSleep");
+        toggle("休憩時にキャラクターが画面端で少し移動する", "restMovement");
+
+        heading("共同体験");
+        choice("活動モード", "sharedMode",
+                new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"},
+                new String[]{"自動", "ゲーム", "動画", "読書", "勉強", "音楽"});
+        toggle("ゲーム・動画の画面文字と変化を定期取得", "sampleViewing");
+        toggle("ゲーム・動画中は無言の反応を優先", "preferSilent");
+        toggle("ゲーム・動画・音楽中の自発発言は吹き出しのみ", "muteViewingVoice");
+        slider("気分の持続時間（分）", "moodMinutes", 5, 180, 30);
+
+        heading("観察と自発的な発言");
+        toggle("画面観察を有効にする", "observe");
+        toggle("文字が少ない共同鑑賞画面を画像でも観察（低頻度）", "observeVision");
+        label("画像対応モデルが必要です。DeepSeek は文字情報で観察します。クラウド画像送信には画面送信許可が必要です。");
+        button("観察を許可するアプリを選ぶ", this::chooseApps);
+        field("許可するパッケージ（空白・カンマ区切り）", "allow", "");
+        field("観察を禁止するパッケージ", "deny", "");
+        slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
+        slider("発言頻度", "frequency", 0, 100, 45);
+        slider("発言の最小間隔（分）", "interval", 1, 60, 5);
+        slider("吹き出しの表示時間（秒）", "bubbleSeconds", 5, 60, 20);
+        slider("好奇心", "curiosity", 0, 100, 50);
+        slider("雑談の頻度", "smallTalk", 0, 100, 35);
+        slider("学習支援", "learning", 0, 100, 60);
+        slider("静音開始（時）", "quietFrom", 0, 23, 22);
+        slider("静音終了（時。同じ時刻なら無効）", "quietTo", 0, 23, 7);
+        label("画面消灯・高温時は観察を停止し、低電力時は観察頻度を下げます。");
+
+        heading("プライバシーとデータ管理");
+        toggle("完全オフライン（ローカル API またはモックのみ）", "offline");
+        toggle("画面・会話履歴・関連記憶のクラウド送信を許可", "shareContext");
+        toggle("会話保存を既定でオンにする", "history");
+        toggle("自発的な発言を会話履歴に保存（画面由来の内容を含む場合あり）", "saveProactive");
+        toggle("保存した会話から AI の記憶候補を保存", "extract");
+        toggle("画面からの記憶候補をパネルに表示（確認して保存）", "screenCandidates");
+        toggle("操作代行を許可する（毎回実行前に確認）", "tools");
+        toggle("観察・操作をログに記録", "logs");
+        button("観察・操作ログと評価", this::logs);
+        button("デバッグ情報", this::diagnostics);
+        button("記憶の管理・インポート・エクスポート", this::memories);
+        button("アプリ内データをすべて削除", this::confirmDelete);
+    }
+
+    private void toggle(String title, String key) {
+        Switch view = new Switch(this);
+        view.setText(title);
+        view.setChecked(store.flag(key));
+        view.setMinHeight(Ui.dp(this, 48));
+        view.setOnCheckedChangeListener((item, checked) -> {
+            if (key.equals("offline") || key.equals("shareContext") || key.equals("observeVision")
+                    || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) Ai.cancelAll();
+            if (key.equals("offline") && recognizer != null) recognizer.cancel();
+            if (key.equals("offline") && checked) ModelManager.pause(false);
+            store.prefs.edit().putBoolean(key, checked).apply();
+            if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
+            if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
+                    || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) refreshObservation();
+            if (key.equals("tools") && !checked) PhoneTools.stop();
+        });
+        root.addView(view);
+    }
+    private void field(String title, String key, String fallback) {
+        button(title, () -> {
+            EditText input = Ui.input(this, title, store.text(key, fallback));
+            input.setMaxLines(6);
+            new AlertDialog.Builder(this).setTitle(title).setView(input).setNegativeButton("取消", null)
+                    .setPositiveButton("保存", (d, w) -> {
+                        Ai.cancelAll();
+                        store.prefs.edit().putString(key, input.getText().toString().strip()).apply();
+                        refreshObservation();
+                    }).show();
+        });
+    }
+    private void choice(String title, String key, String[] labels, String[] values) {
+        TextView current = Ui.text(this, title + " · " + labels[indexOf(values, store.text(key, values[0]))], 14, Ui.MUTED);
+        root.addView(current);
+        button("変更", () -> new AlertDialog.Builder(this).setTitle(title)
+                .setSingleChoiceItems(labels, indexOf(values, store.text(key, values[0])), (d, which) -> {
+                    Ai.cancelAll();
+                    store.prefs.edit().putString(key, values[which]).apply();
+                    refreshObservation();
+                    current.setText(title + " · " + labels[which]);
+                    d.dismiss();
+                }).setNegativeButton("取消", null).show());
+    }
+    private static int indexOf(String[] entries, String value) {
+        return Math.max(0, java.util.Arrays.asList(entries).indexOf(value));
+    }
+    private void slider(String title, String key, int low, int high, int fallback) {
+        TextView value = Ui.text(this, title + " · " + store.number(key, fallback), 14, Ui.TEXT);
+        Ui.spaced(root, value, 9);
+        SeekBar bar = new SeekBar(this);
+        bar.setMin(low);
+        bar.setMax(high);
+        bar.setProgress(store.number(key, fallback));
+        bar.setContentDescription(title);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean user) {
+                value.setText(title + " · " + progress);
+                if (user) store.prefs.edit().putInt(key, progress).apply();
+            }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                if ((key.equals("characterSize") || key.equals("characterOpacity")) && MuseOverlay.active != null)
+                    MuseOverlay.active.refreshCharacterSize();
+                else refreshObservation();
+            }
+        });
+        root.addView(bar);
+    }
+    private void apiKey() {
+        EditText field = Ui.input(this, "新しいキー", "");
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("API キー").setView(field)
+                .setPositiveButton("保存", (d, w) -> saveKey(field.getText().toString().strip()))
+                .setNeutralButton("登録を消去", (d, w) -> saveKey(""))
+                .setNegativeButton("取消", null).show();
+    }
+    private void saveKey(String key) {
+        try { Keys.save(store, key); toast("API キー設定を更新しました"); }
+        catch (Exception error) { toast("Android Keystore に保存できませんでした"); }
+    }
+    private void chooseApps() {
+        var intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        ArrayList<String> pkg = new ArrayList<>();
+        ArrayList<String> labels = new ArrayList<>();
+        var entries = getPackageManager().queryIntentActivities(intent, 0);
+        entries.sort(new android.content.pm.ResolveInfo.DisplayNameComparator(getPackageManager()));
+        for (var item : entries) {
+            String name = item.activityInfo.packageName;
+            if (!name.equals(getPackageName()) && !pkg.contains(name) && Rules.permittedPackage(name, name, "")) {
+                pkg.add(name);
+                labels.add(item.loadLabel(getPackageManager()).toString());
+            }
+        }
+        var chosen = new java.util.LinkedHashSet<>(java.util.Arrays.asList(store.text("allow", "").split("[,\\s]+")));
+        chosen.remove("");
+        boolean[] selected = new boolean[pkg.size()];
+        for (int i = 0; i < pkg.size(); i++) selected[i] = chosen.contains(pkg.get(i));
+        new AlertDialog.Builder(this).setTitle("観察を許可するアプリ")
+                .setMultiChoiceItems(labels.toArray(new String[0]), selected, (d, i, checked) -> {
+                    if (checked) chosen.add(pkg.get(i)); else chosen.remove(pkg.get(i));
+                }).setPositiveButton("保存", (d, w) -> {
+                    store.prefs.edit().putString("allow", String.join(",", chosen)).apply();
+                    refreshObservation();
+                }).setNegativeButton("取消", null).show();
+    }
+    private void refreshObservation() { if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings(); }
+
+    private void memories() { showMemories(""); }
+    private void showMemories(String query) {
+        page = "memories";
+        base("記憶", true);
+        button("会話に戻る", this::home);
+        EditText search = Ui.input(this, "記憶を検索", query);
+        root.addView(search);
+        button("検索", () -> showMemories(search.getText().toString().strip()));
+        button("新しい記憶を追加", this::newMemory);
+        button("JSON エクスポート", () -> document(Intent.ACTION_CREATE_DOCUMENT, EXPORT));
+        button("JSON インポート", () -> document(Intent.ACTION_OPEN_DOCUMENT, IMPORT));
+        List<JSONObject> rows = store.rows("memory", 300);
+        for (JSONObject row : rows) {
+            if (!query.isBlank() && Rules.relevance(query, row.optString("body")) == 0 && !row.optString("body").contains(query)) continue;
+            String modified = java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(row.optLong("updated")));
+            button(KIND_LABELS[indexOf(KINDS, row.optString("kind"))] + " · " + row.optString("source")
+                    + " · 重要度 " + row.optInt("weight") + "\n" + row.optString("body") + "\n" + modified, () -> editMemory(row));
+        }
+    }
+    private void newMemory() {
+        new AlertDialog.Builder(this).setTitle("記憶の分類").setItems(KIND_LABELS,
+                (d, i) -> memoryDialog(null, KINDS[i])).show();
+    }
+    private void editMemory(JSONObject row) { memoryDialog(row, row.optString("kind")); }
+    private void memoryDialog(JSONObject row, String kind) {
+        EditText input = Ui.input(this, "記憶", row == null ? "" : row.optString("body"));
+        input.setMaxLines(8);
+        LinearLayout dialogView = Ui.column(this);
+        Ui.padding(dialogView, 16, 8);
+        dialogView.addView(input);
+        TextView marker = Ui.text(this, "重要度 1～5", 14, Ui.MUTED);
+        dialogView.addView(marker);
+        SeekBar importance = new SeekBar(this);
+        importance.setMin(1);
+        importance.setMax(5);
+        importance.setProgress(row == null ? 3 : row.optInt("weight", 3));
+        dialogView.addView(importance);
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(row == null ? "新しい記憶" : "記憶の編集")
+                .setView(dialogView).setNegativeButton("取消", null)
+                .setPositiveButton("保存", (d, w) -> {
+                    String body = input.getText().toString().strip();
+                    if (body.isBlank() || body.length() > 4000) { toast("1～4000文字で入力してください"); return; }
+                    try {
+                        if (row == null) store.add(kind, body, "user", importance.getProgress());
+                        else store.edit(row.optLong("id"), body, importance.getProgress());
+                        memories();
+                    } catch (android.database.sqlite.SQLiteException error) { toast("同じ記憶が存在するか保存できませんでした"); }
+                });
+        if (row != null) dialog.setNeutralButton("削除", (d, w) -> {
+            store.delete(row.optLong("id")); memories();
+        });
+        dialog.show();
+    }
+    private void document(String action, int code) {
+        Intent intent = new Intent(action).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
+        if (code == EXPORT) intent.putExtra(Intent.EXTRA_TITLE, "muse-memories.json");
+        startActivityForResult(intent, code);
+    }
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        try {
+            if (request == IMPORT_CHARACTER) {
+                Uri uri = data.getData();
+                getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                new Thread(() -> {
+                    try {
+                        CharacterPack.install(getApplicationContext(), uri);
+                        runOnUiThread(() -> toast("素材を保存しました。常駐を再開すると反映されます"));
+                    } catch (Exception error) {
+                        runOnUiThread(() -> toast("素材を取り込めませんでした: " + error.getMessage()));
+                    } finally {
+                        getContentResolver().releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    }
+                }, "character-import").start();
+                return;
+            }
+            if (request == IMPORT_MODEL) {
+                ModelManager.launch(this, ModelManager.IMPORTED, false, data.getData());
+                return;
+            }
+            if (request == EXPORT) {
+                try (var target = getContentResolver().openOutputStream(data.getData(), "wt")) {
+                    target.write(store.exportMemories().getBytes(StandardCharsets.UTF_8));
+                }
+                toast("記憶を書き出しました");
+            } else if (request == IMPORT) {
+                try (var input = getContentResolver().openInputStream(data.getData())) {
+                    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                    byte[] buffer = new byte[8192];
+                    for (int read; (read = input.read(buffer)) != -1;) {
+                        if (bytes.size() + read > 4_000_000) throw new IllegalArgumentException();
+                        bytes.write(buffer, 0, read);
+                    }
+                    store.importMemories(bytes.toString(StandardCharsets.UTF_8.name()));
+                }
+                memories();
+                toast("記憶を取り込みました");
+            }
+        } catch (Exception error) { toast("JSON ファイルを読み書きできませんでした"); }
+    }
+    private void logs() {
+        page = "logs";
+        base("観察・操作ログ", true);
+        button("設定に戻る", this::settings);
+        Map<String, String> feedback = new HashMap<>();
+        for (JSONObject item : store.rows("feedback", 100)) feedback.put(item.optString("source"), item.optString("body"));
+        List<JSONObject> logs = store.rows("log", 100);
+        if (logs.isEmpty()) label("記録はありません");
+        for (JSONObject row : logs) {
+            String body = row.optString("body");
+            String source = body.substring(body.lastIndexOf(" / ") + 3);
+            String time = java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(row.optLong("updated")));
+            label(time + "\n" + body + (feedback.containsKey(source) ? "\n評価: " + feedback.get(source) : ""));
+        }
+    }
+    private void models() {
+        page = "models";
+        base("内蔵 Qwen", true);
+        button("設定に戻る", this::settings);
+        button("会話へ", this::home);
+        label("モデルの取得時だけ通信を使います。ダウンロードと確認が完了すると、端末内の CPU 推論に切り替わります。");
+        modelChoice = store.text("embeddedChoice", ModelCatalog.DEFAULT);
+        modelSelector = new android.widget.Spinner(this);
+        var names = new ArrayList<String>();
+        var ids = new ArrayList<String>();
+        for (var model : ModelCatalog.MODELS) { names.add(model.label()); ids.add(model.id()); }
+        if (ModelManager.weights(this, ModelManager.IMPORTED).isFile()) {
+            names.add("インポート済み GGUF");
+            ids.add(ModelManager.IMPORTED);
+        }
+        modelSelector.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names));
+        modelSelector.setSelection(Math.max(0, ids.indexOf(modelChoice)));
+        root.addView(modelSelector);
+        modelVision = new android.widget.CheckBox(this);
+        modelVision.setText("画面画像も解析する（追加ダウンロード。必要なときに読み込み）");
+        modelVision.setChecked(store.prefs.getBoolean("embeddedVisionChoice", true));
+        modelVision.setOnCheckedChangeListener((view, value) -> {
+            store.prefs.edit().putBoolean("embeddedVisionChoice", value).apply();
+            updateModelUi();
+        });
+        root.addView(modelVision);
+        modelStatus = Ui.text(this, "", 14, Ui.TEXT);
+        root.addView(modelStatus);
+        modelProgress = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        modelProgress.setMax(100);
+        root.addView(modelProgress);
+        modelDownload = Ui.button(this, "ダウンロードして使用開始", this::startModel);
+        root.addView(modelDownload);
+        modelSelector.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(android.widget.AdapterView<?> view, android.view.View item, int position, long row) {
+                modelChoice = ids.get(position);
+                store.prefs.edit().putString("embeddedChoice", modelChoice).apply();
+                updateModelUi();
+            }
+            @Override public void onNothingSelected(android.widget.AdapterView<?> view) {}
+        });
+        LinearLayout controls = Ui.row(this);
+        controls.addView(Ui.button(this, "一時停止", () -> ModelManager.pause(false)));
+        controls.addView(Ui.button(this, "再開", this::startModel));
+        controls.addView(Ui.button(this, "キャンセル", () -> {
+            if (ModelManager.busy()) ModelManager.pause(true);
+            else ModelManager.discardPartial(this, modelChoice);
+        }));
+        root.addView(controls);
+        button("GGUF をインポート", () -> {
+            if (ModelManager.busy()) { toast("モデルを準備中です"); return; }
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/octet-stream"), IMPORT_MODEL);
+        });
+        button("モデルをアンロード", ModelManager::unload);
+        button("選択したモデルを削除", () -> {
+            if (ModelManager.busy()) { toast("モデルを準備中です"); return; }
+            String id = modelChoice;
+            new AlertDialog.Builder(this).setTitle("選択したモデルを端末から削除しますか？")
+                    .setNegativeButton("取消", null).setPositiveButton("削除", (dialog, button) -> {
+                        ModelManager.delete(this, id);
+                    }).show();
+        });
+        updateModelUi();
+    }
+
+    private void startModel() {
+        try {
+            ModelManager.launch(this, modelChoice, modelVision.isChecked(), null);
+        } catch (IllegalStateException error) {
+            toast("アプリを開いた状態でモデルの準備を開始してください");
+        }
+    }
+
+    private void updateModelUi() {
+        if (!"models".equals(page) || modelStatus == null || modelDownload == null) return;
+        modelUi.removeCallbacks(refreshModelUi);
+        boolean vision = modelVision.isChecked() && !ModelManager.IMPORTED.equals(modelChoice);
+        var status = ModelManager.status();
+        var engine = EmbeddedEngine.status();
+        long missing = ModelManager.remaining(this, modelChoice, vision);
+        var spec = ModelCatalog.find(modelChoice);
+        long space = getNoBackupFilesDir().getUsableSpace();
+        long total = spec == null ? ModelManager.weights(this, modelChoice).length()
+                : spec.weights().size() + (vision ? spec.projection().size() : 0);
+        boolean busy = ModelManager.busy();
+        String label = busy || status.state().equals("エラー") || status.state().equals("メモリ不足")
+                || status.state().equals("一時停止中") ? status.state()
+                : missing > 0 ? "未ダウンロード" : engine.state();
+        String current = store.text("mode", "mock").equals("embedded")
+                ? store.text("embeddedModel", ModelCatalog.DEFAULT) : "未選択";
+        modelStatus.setText(label + "\n配布容量 " + sizeText(total) + " · 残り " + sizeText(missing)
+                + "\n空き " + sizeText(space) + (missing == 0 ? "" : " · 準備に必要 " + sizeText(missing + (128L << 20)))
+                + "\n使用中の設定 " + current
+                + (status.speed() > 0 && busy ? "\n" + sizeText(status.speed()) + "/秒" : "")
+                + (status.message().isEmpty() ? "" : "\n" + status.message()));
+        modelDownload.setEnabled(!busy);
+        modelSelector.setEnabled(!busy);
+        modelVision.setEnabled(!busy && !ModelManager.IMPORTED.equals(modelChoice));
+        modelDownload.setText(missing > 0 ? "ダウンロードして使用開始" : "このモデルを使用開始");
+        modelProgress.setVisibility(busy ? View.VISIBLE : View.GONE);
+        modelProgress.setIndeterminate(status.total() <= 0);
+        if (status.total() > 0) modelProgress.setProgress((int) (100 * status.bytes() / status.total()));
+        if (foreground) modelUi.postDelayed(refreshModelUi, 600);
+    }
+
+    private String sizeText(long bytes) {
+        return android.text.format.Formatter.formatShortFileSize(this, bytes);
+    }
+
+    private void diagnostics() {
+        base("デバッグ情報", true);
+        button("設定に戻る", this::settings);
+        Mood mood = MuseOverlay.active == null ? new Mood(this) : MuseOverlay.active.moodState();
+        TextView moodValues = Ui.text(this, mood.summary(), 14, Ui.TEXT);
+        root.addView(moodValues);
+        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk"};
+        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話"};
+        for (int i = 0; i < events.length; i++) {
+            String event = events[i];
+            button("テスト · " + names[i], () -> {
+                if (MuseOverlay.active != null && MuseOverlay.active.moodState() == mood) {
+                    MuseOverlay.active.previewExpression(event);
+                } else mood.event(event);
+                moodValues.setText(mood.summary() + "\n表情 " + mood.expression());
+            });
+        }
+        if (MuseOverlay.active != null) {
+            label("生活行動 " + MuseOverlay.active.lifeStatus());
+            label("共同鑑賞 " + MuseOverlay.active.viewingStatus());
+        }
+        label(new UsageBudget(store).summary());
+        label("Android API " + android.os.Build.VERSION.SDK_INT);
+        label("常駐 " + (MuseOverlay.active != null ? "起動中" : "停止"));
+        label("重ねて表示 " + (Settings.canDrawOverlays(this) ? "許可済み" : "未許可"));
+        label("画面参照サービス " + (ScreenAccess.active != null ? "接続済み" : "未接続"));
+        label("端末内音声認識 " + (SpeechRecognizer.isOnDeviceRecognitionAvailable(this) ? "利用可能" : "利用不可"));
+        label("モデル設定 " + store.text("mode", "mock") + " / 完全オフライン " + (store.flag("offline") ? "有効" : "無効"));
+        var memory = new android.app.ActivityManager.MemoryInfo();
+        getSystemService(android.app.ActivityManager.class).getMemoryInfo(memory);
+        var engine = EmbeddedEngine.status();
+        label("内蔵推論 " + engine.state() + " · " + engine.detail());
+        label("現在の空き RAM " + sizeText(memory.availMem) + " / " + sizeText(memory.totalMem));
+        var processMemory = new android.os.Debug.MemoryInfo();
+        android.os.Debug.getMemoryInfo(processMemory);
+        label("Engawa の実使用 RAM（PSS） " + sizeText(processMemory.getTotalPss() * 1024L));
+        label("Android 温度状態 " + getSystemService(android.os.PowerManager.class).getCurrentThermalStatus());
+        Intent battery = registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (battery != null && battery.hasExtra(android.os.BatteryManager.EXTRA_TEMPERATURE)) {
+            label("バッテリー温度 " + battery.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0 + " °C");
+        }
+        if (engine.contextLength() > 0) label("コンテキスト " + engine.contextLength());
+        if (engine.tokensPerSec() > 0) label(String.format(java.util.Locale.ROOT, "前回の推論 %.1f トークン/秒", engine.tokensPerSec()));
+    }
+    private void confirmDelete() {
+        new AlertDialog.Builder(this).setTitle("アプリ内データを削除")
+                .setMessage("会話、記憶、ログ、API キー、設定、インポートしたキャラクター素材を削除します。書き出した JSON や取り込み元の ZIP は保存先に残ります。")
+                .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
+                    stopAll();
+                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); home(); }
+                    catch (Exception error) { toast("データの削除に失敗しました"); }
+                }).show();
+    }
+    private void tools() {
+        page = "tools";
+        base("スマートフォン操作", true);
+        button("会話に戻る", this::home);
+        label("操作の内容を確認してから実行します。例「音量を少し下げて」。");
+        EditText input = Ui.input(this, "具体的な操作を入力", "");
+        root.addView(input);
+        button("操作案を作成", () -> {
+            if (!store.flag("tools")) { toast("設定で操作代行を許可してください"); return; }
+            String command = input.getText().toString().strip();
+            if (command.isBlank() || command.length() > 1000) { toast("操作は1～1000文字で入力してください"); return; }
+            cancelPlan();
+            String apps = installedApps();
+            planner = Ai.run(store, new Ai.Request("tools", command, "", apps, ""), ignored -> {}, raw -> {
+                if (!foreground || !page.equals("tools")) return;
+                try { confirmTools(Rules.checkedTools(raw)); }
+                catch (Exception error) { toast("対応できる明確な操作がありません"); }
+            }, this::toast);
+        });
+        button("操作を中断", () -> {
+            cancelPlan();
+            PhoneTools.stop();
+            if (MuseOverlay.active != null) MuseOverlay.active.operationState(false);
+            toast("操作を中断しました");
+        });
+    }
+    private String installedApps() {
+        // Local planner can use this list. Cloud planner only receives it when sharing is enabled.
+        var launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        StringBuilder result = new StringBuilder();
+        for (var app : getPackageManager().queryIntentActivities(launcher, 0)) {
+            if (result.length() > 3000) break;
+            result.append(app.loadLabel(getPackageManager())).append(": ").append(app.activityInfo.packageName).append('\n');
+        }
+        return result.toString();
+    }
+    private void confirmTools(JSONArray steps) {
+        StringBuilder summary = new StringBuilder();
+        for (int i = 0; i < steps.length(); i++) {
+            JSONObject step = steps.optJSONObject(i);
+            summary.append(i + 1).append(". ").append(step.optString("tool")).append("  ")
+                    .append(step.optString("arg")).append('\n');
+        }
+        planDialog = new AlertDialog.Builder(this).setTitle("操作内容を確認")
+                .setMessage(summary + "\n表示した操作のみ実行します。")
+                .setNegativeButton("取消", null).setPositiveButton("実行", (d, w) -> {
+                    if (!foreground || !store.flag("tools")) return;
+                    if (steps.length() > 1 && MuseOverlay.active == null) {
+                        toast("複数操作には、中断ボタンを使えるよう先に常駐を開始してください。");
+                        return;
+                    }
+                    PhoneTools.execute(this, steps, value -> {
+                        if (MuseOverlay.active != null) MuseOverlay.active.operationState(false);
+                        toast(value);
+                    });
+                }).show();
+    }
+    private void cancelPlan() {
+        if (planner != null) planner.cancel();
+        planner = null;
+        if (planDialog != null) planDialog.dismiss();
+        planDialog = null;
+    }
+    private void stopAll() {
+        cancelPlan();
+        if (recognizer != null) recognizer.cancel();
+        PhoneTools.stop();
+        Ai.cancelAll();
+        store.prefs.edit().putBoolean("observe", false).apply();
+        stopService(new Intent(this, MuseOverlay.class));
+        voice.stop();
+        toast("常駐・観察・操作を停止しました");
+    }
+    private void startSpeech() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
+            return;
+        }
+        boolean onDevice = SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+        if (!onDevice && store.localAudioOnly()) { toast("端末内の音声認識を利用できません"); return; }
+        if (!onDevice && !store.flag("speechCloud")) {
+            new AlertDialog.Builder(this).setTitle("音声入力")
+                    .setMessage("端末内の認識が利用できません。Android の音声サービスが音声を外部に送る場合があります。")
+                    .setNegativeButton("取消", null).setPositiveButton("許可して開始", (d, w) -> {
+                        store.prefs.edit().putBoolean("speechCloud", true).apply();
+                        startSpeech();
+                    }).show();
+            return;
+        }
+        if (!onDevice && !SpeechRecognizer.isRecognitionAvailable(this)) {
+            toast("端末に音声入力サービスがありません"); return;
+        }
+        if (recognizer != null) recognizer.destroy();
+        recognizer = onDevice ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+                : SpeechRecognizer.createSpeechRecognizer(this);
+        recognizer.setRecognitionListener(new RecognitionListener() {
+            @Override public void onReadyForSpeech(Bundle values) { toast("話してください"); }
+            @Override public void onBeginningOfSpeech() {}
+            @Override public void onRmsChanged(float value) {}
+            @Override public void onBufferReceived(byte[] data) {}
+            @Override public void onEndOfSpeech() {}
+            @Override public void onError(int error) { toast("音声を認識できませんでした (" + error + ")"); }
+            @Override public void onPartialResults(Bundle result) {}
+            @Override public void onEvent(int type, Bundle data) {}
+            @Override public void onResults(Bundle values) {
+                var matches = values.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (matches == null || matches.isEmpty()) return;
+                if (overlayVoice && MuseOverlay.active != null) {
+                    startService(new Intent(MainActivity.this, MuseOverlay.class).putExtra("voiceText", matches.get(0)));
+                    finish();
+                } else if (chat != null) chat.setInput(matches.get(0));
+            }
+        });
+        recognizer.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP").putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, onDevice));
+    }
+    @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {
+        super.onRequestPermissionsResult(request, names, results);
+        if (request == MIC && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startSpeech();
+    }
+    private void button(String title, Runnable action) { root.addView(Ui.button(this, title, action)); }
+    private void heading(String value) { Ui.spaced(root, Ui.title(this, value, 19), 20); }
+    private void label(String value) {
+        TextView view = Ui.text(this, value, 14, Ui.MUTED);
+        Ui.padding(view, 0, 6);
+        root.addView(view);
+    }
+    private void toast(String text) { Toast.makeText(this, text, Toast.LENGTH_SHORT).show(); }
+}

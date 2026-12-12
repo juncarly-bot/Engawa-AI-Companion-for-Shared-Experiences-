@@ -1,0 +1,23 @@
+This application contains adapted code from:
+
+Miru, https://github.com/kiyotakali/Miru
+Commit cbea20b436a255e3cd26d952aaf952c003990b65
+Apache License 2.0. Adapted from miru_emotion.py and attention_engine.py;
+translated to Java and modified for bounded in-memory Android operation.
+License: Miru-Apache-2.0-LICENSE.txt.
+
+xiaoke.ai contributors, https://github.com/liupig/xiaokeai
+Commit 59a9a5f87a228f58aab27ee3eb81436def724f3a
+Apache License 2.0. Adapted from companion/backend/app/modules/glance/media_timeline.py;
+translated to Java and modified for bounded screen-text-only operation.
+License and attribution: xiaokeai-Apache-2.0-LICENSE.txt and xiaokeai-NOTICE.txt.
+No upstream character art, models, music, or voice assets are bundled.
+
+gdx-ai, https://github.com/libgdx/gdx-ai, version 1.8.2
+Commit 1e4973cda599f7740c9803f8eb4a60c027526b00
+Apache License 2.0. FSM and message type excerpts. See gdx-ai-AUTHORS.txt.
+Telegram.java was modified to remove libGDX object pooling.
+
+WhalePet, https://github.com/tianshen579/WhalePet
+Commit 0d05fc1f7d5baec380a9c4cf619ce5be4cf03c93
+Copyright (c) 2026 zhang. MIT. Adapted PetService.java native gesture handling.

@@ -1,0 +1,15 @@
+name: Muse model metadata
+on:
+  workflow_dispatch:
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Qwen distribution metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          for size in 4B 2B 0.8B; do
+            curl -fsSL --retry 2 "https://huggingface.co/api/models/unsloth/Qwen3.5-$size-GGUF?blobs=true" > "$RUNNER_TEMP/qwen-$size.json"
+            jq -cr --arg size "$size" ' . as $m | .siblings[] | select(.rfilename | test("(^Qwen.*-Q4_K_M\\.gguf$|^mmproj.*(F16|fp16).*\\.gguf$)"; "i")) | "::notice::\($size) \($m.sha) \($m.cardData.license) \(.rfilename) \(.lfs.size) \(.lfs.sha256)"' "$RUNNER_TEMP/qwen-$size.json"
+          done
