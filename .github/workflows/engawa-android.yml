@@ -8,10 +8,10 @@ on:
         options: ['none', '4B', '2B', '0.8B']
         default: 'none'
   pull_request:
-    paths: ['muse-plus/**', '.github/workflows/muse-plus-android.yml']
+    paths: ['engawa/**', '.github/workflows/engawa-android.yml']
   push:
-    branches: [main, migration/engawa]
-    paths: ['muse-plus/**', '.github/workflows/muse-plus-android.yml']
+    branches: [main, 'feature/**', 'chore/**']
+    paths: ['engawa/**', '.github/workflows/engawa-android.yml']
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: muse-plus
+        working-directory: engawa
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Engawa-debug
-          path: muse-plus/app/build/outputs/apk/debug/app-debug.apk
+          path: engawa/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
   android-tests:
@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 40
     defaults:
       run:
-        working-directory: muse-plus
+        working-directory: engawa
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -56,13 +56,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Muse-Android-test-results
-          path: muse-plus/app/build/outputs/androidTest-results/
+          name: Engawa-Android-test-results
+          path: engawa/app/build/outputs/androidTest-results/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: Muse-Android-emulator-diagnostics
+          name: Engawa-Android-emulator-diagnostics
           path: ${{ runner.temp }}/muse-android/
           if-no-files-found: ignore
 
@@ -75,7 +75,7 @@ jobs:
       MUSE_EMULATOR_MEMORY: 6144
     defaults:
       run:
-        working-directory: muse-plus
+        working-directory: engawa
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -89,8 +89,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Muse-Qwen-test-results
+          name: Engawa-Qwen-test-results
           path: |
-            muse-plus/app/build/outputs/androidTest-results/
+            engawa/app/build/outputs/androidTest-results/
             ${{ runner.temp }}/muse-android/
           if-no-files-found: ignore

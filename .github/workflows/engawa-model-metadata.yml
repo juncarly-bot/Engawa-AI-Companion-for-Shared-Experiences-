@@ -1,4 +1,4 @@
-name: Muse model metadata
+name: Engawa model metadata
 on:
   workflow_dispatch:
 jobs:
