@@ -64,7 +64,7 @@ final class ChatPanel {
         Collections.reverse(saved);
         for (JSONObject row : saved) addLine(row.optString("source").startsWith("user:") ? "あなた" : name(), row.optString("body"));
     }
-    private String name() { return store.text("name", "Muse"); }
+    private String name() { return store.text("name", CharacterProfile.ITAKO.name()); }
     private String label() {
         return switch (store.text("mode", "mock")) {
             case "mock" -> "モックモード";
