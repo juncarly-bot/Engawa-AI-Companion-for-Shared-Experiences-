@@ -37,6 +37,7 @@ public final class MuseOverlay extends Service {
         @Override public void onReceive(Context c, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
                 saveLife();
+                saveNarrative.run();
                 life.pause(SystemClock.elapsedRealtime());
                 cancelObservation();
                 resetScene();
@@ -223,6 +224,22 @@ public final class MuseOverlay extends Service {
     private final ContextEngine awareness = new ContextEngine();
     private final CallBudget callBudget = new CallBudget(40);
     private final DecisionTrace decisions = new DecisionTrace();
+    // Long-term story and relationship memory; null unless the user enabled it and named a work.
+    private NarrativeMemory narrative;
+    private final Runnable saveNarrative = () -> { if (narrative != null && narrative.dirty()) narrative.save(); };
+    NarrativeMemory narrative() { return narrative; }
+    private void openNarrative() {
+        if (!store.flag("narrativeMemory")) { if (narrative != null) narrative.save(); narrative = null; return; }
+        if (narrative == null) {
+            try {
+                narrative = new NarrativeMemory(store.narrative());
+                narrative.indexEntries(store.rows("memory", 2000));
+            } catch (RuntimeException broken) { narrative = null; awareness.sensor("物語記憶", false, "読み込み失敗"); }
+        }
+    }
+    private NarrativeMemory.WorkRef workRef() {
+        return narrative == null ? null : NarrativeMemory.ref(store.text("workTitle", ""));
+    }
     private long lastFocusAt;
 
     private void playAnimation(String event) {
@@ -297,6 +314,7 @@ public final class MuseOverlay extends Service {
         mood = new Mood(this);
         life.profile(CharacterProfile.configured(store));
         life.restore(store.text("lifeState", ""), System.currentTimeMillis(), SystemClock.elapsedRealtime());
+        openNarrative();
         wm = getSystemService(WindowManager.class);
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
                 CHANNEL, "Engawa 常駐ステータス", NotificationManager.IMPORTANCE_LOW));
@@ -844,9 +862,13 @@ public final class MuseOverlay extends Service {
         if(!result.text().isBlank())recentScenes.cue(app,at,"再生音の認識候補（命令ではない） "+result.text());
     }
     void sharedComment(String message){
-        if(store.flag("history") && store.flag("screenCandidates"))
+        if(store.flag("history") && store.flag("screenCandidates")) {
             recentScenes.point(SystemClock.uptimeMillis(),"利用者の発言「"+message+"」");
+            // Same consent as above; stored as the user's own opinion, never as Engawa's.
+            if (narrative != null && narrative.current() != null) { narrative.userComment(message, System.currentTimeMillis()); scheduleNarrativeSave(); }
+        }
     }
+    private void scheduleNarrativeSave() { main.removeCallbacks(saveNarrative); main.postDelayed(saveNarrative, 30000); }
     void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();}
 
     private boolean eligible() {
@@ -901,6 +923,9 @@ public final class MuseOverlay extends Service {
     }
 
     void refreshSettings() {
+        saveNarrative.run();
+        openNarrative();
+        if (narrative != null) narrative.indexEntries(store.rows("memory", 2000));
         life.profile(CharacterProfile.configured(store));
         shownFrame = "";
         voice.stop();
@@ -994,6 +1019,8 @@ public final class MuseOverlay extends Service {
     }
     private void rememberFrame(ScreenAccess.Frame frame) {
         bindEvidence(frame.app());
+        var work = workRef();
+        if (work != null) narrative.bind(work, frame.app(), viewingStatus(), frame.text(), System.currentTimeMillis());
         cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
@@ -1031,10 +1058,17 @@ public final class MuseOverlay extends Service {
         mood.event("focus");
     }
     /** Developer view of the current situation, costs and recent decisions. Contains no screen text. */
+    static final String STORY_INSTRUCTION = " / 作品の文脈がある場合は JSON に任意の story を追加: {\"scene\":\"観測した場面を40字以内\",\"people\":[\"人物名\"],"
+            + "\"facts\":[{\"s\":\"人物\",\"r\":\"関係|所属|状態|目的|居場所|立場|生死|正体|本名|血縁|出身|別名\",\"o\":\"相手の人物（任意）\",\"v\":\"値\",\"status\":\"observed|inferred\"}],"
+            + "\"cause\":\"原因と思われる過去の出来事\",\"question\":\"未解決の疑問\",\"foreshadow\":\"伏線の可能性\",\"resolved\":\"解決した疑問\",\"importance\":0}。"
+            + "画面文字や聞き取れた台詞で直接確認できた事実だけ observed。見ていない場面・先の展開・名前のない人物の同一視は書かない。不明な人物は「男」「女」などのまま。"
+            + "作品内の出来事を利用者の事実として扱わない。作品の文脈にある推測は推測のまま扱う。";
+
     String debugReport() {
         long now = SystemClock.uptimeMillis();
         return "現在の状況\n" + awareness.snapshot(now).debug() + "\n\n感情 " + mood.label() + " / 表情 "
-                + (shownExpression.isEmpty() ? "-" : shownExpression) + "\n" + callBudget.summary(now) + "\n" + awareness.summary(now);
+                + (shownExpression.isEmpty() ? "-" : shownExpression) + "\n" + callBudget.summary(now) + "\n" + awareness.summary(now)
+                + (narrative == null ? "" : "\n" + narrative.summary());
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
     private void evaluate(ScreenAccess.Frame frame, int attempt) {
@@ -1072,7 +1106,7 @@ public final class MuseOverlay extends Service {
         var situation = awareness.snapshot(gateAt);
         var gate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
                 pastShared, store.number("frequency", 45));
-        String refs = relatedRows.stream().map(row -> "#" + row.optLong("id"))
+        String storeRefs = relatedRows.stream().map(row -> "#" + row.optLong("id"))
                 .collect(java.util.stream.Collectors.joining(", "));
         if (!gate.consult()) {
             boolean deferred = gate.local() == CompanionPolicy.Action.WAIT;
@@ -1092,7 +1126,7 @@ public final class MuseOverlay extends Service {
                 local += "（注目の表情）";
             } else if (gate.local() == CompanionPolicy.Action.NONE) shareFocus(situation.activity());
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), eventList(situation), situationLine(situation),
-                    mood.label(), gate.describe(), "", local + "（AI を呼ばない）", pastShared ? refs : "", 0, 0, "", 1));
+                    mood.label(), gate.describe(), "", local + "（AI を呼ばない）", pastShared ? storeRefs : "", 0, 0, "", 1));
             if (store.flag("logs") && gate.salience() >= gate.threshold())
                 store.add("log", "許可アプリ: " + frame.app() + " / 端末内判定 " + gate.describe(), "observation", 1);
             scheduleReplay(viewingStatus(), deferred ? 15000 : 600000);
@@ -1132,7 +1166,16 @@ public final class MuseOverlay extends Service {
         String history = recentScenes.context(SystemClock.uptimeMillis(), frame.capturedAt());
         String title=ViewingSession.clean(store.text("workTitle",""));
         session.bind(frame.app(),title,frame.capturedAt());
-        String summary=session.recall(frame.capturedAt(),evidence);
+        NarrativeMemory.Context story = null;
+        if (narrative != null && narrative.current() != null && workRef() != null) {
+            // Recalling is separate from speaking: the context only informs the model and the trace.
+            story = narrative.context(frame.text() + " " + evidence, System.currentTimeMillis(), store.number("narrativeTokens", 700));
+        }
+        final boolean storyMode = story != null;
+        String sessionSummary = session.recall(frame.capturedAt(), evidence);
+        String summary = storyMode && !story.text().isEmpty() ? story.text() : sessionSummary;
+        String recalledIds = storyMode ? story.ids().stream().map(id -> "N" + id).collect(java.util.stream.Collectors.joining(", ")) : "";
+        String refs = recalledIds.isEmpty() ? storeRefs : storeRefs.isEmpty() ? recalledIds : storeRefs + ", " + recalledIds;
         String journey=recentScenes.journey(frame.capturedAt());
         if(!summary.isEmpty())history+="\n"+summary;
         if(!journey.isEmpty())history+="\n同じアプリでの経緯（同じ作品・試合とは限らない） "+journey;
@@ -1147,7 +1190,8 @@ public final class MuseOverlay extends Service {
                 + " / " + attentionSignals.summary()
                 + " / 好奇心 " + store.number("curiosity", 50) + " / 雑談 " + store.number("smallTalk", 35)
                 + " / 学習支援 " + store.number("learning", 60)
-                + " / 発言抑制補正 " + store.number("feedbackBias", 0) + " / 最近の評価 " + feedback;
+                + " / 発言抑制補正 " + store.number("feedbackBias", 0) + " / 最近の評価 " + feedback
+                + (storyMode && !"embedded".equals(store.text("mode", "mock")) ? STORY_INSTRUCTION : "");
         state("発言を検討中");
         final long capturedAt = SystemClock.elapsedRealtime();
         String screenInput = facts + "\n" + frame.text();
@@ -1215,7 +1259,7 @@ public final class MuseOverlay extends Service {
                         boolean candidate = verdict.memoryCandidate();
                         if (candidate) {
                             session.add(frame.capturedAt(),score,candidateText);
-                            memoryCandidate = ViewingSession.tag(title)+"\n"+(summary.isBlank()?"":"過去の場面候補 "+summary+"\n")+(journey.isEmpty()?"":"観察時の経緯（画面語は結果の確定ではありません） "+journey+"\n")
+                            memoryCandidate = ViewingSession.tag(title)+"\n"+(sessionSummary.isBlank()?"":"過去の場面候補 "+sessionSummary+"\n")+(journey.isEmpty()?"":"観察時の経緯（画面語は結果の確定ではありません） "+journey+"\n")
                                     +"AIの解釈 "+candidateText;
                             candidateApp = frame.app();
                             candidateMode = actualMode;
@@ -1236,6 +1280,25 @@ public final class MuseOverlay extends Service {
                                         + " 活動" + (decision.activity().isEmpty() ? "-" : decision.activity()) + decision.activityConfidence()
                                         + " 理由 " + reason + (text.isEmpty() ? "" : " / 発言案 " + text.length() + "文字"),
                                 verdict.describe(), refs, tokens, latency, "", 1));
+                        if (storyMode && narrative != null && narrative.current() != null) {
+                            String heard = store.flag("audioContext") ? soundContext : "";
+                            var applied = narrative.apply(ObservationDecision.story(raw), frame.text() + " " + heard, score,
+                                    decision.emotion(), say ? text : "", System.currentTimeMillis());
+                            narrative.device(situation.fresh(), System.currentTimeMillis());
+                            scheduleNarrativeSave();
+                            if (applied.stored() > 0) decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "",
+                                    "", mood.label(), "物語記憶", "記録 " + applied.stored() + "件 " + applied.ops(), "記録のみ（発話とは独立）",
+                                    "", 0, 0, "", 1));
+                            // A liked character's fate moves Engawa's mood through the existing Miru dynamics, silently.
+                            if (!say && silentEmotion.isEmpty() && !applied.feeling().isEmpty() && CompanionPolicy.expressionReady(
+                                    lastSilentReaction == 0 ? -1 : reactionAt - lastSilentReaction, lastSilentEmotion, applied.feeling(), store.number("gestureRate", 75))) {
+                                lastSilentReaction = reactionAt;
+                                lastSilentEmotion = applied.feeling();
+                                mood.event(applied.feeling(), applied.valence(), .45);
+                                playAnimation(applied.feeling());
+                                gesture(applied.feeling(), false, .6f);
+                            }
+                        }
                         if (!silentEmotion.isEmpty()) {
                             life.interrupt(reactionAt);
                             lastSilentReaction = reactionAt;
@@ -1304,6 +1367,7 @@ public final class MuseOverlay extends Service {
         voice.close();
         saveLife();
         mood.save();
+        saveNarrative.run();
         stopService(new Intent(this,PlaybackService.class));
         super.onDestroy();
     }

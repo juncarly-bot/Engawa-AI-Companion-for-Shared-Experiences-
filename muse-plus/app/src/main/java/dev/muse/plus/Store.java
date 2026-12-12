@@ -22,7 +22,8 @@ final class Store extends SQLiteOpenHelper {
         return flag("offline") || text("mode", "mock").equals("embedded");
     }
     private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
-    static final int VERSION = 2;
+    static final int VERSION = 3;
+    private static final String NARRATIVE = "CREATE TABLE IF NOT EXISTS narrative (key TEXT PRIMARY KEY, body TEXT NOT NULL, updated INTEGER NOT NULL)";
     static synchronized Store get(Context context) {
         if (instance == null) instance = new Store(context.getApplicationContext());
         return instance;
@@ -36,9 +37,12 @@ final class Store extends SQLiteOpenHelper {
     }
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, confidence INTEGER NOT NULL DEFAULT 100, disabled INTEGER NOT NULL DEFAULT 0, UNIQUE(kind,body,source))");
+        db.execSQL(NARRATIVE);
     }
     @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // v2: confidence of AI-inferred memories and a reversible "do not use" switch. Existing rows keep their data.
+        // v3: one JSON row per work graph plus the relationship row "bond" (NarrativeMemory).
+        if (oldVersion < 3) db.execSQL(NARRATIVE);
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE entries ADD COLUMN confidence INTEGER NOT NULL DEFAULT 100");
             db.execSQL("ALTER TABLE entries ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0");
@@ -128,6 +132,48 @@ final class Store extends SQLiteOpenHelper {
         return matches.subList(0, Math.min(matches.size(), MemoryRank.RECALL_LIMIT));
     }
     /** Disabled memories stay visible and exportable but are never retrieved for the model. */
+    /** Durable rows of NarrativeMemory. Raw screen text, images and audio are never written here. */
+    NarrativeMemory.Persistence narrative() {
+        return new NarrativeMemory.Persistence() {
+            @Override public String read(String key) {
+                synchronized (Store.this) {
+                    try (Cursor c = getReadableDatabase().query("narrative", new String[]{"body"}, "key=?", new String[]{key}, null, null, null)) {
+                        return c.moveToFirst() ? c.getString(0) : null;
+                    }
+                }
+            }
+            @Override public void write(String key, String value) {
+                synchronized (Store.this) {
+                    ContentValues v = new ContentValues();
+                    v.put("key", key); v.put("body", value); v.put("updated", System.currentTimeMillis());
+                    getWritableDatabase().insertWithOnConflict("narrative", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+                }
+            }
+            @Override public void delete(String key) {
+                synchronized (Store.this) { getWritableDatabase().delete("narrative", "key=?", new String[]{key}); }
+            }
+            @Override public List<String> keys(String prefix) {
+                synchronized (Store.this) {
+                    List<String> out = new ArrayList<>();
+                    try (Cursor c = getReadableDatabase().query("narrative", new String[]{"key"}, "key LIKE ? ESCAPE '\\'",
+                            new String[]{prefix.replace("%", "\\%").replace("_", "\\_") + "%"}, null, null, "key")) {
+                        while (c.moveToNext()) out.add(c.getString(0));
+                    }
+                    return out;
+                }
+            }
+        };
+    }
+
+    /** Deleting a work also deletes the approved shared-experience memories tagged with its title. */
+    synchronized int deleteWorkEntries(String title) {
+        int removed = 0;
+        for (JSONObject row : rows("memory", 10000)) {
+            if (NarrativeMemory.tagged(title, row.optString("body"))) { delete(row.optLong("id")); removed++; }
+        }
+        return removed;
+    }
+
     synchronized void setDisabled(long id, boolean disabled) {
         ContentValues values = new ContentValues();
         values.put("disabled", disabled ? 1 : 0);
@@ -173,6 +219,7 @@ final class Store extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         db.execSQL("PRAGMA secure_delete=ON");
         db.delete("entries", null, null);
+        db.delete("narrative", null, null);
         db.execSQL("VACUUM");
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
     }

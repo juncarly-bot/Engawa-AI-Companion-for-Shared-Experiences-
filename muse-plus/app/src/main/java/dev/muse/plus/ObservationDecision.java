@@ -7,7 +7,7 @@ record ObservationDecision(String action, int score, String text, String emotion
                            String activity, int activityConfidence, String reason,
                            Double valence, Double arousal, String memoryCandidate) {
     static ObservationDecision parse(String raw) throws Exception {
-        if (raw == null || raw.length() > 4096) throw new IllegalArgumentException("判定が長すぎます");
+        if (raw == null || raw.length() > 6144) throw new IllegalArgumentException("判定が長すぎます");
         JSONObject data = new JSONObject(raw);
         Object action = data.opt("act"), score = data.opt("score"), text = data.opt("text");
         if (!(action instanceof String) || !Rules.OBSERVATION_ACTIONS.contains(action)
@@ -22,6 +22,11 @@ record ObservationDecision(String action, int score, String text, String emotion
         return new ObservationDecision((String) action, (int) score, spoken,
                 string(data, "emotion"), string(data, "activity"), activityScore, string(data, "reason"),
                 number(data, "self_valence", -1, 1), number(data, "self_arousal", 0, 1), memory);
+    }
+    /** Optional narrative note of the same answer; invalid or missing notes are empty, never an error. */
+    static StoryNote story(String raw) {
+        try { return raw == null || raw.length() > 6144 ? StoryNote.EMPTY : StoryNote.parse(new JSONObject(raw).opt("story")); }
+        catch (Exception invalid) { return StoryNote.EMPTY; }
     }
     private static String string(JSONObject data, String key) {
         Object value = data.opt(key);

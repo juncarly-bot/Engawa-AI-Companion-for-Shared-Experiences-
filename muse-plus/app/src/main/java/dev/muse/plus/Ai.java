@@ -339,7 +339,14 @@ final class Ai {
 
     private static String mock(Request request) throws Exception {
         return switch (request.task) {
-            case "observe" -> request.screen.contains("【模擬勝利】")
+            case "observe" -> request.screen.contains("【模擬物語】")
+                    ? new JSONObject().put("act", "react").put("score", 88).put("text", "").put("emotion", "curious")
+                        .put("activity", "video").put("activity_confidence", 90).put("reason", "novel")
+                        .put("story", new JSONObject().put("scene", "【モック】ミナが青い鍵を井戸に隠した").put("importance", 80)
+                            .put("people", new JSONArray().put("ミナ"))
+                            .put("facts", new JSONArray().put(new JSONObject().put("s", "ミナ").put("r", "居場所").put("v", "井戸").put("status", "observed")))
+                            .put("question", "【モック】鍵は誰のものか")).toString()
+                    : request.screen.contains("【模擬勝利】")
                     ? new JSONObject().put("act", "react").put("score", 90).put("text", "")
                         .put("emotion", "happy").put("activity", "game").put("activity_confidence", 95)
                         .put("reason", "novel").toString()
