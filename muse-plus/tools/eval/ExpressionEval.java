@@ -184,6 +184,7 @@ public final class ExpressionEval {
 
     // ------------------------------------------------------------------ model client
 
+    static int errors;
     static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
 
     static JSONObject call(String url, String model, String system, String user, int maxTokens, String screen) throws Exception {
@@ -200,8 +201,16 @@ public final class ExpressionEval {
             var response = HTTP.send(request.POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8)).build(),
                     HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (response.statusCode() == 429 && attempt < 4) { Thread.sleep(15000L * (attempt + 1)); continue; }
-            if (response.statusCode() / 100 != 2) return new JSONObject().put("content", "").put("error", "HTTP " + response.statusCode());
-            JSONObject o = new JSONObject(response.body());
+            if (response.statusCode() / 100 != 2) {
+                if (errors++ < 3) System.err.println("model HTTP " + response.statusCode() + ": " + clip(response.body(), 300));
+                return new JSONObject().put("content", "").put("error", "HTTP " + response.statusCode());
+            }
+            JSONObject o;
+            try { o = new JSONObject(response.body().strip()); }
+            catch (Exception notJson) {
+                if (errors++ < 3) System.err.println("model body: " + clip(response.body(), 300));
+                return new JSONObject().put("content", "").put("error", "not json");
+            }
             JSONObject usage = o.optJSONObject("usage");
             String content = o.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content");
             return new JSONObject().put("content", content).put("in", usage == null ? 0 : usage.optInt("prompt_tokens"))

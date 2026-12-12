@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   eval:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -41,9 +41,18 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '21'}
+      - name: Select models ("[expression-eval:github]" runs one entry)
+        id: pick
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          only=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[expression-eval:\([^]]*\)\].*/\1/p' | head -1)
+          if [[ -z "$only" || "$only" == '${{ matrix.model }}' ]]; then echo run=1 >> "$GITHUB_OUTPUT"; fi
       - name: Android SDK 35 (compile-time classpath only)
+        if: steps.pick.outputs.run == '1'
         run: bash ci/setup-android.sh
       - name: Run scenarios with a real model
+        if: steps.pick.outputs.run == '1'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_MODEL: ${{ env.JUDGE_MODEL_ID }}
