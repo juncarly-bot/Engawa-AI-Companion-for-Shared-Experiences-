@@ -98,7 +98,10 @@ public final class ExpressionEval {
         engine.activity(sc.mode(), 100, true, 0);
         for (int i = 0; i < sc.steps().size(); i++) {
             Step st = sc.steps().get(i);
-            long clock = st.day() * DAY + st.t() * 1000L + 1;
+            // Steps with a player clock use story time (an episode lasts 24 minutes), others the scenario seconds.
+            long player = NarrativeMemory.playerClock(st.screen());
+            NarrativeMemory.WorkRef workOfStep = NarrativeMemory.ref(st.work());
+            long clock = st.day() * DAY + (player >= 0 ? (workOfStep == null ? 0 : workOfStep.episode()) * 3_600_000L + player : st.t() * 1000L) + 1;
             long wall = T0 + clock;
             engine.frame(clock, sc.app(), st.screen(), st.screen().hashCode() * 2654435761L);
             NarrativeMemory.WorkRef ref = memory ? NarrativeMemory.ref(st.work()) : null;

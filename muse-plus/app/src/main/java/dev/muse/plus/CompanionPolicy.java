@@ -203,7 +203,9 @@ final class CompanionPolicy {
         if (s.tense()) interrupt.add("緊迫した場面の直後");
         if (!p.paceReady()) blockers.add("前回の発言から間もない");
         if (lively && !p.voiceReady()) voiceBlockers.add("音声の間隔");
-        if (s.recentUtterances() >= utteranceCap(s.activity(), lively)) blockers.add("10分間の発言回数の上限");
+        // Lively: a climax may go two remarks over the ten-minute cap.
+        int cap = utteranceCap(s.activity(), lively) + (lively && (s.importance() >= 60 || q.score() >= 90) ? 2 : 0);
+        if (s.recentUtterances() >= cap) blockers.add("10分間の発言回数の上限");
         if (silentPreferred) blockers.add("無言の反応を優先");
         if (q.recentTexts().stream().anyMatch(previous -> Rules.duplicate(q.text(), previous))) blockers.add("発言の重複");
         boolean speak = wantsSpeech && blockers.isEmpty();
