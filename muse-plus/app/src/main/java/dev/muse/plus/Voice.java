@@ -78,7 +78,14 @@ final class Voice {
             @Override public void onStop(String id, boolean interrupted) { end(id); }
         });
         String text = request.text.substring(0, Math.min(request.text.length(), 3900));
-        boolean accepted = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) == TextToSpeech.SUCCESS;
+        Store settings = Store.get(context);
+        float energy = MuseOverlay.active == null ? .5f : MuseOverlay.active.moodState().energy();
+        float tone = (energy - .5f) * settings.number("expressionStrength", 60) / 100f;
+        engine.setSpeechRate(1 + tone * .30f);
+        engine.setPitch(1 + tone * .20f);
+        android.os.Bundle options = new android.os.Bundle();
+        options.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, settings.number("voiceVolume", 100) / 100f);
+        boolean accepted = engine.speak(text, TextToSpeech.QUEUE_FLUSH, options, utteranceId) == TextToSpeech.SUCCESS;
         if (!accepted) currentId = null;
         return accepted;
     }

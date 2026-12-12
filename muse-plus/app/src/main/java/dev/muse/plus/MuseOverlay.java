@@ -36,6 +36,7 @@ public final class MuseOverlay extends Service {
     private final BroadcastReceiver display = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                saveLife();
                 life.pause(SystemClock.elapsedRealtime());
                 cancelObservation();
                 resetScene();
@@ -121,6 +122,7 @@ public final class MuseOverlay extends Service {
             if (routine != presentedAction) {
                 var previous = presentedAction;
                 presentedAction = routine;
+                saveLife();
                 if (routine == LifeEngine.Action.IDLE && (previous == LifeEngine.Action.TEA || previous == LifeEngine.Action.REST))
                     mood.event(previous == LifeEngine.Action.TEA ? "tea" : "rest");
                 routineAnimation = routine == LifeEngine.Action.IDLE || routine == LifeEngine.Action.WATCH
@@ -128,17 +130,24 @@ public final class MuseOverlay extends Service {
                 if (routine == LifeEngine.Action.WATCH && restMove != null) restMove.cancel();
                 if (routine == LifeEngine.Action.REST && previous == LifeEngine.Action.IDLE) adjustRestPosition(now);
             }
-            if ("idle".equals(expression) && routine != LifeEngine.Action.IDLE) expression = routine.expression;
+            if ("idle".equals(expression) && routine != LifeEngine.Action.IDLE) {
+                expression = switch (life.stage()) {
+                    case "satisfied", "wake" -> "happy";
+                    case "doze" -> "sleepy";
+                    case "ponder" -> "serious";
+                    default -> routine.expression;
+                };
+            }
             if (!speaking && animation == null) {
                 String frame = routineAnimation == null ? null : routineAnimation.frameAt(life.elapsedInAction());
                 if (frame != null) expression = frame;
             }
             badge.setScaleY(routineScale(routine, life.elapsedInAction()));
-            if (nextBlink == 0) nextBlink = now + 3000 + (long) (Math.random() * 4000);
+            if (nextBlink == 0) nextBlink = now + (3000 + (long) (Math.random() * 4000)) * 100 / store.number("motionTempo", 100);
             boolean allowBlink = !store.flag("disableBlink") && !expression.equals("sleep");
             if (allowBlink && now >= nextBlink) {
                 blinkUntil = now + 250;
-                nextBlink = now + 3000 + (long) (Math.random() * 4000);
+                nextBlink = now + (3000 + (long) (Math.random() * 4000)) * 100 / store.number("motionTempo", 100);
             }
             boolean blink = allowBlink && now < blinkUntil;
             String mouth = speaking && !store.flag("disableLipSync") && !expression.equals("sleep")
@@ -148,9 +157,10 @@ public final class MuseOverlay extends Service {
                 if (frame == null) animation = null;
                 else if (!blink && mouth.isEmpty()) expression = frame;
             }
-            String frameKey = expression + "/" + blink + "/" + mouth;
+            String stage = life.stage();
+            String frameKey = stage + "/" + expression + "/" + blink + "/" + mouth;
             if (!frameKey.equals(shownFrame)) {
-                var drawable = CharacterPack.frame(MuseOverlay.this, expression, blink, mouth);
+                var drawable = CharacterPack.frame(MuseOverlay.this, expression, blink, mouth, stage);
                 shownExpression = blink ? "blink" : mouth.isEmpty() ? expression : mouth;
                 if (drawable != null) {
                     badge.setBackground(drawable);
@@ -160,6 +170,7 @@ public final class MuseOverlay extends Service {
                 }
                 shownFrame = frameKey;
             }
+            if (badge.getBackground() instanceof android.graphics.drawable.LayerDrawable) badge.invalidate();
             main.postDelayed(this, 200);
         }
     };
@@ -235,6 +246,8 @@ public final class MuseOverlay extends Service {
             }
         });
         mood = new Mood(this);
+        life.profile(CharacterProfile.configured(store));
+        life.restore(store.text("lifeState", ""), System.currentTimeMillis(), SystemClock.elapsedRealtime());
         wm = getSystemService(WindowManager.class);
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
                 CHANNEL, "Engawa 常駐ステータス", NotificationManager.IMPORTANCE_LOW));
@@ -352,7 +365,7 @@ public final class MuseOverlay extends Service {
         if (edgeDistance > Ui.dp(this, 12)) return;
         int bottom = Math.max(0, maxOffset(false) - Math.max(badgeSize(), Ui.dp(this, 140)));
         int anchor = Math.max(0, Math.min(bottom, store.number("y", maxOffset(false) / 3)));
-        int destination = Rules.restingPosition(anchor, bottom, Ui.dp(this, 18));
+        int destination = Rules.restingPosition(anchor, bottom, Ui.dp(this, store.number("restDistance", 18)));
         if (params.y == destination) return;
         LinearLayout window = surface;
         restMove = android.animation.ValueAnimator.ofInt(params.y, destination);
@@ -532,6 +545,7 @@ public final class MuseOverlay extends Service {
             @Override public boolean onTouch(View view, MotionEvent event) {
                 int action = event.getActionMasked();
                 if (action == MotionEvent.ACTION_DOWN) {
+                    life.wake(SystemClock.elapsedRealtime());
                     characterTouched = true;
                     lastCharacterTouch = SystemClock.elapsedRealtime();
                     if (restMove != null) restMove.cancel();
@@ -589,6 +603,7 @@ public final class MuseOverlay extends Service {
         menu.getMenu().add(0, 1, 0, "なでる");
         menu.getMenu().add(0, 2, 0, "左端へ");
         menu.getMenu().add(0, 3, 0, "右端へ");
+        menu.getMenu().add(0, 5, 0, "1分間隠す");
         menu.getMenu().add(0, 4, 0, "常駐を停止");
         menu.setOnMenuItemClickListener(item -> {
             if (badge != anchor) return false;
@@ -599,6 +614,15 @@ public final class MuseOverlay extends Service {
                     render(false);
                 }
                 case 4 -> stopSelf();
+                case 5 -> {
+                    voice.stop();
+                    hideBubble();
+                    cancelObservation();
+                    resetScene();
+                    life.pause(SystemClock.elapsedRealtime());
+                    removeSurface();
+                    main.postDelayed(() -> { if (active == this && surface == null) render(false); }, 60000);
+                }
                 default -> { return false; }
             }
             return true;
@@ -671,7 +695,7 @@ public final class MuseOverlay extends Service {
 
     private boolean eligible() {
         PowerManager power = getSystemService(PowerManager.class);
-        return !expanded && store.flag("observe") && ScreenAccess.active != null
+        return surface != null && !expanded && store.flag("observe") && ScreenAccess.active != null
                 && power.isInteractive() && power.getCurrentThermalStatus() < PowerManager.THERMAL_STATUS_SEVERE
                 && !Rules.quiet(LocalTime.now().getHour(), store.number("quietFrom", 22), store.number("quietTo", 7));
     }
@@ -706,7 +730,13 @@ public final class MuseOverlay extends Service {
         main.removeCallbacks(observe);
         main.postDelayed(observe, Rules.observationDelay(now, firstChangeAt));
     }
+    private void saveLife() {
+        store.prefs.edit().putString("lifeState", life.snapshot(System.currentTimeMillis())).apply();
+    }
+
     void refreshSettings() {
+        life.profile(CharacterProfile.configured(store));
+        shownFrame = "";
         voice.stop();
         if (chat != null) chat.stop();
         cancelObservation();
@@ -873,7 +903,7 @@ public final class MuseOverlay extends Service {
                             main.postDelayed(observe, replay > 0 ? replay : 600000);
                         }
                         int threshold = Math.max(25, Math.min(95, 88 - store.number("frequency", 45) / 2
-                                + store.number("feedbackBias", 0)));
+                                + store.number("feedbackBias", 0) + Math.round((.5f - mood.energy()) * 12)));
                         boolean silentPreferred = Rules.preferSilent(store.flag("preferSilent"), actualMode, act);
                         boolean say = speechReady(SystemClock.elapsedRealtime()) && !silentPreferred && Rules.maySpeak(act, score, threshold, text, "")
                                 && recentSuggestions.stream().noneMatch(previous -> Rules.duplicate(text, previous));
@@ -949,6 +979,7 @@ public final class MuseOverlay extends Service {
         removeSurface();
         unregisterReceiver(display);
         voice.close();
+        saveLife();
         mood.save();
         super.onDestroy();
     }

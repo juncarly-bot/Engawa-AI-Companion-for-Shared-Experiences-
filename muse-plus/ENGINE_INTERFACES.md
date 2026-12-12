@@ -11,3 +11,7 @@
 | 確認済みの記憶候補 → 保存・検索・編集・削除 | Store、ContextData |
 
 LifeEngine はネットワークと Android UI に依存しません。CharacterProfile の嗜好を使い、気分と記憶の保存は Android 側が担当します。
+
+## キャラクター側の接続契約
+
+LifeEngine.stage() は現在の動作を素材パックのキーとして返します。保存用の文字列は LifeEngine が生成・復元し、Android 側が保存します。CharacterProfile は設定と Store.rows の承認済み共同体験から読み取ります。共同鑑賞からは既存の検証済み感情と活動分類を受け取り、認識処理や記憶の書き込みは各担当に委ねます。

@@ -26,7 +26,7 @@ final class LifeEngine {
         public boolean onMessage(LifeEngine life, Telegram message) { return false; }
     }
 
-    private final CharacterProfile profile;
+    private CharacterProfile profile;
     private final DefaultStateMachine<LifeEngine, Action> machine = new DefaultStateMachine<>(this, Action.IDLE);
     private long now, startedAt, nextRoutine, nextUpdate, resumeElapsed, suspendedAt = -1;
     private Action resume, last = Action.IDLE;
@@ -65,7 +65,70 @@ final class LifeEngine {
         machine.changeState(Action.WATCH);
     }
 
+    void profile(CharacterProfile value) { profile = value; }
+
+    String stage() {
+        long t = elapsedInAction();
+        return switch (action()) {
+            case TEA -> t < 800 ? "hold" : t < 2200 ? "aroma" : t < 3200 ? "lift"
+                    : t < 5200 ? "sip" : t < 6300 ? "satisfied" : "lower";
+            case READ -> t < 1000 ? "open_book" : t >= 17000 ? "bookmark"
+                    : t >= 9000 && t < 11200 ? "ponder" : t % 6000 < 900 ? "page" : "read";
+            case REST -> t < 1800 ? "stretch" : "rest";
+            case SLEEP -> t < 3500 ? "doze" : t >= 33000 ? "wake" : "sleep";
+            case WATCH -> resume == Action.READ && t < 800 ? "bookmark" : "watch";
+            default -> "idle";
+        };
+    }
+
+    String snapshot(long wall) {
+        return wall + "," + action() + "," + elapsedInAction() + "," + last + "," + resume + "," + resumeElapsed
+                + "," + Math.max(0, nextRoutine - now);
+    }
+
+    void restore(String saved, long wall, long time) {
+        if (saved.isEmpty()) return;
+        try {
+            String[] parts = saved.split(",");
+            long away = wall - Long.parseLong(parts[0]);
+            if (away < 0 || away > 3600000) return;
+            Action current = Action.valueOf(parts[1]);
+            long elapsed = Long.parseLong(parts[2]) + away;
+            last = Action.valueOf(parts[3]);
+            now = time;
+            nextRoutine = time + Math.max(0, Long.parseLong(parts[6]) - away);
+            if (current == Action.IDLE || elapsed >= current.duration) return;
+            resume = parts[4].equals("null") ? null : Action.valueOf(parts[4]);
+            resumeElapsed = Long.parseLong(parts[5]);
+            machine.changeState(current);
+            startedAt = time - elapsed;
+        } catch (IllegalArgumentException | IndexOutOfBoundsException invalid) {
+            resume = null;
+        }
+    }
+
+    void wake(long time) {
+        if (action() == Action.SLEEP || resume == Action.SLEEP) {
+            resume = null;
+            now = time;
+            machine.changeState(Action.SLEEP);
+            startedAt = time - 33000;
+        }
+    }
+
     private void advance(Action action) {
+        boolean focused = "ゲーム".equals(context.activity()) || "動画".equals(context.activity());
+        if (focused && action != Action.IDLE && action != Action.WATCH) {
+            interrupt(now);
+            return;
+        }
+        if (focused && action == Action.WATCH) return;
+        if (resume != null && !allowed(resume)) resume = null;
+        if (!allowed(action)) {
+            machine.changeState(Action.IDLE);
+            nextRoutine = now + 12000;
+            return;
+        }
         if (context.frequency() == 0 && action != Action.IDLE && action != Action.WATCH) {
             machine.changeState(Action.IDLE);
             return;
@@ -88,7 +151,6 @@ final class LifeEngine {
         if (context.frequency() == 0 || now < nextRoutine) return;
         if (nextRoutine == 0) { nextRoutine = now + 12000; return; }
         boolean night = context.hour() >= 23 || context.hour() < 6;
-        boolean focused = "ゲーム".equals(context.activity()) || "動画".equals(context.activity());
         if (focused) {
             nextRoutine = now + 20000;
             reason = "鑑賞を優先";
@@ -107,6 +169,15 @@ final class LifeEngine {
         machine.changeState(selected);
     }
 
+    private boolean allowed(Action value) {
+        return switch (value) {
+            case TEA -> context.tea();
+            case READ -> context.reading();
+            case SLEEP -> context.sleep();
+            default -> true;
+        };
+    }
+
     private double score(Action action, double value) { return action == last ? value - .38 : value; }
     Action action() { return machine.getCurrentState(); }
     long elapsedInAction() { return Math.max(0, now - startedAt); }
@@ -115,5 +186,5 @@ final class LifeEngine {
         if (elapsed < 900) return Phase.START;
         return action().duration - elapsed < 900 ? Phase.END : Phase.CONTINUE;
     }
-    String summary() { return action().label + (action() == Action.IDLE ? "" : " / " + phase()) + " / " + reason; }
+    String summary() { return action().label + (action() == Action.IDLE ? "" : " / " + stage()) + " / " + reason; }
 }

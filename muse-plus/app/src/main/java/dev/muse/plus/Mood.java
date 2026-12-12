@@ -76,7 +76,9 @@ final class Mood {
         relax(System.currentTimeMillis());
         if (android.os.SystemClock.elapsedRealtime() < emotionUntil) {
             return switch (emotion) {
-                case "win", "pet", "funny" -> "happy";
+                case "win", "pet" -> "happy";
+                case "funny" -> "laugh";
+                case "tea", "rest" -> "relaxed";
                 case "surprise" -> "surprise";
                 case "loss", "sad" -> "sad";
                 case "interesting" -> "think";

@@ -131,6 +131,19 @@ public final class MainActivity extends Activity {
         chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
         root.addView(chat.view, new LinearLayout.LayoutParams(-1, 0, 1));
     }
+    private void characterOptions() {
+        base("キャラクターの詳細", true);
+        button("設定に戻る", this::settings);
+        field("話し方", "voiceStyle", CharacterProfile.ITAKO.voiceStyle());
+        field("興味", "interests", CharacterProfile.ITAKO.interests());
+        slider("お茶の好み", "teaPreference", 0, 100, 30);
+        slider("読書の好み", "readingPreference", 0, 100, 20);
+        slider("感情表現の強さ", "expressionStrength", 0, 100, 60);
+        slider("まばたきの頻度（%）", "motionTempo", 50, 150, 100);
+        slider("移動距離（dp）", "restDistance", 0, 32, 18);
+        slider("読み上げ音量（%）", "voiceVolume", 0, 100, 100);
+    }
+
     private void settings() {
         if (recognizer != null) recognizer.cancel();
         page = "settings";
@@ -172,7 +185,7 @@ public final class MainActivity extends Activity {
         heading("人格と音声");
         field("名前", "name", CharacterProfile.ITAKO.name());
         field("人格・口調・一人称・関心・学習方針・カスタム指示", "persona",
-                CharacterProfile.ITAKO.prompt());
+                CharacterProfile.ITAKO.personality());
         toggle("自発的な発言を読み上げる", "speakProactive");
         toggle("端末内音声認識が使えない場合に外部音声サービスを許可", "speechCloud");
         toggle("OCR を中国語に切り替える（既定は日本語）", "ocrChinese");
@@ -192,6 +205,7 @@ public final class MainActivity extends Activity {
         label("送信前の概算を予約額に加算します。通信エラー時も予約額は残ります。");
 
         heading("キャラクターの生活");
+        button("キャラクターの詳細", this::characterOptions);
         slider("キャラクターの大きさ", "characterSize", 64, 160, 110);
         slider("キャラクターの透明度（%）", "characterOpacity", 30, 100, 100);
         toggle("呼吸の動きを停止", "disableBreathing");
