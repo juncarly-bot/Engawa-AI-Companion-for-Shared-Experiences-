@@ -165,9 +165,10 @@ final class Predictions {
             // Spoiler guard: only observations after the prediction and within what has been watched.
             if (p.pos >= 0 && (pos <= p.pos || pos > cap)) continue;
             if (p.pos < 0 && wall <= p.made) continue;
-            boolean subject = p.subject.isEmpty() || norm.contains(StoryGraph.normalize(p.subject));
+            // "game" is the prompt's word for the match itself, not a name that appears on screen.
+            boolean subject = p.subject.isEmpty() || "game".equalsIgnoreCase(p.subject) || norm.contains(StoryGraph.normalize(p.subject));
             // Share of the predicted words (without the subject) seen now; a few common bigrams are not enough.
-            java.util.Set<String> want = Rules.tokens(p.subject.isEmpty() ? p.expect : p.expect.replace(p.subject, ""));
+            java.util.Set<String> want = Rules.tokens(p.subject.isEmpty() || "game".equalsIgnoreCase(p.subject) ? p.expect : p.expect.replace(p.subject, ""));
             java.util.Set<String> seen = new java.util.HashSet<>(want);
             seen.retainAll(Rules.tokens(evidence));
             int overlap = seen.size();

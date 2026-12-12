@@ -63,3 +63,19 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 | 作品の永続化 | Store.narrative()（v3 narrative 表）、Store.like（第2段の候補） |
 
 これらは Android に依存しない（Store を除く）。ObservationDecision の既存フィールドは変更せず、story は ObservationDecision.story(raw) で別に検証する。物語記憶が無効のときは ViewingSession の従来経路が使われる。
+
+## 予想・日記・生活サポート（feature/daily-life）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 観察応答の predict / check（未信頼）→ 検証済みの予想、端末が決めた結果と感情 | Predictions.guess / checks、NarrativeMemory.predict / apply(…, checks) / observeApp / round / takeSettled |
+| 予想の一覧（UI 用） | NarrativeMemory.predictions().all()（Prediction の status・expect・basis・confidence・pos・made・evidence）、summary() |
+| UsageStatsManager の前面アプリ区間と画面の点灯 → 分類別の利用時間 | UsageReader.read → LifeSupport.use / screen |
+| 利用時間・時刻・設定・本人の発言 → 声かけ 1 件（種類・段階・分類・分数） | LifeSupport.check、userSaid、round。Nudge は文を持たない |
+| 声かけ・予想の結果・日記の材料 → 人格の言葉と表情 | PersonaLines.nudge / prediction / diary*（判断と口調を分離） |
+| 日記の取得・検索・訂正・削除（UI 用） | Diary.Book.days(limit) / get(date) / search(q, limit) / edit(date, body) / delete(date) / index(limit)。Entry は date・body・items（kind・ref・line）・edited・by |
+| 元の記録の削除 → 日記の文の削除 | Diary.Book.forgetSource / forgetSources / forgetEvent（Store.delete、Store.deleteWorkEntries(title, key) から自動） |
+| 一日の利用状況（UI 用） | LifeSupport.minutes(day) / rounds(day) / goal(day) / goalReached(day) / summary(now)。常駐中は MuseOverlay.active.wellbeing() |
+
+Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せず、時刻を引数で受け取ります。保存は既存の narrative 表（"predictions"、"diary:YYYY-MM-DD"）と設定（"wellbeing"）で、DB スキーマは変更していません。日記の任意の書き直しだけが MuseOverlay.polishDiary から Ai.run を1日1回まで呼びます。
+

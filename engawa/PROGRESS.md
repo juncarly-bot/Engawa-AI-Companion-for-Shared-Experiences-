@@ -307,3 +307,24 @@ main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-mem
 - 実モデル評価は、コミットメッセージに `[expression-eval]`（全モデル）か `[expression-eval:4B]`（1モデル）を入れて push すると、`.github/workflows/engawa-expression-eval.yml` が実行される。結果は Artifact の report-*.md と turns-*.json。Hugging Face が 429 を返すことがある。
 - 話し方の閾値は CompanionPolicy（lively 分岐）、感情の規則は Appraisal、発言の整形は Commentary にまとまっている。変える前に ExpressionTest と tools/eval で比較する。
 - 次の候補：人による A/B 採点、クラウドモデルでの story 欄の品質、Motorola edge 40 での内蔵 4B の遅延測定、皮肉など規則で読めない感情表現の扱い。
+
+## 予想と答え合わせ・共同体験の日記・生活サポート（feature/daily-life）
+
+起点は integration/engawa-experience（PR #4、dd90dcb）。PR #4 に未収録だった物語記憶の続き（c8b072c、aa6f866）を取り込んだ。仕様は Issue #5 と `.kiro/specs/daily-life/`。新しいフレームワーク、DB スキーマの変更、新規素材、VOICEVOX は追加していない。指さしは未実装。
+
+- [x] 予想（Predictions）：観察 AI の任意の predict を端末で検証して記録し、後の画面だけで的中・外れ・部分的中を決める。決着しない予想は判定不能。結果は Appraisal.Feeling として Mood と表情に渡す。巻き戻し中は後で立てた予想を AI に渡さない。
+- [x] 日記（Diary）：その日の作品の出来事・Engawa の気持ち・利用者の感想・予想・承認済みの記憶・利用時間の合計だけから、東北イタコの言葉で書く。1日1回の任意の書き直しは記録外の語があれば捨てる。訂正・検索・削除の画面、作品・記憶・感想の削除の連鎖、翌日のプロンプトと会話パネルでの参照。
+- [x] 生活サポート（LifeSupport・UsageReader）：使用状況へのアクセスを許可した場合だけ、端末内で分類別の利用時間を集計し、夜更かし・長時間の動画やゲーム・脱線・休憩不足・連敗に声をかけ、勉強と目標達成を褒める。AI は呼ばない。段階、間隔、1日の上限、「今日は不要」、休日、試験に対応。画面消灯は利用に数えない。
+- [x] 人格（PersonaLines・CharacterProfile）：判断と口調を分離。東北イタコを面倒見のよい姉に変更。
+- [x] JVM 試験 179件中177件成功（新規 32件。失敗2件は従来どおりスタブ環境固有の AnimationSpecTest）。Engawa APK ワークフローの Android 15 エミュレーター試験は 500d77c・8054cc3・4fa4ea7 で失敗0（新規 DailyLifeTest 2件を含む）。
+- [x] 実モデル（Qwen3.5 4B、tools/eval）：3回実行。発言の未視聴の展開への言及は0、日記の書き直しで記録外の語は0。4B の予想の多くは疑問や言い直しで、除外規則を追加した。採用された予想は抽象的で、端末による判定は0件（誤判定も0件）。詳しくは EXPRESSION_EVAL.md。
+- [ ] 実機（Motorola edge 40）：UsageStats の精度、声かけの頻度と受け止め方、電池。端末は未接続。
+- [ ] クラウドの大きなモデルでの予想の具体性と答え合わせの発生率。API キーが無く、GitHub Models は評価に使える応答を返さなかった。
+
+### 引き継ぎ
+
+- 入口：観察の判断後に MuseOverlay が NarrativeMemory.apply(…, checks)（作品あり）または observeApp（作品なし）で答え合わせを行い、その後 predict で新しい予想を記録する。生活サポートは MuseOverlay.dailyTick（3分ごと、画面点灯中のみ）→ lifeTick → UsageReader.read → LifeSupport.check → deliver。日記は同じ tick の writeDiaryIfDue。
+- 設定キー：lifeSupport（0〜3、既定0）、bedHour（既定24）、diary、wellbeing（日ごとの集計 JSON）、diaryTried。予想は narrative 表の "predictions"、日記は "diary:YYYY-MM-DD"。
+- 規則を変える前に PredictionsTest・LifeSupportTest・DiaryTest を先に変え、`[expression-eval:4B]` で実モデルの指標（EXPRESSION_EVAL.md の「予想と日記」）を比較する。
+- 次の候補：予想を具体的な行動（「〇〇が△△する」）に限るよう 4B に例を示す、クラウドモデルでの比較、実機での声かけの感じ方の聞き取り、任意の指さし。
+

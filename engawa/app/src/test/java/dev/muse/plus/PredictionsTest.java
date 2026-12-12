@@ -143,6 +143,18 @@ public class PredictionsTest {
         assertEquals(2, m.takeSettled().size());
     }
 
+    @Test public void gameEventPredictionsAreCheckedAgainstTheScreenWithoutAWork() {
+        var m = new NarrativeMemory(new NarrativeScenarioTest.MapStore());
+        var p = m.predict("game.app", new Predictions.Guess("game", "次は氷のステージで雪の巨人が出る", "氷の城の看板が見えた", 70), true,
+                "氷の城の看板が見えた", "", NarrativeScenarioTest.T0);
+        assertNotNull(p);
+        assertEquals("event", p.kind);
+        m.observeApp("game.app", "氷の城の看板が見えた", NarrativeScenarioTest.T0, Map.of());
+        assertEquals("not by the frame that produced it", Predictions.Status.OPEN, p.status);
+        m.observeApp("game.app", "STAGE 3 氷のステージ 雪の巨人が出る！", NarrativeScenarioTest.T0 + MIN, Map.of());
+        assertEquals(Predictions.Status.HIT, p.status);
+    }
+
     @Test public void predictionsPersistAndAreDeletedWithTheirWork() {
         var store = new NarrativeScenarioTest.MapStore();
         var m = watching(store, 0);
