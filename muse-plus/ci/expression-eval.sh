@@ -12,7 +12,8 @@ curl -fsSL --retry 3 -o "$json" https://repo1.maven.org/maven2/org/json/json/202
 expected=$(curl -fsSL https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar.sha1 | cut -c1-40)
 echo "$expected  $json" | sha1sum -c
 classes="$work/classes"; mkdir -p "$classes"
-javac --release 17 -nowarn -cp "$json" -sourcepath app/src/main/java -d "$classes" tools/eval/ExpressionEval.java
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/platforms/android-35/android.jar"
+javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java -d "$classes" tools/eval/ExpressionEval.java
 
 if [[ "$model" == github ]]; then
   export LLM_URL=https://models.github.ai/inference LLM_MODEL="${GITHUB_MODEL:-openai/gpt-4.1-mini}" LLM_KEY="$GITHUB_TOKEN"
