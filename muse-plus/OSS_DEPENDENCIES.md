@@ -26,3 +26,20 @@
 - [SenseVoice Small 変換済みモデル](https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/tree/2365baeacb507f821a0c8120fcee3d484dba7a07) の model.int8.onnx と tokens.txt は SoundModel が個別に取得・検証します。モデルの LICENSE が指す [FunASR モデル利用条件](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE) は推論コードとは別です。APK・Git にモデルとテスト音声は含めません。手動 CI は同じ配布元の ja.wav を検証環境だけに取得します。
 - **VOICEVOX:東北イタコ**。[公式ポリシー](https://github.com/VOICEVOX/voicevox_resource/blob/220c978b81c02419831bc84644ba5f2ded877131/character_info/東北イタコ_ab4c31a3-8769-422a-b412-708f5ae637e8/policy.md) と [音源利用規約](https://zunko.jp/con_ongen_kiyaku.html) を参照。生成した音声を使う場合は上記クレジットを表示し各用途の制限を守ってください。ItakoVoice は /speakers で UUID を照合し /audio_query と /synthesis を呼びます。ENGINE、モデル、人物素材、音声サンプルは配布しません。
 - [whisper.cpp v1.7.6](https://github.com/ggml-org/whisper.cpp/tree/v1.7.6) は MIT。ホスト比較にのみ使用。YAMNet は多種の音響ラベルに有利ですが追加のモデルと推論経路を必要とするため保留。sherpa-onnx のオフライン話者分離は区間分割と話者埋め込みモデルが別途必要です。匿名の話者交代も未導入で、実在人物の本人識別は行いません。
+
+## 統合認知ブランチの追加分
+
+| 配布物 | 版・取得元 | SHA-256 | 扱い |
+|---|---|---|---|
+| tensorflow-lite | [2.16.1 AAR](https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite/2.16.1/tensorflow-lite-2.16.1.aar) | 34b065817e294e7dd3569504e8b9454938ceae453b6a459da54d5f6e45d3c94e | Apache-2.0、JNI 同梱 |
+| tensorflow-lite-api | [2.16.1 AAR](https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-api/2.16.1/tensorflow-lite-api-2.16.1.aar) | 885b95bc9e47a4aa5cf8e71523aed9b05e397cfef1ea09773f13fea8b649fcee | Apache-2.0、API 同梱 |
+| Google YAMNet | [MediaPipe float32/1](https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite) | 4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf | メタデータに Apache-2.0。4,126,810 bytes、任意取得、APK 外 |
+| Project AIRI | [5d6f9a0](https://github.com/moeru-ai/airi/tree/5d6f9a0c65c7afc520624bd0dc3eb1aba8bc9308) | ソースはコミットで固定 | MIT、時間窓を移植。詳細は OSS_RESEARCH.md |
+
+Gradle はダウンロード済み AAR も毎回検証する。YAMNet は SoundModel が HTTPS、サイズ、ハッシュを検査してから配置し、ラベルはモデル内 yamnet_label_list.txt の0始まりの行番号を用いる。端末の録音処理を共用するため MediaPipe の独立録音サンプルや全ランタイムは追加しない。
+
+### 実験専用、APK 外
+
+- [Qwen3-0.6B Q8_0 GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf) Apache-2.0、639446688 bytes、SHA-256 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031。
+- [Qwen3-0.6B dynamic_wi4b32_afp32](https://huggingface.co/litert-community/Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm) Apache-2.0、343490560 bytes、SHA-256 bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0。
+- llama.cpp の既存固定版 62e9a6c5690a52758c4c0e0ae2512b3f5ddb6d1c の llama-simple、PyPI litert-lm 0.20.1、ai-edge-litert 2.4.1、numpy 2.5.5 を検証環境でのみ使用。Android 版には追加しない。

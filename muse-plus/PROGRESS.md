@@ -238,3 +238,22 @@
 - 重み（重要度、基準、上限）は `EventDetector` と `CompanionPolicy` の定数。実機ログ（判断トレース）を見て調整する前提で、値は暫定。
 - ローカルで Gradle が使えない環境では、android.jar と ML Kit・sherpa-onnx の最小スタブで `javac` による型検査ができる。正式な確認は Actions の workflow_dispatch（`muse-plus-android.yml`）で行う。
 - 次の候補：実機での判断トレース収集と閾値調整、ViewingSession の場面要約と ContextEngine の統合（登場人物・出来事の継続追跡）、YAMNet 等の音響分類、表情アニメーションとの連携強化。
+
+## feature/integrated-cognition（2026-12-12）
+
+開発起点は feature/shared-audio ae255ed。feature/character-life 9b5467c の既存基盤を維持。開発中に公開された PR #2 feature/companion-intelligence の処理 1f432bb と資料 220d377 を当ブランチに取り込んだ。main と他担当のブランチへの書き込みなし。
+
+- [x] 6bbd915 で上限付き PCM 待機、SenseVoice の区間境界処理、YAMNet、ML Kit 字幕候補、AIRI 時間窓を追加。
+- [x] c2acdd7 と 856b6c6 で SceneEvent、ContextEngine、CompanionPolicy、Miru の覚醒度と gdx-ai を身体表現へ接続。視線・耳・髪・全体の移動を合成。短い反応と発話を分離。素材追加の窓口は CHARACTER_SPEC.md。
+- [x] 実モデル確認済みの範囲は YAMNet の日本語 PCM と ESC-50、Linux CPU 上の隔離 LLM 比較。AUDIO_EVALUATION.md に使用例、原音の出典、結果を記録。
+- [x] 模擬試験済みは時系列、判断、発話抑制、動作、記憶候補、API 失敗の扱い。仮想時計10分・1時間・3時間。JVM 101件成功、失敗・スキップ0。lint エラー0、警告20。通常版と計装用 debug APK のビルド成功。ローカル APK は apksigner v2 確認、arm64-v8a と x86_64、Engawa / dev.muse.plus.MainActivity。
+- [x] 初回 [48964134219](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48964134219) は Android 15 で19件成功、字幕1件失敗、Qwen 1件スキップ。新設した多言語試験と常駐サービスが ML Kit を個別に初期化し、後者で OCR が使えず画面構造のみ残る事象を確認。301c1c4 で初期化を共用、複数回呼び出す試験に変更。中間 [48964637765](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48964637765) は端末試験用依存解決時に Maven Central HTTP 429。
+- [ ] 実装済み・実機未検証はライブ再生音、権限取消中の負荷、節電動作、完成レイヤーの描画と体感。APIキーを使ったクラウド認識・実料金は未検証。
+- [ ] 部分実装は下部字幕領域と得点語、音楽での揺れ、作品内の文脈。字幕全領域の追跡、曲の拍推定、話者分離、作品の自動同定、Android 上の LiteRT-LM は未実装。VOICEVOX の機能追加なし。
+- [ ] 技術負債は閾値の小標本調整、履歴の要約と短期イベントの二重管理、ライブラリ呼び出し中の即時中断、lint 警告。次は実機で許可済みアプリの録音開始→解除→再開、アプリ切替、睡眠復帰を試し、次に Muse のレイヤー差し替え、実映像と雑音下での誤反応を評価する。
+
+### 最終確認 301c1c4
+
+- [x] [GitHub Actions 48965017566](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) 成功。Android 15 x86_64 は21件中20件成功、失敗0、スキップ1（pinnedQwenRunsTextAndImageOffline、専用プロファイルなし）。周期字幕2件の順序と追加判断なし、ML Kit 合成多言語画面の数字・座標、YAMNet 実モデルの Speech ピーク、SenseVoice 実モデルの日本語単語、身体変換中の View の位置・寸法、口・まばたき合成、吹き出し開閉、記憶 v1 移行等。多言語の文字誤り率と実動画での反応品質は未測定。
+- [x] [Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) を取得し、展開後 APK の署名 v2 を確認。SHA-256 a59896081216069ae52b2737ffdec0ac6342f47fa1ead6157858f461dfa789cf。端末内の既存ビルドと署名が異なる場合は直接更新できないため、アンインストールの前に記憶をエクスポートし設定を控える。
+- [x] PR #1 1bc07a7 は独立した作業領域で統合確認。通常の merge-tree は追加ファイルの移転先が競合。リポジトリ直下で git -c merge.directoryRenames=true merge-tree --write-tree 301c1c4 1bc07a7 を実行し、生成したツリー b8abe16971f29aadfe181e4924c44a8bf7f033cb を git archive で一時展開。engawa/ でオフラインビルド、JVM 101件成功、lint エラー0・警告20、両 APK 生成。PR #1 統合ツリーのエミュレーター試験は未実施。実際の開発ブランチのディレクトリは muse-plus/ のまま。

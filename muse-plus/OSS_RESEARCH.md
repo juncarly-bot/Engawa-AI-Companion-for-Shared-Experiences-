@@ -30,3 +30,24 @@ Apache 2.0 のライセンス本文と xiaokeai の NOTICE は APK の `assets/n
 - xiaokeai upstream の時系列クラスを実行し、重複・ソース切替・切断の3条件を確認。upstream 全体の pytest は `sqlmodel` がなく実行できていません。
 - Muse+ 側は移植処理の単体テスト、lint、debug APK ビルドを実行。端末上の統合、DeepSeek 実 API、実ゲーム・動画の精度と Motorola 実機の性能は別途検証が必要です。
 - Miru の独立 Android ビルドは wrapper の配布先の名前解決に失敗後、キャッシュ済み Gradle とプロキシで再試行しました。NDK 等の導入までは進みましたが、Chaquopy 向け Pillow の配布元が HTTP 403 となり依存取得で失敗しました。さらに上記 Live2D 部品も不足しています。成功したと扱っていません。
+
+## AIRI の蒸留と採否
+
+[moeru-ai/airi](https://github.com/moeru-ai/airi/tree/5d6f9a0c65c7afc520624bd0dc3eb1aba8bc9308) のツリー、package.json と下記のソース・テストを取得して調査した。全行の基準は同じ SHA 5d6f9a0c65c7afc520624bd0dc3eb1aba8bc9308、MIT、Copyright (c) 2024-PRESENT Neko Ayaka。ライセンス全文は APK 内 notices/AIRI-MIT.txt。AIRI のテストは読解のみで、実行したのは Engawa のテスト。表の MC は integrations/minecraft/src/cognitive/。
+
+| AIRI のファイル | 読み取った処理 | Engawa での扱いと検証 |
+|---|---|---|
+| MC perception/rules/temporal-detector.ts、matcher.ts | slot を進めて期限切れの数を合計から引き、新しい一致を足して閾値を検査。条件一致は別関数 | sliding の計数部分を Cognition.Window に Java 移植。20ms の既定値から1秒×6区間、単一スレッド、固定長配列へ。tumbling と汎用条件 DSL は不採用。CognitionTest の burstAndDecay、threeHours |
+| MC event-bus.ts、event-bus.test.ts | event id と伝播する traceId、子の parentId、発生源、型、時刻を分離 | 設計参考。Cognition.Event の session、id、parent、source と近接判定。ContextEngine の SceneEvent で本判断。AsyncLocalStorage、購読ワイルドカード、外部ソケットは不要。corroboration と audioInPolicy |
+| MC conscious/brain.ts、brain.test.ts、context-view.ts | conscious:signal:* 購読。airi_context は履歴の更新で終了。他は知覚キューへ。行動完了やエラー、何もしない選択、優先処理を別管理。自己と環境の要約を分離 | 設計参考。rememberFrame は認識だけでも呼べる。dispatchGate を通過しない変化で負荷の重い判断を開始しない。人格・気分と観測/推測は別々に供給。CompanionScenarioTest、BodyMotionTest |
+| MC conscious/history-query.ts、packages/stage-ui/src/stores/chat/context-store.ts と context-store.test.ts | 会話の部分一致検索、件数制限、出典別の登録・置換と UI 同期 | 設計参考。既存 MediaTimeline、ViewingSession、SQLite、MemoryRank の検索・承認方式を維持。Vue/Pinia 依存や会話全文の再投入は不採用。CompanionTest と StoreTest |
+| integrations/telegram-bot/src/bots/telegram/agent/attention-handler.ts | 明示的な呼び掛け、応答率上下限、時間減衰、チャット別クールダウン | 設計参考。既存の明示評価、Miru 注意、発話上限を継続。無反応を拒絶扱いする学習は導入しない。短い動作は別時計。activityAndPacing |
+| MC action/task-executor.ts、packages/stage-ui/src/libs/audio/vad.ts | アクション登録と実行、音声区間の入口と出口の閾値、無音、余白、バッファ上限 | 実装の比較のみ。ゲーム操作、動的コード実行、重複録音は対象外。PCM の分割は PhraseBuffer と SoundWindow で継続。雑音下の会話誤りを計測後に専用 VAD を再検討 |
+
+AIRI を Android に丸ごと組み込む検証はしていない。Node、Electron、Mineflayer、AIRI の学習済みモデル、人格や素材の追加なし。追加する行動の種類が増えて優先制御の競合が計測されたら、登録式の実行管理だけを再検討する。
+
+## Google 技術の選定
+
+- [ML Kit OCR v2](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) の日本語・中国語クライアントを共用。下部40%の行を字幕候補とする。文字の位置は場面理解の補助で、OS の保護画面で代替取得しない。
+- [Audio Classifier](https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier) と [サンプル](https://github.com/google-ai-edge/mediapipe-samples/tree/509b4f1db2cbe4d57c33407dcd77ab1809b8326c/examples/audio_classifier/android) は参考先。既存 AudioPlaybackCapture の PCM に直接 Interpreter を接続。分類IDは [YAMNet](https://www.tensorflow.org/hub/tutorials/yamnet) の取得済みモデル内リストと照合。イベント候補の評価は AUDIO_EVALUATION.md。
+- [LiteRT-LM Kotlin API](https://github.com/google-ai-edge/LiteRT-LM/blob/19cc8851971e776afb3ac6fb100b90b14f081167/docs/api/kotlin/getting_started.md) の EngineConfig、Engine.initialize、Conversation、CPU/GPU/NPU の要件を確認。[Gallery](https://github.com/google-ai-edge/gallery/tree/ec4f562d81d586a415494a9da2aa770b6899df39) は参考先のみ。GPU はネイティブライブラリの宣言、NPU は機種対応ランタイムの確認が必要。Dimensity 8020 の動作を仮定しない。ホスト比較では標準切替の根拠を得られず、Android への第二の LLM ランタイム追加を保留。実験は独立プロセスの逐次実行で終了時に解放。

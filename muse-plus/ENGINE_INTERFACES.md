@@ -44,3 +44,10 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 | 記憶の種類・出所・確信度・無効化 → 層の表示と想起の順位 | MemoryRank、Store.related |
 
 上記のクラスは Android と org.json に依存せず、時刻を引数で受け取ります。MuseOverlay は SystemClock.uptimeMillis を共通の時計として渡し、UI・保存・AI 呼び出しを担当します。Ai.Request、ObservationDecision の JSON 形式、SpeechOutput、共同体験候補の確認手順は変更していません。SQLite は v2（confidence、disabled 列）です。
+
+## 統合認知の受け渡し
+
+- PlaybackService → YamNet.push → AcousticEvents.Hit(category,at,duration,score)。時刻は uptimeMillis、音源は許可済み再生 UID。null は分類失敗、空リストは候補なし。短時間の弱い笑い・拍手は視線のみ。分類スコアは未校正。候補を履歴やモデル用の文脈へ渡すには audioContext が必要。
+- ScreenAccess.Frame.lower は OCR 失敗時 null、正常で下部行なしなら空文字。従来の5引数構築も可能。Cognition は同一アプリ・作品名の短期的な観測関連を保持し、ContextEngine は SceneEvent を集約する。両者はメインスレッド専用。前者には判断や通信の権限がない。
+- CompanionPolicy.dispatchGate が AI 呼び出し直前の条件を適用。返答時に再度 snapshot を取り decide が発話と表情を裁定。表情から Mood、LifeEngine、BodyMotion、CharacterPack に渡す。生の出力から動作名やファイル名を解決しない。
+- BodyMotion.choose の null は新しい動作を入れない決定。Cue.at は同じ時刻で再現可能な Pose を返す。tilt、ear、hair は度、lean、rise は dp、stretch と gaze は比率。経過時間は elapsedRealtime。音響と比較するときは別時計を混ぜない。

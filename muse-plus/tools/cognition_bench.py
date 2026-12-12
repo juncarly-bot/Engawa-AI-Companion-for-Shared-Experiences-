@@ -1,5 +1,5 @@
 """Isolated, sequential CPU probes. Supply the four pinned files in COG_DATA."""
-import os, json, time, subprocess, wave, sys
+import os, json, time, subprocess, wave, sys, threading
 from pathlib import Path
 data=Path(os.environ.get('COG_DATA','.'))
 def yam():
@@ -35,15 +35,27 @@ def compare():
             ('litert',['litert-lm','run',str(data/'qwen.litertlm'),'--backend','cpu','--cpu-thread-count','4','--no-template','--max-num-tokens','256','--top-k','1','--prompt',prompt])]:
             before=time.monotonic()
             p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+            peak=[0]
+            def sample():
+                while p.poll() is None:
+                    try:
+                        for line in Path(f'/proc/{p.pid}/status').read_text().splitlines():
+                            if line.startswith('VmRSS:'):peak[0]=max(peak[0],int(line.split()[1]))
+                    except OSError:
+                        break
+                    time.sleep(.02)
+            monitor=threading.Thread(target=sample)
+            monitor.start()
             try:
                 output=p.communicate(timeout=90)[0].removeprefix(prompt).strip()
             except subprocess.TimeoutExpired:
                 p.kill();p.wait();output='timeout'
+            monitor.join()
             try:
                 action=json.loads(output)['action']
             except (ValueError,KeyError,TypeError):
                 action=None
-            print(engine,expected,p.returncode,round(time.monotonic()-before,3),action,repr(output[-140:]),flush=True)
+            print(engine,expected,p.returncode,round(time.monotonic()-before,3),peak[0],"KiB",action,repr(output[-140:]),flush=True)
 
 if __name__=='__main__':
     if 'yam' in sys.argv:yam()
