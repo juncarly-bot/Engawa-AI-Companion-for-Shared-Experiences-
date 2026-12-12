@@ -30,12 +30,27 @@ final class NarrativeMemory {
 
     record Context(String text, List<String> recalled, List<Long> ids, int tokens, String core) {}
 
-    record Applied(List<StoryGraph.Op> ops, String feeling, double valence, int stored) {}
+    record Applied(List<StoryGraph.Op> ops, String feeling, double valence, int stored, Appraisal.Feeling detail) {
+        Applied(List<StoryGraph.Op> ops, String feeling, double valence, int stored) {
+            this(ops, feeling, valence, stored, Appraisal.Feeling.NONE);
+        }
+    }
+
+    /** A work resumed after a break of at least SharedHistory.SESSION_GAP. */
+    record Resume(String title, long position, long awayMs, String lastScene, String question, String userOpinion,
+                  String feeling, int sessions) {
+        String prompt() {
+            return "再開：前回から" + Math.max(1, awayMs / 3600000) + "時間ぶり。前回は" + StoryGraph.describe(Math.max(0, position))
+                    + (lastScene.isEmpty() ? "" : "「" + lastScene + "」") + "まで。"
+                    + (feeling.isEmpty() ? "" : "Engawa の気持ち: " + feeling + "。")
+                    + (question.isEmpty() ? "" : "未解決: " + question + "。")
+                    + (userOpinion.isEmpty() ? "" : "利用者の前回の感想: " + userOpinion + "。")
+                    + "これを自然に思い出して、続きを一緒に見る一言を speak で言う。";
+        }
+    }
 
     private static final Pattern EPISODE = Pattern.compile("(?i)(?:第\\s*([0-9０-９]{1,3})\\s*[話回章]|(?:ep\\.?|episode|#)\\s*([0-9]{1,3})|([0-9０-９]{1,3})\\s*話)");
     private static final Pattern CLOCK = Pattern.compile("(?<![0-9:])((?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2})\\s*/\\s*((?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2})(?![0-9:])");
-    private static final Pattern NEGATIVE_SCENE = Pattern.compile("死|倒れ|負傷|傷つ|負け|敗北|失っ|泣|裏切られ|捕ま|奪われ");
-    private static final Pattern POSITIVE_SCENE = Pattern.compile("勝利|勝っ|助か|再会|成功|救われ|笑顔|和解");
 
     static WorkRef ref(String setting) {
         if (setting == null) return null;
@@ -78,6 +93,8 @@ final class NarrativeMemory {
     private final Map<String, Long> ids = new HashMap<>();
     private final Map<Long, String> labels = new HashMap<>();
     private Bond bond;
+    private Resume pendingResume;
+    private final Map<Long, Long> lastReappearance = new HashMap<>();
     private StoryGraph current;
     private long lastObserved;
     private long nextItem = 1;
@@ -148,6 +165,9 @@ final class NarrativeMemory {
         if (ref == null) { current = null; return null; }
         StoryGraph g = works.computeIfAbsent(ref.key(), k -> new StoryGraph(ref.key(), ref.title()));
         if (current != g) { lastObserved = 0; recall.protect(g.key); reindexWork(g); }
+        // A shared session that starts again after a break is worth recalling out loud once.
+        if (g.lastWall() > 0 && wall - g.lastWall() >= SharedHistory.SESSION_GAP && g.frontier() >= 0)
+            pendingResume = resumeOf(g, wall);
         current = g;
         long clock = playerClock(screenText);
         long pos;
@@ -166,6 +186,51 @@ final class NarrativeMemory {
         dirty = true;
         return g;
     }
+
+    /** Returns and clears the pending resume moment. */
+    Resume takeResume() { Resume r = pendingResume; pendingResume = null; return r; }
+
+    private Resume resumeOf(StoryGraph g, long wall) {
+        long cap = g.cap();
+        String last = "", question = "", user = "", feeling = "";
+        for (int i = g.events().size() - 1; i >= 0; i--) {
+            StoryGraph.Event e = g.events().get(i);
+            if (e.pos > cap || e.disabled) continue;
+            if (last.isEmpty() && "event".equals(e.kind) && e.importance >= 40) last = e.text;
+            if (feeling.isEmpty() && "feeling".equals(e.kind)) feeling = e.text;
+            if (user.isEmpty() && "opinion".equals(e.kind) && "user".equals(e.holder)) user = e.text;
+        }
+        var open = g.open(cap);
+        if (!open.isEmpty()) question = open.get(open.size() - 1).text;
+        Bond.Experience x = bond.experience(g.key);
+        return new Resume(g.title, g.current(), wall - g.lastWall(), last, question, user, feeling, x == null ? 0 : x.sessions);
+    }
+
+    /**
+     * A character Engawa feels strongly about appears on screen again. Device-only: returns the lasting
+     * feeling (anger, disappointment, affection, worry) at most once per four minutes per character.
+     */
+    Appraisal.Feeling reappearance(String screenText, long wall) {
+        if (current == null || screenText == null || screenText.isBlank()) return Appraisal.Feeling.NONE;
+        StoryGraph g = current;
+        String norm = StoryGraph.normalize(screenText);
+        Appraisal.Feeling best = Appraisal.Feeling.NONE;
+        for (StoryGraph.Entity e : g.entities()) {
+            if (e.provisional || e.disabled || !g.hasImpression(e.id) || norm.length() < 2) continue;
+            boolean seen = norm.contains(StoryGraph.normalize(e.name));
+            for (String a : e.aliases) seen |= norm.contains(a);
+            if (!seen || wall - lastReappearance.getOrDefault(e.id, 0L) < 4 * 60000L) continue;
+            double[] v = g.impression(e.id).values;
+            String[][] map = {{"angry", "怒り"}, {"disappointed", "失望"}, {"win", "好意"}, {"worry", "同情"}};
+            double[] strength = {at(v, Appraisal.ANGER), at(v, Appraisal.DISAPPOINT), at(v, Appraisal.LIKE), at(v, Appraisal.SYMPATHY) * .8};
+            for (int i = 0; i < map.length; i++) if (strength[i] >= .3 && strength[i] * .7 > best.intensity())
+                best = new Appraisal.Feeling(map[i][0], map[i][1], strength[i] * .7, e.id, e.label(), e.label() + "がまた出てきた（" + map[i][1] + "が続いている）");
+        }
+        if (best.present()) lastReappearance.put(best.target(), wall);
+        return best;
+    }
+
+    private static double at(double[] v, int i) { return i < v.length ? v[i] : 0; }
 
     // ---------------------------------------------------------------- writing
 
@@ -189,6 +254,9 @@ final class NarrativeMemory {
         long pos = g.cap();
         String seen = StoryGraph.normalize(evidence);
         int stored = 0;
+        Map<Long, double[]> before = new HashMap<>();
+        for (StoryGraph.Entity e : g.entities()) if (g.hasImpression(e.id)) before.put(e.id, g.impression(e.id).values.clone());
+        List<StoryGraph.Outcome> outcomes = new ArrayList<>();
         StoryGraph.Event scene = null;
         if (!note.scene().isEmpty()) {
             scene = g.event("event", note.scene(), note.people(), note.importance(), score, emotion, pos, wall, 0, "");
@@ -212,6 +280,7 @@ final class NarrativeMemory {
             var outcome = g.assertFact(c.subject(), c.relation(), c.object(), c.value(), status, confidence, pos, wall,
                     scene == null ? 0 : scene.id, verified ? "screen" : "model");
             ops.add(outcome.op());
+            outcomes.add(outcome);
             if (outcome.fact() != null && outcome.op() != StoryGraph.Op.REJECTED) {
                 stored++;
                 impress(g, outcome.fact().subject, c.relation() + " " + c.value() + " " + note.scene(), scene == null ? 0 : scene.id, pos, confidence);
@@ -220,24 +289,40 @@ final class NarrativeMemory {
         if (scene != null) for (long id : scene.entities) impress(g, id, note.scene(), scene.id, pos, score);
         if (!note.question().isEmpty() && g.event("question", note.question(), note.people(), 55, score, "", pos, wall, scene == null ? 0 : scene.id, "") != null) stored++;
         if (!note.foreshadow().isEmpty() && g.event("foreshadow", note.foreshadow(), note.people(), 60, Math.min(score, 70), "", pos, wall, scene == null ? 0 : scene.id, "") != null) stored++;
+        boolean resolvedOne = false;
         if (!note.resolved().isEmpty()) for (StoryGraph.Event open : g.open(pos))
-            if (Rules.relevance(note.resolved(), open.text) >= 2) { g.resolveQuestion(open.id); break; }
+            if (Rules.relevance(note.resolved(), open.text) >= 2) { g.resolveQuestion(open.id); resolvedOne = true; break; }
         if (spoken != null && !spoken.isBlank()) {
             var opinion = g.event("opinion", spoken, note.people(), 45, 100, emotion, pos, wall, scene == null ? 0 : scene.id, "engawa");
             if (opinion != null) { Bond.Experience x = bond.experience(g.key); if (x != null) x.engawaOpinions++; }
         }
-        String feeling = "";
-        double valence = 0;
-        if (scene != null) {
-            double liking = 0;
-            for (long id : scene.entities) if (g.hasImpression(id)) liking = Math.max(liking, g.impression(id).values[0]);
-            if (liking >= .35 && NEGATIVE_SCENE.matcher(note.scene()).find()) { feeling = "sad"; valence = -.3 - .4 * liking; }
-            else if (liking >= .35 && POSITIVE_SCENE.matcher(note.scene()).find()) { feeling = "win"; valence = .3 + .4 * liking; }
+        // Appraise against what Engawa felt before this scene, then let the feeling persist on the person.
+        Appraisal.Feeling felt = Appraisal.appraise(g, note.scene(), scene == null ? new long[0] : scene.entities, outcomes,
+                (id, dim) -> { double[] v = before.get(id); return v == null || dim >= v.length ? 0 : v[dim]; },
+                resolvedOne, note.resolved());
+        if (felt.present()) {
+            long cause = scene == null ? 0 : scene.id;
+            if (felt.target() != 0) switch (felt.event()) {
+                case "angry" -> g.impress(felt.target(), Appraisal.ANGER, .35 * felt.intensity(), cause, pos);
+                case "disappointed" -> { g.impress(felt.target(), Appraisal.DISAPPOINT, .4 * felt.intensity(), cause, pos);
+                    g.impress(felt.target(), Appraisal.TRUST, -.25 * felt.intensity(), cause, pos);
+                    g.impress(felt.target(), Appraisal.LIKE, -.3 * felt.intensity(), cause, pos); }
+                case "surprise" -> g.impress(felt.target(), Appraisal.INTEREST, .15 * felt.intensity(), cause, pos);
+                default -> { }
+            }
+            if (felt.intensity() >= .45) {
+                var memo = g.event("feeling", felt.reason() + "（" + felt.label() + "）", felt.targetName().isEmpty() ? List.of() : List.of(felt.targetName()),
+                        (int) Math.round(40 + 50 * felt.intensity()), 100, felt.event(), pos, wall, cause, "engawa");
+                if (memo != null) stored++;
+            }
         }
+        if (note.scene().matches(".*(和解|謝|仲直り|許).*")) for (long id : scene == null ? new long[0] : scene.entities)
+            if (g.hasImpression(id) && g.impression(id).values[Appraisal.ANGER] > 0)
+                g.impress(id, Appraisal.ANGER, -Math.min(.3, g.impression(id).values[Appraisal.ANGER]), scene.id, pos);
         maintain(g);
         reindexWork(g);
         dirty = true;
-        return new Applied(ops, feeling, valence, stored);
+        return new Applied(ops, felt.event(), felt.present() ? felt.valence() : 0, stored, felt);
     }
 
     private static long causeOf(StoryGraph g, String cause, long self, long pos) {
@@ -367,7 +452,10 @@ final class NarrativeMemory {
             out.append("人物 ").append(e.label());
             if (!e.aliases.isEmpty()) out.append("（別名 ").append(String.join("・", e.aliases)).append("）");
             if (!facts.isEmpty()) out.append(": ").append(String.join("、", facts));
-            if (g.hasImpression(id)) out.append(" / Engawa の印象 ").append(impression(g.impression(id)));
+            if (g.hasImpression(id)) {
+                String stance = Appraisal.stance(g.impression(id));
+                out.append(" / Engawa は").append(stance.isEmpty() ? "まだ判断中" : stance).append("（").append(impression(g.impression(id))).append("）");
+            }
             out.append("\n");
         }
         int shown = 0;
@@ -392,7 +480,7 @@ final class NarrativeMemory {
         StringBuilder user = new StringBuilder(), mine = new StringBuilder();
         for (int i = current.events().size() - 1; i >= 0; i--) {
             StoryGraph.Event e = current.events().get(i);
-            if (!"opinion".equals(e.kind) || e.pos > current.cap()) continue;
+            if (!("opinion".equals(e.kind) || "feeling".equals(e.kind)) || e.pos > current.cap()) continue;
             StringBuilder target = "user".equals(e.holder) ? user : mine;
             if (target.length() > 120) continue;
             if (target.length() > 0) target.append(" / ");
@@ -413,6 +501,7 @@ final class NarrativeMemory {
         for (long id : e.entities) keys.add(g.key + "/" + id);
         String layer = switch (e.kind) {
             case "opinion" -> "user".equals(e.holder) ? "利用者の感想" : "Engawa の感想";
+            case "feeling" -> "Engawa の気持ち";
             case "question" -> "未解決の疑問";
             case "foreshadow" -> "伏線の可能性";
             default -> "出来事・推測" + e.confidence;
@@ -429,7 +518,7 @@ final class NarrativeMemory {
     /** Full index for the bound work; other works contribute their important records only. */
     private void indexWork(StoryGraph g, boolean full) {
         recall.removeWork(g.key);
-        for (StoryGraph.Event e : g.events()) if (full || e.importance >= 70 || "opinion".equals(e.kind)) put(g, e);
+        for (StoryGraph.Event e : g.events()) if (full || e.importance >= 70 || "opinion".equals(e.kind) || "feeling".equals(e.kind)) put(g, e);
         for (StoryGraph.Fact f : g.facts()) {
             if (f.retracted || f.disabled || !full && f.status.strength < StoryGraph.Status.OBSERVED.strength) continue;
             Set<String> keys = new HashSet<>();

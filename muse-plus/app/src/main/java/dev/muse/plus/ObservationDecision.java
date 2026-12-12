@@ -28,6 +28,15 @@ record ObservationDecision(String action, int score, String text, String emotion
         try { return raw == null || raw.length() > 6144 ? StoryNote.EMPTY : StoryNote.parse(new JSONObject(raw).opt("story")); }
         catch (Exception invalid) { return StoryNote.EMPTY; }
     }
+    /** A title the model saw on screen, proposed to the user; never applied without a tap. */
+    static String workTitle(String raw) {
+        try {
+            Object story = raw == null || raw.length() > 6144 ? null : new JSONObject(raw).opt("story");
+            if (!(story instanceof JSONObject o) || !(o.opt("work") instanceof String w)) return "";
+            String clean = ViewingSession.clean(w);
+            return clean.codePointCount(0, clean.length()) > 60 ? "" : clean;
+        } catch (Exception invalid) { return ""; }
+    }
     private static String string(JSONObject data, String key) {
         Object value = data.opt(key);
         return value instanceof String ? (String) value : "";

@@ -152,6 +152,7 @@ public final class MainActivity extends Activity {
         base("設定", true);
         button("会話に戻る", this::home);
         button("内蔵 Qwen の管理", this::models);
+        button("一緒に楽しむ設定（感想・感情・作品の記憶をまとめて有効化）", this::enjoySetup);
         heading("常駐と権限");
         label("観察を始めるには、画面参照サービスを有効にし、許可アプリを追加して常駐を開始します。");
         button("ほかのアプリの上に表示する権限", () -> startActivity(new Intent(
@@ -256,7 +257,11 @@ public final class MainActivity extends Activity {
         field("許可するパッケージ（空白・カンマ区切り）", "allow", "");
         field("観察を禁止するパッケージ", "deny", "");
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
-        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 40);
+        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 60);
+        choice("話し方の方針", "talkStyle", new String[]{"表現豊か（よく話し、感情を大きく表す）", "控えめ（従来の静観重視）"},
+                new String[]{"lively", "calm"});
+        slider("吹き出しの最小間隔（秒・表現豊か）", "bubbleGapSeconds", 15, 300, 35);
+        slider("音声で話す最小間隔（秒・表現豊か）", "voiceGapSeconds", 20, 600, 90);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
         field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
@@ -733,6 +738,36 @@ public final class MainActivity extends Activity {
         if (engine.contextLength() > 0) label("コンテキスト " + engine.contextLength());
         if (engine.tokensPerSec() > 0) label(String.format(java.util.Locale.ROOT, "前回の推論 %.1f トークン/秒", engine.tokensPerSec()));
     }
+    /**
+     * One consent dialog for the features that make shared viewing lively. Every item stays switchable
+     * in the settings; nothing is sent to a cloud service unless the existing sharing switch is on.
+     */
+    private void enjoySetup() {
+        var items = new String[]{"表現豊かな話し方（よく感想を言い、喜怒哀楽を大きく表す）",
+                "作品ごとの物語記憶（人物・関係・出来事・Engawa の気持ちを端末に保存）",
+                "会話パネルで話した感想も記録（会話の保存を含む）",
+                "自発的な感想を音声でも話す（重要な台詞や発話中は吹き出しのみ）"};
+        boolean[] chosen = {true, true, true, store.flag("speakProactive")};
+        new AlertDialog.Builder(this).setTitle("一緒に楽しむ設定")
+                .setMultiChoiceItems(items, chosen, (d, i, value) -> chosen[i] = value)
+                .setMessage(null)
+                .setPositiveButton("同意して有効化", (d, w) -> {
+                    var edit = store.prefs.edit().putString("talkStyle", chosen[0] ? "lively" : "calm")
+                            .putBoolean("narrativeMemory", chosen[1]).putBoolean("speakProactive", chosen[3]);
+                    if (chosen[2]) edit.putBoolean("history", true).putBoolean("screenCandidates", true);
+                    edit.apply();
+                    refreshObservation();
+                    new AlertDialog.Builder(this).setTitle("保存と送信について")
+                            .setMessage("物語記憶は端末内の SQLite に保存し、画面の文字・画像・音声そのものは保存しません。AI の推測は推測として記録し、"
+                                    + "設定の「物語記憶と関係性の確認・削除」でいつでも確認・削除できます。クラウドの AI を使う場合、"
+                                    + "記憶の要約が送られるのは「画面・会話履歴・関連記憶のクラウド送信を許可」がオンのときだけです。\n\n"
+                                    + "作品名は「鑑賞作品名・話数」に入力するか、画面に題名が出たときに会話パネルの「一緒に覚える」で選べます。")
+                            .setPositiveButton("OK", null).show();
+                    settings();
+                })
+                .setNegativeButton("取消", null).show();
+    }
+
     private NarrativeMemory narrativeMemory() {
         MuseOverlay overlay = MuseOverlay.active;
         if (overlay != null && overlay.narrative() != null) return overlay.narrative();

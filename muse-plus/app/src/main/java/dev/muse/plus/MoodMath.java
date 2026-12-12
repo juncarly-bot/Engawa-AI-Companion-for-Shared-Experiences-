@@ -10,7 +10,7 @@ final class MoodMath {
         return (float) (base + (value - base) * factor);
     }
 
-    static final java.util.List<String> LABELS = java.util.List.of("平穏", "喜び", "興味", "驚き", "心配", "悲しみ", "集中", "眠気");
+    static final java.util.List<String> LABELS = java.util.List.of("平穏", "喜び", "興味", "驚き", "心配", "悲しみ", "集中", "眠気", "怒り", "失望");
 
     /**
      * Named emotional state for prompts, expressions and debugging. A recent event dominates for a few
@@ -25,6 +25,10 @@ final class MoodMath {
                 case "loss", "sad": return "悲しみ";
                 case "interesting": return "興味";
                 case "focus": return "集中";
+                case "worry": return "心配";
+                case "angry": return "怒り";
+                case "disappointed": return "失望";
+                case "relief": return "平穏";
                 case "night", "sleep": return "眠気";
                 default: break;
             }
