@@ -2,6 +2,7 @@ package dev.muse.plus;
 
 import java.text.Normalizer;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -51,11 +52,42 @@ final class Commentary {
         if (GENERIC.matcher(clean).matches()) return "中身のない定型の感想";
         String opening = opening(clean);
         int same = 0;
-        for (int i = Math.max(0, recent.size() - 4); i < recent.size(); i++) if (opening(recent.get(i)).equals(opening)) same++;
+        for (int i = Math.max(0, recent.size() - 2); i < recent.size(); i++) if (opening(recent.get(i)).equals(opening)) same++;
         if (opening.length() >= 3 && same >= 1) return "直前と同じ書き出し";
         if (clean.codePointCount(0, clean.length()) < 14 && Rules.relevance(clean, evidence == null ? "" : evidence) == 0 && !STANCE.matcher(clean).find())
             return "内容に触れていない短い感想";
         return "";
+    }
+
+    private static final Pattern FILLER = Pattern.compile("^(?:(?:ええと|えっと|あら|まあ|ふふ|あ|わたくし|私|わたし)[、,。!！…]*\\s*)+");
+    private static final Pattern QUOTED = Pattern.compile("「([^」]{2,12})」");
+
+    /**
+     * Light device edit before the checks: drops a leading filler or first-person word, and the persona's
+     * catchphrase when one of the last three remarks already used it (Qwen3.5 4B repeated it in most remarks).
+     */
+    static String tame(String text, List<String> recent, String voiceStyle) {
+        if (text == null) return "";
+        String out = text.strip();
+        Matcher q = QUOTED.matcher(voiceStyle == null ? "" : voiceStyle);
+        while (q.find()) {
+            String phrase = q.group(1);
+            boolean used = false;
+            for (int i = Math.max(0, recent.size() - 3); i < recent.size(); i++) used |= recent.get(i).contains(phrase);
+            if (used || out.indexOf(phrase) != out.lastIndexOf(phrase))
+                out = out.replaceAll("[、,]?\\s*" + Pattern.quote(phrase) + "[、,。!！〜~]*", "").strip();
+        }
+        String stripped = FILLER.matcher(out).replaceFirst("");
+        if (stripped.codePointCount(0, stripped.length()) >= 8) out = stripped;
+        return out;
+    }
+
+    /** Openings of the last remarks for the prompt; the full texts are not repeated (small models copy them). */
+    static String avoid(List<String> recent) {
+        if (recent.isEmpty()) return "";
+        java.util.LinkedHashSet<String> openings = new java.util.LinkedHashSet<>();
+        for (int i = Math.max(0, recent.size() - 4); i < recent.size(); i++) openings.add("「" + opening(recent.get(i)) + "」");
+        return " / 直前の発言の書き出し（これで始めない）: " + String.join(" ", openings);
     }
 
     static boolean stance(String text) { return text != null && STANCE.matcher(text).find(); }

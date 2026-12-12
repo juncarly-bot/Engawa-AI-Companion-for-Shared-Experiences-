@@ -177,4 +177,14 @@ public class ExpressionTest {
         assertTrue(CompanionPolicy.decide(engine.snapshot(0), p, new CompanionPolicy.Settings(45, 0, .5f, false, false, 75, true)).speaks());
         assertFalse(CompanionPolicy.decide(engine.snapshot(0), p, new CompanionPolicy.Settings(45, 0, .5f, false, false, 75, false)).speaks());
     }
+
+    @Test public void catchphrasesFillersAndPlayerClocksAreTamed() {
+        String style = CharacterProfile.ITAKO.voiceStyle();
+        assertEquals("雷の竜を倒して新記録ですわね。", Commentary.tame("ちゅわちゅわ、雷の竜を倒して新記録ですわね。", List.of("ちゅわちゅわ、惜しいですわ"), style));
+        assertEquals("朝型が万人に効くとは思えませんわ", Commentary.tame("わたくし、朝型が万人に効くとは思えませんわ", List.of(), style));
+        assertEquals("ちゅわちゅわ、いいですわね", Commentary.tame("ちゅわちゅわ、いいですわね", List.of(), style));
+        assertEquals("カイがアキラに封筒を渡した。（再生位置 18:50/24:00）", NarrativeMemory.withoutClock("カイがアキラに封筒を渡した。 18:50 / 24:00"));
+        assertTrue(Commentary.avoid(List.of("ミナさん、ずるいですわ")).contains("「ミナさん」"));
+        assertFalse(Commentary.avoid(List.of("ミナさん、ずるいですわ")).contains("ずるいですわ"));
+    }
 }

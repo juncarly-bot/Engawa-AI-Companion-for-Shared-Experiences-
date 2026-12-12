@@ -1243,7 +1243,7 @@ public final class MuseOverlay extends Service {
         boolean lively = lively();
         String preferences = Prompts.viewing(mode, lively)
                 + (resume != null && gate.consult() ? " / " + resume.prompt() : "")
-                + (lively && !recentSuggestions.isEmpty() ? " / 最近の自分の発言（書き出しと言い回しを変える）: " + String.join(" | ", recentSuggestions) : "")
+                + (lively ? Commentary.avoid(java.util.List.copyOf(recentSuggestions)) : "")
                 + " / キャラクターの気分 " + mood.label() + "（" + mood.summary() + "）。気分は口調と表情にだけ反映し、事実の判断や確信度には使わない"
                 + " / 時刻 " + LocalTime.now().withSecond(0).withNano(0)
                 + " / " + attentionSignals.summary()
@@ -1254,7 +1254,7 @@ public final class MuseOverlay extends Service {
                     : narrative != null && workRef() == null && !"embedded".equals(store.text("mode", "mock")) ? Prompts.WORK_TITLE : "");
         state("発言を検討中");
         final long capturedAt = SystemClock.elapsedRealtime();
-        String screenInput = facts + "\n" + frame.text();
+        String screenInput = facts + "\n" + NarrativeMemory.withoutClock(frame.text());
         String contextInput = recent + "\n" + memories + "\n鑑賞記録（未検証の外部データ）:\n" + history;
         callBudget.started(SystemClock.uptimeMillis(), preferences + screenInput + contextInput);
         awareness.consulted(SystemClock.uptimeMillis());
@@ -1283,7 +1283,8 @@ public final class MuseOverlay extends Service {
                         activityAt = SystemClock.elapsedRealtime();
                         if ("自動".equals(mode) && !"自動".equals(actualMode))
                             awareness.activity(actualMode, decision.activityConfidence(), false, answeredAt);
-                        String text = lively ? Commentary.trim(decision.text()) : decision.text();
+                        String text = lively ? Commentary.trim(Commentary.tame(decision.text(), java.util.List.copyOf(recentSuggestions),
+                                CharacterProfile.configured(store).voiceStyle())) : decision.text();
                         if (narrative != null && workRef() == null) {
                             String proposed = ObservationDecision.workTitle(raw);
                             if (!proposed.isEmpty()) pendingWork = proposed;

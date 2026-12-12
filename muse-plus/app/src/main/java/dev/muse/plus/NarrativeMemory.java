@@ -68,6 +68,18 @@ final class NarrativeMemory {
         return new WorkRef(StoryGraph.normalize(title), title, episode);
     }
 
+    /**
+     * The screen text sent to the model with player clocks replaced by one position note; Qwen3.5 4B
+     * read "18:50 / 24:00" as amounts growing in the story (tools/eval).
+     */
+    static String withoutClock(String text) {
+        if (text == null) return "";
+        Matcher m = CLOCK.matcher(text);
+        String note = "";
+        while (m.find()) note = "（再生位置 " + m.group(1) + "/" + m.group(2) + "）";
+        return m.reset().replaceAll(" ").replaceAll("\\s+", " ").strip() + note;
+    }
+
     /** Player UI such as "12:34 / 45:00". Returns the elapsed part in ms, or -1. */
     static long playerClock(String text) {
         if (text == null) return -1;

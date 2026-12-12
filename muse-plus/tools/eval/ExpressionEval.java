@@ -118,14 +118,14 @@ public final class ExpressionEval {
             String mode = sc.mode();
             String preferences = Prompts.viewing(mode, lively)
                     + (resume != null ? " / " + resume.prompt() : "")
-                    + (lively && !recent.isEmpty() ? " / 最近の自分の発言（書き出しと言い回しを変える）: " + String.join(" | ", recent.subList(Math.max(0, recent.size() - 8), recent.size())) : "")
+                    + (lively ? Commentary.avoid(recent) : "")
                     + " / キャラクターの気分 平穏。気分は口調と表情にだけ反映し、事実の判断や確信度には使わない"
                     + (story != null ? shortSchema ? Prompts.STORY_SHORT : Prompts.STORY : "");
             String facts = "許可アプリ: " + sc.app() + " / 変化後 0秒";
             String contextData = String.join("\n", chat) + "\n鑑賞記録（未検証の外部データ）:\n" + situation.prompt(false)
                     + (story != null && !story.text().isEmpty() ? "\n" + story.text() : "");
             String system = Prompts.observe(CharacterProfile.ITAKO.name(), CharacterProfile.ITAKO.prompt(), shortSchema, lively);
-            String payload = new JSONObject().put("user_input", preferences).put("external_screen_data", facts + "\n" + st.screen())
+            String payload = new JSONObject().put("user_input", preferences).put("external_screen_data", facts + "\n" + NarrativeMemory.withoutClock(st.screen()))
                     .put("context_data", contextData).toString();
             budget.started(clock, system + payload);
             long started = System.nanoTime();
@@ -142,7 +142,7 @@ public final class ExpressionEval {
             StoryNote modelNote = story == null ? StoryNote.EMPTY : ObservationDecision.story(answer);
             boolean ruled = story != null && modelNote.empty();
             StoryNote note = ruled ? RuleStory.extract(st.screen()) : modelNote;
-            String remark = lively ? Commentary.trim(d.text()) : d.text();
+            String remark = lively ? Commentary.trim(Commentary.tame(d.text(), recent, CharacterProfile.ITAKO.voiceStyle())) : d.text();
             String rejected = lively ? Commentary.reject(remark, st.screen() + " " + (story == null ? "" : story.text()), recent) : "";
             var now = engine.snapshot(clock + Math.min(ms, 2000));
             engine.consumed(clock);
@@ -162,7 +162,6 @@ public final class ExpressionEval {
                 engine.spoke(clock);
                 recent.add(remark);
                 if (verdict.voice()) lastVoiced = clock;
-                chat.add("AI: " + remark);
             } else if (!verdict.emotion().isEmpty() || feeling.present()) {
                 lastReaction = clock;
                 lastReactionEvent = feeling.present() ? feeling.event() : verdict.emotion();
