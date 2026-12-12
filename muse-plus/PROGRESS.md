@@ -257,3 +257,23 @@
 - [x] [GitHub Actions 48965017566](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) 成功。Android 15 x86_64 は21件中20件成功、失敗0、スキップ1（pinnedQwenRunsTextAndImageOffline、専用プロファイルなし）。周期字幕2件の順序と追加判断なし、ML Kit 合成多言語画面の数字・座標、YAMNet 実モデルの Speech ピーク、SenseVoice 実モデルの日本語単語、身体変換中の View の位置・寸法、口・まばたき合成、吹き出し開閉、記憶 v1 移行等。多言語の文字誤り率と実動画での反応品質は未測定。
 - [x] [Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) を取得し、展開後 APK の署名 v2 を確認。SHA-256 a59896081216069ae52b2737ffdec0ac6342f47fa1ead6157858f461dfa789cf。端末内の既存ビルドと署名が異なる場合は直接更新できないため、アンインストールの前に記憶をエクスポートし設定を控える。
 - [x] PR #1 1bc07a7 は独立した作業領域で統合確認。通常の merge-tree は追加ファイルの移転先が競合。リポジトリ直下で git -c merge.directoryRenames=true merge-tree --write-tree 301c1c4 1bc07a7 を実行し、生成したツリー b8abe16971f29aadfe181e4924c44a8bf7f033cb を git archive で一時展開。engawa/ でオフラインビルド、JVM 101件成功、lint エラー0・警告20、両 APK 生成。PR #1 統合ツリーのエミュレーター試験は未実施。実際の開発ブランチのディレクトリは muse-plus/ のまま。
+
+## feature/narrative-memory（2026-12-12）
+
+起点は feature/integrated-cognition 05e8a1a（PR #2 の 1f432bb・220d377 を取り込み済み）。開始時に main a5f40bb（PR #1 をマージし engawa/ に改名）、feature/integrated-cognition、PR #1（クローズ・マージ済み）と PR #2（オープン）を確認。Astra の作業ブランチと main には書き込んでいない。キャラクター素材・身体表現のコードは変更していない。仕様・設計・タスクは `.kiro/specs/narrative-memory/`、調査と比較は MEMORY_RESEARCH.md。
+
+- [x] 作品単位の時間的知識グラフ StoryGraph：人物・別名・未特定の人物、物語上の期間を持つ事実、矛盾と取り消し、出来事・疑問・伏線・感想・未観測区間、Engawa の印象と原因、抽出型の階層要約と圧縮。SQLite v3 の narrative 表に作品ごとの JSON で保存。
+- [x] NarrativeMemory：作品と位置（画面の再生位置または観察時間）、観察応答の任意の story の検証と保存（追加の LLM 呼び出しなし）、想起と予算内の文脈。想起は発話判断と独立。好意を持つ人物の出来事は既存の Mood（Miru）へ valence として渡す。
+- [x] NarrativeRecall：文字 bigram BM25（mem0 正規化＋相対値）、作品内の人物 ID、ネタバレ上限、重要度・感情・新しさ・確信度・承認、直近の重複の減点、Letta 型の予算。メモリ上は 5,000 件、超えた分は SQLite LIKE の第2段。
+- [x] Bond：共同体験、利用者の発言だけを証拠とする好みの推測（N.E.K.O. の二重半減期）、繰り返した話題。設定画面で作品ごとの確認・確認済み化・無効化・削除（派生記録と作品タグ付きの承認済み記憶も削除）。
+- [x] 模擬試験：指定10シナリオ（NarrativeScenarioTest）、比較実験と負荷試験（NarrativeBench）、StoryGraphTest。ローカル JVM 123件中121件成功（失敗2件は従来どおりスタブ環境固有の AnimationSpecTest）。比較では既存方式に対し recall@4 0.458→0.759、人物混同 0.125→0、古い事実が上位 0.563→0、ネタバレ 0.750→0。100,000件はヒープ約22 MB・p50 約10 ms（JVM）。RAPTOR の要約検索と A-MEM のリンク展開は改善がなく既定で無効。
+- [x] [Actions 48977158030](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48977158030)（7d7ee14）：testDebugUnitTest・lintDebug・assembleDebug 成功。Android 15 エミュレーターで25件中24件成功・0件失敗・1件スキップ（実 Qwen）。NarrativeTest 4件（模擬応答→保存→再読込、作品削除の連鎖、v2→v3 移行、FTS と遅延）成功。端末の SQLite 3.44.3 は FTS5 なし。[Engawa-debug APK](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48977158030/artifacts/16618217191)。先行の a73a290 も [48976508928](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48976508928) で同結果。
+- [x] main との統合確認：`git -c merge.directoryRenames=true merge-tree --write-tree origin/main HEAD` で Java ファイルは engawa/ へ自動移動し、競合は README.md と ENGAWA_ROADMAP.md の2件のみ（feature/integrated-cognition と main の間に既にある競合と同じ）。生成ツリーの engawa/app を javac で型検査し、NarrativeScenarioTest・StoryGraphTest・CompanionScenarioTest 27件成功。
+- [ ] 実モデルが story を正しく書けるか、実作品での人物抽出・関係の誤り率、実機（Motorola edge 40）の長時間の電池・メモリは未検証。LongMemEval の公開データは作業環境から取得できず、同じ設問種別の人工データで代替した。端末内埋め込みモデルとの比較は未実施。
+
+### 引き継ぎ
+
+- 入口は MuseOverlay.rememberFrame（bind）と evaluate（context → Ai.run → apply）。物語記憶は設定 `narrativeMemory` と作品名が両方ある場合だけ動く。無効時は ViewingSession の従来経路。
+- 事実の更新規則と状態は StoryGraph.assertFact に集約。判断を変えるときは NarrativeScenarioTest と NarrativeBench を先に変更し、比較表（MEMORY_RESEARCH.md）を更新する。`ENGAWA_BENCH=1` で 100,000 件の負荷試験。
+- 観察プロンプトの story 指示は MuseOverlay.STORY_INSTRUCTION。内蔵 Qwen には送らない。応答の検証は StoryNote と NarrativeMemory.apply（画面に無い語の「観測」を推測へ格下げ）。
+- 次の候補：実 API での story 品質評価と STORY_INSTRUCTION の調整、実機の長時間試験、シーク時の位置推定、言い換えに弱い場合の端末内埋め込みの実測比較。
