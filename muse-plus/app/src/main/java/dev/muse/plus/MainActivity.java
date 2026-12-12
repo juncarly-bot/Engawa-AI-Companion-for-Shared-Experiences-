@@ -442,7 +442,7 @@ public final class MainActivity extends Activity {
     }
     private void document(String action, int code) {
         Intent intent = new Intent(action).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
-        if (code == EXPORT) intent.putExtra(Intent.EXTRA_TITLE, "muse-memories.json");
+        if (code == EXPORT) intent.putExtra(Intent.EXTRA_TITLE, "engawa-memories.json");
         startActivityForResult(intent, code);
     }
     private String playbackApp;

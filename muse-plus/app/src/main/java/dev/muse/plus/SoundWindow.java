@@ -3,6 +3,10 @@ package dev.muse.plus;
 /** One second of mono PCM16. Energy and zero crossings are cues, never semantic labels. */
 final class SoundWindow {
     record Cue(String label, boolean busy, boolean salient, double db) {}
+    static String classification(String tag,String words){
+        String type=event(tag);
+        return type.equals("会話") && words.isBlank() ? "" : type;
+    }
     static String event(String tag){
         if(tag==null)return "";
         return switch(tag.replace("<|","").replace("|>","").toLowerCase(java.util.Locale.ROOT)){

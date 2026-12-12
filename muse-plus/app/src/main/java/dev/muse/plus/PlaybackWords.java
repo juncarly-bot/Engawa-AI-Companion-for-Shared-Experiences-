@@ -42,7 +42,8 @@ final class PlaybackWords {
                     stream.acceptWaveform(samples,16000);
                     engine.decode(stream);
                     var out=engine.getResult(stream);
-                    var result=new Result(out.getText().strip(),SoundWindow.event(out.getEvent()));
+                    String text=out.getText().strip();
+                    var result=new Result(text,SoundWindow.classification(out.getEvent(),text));
                     main.post(()->{if(!closed)callback.accept(result);});
                 }finally{stream.release();}
             }catch(RuntimeException | LinkageError | OutOfMemoryError e){

@@ -42,4 +42,14 @@ public class CompanionTest {
     @Test public void chooseOnlyItako() throws Exception {
         assertEquals(9,ItakoVoice.style(new JSONArray("[{speaker_uuid:'other'},{speaker_uuid:'ab4c31a3-8769-422a-b412-708f5ae637e8',styles:[{id:9}]}]")));
     }
+    @Test public void preferPausesOverSplittingNumbers(){
+        short[] block=new short[16000];
+        var phrases=new PhraseBuffer();
+        assertNull(phrases.push(block,false));
+        for(int i=0;i<7;i++)assertNull(phrases.push(block,true));
+        assertEquals(128000,phrases.push(block,false).length);
+        assertNull(phrases.push(block,false));
+        assertEquals("",SoundWindow.classification("<|Speech|>",""));
+        assertEquals("会話",SoundWindow.classification("<|Speech|>","五十円"));
+    }
 }

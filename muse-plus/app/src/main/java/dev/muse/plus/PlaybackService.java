@@ -75,25 +75,21 @@ public final class PlaybackService extends Service {
                     .setBufferSizeInBytes(64000).build();
             record.startRecording();
             var sound=new SoundWindow();
-            short[] block=new short[16000],clip=new short[64000];
-            int offset=0;
-            boolean audible=false;
+            short[] block=new short[16000];
+            PhraseBuffer phrases=new PhraseBuffer();
             while(token==generation){
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
                 var cue=sound.analyze(block);
-                audible|=cue.busy();
-                System.arraycopy(block,0,clip,offset,block.length);
-                offset+=block.length;
-                short[] sample=offset==clip.length && audible?clip:null;
-                if(offset==clip.length){clip=new short[64000];offset=0;audible=false;}
+                short[] sample=phrases.push(block,cue.busy());
                 long at=SystemClock.uptimeMillis();
                 main.post(()->{
-                    if(token!=generation || SystemClock.uptimeMillis()-at>1000 || !allowed())return;
+                    if(token!=generation)return;
+                    if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
                     MuseOverlay.active.sound(app,at,cue);
-                    if(sample!=null && at>=nextWords && Store.get(this).flag("playbackWords")
+                    if(sample!=null && !MuseOverlay.active.conserveObservationPower() && at>=nextWords && Store.get(this).flag("playbackWords")
                             && !getSystemService(PowerManager.class).isPowerSaveMode()){
-                        nextWords=at+3900;
+                        nextWords=at+1900;
                         if(words==null)words=new PlaybackWords();
                         words.start(this,sample,text->{
                             if(token==generation && allowed())MuseOverlay.active.words(app,at,text);
