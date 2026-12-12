@@ -60,7 +60,9 @@ final class Commentary {
     }
 
     // A first-person word is dropped only with its comma ("わたくし、…"), never before は/が/も.
-    private static final Pattern FILLER = Pattern.compile("^(?:(?:ええと|えっと|あら|まあ|ふふ|あ)[、,。!！…]*\\s*|(?:わたくし|私|わたし)[、,]\\s*)+");
+    // Interjections need their punctuation ("あ、"), so "あキラ" or "あの" are never cut.
+    private static final Pattern FILLER = Pattern.compile("^(?:(?:ええと|えっと|あら|まあ|ふふ|あ)[、,。!！…]+\\s*|(?:わたくし|私|わたし)[、,]\\s*)+");
+    private static final Pattern INVENTED_PAST = Pattern.compile("(?:昔|去年|以前|前に|子供の頃|子どもの頃|この間|昨日)[^。！？!?]{0,20}(?:読ん|見た|観た|遊ん|聞い|行っ)");
     private static final Pattern QUOTED = Pattern.compile("「([^」]{2,12})」");
 
     /**
@@ -89,6 +91,24 @@ final class Commentary {
         java.util.LinkedHashSet<String> openings = new java.util.LinkedHashSet<>();
         for (int i = Math.max(0, recent.size() - 4); i < recent.size(); i++) openings.add("「" + opening(recent.get(i)) + "」");
         return " / 直前の発言の書き出し（これで始めない）: " + String.join(" ", openings);
+    }
+
+    /**
+     * Drops a sentence about Engawa's own past reading or viewing when nothing in the evidence or memory
+     * supports it (Qwen3.5 4B invented "昔読んだ『星の歌』" during a game). The rest of the remark is kept.
+     */
+    static String dropInventedPast(String text, String evidence) {
+        if (text == null || !INVENTED_PAST.matcher(text).find()) return text == null ? "" : text;
+        StringBuilder out = new StringBuilder();
+        for (String sentence : text.split("(?<=[。！!？?])")) {
+            Matcher m = INVENTED_PAST.matcher(sentence);
+            if (m.find()) {
+                String rest = sentence.substring(m.end());
+                if (Rules.relevance(rest, evidence == null ? "" : evidence) < 2) continue;
+            }
+            out.append(sentence);
+        }
+        return out.toString().strip();
     }
 
     static boolean stance(String text) { return text != null && STANCE.matcher(text).find(); }
