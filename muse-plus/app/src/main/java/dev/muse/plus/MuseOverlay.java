@@ -163,7 +163,7 @@ public final class MuseOverlay extends Service {
             String stage = life.stage();
             String frameKey = stage + "/" + expression + "/" + blink + "/" + mouth;
             if (!frameKey.equals(shownFrame)) {
-                var drawable = CharacterPack.frame(MuseOverlay.this, expression, blink, mouth, stage);
+                var drawable = CharacterPack.frame(MuseOverlay.this, expression, blink, mouth, stage, life.elapsedInAction());
                 shownExpression = blink ? "blink" : mouth.isEmpty() ? expression : mouth;
                 if (drawable != null) {
                     badge.setBackground(drawable);
@@ -322,7 +322,7 @@ public final class MuseOverlay extends Service {
             return;
         }
         character.animate().translationY(character.getTranslationY() < 0 ? 0 : -Ui.dp(this, 3))
-                .setDuration(1800).withEndAction(() -> breathe(character)).start();
+                .setDuration(life.action() == LifeEngine.Action.SLEEP ? 2600 : 2100 - (long) (600 * mood.energy())).withEndAction(() -> breathe(character)).start();
     }
 
     private void bounce() {
@@ -408,7 +408,7 @@ public final class MuseOverlay extends Service {
             cancelObservation();
             params.gravity = Gravity.BOTTOM;
             LinearLayout header = Ui.row(this);
-            TextView title = Ui.title(this, store.text("name", "Muse"), 18);
+            TextView title = Ui.title(this, store.text("name", CharacterProfile.ITAKO.name()), 18);
             header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
             header.addView(Ui.button(this, "高さ", () -> {
                 int next = store.number("height", 55) + 12;

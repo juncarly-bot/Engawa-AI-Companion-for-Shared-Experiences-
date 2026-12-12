@@ -36,9 +36,9 @@ final class LifeEngine {
 
     void tick(long time, Context value) {
         resumeClock(time);
+        now = time;
         if (time < nextUpdate) return;
         nextUpdate = time + 400;
-        now = time;
         context = value;
         machine.update();
     }

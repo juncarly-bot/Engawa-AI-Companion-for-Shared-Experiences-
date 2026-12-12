@@ -26,6 +26,20 @@ public class LifeEngineTest {
         assertEquals(LifeEngine.Action.IDLE, life.action());
     }
 
+    @Test public void teaStagesAndExpiredSnapshot() {
+        var engine = new LifeEngine(CharacterProfile.ITAKO);
+        engine.tick(0, daytime);
+        long[] offsets = {0, 900, 2300, 3400, 5400, 6400, 7300};
+        String[] stages = {"hold", "aroma", "lift", "sip", "satisfied", "lower", "idle"};
+        for (int i = 0; i < stages.length; i++) {
+            engine.tick(12000 + offsets[i], daytime);
+            assertEquals(stages[i], engine.stage());
+            var copy = new LifeEngine(CharacterProfile.ITAKO);
+            copy.restore(engine.snapshot(1000), 3601001, 100);
+            assertEquals("idle", copy.stage());
+        }
+    }
+
     @Test public void activeVideoKeepsRoutineQuiet() {
         var life = new LifeEngine(CharacterProfile.ITAKO);
         var video = new LifeEngine.Context(13, .5f, .5f, .5f, .25f, "動画", true, true, true, 100);

@@ -26,7 +26,7 @@ final class CharacterPack {
     private static final String[] EXPRESSIONS = {"idle", "happy", "laugh", "surprise", "think",
             "worry", "sad", "serious", "sleepy", "sleep", "blink", "talk_small", "talk_large", "relaxed", "tea", "read"};
     private static final Set<String> LAYERS = Set.of("blink", "talk_small", "talk_large", "body", "face", "eyes", "hair", "ears", "hands", "cup", "book", "accessory");
-    private static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(8192) {
+    private static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(16384) {
         @Override protected int sizeOf(String key, Bitmap value) { return Math.max(1, value.getAllocationByteCount() / 1024); }
     };
     static boolean isExpression(String name) { return java.util.Arrays.asList(EXPRESSIONS).contains(name); }
@@ -133,6 +133,10 @@ final class CharacterPack {
     }
 
     static Drawable frame(Context context, String name, boolean blink, String mouth, String stage) {
+        return frame(context, name, blink, mouth, stage, 0);
+    }
+
+    static Drawable frame(Context context, String name, boolean blink, String mouth, String stage, long elapsed) {
         String id = Store.get(context).text("characterPack", "");
         if (!id.matches("[a-f0-9-]{36}")) return null;
         File directory = new File(root(context), id);
@@ -160,7 +164,7 @@ final class CharacterPack {
                 if (part.equals("book") && !Set.of("open_book","read","page","ponder","bookmark").contains(stage)) continue;
                 if (part.equals("cup") && !Set.of("hold","aroma","lift","sip","satisfied","lower").contains(stage)) continue;
                 Drawable item = drawable(context, directory, layers.optString(part));
-                if (item != null) parts.add(new MovingLayer(item, part, stage, name, strength));
+                if (item != null) parts.add(new MovingLayer(item, part, stage, name, strength, elapsed));
             }
             Drawable eyes = drawable(context, directory, eyeFile);
             Drawable lips = drawable(context, directory, mouthFile);
