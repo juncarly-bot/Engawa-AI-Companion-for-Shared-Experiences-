@@ -254,6 +254,7 @@ public final class MainActivity extends Activity {
         field("許可するパッケージ（空白・カンマ区切り）", "allow", "");
         field("観察を禁止するパッケージ", "deny", "");
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
+        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 40);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
         field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
@@ -404,12 +405,32 @@ public final class MainActivity extends Activity {
         button("新しい記憶を追加", this::newMemory);
         button("JSON エクスポート", () -> document(Intent.ACTION_CREATE_DOCUMENT, EXPORT));
         button("JSON インポート", () -> document(Intent.ACTION_OPEN_DOCUMENT, IMPORT));
+        List<String> shared = new ArrayList<>();
+        long now = System.currentTimeMillis();
+        store.prefs.getAll().forEach((key, value) -> {
+            if (!key.startsWith("shared:") || !(value instanceof String raw)) return;
+            var visits = SharedHistory.parse(raw);
+            if (visits.count() > 0) shared.add(key.substring(7) + " · " + visits.count() + "回 · 最終 "
+                    + java.text.DateFormat.getDateInstance().format(new java.util.Date(visits.last())));
+        });
+        if (!shared.isEmpty()) {
+            label("関係性記憶（アプリ別の共同時間。画面内容は含みません）\n" + String.join("\n", shared));
+            button("アプリ別の共同時間を消去", () -> {
+                var edit = store.prefs.edit();
+                store.prefs.getAll().keySet().stream().filter(key -> key.startsWith("shared:")).forEach(edit::remove);
+                edit.apply();
+                memories();
+            });
+        }
         List<JSONObject> rows = store.rows("memory", 300);
         for (JSONObject row : rows) {
             if (!query.isBlank() && Rules.relevance(query, row.optString("body")) == 0 && !row.optString("body").contains(query)) continue;
             String modified = java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(row.optLong("updated")));
-            button(KIND_LABELS[indexOf(KINDS, row.optString("kind"))] + " · " + row.optString("source")
-                    + " · 重要度 " + row.optInt("weight") + "\n" + row.optString("body") + "\n" + modified, () -> editMemory(row));
+            boolean off = row.optLong("disabled") != 0;
+            button((off ? "【無効】" : "") + KIND_LABELS[indexOf(KINDS, row.optString("kind"))] + " · "
+                    + MemoryRank.label(row.optString("kind"), row.optString("source"), row.optInt("confidence", 100))
+                    + " · " + row.optString("source") + " · 重要度 " + row.optInt("weight") + "\n" + row.optString("body")
+                    + "\n" + modified, () -> editMemory(row));
         }
     }
     private void newMemory() {
@@ -441,9 +462,20 @@ public final class MainActivity extends Activity {
                         memories();
                     } catch (android.database.sqlite.SQLiteException error) { toast("同じ記憶が存在するか保存できませんでした"); }
                 });
-        if (row != null) dialog.setNeutralButton("削除", (d, w) -> {
-            store.delete(row.optLong("id")); memories();
-        });
+        if (row != null) {
+            dialog.setNeutralButton("削除", (d, w) -> {
+                store.delete(row.optLong("id")); memories();
+            });
+            boolean off = row.optLong("disabled") != 0;
+            var disable = new android.widget.CheckBox(this);
+            disable.setText("この記憶を AI に渡さない（削除せず無効化）");
+            disable.setTextColor(Ui.TEXT);
+            disable.setChecked(off);
+            disable.setOnCheckedChangeListener((view, value) -> store.setDisabled(row.optLong("id"), value));
+            dialogView.addView(disable);
+            // The switch applies immediately, so refresh the list however the dialog closes.
+            dialog.setOnDismissListener(d -> { if ("memories".equals(page)) memories(); });
+        }
         dialog.show();
     }
     private void document(String action, int code) {
@@ -673,6 +705,7 @@ public final class MainActivity extends Activity {
             label("共同鑑賞 " + MuseOverlay.active.viewingStatus());
             label("認知 " + MuseOverlay.active.cognition.debug());
         }
+        button("AI の判断トレース（観測・判定・API 回数）", this::decisionTrace);
         label(new UsageBudget(store).summary());
         label("Android API " + android.os.Build.VERSION.SDK_INT);
         label("常駐 " + (MuseOverlay.active != null ? "起動中" : "停止"));
@@ -695,6 +728,26 @@ public final class MainActivity extends Activity {
         }
         if (engine.contextLength() > 0) label("コンテキスト " + engine.contextLength());
         if (engine.tokensPerSec() > 0) label(String.format(java.util.Locale.ROOT, "前回の推論 %.1f トークン/秒", engine.tokensPerSec()));
+    }
+    /** Inputs, scores, rules and results of recent observation decisions. No screen text or keys. */
+    private void decisionTrace() {
+        page = "trace";
+        base("AI の判断トレース", true);
+        button("デバッグ情報に戻る", this::diagnostics);
+        button("更新", this::decisionTrace);
+        MuseOverlay overlay = MuseOverlay.active;
+        if (overlay == null) { label("常駐が停止しています。常駐を開始すると記録されます（記録はメモリ上のみ）。"); return; }
+        TextView now = Ui.text(this, overlay.debugReport(), 13, Ui.TEXT);
+        now.setTextIsSelectable(true);
+        root.addView(now);
+        heading("最近の判断");
+        var entries = overlay.recentDecisions(40);
+        if (entries.isEmpty()) label("まだ判断はありません");
+        for (var entry : entries) {
+            TextView line = Ui.text(this, DecisionTrace.render(entry), 13, Ui.MUTED);
+            line.setTextIsSelectable(true);
+            Ui.spaced(root, line, 10);
+        }
     }
     private void confirmDelete() {
         new AlertDialog.Builder(this).setTitle("アプリ内データを削除")

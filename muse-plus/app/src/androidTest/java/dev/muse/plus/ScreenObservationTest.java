@@ -141,6 +141,13 @@ public class ScreenObservationTest {
             assertTrue(replay, replay.indexOf("ALPHA") < replay.indexOf("BETA"));
             assertTrue(firstEvaluation > 0);
             assertEquals(firstEvaluation, evaluationField.getLong(overlay));
+            // The evaluation went through the context engine and left a redacted decision trace.
+            var report = new AtomicReference<String>();
+            var traced = new AtomicReference<java.util.List<DecisionTrace.Entry>>();
+            instrumentation.runOnMainSync(() -> { report.set(overlay.debugReport()); traced.set(overlay.recentDecisions(10)); });
+            assertTrue(report.get(), report.get().contains("現在の状況") && report.get().contains("観察 AI 呼び出し"));
+            assertFalse("no decision was traced", traced.get().isEmpty());
+            assertTrue(traced.get().stream().noneMatch(entry -> DecisionTrace.render(entry).contains("CAPTION")));
         } finally {
             instrumentation.runOnMainSync(() -> { context.stopService(service); activity.finish(); });
             shell("am force-stop dev.muse.fixture");
