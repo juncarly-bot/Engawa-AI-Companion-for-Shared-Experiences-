@@ -51,3 +51,15 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 - ScreenAccess.Frame.lower は OCR 失敗時 null、正常で下部行なしなら空文字。従来の5引数構築も可能。Cognition は同一アプリ・作品名の短期的な観測関連を保持し、ContextEngine は SceneEvent を集約する。両者はメインスレッド専用。前者には判断や通信の権限がない。
 - CompanionPolicy.dispatchGate が AI 呼び出し直前の条件を適用。返答時に再度 snapshot を取り decide が発話と表情を裁定。表情から Mood、LifeEngine、BodyMotion、CharacterPack に渡す。生の出力から動作名やファイル名を解決しない。
 - BodyMotion.choose の null は新しい動作を入れない決定。Cue.at は同じ時刻で再現可能な Pose を返す。tilt、ear、hair は度、lean、rise は dp、stretch と gaze は比率。経過時間は elapsedRealtime。音響と比較するときは別時計を混ぜない。
+
+## 物語記憶（feature/narrative-memory）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 作品設定・画面の再生位置・壁時計 → 作品と物語上の位置、未観測区間 | NarrativeMemory.bind、StoryGraph.advance |
+| 観察応答の story（未信頼）＋その観察の画面文字と認識文 → 検証済みの事実・出来事・疑問・伏線・印象 | StoryNote.parse、NarrativeMemory.apply、StoryGraph.assertFact |
+| 問い合わせ・作品・位置 → 想起（発話はしない）と予算内の文脈 | NarrativeMemory.context、NarrativeRecall.search/budget |
+| 利用者の送信文 → 利用者の感想、好みの証拠 | NarrativeMemory.userComment、Bond |
+| 作品の永続化 | Store.narrative()（v3 narrative 表）、Store.like（第2段の候補） |
+
+これらは Android に依存しない（Store を除く）。ObservationDecision の既存フィールドは変更せず、story は ObservationDecision.story(raw) で別に検証する。物語記憶が無効のときは ViewingSession の従来経路が使われる。

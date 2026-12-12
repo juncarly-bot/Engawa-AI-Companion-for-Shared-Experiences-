@@ -9,3 +9,7 @@
 Project AIRI, Copyright (c) 2024-PRESENT Neko Ayaka. MIT license in app/src/main/assets/notices/AIRI-MIT.txt. Modified temporal detector in Cognition.java.
 TensorFlow Lite runtime and API, Apache License 2.0. License files in app/src/main/assets/notices/tensorflow-lite-LICENSE.txt and tensorflow-lite-api-LICENSE.txt.
 Google YAMNet is a separate optional download under Apache License 2.0. No ESC-50 recordings, AIRI character content, voice packs or benchmark LLM weights are redistributed.
+
+## Narrative memory
+
+mem0, Graphiti, Letta, N.E.K.O. and Generative Agents (Apache License 2.0), and RAPTOR, A-MEM and LongMemEval (MIT) were studied; only algorithms and parameters were re-implemented in Java. Sources, pinned commits and adapted parts are listed in app/src/main/assets/notices/Memory-algorithms-SOURCES.txt and [MEMORY_RESEARCH.md](MEMORY_RESEARCH.md). No datasets or model weights are redistributed.

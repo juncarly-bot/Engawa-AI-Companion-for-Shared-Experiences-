@@ -1,0 +1,22 @@
+Engawa narrative memory: algorithms adapted (no source files copied verbatim)
+
+mem0 (https://github.com/mem0ai/mem0) commit 50d6f4435b39a94fcc410fc25b45e237849d3bc5, Apache License 2.0.
+  Adapted: BM25 sigmoid parameters and normalization (mem0/utils/scoring.py), entity boost weight 0.5,
+  exact-text deduplication and the ADD/UPDATE/DELETE/NONE outcome (mem0/configs/prompts.py) as rules.
+  Files: MemoryIndex.java, NarrativeRecall.java, StoryGraph.java.
+Graphiti (https://github.com/getzep/graphiti) commit d34b01a4c3931ee320ced9ac72756075f970d3d1, Apache License 2.0.
+  Adapted: validity interval invalidation from resolve_edge_contradictions, applied to story positions. StoryGraph.java.
+Letta (https://github.com/letta-ai/letta) tag 0.16.8 = 1131535716e8a31c9a437f8695e25ac98f203a24, Apache License 2.0.
+  Adapted: per-block limits and the 0.9 summarization trigger as a context budget. NarrativeRecall.budget.
+N.E.K.O. (https://github.com/Project-N-E-K-O/N.E.K.O) commit da21be76fbdf4ae3d85483d32d722679314ed382, Apache License 2.0.
+  Adapted: separately decaying positive/negative evidence (30/180 day half-lives); no self-reinforcement. Bond.java.
+Generative Agents (https://github.com/joonspk-research/generative_agents) commit fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4, Apache License 2.0.
+  Adapted: recency + importance + relevance retrieval weighting. NarrativeRecall.java.
+RAPTOR (https://github.com/parthsarthi03/raptor) commit 7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767, MIT, Copyright (c) 2024 Parth Sarthi.
+  Design reference: hierarchical summaries (extractive here, rebuilt from leaves). StoryGraph.rebuildDigests.
+A-MEM (https://github.com/agiresearch/A-mem) commit ceffb860f0712bbae97b184d440df62bc910ca8d, MIT.
+  Design reference: one-hop link expansion (optional, off by default). NarrativeRecall.expand.
+LongMemEval (https://github.com/xiaowu0162/LongMemEval) commit 9e0b455f4ef0e2ab8f2e582289761153549043fc, MIT.
+  Evaluation reference only (question types, recall@k, NDCG@k). Not shipped.
+
+The Apache License 2.0 text is in Miru-Apache-2.0-LICENSE.txt in this directory.

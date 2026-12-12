@@ -1,0 +1,66 @@
+name: Engawa expression eval
+# Manual on the default branch, or on any branch with "[expression-eval]" in the pushed commit message.
+# The "github" model id (GitHub Models with the job token) is kept in ci/expression-eval.sh, but on this
+# repository the endpoint answered "OK" as text/plain, so it is not in the matrix (see EXPRESSION_EVAL.md).
+on:
+  workflow_dispatch:
+    inputs:
+      judge_model:
+        description: GitHub Models model used as the cloud-class subject and as the blind judge
+        default: 'openai/gpt-4.1-mini'
+  push:
+    branches-ignore: [main]
+
+env:
+  JUDGE_MODEL_ID: ${{ inputs.judge_model || 'openai/gpt-4.1-mini' }}
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  eval:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: '4B', configs: 'calm'}
+          - {model: '4B', configs: 'lively-plain'}
+          - {model: '4B', configs: 'lively-memory'}
+          - {model: '4B', configs: 'short'}
+          - {model: '2B', configs: 'lively-memory'}
+          - {model: '2B', configs: 'short'}
+          - {model: '0.8B', configs: 'lively-memory'}
+          - {model: '0.8B', configs: 'short'}
+    defaults:
+      run:
+        working-directory: muse-plus
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - name: Select models ("[expression-eval:github]" runs one entry)
+        id: pick
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          only=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[expression-eval:\([^]]*\)\].*/\1/p' | head -1)
+          if [[ -z "$only" || "$only" == '${{ matrix.model }}' ]]; then echo run=1 >> "$GITHUB_OUTPUT"; fi
+      - name: Android SDK 35 (compile-time classpath only)
+        if: steps.pick.outputs.run == '1'
+        run: bash ci/setup-android.sh
+      - name: Run scenarios with a real model
+        if: steps.pick.outputs.run == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_MODEL: ${{ env.JUDGE_MODEL_ID }}
+        run: bash ci/expression-eval.sh '${{ matrix.model }}' '${{ matrix.configs }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Engawa-eval-${{ matrix.model }}-${{ matrix.configs }}
+          path: muse-plus/build/eval/
+          if-no-files-found: ignore

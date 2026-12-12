@@ -1,0 +1,12 @@
+{"name":"game","label":"アクションゲーム（架空のHUD）","app":"com.example.skyrunner","mode":"ゲーム","steps":[
+{"day":0,"t":0,"screen":"スカイランナー STAGE 1 SCORE 0 HP ♥♥♥"},
+{"day":0,"t":40,"screen":"STAGE 1 SCORE 1200 HP ♥♥♥ コンボ x8"},
+{"day":0,"t":80,"screen":"STAGE 2 SCORE 2600 HP ♥♥ 落下注意"},
+{"day":0,"t":120,"screen":"BOSS 雷の竜 SCORE 3400 HP ♥"},
+{"day":0,"t":160,"screen":"GAME OVER SCORE 3400 リトライ 1回目"},
+{"day":0,"t":200,"screen":"BOSS 雷の竜 SCORE 3500 HP ♥♥ 竜の体力 残り40%"},
+{"day":0,"t":240,"screen":"GAME OVER SCORE 3500 リトライ 2回目","user":"またボスで負けた…悔しい"},
+{"day":0,"t":280,"screen":"BOSS 雷の竜 SCORE 3600 HP ♥ 竜の体力 残り5%"},
+{"day":0,"t":320,"screen":"STAGE CLEAR 雷の竜を倒した！ SCORE 5200 NEW RECORD"},
+{"day":0,"t":360,"screen":"STAGE 3 氷の城 SCORE 5200 HP ♥♥♥"}
+]}
