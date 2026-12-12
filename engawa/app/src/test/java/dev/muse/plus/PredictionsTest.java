@@ -91,6 +91,10 @@ public class PredictionsTest {
         assertNotNull(m.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を壊す", "アキラが青い鍵を隠した", 40), false, "アキラ 青い鍵", "", T0 + 4 * MIN));
         assertNull("at most three open per work", m.predict("player",
                 new Predictions.Guess("アキラ", "アキラが泣き出す", "アキラが青い鍵を隠した", 40), false, "アキラ 青い鍵", "", T0 + 4 * MIN));
+        var strong = m.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を海に捨てる", "アキラが青い鍵を隠した", 80), false, "アキラ 青い鍵", "", T0 + 5 * MIN);
+        assertNotNull("a more confident guess replaces the weakest open one", strong);
+        assertEquals(3, m.predictions().all().stream().filter(p -> p.status == Predictions.Status.OPEN).count());
+        assertTrue(m.takeSettled().isEmpty());
     }
 
     /** Kinds of proposals Qwen3.5 4B made in tools/eval that are not predictions. */
@@ -100,6 +104,9 @@ public class PredictionsTest {
         assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("アキラ", "アキラがカイを倒すか和解するか", "アキラがカイを止めた", seen));
         assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("トキ", "トキの正体は誰か", "トキの不在", "トキの不在"));
         assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("", "朝5時起きがどう影響したか", "朝5時起き", "朝5時起き"));
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("ミナ", "ミナが灯台の重みに気づくか、祖父の話を続ける", "灯台の重要性", "ミナ 灯台の重要性"));
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("", "なぜこの本が記録がないのか説明する", "貸し出し記録がない", "貸し出し記録がない"));
+        assertNull(Predictions.rejectReason("アキラ", "アキラはミナに嘘をつき続ける", "アキラはカイの命令に屈した", "アキラ ミナ カイの命令に屈した"));
         assertEquals("すでに観測済み", Predictions.rejectReason("アキラ", "アキラがカイに勝利し権利書を取り戻す", "アキラがカイを止め", seen));
         assertEquals("未観測の人物", Predictions.rejectReason("ユウ", "ユウが灯台を守る", "ミナが灯台を守る", seen));
         assertNull(Predictions.rejectReason("ミナ", "ミナが灯台を売る", "カイが灯台を欲しがる", seen + " カイ「灯台を売れ」"));

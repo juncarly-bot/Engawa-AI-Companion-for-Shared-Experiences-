@@ -80,7 +80,7 @@ final class Predictions {
     private static final Pattern LOSE = Pattern.compile("負け|ゲームオーバー|やられ|失敗|lose", Pattern.CASE_INSENSITIVE);
     // Not predictions: questions, open alternatives ("倒すか和解するか") and wondering ("どうなるか").
     private static final Pattern NOT_A_PREDICTION = Pattern.compile(
-            "[？?]|(誰|どこ|なぜ|どちら)(が|を|に|か|の|だ|な)|どう(なる|する|なった|影響)|何(が|を)(起き|する)|か[、,].+か|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
+            "[？?]|誰|なぜ|どこ[でにへがを]|どちら|どう(なる|する|なった|影響|動く|受け止め)|何(が|を)(起き|する)|か[、,]|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
     private static final Pattern NEGATION = Pattern.compile("ない|なかった|ません|ず[、。]|失敗|未遂|やめ");
 
     private final List<Prediction> items = new ArrayList<>();
@@ -99,12 +99,19 @@ final class Predictions {
         if (scope == null || scope.isEmpty() || e.isEmpty() || b.isEmpty() || confidence < 1 || confidence > 100) return null;
         if (rejectReason(s, e, b, evidence) != null) return null;
         int open = 0;
+        Prediction weakest = null;
         for (Prediction p : items) {
-            if (!p.scope.equals(scope) || p.disabled) continue;
-            if (p.status == Status.OPEN) open++;
-            if (p.status == Status.OPEN && Rules.duplicate(p.expect, e)) return null;
+            if (!p.scope.equals(scope) || p.disabled || p.status != Status.OPEN) continue;
+            open++;
+            if (Rules.duplicate(p.expect, e)) return null;
+            if (weakest == null || p.confidence < weakest.confidence) weakest = p;
         }
-        if (open >= MAX_OPEN_PER_SCOPE) return null;
+        // At the limit a more confident guess replaces the weakest open one (judged undecidable, no feeling);
+        // in tools/eval vague early guesses otherwise blocked every later one.
+        if (open >= MAX_OPEN_PER_SCOPE) {
+            if (weakest == null || confidence <= weakest.confidence) return null;
+            weakest.status = Status.UNDECIDABLE; weakest.resolvedWall = wall; weakest.evidence = "より確かな予想に置き換え";
+        }
         Prediction p = new Prediction();
         p.id = nextId++; p.scope = scope; p.title = title == null ? "" : title; p.subject = s; p.expect = e; p.basis = b;
         p.confidence = confidence; p.pos = pos; p.made = wall; p.said = clean(said, 120);
