@@ -50,16 +50,17 @@ final class Commentary {
         String clean = Normalizer.normalize(text, Normalizer.Form.NFKC).strip();
         if (looping(clean)) return "繰り返しの多い発言";
         if (GENERIC.matcher(clean).matches()) return "中身のない定型の感想";
-        String opening = opening(clean);
-        int same = 0;
-        for (int i = Math.max(0, recent.size() - 2); i < recent.size(); i++) if (opening(recent.get(i)).equals(opening)) same++;
-        if (opening.length() >= 3 && same >= 1) return "直前と同じ書き出し";
+        // Starting with the same name is natural ("アキラ君が…"); only a near-verbatim start is monotonous.
+        String start = prefix(clean, 8);
+        for (int i = Math.max(0, recent.size() - 2); i < recent.size(); i++)
+            if (start.length() >= 6 && prefix(recent.get(i), 8).equals(start)) return "直前と同じ書き出し";
         if (clean.codePointCount(0, clean.length()) < 14 && Rules.relevance(clean, evidence == null ? "" : evidence) == 0 && !STANCE.matcher(clean).find())
             return "内容に触れていない短い感想";
         return "";
     }
 
-    private static final Pattern FILLER = Pattern.compile("^(?:(?:ええと|えっと|あら|まあ|ふふ|あ|わたくし|私|わたし)[、,。!！…]*\\s*)+");
+    // A first-person word is dropped only with its comma ("わたくし、…"), never before は/が/も.
+    private static final Pattern FILLER = Pattern.compile("^(?:(?:ええと|えっと|あら|まあ|ふふ|あ)[、,。!！…]*\\s*|(?:わたくし|私|わたし)[、,]\\s*)+");
     private static final Pattern QUOTED = Pattern.compile("「([^」]{2,12})」");
 
     /**
@@ -91,6 +92,11 @@ final class Commentary {
     }
 
     static boolean stance(String text) { return text != null && STANCE.matcher(text).find(); }
+
+    static String prefix(String text, int length) {
+        String clean = Normalizer.normalize(text == null ? "" : text, Normalizer.Form.NFKC).replaceAll("[\\s、。!！?？…「」『』]", "");
+        return clean.substring(0, clean.offsetByCodePoints(0, Math.min(length, clean.codePointCount(0, clean.length()))));
+    }
 
     static String opening(String text) {
         String clean = Normalizer.normalize(text == null ? "" : text, Normalizer.Form.NFKC).replaceAll("[\\s、。!！?？…「」]", "");

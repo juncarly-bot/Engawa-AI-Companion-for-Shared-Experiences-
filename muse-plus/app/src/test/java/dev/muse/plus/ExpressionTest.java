@@ -132,7 +132,8 @@ public class ExpressionTest {
     @Test public void genericAndRepetitiveRemarksAreRejected() {
         assertEquals("中身のない定型の感想", Commentary.reject("すごいですね！", "ボス戦", List.of()));
         assertEquals("中身のない定型の感想", Commentary.reject("わあ、面白いですわね", "", List.of()));
-        assertEquals("直前と同じ書き出し", Commentary.reject("ミナさん、また嘘をつきましたわ", "ミナ", List.of("ミナさん、それはずるいですわ")));
+        assertEquals("直前と同じ書き出し", Commentary.reject("ミナさん、また嘘をつきましたわね", "ミナ", List.of("ミナさん、また嘘をついたのですね")));
+        assertEquals("a shared subject is fine", "", Commentary.reject("アキラ君が権利書を取り戻したのは痛快ですわ", "アキラ", List.of("アキラ君の妹が人質だったなんて")));
         assertEquals("", Commentary.reject("ミナが鍵を隠した理由、第2話の約束と関係ありそうですわ", "ミナ 鍵", List.of()));
         assertEquals("", Commentary.reject("許せませんわ", "", List.of()));
         assertTrue(Commentary.stance("この主張には反対ですわ"));
@@ -182,6 +183,7 @@ public class ExpressionTest {
         String style = CharacterProfile.ITAKO.voiceStyle();
         assertEquals("雷の竜を倒して新記録ですわね。", Commentary.tame("ちゅわちゅわ、雷の竜を倒して新記録ですわね。", List.of("ちゅわちゅわ、惜しいですわ"), style));
         assertEquals("朝型が万人に効くとは思えませんわ", Commentary.tame("わたくし、朝型が万人に効くとは思えませんわ", List.of(), style));
+        assertEquals("わたくしは朝の静けさが好きですけれど", Commentary.tame("わたくしは朝の静けさが好きですけれど", List.of(), style));
         assertEquals("ちゅわちゅわ、いいですわね", Commentary.tame("ちゅわちゅわ、いいですわね", List.of(), style));
         assertEquals("カイがアキラに封筒を渡した。（再生位置 18:50/24:00）", NarrativeMemory.withoutClock("カイがアキラに封筒を渡した。 18:50 / 24:00"));
         assertTrue(Commentary.avoid(List.of("ミナさん、ずるいですわ")).contains("「ミナさん」"));

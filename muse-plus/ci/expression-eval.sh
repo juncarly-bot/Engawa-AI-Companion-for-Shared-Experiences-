@@ -31,7 +31,8 @@ else
   cmake --build "$src/build" --target llama-server -j "$(nproc)" >/dev/null
   read -r url size sha < <(python3 ci/qwen_file.py "$model")
   gguf="$work/qwen-$model.gguf"
-  curl -fsSL --retry 3 -o "$gguf" "$url"
+  # Several jobs download from Hugging Face at once; it answers 429 under load.
+  curl -fsSL --retry 6 --retry-delay 40 --retry-all-errors -o "$gguf" "$url"
   echo "$sha  $gguf" | sha256sum -c
   serve="$src/build/bin/llama-server"
   "$serve" -m "$gguf" -c 6144 -t "$(nproc)" --port 8080 --jinja >"$work/server.log" 2>&1 &
@@ -40,7 +41,7 @@ else
   for _ in $(seq 150); do curl -fs http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
   export LLM_URL=http://127.0.0.1:8080/v1 LLM_MODEL="qwen3.5-$model" THINK_OFF=1 LABEL="qwen3.5-$model-$configs"
 fi
-CONFIGS="$configs" OUT="$out" MAX_TOKENS=256 java -cp "$classes:$json" dev.muse.plus.ExpressionEval > "$out/stdout-${LABEL//\//-}.txt"
+CONFIGS="$configs" OUT="$out" MAX_TOKENS=550 java -cp "$classes:$json" dev.muse.plus.ExpressionEval > "$out/stdout-${LABEL//\//-}.txt"
 {
   echo "### $LABEL"
   sed -n '1,/^指標/p' "$out"/report-*.md | head -40
