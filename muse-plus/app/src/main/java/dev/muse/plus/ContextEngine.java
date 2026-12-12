@@ -100,6 +100,7 @@ final class ContextEngine {
     void reset() {
         detector.reset();
         working.clear();
+        sensors.replaceAll((name,value)->name.equals("画面")?"未接続":"未使用");
         seen.clear();
         app = "";
         consumedAt = Long.MIN_VALUE;

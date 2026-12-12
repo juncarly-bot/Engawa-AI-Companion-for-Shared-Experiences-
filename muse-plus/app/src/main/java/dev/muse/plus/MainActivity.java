@@ -691,8 +691,8 @@ public final class MainActivity extends Activity {
         Mood mood = MuseOverlay.active == null ? new Mood(this) : MuseOverlay.active.moodState();
         TextView moodValues = Ui.text(this, mood.summary(), 14, Ui.TEXT);
         root.addView(moodValues);
-        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk"};
-        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話"};
+        String[] events = {"win", "loss", "surprise", "funny", "sad", "interesting", "night", "sleep", "pet", "talk", "glance", "nod", "music"};
+        String[] names = {"ゲーム勝利", "ゲーム敗北", "驚き", "面白い場面", "悲しい場面", "興味深い文章", "深夜", "睡眠", "なでる", "発話", "視線", "うなずき", "音楽に揺れる"};
         for (int i = 0; i < events.length; i++) {
             String event = events[i];
             button("テスト · " + names[i], () -> {

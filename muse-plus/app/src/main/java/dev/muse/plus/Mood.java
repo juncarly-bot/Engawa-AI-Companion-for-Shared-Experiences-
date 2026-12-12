@@ -70,7 +70,13 @@ final class Mood {
             miru = MiruEmotionDynamics.update(miru, supplied ? valence : target[0], supplied ? arousal : target[1], System.currentTimeMillis());
         }
         emotion = event;
-        emotionUntil = android.os.SystemClock.elapsedRealtime() + 5000;
+        long hold=switch(event){
+            case "surprise" -> 1800;
+            case "interesting","funny","pet" -> 3200;
+            case "loss","sad" -> 5500;
+            default -> 4500;
+        };
+        emotionUntil = android.os.SystemClock.elapsedRealtime() + Math.round(hold*(.85+.3*miru.arousal()));
         save();
     }
 

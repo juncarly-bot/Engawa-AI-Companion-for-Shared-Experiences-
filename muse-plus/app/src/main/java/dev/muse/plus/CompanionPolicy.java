@@ -84,6 +84,19 @@ final class CompanionPolicy {
     }
 
     /** Same formula as the previous inline rule so that existing user settings keep their meaning. */
+    /** Apply the final cost boundary before dispatch. Raw changes may orient the body. */
+    static Gate dispatchGate(ContextEngine.Situation s, boolean budget, boolean cached, boolean past, int frequency){
+        Gate proposal=gate(s,budget,cached,past,frequency);
+        if(!proposal.consult())return proposal;
+        boolean content=s.fresh().stream().anyMatch(e->switch(e.kind()){
+            case APP_ENTER,TEXT_CHANGE,OUTCOME,NUMBER_CHANGE,DENSE_TEXT,MEDIA_DIALOGUE,AUDIO_EVENT -> true;
+            default -> false;
+        });
+        if(!content)return new Gate(false,Action.NONE,proposal.salience(),proposal.threshold(),
+                List.of("画面差分・音量・滞在時間だけでは相談しない"));
+        return proposal;
+    }
+
     static int speechThreshold(Settings settings) {
         return Math.max(25, Math.min(95, 88 - settings.frequency() / 2 + settings.feedbackBias()
                 + Math.round((.5f - settings.energy()) * 12)));
@@ -92,7 +105,7 @@ final class CompanionPolicy {
     static int focusPenalty(String activity) {
         return switch (activity) {
             case "勉強", "読書" -> 10;
-            case "動画" -> 8;
+            case "動画", "音楽" -> 8;
             case "ゲーム" -> 5;
             default -> 0;
         };
@@ -101,7 +114,7 @@ final class CompanionPolicy {
     /** Maximum utterances per ten minutes for each shared activity. */
     static int utteranceCap(String activity) {
         return switch (activity) {
-            case "動画" -> 2;
+            case "動画", "音楽" -> 2;
             case "勉強", "読書" -> 2;
             case "ゲーム" -> 3;
             default -> 4;

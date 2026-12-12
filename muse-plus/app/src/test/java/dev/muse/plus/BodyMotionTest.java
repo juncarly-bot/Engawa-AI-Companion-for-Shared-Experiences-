@@ -42,4 +42,29 @@ public class BodyMotionTest {
         context.bind("other");
         assertFalse(context.mediaDialogue(3000));
     }
+    @Test public void subtleEvidenceOnlyMovesTheBody(){
+        var groups=new AcousticEvents();
+        float[] scores=new float[521];
+        scores[13]=.41f;
+        var hits=groups.accept(scores,2000);
+        assertEquals("笑い声",hits.get(0).category());
+        assertFalse(hits.get(0).strong());
+        var engine=new ContextEngine();
+        engine.frame(0,"game","start",0);
+        engine.consumed(500);
+        engine.sound(800,"",true,true);
+        engine.frame(900,"game","start",-1L);
+        assertFalse(CompanionPolicy.dispatchGate(engine.snapshot(1100),true,false,false,100).consult());
+        engine.frame(1500,"game","勝利",1L);
+        assertTrue(CompanionPolicy.dispatchGate(engine.snapshot(1600),true,false,false,100).consult());
+    }
+    @Test public void silentMotionIndependentFromVoice(){
+        var engine=new ContextEngine();
+        engine.userSpeech(1000);
+        var response=new CompanionPolicy.Proposal("speak",96,"ここだね","happy","",500,true,6000,"sad",List.of());
+        var moderated=CompanionPolicy.decide(engine.snapshot(1100),response,
+                new CompanionPolicy.Settings(100,0,.7f,false,false,100));
+        assertFalse(moderated.speaks());
+        assertEquals("win",moderated.emotion());
+    }
 }

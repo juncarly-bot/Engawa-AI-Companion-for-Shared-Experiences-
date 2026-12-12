@@ -19,8 +19,9 @@ final class BodyMotion {
                     else stretch=.02f;
                 }
                 case "surprise" -> {rise=8;stretch=.05f;ear=6;gaze=-.01f;}
-                case "loss","sad" -> {tilt=-5;stretch=-.045f;ear=-7;gaze=.012f;}
+                case "loss","sad" -> {tilt=-5+(event.equals("loss")?2*beat:0);stretch=-.045f;ear=-7;gaze=.012f;}
                 case "music" -> {tilt=6*swing;lean=3*swing;ear=3*beat;rise=1.5f*Math.abs(beat);}
+                case "night","sleep" -> {tilt=-3;stretch=-.035f;ear=-3;}
                 case "nod" -> {stretch=-.05f*Math.abs(swing);ear=-2;}
                 case "glance" -> {gaze=.021f;tilt=2;ear=3;}
                 default -> {tilt=5;lean=3;stretch=.025f;gaze=.013f;ear=4;}
@@ -37,7 +38,7 @@ final class BodyMotion {
         if(last!=null && (reflex && (age<last.duration || age<(11000-96*frequency)*(repeat?2:1))
                 || !reflex && repeat && age<550))return null;
         float activation=(float)Math.max(0,Math.min(1,arousal));
-        float continuity=age<10000 && last.event.equals("loss") && event.equals("win")?1.18f:1;
+        float continuity=age<10000 && (last.event.equals("loss")||last.event.equals("sad")) && event.equals("win")?1.18f:1;
         float strength=Math.min(1,continuity*weight*(.55f+.7f*activation)*amplitude/75f*expression/65f);
         long duration=(long)((event.equals("music")?2400:1100)*(1.2-.45*activation));
         last=new Cue(event,age<15000?last.event:"",now,duration,strength,activation,reflex);
