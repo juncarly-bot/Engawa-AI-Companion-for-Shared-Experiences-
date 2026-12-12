@@ -218,3 +218,23 @@
 - [x] tools/audio/evaluate.py によるホスト音声比較。結果、失敗例、実機評価手順は AUDIO_EVALUATION.md。初回 Actions の UTP 側 Kotlin クラス欠落を修正。オンラインビルドでの全体除外を廃止し、オフライン時のみアプリの依存解決に限定。
 - [ ] 実ゲーム・実動画、話者分離、作品タイトル自動識別、長編の意味理解評価、実機上での VOICEVOX 発声と割り込み、RAM・電池・発熱と API 使用量を検証。端末内認識の遅延による区間欠落と誤認を測定し、無音反応と発話のバランスを調整する。
 - [x] 修正版 5b4ee16 [Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027/artifacts/16604144623) を生成。Android 15 で16成功・0失敗・1スキップ。XML で JNI 読込と実モデルによる日本語 PCM 認識を確認。実機のライブ再生音は未検証。
+
+## feature/companion-intelligence（feature/shared-audio ae255ed から分岐）
+
+開始時に main 90fff54、PR #1（chore/engawa-branding 1bc07a7）、feature/character-life 9b5467c、feature/shared-audio ae255ed を確認。既存ブランチには書き込んでいない。仕様・設計・タスクは `.kiro/specs/companion-intelligence/`。
+
+- [x] 端末内の出来事検出（EventDetector）、状況モデル（ContextEngine）、呼び出し判定と最終行動（CompanionPolicy）を追加。AI を呼ぶのは注目度が基準を超え、1時間の上限内の場合だけ。行動は発話・短い反応・質問・表情・記憶・待機・何もしないの7種類。
+- [x] 割り込み防止：利用者の発話（12秒）、再生音の会話（3.5秒）、音量急増（4秒）、応答到着時の再確認、読み上げの吹き出し化。動画・勉強・読書は発言基準を上げ、10分の発言回数を制限。
+- [x] CallBudget（上限、30秒〜15分の再試行待ち、静観キャッシュ、推定トークン、処理時間）と DecisionTrace（メモリ上60件、メール・長い数字を伏せる）。デバッグ情報に「AI の判断トレース」を追加。
+- [x] 記憶 v2：confidence と disabled 列、v1 からの移行、無効化 UI、層（エピソード・意味・関係性）と「AI の推測 確信度N」の表示、想起スコアに新しさと確信度を追加。関係性記憶としてアプリ別の共同時間（SharedHistory）を追加。
+- [x] 感情ラベル（平穏・喜び・興味・驚き・心配・悲しみ・集中・眠気）と「集中」イベント。プロンプトで気分を事実判断に使わないよう指定。
+- [x] ローカル：android-35.jar と第三者ライブラリのスタブで main・test を javac で型検査し、JUnit 90件中88件成功。失敗2件は AnimationSpecTest で、スタブの LruCache が例外を出すローカル環境のみの問題（Gradle では成功）。
+- [x] [Actions 48963280517](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48963280517)（1f432bb）：testDebugUnitTest・lintDebug・assembleDebug 成功。Android 15 エミュレーターで18件成功・0件失敗・1件スキップ（実 Qwen）。追加した StoreTest 2件（再オープン後の確信度・無効化の保持、v1→v2 移行）と、判断トレースが記録され画面文字を含まないことを確認する ScreenObservationTest の追加検証が成功。[Engawa-debug APK](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48963280517/artifacts/16612039567)。
+- [ ] 実機（Motorola edge 40）、実ゲーム・実動画、ライブ再生音、実 API の費用、長時間の電池・発熱は未検証。13章のシナリオは JVM のモック試験であり、理解の正確さを示すものではない。
+
+### 引き継ぎ
+
+- 判断の入口は `MuseOverlay.evaluate`。順序は rememberFrame → 同一画面判定 → `CompanionPolicy.gate` → 視覚取得（任意）→ `Ai.run` → `CompanionPolicy.decide` → 表示・記憶候補・トレース。判断ロジックを変えるときは純 Java のクラスと `CompanionScenarioTest` を先に変更する。
+- 重み（重要度、基準、上限）は `EventDetector` と `CompanionPolicy` の定数。実機ログ（判断トレース）を見て調整する前提で、値は暫定。
+- ローカルで Gradle が使えない環境では、android.jar と ML Kit・sherpa-onnx の最小スタブで `javac` による型検査ができる。正式な確認は Actions の workflow_dispatch（`muse-plus-android.yml`）で行う。
+- 次の候補：実機での判断トレース収集と閾値調整、ViewingSession の場面要約と ContextEngine の統合（登場人物・出来事の継続追跡）、YAMNet 等の音響分類、表情アニメーションとの連携強化。
