@@ -30,6 +30,13 @@ public final class ScreenAccess extends AccessibilityService {
     }
     static ScreenAccess active;
     private static boolean mlKitReady;
+
+    // ML Kit is process-wide. Both service rebinds and diagnostic readers share this initializer.
+    static synchronized void ensureOcr(android.content.Context context) {
+        if (mlKitReady) return;
+        MlKit.initialize(context.getApplicationContext());
+        mlKitReady = true;
+    }
     private TextRecognizer ocr;
     private boolean chinese;
     private long lastCapture;
@@ -130,10 +137,7 @@ public final class ScreenAccess extends AccessibilityService {
                         success, failure);
                 main.postDelayed(textFallback, 5500);
                 try {
-                    if (!mlKitReady) {
-                        MlKit.initialize(getApplicationContext());
-                        mlKitReady = true;
-                    }
+                    ensureOcr(ScreenAccess.this);
                     boolean useChinese = Store.get(ScreenAccess.this).flag("ocrChinese");
                     if (ocr == null || chinese != useChinese) {
                         if (ocr != null) ocr.close();

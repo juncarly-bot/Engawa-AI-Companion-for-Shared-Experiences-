@@ -5,7 +5,6 @@ import android.view.animation.Transformation;
 import android.widget.TextView;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.google.android.gms.tasks.Tasks;
-import com.google.mlkit.common.MlKit;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions;
@@ -16,7 +15,8 @@ import static org.junit.Assert.*;
 
 public class PerceptionTest {
     @Test public void multilingualCaptions() throws Exception {
-        MlKit.initialize(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        ScreenAccess.ensureOcr(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        ScreenAccess.ensureOcr(InstrumentationRegistry.getInstrumentation().getTargetContext());
         for(String label:new String[]{"勝利","得分","SCORE"}){
             Bitmap image=Bitmap.createBitmap(960,540,Bitmap.Config.ARGB_8888);
             var canvas=new Canvas(image);
