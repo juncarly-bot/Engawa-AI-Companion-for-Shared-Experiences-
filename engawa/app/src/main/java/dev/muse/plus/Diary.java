@@ -59,14 +59,18 @@ final class Diary {
                         .sorted(Comparator.comparingLong(e -> e.wall))
                         .forEach(e -> items.add(new Item("scene", e.text, ref, e.wall)));
                 today.stream().filter(e -> "feeling".equals(e.kind)).sorted(Comparator.comparingInt((StoryGraph.Event e) -> -e.importance)).limit(1)
-                        .forEach(e -> items.add(new Item("feeling", e.text.replaceAll("（[^）]*）$", "") + "と感じた", ref, e.wall)));
+                        .forEach(e -> items.add(new Item("feeling", e.text.replaceAll("（[^）]*）$", ""), ref, e.wall)));
                 today.stream().filter(e -> "opinion".equals(e.kind) && "user".equals(e.holder)).limit(1)
                         .forEach(e -> items.add(new Item("user", e.text, ref, e.wall)));
             }
+            // Settled predictions, and only the most confident one still open, so the diary is not a list of guesses.
+            Predictions.Prediction open = null;
             for (Predictions.Prediction p : memory.predictions().madeOrSettledBetween(from, to)) {
-                String ref = p.scope.startsWith("app:") ? "pred:" + p.id : "work:" + p.scope;
-                items.add(new Item("prediction", p.id + "|" + p.status.name(), ref, p.resolvedWall > 0 ? p.resolvedWall : p.made));
+                if (p.status == Predictions.Status.UNDECIDABLE) continue;
+                if (p.status == Predictions.Status.OPEN) { if (open == null || p.confidence > open.confidence) open = p; continue; }
+                items.add(predictionItem(p));
             }
+            if (open != null) items.add(predictionItem(open));
         }
         if (approved != null) for (JSONObject row : approved) {
             long updated = row.optLong("updated");
@@ -82,6 +86,11 @@ final class Diary {
                 items.add(new Item("life", day, "life", from));
         }
         return items;
+    }
+
+    private static Item predictionItem(Predictions.Prediction p) {
+        String ref = p.scope.startsWith("app:") ? "pred:" + p.id : "work:" + p.scope;
+        return new Item("prediction", p.id + "|" + p.status.name(), ref, p.resolvedWall > 0 ? p.resolvedWall : p.made);
     }
 
     // ------------------------------------------------------------------ device text
@@ -137,8 +146,10 @@ final class Diary {
             Matcher m = p.matcher(rewrite);
             while (m.find()) if (!deviceText.contains(m.group())) return false;
         }
+        // Models insert spaces around numbers ("朝 5 時"); compare titles without whitespace.
+        String flat = deviceText.replaceAll("\\s+", "");
         Matcher q = QUOTED.matcher(rewrite);
-        while (q.find()) if (!deviceText.contains(q.group(1))) return false;
+        while (q.find()) if (!flat.contains(q.group(1).replaceAll("\\s+", ""))) return false;
         return true;
     }
 

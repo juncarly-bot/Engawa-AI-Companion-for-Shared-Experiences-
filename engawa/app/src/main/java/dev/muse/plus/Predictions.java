@@ -78,6 +78,9 @@ final class Predictions {
     static final long STORY_HORIZON = 2 * StoryGraph.EPISODE, FILM_HORIZON = 90 * 60000L, GAME_HORIZON = 6 * 3600000L;
     private static final Pattern WIN = Pattern.compile("勝|クリア|倒せ|倒す|突破|成功|優勝|win", Pattern.CASE_INSENSITIVE);
     private static final Pattern LOSE = Pattern.compile("負け|ゲームオーバー|やられ|失敗|lose", Pattern.CASE_INSENSITIVE);
+    // Not predictions: questions, open alternatives ("倒すか和解するか") and wondering ("どうなるか").
+    private static final Pattern NOT_A_PREDICTION = Pattern.compile(
+            "[？?]|(誰|どこ|なぜ|どちら)(が|を|に|か|の|だ|な)|どう(なる|する|なった|影響)|何(が|を)(起き|する)|か[、,].+か|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
     private static final Pattern NEGATION = Pattern.compile("ない|なかった|ません|ず[、。]|失敗|未遂|やめ");
 
     private final List<Prediction> items = new ArrayList<>();
@@ -92,8 +95,9 @@ final class Predictions {
     Prediction propose(String scope, String title, String subject, String expect, String basis, int confidence,
                        boolean game, long pos, long wall, String evidence, String said) {
         String e = clean(expect, 40), b = clean(basis, 60), s = clean(subject, 20);
-        if (scope == null || scope.isEmpty() || e.isEmpty() || b.isEmpty() || confidence < 0 || confidence > 100) return null;
-        if (Rules.relevance(b, evidence == null ? "" : evidence) == 0) return null;
+        // confidence 0 is the prompt's placeholder copied as is (Qwen3.5 4B in tools/eval): no stated belief.
+        if (scope == null || scope.isEmpty() || e.isEmpty() || b.isEmpty() || confidence < 1 || confidence > 100) return null;
+        if (rejectReason(s, e, b, evidence) != null) return null;
         int open = 0;
         for (Prediction p : items) {
             if (!p.scope.equals(scope) || p.disabled) continue;
@@ -108,6 +112,24 @@ final class Predictions {
         items.add(p);
         while (items.size() > CAPACITY) items.remove(0);
         return p;
+    }
+
+    /**
+     * Why a proposed prediction is not recorded, or null. The basis must share words with what was
+     * observed, a named subject must have been observed (no names from outside the watched part), and the
+     * expected event must not already be on screen or in the recent record (a restatement is not a guess).
+     */
+    static String rejectReason(String subject, String expect, String basis, String evidence) {
+        String seen = evidence == null ? "" : evidence;
+        if (NOT_A_PREDICTION.matcher(expect.strip()).find()) return "疑問・二択・推量だけ";
+        if (Rules.relevance(basis, seen) == 0) return "根拠が観測と一致しない";
+        if (!subject.isEmpty() && !"game".equalsIgnoreCase(subject) && !StoryGraph.normalize(seen).contains(StoryGraph.normalize(subject)))
+            return "未観測の人物";
+        java.util.Set<String> want = Rules.tokens(subject.isEmpty() ? expect : expect.replace(subject, ""));
+        java.util.Set<String> shared = new java.util.HashSet<>(want);
+        shared.retainAll(Rules.tokens(seen));
+        if (!want.isEmpty() && shared.size() >= 3 && (double) shared.size() / want.size() >= .6) return "すでに観測済み";
+        return null;
     }
 
     /** An explicit result banner in a game (RoundReaction) settles "win"/"loss" predictions of the scope. */

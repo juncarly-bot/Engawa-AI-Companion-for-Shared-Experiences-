@@ -77,6 +77,18 @@ public class DiaryTest {
         assertTrue(Diary.rewritePrompt(device).contains("足さず"));
     }
 
+    @Test public void onlyTheMostConfidentOpenGuessIsWrittenAndSpacingIsNotANewTitle() {
+        var w = day();
+        long t = FROM + 15 * 3600000L + 9 * MIN;
+        w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが町を出る", "アキラが青い鍵を隠した", 40), false, "アキラ 青い鍵", "", t);
+        w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を壊す", "アキラが青い鍵を取り出した", 75), false, "アキラ 青い鍵", "", t);
+        String b = write(w, List.of()).body();
+        assertTrue(b, b.contains("アキラが鍵を壊す"));
+        assertFalse(b, b.contains("アキラが町を出る"));
+        assertTrue("settled one stays", b.contains("当たって"));
+        assertTrue(Diary.grounded("「朝 5 時起き」の話でしたわ。", "「朝5時起き」の話。5"));
+    }
+
     @Test public void editSearchRecallAndDelete() {
         var w = day();
         write(w, List.of());

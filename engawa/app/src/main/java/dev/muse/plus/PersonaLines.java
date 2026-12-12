@@ -89,7 +89,7 @@ final class PersonaLines {
     String diaryWatched(String title, int sessions) { return "「" + title + "」を一緒に" + (itako ? "見ましたの。" : "見た。") + (sessions > 1 ? (itako ? "これで" + sessions + "回目ですわ。" : sessions + "回目。") : ""); }
     String diaryScene(String scene) { return "「" + scene + "」" + (itako ? "の場面が印象に残っていますわ。" : "の場面が印象に残った。"); }
     String diaryMemory(String text) { return itako ? "「" + text + "」ということもありましたわね。" : "「" + text + "」ということもあった。"; }
-    String diaryFeeling(String feeling) { return itako ? "わたくしは" + feeling + "。" : feeling + "。"; }
+    String diaryFeeling(String feeling) { return itako ? "わたくしは" + feeling + "と感じましたの。" : feeling + "と感じた。"; }
     String diaryUser(String text) { return itako ? "あなたは「" + text + "」と言っていましたわね。" : "「" + text + "」と言っていた。"; }
     String diaryPrediction(Predictions.Prediction p) {
         return switch (p.status) {

@@ -93,6 +93,24 @@ public class PredictionsTest {
                 new Predictions.Guess("アキラ", "アキラが泣き出す", "アキラが青い鍵を隠した", 40), false, "アキラ 青い鍵", "", T0 + 4 * MIN));
     }
 
+    /** Kinds of proposals Qwen3.5 4B made in tools/eval that are not predictions. */
+    @Test public void questionsAlternativesPlaceholdersRestatementsAndUnseenPeopleAreNotRecorded() {
+        String seen = "アキラがカイを止めた。権利書を取り戻す ミナ 灯台 雷の竜が出現した";
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("game", "次は火の攻撃か？", "雷の竜が出現した", seen));
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("アキラ", "アキラがカイを倒すか和解するか", "アキラがカイを止めた", seen));
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("トキ", "トキの正体は誰か", "トキの不在", "トキの不在"));
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("", "朝5時起きがどう影響したか", "朝5時起き", "朝5時起き"));
+        assertEquals("すでに観測済み", Predictions.rejectReason("アキラ", "アキラがカイに勝利し権利書を取り戻す", "アキラがカイを止め", seen));
+        assertEquals("未観測の人物", Predictions.rejectReason("ユウ", "ユウが灯台を守る", "ミナが灯台を守る", seen));
+        assertNull(Predictions.rejectReason("ミナ", "ミナが灯台を売る", "カイが灯台を欲しがる", seen + " カイ「灯台を売れ」"));
+        var m = watching(new NarrativeScenarioTest.MapStore(), 0);
+        see(m, 2, "アキラが青い鍵を古い井戸に隠した", Map.of());
+        assertNull("confidence 0 is the copied placeholder", m.predict("player",
+                new Predictions.Guess("アキラ", "アキラが町を出る", "アキラが青い鍵を隠した", 0), false, "アキラ 青い鍵", "", T0 + 3 * MIN));
+        assertNull("confidence missing", m.predict("player",
+                new Predictions.Guess("アキラ", "アキラが町を出る", "アキラが青い鍵を隠した", -1), false, "アキラ 青い鍵", "", T0 + 3 * MIN));
+    }
+
     @Test public void openStoryPredictionsExpireAsUndecidableWithoutFeelings() {
         var m = watching(new NarrativeScenarioTest.MapStore(), 0);
         var p = predicted(m, 60);
