@@ -264,3 +264,5 @@
 - [x] 既存 BodyMotion、Mood、生活 FSM、共同鑑賞判定を接続。デバッグで16動作を試せる。新しい感情5種、明確なゲーム結果と連敗の強調、ホーム画面での伸び、活動別の感想方針、音声と吹き出しの間隔分離。既存の観察同意と音声停止を維持。
 - [ ] 実機でゲーム、読書、音楽、動画、ホームを順に試し、台詞中の抑制、全身差分の位置、操作と字幕の重なり、発熱、消費電力を記録。人物別の印象は既存の作品記憶と観察プロンプトに依存し、人物ごとの永続的な変化の追跡は未実装。音楽は音響候補や音量変化への反応で厳密な拍同期は未検証。
 - [x] 私用構成で JVM 104件成功（失敗・スキップ0）、lint エラー0・警告20、debug APK と試験 APK ビルド、v2 署名検証、WebP 103点の入力ファイルとの一致を確認。Android 15 の端末試験は別記。
+- [x] 通常版 Android 15 CI。初回は画面観察の試験でサービス再接続中に null 参照。c16c841 で対象ウィンドウ確認と取得開始を同じメインスレッド処理にまとめ、再試験 https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48993117274 では集計20成功、失敗0、スキップ1。Qwen追加試験は対象外。
+- [ ] 私用版は KVM なしのローカル AVD で system_server が繰り返し再起動し、インストール時に Broken pipe。描画未確認。次回は仮想化支援のある隔離端末で README の手順に加え同じ Gradle プロパティ付きで :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.privateMascot=true -Pandroid.testInstrumentationRunnerArguments.class=dev.muse.plus.OverlayTest を実行。公開 CI に私用素材を置かない。
