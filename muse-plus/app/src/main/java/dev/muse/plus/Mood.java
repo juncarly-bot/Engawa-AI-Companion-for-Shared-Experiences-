@@ -49,6 +49,8 @@ final class Mood {
             case "interesting" -> new float[]{.03f, .14f, 0, .02f, 0, .08f, 0, -.08f};
             case "night", "sleep" -> new float[]{0, 0, .04f, -.15f, 0, -.06f, 0, 0};
             case "talk" -> new float[]{.03f, .03f, 0, .02f, 0, 0, .02f, -.06f};
+            // Shared concentration during games or study; it relaxes back like the other dimensions.
+            case "focus" -> new float[]{0, .02f, .02f, 0, 0, .08f, 0, -.04f};
             default -> new float[0];
         };
         for (int i = 0; i < delta.length; i++) values[i] = Math.max(0, Math.min(1, values[i] + delta[i]));
@@ -82,6 +84,7 @@ final class Mood {
                 case "surprise" -> "surprise";
                 case "loss", "sad" -> "sad";
                 case "interesting" -> "think";
+                case "focus" -> "serious";
                 case "sleep", "night" -> "sleep";
                 default -> "idle";
             };
@@ -93,6 +96,13 @@ final class Mood {
         if (miru.valence() < -.45) return "sad";
         if (miru.valence() > .5) return "happy";
         return "idle";
+    }
+
+    /** One of MoodMath.LABELS. It shapes tone and expression only; it never changes observed facts. */
+    synchronized String label() {
+        relax(System.currentTimeMillis());
+        boolean recent = android.os.SystemClock.elapsedRealtime() < emotionUntil;
+        return MoodMath.label(values.clone(), recent ? emotion : null, miru.valence());
     }
 
     synchronized float energy() { return values[3]; }
