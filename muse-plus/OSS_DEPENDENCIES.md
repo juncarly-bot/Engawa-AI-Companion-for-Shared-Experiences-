@@ -43,3 +43,7 @@ Gradle はダウンロード済み AAR も毎回検証する。YAMNet は SoundM
 - [Qwen3-0.6B Q8_0 GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf) Apache-2.0、639446688 bytes、SHA-256 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031。
 - [Qwen3-0.6B dynamic_wi4b32_afp32](https://huggingface.co/litert-community/Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm) Apache-2.0、343490560 bytes、SHA-256 bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0。
 - llama.cpp の既存固定版 62e9a6c5690a52758c4c0e0ae2512b3f5ddb6d1c の llama-simple、PyPI litert-lm 0.20.1、ai-edge-litert 2.4.1、numpy 2.5.5 を検証環境でのみ使用。Android 版には追加しない。
+
+## 物語記憶（feature/narrative-memory）
+
+新しいライブラリ、モデル、サーバー、ベクトル DB、グラフ DB は追加していない。mem0、Graphiti、Letta、RAPTOR、A-MEM、N.E.K.O.、Generative Agents の処理を Java と既存の SQLite に移植した。固定コミット、ライセンス、移植箇所、比較結果と採否は [MEMORY_RESEARCH.md](MEMORY_RESEARCH.md)、APK 内の表示は assets/notices/Memory-algorithms-SOURCES.txt。FTS5 は Android 標準で保証されないため使わず、FTS4 は 100,000 件の順位付けが遅いため使わない（同資料の比較表）。

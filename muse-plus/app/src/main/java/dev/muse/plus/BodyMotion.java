@@ -23,6 +23,11 @@ final class BodyMotion {
                 case "music" -> {tilt=6*swing;lean=3*swing;ear=3*beat;rise=1.5f*Math.abs(beat);}
                 case "night","sleep" -> {tilt=-3;stretch=-.035f;ear=-3;}
                 case "nod" -> {stretch=-.05f*Math.abs(swing);ear=-2;}
+                // Story feelings: a stiff, shaking lean for anger, a slow droop for disappointment.
+                case "angry" -> {lean=-2;tilt=2.5f*beat;stretch=.03f;ear=-6;rise=1.5f*Math.abs(beat);}
+                case "disappointed" -> {tilt=-4;stretch=-.06f;ear=-8;gaze=.016f;}
+                case "worry" -> {tilt=-3+1.5f*swing;stretch=-.02f;ear=-4;gaze=.01f;}
+                case "relief" -> {stretch=-.03f;rise=-1;ear=2;}
                 case "glance" -> {gaze=.021f;tilt=2;ear=3;}
                 default -> {tilt=5;lean=3;stretch=.025f;gaze=.013f;ear=4;}
             }

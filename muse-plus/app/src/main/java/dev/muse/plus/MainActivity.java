@@ -152,6 +152,7 @@ public final class MainActivity extends Activity {
         base("設定", true);
         button("会話に戻る", this::home);
         button("内蔵 Qwen の管理", this::models);
+        button("一緒に楽しむ設定（感想・感情・作品の記憶をまとめて有効化）", this::enjoySetup);
         heading("常駐と権限");
         label("観察を始めるには、画面参照サービスを有効にし、許可アプリを追加して常駐を開始します。");
         button("ほかのアプリの上に表示する権限", () -> startActivity(new Intent(
@@ -256,10 +257,16 @@ public final class MainActivity extends Activity {
         field("許可するパッケージ（空白・カンマ区切り）", "allow", "");
         field("観察を禁止するパッケージ", "deny", "");
         slider("画面変化を AI で評価する最小間隔（秒）", "observeSeconds", 20, 180, 35);
-        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 40);
+        slider("観察 AI の呼び出し上限（回/時。変化の小さい場面は端末内で見送り）", "observeCallsPerHour", 5, 120, 60);
+        choice("話し方の方針", "talkStyle", new String[]{"表現豊か（よく話し、感情を大きく表す）", "控えめ（従来の静観重視）"},
+                new String[]{"lively", "calm"});
+        slider("吹き出しの最小間隔（秒・表現豊か）", "bubbleGapSeconds", 15, 300, 35);
+        slider("音声で話す最小間隔（秒・表現豊か）", "voiceGapSeconds", 20, 600, 90);
         slider("発言頻度", "frequency", 0, 100, 45);
         slider("発言の最小間隔（分）", "interval", 1, 60, 5);
         field("鑑賞作品名・話数（切替時に変更、空欄で作品想起なし）","workTitle","");
+        toggle("作品ごとの物語記憶を端末に保存（人物・関係・出来事。AI の推測として記録）", "narrativeMemory");
+        button("物語記憶と関係性の確認・削除", this::narrativeWorks);
         slider("吹き出しの文字サイズ","bubbleText",12,22,14);
         toggle("吹き出しを淡い紫にする","lightBubble");
         slider("吹き出しの最大表示時間（秒）", "bubbleSeconds", 5, 60, 20);
@@ -731,6 +738,104 @@ public final class MainActivity extends Activity {
         if (engine.contextLength() > 0) label("コンテキスト " + engine.contextLength());
         if (engine.tokensPerSec() > 0) label(String.format(java.util.Locale.ROOT, "前回の推論 %.1f トークン/秒", engine.tokensPerSec()));
     }
+    /**
+     * One consent dialog for the features that make shared viewing lively. Every item stays switchable
+     * in the settings; nothing is sent to a cloud service unless the existing sharing switch is on.
+     */
+    private void enjoySetup() {
+        var items = new String[]{"表現豊かな話し方（よく感想を言い、喜怒哀楽を大きく表す）",
+                "作品ごとの物語記憶（人物・関係・出来事・Engawa の気持ちを端末に保存）",
+                "会話パネルで話した感想も記録（会話の保存を含む）",
+                "自発的な感想を音声でも話す（重要な台詞や発話中は吹き出しのみ）"};
+        boolean[] chosen = {true, true, true, store.flag("speakProactive")};
+        new AlertDialog.Builder(this).setTitle("一緒に楽しむ設定")
+                .setMultiChoiceItems(items, chosen, (d, i, value) -> chosen[i] = value)
+                .setMessage(null)
+                .setPositiveButton("同意して有効化", (d, w) -> {
+                    var edit = store.prefs.edit().putString("talkStyle", chosen[0] ? "lively" : "calm")
+                            .putBoolean("narrativeMemory", chosen[1]).putBoolean("speakProactive", chosen[3]);
+                    if (chosen[2]) edit.putBoolean("history", true).putBoolean("screenCandidates", true);
+                    edit.apply();
+                    refreshObservation();
+                    new AlertDialog.Builder(this).setTitle("保存と送信について")
+                            .setMessage("物語記憶は端末内の SQLite に保存し、画面の文字・画像・音声そのものは保存しません。AI の推測は推測として記録し、"
+                                    + "設定の「物語記憶と関係性の確認・削除」でいつでも確認・削除できます。クラウドの AI を使う場合、"
+                                    + "記憶の要約が送られるのは「画面・会話履歴・関連記憶のクラウド送信を許可」がオンのときだけです。\n\n"
+                                    + "作品名は「鑑賞作品名・話数」に入力するか、画面に題名が出たときに会話パネルの「一緒に覚える」で選べます。\n\n"
+                                    + "内蔵 Qwen は1回の判断に数十秒かかり、感想が場面より遅れることがあります。よく話す使い方には外部 localhost またはクラウドのモデルが向いています。")
+                            .setPositiveButton("OK", null).show();
+                    settings();
+                })
+                .setNegativeButton("取消", null).show();
+    }
+
+    private NarrativeMemory narrativeMemory() {
+        MuseOverlay overlay = MuseOverlay.active;
+        if (overlay != null && overlay.narrative() != null) return overlay.narrative();
+        return new NarrativeMemory(store.narrative());
+    }
+
+    /** Works, their characters and facts with status, and the relationship guesses; all deletable. */
+    private void narrativeWorks() {
+        page = "narrative";
+        base("物語記憶", true);
+        button("設定に戻る", this::settings);
+        label("作品名は「鑑賞作品名・話数」で指定したものです。推測は推測として表示し、AI には推測として渡します。生の映像・音声・画面文字は保存しません。");
+        NarrativeMemory memory = narrativeMemory();
+        long now = System.currentTimeMillis();
+        String relation = memory.bond().describe(now);
+        if (!relation.isEmpty()) label("関係性（利用者の発言からの推測）\n" + relation);
+        button("関係性の推測をすべて消去", () -> new AlertDialog.Builder(this).setTitle("関係性の推測を消去")
+                .setMessage("好みの推測と繰り返し話した話題を消去します。作品の記録は残ります。").setNegativeButton("取消", null)
+                .setPositiveButton("消去", (d, w) -> { memory.bond().clear(); memory.save(); narrativeWorks(); }).show());
+        if (memory.works().isEmpty()) label("記録された作品はありません");
+        for (StoryGraph g : new ArrayList<>(memory.works())) {
+            Bond.Experience x = memory.bond().experience(g.key);
+            button(g.title + "\n最も先の位置 " + StoryGraph.describe(Math.max(0, g.frontier())) + " / 見た話 " + g.watchedEpisodes()
+                    + (x == null ? "" : " / 一緒に " + x.sessions + "回") + "\n人物 " + g.entities().size() + " / 事実 " + g.facts().size()
+                    + " / 出来事 " + g.events().size(), () -> narrativeWork(memory, g));
+        }
+    }
+
+    private void narrativeWork(NarrativeMemory memory, StoryGraph g) {
+        base(g.title, true);
+        button("物語記憶に戻る", this::narrativeWorks);
+        button("この作品の記憶を削除（派生記録と共同体験の記憶も削除）", () -> new AlertDialog.Builder(this).setTitle("作品の記憶を削除")
+                .setMessage("人物・関係・出来事・印象・感想、この作品から得た好みの推測、作品名の付いた共同体験の記憶を削除します。")
+                .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
+                    memory.deleteWork(g.key);
+                    int removed = store.deleteWorkEntries(g.title);
+                    if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
+                    toast("削除しました（共同体験の記憶 " + removed + " 件を含む）");
+                    narrativeWorks();
+                }).show());
+        heading("人物と Engawa の印象");
+        for (StoryGraph.Entity e : g.entities()) {
+            if (e.disabled) continue;
+            String im = g.hasImpression(e.id) ? " / 印象 " + NarrativeMemory.impression(g.impression(e.id)) + "（原因 " + g.impression(e.id).causes.size() + " 件）" : "";
+            label(e.label() + (e.provisional ? "（未特定の人物・他と同一視しない）" : "") + (e.aliases.isEmpty() ? "" : " 別名 " + e.aliases) + im);
+        }
+        heading("事実（状態・確信度・物語上の有効期間）");
+        for (StoryGraph.Fact f : g.facts()) {
+            if (f.retracted) { label("取り消し済み: " + g.render(f)); continue; }
+            String line = (f.disabled ? "【使わない】" : "") + g.render(f);
+            button(line, () -> new AlertDialog.Builder(this).setTitle("事実の扱い").setMessage(line)
+                    .setPositiveButton("確認済みにする", (d, w) -> { g.confirm(f.id); memory.saveWork(g); narrativeWork(memory, g); })
+                    .setNeutralButton(f.disabled ? "再び使う" : "AI に渡さない", (d, w) -> { g.disableFact(f.id, !f.disabled); memory.saveWork(g); narrativeWork(memory, g); })
+                    .setNegativeButton("閉じる", null).show());
+        }
+        heading("未解決の疑問・伏線の可能性");
+        for (StoryGraph.Event q : g.open(Long.MAX_VALUE)) label(StoryGraph.describe(q.pos) + " " + q.text);
+        heading("感想（利用者と Engawa を区別）");
+        for (StoryGraph.Event e : g.events()) if ("opinion".equals(e.kind))
+            button(("user".equals(e.holder) ? "あなた: " : "Engawa: ") + e.text + "\n" + StoryGraph.describe(e.pos), () -> {
+                memory.forgetEvent(g.key, e.id); narrativeWork(memory, g);
+            });
+        heading("話ごとの要約（元の出来事の件数）");
+        for (StoryGraph.Digest d : g.digests()) if (d.level == 2) label("第" + StoryGraph.episode(d.from) + "話（" + d.sources.size() + " 件）: " + d.text);
+        for (StoryGraph.Event e : g.events()) if ("gap".equals(e.kind)) label("未観測: " + e.text);
+    }
+
     /** Inputs, scores, rules and results of recent observation decisions. No screen text or keys. */
     private void decisionTrace() {
         page = "trace";

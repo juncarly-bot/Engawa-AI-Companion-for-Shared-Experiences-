@@ -79,7 +79,11 @@ final class Rules {
         return HIDDEN.matcher(output).replaceAll("");
     }
     static String silentEmotion(String action, int confidence, String emotion) {
-        if (!"react".equals(action) || confidence < 75 || confidence > 100) return "";
+        return silentEmotion(action, confidence, emotion, 75);
+    }
+
+    static String silentEmotion(String action, int confidence, String emotion, int minimum) {
+        if (!"react".equals(action) || confidence < minimum || confidence > 100) return "";
         return emotionEvent(emotion);
     }
 
@@ -90,12 +94,19 @@ final class Rules {
             case "surprise" -> "surprise";
             case "sad" -> "sad";
             case "curious" -> "interesting";
+            case "angry" -> "angry";
+            case "disappointed" -> "disappointed";
+            case "worry" -> "worry";
             default -> "";
         };
     }
 
     static String speechEmotion(int confidence, String emotion) {
-        return confidence >= 75 && confidence <= 100 ? emotionEvent(emotion) : "";
+        return speechEmotion(confidence, emotion, 75);
+    }
+
+    static String speechEmotion(int confidence, String emotion, int minimum) {
+        return confidence >= minimum && confidence <= 100 ? emotionEvent(emotion) : "";
     }
 
     static boolean mayReact(long now, long previousAt, String previous, String next) {
