@@ -156,4 +156,13 @@ public class ExpressionTest {
         assertEquals("", ObservationDecision.workTitle("{\"act\":\"wait\",\"score\":0}"));
         assertEquals("", ObservationDecision.workTitle("not json"));
     }
+
+    @Test public void ruleStoryFindsSpeakersAndActorsWithoutInventingFacts() {
+        var note = RuleStory.extract("アキラ「僕が修理を手伝うよ」 ミナ「本当に？」 05:20 / 24:00");
+        assertEquals(List.of("アキラ", "ミナ"), note.people());
+        assertTrue(note.claims().isEmpty());
+        assertFalse(note.scene().contains("05:20"));
+        assertTrue(RuleStory.extract("STAGE 1 SCORE 1200 コンボ x8").people().isEmpty());
+        assertEquals(List.of("ハル", "トキ"), RuleStory.extract("ハルは司書のトキさんに声をかけられた。").people());
+    }
 }

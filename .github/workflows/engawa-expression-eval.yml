@@ -1,0 +1,88 @@
+name: Engawa expression eval
+# Manual on the default branch, or on any branch with "[expression-eval]" in the pushed commit message.
+on:
+  workflow_dispatch:
+    inputs:
+      judge_model:
+        description: GitHub Models model used as the cloud-class subject and as the blind judge
+        default: 'openai/gpt-4.1-mini'
+  push:
+    branches-ignore: [main]
+
+env:
+  JUDGE_MODEL_ID: ${{ inputs.judge_model || 'openai/gpt-4.1-mini' }}
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  eval:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: '4B', configs: 'calm'}
+          - {model: '4B', configs: 'lively-plain'}
+          - {model: '4B', configs: 'lively-memory'}
+          - {model: '4B', configs: 'short'}
+          - {model: '2B', configs: 'lively-memory'}
+          - {model: '2B', configs: 'short'}
+          - {model: '0.8B', configs: 'lively-memory'}
+          - {model: '0.8B', configs: 'short'}
+          - {model: 'github', configs: 'calm,lively-memory'}
+    defaults:
+      run:
+        working-directory: muse-plus
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - name: Run scenarios with a real model
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_MODEL: ${{ env.JUDGE_MODEL_ID }}
+        run: bash ci/expression-eval.sh '${{ matrix.model }}' '${{ matrix.configs }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Engawa-eval-${{ matrix.model }}-${{ matrix.configs }}
+          path: muse-plus/build/eval/
+          if-no-files-found: ignore
+
+  judge:
+    needs: eval
+    if: always() && needs.eval.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {path: results}
+      - name: Blind pairwise judgement (calm vs lively-memory)
+        env:
+          JUDGE_URL: https://models.github.ai/inference
+          JUDGE_MODEL: ${{ env.JUDGE_MODEL_ID }}
+          JUDGE_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          merged = {}
+          for path in glob.glob('results/Engawa-eval-*/turns-*.json'):
+              name = path.split('/turns-')[1]
+              key = 'github' if name.startswith('github') else 'qwen' + name.split('-')[1]
+              merged.setdefault(key, []).extend(json.load(open(path)))
+          for key, turns in merged.items():
+              json.dump(turns, open(f'merged-{key}.json', 'w'), ensure_ascii=False)
+          PY
+          ls merged-*.json
+          for f in merged-*.json; do
+            echo "## ${f#merged-}" >> judge.md
+            python3 muse-plus/tools/eval/judge.py "$f" calm lively-memory >> judge.md || true
+          done
+          cat judge.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: Engawa-eval-judge, path: judge.md}
