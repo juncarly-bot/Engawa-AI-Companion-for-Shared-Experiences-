@@ -105,7 +105,8 @@ final class Appraisal {
             best = stronger(best, new Feeling("surprise", "驚き", clamp(.4 + .35 * held + .25 * belief), o.fact().subject, who,
                     who + "の" + o.fact().relation + "が「" + o.previous().value + "」ではなく「" + o.fact().value + "」だった"));
         }
-        if (resolvedQuestion) best = stronger(best, new Feeling("relief", "納得", .55, 0, "", "疑問が解けた: " + resolved));
+        // Kept below the 0.45 memo threshold: models often mark questions as resolved (tools/eval).
+        if (resolvedQuestion) best = stronger(best, new Feeling("relief", "納得", .4, 0, "", "疑問が解けた: " + resolved));
         return best;
     }
 

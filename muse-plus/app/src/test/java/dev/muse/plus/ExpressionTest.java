@@ -213,4 +213,20 @@ public class ExpressionTest {
         var quick = m.apply(new StoryNote("", List.of(), List.of(), "", "", "", "鍵は誰のものか分かった", 50), "", 80, "", "", T0 + 1000).detail();
         assertFalse(quick.present());
     }
+
+    @Test public void smallOnDeviceModelsKeepCalmSpeech() {
+        assertTrue(Prompts.livelySpeech("lively", "embedded", "4B"));
+        assertFalse(Prompts.livelySpeech("lively", "embedded", "2B"));
+        assertFalse(Prompts.livelySpeech("lively", "embedded", "0.8B"));
+        assertTrue(Prompts.livelySpeech("lively", "local", "0.8B"));
+        assertFalse(Prompts.livelySpeech("calm", "cloud", "4B"));
+    }
+
+    @Test public void deviceActionPhraseIsAppraisedWhenTheModelSceneOmitsIt() {
+        var m = film();
+        for (int i = 0; i < 6; i++) m.apply(NarrativeScenarioTest.note("ミナがアキラを助けた " + i, List.of("ミナ", "アキラ"), 70), "", 90, "", "", T0 + i);
+        var felt = m.apply(NarrativeScenarioTest.note("アキラが権利書を渡した", List.of("アキラ"), 80),
+                "アキラがミナを裏切った。灯台の権利書をカイに渡す", 85, "", "", T0 + 10 * MIN).detail();
+        assertEquals("disappointed", felt.event());
+    }
 }
