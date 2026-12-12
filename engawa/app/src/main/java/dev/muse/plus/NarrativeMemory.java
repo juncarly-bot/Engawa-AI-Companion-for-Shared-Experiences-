@@ -307,7 +307,7 @@ final class NarrativeMemory {
             // models often ask and "resolve" the same thing on consecutive observations.
             if (Rules.relevance(note.resolved(), open.text) >= 2) {
                 g.resolveQuestion(open.id);
-                resolvedOne = open.pos <= pos - StoryGraph.SCENE_MS || StoryGraph.episode(open.pos) < StoryGraph.episode(pos);
+                resolvedOne = open.pos <= pos - 2 * StoryGraph.SCENE_MS || StoryGraph.episode(open.pos) < StoryGraph.episode(pos);
                 break;
             }
         if (spoken != null && !spoken.isBlank()) {
@@ -318,6 +318,16 @@ final class NarrativeMemory {
         Appraisal.Feeling felt = Appraisal.appraise(g, note.scene(), scene == null ? new long[0] : scene.entities, outcomes,
                 (id, dim) -> { double[] v = before.get(id); return v == null || dim >= v.length ? 0 : v[dim]; },
                 resolvedOne, note.resolved());
+        // The model's scene line may omit the act ("権利書を渡す" for a betrayal); the device phrase of the
+        // same screen is appraised too and the stronger feeling wins.
+        StoryNote device = RuleStory.extract(evidence);
+        if (!device.scene().isEmpty() && !device.scene().equals(note.scene())) {
+            List<Long> ids = new ArrayList<>();
+            for (String name : device.people()) { var e = g.lookup(name); if (e != null) ids.add(e.id); }
+            Appraisal.Feeling alt = Appraisal.appraise(g, device.scene(), ids.stream().mapToLong(Long::longValue).toArray(), List.of(),
+                    (id, dim) -> { double[] v = before.get(id); return v == null || dim >= v.length ? 0 : v[dim]; }, false, "");
+            if (alt.intensity() > felt.intensity()) felt = alt;
+        }
         if (felt.present()) {
             long cause = scene == null ? 0 : scene.id;
             if (felt.target() != 0) switch (felt.event()) {

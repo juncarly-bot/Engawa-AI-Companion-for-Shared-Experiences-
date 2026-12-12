@@ -5,6 +5,16 @@ package dev.muse.plus;
  * exactly the same instructions. "lively" is the expressive talk style; "calm" keeps the earlier wording.
  */
 final class Prompts {
+    /**
+     * Whether remarks use the lively style. Qwen3.5 0.8B and 2B produced incoherent, repetitive remarks with
+     * it (tools/eval, EXPRESSION_EVAL.md), so with those on-device models the calm policy is used; reflex
+     * gestures and history-based feelings still work because they need no model text.
+     */
+    static boolean livelySpeech(String talkStyle, String mode, String embeddedModel) {
+        if ("calm".equals(talkStyle)) return false;
+        return !("embedded".equals(mode) && ("0.8B".equals(embeddedModel) || "2B".equals(embeddedModel)));
+    }
+
     static String common(String name, String persona, boolean embedded) {
         return "日本語で回答。あなたは " + (embedded ? bounded(name, 48) : name) + "。"
                 + (embedded ? bounded(persona, 420) : persona)

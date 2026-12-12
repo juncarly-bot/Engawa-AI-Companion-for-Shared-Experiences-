@@ -289,3 +289,21 @@
 ### 統合版 integration/engawa-experience
 main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-memory c89816a (#3) は共に integrated-cognition 05e8a1a を含む。重複する発話ゲートと怒りの定義を整理。控えめモードの上限を回帰試験に合わせ修正。追加素材の管理と再現手順は CHARACTER_SPEC.md を参照。公開 CI と個人用 APK は区別する。
 - API 35 Robolectric 4.14.1 Native Graphics でフォルダ列挙による拡張検出失敗を再現。マニフェストを直接開くよう修正後、53演技、100ms 刻みの1,374サンプルで描画範囲の試験に成功。再現は bash tools/render/run.sh "$HOME/engawa-private"。実機の滑らかさや意味の適切さは別途評価する。
+
+## 長期記憶を楽しさへ（feature/narrative-memory 続き、688a865〜）
+
+物語記憶・時間的知識グラフ・階層要約・検索基盤は変更せず、それを感想と感情に使う段階。新しい記憶フレームワーク、外部 DB、VOICEVOX は追加していない。Astra の素材・描画とは Mood.event、BodyMotion.choose、CharacterPack.animation の既存インターフェースだけで接続した（BodyMotion には angry・disappointed・worry・relief の姿勢を追加）。仕様は `.kiro/specs/expressive-companion/`、評価は EXPRESSION_EVAL.md。
+
+- [x] 話し方の方針 talkStyle（lively が既定、calm は従来）。吹き出し・音声・身体反応を別々に判断。台詞と利用者の発話中は音声だけを控える。
+- [x] Appraisal：人物への印象（好意・警戒・信頼・同情・興味・怒り・失望）から、感情の種類と強度を決める。人物に残り、再登場で無言の反応。再開時の想起（Resume）。
+- [x] 表現豊かなプロンプトと Commentary。一度の同意で有効化する「一緒に楽しむ設定」と、作品名の提案。
+- [x] 実モデル評価 tools/eval：Qwen3.5 4B/2B/0.8B を、固定版の llama.cpp の llama-server で5本のオリジナル題材に対して実行。5回の改善を経て、4B の吹き出しは calm 4件から lively-memory 41件（47場面中）、感情の種類は2から9、ドラマでの過去への言及は0.39、先の展開への言及は0。JSON モードの指定、JSON の抽出、小数の score の整数化など、実モデルで見つかった不具合も修正。
+- [x] 内蔵向けの比較：story 欄は 4B でも記入率と人物の再現率が RuleStory を下回るため、story が空なら RuleStory を使う。0.8B と 2B は内容が支離滅裂で繰り返すため、表現豊かな発言を自動で無効化。
+- [x] JVM 単体 142件中140件成功（失敗2件はスタブ環境固有の AnimationSpecTest で従来どおり）。Engawa APK ワークフローの Android 15 エミュレーターは c89816a・c8b072c で失敗0（途中の 16bbc34・4ebe3ce の失敗は、Maven の依存解決とアクセシビリティサービスの切断による一時的なもので、再実行で成功）。
+- [ ] 人が採点した面白さ、クラウドの大きなモデル、実際の動画・ゲーム・電子書籍、Motorola edge 40 実機。4B に物語記憶を付けた1回の判断は CPU で中央値37秒。
+
+### 引き継ぎ
+
+- 実モデル評価は、コミットメッセージに `[expression-eval]`（全モデル）か `[expression-eval:4B]`（1モデル）を入れて push すると、`.github/workflows/engawa-expression-eval.yml` が実行される。結果は Artifact の report-*.md と turns-*.json。Hugging Face が 429 を返すことがある。
+- 話し方の閾値は CompanionPolicy（lively 分岐）、感情の規則は Appraisal、発言の整形は Commentary にまとまっている。変える前に ExpressionTest と tools/eval で比較する。
+- 次の候補：人による A/B 採点、クラウドモデルでの story 欄の品質、Motorola edge 40 での内蔵 4B の遅延測定、皮肉など規則で読めない感情表現の扱い。

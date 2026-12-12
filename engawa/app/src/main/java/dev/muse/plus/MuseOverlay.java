@@ -1036,7 +1036,10 @@ public final class MuseOverlay extends Service {
         if (active == this) state("待機中");
     }
     /** Expressive talk style (default). "calm" restores the earlier, mostly silent behaviour. */
-    private boolean lively() { return !"calm".equals(store.text("talkStyle", "lively")); }
+    /** Lively policy for remarks, pacing and silent expressions; off for 0.8B/2B on-device (Prompts.livelySpeech). Reflex gestures and story feelings apply either way. */
+    private boolean lively() {
+        return Prompts.livelySpeech(store.text("talkStyle", "lively"), store.text("mode", "mock"), store.text("embeddedModel", ModelCatalog.DEFAULT));
+    }
     private long lastVoiced;
     private boolean voiceReady(long now) {
         return lastVoiced == 0 || now - lastVoiced >= 1000L * Math.max(20,store.number("voiceGapSeconds",90));
