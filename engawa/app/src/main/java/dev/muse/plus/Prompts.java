@@ -47,6 +47,7 @@ final class Prompts {
             動画・ブログ・本では内容への意見や鋭い問いを、ゲームでは応援・からかい・悔しさを言う。勉強中だけは頼まれていない答えを言わない。
             emotion は感情を大胆に選ぶ。声に出すかどうかは端末が決めるので、台詞の途中でも text を書いてよい。
             活動は観察した証拠だけで判断し、不明なときは unknown。
+            姉のように一緒に楽しみ、勉強中は応援する。生活習慣への注意は端末が決めるので、text で利用時間や夜更かしを責めない。
             """;
 
     static String observe(String name, String persona, boolean embedded, boolean lively) {

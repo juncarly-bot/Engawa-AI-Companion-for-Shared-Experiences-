@@ -319,10 +319,13 @@ public final class MuseOverlay extends Service {
         java.time.ZoneId zone = java.time.ZoneId.systemDefault();
         String today = wellbeing.day(now);
         String yesterday = java.time.LocalDate.parse(today).minusDays(1).toString();
-        if (diary.get(yesterday) != null || store.text("diaryTried", "").equals(yesterday)) return;
-        store.prefs.edit().putString("diaryTried", yesterday).apply();
+        if (store.text("diaryTried", "").equals(yesterday)) return;
         long from = java.time.LocalDate.parse(yesterday).atTime(4, 0).atZone(zone).toInstant().toEpochMilli();
         long to = java.time.LocalDate.parse(today).atTime(4, 0).atZone(zone).toInstant().toEpochMilli();
+        // A diary written by hand during the day is completed at day end unless the user corrected it.
+        Diary.Entry old = diary.get(yesterday);
+        store.prefs.edit().putString("diaryTried", yesterday).apply();
+        if (old != null && (old.edited() || old.written() >= to)) return;
         var entry = writeDiary(yesterday, from, to, now);
         if (entry != null && !entry.edited()) polishDiary(entry);
     }
@@ -336,6 +339,16 @@ public final class MuseOverlay extends Service {
         var entry = Diary.compose(date, items, lines(), narrative, wellbeing, now);
         diary.save(entry);
         return entry;
+    }
+
+    /** Today's diary so far, from records only (the "今日の日記を書く" button). */
+    Diary.Entry writeTodayDiary() {
+        if (diary == null || wellbeing == null) return null;
+        long now = System.currentTimeMillis();
+        java.time.ZoneId zone = java.time.ZoneId.systemDefault();
+        String today = wellbeing.day(now);
+        long from = java.time.LocalDate.parse(today).atTime(4, 0).atZone(zone).toInstant().toEpochMilli();
+        return writeDiary(today, from, now + 1, now);
     }
 
     /** One optional model rewrite a day, only when memory may reach the model, and kept only if grounded. */
@@ -1342,7 +1355,9 @@ public final class MuseOverlay extends Service {
         long now = SystemClock.uptimeMillis();
         return "現在の状況\n" + awareness.snapshot(now).debug() + "\n\n感情 " + mood.label() + " / 表情 "
                 + (shownExpression.isEmpty() ? "-" : shownExpression) + "\n" + callBudget.summary(now) + "\n" + awareness.summary(now)
-                + (narrative == null ? "" : "\n" + narrative.summary());
+                + (narrative == null ? "" : "\n" + narrative.summary() + "\n予想 " + narrative.predictions().summary())
+                + (wellbeing == null ? "" : "\n生活サポート 段階" + store.number("lifeSupport", 0)
+                        + (UsageReader.granted(this) ? "" : "（利用状況へのアクセス未許可）") + " " + wellbeing.summary(System.currentTimeMillis()));
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
     private void evaluate(ScreenAccess.Frame frame, int attempt) {

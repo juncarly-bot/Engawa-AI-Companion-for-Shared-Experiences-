@@ -137,13 +137,19 @@ final class Predictions {
             if (p.pos >= 0 && (pos <= p.pos || pos > cap)) continue;
             if (p.pos < 0 && wall <= p.made) continue;
             boolean subject = p.subject.isEmpty() || norm.contains(StoryGraph.normalize(p.subject));
-            int overlap = Rules.relevance(p.expect.replace(p.subject, ""), evidence);
+            // Share of the predicted words (without the subject) seen now; a few common bigrams are not enough.
+            java.util.Set<String> want = Rules.tokens(p.subject.isEmpty() ? p.expect : p.expect.replace(p.subject, ""));
+            java.util.Set<String> seen = new java.util.HashSet<>(want);
+            seen.retainAll(Rules.tokens(evidence));
+            int overlap = seen.size();
+            double share = want.isEmpty() ? 0 : (double) overlap / want.size();
             String hint = suggested == null ? "" : suggested.getOrDefault(p.id, "");
             String line = bestLine(observed, p);
             boolean negated = !line.isEmpty() && NEGATION.matcher(line).find();
-            if (subject && overlap >= 3 && !negated) out.add(settle(p, Status.HIT, line, pos, wall));
-            else if (subject && overlap >= 2 && (negated || "miss".equals(hint))) out.add(settle(p, Status.MISS, line, pos, wall));
-            else if (subject && overlap >= 2 && ("partial".equals(hint) || "hit".equals(hint))) out.add(settle(p, Status.PARTIAL, line, pos, wall));
+            if (!subject || overlap < 2) continue;
+            if (!negated && overlap >= 3 && share >= .6) out.add(settle(p, Status.HIT, line, pos, wall));
+            else if (negated && share >= .5 || "miss".equals(hint) && share >= .4) out.add(settle(p, Status.MISS, line, pos, wall));
+            else if (("partial".equals(hint) || "hit".equals(hint)) && share >= .3) out.add(settle(p, Status.PARTIAL, line, pos, wall));
             // A model claim without matching words on screen is ignored: no result without a basis.
         }
         return out;

@@ -88,6 +88,7 @@ final class PersonaLines {
     }
     String diaryWatched(String title, int sessions) { return "「" + title + "」を一緒に" + (itako ? "見ましたの。" : "見た。") + (sessions > 1 ? (itako ? "これで" + sessions + "回目ですわ。" : sessions + "回目。") : ""); }
     String diaryScene(String scene) { return "「" + scene + "」" + (itako ? "の場面が印象に残っていますわ。" : "の場面が印象に残った。"); }
+    String diaryMemory(String text) { return itako ? "「" + text + "」ということもありましたわね。" : "「" + text + "」ということもあった。"; }
     String diaryFeeling(String feeling) { return itako ? "わたくしは" + feeling + "。" : feeling + "。"; }
     String diaryUser(String text) { return itako ? "あなたは「" + text + "」と言っていましたわね。" : "「" + text + "」と言っていた。"; }
     String diaryPrediction(Predictions.Prediction p) {
@@ -116,7 +117,7 @@ final class PersonaLines {
 
     /** Neutral speech for other personas: strips the ojousama endings. */
     static String plain(String text) {
-        return text.replace("ですわね", "ですね").replace("ですわ", "です").replace("ませんこと", "ませんか").replace("ですの", "です")
+        return text.replace("姉として、", "").replace("ですわね", "ですね").replace("ですわ", "です").replace("ませんこと", "ませんか").replace("ですの", "です")
                 .replace("ましたわ", "ました").replace("ますわ", "ます").replace("わたくし", "わたし").replace("かしら", "かな");
     }
 

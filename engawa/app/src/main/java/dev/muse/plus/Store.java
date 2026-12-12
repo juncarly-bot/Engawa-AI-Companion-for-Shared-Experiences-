@@ -194,12 +194,21 @@ final class Store extends SQLiteOpenHelper {
     }
 
     /** Deleting a work also deletes the approved shared-experience memories tagged with its title. */
-    synchronized int deleteWorkEntries(String title) {
-        int removed = 0;
+    synchronized int deleteWorkEntries(String title) { return deleteWorkEntries(title, "").size(); }
+
+    /** Also removes the diary sentences made from the work and from the deleted memories. */
+    synchronized java.util.Set<String> deleteWorkEntries(String title, String workKey) {
+        java.util.Set<String> refs = new java.util.HashSet<>();
         for (JSONObject row : rows("memory", 10000)) {
-            if (NarrativeMemory.tagged(title, row.optString("body"))) { delete(row.optLong("id")); removed++; }
+            if (NarrativeMemory.tagged(title, row.optString("body"))) {
+                getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(row.optLong("id"))});
+                refs.add("entry:" + row.optLong("id"));
+            }
         }
-        return removed;
+        java.util.Set<String> diaryRefs = new java.util.HashSet<>(refs);
+        if (!workKey.isEmpty()) diaryRefs.add("work:" + workKey);
+        if (!workKey.isEmpty() || !refs.isEmpty()) new Diary.Book(narrative()).forgetSources(diaryRefs, workKey.isEmpty() ? null : title);
+        return refs;
     }
 
     synchronized void setDisabled(long id, boolean disabled) {
@@ -209,6 +218,8 @@ final class Store extends SQLiteOpenHelper {
     }
     synchronized void delete(long id) {
         getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(id)});
+        // Deleting a memory removes the diary sentence written from it.
+        new Diary.Book(narrative()).forgetSource("entry:" + id, null);
     }
     synchronized void edit(long id, String body, int weight) {
         if (body.isBlank()) return;

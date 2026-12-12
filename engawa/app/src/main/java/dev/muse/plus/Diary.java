@@ -53,7 +53,8 @@ final class Diary {
                 Bond.Experience x = memory.bond().experience(g.key);
                 String ref = "work:" + g.key;
                 items.add(new Item("watched", g.title + (x == null ? "" : "|" + x.sessions), ref, today.get(0).wall));
-                today.stream().filter(e -> "event".equals(e.kind) && e.importance >= 60 && e.confidence >= 60)
+                today.stream().filter(e -> "event".equals(e.kind) && e.importance >= 60 && e.confidence >= 60
+                                && e.text.codePointCount(0, e.text.length()) >= 8 && !e.text.matches(".*第[0-9０-９]+話.*"))
                         .sorted(Comparator.comparingInt((StoryGraph.Event e) -> -e.importance)).limit(2)
                         .sorted(Comparator.comparingLong(e -> e.wall))
                         .forEach(e -> items.add(new Item("scene", e.text, ref, e.wall)));
@@ -98,7 +99,8 @@ final class Diary {
                     String[] p = it.text().split("\\|", 2);
                     yield voice.diaryWatched(p[0], p.length > 1 ? parse(p[1]) : 1);
                 }
-                case "scene", "memory" -> voice.diaryScene(clip(it.text(), 40));
+                case "scene" -> voice.diaryScene(clip(it.text(), 40));
+                case "memory" -> voice.diaryMemory(clip(it.text(), 40));
                 case "feeling" -> voice.diaryFeeling(clip(it.text(), 50));
                 case "user" -> voice.diaryUser(clip(it.text(), 40));
                 case "prediction" -> {
@@ -199,13 +201,25 @@ final class Diary {
         void delete(String date) { store.delete("diary:" + date); }
 
         /** Removes every sentence and item that came from a deleted source ("work:<key>", "entry:<id>", …). */
-        int forgetSource(String ref, String title) {
+        int forgetSource(String ref, String title) { return forget(it -> it.ref().equals(ref), title); }
+
+        /** Several deleted sources in one pass (a work and the memories tagged with it). */
+        int forgetSources(Set<String> refs, String title) { return refs.isEmpty() && (title == null || title.isBlank()) ? 0 : forget(it -> refs.contains(it.ref()), title); }
+
+        /** A single deleted story event or opinion of a work. */
+        int forgetEvent(String workKey, String text) {
+            String bare = text.replaceAll("（[^）]*）$", "");
+            return forget(it -> it.ref().equals("work:" + workKey) && !it.kind().equals("watched")
+                    && (it.text().equals(text) || it.text().startsWith(bare)), null);
+        }
+
+        private int forget(java.util.function.Predicate<Item> gone, String title) {
             int changed = 0;
             for (Entry e : days(400)) {
                 List<Item> kept = new ArrayList<>();
                 String body = e.body();
                 for (Item it : e.items()) {
-                    if (!it.ref().equals(ref)) { kept.add(it); continue; }
+                    if (!gone.test(it)) { kept.add(it); continue; }
                     if (!it.line().isEmpty()) body = body.replace(it.line(), "");
                 }
                 if (title != null && !title.isBlank() && body.contains(title)) {
@@ -214,8 +228,14 @@ final class Diary {
                     body = b.toString();
                 }
                 if (kept.size() == e.items().size() && body.equals(e.body())) continue;
+                // A model rewrite does not contain the item sentences verbatim, so fall back to the device lines.
+                if (!e.edited() && "model".equals(e.by()) && kept.size() < e.items().size()) {
+                    StringBuilder b = new StringBuilder();
+                    for (Item it : kept) b.append(it.line()).append('\n');
+                    body = b.toString();
+                }
                 body = body.replaceAll("\n{2,}", "\n").strip();
-                if (kept.stream().noneMatch(it -> !it.kind().equals("life")) && !e.edited()) { delete(e.date()); changed++; continue; }
+                if (kept.isEmpty() && !e.edited()) { delete(e.date()); changed++; continue; }
                 save(new Entry(e.date(), body, kept, e.edited(), e.written(), e.by()));
                 changed++;
             }

@@ -48,7 +48,10 @@ final class LifeSupport {
     record Use(String app, Category category, long start, long end) {}
 
     static final long GAP = 5 * 60000L, BREAK = 10 * 60000L;
-    private static final Pattern SNOOZE = Pattern.compile("(今日|今夜|今晩)(は|だけ)?.{0,6}(いい|大丈夫|不要|ほっといて|放っておいて|見逃して|気にしないで)|注意(は|を)?(いらない|しないで|やめて)");
+    // "今日はいい天気" must not snooze: the phrase has to end there or name the caution itself.
+    private static final Pattern SNOOZE = Pattern.compile("(今日|今夜|今晩)(は|だけ)?(もう)?(いい|大丈夫|不要|ほっといて|放っておいて|見逃して|気にしないで)(から|よ|です|って|の)?[。！!、\\s]*$"
+            + "|(今日|今夜|今晩)(は|だけ)?.{0,4}(注意|声かけ|口出し)(は|を)?(いらない|不要|しないで|やめて|なしで?)"
+            + "|(注意|声かけ)(は|を)?(いらない|不要|しないで|やめて)");
     private static final Pattern HOLIDAY = Pattern.compile("明日(は)?(休み|休日|祝日|学校(は)?ない|仕事(は)?ない)|夏休み|冬休み|春休み");
     private static final Pattern EXAM = Pattern.compile("試験|テスト|締め?切り|〆切|レポート|課題|受験");
     private static final Pattern GOAL = Pattern.compile("([0-9０-９]{1,3})\\s*(時間|分)(は)?(勉強|読書|集中)");
