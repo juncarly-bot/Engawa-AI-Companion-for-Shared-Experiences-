@@ -97,7 +97,7 @@ final class LifeEngine {
             last = Action.valueOf(parts[3]);
             now = time;
             nextRoutine = time + Math.max(0, Long.parseLong(parts[6]) - away);
-            if (current == Action.IDLE || elapsed >= current.duration) return;
+            if (current == Action.IDLE || (current != Action.WATCH && elapsed >= current.duration)) return;
             resume = parts[4].equals("null") ? null : Action.valueOf(parts[4]);
             resumeElapsed = Long.parseLong(parts[5]);
             machine.changeState(current);

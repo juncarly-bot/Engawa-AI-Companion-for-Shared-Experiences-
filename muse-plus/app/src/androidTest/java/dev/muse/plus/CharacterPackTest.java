@@ -108,18 +108,22 @@ public class CharacterPackTest {
         String original = store.text("characterPack", "");
         File zip = new File(context.getCacheDir(), "character-layers-test.zip");
         String manifest = "{\"expressions\":{\"idle\":\"idle.png\",\"happy\":\"happy.png\"},"
-                + "\"layers\":{\"blink\":\"eyes.png\",\"talk_small\":\"mouth.png\"}}";
+                + "\"layers\":{\"cup\":\"cup.png\",\"blink\":\"eyes.png\",\"talk_small\":\"mouth.png\"}}";
         try {
             try (var out = new ZipOutputStream(new FileOutputStream(zip))) {
                 entry(out, "manifest.json", manifest.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 entry(out, "idle.png", patch(8, 0, 0, 8, android.graphics.Color.BLACK));
                 entry(out, "happy.png", patch(8, 0, 0, 8, android.graphics.Color.GREEN));
                 entry(out, "eyes.png", patch(8, 1, 1, 2, android.graphics.Color.RED));
+                entry(out, "cup.png", patch(8, 3, 3, 2, android.graphics.Color.WHITE));
                 entry(out, "mouth.png", patch(8, 5, 5, 2, android.graphics.Color.BLUE));
             }
             CharacterPack.install(context, Uri.fromFile(zip));
             var layers = CharacterPack.frame(context, "happy", true, "talk_small");
             assertTrue(layers instanceof android.graphics.drawable.LayerDrawable);
+            assertEquals(3, ((android.graphics.drawable.LayerDrawable) layers).getNumberOfLayers());
+            var sip = CharacterPack.frame(context, "happy", true, "talk_small", "sip");
+            assertEquals(4, ((android.graphics.drawable.LayerDrawable) sip).getNumberOfLayers());
             var rendered = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.ARGB_8888);
             try {
                 layers.setBounds(0, 0, 8, 8);

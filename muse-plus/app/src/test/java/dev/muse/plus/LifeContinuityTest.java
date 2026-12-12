@@ -9,6 +9,11 @@ public class LifeContinuityTest {
         return new LifeEngine.Context(hour, .4f, .7f, .6f, .5f, activity, true, true, true, 60);
     }
 
+    @Test public void silentLaughRequiresConfidence() {
+        assertEquals("funny", Rules.silentEmotion("react", 95, "funny"));
+        assertEquals("", Rules.silentEmotion("react", 20, "funny"));
+    }
+
     @Test public void offlineHour() {
         for (String mode : new String[]{"読書", "ゲーム", "動画", "自動"}) {
             var engine = new LifeEngine(CharacterProfile.ITAKO);
@@ -30,6 +35,12 @@ public class LifeContinuityTest {
         assertEquals("bookmark", engine.stage());
         engine.tick(45000, context("動画", 14));
         assertEquals("watch", engine.stage());
+        var reloaded = new LifeEngine(CharacterProfile.ITAKO);
+        reloaded.restore(engine.snapshot(80000), 90000, 100);
+        reloaded.tick(100, context("動画", 14));
+        assertEquals("watch", reloaded.stage());
+        reloaded.tick(600, context("読書", 14));
+        assertEquals(3000, reloaded.elapsedInAction());
         engine.tick(46000, context("読書", 14));
         assertEquals("read", engine.stage());
         assertEquals(3000, engine.elapsedInAction());

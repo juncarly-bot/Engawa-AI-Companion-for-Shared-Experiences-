@@ -110,6 +110,9 @@ public final class MuseOverlay extends Service {
     private boolean characterTouched;
     private android.animation.ValueAnimator restMove;
     private final Runnable expressionUpdate = new Runnable() {
+        private long powerCheck;
+        private boolean saving;
+
         @Override public void run() {
             if (badge == null || expanded || !getSystemService(PowerManager.class).isInteractive()) return;
             String expression = mood.expression();
@@ -130,7 +133,7 @@ public final class MuseOverlay extends Service {
                 if (routine == LifeEngine.Action.WATCH && restMove != null) restMove.cancel();
                 if (routine == LifeEngine.Action.REST && previous == LifeEngine.Action.IDLE) adjustRestPosition(now);
             }
-            if ("idle".equals(expression) && routine != LifeEngine.Action.IDLE) {
+            if (routine == LifeEngine.Action.SLEEP || ("idle".equals(expression) && routine != LifeEngine.Action.IDLE)) {
                 expression = switch (life.stage()) {
                     case "satisfied", "wake" -> "happy";
                     case "doze" -> "sleepy";
@@ -171,7 +174,11 @@ public final class MuseOverlay extends Service {
                 shownFrame = frameKey;
             }
             if (badge.getBackground() instanceof android.graphics.drawable.LayerDrawable) badge.invalidate();
-            main.postDelayed(this, 200);
+            if (now >= powerCheck) {
+                saving = conserveObservationPower();
+                powerCheck = now + 30000;
+            }
+            main.postDelayed(this, speaking || blink ? 120 : saving ? 400 : 160);
         }
     };
     private final MediaTimeline recentScenes = new MediaTimeline();
@@ -329,7 +336,7 @@ public final class MuseOverlay extends Service {
     }
 
     private void reactMotion(String event) {
-        if ("win".equals(event) || "surprise".equals(event)) { bounce(); return; }
+        if ("win".equals(event) || "funny".equals(event) || "surprise".equals(event)) { bounce(); return; }
         if (!("sad".equals(event) || "interesting".equals(event))) return;
         TextView character = badge;
         if (character == null) return;

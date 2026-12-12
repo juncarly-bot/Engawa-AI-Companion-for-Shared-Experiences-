@@ -86,6 +86,7 @@ final class Rules {
     static String emotionEvent(String emotion) {
         return switch (emotion) {
             case "happy" -> "win";
+            case "funny" -> "funny";
             case "surprise" -> "surprise";
             case "sad" -> "sad";
             case "curious" -> "interesting";

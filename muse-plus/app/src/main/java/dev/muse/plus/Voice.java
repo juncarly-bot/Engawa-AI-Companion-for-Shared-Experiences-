@@ -8,7 +8,7 @@ import android.speech.tts.UtteranceProgressListener;
 import java.util.Locale;
 import java.util.UUID;
 
-final class Voice {
+final class Voice implements SpeechOutput {
     private record Utterance(String text, boolean offline, Runnable finished) {}
     private final Context context;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -22,7 +22,7 @@ final class Voice {
     void onSpeaking(java.util.function.Consumer<Boolean> listener) { speaking = listener; }
     Voice(Context context) { this.context = context.getApplicationContext(); }
 
-    boolean speak(String text, boolean offline, Runnable finished) {
+    @Override public boolean speak(String text, boolean offline, Runnable finished) {
         if (closed) return false;
         Utterance request = new Utterance(text, offline, finished);
         if (ready) return play(request);
@@ -90,7 +90,7 @@ final class Voice {
         return accepted;
     }
 
-    void stop() {
+    @Override public void stop() {
         pending = null;
         currentId = null;
         speaking.accept(false);

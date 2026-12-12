@@ -20,14 +20,14 @@ final class ChatPanel {
     private final ScrollView scroll;
     private final Switch screen;
     private final Switch save;
-    private final Voice voice;
+    private final SpeechOutput voice;
     private Ai.Job job;
     private int generation;
     private TextView pending;
     private String lastAnswer = "";
     private final java.util.ArrayDeque<String> session = new java.util.ArrayDeque<>();
 
-    ChatPanel(Context context, Voice voice, Runnable microphone) {
+    ChatPanel(Context context, SpeechOutput voice, Runnable microphone) {
         this.voice = voice;
         store = Store.get(context);
         view = Ui.column(context);

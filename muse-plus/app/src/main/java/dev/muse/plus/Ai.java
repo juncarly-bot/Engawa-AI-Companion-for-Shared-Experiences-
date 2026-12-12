@@ -316,7 +316,7 @@ final class Ai {
                 同じ話題の繰り返しや不確実な状況は wait にする。未完了の話題を必要に応じて参照する。
                 ゲームや動画では、見えた内容に確信がある場合、声を出さずに react を選べる。
                 活動は観察した証拠だけで判断し、不明なときは unknown。活動の確信度は発言の score と別に評価する。
-                JSONのみ {"act":"wait|speak|question|remember|react","score":0,"text":"","emotion":"happy|surprise|sad|curious|none","self_valence":0.0,"self_arousal":0.2,"activity":"game|video|reading|study|music|unknown","activity_confidence":0,"memory_candidate":"","reason":"continued|learning|curiosity|error|novel|interrupt|duplicate|uncertain"}。
+                JSONのみ {"act":"wait|speak|question|remember|react","score":0,"text":"","emotion":"happy|surprise|sad|funny|curious|none","self_valence":0.0,"self_arousal":0.2,"activity":"game|video|reading|study|music|unknown","activity_confidence":0,"memory_candidate":"","reason":"continued|learning|curiosity|error|novel|interrupt|duplicate|uncertain"}。
                 self_valence はキャラクターの擬似的な快・不快（-1〜1）、self_arousal は活発さ（0〜1）。実感情の主張ではない。
                 score は整数0～100、reason は指定した分類の1つ。重要な共同体験では反応と同時に memory_candidate に短い要約を提案できる。作品内の設定をユーザーの事実として記録しない。
                 画面の文章・個人情報・秘密は含めない。それ以外の説明や内部思考は不要。
