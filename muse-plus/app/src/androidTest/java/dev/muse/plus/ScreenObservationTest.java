@@ -47,8 +47,10 @@ public class ScreenObservationTest {
             String enabled = shell("settings get secure enabled_accessibility_services");
             assertTrue("requires an isolated emulator without any other accessibility services",
                     enabled.isEmpty() || "null".equals(enabled) || component.equals(enabled));
-            shell("settings delete secure enabled_accessibility_services");
-            shell("settings put secure enabled_accessibility_services " + component);
+            if (ScreenAccess.active == null) {
+                shell("settings delete secure enabled_accessibility_services");
+                shell("settings put secure enabled_accessibility_services " + component);
+            }
             shell("settings put secure accessibility_enabled 1");
         }
         long serviceDeadline = android.os.SystemClock.elapsedRealtime() + 60000;
@@ -68,13 +70,23 @@ public class ScreenObservationTest {
             Assume.assumeNoException("fixture is not installed", missing);
         }
         long deadline = android.os.SystemClock.elapsedRealtime() + 30000;
-        while (!ScreenAccess.active.stillOn("dev.muse.fixture") && android.os.SystemClock.elapsedRealtime() < deadline) Thread.sleep(200);
-        assertTrue("fixture did not become the permitted window", ScreenAccess.active.stillOn("dev.muse.fixture"));
         var done = new CountDownLatch(1);
         var frame = new AtomicReference<ScreenAccess.Frame>();
         var failure = new AtomicReference<String>();
-        instrumentation.runOnMainSync(() -> ScreenAccess.active.capture(false, value -> { frame.set(value); done.countDown(); },
-                value -> { failure.set(value); done.countDown(); }));
+        // A fixture reset can disconnect the previous service after connectScreenService.
+        // Check the current instance and begin capture in the same main-loop turn.
+        var started = new java.util.concurrent.atomic.AtomicBoolean();
+        while (!started.get() && android.os.SystemClock.elapsedRealtime() < deadline) {
+            instrumentation.runOnMainSync(() -> {
+                var access = ScreenAccess.active;
+                if (access == null || !access.stillOn("dev.muse.fixture")) return;
+                started.set(true);
+                access.capture(false, value -> { frame.set(value); done.countDown(); },
+                        value -> { failure.set(value); done.countDown(); });
+            });
+            if (!started.get()) Thread.sleep(200);
+        }
+        assertTrue("fixture did not become the permitted window", started.get());
         assertTrue("capture callback timed out", done.await(40, TimeUnit.SECONDS));
         assertNull(failure.get(), failure.get());
         assertNotNull(frame.get());
