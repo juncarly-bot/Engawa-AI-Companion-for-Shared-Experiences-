@@ -165,6 +165,34 @@ final class Store extends SQLiteOpenHelper {
         };
     }
 
+    /** Long-tail candidates for NarrativeMemory: rows containing the longest query words (AND, then OR). */
+    synchronized List<JSONObject> like(String query, int limit) {
+        List<String> words = NarrativeMemory.prefilterWords(query);
+        if (words.isEmpty()) return List.of();
+        for (String join : new String[]{" AND ", " OR "}) {
+            StringBuilder where = new StringBuilder("kind NOT IN ('chat','log','feedback') AND disabled=0 AND (");
+            String[] args = new String[words.size()];
+            for (int i = 0; i < words.size(); i++) {
+                if (i > 0) where.append(join);
+                where.append("body LIKE ? ESCAPE '\\'");
+                args[i] = "%" + words.get(i).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+            }
+            ArrayList<JSONObject> out = new ArrayList<>();
+            try (Cursor cursor = getReadableDatabase().query("entries", COLUMNS, where.append(')').toString(), args,
+                    null, null, "weight DESC, id DESC", Integer.toString(limit))) {
+                while (cursor.moveToNext()) {
+                    JSONObject row = new JSONObject();
+                    try {
+                        for (int i = 0; i < COLUMNS.length; i++) row.put(COLUMNS[i], i == 0 || i >= 4 ? cursor.getLong(i) : cursor.getString(i));
+                    } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+                    out.add(row);
+                }
+            }
+            if (!out.isEmpty() || words.size() == 1) return out;
+        }
+        return List.of();
+    }
+
     /** Deleting a work also deletes the approved shared-experience memories tagged with its title. */
     synchronized int deleteWorkEntries(String title) {
         int removed = 0;

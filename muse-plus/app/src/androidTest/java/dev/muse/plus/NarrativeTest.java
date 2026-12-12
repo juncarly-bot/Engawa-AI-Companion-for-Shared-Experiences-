@@ -119,6 +119,29 @@ public final class NarrativeTest {
         }
         java.util.Arrays.sort(lat);
         report.append(" javaIndex n=").append(n).append(" insert=").append(insert).append("ms p50=").append(lat[25]).append("us p95=").append(lat[47]).append("us");
+        // Long-tail tier: SQLite LIKE prefilter over 20,000 approved rows in a separate database.
+        var context = InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
+        String name = "longtail-" + System.nanoTime() + ".db";
+        Store tail = new Store(context, name);
+        try {
+            var w = tail.getWritableDatabase();
+            w.beginTransaction();
+            try {
+                for (int i = 0; i < 20000; i++) tail.add("episode", people[random.nextInt(4)] + "が" + things[random.nextInt(5)] + "を見つけた 記録" + i, "user", 3);
+                w.setTransactionSuccessful();
+            } finally { w.endTransaction(); }
+            long[] sql = new long[30];
+            int found = 0;
+            for (int q = 0; q < sql.length; q++) {
+                int target = random.nextInt(20000);
+                long s = SystemClock.elapsedRealtimeNanos();
+                var rows = tail.like("見つけた 記録" + target, 200);
+                sql[q] = (SystemClock.elapsedRealtimeNanos() - s) / 1000;
+                if (rows.stream().anyMatch(r -> r.optString("body").endsWith("記録" + target))) found++;
+            }
+            java.util.Arrays.sort(sql);
+            report.append(" longTail n=20000 like p50=").append(sql[15]).append("us p95=").append(sql[28]).append("us found=").append(found).append("/30");
+        } finally { tail.close(); context.deleteDatabase(name); }
         Log.i("EngawaFts", report.toString());
         InstrumentationRegistry.getInstrumentation().sendStatus(0, bundle(report.toString()));
         assertTrue("framework SQLite is expected to provide FTS4: " + report, fts4);

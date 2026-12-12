@@ -398,46 +398,65 @@ public class NarrativeBench {
     @Test public void loadAndLatency() {
         boolean large = "1".equals(System.getenv("ENGAWA_BENCH"));
         for (int n : large ? new int[]{1000, 10000, 100000} : new int[]{1000, 10000}) {
-            Random r = new Random(n);
-            System.gc();
-            Runtime rt = Runtime.getRuntime();
-            long heap = rt.totalMemory() - rt.freeMemory();
-            NarrativeRecall recall = new NarrativeRecall();
-            List<String> texts = new ArrayList<>();
-            long t = System.nanoTime();
-            for (int i = 0; i < n; i++) {
-                String text = PEOPLE[r.nextInt(8)] + "が" + PLACES[r.nextInt(8)] + "で" + ADJ[r.nextInt(6)] + NOUNS[r.nextInt(10)] + "を"
-                        + VERBS[r.nextInt(6)] + " 記録" + i;
-                texts.add(text);
-                recall.put(new NarrativeRecall.Item(i + 1, "entry", "w" + (i % 20), Set.of("w" + (i % 20) + "/" + (i % 8)), text,
-                        20 + r.nextInt(80), 0, T0 - r.nextInt(90) * DAY, -1, 80, false, "", 0));
-            }
-            double insertMs = (System.nanoTime() - t) / 1e6;
-            System.gc();
-            long used = rt.totalMemory() - rt.freeMemory() - heap;
-            List<Long> lat = new ArrayList<>(), base = new ArrayList<>();
-            int foundIndex = 0, foundBaseline = 0;
-            for (int q = 0; q < 200; q++) {
-                int target = r.nextInt(n);
-                String query = texts.get(target).replaceAll("が|で|を", " ");
-                long s = System.nanoTime();
-                var hits = recall.search(query, Set.of(), "", Long.MAX_VALUE, T0, 4, NarrativeRecall.Options.FULL);
-                lat.add(System.nanoTime() - s);
-                if (hits.stream().anyMatch(h -> h.item().id() == target + 1)) foundIndex++;
-                // Baseline: Store.related scans only the 500 newest rows with MemoryRank.
-                s = System.nanoTime();
-                int bestId = -1, best = -1;
-                for (int i = Math.max(0, n - 500); i < n; i++) {
-                    int sc = MemoryRank.score("episode", texts.get(i), "user", 3, T0, 100, false, query, T0);
-                    if (sc > best) { best = sc; bestId = i; }
-                }
-                base.add(System.nanoTime() - s);
-                if (bestId == target) foundBaseline++;
-            }
-            lat.sort(null); base.sort(null);
-            System.out.printf(Locale.ROOT, "[load] n=%d insert=%.0fms heap≈%.1fMB search p50=%.2fms p95=%.2fms hit@4=%.2f | baseline(newest 500) p50=%.2fms top1=%.2f%n",
-                    n, insertMs, used / 1048576.0, lat.get(100) / 1e6, lat.get(190) / 1e6, foundIndex / 200.0, base.get(100) / 1e6, foundBaseline / 200.0);
-            assertTrue("p95 below 150 ms at n=" + n, lat.get(190) / 1e6 < 150);
+            for (boolean capped : new boolean[]{false, true}) load(n, capped);
         }
+    }
+
+    /**
+     * capped=false: every row in the Java index (upper bound of quality, measured heap).
+     * capped=true: production setting, 5,000 rows in memory plus the SQLite long-tail prefilter,
+     * emulated here by the same word filter over the rows (the SQL time is measured on the host and device).
+     */
+    static void load(int n, boolean capped) {
+        Random r = new Random(n);
+        System.gc();
+        Runtime rt = Runtime.getRuntime();
+        long heap = rt.totalMemory() - rt.freeMemory();
+        NarrativeRecall recall = new NarrativeRecall();
+        if (!capped) recall.capacity(n + 1);
+        List<String> texts = new ArrayList<>();
+        List<Long> walls = new ArrayList<>();
+        long t = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            String text = PEOPLE[r.nextInt(8)] + "が" + PLACES[r.nextInt(8)] + "で" + ADJ[r.nextInt(6)] + NOUNS[r.nextInt(10)] + "を"
+                    + VERBS[r.nextInt(6)] + " 記録" + i;
+            texts.add(text);
+            long wall = T0 - r.nextInt(90) * DAY;
+            walls.add(wall);
+            recall.put(item(i, text, wall));
+        }
+        double insertMs = (System.nanoTime() - t) / 1e6;
+        System.gc();
+        long used = rt.totalMemory() - rt.freeMemory() - heap;
+        List<Long> lat = new ArrayList<>();
+        int found = 0, fallbacks = 0;
+        for (int q = 0; q < 200; q++) {
+            int target = r.nextInt(n);
+            String query = texts.get(target).replaceAll("が|で|を", " ");
+            long s = System.nanoTime();
+            var hits = recall.search(query, Set.of(), "", Long.MAX_VALUE, T0, 4, NarrativeRecall.Options.FULL);
+            if (capped && !NarrativeMemory.covers(hits, query)) {
+                fallbacks++;
+                List<String> words = NarrativeMemory.prefilterWords(query);
+                int added = 0;
+                for (int i = n - 1; i >= 0 && added < 200; i--) {
+                    String text = texts.get(i);
+                    if (words.stream().allMatch(text::contains)) { recall.put(item(i, text, walls.get(i))); added++; }
+                }
+                hits = recall.search(query, Set.of(), "", Long.MAX_VALUE, T0, 4, NarrativeRecall.Options.FULL);
+            }
+            lat.add(System.nanoTime() - s);
+            if (hits.stream().anyMatch(h -> h.item().id() == target + 1)) found++;
+        }
+        lat.sort(null);
+        System.out.printf(Locale.ROOT, "[load] n=%d %s insert=%.0fms heap≈%.1fMB indexed=%d search p50=%.2fms p95=%.2fms hit@4=%.2f long-tail=%d/200%n",
+                n, capped ? "cap5000+long-tail" : "uncapped", insertMs, used / 1048576.0, recall.size(), lat.get(100) / 1e6, lat.get(190) / 1e6,
+                found / 200.0, fallbacks);
+        if (!capped || n <= NarrativeRecall.CAPACITY) assertTrue("p95 below 150 ms at n=" + n, lat.get(190) / 1e6 < 150);
+    }
+
+    static NarrativeRecall.Item item(int i, String text, long wall) {
+        return new NarrativeRecall.Item(i + 1, "entry", "w" + (i % 20), Set.of("w" + (i % 20) + "/" + (i % 8)), text,
+                20 + (i * 37) % 80, 0, wall, -1, 80, false, "", 0);
     }
 }

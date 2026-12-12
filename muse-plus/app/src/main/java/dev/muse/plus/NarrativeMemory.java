@@ -83,6 +83,8 @@ final class NarrativeMemory {
     private long nextItem = 1;
     private boolean dirty;
     NarrativeRecall.Options options = NarrativeRecall.Options.FULL;
+    /** Second tier for rows beyond the in-memory cap: a SQLite prefilter whose rows are ranked here. */
+    java.util.function.Function<String, List<org.json.JSONObject>> longTail;
 
     NarrativeMemory(Persistence store) {
         this.store = store;
@@ -121,6 +123,23 @@ final class NarrativeMemory {
     static boolean tagged(String title, String body) {
         String t = ViewingSession.clean(title);
         return !t.isEmpty() && (body.contains("作品指定「" + t + "」") || body.contains("作品指定「" + t + " "));
+    }
+
+    /** True when some recalled item contains every prefilter word; otherwise the long tail is consulted. */
+    static boolean covers(List<NarrativeRecall.Hit> hits, String query) {
+        List<String> words = prefilterWords(query);
+        if (words.isEmpty()) return true;
+        for (var h : hits) if (words.stream().allMatch(h.item().text()::contains)) return true;
+        return false;
+    }
+
+    /** Up to two of the longest query words for a selective SQL LIKE prefilter. */
+    static List<String> prefilterWords(String query) {
+        List<String> words = new ArrayList<>();
+        for (String w : java.text.Normalizer.normalize(query == null ? "" : query, java.text.Normalizer.Form.NFKC).split("[\\s、。,.!?！？「」]+"))
+            if (w.codePointCount(0, w.length()) >= 2 && !words.contains(w)) words.add(w);
+        words.sort((a, b) -> b.length() - a.length());
+        return words.subList(0, Math.min(2, words.size()));
     }
 
     // ---------------------------------------------------------------- binding and position
@@ -293,6 +312,10 @@ final class NarrativeMemory {
             if (e != null) keys.add(current.key + "/" + e.id);
         }
         var hits = recall.search(query, keys, work, cap, wall, 6, options);
+        if (longTail != null && !covers(hits, query)) {
+            indexEntries(longTail.apply(query));
+            hits = recall.search(query, keys, work, cap, wall, 6, options);
+        }
         List<String> lines = new ArrayList<>();
         List<Long> found = new ArrayList<>();
         for (var h : hits) {

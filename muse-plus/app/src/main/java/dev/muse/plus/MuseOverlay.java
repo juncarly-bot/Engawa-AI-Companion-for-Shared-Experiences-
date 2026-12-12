@@ -233,6 +233,7 @@ public final class MuseOverlay extends Service {
         if (narrative == null) {
             try {
                 narrative = new NarrativeMemory(store.narrative());
+                narrative.longTail = query -> store.like(query, 200);
                 narrative.indexEntries(store.rows("memory", 2000));
             } catch (RuntimeException broken) { narrative = null; awareness.sensor("物語記憶", false, "読み込み失敗"); }
         }
