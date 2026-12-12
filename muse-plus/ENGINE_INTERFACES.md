@@ -31,3 +31,16 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 - MediaTimeline は取得時刻を管理し、ViewingSession はユーザー指定の作品と場面要約を扱います。Store.related はタイトルなしの共同体験を自動補完しません。DBスキーマは変更していません。
 - SpeechTiming が待つ・吹き出し・発声を選びます。前回の発言間隔、評価、重複判定は MuseOverlay 側で先に適用します。自動発声を手動の読み上げと区別して停止します。
 - SpeechOutput の既存契約を維持し Voice が Android TTS または ItakoVoice に委譲。Prosody は既に生成された表現から話速、抑揚、音量、間を調整します。独立した笑い声や呼吸音の素材はありません。TTS は文字範囲またはタイマー、VOICEVOX は再生バッファの振幅から口の開きを近似します。効果には素材パックの口差分が必要です。
+
+## イベント駆動の観察（feature/companion-intelligence）
+
+| 入力と出力 | 実装 |
+|---|---|
+| フレーム・再生音・認識結果の差分 → 種類・重要度・確信度・観測/推測付きの出来事 | EventDetector、SceneEvent |
+| 出来事・利用者発話・活動・情報源 → 状況（新規性、割り込み状態、10分の発言回数、AI 用の要約） | ContextEngine.Situation |
+| 状況・上限・過去の共同体験 → AI を呼ぶか、端末内の行動 | CompanionPolicy.gate、CallBudget |
+| 検証済みの AI 提案・状況・設定 → 発話／短い反応／質問／表情／記憶／待機／何もしない | CompanionPolicy.decide |
+| 判断の入力・スコア・結果・費用 → 開発者向け記録 | DecisionTrace、MuseOverlay.debugReport |
+| 記憶の種類・出所・確信度・無効化 → 層の表示と想起の順位 | MemoryRank、Store.related |
+
+上記のクラスは Android と org.json に依存せず、時刻を引数で受け取ります。MuseOverlay は SystemClock.uptimeMillis を共通の時計として渡し、UI・保存・AI 呼び出しを担当します。Ai.Request、ObservationDecision の JSON 形式、SpeechOutput、共同体験候補の確認手順は変更していません。SQLite は v2（confidence、disabled 列）です。
