@@ -105,6 +105,9 @@ final class NarrativeMemory {
     private final Map<String, Long> ids = new HashMap<>();
     private final Map<Long, String> labels = new HashMap<>();
     private Bond bond;
+    private Predictions predictions;
+    /** Results of the last apply(), read once by the caller for feelings and the next prompt. */
+    private final List<Predictions.Result> settled = new ArrayList<>();
     private Resume pendingResume;
     private final Map<Long, Long> lastReappearance = new HashMap<>();
     private StoryGraph current;
@@ -118,6 +121,7 @@ final class NarrativeMemory {
     NarrativeMemory(Persistence store) {
         this.store = store;
         bond = Bond.fromJson(store.read("bond"));
+        predictions = Predictions.fromJson(store.read("predictions"));
         for (String key : store.keys("work:")) {
             try {
                 StoryGraph g = StoryGraph.fromJson(store.read(key));
@@ -259,7 +263,68 @@ final class NarrativeMemory {
      * Applies the story part of an observation. {@code evidence} is the screen text and recognized
      * speech of that observation; an "observed" claim whose words are not in it is downgraded to inferred.
      */
+    Predictions predictions() { return predictions; }
+
+    /** Scope of predictions: the bound work, or the app for games without a named work. */
+    String scope(String app) { return current != null ? current.key : app == null || app.isBlank() ? "" : "app:" + app; }
+
+    /** Returns and clears the predictions settled since the last call. */
+    List<Predictions.Result> takeSettled() { List<Predictions.Result> out = new ArrayList<>(settled); settled.clear(); return out; }
+
+    /** Answer check for predictions of an app without a named work (games), against the screen only. */
+    void observeApp(String app, String screen, long wall, java.util.Map<Long, String> checks) {
+        if (current != null || app == null || app.isBlank()) return;
+        String sc = scope(app);
+        StoryNote device = RuleStory.extract(screen);
+        List<String> observed = new ArrayList<>();
+        if (!device.scene().isEmpty()) observed.add(device.scene());
+        if (screen != null && !screen.isBlank()) observed.add(screen);
+        var judged = predictions.observe(sc, observed, -1, Long.MAX_VALUE, wall, checks);
+        predictions.expire(sc, -1, wall);
+        if (!judged.isEmpty()) { settled.addAll(judged); dirty = true; }
+    }
+
+    /** An explicit game result banner (RoundReaction). */
+    void round(String app, boolean won, long wall) {
+        settled.addAll(predictions.round(scope(app), won, wall));
+        dirty = true;
+    }
+
+    /**
+     * Records Engawa's own prediction, judged first against nothing (a prediction is never settled by the
+     * observation that produced it). The basis must share words with what was observed.
+     */
+    Predictions.Prediction predict(String app, Predictions.Guess guess, boolean game, String evidence, String said, long wall) {
+        if (guess == null) return null;
+        String sc = scope(app);
+        String context = evidence + " " + (current == null ? "" : recentText(current));
+        var p = predictions.propose(sc, current == null ? "" : current.title, guess.subject(), guess.expect(), guess.basis(),
+                guess.confidence(), game, current == null ? -1 : current.cap(), wall, context, said);
+        if (p != null) {
+            dirty = true;
+            if (current != null) {
+                var e = current.event("prediction", "予想#" + p.id + " " + p.expect, guess.subject().isEmpty() ? List.of() : List.of(guess.subject()),
+                        55, p.confidence, "", current.cap(), wall, 0, "engawa");
+                if (e != null) put(current, e);
+            }
+        }
+        return p;
+    }
+
+    private static String recentText(StoryGraph g) {
+        StringBuilder b = new StringBuilder();
+        for (int i = g.events().size() - 1; i >= 0 && b.length() < 800; i--) {
+            var e = g.events().get(i);
+            if (e.pos <= g.cap() && ("event".equals(e.kind) || "opinion".equals(e.kind))) b.append(e.text).append(' ');
+        }
+        return b.toString();
+    }
+
     Applied apply(StoryNote note, String evidence, int score, String emotion, String spoken, long wall) {
+        return apply(note, evidence, score, emotion, spoken, wall, java.util.Map.of());
+    }
+
+    Applied apply(StoryNote note, String evidence, int score, String emotion, String spoken, long wall, java.util.Map<Long, String> checks) {
         List<StoryGraph.Op> ops = new ArrayList<>();
         if (current == null || note == null) return new Applied(ops, "", 0, 0);
         StoryGraph g = current;
@@ -321,6 +386,19 @@ final class NarrativeMemory {
         // The model's scene line may omit the act ("権利書を渡す" for a betrayal); the device phrase of the
         // same screen is appraised too and the stronger feeling wins.
         StoryNote device = RuleStory.extract(evidence);
+        // Answer check against this observation only; spoiler and evidence rules are inside Predictions.
+        List<String> observed = new ArrayList<>();
+        if (!note.scene().isEmpty()) observed.add(note.scene());
+        if (!device.scene().isEmpty()) observed.add(device.scene());
+        if (evidence != null && !evidence.isBlank()) observed.add(evidence);
+        var judged = predictions.observe(g.key, observed, pos, g.cap(), wall, checks);
+        settled.addAll(judged);
+        predictions.expire(g.key, pos, wall);
+        for (var r : judged) {
+            var e = g.event("check", "予想#" + r.prediction().id + "「" + r.prediction().expect + "」は" + r.prediction().status.label()
+                    + (r.prediction().evidence.isEmpty() ? "" : "（" + r.prediction().evidence + "）"), List.of(), 60, 100, r.feeling().event(), pos, wall, 0, "engawa");
+            if (e != null) stored++;
+        }
         if (!device.scene().isEmpty() && !device.scene().equals(note.scene())) {
             List<Long> ids = new ArrayList<>();
             for (String name : device.people()) { var e = g.lookup(name); if (e != null) ids.add(e.id); }
@@ -460,6 +538,12 @@ final class NarrativeMemory {
                 + it.text().substring(0, Math.min(it.text().length(), 140));
     }
 
+    /** Prompt block of predictions for an app or the bound work. */
+    String predictionPrompt(String app) {
+        String sc = scope(app);
+        return sc.isEmpty() ? "" : predictions.prompt(sc, current == null ? Long.MAX_VALUE : current.cap());
+    }
+
     private String core(StoryGraph g, long wall) {
         long cap = g.cap();
         StringBuilder out = new StringBuilder("作品「" + g.title + "」 現在 " + StoryGraph.describe(Math.max(0, g.current())));
@@ -493,6 +577,8 @@ final class NarrativeMemory {
         }
         for (StoryGraph.Digest d : g.digests()) if (d.level == 2 && d.to < StoryGraph.position(StoryGraph.episode(cap), 0) && StoryGraph.episode(d.from) >= StoryGraph.episode(cap) - 2)
             out.append("第").append(StoryGraph.episode(d.from)).append("話の要点: ").append(d.text).append("\n");
+        String guesses = predictions.prompt(g.key, cap);
+        if (!guesses.isEmpty()) out.append(guesses).append("\n");
         return out.toString().strip();
     }
 
@@ -530,6 +616,8 @@ final class NarrativeMemory {
         String layer = switch (e.kind) {
             case "opinion" -> "user".equals(e.holder) ? "利用者の感想" : "Engawa の感想";
             case "feeling" -> "Engawa の気持ち";
+            case "prediction" -> "Engawa の予想";
+            case "check" -> "予想の答え合わせ";
             case "question" -> "未解決の疑問";
             case "foreshadow" -> "伏線の可能性";
             default -> "出来事・推測" + e.confidence;
@@ -546,7 +634,8 @@ final class NarrativeMemory {
     /** Full index for the bound work; other works contribute their important records only. */
     private void indexWork(StoryGraph g, boolean full) {
         recall.removeWork(g.key);
-        for (StoryGraph.Event e : g.events()) if (full || e.importance >= 70 || "opinion".equals(e.kind) || "feeling".equals(e.kind)) put(g, e);
+        for (StoryGraph.Event e : g.events()) if (full || e.importance >= 70 || "opinion".equals(e.kind) || "feeling".equals(e.kind)
+                || "prediction".equals(e.kind) || "check".equals(e.kind)) put(g, e);
         for (StoryGraph.Fact f : g.facts()) {
             if (f.retracted || f.disabled || !full && f.status.strength < StoryGraph.Status.OBSERVED.strength) continue;
             Set<String> keys = new HashSet<>();
@@ -575,6 +664,7 @@ final class NarrativeMemory {
     void save() {
         if (current != null) store.write("work:" + current.key, current.toJson());
         store.write("bond", bond.toJson());
+        store.write("predictions", predictions.toJson());
         dirty = false;
     }
 
@@ -592,8 +682,10 @@ final class NarrativeMemory {
         if (current == g) current = null;
         recall.removeWork(key);
         bond.forgetWork(key, g.title);
+        predictions.forgetScope(key);
         store.delete("work:" + key);
         store.write("bond", bond.toJson());
+        store.write("predictions", predictions.toJson());
     }
 
     void forgetEvent(String work, long eventId) {
@@ -609,7 +701,9 @@ final class NarrativeMemory {
         works.clear();
         recall.clear();
         bond.clear();
+        predictions.clear();
         store.delete("bond");
+        store.delete("predictions");
         current = null;
     }
 

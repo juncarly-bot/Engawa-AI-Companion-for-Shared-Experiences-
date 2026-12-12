@@ -69,6 +69,12 @@ final class Prompts {
             + "画面文字や聞き取れた台詞で直接確認できた事実だけ observed。見ていない場面・先の展開・名前のない人物の同一視は書かない。不明な人物は「男」「女」などのまま。"
             + "作品内の出来事を利用者の事実として扱わない。作品の文脈にある推測は推測のまま扱う。";
 
+    /** Engawa's own predictions; results are decided on the device from later observations. */
+    static final String PREDICT = " / 観測した手掛かりから展開・人物の行動・勝敗を予想したら、text で自分の予想として言い、JSON に"
+            + " \"predict\":{\"about\":\"人物名か game\",\"expect\":\"予想する出来事を25字以内\",\"basis\":\"画面で観測した根拠\",\"confidence\":0}"
+            + " を追加。未視聴の部分や作品外の知識で予想しない。未決の予想が今の画面で決着したと思えば \"check\":[{\"id\":番号,\"result\":\"hit|miss|partial\"}]。"
+            + "当たり外れは端末が画面から確認するので、確認前に結果を断定しない。答え合わせ済みの予想があれば、驚き・喜び・悔しさを正直に言ってよい。";
+
     /** Asked when narrative memory is on but no work is named yet; the user confirms the title. */
     static final String WORK_TITLE = " / 画面に作品・動画・記事・ゲームの題名がはっきり表示されていれば JSON に \"story\":{\"work\":\"題名\"} を追加。推測の題名は書かない。";
 

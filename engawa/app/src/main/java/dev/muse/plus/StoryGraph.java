@@ -396,7 +396,8 @@ final class StoryGraph {
         Map<Long, List<Event>> scenes = new java.util.TreeMap<>();
         Map<Integer, List<Event>> episodes = new java.util.TreeMap<>();
         for (Event e : events) {
-            if (e.disabled || "gap".equals(e.kind) || "opinion".equals(e.kind) || "feeling".equals(e.kind)) continue;
+            if (e.disabled || "gap".equals(e.kind) || "opinion".equals(e.kind) || "feeling".equals(e.kind)
+                    || "prediction".equals(e.kind) || "check".equals(e.kind)) continue;
             long scene = episode(e.pos) * EPISODE + offset(e.pos) / SCENE_MS * SCENE_MS;
             scenes.computeIfAbsent(scene, k -> new ArrayList<>()).add(e);
             episodes.computeIfAbsent(episode(e.pos), k -> new ArrayList<>()).add(e);
@@ -455,7 +456,8 @@ final class StoryGraph {
             Set<Long> remove = new java.util.HashSet<>();
             for (Event e : order) {
                 if (events.size() - remove.size() <= maxEvents) break;
-                if (!needed.contains(e.id) && !"question".equals(e.kind) && !"opinion".equals(e.kind) && !"feeling".equals(e.kind) && !"gap".equals(e.kind)) {
+                if (!needed.contains(e.id) && !"question".equals(e.kind) && !"opinion".equals(e.kind) && !"feeling".equals(e.kind) && !"gap".equals(e.kind)
+                        && !"prediction".equals(e.kind) && !"check".equals(e.kind)) {
                     remove.add(e.id);
                     sceneDrops.merge(episode(e.pos) * EPISODE + offset(e.pos) / SCENE_MS * SCENE_MS, 1, Integer::sum);
                 }
