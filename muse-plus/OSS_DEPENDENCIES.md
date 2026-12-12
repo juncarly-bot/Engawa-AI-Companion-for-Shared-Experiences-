@@ -10,3 +10,12 @@
 | Miru、xiaokeai、N.E.K.O.、Mochi、Droy | [取得したコミットと比較](OSS_RESEARCH.md) | Miru の感情・注意管理と xiaokeai のタイムラインを移植。N.E.K.O. の共同体験設計と Mochi の生活表現を調査。Droy のソースは AGPL-3.0-only。 |
 
 既存の llama.cpp、ML Kit、Android 音声 API の経路は継続使用します。
+
+## 再生音・音声表現の選定（2026-12-12）
+
+採用は Android SDK の AudioPlaybackCapture、MediaProjection、端末内 SpeechRecognizer と既存 TTS。新たなモデルや第三者コードの配布なし。以下は比較対象のみ。日本語の認識率、負荷の実測比較は未実施。
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models) は Apache-2.0。配布アーカイブの例は日本語対応 SenseVoice int8 約163 MB、日本語 ReazonSpeech 2024-08-01 約713 MB。モデル個別条件・JNI・メモリ評価が必要。
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/master/models) は MIT。多言語 tiny 75 MiB、base 142 MiB。日本語での CPU 推論負荷と同梱 llama.cpp とのネイティブ統合は要検証。
+- [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) は521分類、約960ms単位の音響イベント候補。発話の文字起こしは別途必要。重みの配布条件・端末での誤検出率未確認。
+- [VOICEVOX ENGINE](https://github.com/VOICEVOX/voicevox_engine) は README 上 LGPL v3 と別ライセンスのデュアル。通常は HTTP サービス。Android 内蔵には別途コア・辞書・音声モデルと権利確認が必要。東北イタコ専用音声の提供可否・規約は未確認。外部サーバー依存を増やさず既存 TTS を継続。

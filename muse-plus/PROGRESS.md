@@ -194,3 +194,15 @@
 - [x] Gradle testDebugUnitTest 49件成功、lintDebug エラー0・警告19（タッチのアクセシビリティ、文字列、端末容量など）。assembleDebug、assembleDebugAndroidTest 成功。ローカル APK は apksigner v2 検証成功、dev.muse.plus、arm64-v8a と x86_64。
 - [x] [GitHub Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713/artifacts/16600360416) を生成。Android 15 エミュレーターは14件成功、失敗0、スキップ1。画面テスト用アプリと周期字幕の試験も成功。前の実行では試験用依存の取得に失敗したが最終版は通過。
 - [ ] Qwen 実推論ジョブ、実 API、Motorola 実機未検証。1時間×4条件は状態遷移のシミュレーション。連続なで操作、低電池時の負荷、回転時の操作性、音声と表情の同期は実機で追加確認する。
+
+## feature/shared-audio 実装 65bf5ce
+
+起点は feature/character-life 9b5467c。開発開始時のリモートは main と同ブランチのみ。既存ブランチへの書き込みなし。
+
+- [x] Android 再生音の許可フロー、単一 UID の音響分析、任意の端末内認識、停止通知。生音は保存しない。設定・制約は CO_VIEWING_SYSTEM.md 参照。
+- [x] 時刻を揃えた短期記録、勝敗語とスコア、反応・利用者発言の経緯、保存前レビュー。音量と経過時間による発話抑制、段階表示とフェード、読み上げ範囲による口パク補助。
+- [x] Gradle testDebugUnitTest 55件成功。SharedAudioTest は無音、急増、休止、古い感想、アプリ境界、遅延した認識、連敗後の勝利等の模擬入力。lintDebug 0エラー・19警告。assembleDebug と apksigner v2 成功。
+- [x] tools/audio/Measure.java と SoundWindow.java を javac -d で一緒にコンパイルし dev.muse.plus.Measure を実行。クラウド JVM、1秒間の合成正弦波3600区間、30区間ごとに振幅500→12000。検出120/120、その他3480区間で誤検出0。信号処理のみ中央値21.6µs、95パーセンタイル91.8µs。実時間録音、Android 上の遅延、音声分類精度とは別。
+- [ ] 実ゲーム・字幕なし動画・端末内日本語認識の外部入力対応・権限解除の実機試験・実API料金・電池・温度・主観的な自然さは未確認。次回は許可したテストプレーヤーでマイク由来の混入がないことを検証し、非対応端末向けの独立したASRを比較する。
+- [ ] 話者分離、音高や笑い声・音楽の分類、専用の吐息や笑い声の生成、作品単位の長期追跡は未実装。言葉のない映像から内容を断定しない。
+- [x] [Actions 48936613728](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728/artifacts/16600761713)。Android 15 エミュレーターの既存回帰試験14件成功、0件失敗、1件スキップ。画面 fixture と周期字幕も成功。実際の再生音キャプチャと ASR はこの試験に含まれない。
