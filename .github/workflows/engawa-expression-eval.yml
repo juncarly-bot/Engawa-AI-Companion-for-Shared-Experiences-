@@ -1,5 +1,7 @@
 name: Engawa expression eval
 # Manual on the default branch, or on any branch with "[expression-eval]" in the pushed commit message.
+# The "github" model id (GitHub Models with the job token) is kept in ci/expression-eval.sh, but on this
+# repository the endpoint answered "OK" as text/plain, so it is not in the matrix (see EXPRESSION_EVAL.md).
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +35,6 @@ jobs:
           - {model: '2B', configs: 'short'}
           - {model: '0.8B', configs: 'lively-memory'}
           - {model: '0.8B', configs: 'short'}
-          - {model: 'github', configs: 'calm,lively-memory'}
     defaults:
       run:
         working-directory: muse-plus
@@ -63,37 +64,3 @@ jobs:
           name: Engawa-eval-${{ matrix.model }}-${{ matrix.configs }}
           path: muse-plus/build/eval/
           if-no-files-found: ignore
-
-  judge:
-    needs: eval
-    if: always() && needs.eval.result != 'skipped'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
-        with: {path: results}
-      - name: Blind pairwise judgement (calm vs lively-memory)
-        env:
-          JUDGE_URL: https://models.github.ai/inference
-          JUDGE_MODEL: ${{ env.JUDGE_MODEL_ID }}
-          JUDGE_KEY: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import glob, json
-          merged = {}
-          for path in glob.glob('results/Engawa-eval-*/turns-*.json'):
-              name = path.split('/turns-')[1]
-              key = 'github' if name.startswith('github') else 'qwen' + name.split('-')[1]
-              merged.setdefault(key, []).extend(json.load(open(path)))
-          for key, turns in merged.items():
-              json.dump(turns, open(f'merged-{key}.json', 'w'), ensure_ascii=False)
-          PY
-          ls merged-*.json
-          for f in merged-*.json; do
-            echo "## ${f#merged-}" >> judge.md
-            python3 muse-plus/tools/eval/judge.py "$f" calm lively-memory >> judge.md || true
-          done
-          cat judge.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: Engawa-eval-judge, path: judge.md}

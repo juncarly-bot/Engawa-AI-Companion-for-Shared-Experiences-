@@ -179,10 +179,17 @@ final class CompanionPolicy {
         return !next.isEmpty() && (gap<0 || gap>=minimum);
     }
 
-    static Final decide(ContextEngine.Situation s, Proposal p, Settings settings) {
+    static Final decide(ContextEngine.Situation s, Proposal proposal, Settings settings) {
         List<String> reasons = new ArrayList<>();
+        Proposal p = proposal;
         int base = speechThreshold(settings);
         boolean lively = settings.lively();
+        // Lively: a "react" that still carries a remark is offered as a bubble (models often pick react
+        // because the voice may be held back; the device decides about the voice separately).
+        if (lively && "react".equals(proposal.act()) && !proposal.text().isBlank())
+            p = new Proposal("speak", p.score(), p.text(), p.emotion(), p.memoryCandidate(), p.frameAge(), p.paceReady(),
+                    p.sinceReaction(), p.previousReaction(), p.recentTexts(), p.voiceReady());
+        final Proposal q = p;
         int threshold = Math.min(95, base + focusPenalty(s.activity(), lively));
         if (threshold != base) reasons.add(s.activity() + "中は基準+" + (threshold - base));
         boolean wantsSpeech = Rules.maySpeak(p.act(), p.score(), threshold, p.text(), "");
@@ -198,7 +205,7 @@ final class CompanionPolicy {
         if (lively && !p.voiceReady()) voiceBlockers.add("音声の間隔");
         if (s.recentUtterances() >= utteranceCap(s.activity(), lively)) blockers.add("10分間の発言回数の上限");
         if (silentPreferred) blockers.add("無言の反応を優先");
-        if (p.recentTexts().stream().anyMatch(previous -> Rules.duplicate(p.text(), previous))) blockers.add("発言の重複");
+        if (q.recentTexts().stream().anyMatch(previous -> Rules.duplicate(q.text(), previous))) blockers.add("発言の重複");
         boolean speak = wantsSpeech && blockers.isEmpty();
         if (wantsSpeech && !speak) reasons.add("発言を見送り: " + String.join("・", blockers));
         else if (!wantsSpeech && ("speak".equals(p.act()) || "question".equals(p.act()))) reasons.add("スコア" + p.score() + "が基準未満");

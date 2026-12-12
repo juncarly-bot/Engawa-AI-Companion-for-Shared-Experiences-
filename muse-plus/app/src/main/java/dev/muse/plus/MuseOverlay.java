@@ -1283,7 +1283,7 @@ public final class MuseOverlay extends Service {
                         activityAt = SystemClock.elapsedRealtime();
                         if ("自動".equals(mode) && !"自動".equals(actualMode))
                             awareness.activity(actualMode, decision.activityConfidence(), false, answeredAt);
-                        String text = decision.text();
+                        String text = lively ? Commentary.trim(decision.text()) : decision.text();
                         if (narrative != null && workRef() == null) {
                             String proposed = ObservationDecision.workTitle(raw);
                             if (!proposed.isEmpty()) pendingWork = proposed;
@@ -1353,7 +1353,12 @@ public final class MuseOverlay extends Service {
                                 verdict.describe(), refs, tokens, latency, "", 1));
                         if (storyMode && narrative != null && narrative.current() != null) {
                             String heard = store.flag("audioContext") ? soundContext : "";
-                            var applied = narrative.apply(ObservationDecision.story(raw), frame.text() + " " + heard, score,
+                            // Models that omit the story (all Qwen3.5 sizes in tools/eval) fall back to device rules:
+                            // who appears and a short action phrase, never the caption itself or any fact.
+                            StoryNote note = ObservationDecision.story(raw);
+                            boolean ruled = note.empty();
+                            if (ruled) note = RuleStory.extract(frame.text());
+                            var applied = narrative.apply(note, frame.text() + " " + heard, ruled ? Math.min(score, 50) : score,
                                     decision.emotion(), say ? text : "", System.currentTimeMillis());
                             narrative.device(situation.fresh(), System.currentTimeMillis());
                             scheduleNarrativeSave();

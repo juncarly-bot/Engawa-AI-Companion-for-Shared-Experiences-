@@ -161,6 +161,9 @@ final class Ai {
             body = new JSONObject().put("model", model).put("stream", stream).put("messages",
                     new JSONArray().put(new JSONObject().put("role", "system").put("content", system))
                             .put(new JSONObject().put("role", "user").put("content", content)));
+            // Structured tasks request JSON mode; without it Qwen3.5 4B on llama-server answered in prose
+            // in most observation calls (tools/eval). OpenAI and llama-server both accept json_object.
+            if (!stream) body.put("response_format", new JSONObject().put("type", "json_object"));
             url += "/chat/completions";
         }
         if (deepseek) {

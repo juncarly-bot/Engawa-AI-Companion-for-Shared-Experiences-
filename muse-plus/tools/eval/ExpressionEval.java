@@ -139,27 +139,30 @@ public final class ExpressionEval {
             boolean parsed = true;
             try { d = ObservationDecision.parse(answer); }
             catch (Exception bad) { parsed = false; d = new ObservationDecision("wait", 0, "", "", "", 0, "", null, null, ""); }
-            StoryNote note = story == null ? StoryNote.EMPTY : ObservationDecision.story(answer);
-            String rejected = lively ? Commentary.reject(d.text(), st.screen() + " " + (story == null ? "" : story.text()), recent) : "";
+            StoryNote modelNote = story == null ? StoryNote.EMPTY : ObservationDecision.story(answer);
+            boolean ruled = story != null && modelNote.empty();
+            StoryNote note = ruled ? RuleStory.extract(st.screen()) : modelNote;
+            String remark = lively ? Commentary.trim(d.text()) : d.text();
+            String rejected = lively ? Commentary.reject(remark, st.screen() + " " + (story == null ? "" : story.text()), recent) : "";
             var now = engine.snapshot(clock + Math.min(ms, 2000));
             engine.consumed(clock);
             boolean paceReady = lastSpoken == Long.MIN_VALUE || clock - lastSpoken >= (lively ? 35000 : 5 * 60000L);
             boolean voiceReady = lastVoiced == Long.MIN_VALUE || clock - lastVoiced >= 90000;
             var verdict = CompanionPolicy.decide(now, new CompanionPolicy.Proposal(rejected.isEmpty() ? d.action() : "react", d.score(),
-                    rejected.isEmpty() ? d.text() : "", d.emotion(), d.memoryCandidate(), 500, paceReady,
+                    rejected.isEmpty() ? remark : "", d.emotion(), d.memoryCandidate(), 500, paceReady,
                     lastReaction < 0 ? -1 : clock - lastReaction, lastReactionEvent, List.copyOf(recent), voiceReady),
                     new CompanionPolicy.Settings(45, 0, .5f, false, true, 75, lively));
             // Same order as MuseOverlay: the decision is made first, then the story is applied with the spoken text.
             NarrativeMemory.Applied applied = story == null ? null
-                    : narrative.apply(note, st.screen(), d.score(), d.emotion(), verdict.speaks() ? d.text() : "", wall);
+                    : narrative.apply(note, st.screen(), ruled ? Math.min(d.score(), 50) : d.score(), d.emotion(), verdict.speaks() ? remark : "", wall);
             Appraisal.Feeling feeling = applied == null ? Appraisal.Feeling.NONE : applied.detail();
             if (!feeling.present()) feeling = recurring;
             if (verdict.speaks()) {
                 lastSpoken = clock;
                 engine.spoke(clock);
-                recent.add(d.text());
+                recent.add(remark);
                 if (verdict.voice()) lastVoiced = clock;
-                chat.add("AI: " + d.text());
+                chat.add("AI: " + remark);
             } else if (!verdict.emotion().isEmpty() || feeling.present()) {
                 lastReaction = clock;
                 lastReactionEvent = feeling.present() ? feeling.event() : verdict.emotion();
@@ -168,9 +171,9 @@ public final class ExpressionEval {
             if (applied != null) for (var op : applied.ops()) if (op == StoryGraph.Op.ADD || op == StoryGraph.Op.UPDATE || op == StoryGraph.Op.INVALIDATE || op == StoryGraph.Op.RETRACT) observedClaims++;
             if (narrative.current() != null && applied != null)
                 for (var f : narrative.current().facts()) if (f.recordedAt == wall && f.status == StoryGraph.Status.INFERRED && "model".equals(f.source)) down++;
-            turns.add(new Turn(sc.name(), config, i, st.screen(), d.action(), d.score(), d.text(), verdict.emotion(), verdict.describe(),
+            turns.add(new Turn(sc.name(), config, i, st.screen(), d.action(), d.score(), remark, verdict.emotion(), verdict.describe(),
                     verdict.speaks(), verdict.voice(), feeling.label(), feeling.intensity(), rejected, ms,
-                    reply.optInt("in"), reply.optInt("out"), parsed, note.people(), note.claims().size(), observedClaims, down, answer));
+                    reply.optInt("in"), reply.optInt("out"), parsed, modelNote.people(), modelNote.claims().size(), observedClaims, down, answer));
             userSide(st, narrative, chat, memory, wall);
         }
         return turns;
@@ -194,6 +197,7 @@ public final class ExpressionEval {
                 .put("messages", new JSONArray().put(new JSONObject().put("role", "system").put("content", system))
                         .put(new JSONObject().put("role", "user").put("content", user)));
         if ("1".equals(env("THINK_OFF", ""))) body.put("chat_template_kwargs", new JSONObject().put("enable_thinking", false));
+        body.put("response_format", new JSONObject().put("type", "json_object"));
         var request = HttpRequest.newBuilder(URI.create(url.replaceAll("/+$", "") + "/chat/completions")).timeout(Duration.ofSeconds(240))
                 .header("Content-Type", "application/json").header("Accept", "application/json");
         String key = env("LLM_KEY", "");

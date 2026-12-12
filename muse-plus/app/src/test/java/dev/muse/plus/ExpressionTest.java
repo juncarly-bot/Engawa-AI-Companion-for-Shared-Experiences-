@@ -165,4 +165,16 @@ public class ExpressionTest {
         assertTrue(RuleStory.extract("STAGE 1 SCORE 1200 コンボ x8").people().isEmpty());
         assertEquals(List.of("ハル", "トキ"), RuleStory.extract("ハルは司書のトキさんに声をかけられた。").people());
     }
+
+    @Test public void smallModelScoresAreNormalizedAndReactWithTextBecomesABubble() throws Exception {
+        assertEquals(80, ObservationDecision.parse("{\"act\":\"react\",\"score\":0.8,\"text\":\"\"}").score());
+        assertEquals(85, ObservationDecision.parse("{\"act\":\"react\",\"score\":85.0}").score());
+        assertThrows(Exception.class, () -> ObservationDecision.parse("{\"act\":\"react\",\"score\":85.5}"));
+        assertThrows(Exception.class, () -> ObservationDecision.parse("{\"act\":\"react\",\"score\":\"90\"}"));
+        var engine = new ContextEngine();
+        engine.frame(0, "game", "BOSS 雷の竜", 1L);
+        var p = new CompanionPolicy.Proposal("react", 85, "雷の竜、さっきより動きが速いですわ。焦らずに", "worry", "", 0, true, -1, "", List.of());
+        assertTrue(CompanionPolicy.decide(engine.snapshot(0), p, new CompanionPolicy.Settings(45, 0, .5f, false, false, 75, true)).speaks());
+        assertFalse(CompanionPolicy.decide(engine.snapshot(0), p, new CompanionPolicy.Settings(45, 0, .5f, false, false, 75, false)).speaks());
+    }
 }
