@@ -10,6 +10,8 @@ final class MovingLayer extends DrawableWrapper {
     private final String part, stage, expression;
     private final float strength;
     private final long origin;
+    private BodyMotion.Pose pose;
+    void pose(BodyMotion.Pose next){pose=next;}
 
     MovingLayer(Drawable image, String part, String stage, String expression, float strength, long elapsed) {
         super(image);
@@ -42,6 +44,11 @@ final class MovingLayer extends DrawableWrapper {
                 default -> 0;
             };
             case "book" -> angle = stage.equals("page") ? 5 : stage.equals("bookmark") ? -4 : 0;
+        }
+        if(pose!=null)switch(part){
+            case "eyes" -> x+=pose.gaze();
+            case "ears" -> angle+=pose.ear();
+            case "hair" -> angle+=pose.hair();
         }
         int saved = canvas.save();
         canvas.translate(x * size * strength, y * size * strength);

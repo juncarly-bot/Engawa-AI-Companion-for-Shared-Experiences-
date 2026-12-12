@@ -371,6 +371,10 @@ public final class MuseOverlay extends Service {
                 store.number("gestureAmplitude",75),store.number("expressionStrength",60),mood.activation(),weight);
         if(cue==null)return;
         if(reflex && animation==null)playAnimation(event);
+        if(cue.event().equals("win") && cue.intensity()>.5f){
+            var celebration=CharacterPack.animation(this,"celebrate");
+            if(celebration!=null){animation=celebration;animationStarted=cue.start();}
+        }
         badge.startAnimation(new GestureAnimation(badge,cue));
     }
 
@@ -781,6 +785,7 @@ public final class MuseOverlay extends Service {
         cognition.clear();
         if(autoVoice)voice.stop();
         recentScenes.clearAudio();
+        awareness.reset();
         awareness.sensor("再生音", false, "停止");
         session.bind("","",0);
         memoryCandidate="";
@@ -793,6 +798,7 @@ public final class MuseOverlay extends Service {
             if(autoVoice){voice.stop();autoVoice=false;state("観察待機中");}
         }
         recentScenes.bind(app);
+        awareness.bind(app);
         awareness.sound(at,cue.label(),cue.busy(),cue.salient());
         if(!cue.label().isEmpty() && store.flag("audioContext"))recentScenes.cue(app,at, "音響推定 "+cue.label().strip());
         if(cue.salient()){
@@ -1044,7 +1050,7 @@ public final class MuseOverlay extends Service {
             if (!deferred) { awareness.consumed(gateAt); salientAudio = false; }
             String local = "端末内 " + gate.local();
             if (gate.local() == CompanionPolicy.Action.EXPRESSION
-                    && CompanionPolicy.reactionReady(lastSilentReaction == 0 ? -1 : SystemClock.elapsedRealtime() - lastSilentReaction, lastSilentEmotion, "interesting")) {
+                    && CompanionPolicy.expressionReady(lastSilentReaction == 0 ? -1 : SystemClock.elapsedRealtime() - lastSilentReaction, lastSilentEmotion, "interesting",store.number("gestureRate",75))) {
                 // Budget-limited but salient: an attentive look without guessing the emotion of the event.
                 lastSilentReaction = SystemClock.elapsedRealtime();
                 lastSilentEmotion = "interesting";
@@ -1157,7 +1163,7 @@ public final class MuseOverlay extends Service {
                                         speechReady(nowElapsed), lastSilentReaction == 0 ? -1 : nowElapsed - lastSilentReaction,
                                         lastSilentEmotion, java.util.List.copyOf(recentSuggestions)),
                                 new CompanionPolicy.Settings(store.number("frequency", 45), store.number("feedbackBias", 0),
-                                        mood.energy(), store.flag("preferSilent"), store.flag("screenCandidates")));
+                                        mood.energy(), store.flag("preferSilent"), store.flag("screenCandidates"),store.number("gestureRate",75)));
                         boolean say = verdict.speaks();
                         int threshold = verdict.threshold();
                         String reason = switch (decision.reason()) {

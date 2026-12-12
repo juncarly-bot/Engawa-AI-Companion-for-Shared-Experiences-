@@ -74,6 +74,8 @@ final class Mood {
         save();
     }
 
+    synchronized double activation(){relax(System.currentTimeMillis());return miru.arousal();}
+
     synchronized String expression() {
         relax(System.currentTimeMillis());
         if (android.os.SystemClock.elapsedRealtime() < emotionUntil) {

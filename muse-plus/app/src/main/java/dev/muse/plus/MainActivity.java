@@ -138,6 +138,8 @@ public final class MainActivity extends Activity {
         field("興味", "interests", CharacterProfile.ITAKO.interests());
         slider("お茶の好み", "teaPreference", 0, 100, 30);
         slider("読書の好み", "readingPreference", 0, 100, 20);
+        slider("小さな身振りの頻度（100で活発）", "gestureRate", 0, 100, 75);
+        slider("身体の動きの大きさ", "gestureAmplitude", 0, 100, 75);
         slider("感情表現の強さ", "expressionStrength", 0, 100, 60);
         slider("まばたきの頻度（%）", "motionTempo", 50, 150, 100);
         slider("移動距離（dp）", "restDistance", 0, 32, 18);

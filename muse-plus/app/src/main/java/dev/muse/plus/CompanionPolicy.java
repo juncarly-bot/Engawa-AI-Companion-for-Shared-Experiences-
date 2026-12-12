@@ -18,7 +18,11 @@ final class CompanionPolicy {
         }
     }
 
-    record Settings(int frequency, int feedbackBias, float energy, boolean preferSilent, boolean candidatesEnabled) {}
+    record Settings(int frequency, int feedbackBias, float energy, boolean preferSilent, boolean candidatesEnabled,int gestureRate) {
+        Settings(int frequency,int bias,float energy,boolean silent,boolean enabled){
+            this(frequency,bias,energy,silent,enabled,50);
+        }
+    }
 
     /**
      * The model's validated proposal and the pacing state known to the overlay. paceReady reflects the
@@ -111,6 +115,12 @@ final class CompanionPolicy {
         return sinceReaction >= 20000 && (!next.equals(previous) || sinceReaction >= 60000);
     }
 
+    static boolean expressionReady(long gap,String previous,String next,int rate){
+        if(rate<=50)return reactionReady(gap,previous,next);
+        long minimum=next.equals(previous)?60000-960L*(rate-50):20000-300L*(rate-50);
+        return !next.isEmpty() && (gap<0 || gap>=minimum);
+    }
+
     static Final decide(ContextEngine.Situation s, Proposal p, Settings settings) {
         List<String> reasons = new ArrayList<>();
         int base = speechThreshold(settings);
@@ -134,7 +144,7 @@ final class CompanionPolicy {
         boolean muteToReaction = silentPreferred || wantsSpeech && !speak;
         String emotion = Rules.silentEmotion(muteToReaction ? "react" : p.act(), p.score(), p.emotion());
         if (speak) emotion = Rules.speechEmotion(p.score(), p.emotion());
-        else if (!reactionReady(p.sinceReaction(), p.previousReaction(), emotion)) {
+        else if (!expressionReady(p.sinceReaction(), p.previousReaction(), emotion,settings.gestureRate())) {
             if (!emotion.isEmpty()) reasons.add("表情反応の間隔が短い");
             emotion = "";
         }

@@ -113,11 +113,15 @@ final class ContextEngine {
         sensors.put(name, available ? "利用可" : reason.isEmpty() ? "利用不可" : reason);
     }
 
-    List<SceneEvent> frame(long at, String nextApp, String text, long hash) {
+    void bind(String nextApp) {
         if (nextApp != null && !nextApp.equals(app)) {
             reset();
             app = nextApp;
         }
+    }
+
+    List<SceneEvent> frame(long at, String nextApp, String text, long hash) {
+        bind(nextApp);
         sensor("画面", true, "");
         List<SceneEvent> events = detector.frame(at, nextApp, text, hash);
         for (SceneEvent event : events) {
@@ -142,6 +146,22 @@ final class ContextEngine {
             add(item);
         }
         return events;
+    }
+
+    void acoustic(long at,List<AcousticEvents.Hit> hits){
+        sensor("YAMNet",hits!=null,"分類失敗");
+        if(hits==null)return;
+        for(var hit:hits){
+            if(hit.category().equals("会話"))dialogueUntil=Math.max(dialogueUntil,at+DIALOGUE_HOLD_MS);
+            if(hit.duration()>1600)continue; // one onset per continuous label
+            switch(hit.category()){
+                case "警報音","爆発音" -> {
+                    tenseUntil=Math.max(tenseUntil,at+TENSE_HOLD_MS);
+                    add(new SceneEvent(at,SceneEvent.Kind.AUDIO_EVENT,hit.category()+"候補",30,40,false));
+                }
+                default -> detector.words(at,"",hit.category()).forEach(this::add);
+            }
+        }
     }
 
     void userSpeech(long at) {
