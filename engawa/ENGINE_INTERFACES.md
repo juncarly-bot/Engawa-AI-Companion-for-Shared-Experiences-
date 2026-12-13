@@ -63,3 +63,9 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 | 作品の永続化 | Store.narrative()（v3 narrative 表）、Store.like（第2段の候補） |
 
 これらは Android に依存しない（Store を除く）。ObservationDecision の既存フィールドは変更せず、story は ObservationDecision.story(raw) で別に検証する。物語記憶が無効のときは ViewingSession の従来経路が使われる。
+
+## Issue #5 · 縁側 UI と Kiro の境界
+
+feature/daily-life で定義済みの Diary.Book.days(limit)、edit(date, body)、delete(date) に DiaryPort を合わせた。日記の日付・本文・執筆元だけを Day へ投影し、MainActivity.diarySource に渡す。未接続の間は EMPTY を利用して日記は空欄にし、Store の共同体験と NarrativeMemory は実データを表示する。テストでは同じインターフェースに仮データを注入できる。予想・答え合わせ、日記生成、利用時間集計、人格や生活の新しい判断は Kiro 側の責務。UI は CharacterProfile.configured と既存の LifeEngine、Mood を参照する。Kiro 側との最終結合・合意はレビュー待ち。
+
+Composer はキーボード入力のみを担当。ChatPanel.quick は画面参照を既定で使わず、送信先・記憶・保存の規則は通常の ChatPanel と同じ。長押しメニューから会話履歴・画面参照へ進む。通常オーバーレイは非フォーカス、入力時だけ別の小さい保護ウィンドウを使う。

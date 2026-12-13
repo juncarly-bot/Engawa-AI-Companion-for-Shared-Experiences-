@@ -26,10 +26,14 @@ public final class ActivityTest {
         try {
             instrumentation.runOnMainSync(() -> {
                 var root = activity.getWindow().getDecorView();
+                assertFalse(findInput(root).isShown());
+                assertTrue(actor(root).performClick());
                 EditText input = findInput(root);
+                assertTrue(input.isShown());
                 assertNotNull(input);
                 input.setText("テスト質問");
                 click(root, "送信");
+                assertFalse(input.isShown());
             });
             long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
             boolean[] visible = {false};
@@ -41,13 +45,18 @@ public final class ActivityTest {
             assertTrue("mock response did not render", visible[0]);
             instrumentation.runOnMainSync(() -> {
                 var root = activity.getWindow().getDecorView();
+                click(root, "思い出");
+                assertNotNull(find(root,"日記"));
+                click(root,"人物");
+                assertNotNull(find(root,"好きなもの"));
                 click(root, "設定");
                 if (!android.provider.Settings.canDrawOverlays(activity)) {
                     click(root, "常駐を開始");
                     assertNull(MuseOverlay.active);
                 }
-                click(root, "会話に戻る");
-                assertNotNull(find(root, "Engawa"));
+                click(root,"縁側");
+                assertNotNull(actor(root));
+                assertNull(find(root,"Engawa"));
             });
         } finally {
             instrumentation.runOnMainSync(activity::finish);
@@ -66,6 +75,15 @@ public final class ActivityTest {
         } finally {
             instrumentation.runOnMainSync(activity::finish);
         }
+    }
+
+    private static View actor(View view){
+        if("キャラクターに話しかける".contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;
+        if(view instanceof ViewGroup group)for(int i=0;i<group.getChildCount();i++){
+            View found=actor(group.getChildAt(i));
+            if(found!=null)return found;
+        }
+        return null;
     }
 
     private static void click(View root, String text) {
