@@ -60,6 +60,12 @@ public final class MainActivity extends Activity {
         store = Store.get(this);
         if(store.prefs.contains("voiceInterval") && !store.prefs.contains("voiceGapSeconds"))
             store.prefs.edit().putInt("voiceGapSeconds",Math.min(3600,60*store.number("voiceInterval",4))).apply();
+        getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,()->{
+            if(veranda!=null && veranda.back())return;
+            if("home".equals(page))moveTaskToBack(true);else home();
+        });
         voice = new Voice(this);
         handle(getIntent());
     }
@@ -81,10 +87,12 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
+        if(veranda!=null)veranda.running(true);
         if ("models".equals(page)) updateModelUi();
     }
     @Override protected void onPause() {
         foreground = false;
+        if(veranda!=null)veranda.running(false);
         modelUi.removeCallbacks(refreshModelUi);
         cancelPlan();
         super.onPause();
@@ -97,6 +105,8 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
     private void base(String title, boolean scroll) {
+        if(veranda!=null)veranda.running(false);
+        veranda=null;
         modelUi.removeCallbacks(refreshModelUi);
         if (chat != null) chat.stop();
         chat = null;
@@ -122,16 +132,122 @@ public final class MainActivity extends Activity {
         } else setContentView(root);
         root.addView(Ui.title(this, title, 26));
     }
-    private void home() {
-        page = "home";
-        base("Engawa", false);
-        LinearLayout navigation = Ui.row(this);
-        navigation.addView(Ui.button(this, "設定", this::settings));
-        navigation.addView(Ui.button(this, "記憶", this::memories));
-        navigation.addView(Ui.button(this, "操作", this::tools));
-        root.addView(navigation);
-        chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
-        root.addView(chat.view, new LinearLayout.LayoutParams(-1, 0, 1));
+    private Veranda veranda;
+    private LifeEngine localLife;
+    private Mood localMood;
+    private DiaryPort diary=DiaryPort.EMPTY;
+    void diarySource(DiaryPort source){diary=source;}
+    private LinearLayout tabs(int index){
+        var bar=Ui.row(this);
+        bar.setBackgroundColor(0xf01c1823);
+        String[] names={"縁側","思い出","人物","設定"};
+        Runnable[] actions={this::home,this::journal,this::profile,this::settings};
+        for(int i=0;i<4;i++){
+            var b=Ui.button(this,names[i],actions[i]);
+            b.setTextSize(14);b.setSelected(i==index);
+            b.setBackground(Ui.background(this,i==index?0xff463646:0x00000000,17));
+            b.setTextColor(i==index?0xffffdfbb:Ui.MUTED);
+            b.setPadding(0,0,0,0);
+            bar.addView(b,new LinearLayout.LayoutParams(0,Ui.dp(this,52),1));
+        }
+        return bar;
+    }
+    private void section(String title,int index){
+        base(title,true);
+        page="section";
+        LinearLayout box=(LinearLayout)root.getParent().getParent();
+        box.getChildAt(0).setLayoutParams(new LinearLayout.LayoutParams(-1,0,1));
+        box.addView(tabs(index));
+    }
+    private void startOverlay(){
+        if(!Settings.canDrawOverlays(this)){
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:"+getPackageName())));
+            return;
+        }
+        startForegroundService(new Intent(this,MuseOverlay.class));
+    }
+    private void home(){
+        page="home";
+        if(veranda!=null)veranda.running(false);
+        if(chat!=null)chat.stop();
+        modelUi.removeCallbacks(refreshModelUi);
+        var controls=Ui.column(this);
+        controls.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        var together=Ui.button(this,"一緒に過ごす",()->{
+            if(MuseOverlay.active!=null)stopAll();else startOverlay();
+            if(veranda!=null)veranda.refreshControls();
+        });
+        together.setBackground(Ui.background(this,0xf3352733,26));
+        together.setTextColor(0xffffe1bb);
+        Ui.padding(together,24,6);
+        var params=new LinearLayout.LayoutParams(-2,Ui.dp(this,48));
+        params.bottomMargin=Ui.dp(this,8);
+        controls.addView(together,params);
+        controls.addView(tabs(0));
+        chat=new ChatPanel(this,voice,()->{overlayVoice=false;startSpeech();});
+        if(localLife==null)localLife=new LifeEngine(CharacterProfile.configured(store));
+        else localLife.profile(CharacterProfile.configured(store));
+        if(localMood==null)localMood=new Mood(this);
+        veranda=new Veranda(this,chat,controls,localLife,localMood);
+        setContentView(veranda);
+        veranda.running(foreground);
+        together.setText(MuseOverlay.active==null?"一緒に過ごす":"常駐を停止");
+    }
+    private void journal(){
+        section("思い出",1);
+        button("作品ごとの記憶・感想",this::narrativeWorks);
+        button("記憶を検索・編集・削除",this::memories);
+        button("会話履歴",()->{home();veranda.showHistory();});
+        heading("日記");
+        var days=diary.days(14);
+        for(var d:days){
+            button(d.date()+"　"+d.by(),()->{
+                var edit=Ui.input(this,"日記",d.body());
+                new AlertDialog.Builder(this).setView(edit).setPositiveButton("訂正",(dialog,which)->{
+                    if(!diary.edit(d.date(),edit.getText().toString()))toast("保存できませんでした");
+                    journal();
+                }).setNeutralButton("削除",(dialog,which)->new AlertDialog.Builder(this).setMessage("この日の日記を削除しますか？")
+                    .setPositiveButton("削除",(x,y)->{diary.delete(d.date());journal();}).setNegativeButton("取消",null).show())
+                    .setNegativeButton("取消",null).show();
+            });
+            label(d.body());
+        }
+        if(days.isEmpty())label("表示できる日記はまだありません。");
+        heading("一緒に過ごした時間");
+        var entries=store.rows("episode",30);
+        if(entries.isEmpty())label("保存した共同体験がここに並びます。");
+        for(var entry:entries){
+            button(android.text.format.DateFormat.format("yyyy年M月d日",entry.optLong("updated")).toString(),()->editMemory(entry));
+            label(entry.optString("body"));
+        }
+    }
+    private void profile(){
+        var who=CharacterProfile.configured(store);
+        section(who.name(),2);
+        heading("人となり");label(who.personality());
+        heading("好きなもの");label(who.interests());
+        heading("話し方");label(who.voiceStyle());
+        button("個性としぐさ",this::characterOptions);
+        button("外見・素材の詳細",this::advanced);
+    }
+    private void settings(){
+        section("設定",3);
+        button("常駐・観察・操作を即時停止",this::stopAll);
+        button("常駐を開始",()->{ if(Settings.canDrawOverlays(this))startOverlay();else toast("詳細設定から重ねて表示する権限を許可してください"); });
+        button("詳細設定",this::advanced);
+        heading("過ごし方");
+        choice("反応","talkStyle",new String[]{"表現豊か","控えめ"},new String[]{"lively","calm"});
+        toggle("自発的な発言を読み上げる","speakProactive");
+        toggle("縁側に雨を降らせる","verandaRain");
+        heading("プライバシー");
+        toggle("画面観察を有効にする","observe");
+        toggle("完全オフライン","offline");
+        toggle("画面・会話履歴・関連記憶のクラウド送信を許可","shareContext");
+        toggle("会話を保存","history");
+        toggle("再生音の認識結果を観察・記憶に利用","audioContext");
+        button("再生音の取得を停止",()->stopService(new Intent(this,PlaybackService.class)));
+        button("アプリ内データをすべて削除",this::confirmDelete);
+        button("操作",this::tools);
     }
     private void characterOptions() {
         base("キャラクターの詳細", true);
@@ -148,11 +264,11 @@ public final class MainActivity extends Activity {
         slider("読み上げ音量（%）", "voiceVolume", 0, 100, 100);
     }
 
-    private void settings() {
+    private void advanced() {
         if (recognizer != null) recognizer.cancel();
         page = "settings";
         base("設定", true);
-        button("会話に戻る", this::home);
+        button("縁側に戻る", this::home);
         button("内蔵 Qwen の管理", this::models);
         button("一緒に楽しむ設定（感想・感情・作品の記憶をまとめて有効化）", this::enjoySetup);
         heading("常駐と権限");
@@ -415,7 +531,7 @@ public final class MainActivity extends Activity {
     private void showMemories(String query) {
         page = "memories";
         base("記憶", true);
-        button("会話に戻る", this::home);
+        button("縁側に戻る", this::home);
         EditText search = Ui.input(this, "記憶を検索", query);
         root.addView(search);
         button("検索", () -> showMemories(search.getText().toString().strip()));
@@ -889,14 +1005,14 @@ public final class MainActivity extends Activity {
                 .setMessage("会話、記憶、ログ、API キー、設定、インポートしたキャラクター素材を削除します。書き出した JSON や取り込み元の ZIP は保存先に残ります。")
                 .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
                     stopAll();
-                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); home(); }
+                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); localLife=null; localMood=null; home(); }
                     catch (Exception error) { toast("データの削除に失敗しました"); }
                 }).show();
     }
     private void tools() {
         page = "tools";
         base("スマートフォン操作", true);
-        button("会話に戻る", this::home);
+        button("縁側に戻る", this::home);
         label("操作の内容を確認してから実行します。例「音量を少し下げて」。");
         EditText input = Ui.input(this, "具体的な操作を入力", "");
         root.addView(input);

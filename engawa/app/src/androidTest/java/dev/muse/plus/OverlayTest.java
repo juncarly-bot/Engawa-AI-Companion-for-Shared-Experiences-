@@ -46,6 +46,24 @@ public class OverlayTest {
             while (MuseOverlay.active == null && android.os.SystemClock.elapsedRealtime() < until) Thread.sleep(100);
             assertNotNull("overlay did not start", MuseOverlay.active);
             MuseOverlay overlay = MuseOverlay.active;
+            instrumentation.runOnMainSync(()->{
+                try{
+                    MuseOverlay.homeVisible(false);
+                    var badge=(TextView)field(overlay,"badge");
+                    assertTrue(badge.performClick());
+                    var composer=(Composer)field(overlay,"editor");
+                    assertNotNull("compact input not opened",composer);
+                    assertEquals(Boolean.FALSE,field(overlay,"expanded"));
+                    assertTrue(((((android.view.WindowManager.LayoutParams)composer.getLayoutParams()).flags)
+                            & android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)==0);
+                    composer.field.setText("下書き");
+                    composer.getChildAt(0).performClick();
+                    assertNull(field(overlay,"editor"));
+                    assertEquals("下書き",field(overlay,"quickDraft"));
+                    assertTrue((((android.view.WindowManager.LayoutParams)field(overlay,"params")).flags
+                            & android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)!=0);
+                }catch(Exception e){throw new AssertionError(e);}
+            });
             if("true".equals(InstrumentationRegistry.getArguments().getString("privateMascot"))){
                 var mounted=new java.util.concurrent.atomic.AtomicBoolean();
                 long timeout=android.os.SystemClock.elapsedRealtime()+120000;

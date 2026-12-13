@@ -11,7 +11,8 @@ import java.util.*;
 final class WebpMascot extends Drawable {
     private static final String ROOT="engawa/webp512/";
     final MascotTrack track;
-    private final Map<String,Bitmap> images=new HashMap<>();
+    private static java.lang.ref.WeakReference<Map<String,Bitmap>> cached=new java.lang.ref.WeakReference<>(null);
+    private final Map<String,Bitmap> images;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     private final Rect canvas=new Rect(0,0,1024,1024);
     private String face="idle",stage="idle",mouth="";
@@ -39,6 +40,10 @@ final class WebpMascot extends Drawable {
             folders.add("expansion/poses");
             folders.add("expansion/layers");
         }catch(java.io.FileNotFoundException absent){ /* Base pack only. */ }
+        synchronized(WebpMascot.class){
+        var shared=cached.get();
+        if(shared!=null){images=shared;return;}
+        images=new HashMap<>();
         for(String folder:folders){
             String base=folder.startsWith("expansion/")?"engawa/":ROOT;
             for(String path:assets.list(base+folder)){
@@ -55,6 +60,8 @@ final class WebpMascot extends Drawable {
                 throw new java.io.IOException(phase.path());
         for(var clip:track.sequences.values())for(var path:clip.paths())
             if(!images.containsKey(path))throw new java.io.IOException(path);
+        cached=new java.lang.ref.WeakReference<>(images);
+        }
     }
 
     void update(String expression,String stage,long life,boolean walk,boolean speaking,String mouth,

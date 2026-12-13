@@ -106,6 +106,25 @@ final class ChatPanel {
         scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
         return line;
     }
+    private java.util.function.BiConsumer<String,Boolean> response;
+    void quick(String message, java.util.function.BiConsumer<String,Boolean> callback){
+        response=callback;
+        screen.setChecked(false);
+        setInput(message);
+        send();
+    }
+    private void reply(String text,boolean ok){
+        var callback=response;
+        response=null;
+        if(callback!=null)callback.accept(text,ok);
+    }
+    static String reaction(String answer){
+        if(answer.matches("(?s).*(悲しい|つらい|残念).*"))return "sad";
+        if(answer.matches("(?s).*(驚|びっくり|まさか).*"))return "surprise";
+        if(answer.matches("(?s).*(ふふ|面白い|笑っ).*"))return "funny";
+        if(answer.matches("(?s).*(やった|嬉し|おめでとう).*"))return "win";
+        return "interesting";
+    }
     private void send() {
         String message = draft().strip();
         if (message.isEmpty()) return;
@@ -151,6 +170,7 @@ final class ChatPanel {
                     pending.setText(name() + "\n" + answer);
                     pending = null;
                     lastAnswer = answer;
+                    reply(answer,true);
                     rememberForSession("あなた", message);
                     rememberForSession(name(), answer);
                     status.setText(label());
@@ -165,6 +185,7 @@ final class ChatPanel {
                 }, error -> {
                     if (attempt != generation) return;
                     pending.setText(name() + "\n" + error);
+                    reply(error,false);
                     pending = null;
                     if (draft().isBlank()) setInput(message);
                     status.setText(label());

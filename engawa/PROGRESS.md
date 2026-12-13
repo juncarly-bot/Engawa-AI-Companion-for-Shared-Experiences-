@@ -289,3 +289,6 @@
 ### 統合版 integration/engawa-experience
 main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-memory c89816a (#3) は共に integrated-cognition 05e8a1a を含む。重複する発話ゲートと怒りの定義を整理。控えめモードの上限を回帰試験に合わせ修正。追加素材の管理と再現手順は CHARACTER_SPEC.md を参照。公開 CI と個人用 APK は区別する。
 - API 35 Robolectric 4.14.1 Native Graphics でフォルダ列挙による拡張検出失敗を再現。マニフェストを直接開くよう修正後、53演技、100ms 刻みの1,374サンプルで描画範囲の試験に成功。再現は bash tools/render/run.sh "$HOME/engawa-private"。実機の滑らかさや意味の適切さは別途評価する。
+
+### 2026-12-13 · feature/engawa-veranda
+#4 dd90dcb 起点。#5 の4タブ、時刻に追従する背景、内外の簡易入力、設定の分離、日記の接続口を追加。素材は非公開のまま。次は Kiro の Diary.Book 接続、Motorola の IME・回転・ドラッグ・全画面共存、長時間の電力と発熱を確認する。

@@ -30,12 +30,24 @@ public final class MuseOverlay extends Service {
     private static final String CHANNEL = "muse-active";
     @android.annotation.SuppressLint("StaticFieldLeak") // Cleared in onDestroy.
     static MuseOverlay active;
+    private static boolean atVeranda;
+    static void homeVisible(boolean value){
+        atVeranda=value;
+        if(active!=null && active.surface!=null && !active.expanded){
+            if(value){active.closeEditor();active.cancelObservation();}
+            active.surface.setVisibility(value?View.INVISIBLE:View.VISIBLE);
+            if(!value && active.mascot!=null)active.mascot.invalidateSelf();
+        }
+    }
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable observe = this::observeScreen;
     private final Runnable dismissBubble = this::fadeBubble;
     private final BroadcastReceiver display = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                closeEditor();
+                if(quickChat!=null)quickChat.stop();
+                answering=false;
                 saveLife();
                 saveNarrative.run();
                 life.pause(SystemClock.elapsedRealtime());
@@ -289,6 +301,7 @@ public final class MuseOverlay extends Service {
         active.cancelObservation();
         active.resetScene();
     }
+    LifeEngine routine(){return life;}
     Mood moodState() { return mood; }
     String lifeStatus() { return life.summary(); }
     String viewingStatus() {
@@ -315,6 +328,7 @@ public final class MuseOverlay extends Service {
     }
     @Override public void onConfigurationChanged(android.content.res.Configuration config) {
         super.onConfigurationChanged(config);
+        if(editor!=null){var bar=editor;bar.post(()->liftActor(bar));return;}
         refreshCharacterSize();
     }
 
@@ -501,10 +515,92 @@ public final class MuseOverlay extends Service {
         restMove.start();
     }
 
+    private Composer editor;
+    private ChatPanel quickChat;
+    private boolean answering;
+    private int originalY;
+    private String quickDraft="";
+    private void closeEditor(){
+        Composer current=editor;
+        if(current==null)return;
+        editor=null;
+        quickDraft=current.field.getText().toString();
+        current.dismiss();
+        if(current.isAttachedToWindow())wm.removeView(current);
+        if(surface!=null && surface.isAttachedToWindow()){
+            params.y=originalY;
+            boundPosition();
+            wm.updateViewLayout(surface,params);
+        }
+    }
+    private void quickInput(){
+        if(editor!=null){closeEditor();return;}
+        if(expanded || surface==null)return;
+        userSpeaking();
+        main.removeCallbacks(dismissBubble);
+        hideBubble();
+        if(restMove!=null)restMove.cancel();
+        originalY=params.y;
+        var bar=new Composer(this,this::quickSend,this::closeEditor);
+        editor=bar;
+        bar.field.setText(quickDraft);
+        bar.field.setSelection(bar.field.length());
+        int flags=WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_SECURE
+                | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
+        var window=new WindowManager.LayoutParams(-1,-2,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                flags,PixelFormat.TRANSLUCENT);
+        window.setTitle("Engawa input");
+        window.gravity=Gravity.BOTTOM;
+        window.softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE;
+        bar.setOnTouchListener((v,event)->{
+            if(event.getActionMasked()==MotionEvent.ACTION_OUTSIDE && editor==bar)closeEditor();
+            return false;
+        });
+        bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->liftActor(bar));
+        bar.field.setOnApplyWindowInsetsListener((v,insets)->{
+            bar.post(()->liftActor(bar));
+            return insets;
+        });
+        try{
+            wm.addView(bar,window);
+            bar.focus();
+        }catch(WindowManager.BadTokenException | SecurityException e){editor=null;stopSelf();}
+    }
+    private void liftActor(Composer bar){
+        if(editor!=bar||surface==null||!surface.isAttachedToWindow())return;
+        int[] pos=new int[2];
+        bar.getLocationOnScreen(pos);
+        int y=Math.max(0,Math.min(originalY,pos[1]-badgeSize()-Ui.dp(this,38)));
+        if(params.y!=y){params.y=y;wm.updateViewLayout(surface,params);}
+    }
+    private void quickSend(String text){
+        if(quickChat==null)quickChat=new ChatPanel(this,voice,()->openActivity("voice"));
+        answering=true;
+        userSpeaking();
+        mood.event("interesting");
+        state("思考中");
+        gesture("interesting",false,.6f);
+        quickChat.quick(text,(answer,ok)->{
+            answering=false;
+            if(active!=this || expanded || surface==null || editor!=null
+                    || !getSystemService(PowerManager.class).isInteractive())return;
+            if(!ok)quickDraft=text;
+            bubbleStyle="返答";
+            bubble=answer;
+            bubbleSaved=true;
+            render(false);
+            if(ok)previewExpression(ChatPanel.reaction(answer));
+            main.removeCallbacks(dismissBubble);
+            main.postDelayed(dismissBubble,Math.min(30000L,5500L+answer.length()*155L));
+            state("待機中");
+        });
+    }
     private void render(boolean open) {
+        closeEditor();
         if (chat != null) {
             carriedDraft = chat.draft();
             chat.stop();
+            quickChat=chat;
             chat = null;
         }
         removeSurface();
@@ -535,7 +631,9 @@ public final class MuseOverlay extends Service {
             header.addView(Ui.button(this, "設定", () -> openActivity("settings")));
             header.addView(Ui.button(this, "閉じる", () -> render(false)));
             surface.addView(header);
-            chat = new ChatPanel(this, voice, () -> openActivity("voice"));
+            chat = quickChat==null?new ChatPanel(this,voice,()->openActivity("voice")):quickChat;
+            quickChat=null;
+            if(chat.view.getParent() instanceof android.view.ViewGroup old)old.removeView(chat.view);
             surface.addView(chat.view, new LinearLayout.LayoutParams(-1, 0, 1));
             chat.setInput(carriedDraft);
             if (!pendingWork.isEmpty() && workRef() == null) {
@@ -563,12 +661,12 @@ public final class MuseOverlay extends Service {
                 surface.addView(review, 1);
             }
             if (!bubble.isEmpty()) {
-                chat.showSuggestion(bubble, bubbleSaved);
+                if(!"返答".equals(bubbleStyle))chat.showSuggestion(bubble, bubbleSaved);
                 bubble = "";
                 bubbleSaved = false;
                 main.removeCallbacks(dismissBubble);
                 LinearLayout ratings = Ui.row(this);
-                surface.addView(ratings, 1);
+                if(!"返答".equals(bubbleStyle))surface.addView(ratings, 1);
                 feedback(ratings);
             }
         } else {
@@ -641,11 +739,12 @@ public final class MuseOverlay extends Service {
                 if (PhoneTools.running()) {
                     PhoneTools.stop();
                     operationState(false);
-                } else render(true);
+                } else quickInput();
             });
             attachCharacterGestures(badge);
 
         }
+        if(!open && atVeranda)surface.setVisibility(View.INVISIBLE);
         try { wm.addView(surface, params); }
         catch (WindowManager.BadTokenException | SecurityException error) {
             surface = null;
@@ -738,6 +837,7 @@ public final class MuseOverlay extends Service {
 
     private void characterMenu(TextView anchor) {
         var menu = new android.widget.PopupMenu(this, anchor);
+        menu.getMenu().add(0, 6, 0, "会話履歴・画面参照");
         menu.getMenu().add(0, 1, 0, "なでる");
         menu.getMenu().add(0, 2, 0, "左端へ");
         menu.getMenu().add(0, 3, 0, "右端へ");
@@ -746,6 +846,7 @@ public final class MuseOverlay extends Service {
         menu.setOnMenuItemClickListener(item -> {
             if (badge != anchor) return false;
             switch (item.getItemId()) {
+                case 6 -> render(true);
                 case 1 -> previewExpression("pet");
                 case 2, 3 -> {
                     store.prefs.edit().putInt("x", item.getItemId() == 2 ? 0 : maxOffset(true)).apply();
@@ -955,7 +1056,7 @@ public final class MuseOverlay extends Service {
 
     private boolean eligible() {
         PowerManager power = getSystemService(PowerManager.class);
-        return surface != null && !expanded && store.flag("observe") && ScreenAccess.active != null
+        return !atVeranda && editor==null && !answering && surface != null && !expanded && store.flag("observe") && ScreenAccess.active != null
                 && power.isInteractive() && power.getCurrentThermalStatus() < PowerManager.THERMAL_STATUS_SEVERE
                 && !Rules.quiet(LocalTime.now().getHour(), store.number("quietFrom", 22), store.number("quietTo", 7));
     }
@@ -1019,6 +1120,10 @@ public final class MuseOverlay extends Service {
         life.profile(CharacterProfile.configured(store));
         shownFrame = "";
         voice.stop();
+        closeEditor();
+        if(quickChat!=null)quickChat.stop();
+        quickChat=null;
+        answering=false;
         if (chat != null) chat.stop();
         cancelObservation();
         resetScene();
@@ -1536,6 +1641,10 @@ public final class MuseOverlay extends Service {
         cancelObservation();
         main.removeCallbacksAndMessages(null);
         PhoneTools.stop();
+        closeEditor();
+        if(quickChat!=null)quickChat.stop();
+        quickChat=null;
+        answering=false;
         if (chat != null) chat.stop();
         removeSurface();
         unregisterReceiver(display);
