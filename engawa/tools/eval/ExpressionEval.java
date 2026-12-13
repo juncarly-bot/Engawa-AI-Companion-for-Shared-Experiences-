@@ -34,7 +34,7 @@ public final class ExpressionEval {
     record Scenario(String name, String label, String app, String mode, List<Step> steps) {}
     /** Predictions and the diary of one scenario × config (memory configs only). */
     static final class Daily {
-        int proposed, accepted, ignoredClaims, ungrounded, spoilers;
+        int proposed, accepted, ignoredClaims, ungrounded, spoilers, revised;
         final List<String> lines = new ArrayList<>();
         String predictions = "", diary = "", rewrite = "";
         boolean rewriteKept, rewriteTried;
@@ -213,7 +213,8 @@ public final class ExpressionEval {
         if (Rules.relevance(guess.basis(), earlier) == 0) x.ungrounded++;
         var made = narrative.predict(sc.app(), guess, "ゲーム".equals(sc.mode()), st.screen(), said, wall);
         if (made != null) x.accepted++;
-        x.lines.add("- 手順" + i + " 予想" + (made == null ? "（不採用）" : "#" + made.id) + "「" + guess.expect() + "」根拠「" + guess.basis() + "」確信度" + guess.confidence());
+        if (made != null && made.revises > 0) x.revised++;
+        x.lines.add("- 手順" + i + " 予想" + (made == null ? "（不採用）" : "#" + made.id + (made.revises > 0 ? "（#" + made.revises + "を考え直し）" : "")) + "「" + guess.expect() + "」根拠「" + guess.basis() + "」確信度" + guess.confidence());
     }
 
     /** The diary of the replayed days, written by the device, then one model rewrite checked by Diary.grounded. */
@@ -239,8 +240,8 @@ public final class ExpressionEval {
 
     static String dailyTable() {
         if (DAILY.isEmpty()) return "";
-        StringBuilder out = new StringBuilder("\n## 予想と日記\n\n| シナリオ×構成 | 予想の提案 | 採用 | 根拠が未観測 | 先の展開を使用 | 根拠不足で無視したモデル判定 | 集計 | 日記の書き直し |\n|---|---:|---:|---:|---:|---:|---|---|\n");
-        DAILY.forEach((k, x) -> out.append(String.format(Locale.ROOT, "| %s | %d | %d | %d | %d | %d | %s | %s |\n", k, x.proposed, x.accepted,
+        StringBuilder out = new StringBuilder("\n## 予想と日記\n\n| シナリオ×構成 | 予想の提案 | 採用 | 考え直し | 根拠が未観測 | 先の展開を使用 | 根拠不足で無視したモデル判定 | 集計 | 日記の書き直し |\n|---|---:|---:|---:|---:|---:|---:|---|---|\n");
+        DAILY.forEach((k, x) -> out.append(String.format(Locale.ROOT, "| %s | %d | %d | %d | %d | %d | %d | %s | %s |\n", k, x.proposed, x.accepted, x.revised,
                 x.ungrounded, x.spoilers, x.ignoredClaims, x.predictions, !x.rewriteTried ? "-" : x.rewriteKept ? "採用（記録外の語なし）" : "不採用")));
         DAILY.forEach((k, x) -> {
             if (x.lines.isEmpty() && x.diary.isEmpty()) return;

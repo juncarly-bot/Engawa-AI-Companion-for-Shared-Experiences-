@@ -79,3 +79,14 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 
 Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せず、時刻を引数で受け取ります。保存は既存の narrative 表（"predictions"、"diary:YYYY-MM-DD"）と設定（"wellbeing"）で、DB スキーマは変更していません。日記の任意の書き直しだけが MuseOverlay.polishDiary から Ai.run を1日1回まで呼びます。
 
+## 共同生活と UI への接続（feature/shared-life）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 縁側・常駐 → 同じ生活と気分 | LifeHost.life / mood / posture（1プロセスに1つ）、save、tickHome、pauseHome |
+| 共同鑑賞・会話・画面の変化 → 体の向きと角度 | ViewingPosture.tick(now, Input(coViewing, talking, screenSide))、attend、facing、angle |
+| 中断中の行動 → 小物・進み・再開する動作 | LifeEngine.prop / progress / interrupted |
+| UI（Astra）への読み出しと操作 | CompanionData（生活・日記・予想と考え直しの履歴・一日の利用状況）。詳細は ASTRA_INTERFACE.md |
+| 予想の考え直し | Predictions.Guess.revises、Prediction.revises / revisedBy、Status.REVISED、Predictions.history |
+| 声かけへの返答・生活の傾向 | LifeSupport.userSaid（「あと10分」）、usualLateMinute、earlierThanUsual、snooze |
+
