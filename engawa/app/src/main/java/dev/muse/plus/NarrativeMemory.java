@@ -299,11 +299,11 @@ final class NarrativeMemory {
         String sc = scope(app);
         String context = evidence + " " + (current == null ? "" : recentText(current));
         var p = predictions.propose(sc, current == null ? "" : current.title, guess.subject(), guess.expect(), guess.basis(),
-                guess.confidence(), game, current == null ? -1 : current.cap(), wall, context, said);
+                guess.confidence(), game, current == null ? -1 : current.cap(), wall, context, said, guess.revises());
         if (p != null) {
             dirty = true;
             if (current != null) {
-                var e = current.event("prediction", "予想#" + p.id + " " + p.expect, guess.subject().isEmpty() ? List.of() : List.of(guess.subject()),
+                var e = current.event("prediction", "予想#" + p.id + " " + p.expect + (p.revises > 0 ? "（予想#" + p.revises + "を考え直した）" : ""), guess.subject().isEmpty() ? List.of() : List.of(guess.subject()),
                         55, p.confidence, "", current.cap(), wall, 0, "engawa");
                 if (e != null) put(current, e);
             }

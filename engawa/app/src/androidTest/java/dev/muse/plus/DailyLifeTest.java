@@ -24,6 +24,33 @@ public final class DailyLifeTest {
         assertNull(life.check(now, new LifeSupport.Settings(3, 24), false));
     }
 
+    @Test public void theUiDataInterfaceWorksWithoutTheOverlay() throws Exception {
+        var context = context();
+        if (MuseOverlay.active != null) return;
+        // One life per process: the 縁側 and the overlay see the same engine and mood.
+        assertSame(LifeHost.life(context), LifeHost.life(context));
+        assertSame(LifeHost.mood(context), LifeHost.mood(context));
+        var view = CompanionData.tickHome(context);
+        assertNotNull(view.action());
+        assertTrue(java.util.Set.of("front", "screen", "user").contains(view.facing()));
+        CompanionData.pauseHome(context);
+        assertTrue(Store.get(context).text("lifeState", "").contains(","));
+        var day = CompanionData.day(context, null);
+        assertNotNull(day.minutes());
+        assertEquals(UsageReader.granted(context), day.usageAccess());
+        assertNotNull(CompanionData.predictions(context, null, 10));
+        String date = "1998-02-0" + (1 + (int) (System.nanoTime() % 8));
+        var book = new Diary.Book(Store.get(context).narrative());
+        try {
+            book.save(new Diary.Entry(date, "縁側試験の日記", List.of(new Diary.Item("life", date, "life", 1, "縁側試験の日記")), false, 1, "device"));
+            assertEquals("縁側試験の日記", CompanionData.diary(context, date).body());
+            assertFalse(CompanionData.searchDiary(context, "縁側試験", 5).isEmpty());
+            assertTrue(CompanionData.editDiary(context, date, "訂正した縁側試験"));
+            assertTrue(CompanionData.diary(context, date).edited());
+        } finally { CompanionData.deleteDiary(context, date); }
+        assertNull(CompanionData.diary(context, date));
+    }
+
     @Test public void diaryPersistsInSqliteAndDeletingAMemoryRemovesItsSentence() throws Exception {
         Store store = Store.get(context());
         var book = new Diary.Book(store.narrative());

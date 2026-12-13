@@ -63,7 +63,9 @@ public final class MuseOverlay extends Service {
     private Store store;
     private Voice voice;
     private Mood mood;
-    private final LifeEngine life = new LifeEngine(CharacterProfile.ITAKO);
+    // Shared with the in-app 縁側 through LifeHost, so the routine, prop and mood continue across both.
+    private LifeEngine life;
+    private final ViewingPosture posture = LifeHost.posture();
     private String activityMode = "";
     private long activityAt;
     private LifeEngine.Action presentedAction;
@@ -160,9 +162,8 @@ public final class MuseOverlay extends Service {
             String expression = mood.expression();
             long now = SystemClock.elapsedRealtime();
             String activity = viewingStatus();
-            life.tick(now, new LifeEngine.Context(LocalTime.now().getHour(), mood.energy(), mood.curiosity(),
-                    mood.calmness(), mood.sleepiness(), activity, !store.flag("disableTea"), !store.flag("disableReading"),
-                    !store.flag("disableSleep"), store.number("lifeFrequency", 45)));
+            life.tick(now, LifeHost.context(store, mood, activity, LocalTime.now().getHour()));
+            applyPosture(now, activity);
             var routine = life.action();
             if (routine != presentedAction) {
                 var previous = presentedAction;
@@ -214,6 +215,8 @@ public final class MuseOverlay extends Service {
                 if(stage.equals("ponder") || stage.equals("page"))gesture("nod",true,.6f);
                 if(stage.equals("satisfied") || stage.equals("wake"))gesture("nod",true,.85f);
             }
+            // While watching, the interrupted tea or book stays in hand (PNG packs with cup/book layers).
+            if (stage.equals("watch") && !life.prop().isEmpty()) stage = "watch_" + life.prop();
             String frameKey = stage + "/" + expression + "/" + blink + "/" + mouth;
             if(nativePack()){
                 if(badge.getBackground()!=mascot){badge.setBackground(mascot);badge.setText("");}
@@ -299,7 +302,8 @@ public final class MuseOverlay extends Service {
                 "SPEAK（端末内の判断・AI を呼ばない）", "", 0, 0, "", 1));
         sayFromMemory(line.text(), "", nudge.praise() ? "感想" : "質問");
         mood.event(line.emotion());
-        gesture(line.emotion(), false, nudge.praise() ? .8f : .45f + .15f * nudge.severity());
+        // Exasperation stays light: a small droop, not a scolding posture.
+        gesture(line.emotion(), false, nudge.praise() ? .8f : "disappointed".equals(line.emotion()) ? .35f : .45f + .15f * nudge.severity());
         // Voice only for a firmer caution or praise, and never over a line of dialogue or the user.
         if (store.flag("speakProactive") && (nudge.severity() >= 2 || nudge.praise()) && voiceReady(SystemClock.elapsedRealtime())) {
             lastVoiced = SystemClock.elapsedRealtime();
@@ -332,13 +336,7 @@ public final class MuseOverlay extends Service {
 
     Diary.Entry writeDiary(String date, long from, long to, long now) {
         if (diary == null) return null;
-        Diary.Entry old = diary.get(date);
-        if (old != null && old.edited()) return old;
-        var items = Diary.collect(narrative, wellbeing, date, from, to, store.rows("memory", 500));
-        if (items.isEmpty()) return null;
-        var entry = Diary.compose(date, items, lines(), narrative, wellbeing, now);
-        diary.save(entry);
-        return entry;
+        return Diary.write(diary, store, narrative, wellbeing, date, from, to, now);
     }
 
     /** Today's diary so far, from records only (the "今日の日記を書く" button). */
@@ -504,9 +502,9 @@ public final class MuseOverlay extends Service {
                 main.post(expressionUpdate);
             }
         });
-        mood = new Mood(this);
+        mood = LifeHost.mood(this);
+        life = LifeHost.life(this);
         life.profile(CharacterProfile.configured(store));
-        life.restore(store.text("lifeState", ""), System.currentTimeMillis(), SystemClock.elapsedRealtime());
         openNarrative();
         wellbeing = LifeSupport.fromJson(store.text("wellbeing", ""), java.time.ZoneId.systemDefault());
         usage = new UsageReader(this);
@@ -624,6 +622,25 @@ public final class MuseOverlay extends Service {
         main.removeCallbacks(expressionUpdate);
     }
 
+    /** Three-quarter turn toward the watched screen, toward the user while talking, then back. */
+    private void applyPosture(long now, String activity) {
+        boolean coViewing = !atHome && !packageHint.isEmpty() && ScreenAccess.active != null && store.flag("observe")
+                && java.util.Set.of("動画", "ゲーム", "読書", "勉強").contains(activity);
+        boolean talking = !bubble.isEmpty() || speaking || autoVoice || characterTouched
+                || awareness.userSpeaking(SystemClock.uptimeMillis());
+        int center = params == null ? 0 : params.x + badgeSize() / 2;
+        int side = params == null ? 0 : center > maxOffset(true) / 2 ? -1 : 1;
+        var before = posture.facing();
+        posture.tick(now, new ViewingPosture.Input(coViewing, talking, side));
+        if (before != posture.facing())
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), packageHint, "", "", mood.label(), "姿勢",
+                    before + " → " + posture.facing(), posture.reason(), "", 0, 0, "", 1));
+        if (badge != null) {
+            if (badge.getCameraDistance() < 4000) badge.setCameraDistance(8000 * getResources().getDisplayMetrics().density);
+            badge.setRotationY(posture.angle());
+        }
+    }
+
     private void adjustRestPosition(long now) {
         if (surface == null || !store.flag("restMovement") || !bubble.isEmpty() || speaking
                 || PhoneTools.running() || characterTouched || now - lastCharacterTouch < 30000) return;
@@ -653,6 +670,8 @@ public final class MuseOverlay extends Service {
         }
         removeSurface();
         expanded = open;
+        // Opening the chat turns the character to the user; the posture returns after it closes.
+        if (open) posture.tick(SystemClock.elapsedRealtime(), new ViewingPosture.Input(false, true, 0));
         surface = Ui.column(this);
         if (open) surface.setBackground(Ui.background(this, Ui.BG, 22));
         Ui.padding(surface, open ? 14 : 2, open ? 7 : 2);
@@ -1152,9 +1171,7 @@ public final class MuseOverlay extends Service {
         main.removeCallbacks(observe);
         main.postDelayed(observe, Rules.observationDelay(now, firstChangeAt));
     }
-    private void saveLife() {
-        store.prefs.edit().putString("lifeState", life.snapshot(System.currentTimeMillis())).apply();
-    }
+    private void saveLife() { LifeHost.save(this); }
 
     void refreshSettings() {
         saveNarrative.run();
@@ -1296,7 +1313,7 @@ public final class MuseOverlay extends Service {
         for(var signal:signals){
             switch(signal.kind()){
                 case NUMBER_CHANGE -> gesture("nod",true,.65f);
-                case SCENE_CHANGE, TEXT_CHANGE -> gesture("glance",true,.6f);
+                case SCENE_CHANGE, TEXT_CHANGE -> { gesture("glance",true,.6f); posture.attend(SystemClock.elapsedRealtime()); }
             }
         }
     }
@@ -1637,6 +1654,12 @@ public final class MuseOverlay extends Service {
                             if (made != null) {
                                 scheduleNarrativeSave();
                                 if (say) bubbleStyleOverride = "予想";
+                                var before = made.revises > 0 ? narrative.predictions().find(made.revises) : null;
+                                if (before != null) {
+                                    // A change of mind is shown as reconsidering; said from memory only if the model stayed silent.
+                                    mood.event("interesting", .1, .3);
+                                    if (!say && bubble.isEmpty()) sayFromMemory(lines().revision(before, made).text(), frame.app(), "思い出");
+                                }
                                 decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "予想",
                                         made.describe(), "記録（判定は後の観測で端末が行う）", "", 0, 0, "", 1));
                             } else if (guess != null) decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "予想",

@@ -962,7 +962,7 @@ public final class MainActivity extends Activity {
                 .setMessage("会話、記憶、ログ、API キー、設定、インポートしたキャラクター素材を削除します。書き出した JSON や取り込み元の ZIP は保存先に残ります。")
                 .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
                     stopAll();
-                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); home(); }
+                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); LifeHost.reset(); home(); }
                     catch (Exception error) { toast("データの削除に失敗しました"); }
                 }).show();
     }

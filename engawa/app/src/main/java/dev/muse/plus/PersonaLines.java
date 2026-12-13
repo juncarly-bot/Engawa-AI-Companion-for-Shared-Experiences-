@@ -62,8 +62,29 @@ final class PersonaLines {
             default -> new String[]{"少し休みませんこと？"};
         };
         String text = options[Math.floorMod(variant, options.length)];
-        String emotion = n.praise() ? "win" : n.severity() >= 3 ? "focus" : "worry";
-        return new Line(itako ? text : plain(text), emotion);
+        // The answer to "あと10分" and a later-than-usual night are named first; the rest of the line is the same.
+        if ("grace_over".equals(n.detail())) text = "お約束の時間になりましたわ。" + text;
+        else if ("later_than_usual".equals(n.detail())) text = "今夜はいつもより遅いですわね。" + text;
+        return new Line(itako ? text : plain(text), emotion(n));
+    }
+
+    /**
+     * Expression for the decision, the same for every persona: relief when the user took a break or came back,
+     * joy for effort and goals, concern for a first caution, mild exasperation for a repeated derail, and
+     * seriousness for the firmest level.
+     */
+    static String emotion(LifeSupport.Nudge n) {
+        if (n.kind().equals("praise_break") || n.kind().equals("praise_comply")) return "relief";
+        if (n.praise()) return "win";
+        if (n.severity() >= 3) return "focus";
+        if (n.severity() == 2 && n.kind().equals("derail")) return "disappointed";
+        return "worry";
+    }
+
+    /** A change of mind before any result; said once, calmly. */
+    Line revision(Predictions.Prediction before, Predictions.Prediction now) {
+        String t = "「" + before.expect + "」と思っていましたけれど、考え直しますわ。今は「" + now.expect + "」の方がありそうですの。";
+        return new Line(itako ? t : plain(t), "interesting");
     }
 
     Line prediction(Predictions.Result r, int variant) {
@@ -89,16 +110,34 @@ final class PersonaLines {
     String diaryWatched(String title, int sessions) { return "「" + title + "」を一緒に" + (itako ? "見ましたの。" : "見た。") + (sessions > 1 ? (itako ? "これで" + sessions + "回目ですわ。" : sessions + "回目。") : ""); }
     String diaryScene(String scene) { return "「" + scene + "」" + (itako ? "の場面が印象に残っていますわ。" : "の場面が印象に残った。"); }
     String diaryMemory(String text) { return itako ? "「" + text + "」ということもありましたわね。" : "「" + text + "」ということもあった。"; }
+    String diaryTalk(int count, String first) {
+        String n = count > 1 ? count + "回" : "";
+        return itako ? "今日は" + n + "お話もしましたわね。「" + first + "」という話から始まったのを覚えていますの。"
+                : "今日は" + n + "話をした。最初は「" + first + "」だった。";
+    }
     String diaryFeeling(String feeling) { return itako ? "わたくしは" + feeling + "と感じましたの。" : feeling + "と感じた。"; }
     String diaryUser(String text) { return itako ? "あなたは「" + text + "」と言っていましたわね。" : "「" + text + "」と言っていた。"; }
-    String diaryPrediction(Predictions.Prediction p) {
-        return switch (p.status) {
+    String diaryPrediction(Predictions.Prediction p) { return diaryPrediction(p, null); }
+
+    /** {@code before}: the prediction this one revised, kept in the history. */
+    String diaryPrediction(Predictions.Prediction p, Predictions.Prediction before) {
+        if (before != null && p.status == Predictions.Status.OPEN)
+            return itako ? "最初は「" + before.expect + "」と思っていましたが、考え直して今は「" + p.expect + "」と予想していますの。答えはまだですわ。"
+                    : "最初は「" + before.expect + "」と思ったが、考え直して今は「" + p.expect + "」と予想している。";
+        String changed = before == null ? "" : itako ? "最初は「" + before.expect + "」と思っていましたが、考え直して" : "最初は「" + before.expect + "」と思ったが、考え直して";
+        return changed + switch (p.status) {
             case HIT -> itako ? "「" + p.expect + "」という予想が当たって、思わず得意になりましたわ。" : "予想「" + p.expect + "」が当たった。";
             case MISS -> itako ? "「" + p.expect + "」と予想したのに外れてしまいましたの。" : "予想「" + p.expect + "」は外れた。";
             case PARTIAL -> itako ? "「" + p.expect + "」は半分だけ当たりましたわ。" : "予想「" + p.expect + "」は半分当たった。";
             default -> itako ? "「" + p.expect + "」と予想しましたけれど、答えはまだですわ。" : "予想「" + p.expect + "」はまだ分からない。";
         };
     }
+    String diaryLife(Map<LifeSupport.Category, Long> minutes, int[] rounds, int goal, boolean reached, boolean earlier) {
+        StringBuilder b = new StringBuilder(diaryLife(minutes, rounds, goal, reached));
+        if (earlier) b.append(itako ? "いつもより早く休めたのも、ちゃんと見ていましたわ。" : "いつもより早く休めた。");
+        return b.toString();
+    }
+
     String diaryLife(Map<LifeSupport.Category, Long> minutes, int[] rounds, int goal, boolean reached) {
         StringBuilder b = new StringBuilder();
         if (!minutes.isEmpty()) b.append(itako ? "今日の過ごし方は" : "今日は").append(LifeSupport.minutesText(minutes)).append(itako ? "でしたわ。" : "。");

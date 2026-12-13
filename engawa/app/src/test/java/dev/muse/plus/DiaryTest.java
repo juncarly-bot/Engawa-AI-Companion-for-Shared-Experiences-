@@ -89,6 +89,33 @@ public class DiaryTest {
         assertTrue(Diary.grounded("「朝 5 時起き」の話でしたわ。", "「朝5時起き」の話。5"));
     }
 
+    @Test public void conversationsAreCountedAndOnlyTheUsersFirstMessageIsQuoted() throws Exception {
+        var w = day();
+        var chats = List.of(
+                new JSONObject().put("id", 31).put("source", "user").put("body", "宿題の数学を手伝って").put("updated", FROM + 9 * 3600000L),
+                new JSONObject().put("id", 32).put("source", "assistant").put("body", "答えは42ですわ").put("updated", FROM + 9 * 3600000L + 1000),
+                new JSONObject().put("id", 33).put("source", "user").put("body", "ありがとう").put("updated", FROM + 9 * 3600000L + 60000),
+                new JSONObject().put("id", 34).put("source", "user").put("body", "昨日の話").put("updated", FROM - 1000));
+        var items = Diary.collect(w.memory, w.life, DAY, FROM, TO, List.of(), chats);
+        var e = Diary.compose(DAY, items, new PersonaLines(CharacterProfile.ITAKO), w.memory, w.life, TO);
+        w.book.save(e);
+        assertTrue(e.body(), e.body().contains("2回お話もしましたわね") && e.body().contains("宿題の数学を手伝って"));
+        assertFalse("Engawa's answers are not quoted", e.body().contains("42"));
+        assertFalse("other days are not counted", e.body().contains("昨日の話"));
+        w.book.forgetSource("entry:31", null);
+        assertFalse("deleting the message removes the sentence", w.book.get(DAY).body().contains("宿題"));
+    }
+
+    @Test public void aRevisedGuessIsWrittenWithWhatEngawaFirstThought() {
+        var w = day();
+        long t = FROM + 15 * 3600000L + 9 * MIN;
+        w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を井戸に戻す", "アキラが青い鍵を取り出した", 50), false, "アキラ 青い鍵", "", t);
+        w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を海に捨てる", "アキラが青い鍵を取り出した", 70), false, "アキラ 青い鍵", "", t + MIN);
+        String b = write(w, List.of()).body();
+        assertTrue(b, b.contains("最初は「アキラが鍵を井戸に戻す」と思っていましたが、考え直して今は「アキラが鍵を海に捨てる」と予想していますの。"));
+        assertFalse("one けれど per sentence", b.contains("思っていましたけれど、考え直して「"));
+    }
+
     @Test public void editSearchRecallAndDelete() {
         var w = day();
         write(w, List.of());

@@ -328,3 +328,24 @@ main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-mem
 - 規則を変える前に PredictionsTest・LifeSupportTest・DiaryTest を先に変え、`[expression-eval:4B]` で実モデルの指標（EXPRESSION_EVAL.md の「予想と日記」）を比較する。
 - 次の候補：予想を具体的な行動（「〇〇が△△する」）に限るよう 4B に例を示す、クラウドモデルでの比較、実機での声かけの感じ方の聞き取り、任意の指さし。
 
+## 共同生活・知性・人格の拡張（feature/shared-life）
+
+起点は feature/daily-life（PR #6）。Issue #5 の追加採用記録3件に沿って、PR #6 に無い部分を足した。UI は Astra が担当するため、画面は変えずにデータ接続（CompanionData、ASTRA_INTERFACE.md、合意待ち）を用意した。仕様は `.kiro/specs/shared-life/`。
+
+- [x] 予想の考え直し：前の予想を書き換えずに revised とし、履歴でたどれる。日記と記憶からの一言にも反映。
+- [x] 日記に会話（利用者の発言数と最初の発言。Engawa の答えは引用しない）。
+- [x] 生活サポート：声かけへの「あと10分」を一度だけ受け入れる、本人の夜の傾向（いつもより遅い・早く休めた）、区別できないアプリは不明、判断から決める表情、UI からの「今日は不要」。
+- [x] 東北イタコに「穏やか・好奇心旺盛」を追加。
+- [x] 縁側と常駐で一つの生活と気分（LifeHost）。中断中の小物と進み、読みかけの本は12時間、お茶は30分で冷める。
+- [x] 共同鑑賞中の斜め向き、利用者への振り向き、鑑賞再開、画面の変化での覗き込み、アプリ切替の猶予（ViewingPosture。既存素材を回転して表示）。
+- [x] JVM 試験 190件中188件成功（新規 11件。失敗2件は従来どおりスタブ環境固有）。Android 15 エミュレーター試験 f2799a5 で失敗0（UI 接続の新規1件を含む）。
+- [x] 実モデル（Qwen3.5 4B）：考え直し7件、未視聴の展開への言及0、日記の記録外の語0。端末の判定は0件のまま（EXPRESSION_EVAL.md）。
+- [ ] Astra との接続の合意。
+- [ ] 実機（Motorola edge 40）：斜め向きの回転の向きと見え方、振り向きの間合い、声かけの受け止め方、電池。
+- [ ] 指さし（任意）。
+
+### 引き継ぎ
+
+- 生活の状態は LifeHost が持つ。常駐の onCreate で `LifeHost.life/mood` を受け取り、縁側は `CompanionData.tickHome` を呼ぶ。向きは MuseOverlay.applyPosture で badge.setRotationY に反映し、変化は判断トレース（姿勢）に残る。
+- 回転の正負（画面の内容の側へ向くか）は実機で確認していない。逆なら ViewingPosture の angle の符号だけを変える。
+
