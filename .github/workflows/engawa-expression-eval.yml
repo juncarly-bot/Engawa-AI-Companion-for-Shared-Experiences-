@@ -30,11 +30,8 @@ jobs:
           - {model: '4B', configs: 'calm'}
           - {model: '4B', configs: 'lively-plain'}
           - {model: '4B', configs: 'lively-memory'}
-          - {model: '4B', configs: 'short'}
           - {model: '2B', configs: 'lively-memory'}
-          - {model: '2B', configs: 'short'}
           - {model: '0.8B', configs: 'lively-memory'}
-          - {model: '0.8B', configs: 'short'}
     defaults:
       run:
         working-directory: engawa

@@ -4,7 +4,11 @@ import com.badlogic.gdx.ai.fsm.DefaultStateMachine;
 import com.badlogic.gdx.ai.fsm.State;
 import com.badlogic.gdx.ai.msg.Telegram;
 
-/** Device-side routine. Screen/AI code may request attention but never selects an Android action. */
+/**
+ * Device-side routine. Screen/AI code may request attention but never selects an Android action.
+ * An interrupted action (tea, reading, rest, nap) is kept with its progress and its prop while Engawa
+ * watches or talks, and resumes from there; a bookmarked book survives a long absence, tea goes cold.
+ */
 final class LifeEngine {
     record Context(int hour, float energy, float curiosity, float calmness, float sleepiness,
                    String activity, boolean tea, boolean reading, boolean sleep, int frequency) {}
@@ -67,6 +71,22 @@ final class LifeEngine {
 
     void profile(CharacterProfile value) { profile = value; }
 
+    /** Small item in hand or on the lap: "cup", "book" or "". Kept while the action is interrupted. */
+    String prop() {
+        Action a = action() == Action.WATCH || action() == Action.IDLE ? resume : action();
+        return a == Action.TEA ? "cup" : a == Action.READ ? "book" : "";
+    }
+
+    /** The action waiting to resume (null if none). */
+    Action interrupted() { return resume; }
+
+    /** 0–1 progress of the current action, or of the interrupted one while watching. */
+    float progress() {
+        if (action() == Action.WATCH || action() == Action.IDLE)
+            return resume == null || resume.duration == 0 ? 0 : Math.min(1f, (float) resumeElapsed / resume.duration);
+        return action().duration == 0 ? 0 : Math.min(1f, (float) elapsedInAction() / action().duration);
+    }
+
     String stage() {
         long t = elapsedInAction();
         return switch (action()) {
@@ -91,15 +111,31 @@ final class LifeEngine {
         try {
             String[] parts = saved.split(",");
             long away = wall - Long.parseLong(parts[0]);
-            if (away < 0 || away > 3600000) return;
+            if (away < 0) return;
             Action current = Action.valueOf(parts[1]);
+            Action waiting = parts[4].equals("null") ? null : Action.valueOf(parts[4]);
+            if (away > 3600000) {
+                // After a long absence only a bookmark remains: the book reopens at the same page within 12 h.
+                Action book = current == Action.READ ? Action.READ : waiting == Action.READ ? Action.READ : null;
+                if (book != null && away <= 12 * 3600000L) {
+                    resume = Action.READ;
+                    resumeElapsed = current == Action.READ ? Long.parseLong(parts[2]) : Long.parseLong(parts[5]);
+                    now = time;
+                    nextRoutine = time + 12000;
+                    reason = "しおりの位置から再開";
+                }
+                return;
+            }
             long elapsed = Long.parseLong(parts[2]) + away;
             last = Action.valueOf(parts[3]);
             now = time;
             nextRoutine = time + Math.max(0, Long.parseLong(parts[6]) - away);
+            if (current == Action.IDLE && waiting == Action.READ) { resume = waiting; resumeElapsed = Long.parseLong(parts[5]); return; }
             if (current == Action.IDLE || (current != Action.WATCH && elapsed >= current.duration)) return;
-            resume = parts[4].equals("null") ? null : Action.valueOf(parts[4]);
+            resume = waiting;
             resumeElapsed = Long.parseLong(parts[5]);
+            // Tea left for half an hour has gone cold; it is not picked up again.
+            if (resume == Action.TEA && away > 30 * 60000L) resume = null;
             machine.changeState(current);
             startedAt = time - elapsed;
         } catch (IllegalArgumentException | IndexOutOfBoundsException invalid) {
@@ -150,6 +186,14 @@ final class LifeEngine {
         }
         if (context.frequency() == 0 || now < nextRoutine) return;
         if (nextRoutine == 0) { nextRoutine = now + 12000; return; }
+        if (resume != null && !focused) {
+            // A bookmark from before a restart: continue the same book instead of choosing anew.
+            machine.changeState(resume);
+            startedAt = now - resumeElapsed;
+            resume = null;
+            reason = "しおりの位置から再開";
+            return;
+        }
         boolean night = context.hour() >= 23 || context.hour() < 6;
         if (focused) {
             nextRoutine = now + 20000;

@@ -133,9 +133,16 @@ public final class MainActivity extends Activity {
         root.addView(Ui.title(this, title, 26));
     }
     private Veranda veranda;
-    private LifeEngine localLife;
-    private Mood localMood;
-    private DiaryPort diary=DiaryPort.EMPTY;
+    private DiaryPort diary=new DiaryPort(){
+        public List<Day> days(int limit){
+            var result=new java.util.ArrayList<Day>();
+            for(var d:CompanionData.diaryDays(MainActivity.this,limit))
+                result.add(new Day(d.date(),d.body(),d.edited()?"訂正済み":d.writtenBy()));
+            return result;
+        }
+        public boolean edit(String date,String body){return CompanionData.editDiary(MainActivity.this,date,body);}
+        public void delete(String date){CompanionData.deleteDiary(MainActivity.this,date);}
+    };
     void diarySource(DiaryPort source){diary=source;}
     private LinearLayout tabs(int index){
         var bar=Ui.row(this);
@@ -185,10 +192,8 @@ public final class MainActivity extends Activity {
         controls.addView(together,params);
         controls.addView(tabs(0));
         chat=new ChatPanel(this,voice,()->{overlayVoice=false;startSpeech();});
-        if(localLife==null)localLife=new LifeEngine(CharacterProfile.configured(store));
-        else localLife.profile(CharacterProfile.configured(store));
-        if(localMood==null)localMood=new Mood(this);
-        veranda=new Veranda(this,chat,controls,localLife,localMood);
+        LifeHost.life(this).profile(CharacterProfile.configured(store));
+        veranda=new Veranda(this,chat,controls);
         setContentView(veranda);
         veranda.running(foreground);
         together.setText(MuseOverlay.active==null?"一緒に過ごす":"常駐を停止");
@@ -198,8 +203,20 @@ public final class MainActivity extends Activity {
         button("作品ごとの記憶・感想",this::narrativeWorks);
         button("記憶を検索・編集・削除",this::memories);
         button("会話履歴",()->{home();veranda.showHistory();});
+        var today=CompanionData.day(this,null);
+        heading("今日の様子");
+        var summary=new java.util.StringJoiner("　");
+        today.minutes().forEach((category,min)->{if(min>0)summary.add(category+" "+min+"分");});
+        if(today.won()+today.lost()>0)summary.add(today.won()+"勝 "+today.lost()+"敗");
+        if(today.goalMinutes()>0)summary.add("目標 "+today.goalMinutes()+"分"+(today.goalReached()?" 達成":""));
+        label(summary.length()>0?summary.toString():"今日はまだ記録がありません");
+        if(today.level()>0){
+            label(today.snoozed()?"今日は声かけをお休み中":"声かけ "+today.nudges()+"回");
+            if(!today.snoozed())button("今日は声かけ不要",()->{CompanionData.snoozeToday(this);journal();});
+        }
         heading("日記");
-        var days=diary.days(14);
+        button("日記を書く・検索する",()->diaryPage(""));
+        var days=diary.days(3);
         for(var d:days){
             button(d.date()+"　"+d.by(),()->{
                 var edit=Ui.input(this,"日記",d.body());
@@ -234,6 +251,7 @@ public final class MainActivity extends Activity {
         section("設定",3);
         button("常駐・観察・操作を即時停止",this::stopAll);
         button("常駐を開始",()->{ if(Settings.canDrawOverlays(this))startOverlay();else toast("詳細設定から重ねて表示する権限を許可してください"); });
+        button("生活サポートと日記",this::supportSettings);
         button("詳細設定",this::advanced);
         heading("過ごし方");
         choice("反応","talkStyle",new String[]{"表現豊か","控えめ"},new String[]{"lively","calm"});
@@ -463,6 +481,34 @@ public final class MainActivity extends Activity {
                     d.dismiss();
                 }).setNegativeButton("取消", null).show());
     }
+    /** Life-support level is stored as an int so LifeSupport can read it without parsing labels. */
+    private void supportSettings(){
+        section("生活サポートと日記",3);
+        button("設定に戻る",this::settings);
+        label("利用状況へのアクセスを許可すると、アプリごとの利用時間を端末内だけで集計し、夜更かしや長時間の利用に声をかけます。"
+                + "アプリ名と時間は送信も長期保存もしません（日ごとの分類別の合計のみ保存）。「今日は不要」と話すとその日は控えます。");
+        levelChoice();
+        slider("就寝の目安（時。24 は午前0時、26 は午前2時）", "bedHour", 21, 28, 24);
+        button(UsageReader.granted(this) ? "利用状況へのアクセス · 許可済み" : "利用状況へのアクセスを許可",
+                () -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
+        toggle("共同体験の日記を書く（記録された出来事・感想・予想のみ）", "diary");
+        button("日記を読む・検索・訂正・削除", () -> diaryPage(""));
+
+    }
+
+    private void levelChoice() {
+        String[] labels = {"オフ", "控えめ（1日3回まで・軽い提案のみ）", "標準（1日5回まで）", "しっかり（1日7回まで・少し厳しい注意あり）"};
+        TextView current = Ui.text(this, "生活サポート · " + labels[Math.max(0, Math.min(3, store.number("lifeSupport", 0)))], 14, Ui.MUTED);
+        root.addView(current);
+        button("変更", () -> new AlertDialog.Builder(this).setTitle("生活サポート")
+                .setSingleChoiceItems(labels, Math.max(0, Math.min(3, store.number("lifeSupport", 0))), (d, which) -> {
+                    store.prefs.edit().putInt("lifeSupport", which).apply();
+                    current.setText("生活サポート · " + labels[which]);
+                    if (which > 0 && !UsageReader.granted(this)) toast("利用状況へのアクセスを許可すると働きます");
+                    d.dismiss();
+                }).setNegativeButton("取消", null).show());
+    }
+
     private static int indexOf(String[] entries, String value) {
         return Math.max(0, java.util.Arrays.asList(entries).indexOf(value));
     }
@@ -819,7 +865,7 @@ public final class MainActivity extends Activity {
     private void diagnostics() {
         base("デバッグ情報", true);
         button("設定に戻る", this::settings);
-        Mood mood = MuseOverlay.active == null ? new Mood(this) : MuseOverlay.active.moodState();
+        Mood mood = LifeHost.mood(this);
         TextView moodValues = Ui.text(this, mood.summary(), 14, Ui.TEXT);
         root.addView(moodValues);
         try(var pack=getAssets().open("engawa/manifest-light.json")){
@@ -913,6 +959,54 @@ public final class MainActivity extends Activity {
                 .setNegativeButton("取消", null).show();
     }
 
+    private Diary.Book diaryBook() {
+        MuseOverlay overlay = MuseOverlay.active;
+        return overlay != null && overlay.diaryBook() != null ? overlay.diaryBook() : new Diary.Book(store.narrative());
+    }
+
+    /** Diary list with search; each entry can be corrected (kept over regeneration) or deleted. */
+    private void diaryPage(String query) {
+        page = "diary";
+        base("共同体験の日記", true);
+        button("思い出に戻る", this::journal);
+        label("日記は記録された出来事・感想・予想・利用時間の合計だけから書きます。訂正した日記は自動で書き直しません。"
+                + "作品や記憶を削除すると、その記録から書いた文も日記から消えます。");
+        button("今日の日記を書く（ここまでの記録から）", () -> {
+            if (CompanionData.writeToday(this) == null) toast("今日はまだ日記にできる記録がありません");
+            diaryPage("");
+        });
+        EditText search = Ui.input(this, "日記を検索", query);
+        root.addView(search);
+        button("検索", () -> diaryPage(search.getText().toString().strip()));
+        Diary.Book book = diaryBook();
+        List<Diary.Entry> entries = query.isEmpty() ? book.days(60) : book.search(query, 30);
+        if (entries.isEmpty()) label(query.isEmpty() ? "日記はまだありません" : "見つかりませんでした");
+        for (Diary.Entry e : entries) {
+            String tag = e.edited() ? "（訂正済み）" : "model".equals(e.by()) ? "（AI が言い回しを整えた版）" : "";
+            button(e.date() + tag + "\n" + e.preview(90), () -> diaryEntry(book, e));
+        }
+        if (query.isEmpty() && !entries.isEmpty()) button("日記をすべて削除", () -> new AlertDialog.Builder(this).setTitle("日記をすべて削除")
+                .setMessage("書いた日記をすべて削除します。物語記憶や記憶は残ります。").setNegativeButton("取消", null)
+                .setPositiveButton("削除", (d, w) -> { book.clear(); diaryPage(""); }).show());
+    }
+
+    private void diaryEntry(Diary.Book book, Diary.Entry e) {
+        EditText input = Ui.input(this, "日記", e.body());
+        input.setMaxLines(14);
+        StringBuilder sources = new StringBuilder();
+        for (Diary.Item it : e.items()) sources.append("・").append(it.kind()).append(" ").append(it.ref()).append('\n');
+        var view = new android.widget.LinearLayout(this);
+        view.setOrientation(android.widget.LinearLayout.VERTICAL);
+        view.addView(input);
+        if (sources.length() > 0) view.addView(Ui.text(this, "元の記録\n" + sources, 12, Ui.MUTED));
+        new AlertDialog.Builder(this).setTitle(e.date()).setView(view).setNegativeButton("閉じる", null)
+                .setPositiveButton("訂正を保存", (d, w) -> {
+                    if (!book.edit(e.date(), input.getText().toString())) toast("1～4000文字で入力してください");
+                    diaryPage("");
+                })
+                .setNeutralButton("この日を削除", (d, w) -> { book.delete(e.date()); diaryPage(""); }).show();
+    }
+
     private NarrativeMemory narrativeMemory() {
         MuseOverlay overlay = MuseOverlay.active;
         if (overlay != null && overlay.narrative() != null) return overlay.narrative();
@@ -941,6 +1035,30 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void predictions(NarrativeMemory memory,StoryGraph g){
+        base(g.title+" の予想",true);
+        button("作品に戻る",()->narrativeWork(memory,g));
+        var entries=CompanionData.predictions(this,g.title,400);
+        if(entries.isEmpty())label("この作品の予想はまだありません。");
+        var ids=new java.util.HashSet<Long>();
+        for(var p:entries)ids.add(p.id());
+        for(var p:entries){
+            if(ids.contains(p.revisedBy()))continue;
+            button(p.statusLabel()+"　"+p.expect(),()->{
+                base("予想の経緯",true);
+                button("一覧に戻る",()->predictions(memory,g));
+                for(var step:CompanionData.predictionHistory(this,p.id())){
+                    heading(step.statusLabel()+"　"+step.position());
+                    label(android.text.format.DateFormat.format("yyyy/M/d HH:mm",step.made())+"　確信度 "+step.confidence()+"%");
+                    label(step.expect());
+                    if(!step.basis().isBlank())label("根拠　"+step.basis());
+                    if(!step.evidence().isBlank())label("照合　"+step.evidence());
+                    if(step.settled()>0)label("判定日時　"+android.text.format.DateFormat.format("yyyy/M/d HH:mm",step.settled()));
+                }
+            });
+        }
+    }
+
     private void narrativeWork(NarrativeMemory memory, StoryGraph g) {
         base(g.title, true);
         button("物語記憶に戻る", this::narrativeWorks);
@@ -948,11 +1066,12 @@ public final class MainActivity extends Activity {
                 .setMessage("人物・関係・出来事・印象・感想、この作品から得た好みの推測、作品名の付いた共同体験の記憶を削除します。")
                 .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
                     memory.deleteWork(g.key);
-                    int removed = store.deleteWorkEntries(g.title);
+                    int removed = store.deleteWorkEntries(g.title, g.key).size();
                     if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
                     toast("削除しました（共同体験の記憶 " + removed + " 件を含む）");
                     narrativeWorks();
                 }).show());
+        button("予想・答え合わせ",()->predictions(memory,g));
         heading("人物と Engawa の印象");
         for (StoryGraph.Entity e : g.entities()) {
             if (e.disabled) continue;
@@ -973,7 +1092,7 @@ public final class MainActivity extends Activity {
         heading("感想（利用者と Engawa を区別）");
         for (StoryGraph.Event e : g.events()) if ("opinion".equals(e.kind))
             button(("user".equals(e.holder) ? "あなた: " : "Engawa: ") + e.text + "\n" + StoryGraph.describe(e.pos), () -> {
-                memory.forgetEvent(g.key, e.id); narrativeWork(memory, g);
+                memory.forgetEvent(g.key, e.id); new Diary.Book(store.narrative()).forgetEvent(g.key, e.text); narrativeWork(memory, g);
             });
         heading("話ごとの要約（元の出来事の件数）");
         for (StoryGraph.Digest d : g.digests()) if (d.level == 2) label("第" + StoryGraph.episode(d.from) + "話（" + d.sources.size() + " 件）: " + d.text);
@@ -1005,7 +1124,7 @@ public final class MainActivity extends Activity {
                 .setMessage("会話、記憶、ログ、API キー、設定、インポートしたキャラクター素材を削除します。書き出した JSON や取り込み元の ZIP は保存先に残ります。")
                 .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
                     stopAll();
-                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); localLife=null; localMood=null; home(); }
+                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); LifeHost.reset(); home(); }
                     catch (Exception error) { toast("データの削除に失敗しました"); }
                 }).show();
     }

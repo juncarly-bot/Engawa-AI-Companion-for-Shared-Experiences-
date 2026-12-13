@@ -4,7 +4,6 @@ import android.content.Context;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
-import java.time.LocalTime;
 
 /** Separate scene, actor, bubble and input layers. All coordinates are local to the usable viewport. */
 final class Veranda extends FrameLayout {
@@ -14,8 +13,8 @@ final class Veranda extends FrameLayout {
     private final LinearLayout dock;
     private final Composer editor;
     private final ChatPanel chat;
-    private final LifeEngine life;
-    private final Mood mood;
+
+
     private final PowerManager power;
     private WebpMascot art;
     private boolean resumed,thinking;
@@ -25,10 +24,9 @@ final class Veranda extends FrameLayout {
     private final BodyMotion motion=new BodyMotion();
     private final Runnable hide=()->hideBubble();
 
-    Veranda(Context c, ChatPanel panel,LinearLayout controls,LifeEngine routine,Mood state){
+    Veranda(Context c, ChatPanel panel,LinearLayout controls){
         super(c);
         chat=panel;dock=controls;store=Store.get(c);power=c.getSystemService(PowerManager.class);
-        life=routine;mood=state;
         sky=new VerandaScene(c,store.flag("verandaRain"));
         addView(sky,new LayoutParams(-1,-1));
         actor=Ui.text(c,"☕",68,Ui.TEXT);
@@ -112,7 +110,7 @@ final class Veranda extends FrameLayout {
         });
     }
     private void react(String event){
-        var current=MuseOverlay.active==null?mood:MuseOverlay.active.moodState();
+        var current=LifeHost.mood(getContext());
         current.event(event);
         var cue=motion.choose(event,SystemClock.elapsedRealtime(),false,store.number("gestureRate",75),
                 store.number("gestureAmplitude",75),store.number("expressionStrength",60),current.activation(),.8f);
@@ -124,10 +122,11 @@ final class Veranda extends FrameLayout {
                 label.setText(MuseOverlay.active==null?"一緒に過ごす":"常駐を停止");
     }
     void running(boolean value){
+        if(resumed==value)return;
         MuseOverlay.homeVisible(value);
         resumed=value;sky.running(value);actor.removeCallbacks(tick);
         if(value){refreshControls();actor.post(tick);}
-        else life.pause(SystemClock.elapsedRealtime());
+        else CompanionData.pauseHome(getContext());
     }
     @Override protected void onDetachedFromWindow(){running(false);removeCallbacks(hide);super.onDetachedFromWindow();}
     @Override public void onVisibilityAggregated(boolean visible){
@@ -138,17 +137,13 @@ final class Veranda extends FrameLayout {
         @Override public void run(){
             if(!resumed||!isShown()||!power.isInteractive())return;
             long now=SystemClock.elapsedRealtime();
-            var service=MuseOverlay.active;
             refreshControls();
-            var current=service==null?mood:service.moodState();
-            String face=thinking?"think":current.expression();
-            var engine=service==null?life:service.routine();
-            if(service==null)life.tick(now,new LifeEngine.Context(LocalTime.now().getHour(),current.energy(),
-                    current.curiosity(),current.calmness(),current.sleepiness(),"自動",!store.flag("disableTea"),
-                    !store.flag("disableReading"),!store.flag("disableSleep"),store.number("lifeFrequency",45)));
+            var state=CompanionData.tickHome(getContext());
+            String face=thinking?"think":state.expression();
+            actor.setRotationY(state.angle());
             if(now>blinkAt+160)blinkAt=now+3000+(long)(Math.random()*3000);
             boolean blink=now>=blinkAt&&!store.flag("disableBlink");
-            if(art!=null)art.update(face,thinking?"idle":engine.stage(),engine.elapsedInAction(),false,false,"",
+            if(art!=null)art.update(face,thinking?"idle":state.stage(),state.elapsed(),false,false,"",
                     blink,!store.flag("disableBreathing"),power.isPowerSaveMode(),store.number("gestureAmplitude",75)/75f);
             else if(!shown.equals(face)){
                 shown=face;
