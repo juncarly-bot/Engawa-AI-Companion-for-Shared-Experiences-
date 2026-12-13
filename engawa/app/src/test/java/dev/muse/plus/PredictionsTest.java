@@ -118,6 +118,35 @@ public class PredictionsTest {
                 new Predictions.Guess("アキラ", "アキラが町を出る", "アキラが青い鍵を隠した", -1), false, "アキラ 青い鍵", "", T0 + 3 * MIN));
     }
 
+    @Test public void aChangeOfMindKeepsTheOldPredictionAsMadeAndLinksTheHistory() {
+        var store = new NarrativeScenarioTest.MapStore();
+        var m = watching(store, 0);
+        var first = predicted(m, 60);
+        m.bind(NarrativeMemory.ref("霧の町 第1話"), "player", "動画", at(6), T0 + 6 * MIN);
+        var second = m.predict("player", new Predictions.Guess("アキラ", "アキラが井戸の鍵を海に捨てる", "アキラが青い鍵を井戸に隠した", 70),
+                false, "アキラ 青い鍵 井戸", "", T0 + 6 * MIN);
+        assertNotNull(second);
+        assertEquals("same subject, overlapping expectation: a revision", Predictions.Status.REVISED, first.status);
+        assertEquals(second.id, first.revisedBy);
+        assertEquals(first.id, second.revises);
+        assertEquals("the old record is not rewritten", EXPECT, first.expect);
+        assertEquals(60, first.confidence);
+        assertEquals(T0 + 3 * MIN, first.made);
+        var explicit = m.predict("player", new Predictions.Guess("アキラ", "アキラが町を出る", "アキラが青い鍵を隠した", 50, second.id),
+                false, "アキラ 青い鍵", "", T0 + 7 * MIN);
+        assertEquals("the model named the one it reconsiders", Predictions.Status.REVISED, second.status);
+        var chain = m.predictions().history(explicit.id);
+        assertEquals(List.of(first.id, second.id, explicit.id), chain.stream().map(p -> p.id).toList());
+        see(m, 12, "アキラが井戸から青い鍵を取り出した", Map.of());
+        assertEquals("a revised prediction is not judged", Predictions.Status.REVISED, first.status);
+        assertFalse(m.predictionPrompt("player").contains("答え合わせ済み:\n予想#" + first.id));
+        m.save();
+        var again = new NarrativeMemory(store);
+        assertEquals(second.id, again.predictions().find(first.id).revisedBy);
+        assertEquals(Predictions.Status.REVISED, again.predictions().find(first.id).status);
+        assertEquals(1, Predictions.guess("{\"predict\":{\"about\":\"アキラ\",\"expect\":\"x\",\"basis\":\"y\",\"confidence\":50,\"revises\":1}}").revises());
+    }
+
     @Test public void openStoryPredictionsExpireAsUndecidableWithoutFeelings() {
         var m = watching(new NarrativeScenarioTest.MapStore(), 0);
         var p = predicted(m, 60);

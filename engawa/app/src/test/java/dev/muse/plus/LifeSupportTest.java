@@ -128,6 +128,54 @@ public class LifeSupportTest {
         assertTrue(back.toString(), back.stream().anyMatch(n -> n.kind().equals("praise_comply")));
     }
 
+    @Test public void aReplyAskingForTenMoreMinutesIsRespectedOnceThenRemembered() {
+        var s = new LifeSupport(TOKYO);
+        s.userSaid("あと少しで終わる", at(10, 23, 0));
+        var first = use(s, "com.google.android.youtube", LifeSupport.Category.VIDEO, at(10, 23, 50), at(10, 24, 3), NORMAL);
+        assertEquals("ordinary talk before any caution changes nothing", "late_night", first.get(0).kind());
+        long caution = at(10, 24, 3);
+        s.userSaid("あと10分だけ", caution + MIN);
+        var during = use(s, "com.google.android.youtube", LifeSupport.Category.VIDEO, caution + MIN, caution + 10 * MIN, NORMAL);
+        assertTrue("no caution during the promised time: " + during, during.stream().noneMatch(n -> !n.praise()));
+        var after = use(s, "com.google.android.youtube", LifeSupport.Category.VIDEO, caution + 10 * MIN, caution + 20 * MIN, NORMAL);
+        assertFalse(after.isEmpty());
+        assertEquals("grace_over", after.get(0).detail());
+        assertTrue(new PersonaLines(CharacterProfile.ITAKO).nudge(after.get(0), 0).text().startsWith("お約束の時間"));
+    }
+
+    @Test public void habitsMakeALaterNightNoticeableAndAnEarlierOneIsNoticedToo() {
+        var s = new LifeSupport(TOKYO);
+        for (int d = 1; d <= 5; d++) s.use("com.google.android.youtube", LifeSupport.Category.VIDEO, at(d, 23, 0), at(d, 24, 0));
+        assertEquals(Integer.valueOf(24 * 60), s.usualLateMinute("2026-12-06"));
+        var late = use(s, "com.google.android.youtube", LifeSupport.Category.VIDEO, at(6, 24, 40), at(6, 25, 0), NORMAL);
+        assertTrue(late.toString(), late.stream().anyMatch(n -> n.kind().equals("late_night") && "later_than_usual".equals(n.detail())));
+        var b = new LifeSupport(TOKYO);
+        for (int d = 1; d <= 5; d++) b.use("v", LifeSupport.Category.VIDEO, at(d, 24, 0), at(d, 25, 0));
+        b.use("v", LifeSupport.Category.VIDEO, at(6, 21, 0), at(6, 22, 0));
+        assertTrue(b.earlierThanUsual("2026-12-06"));
+        var back = LifeSupport.fromJson(b.toJson(), TOKYO);
+        assertTrue("habit survives a restart", back.earlierThanUsual("2026-12-06"));
+    }
+
+    @Test public void appsThatCannotBeToldApartStayUnknownAndAreNeverCalledLeisure() {
+        assertEquals(LifeSupport.Category.UNKNOWN, LifeSupport.categorize("com.android.chrome", -1));
+        assertEquals(LifeSupport.Category.UNKNOWN, LifeSupport.categorize("org.mozilla.firefox", -1));
+        assertNull(LifeSupport.fromActivity("自動"));
+        var s = new LifeSupport(TOKYO);
+        use(s, "com.anki.android", LifeSupport.Category.STUDY, at(10, 15, 0), at(10, 15, 40), NORMAL);
+        var got = use(s, "com.android.chrome", LifeSupport.Category.UNKNOWN, at(10, 15, 41), at(10, 17, 30), NORMAL);
+        assertTrue("an unknown app is not a derail or long viewing: " + got,
+                got.stream().noneMatch(n -> n.kind().equals("derail") || n.kind().startsWith("long_")));
+    }
+
+    @Test public void expressionsFollowTheDecisionNotThePersona() {
+        assertEquals("relief", PersonaLines.emotion(new LifeSupport.Nudge("praise_comply", 1, LifeSupport.Category.STUDY, 0, "")));
+        assertEquals("win", PersonaLines.emotion(new LifeSupport.Nudge("praise_goal", 1, LifeSupport.Category.STUDY, 60, "60分")));
+        assertEquals("worry", PersonaLines.emotion(new LifeSupport.Nudge("late_night", 1, LifeSupport.Category.VIDEO, 5, "")));
+        assertEquals("disappointed", PersonaLines.emotion(new LifeSupport.Nudge("derail", 2, LifeSupport.Category.SOCIAL, 30, "")));
+        assertEquals("focus", PersonaLines.emotion(new LifeSupport.Nudge("late_night", 3, LifeSupport.Category.VIDEO, 90, "")));
+    }
+
     @Test public void busyPostponesAndOffDoesNothing() {
         var s = new LifeSupport(TOKYO);
         s.use("com.google.android.youtube", LifeSupport.Category.VIDEO, at(10, 23, 50), at(10, 24, 20));
