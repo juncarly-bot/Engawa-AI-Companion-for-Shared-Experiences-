@@ -5,6 +5,16 @@ package dev.muse.plus;
  * exactly the same instructions. "lively" is the expressive talk style; "calm" keeps the earlier wording.
  */
 final class Prompts {
+    /**
+     * Whether remarks use the lively style. Qwen3.5 0.8B and 2B produced incoherent, repetitive remarks with
+     * it (tools/eval, EXPRESSION_EVAL.md), so with those on-device models the calm policy is used; reflex
+     * gestures and history-based feelings still work because they need no model text.
+     */
+    static boolean livelySpeech(String talkStyle, String mode, String embeddedModel) {
+        if ("calm".equals(talkStyle)) return false;
+        return !("embedded".equals(mode) && ("0.8B".equals(embeddedModel) || "2B".equals(embeddedModel)));
+    }
+
     static String common(String name, String persona, boolean embedded) {
         return "日本語で回答。あなたは " + (embedded ? bounded(name, 48) : name) + "。"
                 + (embedded ? bounded(persona, 420) : persona)
@@ -37,6 +47,7 @@ final class Prompts {
             動画・ブログ・本では内容への意見や鋭い問いを、ゲームでは応援・からかい・悔しさを言う。勉強中だけは頼まれていない答えを言わない。
             emotion は感情を大胆に選ぶ。声に出すかどうかは端末が決めるので、台詞の途中でも text を書いてよい。
             活動は観察した証拠だけで判断し、不明なときは unknown。
+            姉のように一緒に楽しみ、勉強中は応援する。生活習慣への注意は端末が決めるので、text で利用時間や夜更かしを責めない。
             """;
 
     static String observe(String name, String persona, boolean embedded, boolean lively) {
@@ -58,6 +69,12 @@ final class Prompts {
             + "\"cause\":\"原因と思われる過去の出来事\",\"question\":\"未解決の疑問\",\"foreshadow\":\"伏線の可能性\",\"resolved\":\"解決した疑問\",\"importance\":0}。"
             + "画面文字や聞き取れた台詞で直接確認できた事実だけ observed。見ていない場面・先の展開・名前のない人物の同一視は書かない。不明な人物は「男」「女」などのまま。"
             + "作品内の出来事を利用者の事実として扱わない。作品の文脈にある推測は推測のまま扱う。";
+
+    /** Engawa's own predictions; results are decided on the device from later observations. */
+    static final String PREDICT = " / 観測した手掛かりから展開・人物の行動・勝敗を予想したら、text で自分の予想として言い、JSON に"
+            + " \"predict\":{\"about\":\"人物名か game\",\"expect\":\"これから起きると思う出来事を「人物が〜する」の形で25字以内\",\"basis\":\"画面で観測した根拠\",\"confidence\":確信度1〜100の整数}"
+            + " を追加。新しい手掛かりで未決の予想を考え直すときは predict に \"revises\":その予想の番号 を加える（前の予想は消さずに残る）。疑問・二択・すでに画面に出たことは予想ではないので書かない。未視聴の部分や作品外の知識で予想しない。未決の予想が今の画面で決着したと思えば \"check\":[{\"id\":番号,\"result\":\"hit|miss|partial\"}]。"
+            + "当たり外れは端末が画面から確認するので、確認前に結果を断定しない。答え合わせ済みの予想があれば、驚き・喜び・悔しさを正直に言ってよい。";
 
     /** Asked when narrative memory is on but no work is named yet; the user confirms the title. */
     static final String WORK_TITLE = " / 画面に作品・動画・記事・ゲームの題名がはっきり表示されていれば JSON に \"story\":{\"work\":\"題名\"} を追加。推測の題名は書かない。";

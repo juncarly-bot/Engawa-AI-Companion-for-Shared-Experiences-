@@ -311,7 +311,8 @@ final class Ai {
         String persona = CharacterProfile.configured(store).prompt();
         String common = Prompts.common(name, persona, embedded);
         return common + switch (task) {
-            case "observe" -> ("calm".equals(store.text("talkStyle", "lively")) ? Prompts.CALM : Prompts.LIVELY) + Prompts.SCHEMA;
+            case "observe" -> (Prompts.livelySpeech(store.text("talkStyle", "lively"), store.text("mode", "mock"),
+                    store.text("embeddedModel", ModelCatalog.DEFAULT)) ? Prompts.LIVELY : Prompts.CALM) + Prompts.SCHEMA;
             case "tools" -> """
                 user_input の明示的な操作だけを JSON にする。曖昧な場合は {"steps":[]}。
                 形式 {"steps":[{"tool":"volume","arg":"down"}]}。最大4件。

@@ -48,6 +48,8 @@ public class OverlayTest {
             MuseOverlay overlay = MuseOverlay.active;
             instrumentation.runOnMainSync(()->{
                 try{
+                    assertSame(LifeHost.life(activity),overlay.routine());
+                    assertSame(LifeHost.mood(activity),overlay.moodState());
                     MuseOverlay.homeVisible(false);
                     var badge=(TextView)field(overlay,"badge");
                     assertTrue(badge.performClick());

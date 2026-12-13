@@ -45,16 +45,26 @@ public final class ActivityTest {
             assertTrue("mock response did not render", visible[0]);
             instrumentation.runOnMainSync(() -> {
                 var root = activity.getWindow().getDecorView();
+                var engine=LifeHost.life(activity);
+                var mood=LifeHost.mood(activity);
                 click(root, "思い出");
+                assertNotNull(find(root,"今日の様子"));
+                click(root,"日記を書く・検索する");
+                click(root,"思い出に戻る");
                 assertNotNull(find(root,"日記"));
                 click(root,"人物");
                 assertNotNull(find(root,"好きなもの"));
                 click(root, "設定");
+                click(root,"生活サポートと日記");
+                assertNotNull(find(root,"就寝の目安"));
+                click(root,"設定に戻る");
                 if (!android.provider.Settings.canDrawOverlays(activity)) {
                     click(root, "常駐を開始");
                     assertNull(MuseOverlay.active);
                 }
                 click(root,"縁側");
+                assertSame(engine,LifeHost.life(activity));
+                assertSame(mood,LifeHost.mood(activity));
                 assertNotNull(actor(root));
                 assertNull(find(root,"Engawa"));
             });

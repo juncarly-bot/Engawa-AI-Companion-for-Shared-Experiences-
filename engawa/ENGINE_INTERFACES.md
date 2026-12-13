@@ -66,6 +66,31 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 
 ## Issue #5 · 縁側 UI と Kiro の境界
 
-feature/daily-life で定義済みの Diary.Book.days(limit)、edit(date, body)、delete(date) に DiaryPort を合わせた。日記の日付・本文・執筆元だけを Day へ投影し、MainActivity.diarySource に渡す。未接続の間は EMPTY を利用して日記は空欄にし、Store の共同体験と NarrativeMemory は実データを表示する。テストでは同じインターフェースに仮データを注入できる。予想・答え合わせ、日記生成、利用時間集計、人格や生活の新しい判断は Kiro 側の責務。UI は CharacterProfile.configured と既存の LifeEngine、Mood を参照する。Kiro 側との最終結合・合意はレビュー待ち。
+DiaryPort は CompanionData の日記一覧・訂正・削除へ接続。思い出には直近3日分を表示し、検索から過去の日記を開ける。生活状況は画面を開く時のみ取得。作品詳細から予想と履歴を読む。生活時計は常駐中はサービス、それ以外は縁側で進める。LifeHost が生活と気分を共有する。
 
 Composer はキーボード入力のみを担当。ChatPanel.quick は画面参照を既定で使わず、送信先・記憶・保存の規則は通常の ChatPanel と同じ。長押しメニューから会話履歴・画面参照へ進む。通常オーバーレイは非フォーカス、入力時だけ別の小さい保護ウィンドウを使う。
+## 予想・日記・生活サポート（feature/daily-life）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 観察応答の predict / check（未信頼）→ 検証済みの予想、端末が決めた結果と感情 | Predictions.guess / checks、NarrativeMemory.predict / apply(…, checks) / observeApp / round / takeSettled |
+| 予想の一覧（UI 用） | NarrativeMemory.predictions().all()（Prediction の status・expect・basis・confidence・pos・made・evidence）、summary() |
+| UsageStatsManager の前面アプリ区間と画面の点灯 → 分類別の利用時間 | UsageReader.read → LifeSupport.use / screen |
+| 利用時間・時刻・設定・本人の発言 → 声かけ 1 件（種類・段階・分類・分数） | LifeSupport.check、userSaid、round。Nudge は文を持たない |
+| 声かけ・予想の結果・日記の材料 → 人格の言葉と表情 | PersonaLines.nudge / prediction / diary*（判断と口調を分離） |
+| 日記の取得・検索・訂正・削除（UI 用） | Diary.Book.days(limit) / get(date) / search(q, limit) / edit(date, body) / delete(date) / index(limit)。Entry は date・body・items（kind・ref・line）・edited・by |
+| 元の記録の削除 → 日記の文の削除 | Diary.Book.forgetSource / forgetSources / forgetEvent（Store.delete、Store.deleteWorkEntries(title, key) から自動） |
+| 一日の利用状況（UI 用） | LifeSupport.minutes(day) / rounds(day) / goal(day) / goalReached(day) / summary(now)。常駐中は MuseOverlay.active.wellbeing() |
+
+Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せず、時刻を引数で受け取ります。保存は既存の narrative 表（"predictions"、"diary:YYYY-MM-DD"）と設定（"wellbeing"）で、DB スキーマは変更していません。日記の任意の書き直しだけが MuseOverlay.polishDiary から Ai.run を1日1回まで呼びます。
+
+## 共同生活と UI への接続（feature/shared-life）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 縁側・常駐 → 同じ生活と気分 | LifeHost.life / mood / posture（1プロセスに1つ）、save、tickHome、pauseHome |
+| 共同鑑賞・会話・画面の変化 → 体の向きと角度 | ViewingPosture.tick(now, Input(coViewing, talking, screenSide))、attend、facing、angle |
+| 中断中の行動 → 小物・進み・再開する動作 | LifeEngine.prop / progress / interrupted |
+| UI（Astra）への読み出しと操作 | CompanionData（生活・日記・予想と考え直しの履歴・一日の利用状況）。詳細は ASTRA_INTERFACE.md |
+| 予想の考え直し | Predictions.Guess.revises、Prediction.revises / revisedBy、Status.REVISED、Predictions.history |
+| 声かけへの返答・生活の傾向 | LifeSupport.userSaid（「あと10分」）、usualLateMinute、earlierThanUsual、snooze |

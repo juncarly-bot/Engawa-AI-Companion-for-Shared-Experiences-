@@ -43,6 +43,7 @@ final class Appraisal {
     static final Pattern KIND = Pattern.compile("助け|救|守|かば|庇|抱きしめ|許");
     static final Pattern BAD = Pattern.compile("死|倒れ|負傷|傷つ|負け|敗北|失っ|泣|捕ま|奪われ|追放|危機|ピンチ|追われ|病");
     static final Pattern GOOD = Pattern.compile("勝利|勝っ|助か|再会|成功|救われ|笑顔|和解|優勝|合格|生還|仲直り");
+    static final Pattern RECONCILE = Pattern.compile("和解|仲直り|許し|謝っ|謝り");
     static final Pattern DANGER = Pattern.compile("危機|ピンチ|捕ま|追われ|病|迷子|包囲");
 
     /** Read-only view of Engawa's impressions before this event. */
@@ -75,6 +76,7 @@ final class Appraisal {
             }
         }
         boolean bad = BAD.matcher(text).find(), good = GOOD.matcher(text).find();
+        boolean reconciled = RECONCILE.matcher(text).find();
         for (long id : people) {
             var e = g.find(id);
             if (e == null || e.provisional) continue;
@@ -87,8 +89,11 @@ final class Appraisal {
             }
             if (bad && anger + wary > .4) best = stronger(best, new Feeling("win", "痛快", clamp(.2 + .5 * (anger + wary)), id, e.label(),
                     "あの" + e.label() + "に報いがあった"));
-            if (good && care > .15) best = stronger(best, new Feeling("win", "喜び", clamp(.3 + .7 * care), id, e.label(), e.label() + "が報われた"));
-            if (good && anger + wary > .4) best = stronger(best, new Feeling("angry", "悔しさ", clamp(.2 + .5 * (anger + wary)), id, e.label(), e.label() + "がまた得をした"));
+            if (good && !reconciled && care > .15) best = stronger(best, new Feeling("win", "喜び", clamp(.3 + .7 * care), id, e.label(), e.label() + "が報われた"));
+            if (reconciled && (anger + before.get(id, DISAPPOINT) > .2 || care > .15))
+                best = stronger(best, new Feeling("relief", "安堵", clamp(.35 + .4 * care + .3 * (anger + before.get(id, DISAPPOINT))), id, e.label(),
+                        e.label() + "とのわだかまりが解けた"));
+            if (good && !reconciled && anger + wary > .4) best = stronger(best, new Feeling("angry", "悔しさ", clamp(.2 + .5 * (anger + wary)), id, e.label(), e.label() + "がまた得をした"));
         }
         for (StoryGraph.Outcome o : outcomes) {
             if (o.previous() == null || o.fact() == null) continue;
@@ -100,7 +105,8 @@ final class Appraisal {
             best = stronger(best, new Feeling("surprise", "驚き", clamp(.4 + .35 * held + .25 * belief), o.fact().subject, who,
                     who + "の" + o.fact().relation + "が「" + o.previous().value + "」ではなく「" + o.fact().value + "」だった"));
         }
-        if (resolvedQuestion) best = stronger(best, new Feeling("relief", "納得", .55, 0, "", "疑問が解けた: " + resolved));
+        // Kept below the 0.45 memo threshold: models often mark questions as resolved (tools/eval).
+        if (resolvedQuestion) best = stronger(best, new Feeling("relief", "納得", .4, 0, "", "疑問が解けた: " + resolved));
         return best;
     }
 

@@ -130,7 +130,7 @@ final class ChatPanel {
         if (message.isEmpty()) return;
         if (message.length() > 4000) { status.setText("メッセージは4000文字までです"); return; }
         stop();
-        if(MuseOverlay.active!=null)MuseOverlay.active.userSpeaking();
+        if(MuseOverlay.active!=null){MuseOverlay.active.userSpeaking();MuseOverlay.active.userText(message);}
         int attempt = generation;
         if (!screen.isChecked()) { request(message, null, attempt); return; }
         ScreenAccess access = ScreenAccess.active;
@@ -153,7 +153,7 @@ final class ChatPanel {
     private void request(String message, ScreenAccess.Frame frame, int attempt) {
         String previous = session.isEmpty() ? ContextData.recent(store) : String.join("\n", session);
         String query = frame == null ? message : frame.app() + " " + message + " " + frame.text();
-        String related = ContextData.memories(store, query);
+        String related = ContextData.memories(store, query) + ContextData.diary(store, message);
         boolean remember = save.isChecked();
         setInput("");
         addLine("あなた", message);

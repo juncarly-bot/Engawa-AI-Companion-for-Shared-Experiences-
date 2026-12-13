@@ -161,8 +161,8 @@ final class CharacterPack {
             for (String part : order) {
                 if (part.equals("face")) parts.add(base);
                 if (part.equals("eyes") && !eyeFile.isEmpty()) continue;
-                if (part.equals("book") && !Set.of("open_book","read","page","ponder","bookmark").contains(stage)) continue;
-                if (part.equals("cup") && !Set.of("hold","aroma","lift","sip","satisfied","lower").contains(stage)) continue;
+                if (part.equals("book") && !Set.of("open_book","read","page","ponder","bookmark","watch_book").contains(stage)) continue;
+                if (part.equals("cup") && !Set.of("hold","aroma","lift","sip","satisfied","lower","watch_cup").contains(stage)) continue;
                 Drawable item = drawable(context, directory, layers.optString(part));
                 if (item != null) parts.add(new MovingLayer(item, part, stage, name, strength, elapsed));
             }
