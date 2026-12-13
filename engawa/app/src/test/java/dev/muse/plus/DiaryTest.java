@@ -112,7 +112,8 @@ public class DiaryTest {
         w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を井戸に戻す", "アキラが青い鍵を取り出した", 50), false, "アキラ 青い鍵", "", t);
         w.memory.predict("player", new Predictions.Guess("アキラ", "アキラが鍵を海に捨てる", "アキラが青い鍵を取り出した", 70), false, "アキラ 青い鍵", "", t + MIN);
         String b = write(w, List.of()).body();
-        assertTrue(b, b.contains("最初は「アキラが鍵を井戸に戻す」と思っていましたけれど、考え直して「アキラが鍵を海に捨てる」"));
+        assertTrue(b, b.contains("最初は「アキラが鍵を井戸に戻す」と思っていましたが、考え直して今は「アキラが鍵を海に捨てる」と予想していますの。"));
+        assertFalse("one けれど per sentence", b.contains("思っていましたけれど、考え直して「"));
     }
 
     @Test public void editSearchRecallAndDelete() {

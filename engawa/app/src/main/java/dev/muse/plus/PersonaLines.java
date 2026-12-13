@@ -121,7 +121,10 @@ final class PersonaLines {
 
     /** {@code before}: the prediction this one revised, kept in the history. */
     String diaryPrediction(Predictions.Prediction p, Predictions.Prediction before) {
-        String changed = before == null ? "" : itako ? "最初は「" + before.expect + "」と思っていましたけれど、考え直して" : "最初は「" + before.expect + "」と思ったが、考え直して";
+        if (before != null && p.status == Predictions.Status.OPEN)
+            return itako ? "最初は「" + before.expect + "」と思っていましたが、考え直して今は「" + p.expect + "」と予想していますの。答えはまだですわ。"
+                    : "最初は「" + before.expect + "」と思ったが、考え直して今は「" + p.expect + "」と予想している。";
+        String changed = before == null ? "" : itako ? "最初は「" + before.expect + "」と思っていましたが、考え直して" : "最初は「" + before.expect + "」と思ったが、考え直して";
         return changed + switch (p.status) {
             case HIT -> itako ? "「" + p.expect + "」という予想が当たって、思わず得意になりましたわ。" : "予想「" + p.expect + "」が当たった。";
             case MISS -> itako ? "「" + p.expect + "」と予想したのに外れてしまいましたの。" : "予想「" + p.expect + "」は外れた。";
