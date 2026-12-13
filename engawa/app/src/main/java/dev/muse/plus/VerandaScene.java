@@ -106,7 +106,8 @@ final class VerandaScene extends View {
         for(int i=0;i<24;i++)oval(c,Color.argb((int)(30*light),255,229,150),(i*77)%w+4*sin(t+i),deck+9+i%7*9,19,4);
         rect(c,0xff432b2b,0,0,w,h*.065f);
         rect(c,0xff996043,0,h*.065f,w,6);
-        for(float x:new float[]{0,w-21}){
+        for(int side=0;side<2;side++){
+            float x=side*(w-21);
             rect(c,0xff553332,x,0,21,deck+10);rect(c,0xff9f6849,x+3,0,3,deck+10);
         }
         // Suspended paper lantern and a cup on the veranda.

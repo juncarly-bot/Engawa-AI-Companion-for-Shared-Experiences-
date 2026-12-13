@@ -72,7 +72,10 @@ public final class ScreenAccess extends AccessibilityService {
         PowerManager power = getSystemService(PowerManager.class);
         if (!power.isInteractive() || getSystemService(KeyguardManager.class).isKeyguardLocked()) return null;
         Store store = Store.get(this);
-        for (AccessibilityWindowInfo window : getWindows()) {
+        var windows = getWindows();
+        // A display capture can include the IME and its private suggestions.
+        for (var window : windows) if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null;
+        for (AccessibilityWindowInfo window : windows) {
             if (window.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
             AccessibilityNodeInfo root = window.getRoot();
             if (root == null || root.getPackageName() == null) continue;

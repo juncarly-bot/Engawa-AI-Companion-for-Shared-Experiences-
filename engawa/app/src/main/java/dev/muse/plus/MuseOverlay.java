@@ -526,7 +526,7 @@ public final class MuseOverlay extends Service {
         editor=null;
         quickDraft=current.field.getText().toString();
         current.dismiss();
-        if(current.isAttachedToWindow())wm.removeView(current);
+        try { wm.removeView(current); } catch (IllegalArgumentException alreadyRemoved) { /* Window detached. */ }
         if(surface!=null && surface.isAttachedToWindow()){
             params.y=originalY;
             boundPosition();

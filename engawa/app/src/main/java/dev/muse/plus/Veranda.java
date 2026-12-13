@@ -78,6 +78,7 @@ final class Veranda extends FrameLayout {
         dialog.setOnDismissListener(d->{
             if(chat.view.getParent() instanceof ViewGroup parent)parent.removeView(chat.view);
         });
+        dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         dialog.show();
     }
     void showHistory(){history();}
@@ -105,7 +106,7 @@ final class Veranda extends FrameLayout {
         thinking=true;say("考え中…");
         chat.quick(text,(answer,ok)->{
             thinking=false;
-            if(!ok)editor.field.setText(text);
+            if(!ok && editor.field.length()==0)editor.field.setText(text);
             if(!editing())say(answer);
             if(ok)react(ChatPanel.reaction(answer));
         });
