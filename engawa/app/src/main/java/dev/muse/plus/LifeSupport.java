@@ -54,6 +54,8 @@ final class LifeSupport {
             + "|(注意|声かけ)(は|を)?(いらない|不要|しないで|やめて)");
     private static final Pattern HOLIDAY = Pattern.compile("明日(は)?(休み|休日|祝日|学校(は)?ない|仕事(は)?ない)|夏休み|冬休み|春休み");
     private static final Pattern EXAM = Pattern.compile("試験|テスト|締め?切り|〆切|レポート|課題|受験");
+    // A reply to a caution that asks for a little more time ("あと10分", "これだけ"): respected once.
+    private static final Pattern GRACE = Pattern.compile("あと\\s*([0-9０-９]{1,2})\\s*分|あと(少し|ちょっと)|もう少し|これ(だけ|で最後)|区切り(の|が)?(いい|つい)|キリ(の|が)?いい");
     private static final Pattern GOAL = Pattern.compile("([0-9０-９]{1,3})\\s*(時間|分)(は)?(勉強|読書|集中)");
     private static final Pattern STUDY_PKG = Pattern.compile("(?i)study|learn|edu|anki|duolingo|quizlet|dictionary|jisho|classroom|khan|mikan|monoxer|eigo|english|math|homework|notebook|onenote|notion|obsidian|pdf");
     private static final Pattern READ_PKG = Pattern.compile("(?i)kindle|book|reader|manga|comic|novel|kobo|bookwalker|piccoma|jumpplus|aozora|kakuyomu|narou");
@@ -72,6 +74,10 @@ final class LifeSupport {
     private Category goalCategory = Category.STUDY;
     private long screenOffAt = Long.MIN_VALUE, screenOnAt = Long.MIN_VALUE, lastStudyAt = Long.MIN_VALUE, lastCautionAt = Long.MIN_VALUE;
     private String lastCautionKind = "";
+    private long graceUntil = Long.MIN_VALUE;
+    private boolean graceOver;
+    /** Latest minute of use per night (4–28 h clock, only after 20:00): the user's own habit. */
+    private final java.util.TreeMap<String, Integer> lateMinute = new java.util.TreeMap<>();
     private int losses;
     private final ZoneId zone;
 
@@ -118,6 +124,9 @@ final class LifeSupport {
         } else recent.addLast(new Use(app, category, start, end));
         while (!recent.isEmpty() && end - recent.peekFirst().end > 6 * 3600000L) recent.removeFirst();
         if (category.effort()) lastStudyAt = Math.max(lastStudyAt, end);
+        int m = nightMinute(end);
+        if (m >= 20 * 60) lateMinute.merge(day(end), m, Math::max);
+        while (lateMinute.size() > 15) lateMinute.pollFirstEntry();
         // Daily totals by local day starting at 4 am, split at the boundary.
         long t = start;
         while (t < end) {
@@ -140,6 +149,14 @@ final class LifeSupport {
         if (SNOOZE.matcher(text).find()) snoozeDay = d;
         if (HOLIDAY.matcher(text).find()) holidayDay = d;
         if (EXAM.matcher(text).find()) examDay = d;
+        Matcher grace = GRACE.matcher(text);
+        // Only as an answer to a recent caution; "あと少しで終わる" in ordinary talk does not pause anything.
+        if (grace.find() && lastCautionAt != Long.MIN_VALUE && at - lastCautionAt < 20 * 60000L) {
+            int minutes = grace.group(1) == null ? 15
+                    : Integer.parseInt(java.text.Normalizer.normalize(grace.group(1), java.text.Normalizer.Form.NFKC));
+            graceUntil = at + Math.max(5, Math.min(60, minutes)) * 60000L;
+            graceOver = false;
+        }
         Matcher g = GOAL.matcher(text);
         if (g.find()) {
             int n = Integer.parseInt(java.text.Normalizer.normalize(g.group(1), java.text.Normalizer.Form.NFKC));
@@ -169,6 +186,8 @@ final class LifeSupport {
         Nudge praise = praise(now, today, current, inUse);
         if (praise != null) return praise;
         if (!inUse || snoozeDay.equals(today)) return null;
+        if (graceUntil != Long.MIN_VALUE && now < graceUntil) return null;
+        if (graceUntil != Long.MIN_VALUE && !graceOver) { graceOver = true; lastNudge.clear(); lastCautionAt = Long.MIN_VALUE; }
         if (nudgesToday.getOrDefault(today, 0) >= settings.dailyCap()) return null;
         List<Nudge> due = new ArrayList<>();
         long session = sessionMinutes(current, now);
@@ -176,8 +195,10 @@ final class LifeSupport {
         int bed = settings.bedHour() * 60 + (holidayDay.equals(today) ? 60 : 0);
         int minuteOfNight = nightMinute(now);
         boolean exam = examDay.equals(today);
+        Integer usual = usualLateMinute(today);
         if (minuteOfNight >= bed && minuteOfNight < bed + 6 * 60 && minuteOfNight < 30 * 60)
-            due.add(new Nudge("late_night", 1, current.category, minuteOfNight - bed, exam && current.category.effort() ? "exam" : ""));
+            due.add(new Nudge("late_night", 1, current.category, minuteOfNight - bed,
+                    exam && current.category.effort() ? "exam" : usual != null && minuteOfNight > usual + 30 ? "later_than_usual" : ""));
         if (current.category == Category.VIDEO && session >= 90) due.add(new Nudge("long_video", 1, current.category, session, ""));
         if (current.category == Category.GAME && losses >= 3 && session >= 60) due.add(new Nudge("losing_streak", 1, current.category, session, losses + "連敗"));
         else if (current.category == Category.GAME && session >= 90) due.add(new Nudge("long_game", 1, current.category, session, ""));
@@ -194,14 +215,35 @@ final class LifeSupport {
             int r = repeats.getOrDefault(key, 0);
             int severity = Math.min(settings.maxSeverity(), 1 + r);
             if ("exam".equals(n.detail)) severity = 1; // studying late before an exam: support, do not scold
+            String detail = n.detail;
+            if (graceOver && graceUntil != Long.MIN_VALUE) {
+                if (now - graceUntil < 30 * 60000L && detail.isEmpty()) detail = "grace_over";
+                graceUntil = Long.MIN_VALUE;
+            }
             repeats.put(key, r + 1);
             lastNudge.put(n.kind, now);
             lastCautionAt = now;
             lastCautionKind = n.kind;
             nudgesToday.merge(today, 1, Integer::sum);
-            return new Nudge(n.kind, severity, n.category, n.minutes, n.detail);
+            return new Nudge(n.kind, severity, n.category, n.minutes, detail);
         }
         return null;
+    }
+
+    /** Median latest-use minute of up to 7 earlier nights with use after 20:00; null with fewer than 3. */
+    Integer usualLateMinute(String today) {
+        List<Integer> v = new ArrayList<>();
+        List<String> keys = new ArrayList<>(lateMinute.keySet());
+        for (int i = keys.size() - 1; i >= 0 && v.size() < 7; i--) if (keys.get(i).compareTo(today) < 0) v.add(lateMinute.get(keys.get(i)));
+        if (v.size() < 3) return null;
+        v.sort(null);
+        return v.get(v.size() / 2);
+    }
+
+    /** The night ended at least 30 minutes earlier than usual (for the diary and praise the next day). */
+    boolean earlierThanUsual(String day) {
+        Integer usual = usualLateMinute(day), last = lateMinute.get(day);
+        return usual != null && last != null && last <= usual - 30;
     }
 
     private Nudge praise(long now, String today, Use current, boolean inUse) {
@@ -291,6 +333,9 @@ final class LifeSupport {
     int goal(String day) { return goalDay.equals(day) ? goalMinutes : 0; }
     boolean goalReached(String day) { return goalDoneDay.equals(day); }
     boolean snoozed(String day) { return snoozeDay.equals(day); }
+    int nudges(String day) { return nudgesToday.getOrDefault(day, 0); }
+    /** The same effect as saying "今日はもう注意しないで" (a UI button). */
+    void snooze(long at) { snoozeDay = day(at); }
 
     String summary(long now) {
         String d = day(now);
@@ -302,7 +347,7 @@ final class LifeSupport {
     void clear() {
         recent.clear(); days.clear(); lastNudge.clear(); repeats.clear(); nudgesToday.clear(); roundsWon.clear(); roundsLost.clear();
         snoozeDay = holidayDay = examDay = goalDay = goalDoneDay = praisedStudyAt = "";
-        goalMinutes = 0; losses = 0; lastCautionKind = "";
+        goalMinutes = 0; losses = 0; lastCautionKind = ""; lateMinute.clear(); graceUntil = Long.MIN_VALUE; graceOver = false;
         lastStudyAt = lastCautionAt = screenOffAt = screenOnAt = Long.MIN_VALUE;
     }
 
@@ -314,7 +359,7 @@ final class LifeSupport {
                 try { d.put(k, x); } catch (org.json.JSONException ignored) { } });
             JSONObject o = new JSONObject().put("v", 1).put("days", d).put("snooze", snoozeDay).put("holiday", holidayDay).put("exam", examDay)
                     .put("goalDay", goalDay).put("goal", goalMinutes).put("goalCat", goalCategory.name()).put("goalDone", goalDoneDay)
-                    .put("won", new JSONObject(roundsWon)).put("lost", new JSONObject(roundsLost)).put("today", new JSONObject(nudgesToday));
+                    .put("won", new JSONObject(roundsWon)).put("lost", new JSONObject(roundsLost)).put("today", new JSONObject(nudgesToday)).put("late", new JSONObject(lateMinute));
             return o.toString();
         } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
     }
@@ -335,9 +380,10 @@ final class LifeSupport {
             s.snoozeDay = o.optString("snooze"); s.holidayDay = o.optString("holiday"); s.examDay = o.optString("exam");
             s.goalDay = o.optString("goalDay"); s.goalMinutes = o.optInt("goal"); s.goalDoneDay = o.optString("goalDone");
             try { s.goalCategory = Category.valueOf(o.optString("goalCat", "STUDY")); } catch (IllegalArgumentException ignored) { }
-            for (String[] pair : new String[][]{{"won", ""}, {"lost", ""}, {"today", ""}}) {
+            for (String[] pair : new String[][]{{"won", ""}, {"lost", ""}, {"today", ""}, {"late", ""}}) {
                 JSONObject x = o.optJSONObject(pair[0]);
-                Map<String, Integer> target = pair[0].equals("won") ? s.roundsWon : pair[0].equals("lost") ? s.roundsLost : s.nudgesToday;
+                Map<String, Integer> target = pair[0].equals("won") ? s.roundsWon : pair[0].equals("lost") ? s.roundsLost
+                        : pair[0].equals("late") ? s.lateMinute : s.nudgesToday;
                 if (x != null) for (var it = x.keys(); it.hasNext(); ) { String k = it.next(); target.put(k, x.getInt(k)); }
             }
         } catch (Exception broken) { return new LifeSupport(zone); }

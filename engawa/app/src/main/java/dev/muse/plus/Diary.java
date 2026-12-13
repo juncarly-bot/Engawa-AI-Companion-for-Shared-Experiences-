@@ -44,7 +44,27 @@ final class Diary {
 
     /** Items of one local day [from, to). Only records that already exist are read. */
     static List<Item> collect(NarrativeMemory memory, LifeSupport life, String day, long from, long to, List<JSONObject> approved) {
+        return collect(memory, life, day, from, to, approved, List.of());
+    }
+
+    /**
+     * {@code chats}: saved chat rows (kept only when the user turned on conversation saving). The diary
+     * counts the user's messages of the day and quotes the first one; Engawa's answers are not quoted.
+     */
+    static List<Item> collect(NarrativeMemory memory, LifeSupport life, String day, long from, long to, List<JSONObject> approved,
+                              List<JSONObject> chats) {
         List<Item> items = new ArrayList<>();
+        JSONObject firstTalk = null;
+        int talks = 0;
+        if (chats != null) for (JSONObject row : chats) {
+            long at = row.optLong("updated");
+            if (at < from || at >= to || !"user".equals(row.optString("source")) || row.optLong("disabled") != 0) continue;
+            talks++;
+            if (firstTalk == null || at < firstTalk.optLong("updated")) firstTalk = row;
+        }
+        if (firstTalk != null)
+            items.add(new Item("talk", talks + "|" + clip(firstTalk.optString("body").replaceAll("\\s+", " ").strip(), 30),
+                    "entry:" + firstTalk.optLong("id"), firstTalk.optLong("updated")));
         if (memory != null) {
             for (StoryGraph g : memory.works()) {
                 List<StoryGraph.Event> today = new ArrayList<>();
@@ -66,7 +86,7 @@ final class Diary {
             // Settled predictions, and only the most confident one still open, so the diary is not a list of guesses.
             Predictions.Prediction open = null;
             for (Predictions.Prediction p : memory.predictions().madeOrSettledBetween(from, to)) {
-                if (p.status == Predictions.Status.UNDECIDABLE) continue;
+                if (p.status == Predictions.Status.UNDECIDABLE || p.status == Predictions.Status.REVISED) continue;
                 if (p.status == Predictions.Status.OPEN) { if (open == null || p.confidence > open.confidence) open = p; continue; }
                 items.add(predictionItem(p));
             }
@@ -112,14 +132,20 @@ final class Diary {
                 case "memory" -> voice.diaryMemory(clip(it.text(), 40));
                 case "feeling" -> voice.diaryFeeling(clip(it.text(), 50));
                 case "user" -> voice.diaryUser(clip(it.text(), 40));
+                case "talk" -> {
+                    String[] p = it.text().split("\\|", 2);
+                    yield voice.diaryTalk(parse(p[0]), p.length > 1 ? p[1] : "");
+                }
                 case "prediction" -> {
                     Predictions.Prediction p = memory == null ? null : memory.predictions().find(parse(it.text().split("\\|")[0]));
-                    yield p == null ? "" : voice.diaryPrediction(p);
+                    Predictions.Prediction before = p == null || p.revises <= 0 ? null : memory.predictions().find(p.revises);
+                    yield p == null ? "" : voice.diaryPrediction(p, before);
                 }
                 case "life" -> {
                     if (life == null) yield "";
                     tired = life.minutes(it.text()).values().stream().mapToLong(Long::longValue).sum() > 8 * 60;
-                    yield voice.diaryLife(life.minutes(it.text()), life.rounds(it.text()), life.goal(it.text()), life.goalReached(it.text()));
+                    yield voice.diaryLife(life.minutes(it.text()), life.rounds(it.text()), life.goal(it.text()), life.goalReached(it.text()),
+                            life.earlierThanUsual(it.text()));
                 }
                 default -> "";
             };
@@ -131,6 +157,20 @@ final class Diary {
         }
         String body = b.append('\n').append(voice.diaryClosing(tired)).toString().strip();
         return new Entry(date, body, written, false, now, "device");
+    }
+
+    /**
+     * Builds and saves the diary of {@code date} from records in [from, to); a user-corrected entry is kept.
+     * Shared by the overlay and CompanionData (the UI), so both write the same text.
+     */
+    static Entry write(Book book, Store store, NarrativeMemory memory, LifeSupport life, String date, long from, long to, long now) {
+        Entry old = book.get(date);
+        if (old != null && old.edited()) return old;
+        var items = collect(memory, life, date, from, to, store.rows("memory", 500), store.rows("chat", 300));
+        if (items.isEmpty()) return null;
+        var entry = compose(date, items, new PersonaLines(CharacterProfile.configured(store)), memory, life, now);
+        book.save(entry);
+        return entry;
     }
 
     /** Instruction for an optional rewrite. The facts are the device text itself. */

@@ -15,14 +15,16 @@ import org.json.JSONObject;
  * prediction stays open and expires as "判定不能". A recorded prediction is never rewritten.
  */
 final class Predictions {
-    enum Status { OPEN, HIT, MISS, PARTIAL, UNDECIDABLE;
+    /** REVISED: Engawa changed its mind before any result; the old record is kept as it was made. */
+    enum Status { OPEN, HIT, MISS, PARTIAL, UNDECIDABLE, REVISED;
         String label() {
-            return switch (this) { case OPEN -> "未決"; case HIT -> "的中"; case MISS -> "外れ"; case PARTIAL -> "部分的に的中"; default -> "判定不能"; };
+            return switch (this) { case OPEN -> "未決"; case HIT -> "的中"; case MISS -> "外れ"; case PARTIAL -> "部分的に的中";
+                case REVISED -> "考え直し"; default -> "判定不能"; };
         }
     }
 
     static final class Prediction {
-        long id, made, pos = -1, resolvedWall, resolvedPos = -1;
+        long id, made, pos = -1, resolvedWall, resolvedPos = -1, revises, revisedBy;
         String scope = "", title = "", subject = "", expect = "", basis = "", kind = "event", evidence = "", said = "";
         int confidence;
         Status status = Status.OPEN;
@@ -30,12 +32,16 @@ final class Predictions {
         String describe() {
             return "予想#" + id + "「" + expect + "」（確信度" + confidence + "、根拠: " + basis
                     + (pos >= 0 ? "、" + StoryGraph.describe(pos) : "") + "）" + (status == Status.OPEN ? "" : " → " + status.label()
-                    + (evidence.isEmpty() ? "" : "（" + evidence + "）"));
+                    + (evidence.isEmpty() ? "" : "（" + evidence + "）"))
+                    + (revisedBy > 0 ? " → 予想#" + revisedBy + "へ" : "") + (revises > 0 ? "（予想#" + revises + "を考え直した）" : "");
         }
     }
 
     /** The optional "predict" and "check" fields of an observation answer, validated as untrusted data. */
-    record Guess(String subject, String expect, String basis, int confidence) {}
+    /** revises: id of an earlier open prediction the model says it reconsiders (0 = none). */
+    record Guess(String subject, String expect, String basis, int confidence, long revises) {
+        Guess(String subject, String expect, String basis, int confidence) { this(subject, expect, basis, confidence, 0); }
+    }
 
     static Guess guess(String raw) {
         try {
@@ -48,7 +54,8 @@ final class Predictions {
             int confidence = c instanceof Integer n ? n : c instanceof Number d && d.doubleValue() > 0 && d.doubleValue() < 1 ? (int) Math.round(d.doubleValue() * 100) : -1;
             String expect = g.optString("expect"), basis = g.optString("basis");
             if (!(g.opt("expect") instanceof String) || !(g.opt("basis") instanceof String) || expect.length() > 60 || basis.length() > 80) return null;
-            return new Guess(g.opt("about") instanceof String a ? a : "", expect, basis, confidence);
+            long revises = g.opt("revises") instanceof Integer r && r > 0 ? r : 0;
+            return new Guess(g.opt("about") instanceof String a ? a : "", expect, basis, confidence, revises);
         } catch (Exception invalid) { return null; }
     }
 
@@ -94,16 +101,27 @@ final class Predictions {
      */
     Prediction propose(String scope, String title, String subject, String expect, String basis, int confidence,
                        boolean game, long pos, long wall, String evidence, String said) {
+        return propose(scope, title, subject, expect, basis, confidence, game, pos, wall, evidence, said, 0);
+    }
+
+    /**
+     * {@code revises} names an open prediction being reconsidered. Without it, an open prediction about the
+     * same named subject whose expectation shares words with the new one is taken as the one revised. The
+     * revised record keeps its text, basis and time; it only gains status REVISED and a link to the new one.
+     */
+    Prediction propose(String scope, String title, String subject, String expect, String basis, int confidence,
+                       boolean game, long pos, long wall, String evidence, String said, long revises) {
         String e = clean(expect, 40), b = clean(basis, 60), s = clean(subject, 20);
         // confidence 0 is the prompt's placeholder copied as is (Qwen3.5 4B in tools/eval): no stated belief.
         if (scope == null || scope.isEmpty() || e.isEmpty() || b.isEmpty() || confidence < 1 || confidence > 100) return null;
         if (rejectReason(s, e, b, evidence) != null) return null;
         int open = 0;
-        Prediction weakest = null;
+        Prediction weakest = null, revised = null;
         for (Prediction p : items) {
             if (!p.scope.equals(scope) || p.disabled || p.status != Status.OPEN) continue;
-            open++;
             if (Rules.duplicate(p.expect, e)) return null;
+            if (p.id == revises || revises == 0 && revised == null && sameQuestion(p, s, e)) { revised = p; continue; }
+            open++;
             if (weakest == null || p.confidence < weakest.confidence) weakest = p;
         }
         // At the limit a more confident guess replaces the weakest open one (judged undecidable, no feeling);
@@ -115,10 +133,29 @@ final class Predictions {
         Prediction p = new Prediction();
         p.id = nextId++; p.scope = scope; p.title = title == null ? "" : title; p.subject = s; p.expect = e; p.basis = b;
         p.confidence = confidence; p.pos = pos; p.made = wall; p.said = clean(said, 120);
+        if (revised != null) {
+            revised.status = Status.REVISED; revised.revisedBy = p.id; revised.resolvedWall = wall; revised.resolvedPos = pos;
+            p.revises = revised.id;
+        }
         if (game) p.kind = LOSE.matcher(e).find() ? "loss" : WIN.matcher(e).find() ? "win" : "event";
         items.add(p);
         while (items.size() > CAPACITY) items.remove(0);
         return p;
+    }
+
+    /** Same named subject and overlapping expectation (without the name): a change of mind, not a new guess. */
+    private static boolean sameQuestion(Prediction p, String subject, String expect) {
+        if (subject.isEmpty() || "game".equalsIgnoreCase(subject) || !p.subject.equals(subject)) return false;
+        return Rules.relevance(p.expect.replace(subject, ""), expect.replace(subject, "")) >= 2;
+    }
+
+    /** Oldest first: the predictions that led to {@code id} through revisions, then {@code id}. */
+    List<Prediction> history(long id) {
+        List<Prediction> chain = new ArrayList<>();
+        Prediction p = find(id);
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        while (p != null && seen.add(p.id)) { chain.add(0, p); p = p.revises > 0 ? find(p.revises) : null; }
+        return chain;
     }
 
     /**
@@ -227,7 +264,7 @@ final class Predictions {
         for (Prediction p : items) {
             if (p.disabled || !p.scope.equals(scope) || p.pos >= 0 && p.pos > cap) continue;
             if (p.status == Status.OPEN && open.length() < 300) open.append("\n").append(p.describe());
-            if (p.status != Status.OPEN && p.status != Status.UNDECIDABLE && (p.resolvedPos < 0 || p.resolvedPos <= cap) && done.length() < 200)
+            if (p.status != Status.OPEN && p.status != Status.UNDECIDABLE && p.status != Status.REVISED && (p.resolvedPos < 0 || p.resolvedPos <= cap) && done.length() < 200)
                 done.append("\n").append(p.describe());
         }
         return (open.length() == 0 ? "" : "Engawa の未決の予想（当たり外れは端末が画面から判定する。結果を決めつけない）:" + open)
@@ -248,7 +285,7 @@ final class Predictions {
     String summary() {
         int[] n = new int[Status.values().length];
         for (Prediction p : items) n[p.status.ordinal()]++;
-        return String.format(Locale.ROOT, "予想 %d件（未決%d・的中%d・外れ%d・部分%d・判定不能%d）", items.size(), n[0], n[1], n[2], n[3], n[4]);
+        return String.format(Locale.ROOT, "予想 %d件（未決%d・的中%d・外れ%d・部分%d・判定不能%d・考え直し%d）", items.size(), n[0], n[1], n[2], n[3], n[4], n[5]);
     }
 
     private static String clean(String s, int limit) {
@@ -263,7 +300,7 @@ final class Predictions {
             for (Prediction p : items) a.put(new JSONObject().put("id", p.id).put("sc", p.scope).put("ti", p.title).put("su", p.subject)
                     .put("ex", p.expect).put("ba", p.basis).put("k", p.kind).put("c", p.confidence).put("st", p.status.name())
                     .put("m", p.made).put("p", p.pos).put("rw", p.resolvedWall).put("rp", p.resolvedPos).put("ev", p.evidence)
-                    .put("sa", p.said).put("d", p.disabled));
+                    .put("sa", p.said).put("d", p.disabled).put("rv", p.revises).put("rb", p.revisedBy));
             return new JSONObject().put("v", 1).put("next", nextId).put("items", a).toString();
         } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
     }
@@ -282,7 +319,7 @@ final class Predictions {
                 p.expect = x.optString("ex"); p.basis = x.optString("ba"); p.kind = x.optString("k", "event"); p.confidence = x.optInt("c");
                 p.status = Status.valueOf(x.optString("st", "OPEN")); p.made = x.optLong("m"); p.pos = x.optLong("p", -1);
                 p.resolvedWall = x.optLong("rw"); p.resolvedPos = x.optLong("rp", -1); p.evidence = x.optString("ev"); p.said = x.optString("sa");
-                p.disabled = x.optBoolean("d");
+                p.disabled = x.optBoolean("d"); p.revises = x.optLong("rv"); p.revisedBy = x.optLong("rb");
                 out.items.add(p);
             }
         } catch (Exception broken) { return new Predictions(); }
