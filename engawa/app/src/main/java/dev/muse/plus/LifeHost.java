@@ -34,6 +34,9 @@ final class LifeHost {
 
     static ViewingPosture posture() { return posture; }
 
+    /** After "アプリ内データをすべて削除": forget the in-memory life and mood so nothing is saved back. */
+    static synchronized void reset() { life = null; mood = null; }
+
     static synchronized void save(Context context) {
         if (life != null) Store.get(context).prefs.edit().putString("lifeState", life.snapshot(System.currentTimeMillis())).apply();
         if (mood != null) mood.save();

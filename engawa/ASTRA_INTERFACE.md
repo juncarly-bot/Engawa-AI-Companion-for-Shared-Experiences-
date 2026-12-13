@@ -64,6 +64,27 @@
 
 段階（`lifeSupport` 0〜3）と就寝の目安（`bedHour` 21〜28）は従来の設定キーのまま。
 
+## PR #7（feature/engawa-veranda）との結合
+
+PR #7 の DiaryPort と Veranda はこの接続とそのまま組み合わせられる。結合時に必要なのは次の2点だけ。
+
+1. MainActivity の縁側は、`localLife = new LifeEngine(...)` と `localMood = new Mood(this)` の代わりに `LifeHost.life(this)` と `LifeHost.mood(this)` を Veranda に渡す。常駐と同じ生活・気分になり、保存済みの `lifeState` からも復元される（今の localLife は復元されず、常駐と別の生活になる）。データ全削除では `localLife=null` の代わりに `LifeHost.reset()`。
+2. `MainActivity.diarySource` には次の DiaryPort を渡す（Diary.Book と同じ削除の連鎖・訂正の保持が効く）。
+
+```java
+DiaryPort port = new DiaryPort() {
+    public List<Day> days(int limit) {
+        var out = new java.util.ArrayList<Day>();
+        for (var d : CompanionData.diaryDays(MainActivity.this, limit)) out.add(new Day(d.date(), d.body(), d.writtenBy()));
+        return out;
+    }
+    public boolean edit(String date, String text) { return CompanionData.editDiary(MainActivity.this, date, text); }
+    public void delete(String date) { CompanionData.deleteDiary(MainActivity.this, date); }
+};
+```
+
+`MuseOverlay.routine()`（PR #7）と `LifeHost.life()` は同じ engine を返すので、どちらを使ってもよい。
+
 ## Astra に確認したいこと
 
 1. 縁側の描画周期で `tickHome` を呼ぶ形でよいか（コールバック登録の方がよければ用意する）。
