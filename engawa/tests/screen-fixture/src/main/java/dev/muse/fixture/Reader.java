@@ -31,12 +31,12 @@ public class Reader extends Activity {
             return;
         }
         if(getIntent().getBooleanExtra("controls",false)){
-            var column=new android.widget.LinearLayout(this);
+            android.widget.LinearLayout column=new android.widget.LinearLayout(this);
             column.setOrientation(android.widget.LinearLayout.VERTICAL);
-            var lesson=new TextView(this);
+            TextView lesson=new TextView(this);
             lesson.setText("ガウスの法則と電場の関係を勉強しよう。電気力線と閉曲面の問題です。");
             column.addView(lesson);
-            var next=new android.widget.Button(this);
+            android.widget.Button next=new android.widget.Button(this);
             next.setText("次のページ");
             next.setOnClickListener(v->next.setText("前のページ"));
             column.addView(next);

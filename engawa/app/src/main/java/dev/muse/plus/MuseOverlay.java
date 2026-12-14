@@ -137,6 +137,7 @@ public final class MuseOverlay extends Service {
     private int windowRetries;
     private long lastScreenSample;
     private long lastEvaluation;
+    private String lastEvaluatedPackage="";
     private long lastContentDecision;
     private long lastVisualCapture;
     private long lastSpoken;
@@ -1258,9 +1259,9 @@ public final class MuseOverlay extends Service {
     private final Runnable recover = new Runnable() {
         public void run(){
             if(destroyed)return;
-            if(eligible() && !PhoneTools.running() && observationJob==null && !main.hasCallbacks(observe)){
+            if(eligible() && !PhoneTools.running() && observationJob==null){
                 String app=ScreenAccess.active.foregroundApp();
-                if(!app.isEmpty())schedule(app);
+                if(!app.isEmpty() && (!main.hasCallbacks(observe) || !app.equals(packageHint)))schedule(app);
             }
             main.postDelayed(this,conserveObservationPower()?30000:10000);
         }
@@ -1304,10 +1305,11 @@ public final class MuseOverlay extends Service {
         }
         // System overlays and notifications emit their own events. Recheck the actual window before using a frame.
         if (!pkg.equals(packageHint)) {
+            if(!ScreenAccess.active.stillOn(pkg))return;
             resetScene();
             cancelObservation();
             packageHint = pkg;
-            lastEvaluation=0; // Rate and spend limits still apply across apps.
+            if(!pkg.equals(lastEvaluatedPackage))lastEvaluation=0;
             var launcher=getPackageManager().resolveActivity(
                     new android.content.Intent(android.content.Intent.ACTION_MAIN)
                             .addCategory(android.content.Intent.CATEGORY_HOME),
@@ -1419,7 +1421,7 @@ public final class MuseOverlay extends Service {
                 return;
             }
 
-            if (evaluateNow) { lastEvaluation=now; evaluate(frame, attempt); }
+            if (evaluateNow) { lastEvaluation=now; lastEvaluatedPackage=frame.app(); evaluate(frame, attempt); }
             else {
                 rememberFrame(frame);
                 state("観察待機中");
@@ -1690,14 +1692,14 @@ public final class MuseOverlay extends Service {
         callBudget.started(SystemClock.uptimeMillis(), preferences + screenInput + contextInput);
         awareness.consulted(SystemClock.uptimeMillis());
         int inputTokens = CallBudget.estimateTokens(preferences + screenInput + contextInput);
-        observationJob = Ai.run(store, new Ai.Request("observe", preferences, screenInput, contextInput, frame.image()),
-                ignored -> {}, raw -> {
+        java.util.function.BiConsumer<String,Long> decide = (raw, evidenceAt) -> {
+                    if(attempt!=generation)return;
                     observationJob = null;
                     long answeredAt = SystemClock.uptimeMillis();
                     callBudget.finished(answeredAt, raw);
                     int tokens = inputTokens + CallBudget.estimateTokens(raw);
                     long latency = SystemClock.elapsedRealtime() - capturedAt;
-                    if (attempt != generation || !eligible() || SystemClock.elapsedRealtime() - capturedAt > 20000
+                    if (attempt != generation || !eligible() || evidenceAt<0 || answeredAt-evidenceAt>=12000
                             || !ScreenAccess.active.stillOn(frame.app())) {
                         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), eventList(situation),
                                 situationLine(situation), mood.label(), gate.describe(), "応答を破棄", "NONE（状況が変化・古い応答）",
@@ -1737,7 +1739,7 @@ public final class MuseOverlay extends Service {
                         String proposalAct = rejected.isEmpty() ? act : "react";
                         String proposalText = rejected.isEmpty() ? text : "";
                         var verdict = CompanionPolicy.decide(current, new CompanionPolicy.Proposal(proposalAct, score, proposalText,
-                                        decision.emotion(), decision.memoryCandidate(), answeredAt - frame.capturedAt(),
+                                        decision.emotion(), decision.memoryCandidate(), answeredAt - evidenceAt,
                                         speechReady(nowElapsed), lastSilentReaction == 0 ? -1 : nowElapsed - lastSilentReaction,
                                         lastSilentEmotion, java.util.List.copyOf(recentSuggestions), voiceReady(nowElapsed)),
                                 new CompanionPolicy.Settings(store.number("frequency", 45), store.number("feedbackBias", 0),
@@ -1879,6 +1881,22 @@ public final class MuseOverlay extends Service {
                                 refs, tokens, latency, error.getClass().getSimpleName(), 1));
                         state("判定形式が不正です");
                     }
+                };
+        observationJob = Ai.run(store, new Ai.Request("observe", preferences, screenInput, contextInput, frame.image()),
+                ignored -> {}, raw -> {
+                    if(attempt!=generation)return;
+                    long age=SystemClock.uptimeMillis()-frame.capturedAt();
+                    if(age<12000 || age>60000 || !eligible() || !ScreenAccess.active.stillOn(frame.app())){
+                        decide.accept(raw,age<12000 ? frame.capturedAt() : -1L);
+                        return;
+                    }
+                    // Slow inference can still be relevant on an unchanged page. Recheck locally;
+                    // do not reset audio freshness or run a second model call.
+                    ScreenAccess.active.capture(false, refreshed -> {
+                        boolean same=Rules.samePage(frame.app(),frame.text(),frame.hash(),
+                                refreshed.app(),refreshed.text(),refreshed.hash());
+                        decide.accept(raw,same ? refreshed.capturedAt() : -1L);
+                    },failure->decide.accept(raw,-1L));
                 }, error -> {
                     observationJob = null;
                     long failedAt = SystemClock.uptimeMillis();

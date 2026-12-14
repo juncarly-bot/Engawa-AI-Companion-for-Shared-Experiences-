@@ -169,6 +169,11 @@ final class Rules {
         return anchor <= bottom / 2 ? Math.min(bottom, anchor + distance) : Math.max(0, anchor - distance);
     }
 
+    static boolean samePage(String app,String text,long hash,String nextApp,String next,long nextHash){
+        return app.equals(nextApp) && text.strip().length()>=12 && Long.bitCount(hash^nextHash)<5
+                && text.replaceAll("\\s+"," ").strip().equals(next.replaceAll("\\s+"," ").strip());
+    }
+
     static int sceneTextHash(String text) {
         // Scores and timers can signal an event; whitespace changes alone should not.
         return text.replaceAll("\\s+", " ").strip().hashCode();

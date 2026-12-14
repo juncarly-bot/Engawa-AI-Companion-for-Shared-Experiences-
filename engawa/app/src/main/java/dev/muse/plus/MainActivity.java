@@ -117,6 +117,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         foreground = true;
         if(starting) modelUi.postDelayed(this::advanceStart, 400);
+        if(awaitingOverlay)modelUi.post(this::readyWhenBound);
         if (veranda != null) veranda.running(true);
         if ("models".equals(page)) updateModelUi();
     }
@@ -244,16 +245,46 @@ public final class MainActivity extends Activity {
 
     private boolean starting;
     private int waiting;
+    private boolean awaitingOverlay;
+    private int bindingRetries;
+    String setupHint(){
+        if(!store.flag("observe"))return "画面の観察はオフです";
+        if(ScreenAccess.active==null)return "ユーザー補助で Engawa をオンにしてください";
+        if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "観察するアプリを選んでください";
+        String mode=store.text("mode","mock");
+        if("mock".equals(mode))return "お試し中 · 実際の感想にはAIを選んでください";
+        if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
+            return "端末内AIモデルを取得してください";
+        if("cloud".equals(mode)){
+            if(store.flag("offline"))return "オフライン中です。端末内AIを選べます";
+            if(!store.flag("shareContext"))return "画面の感想には端末内AIか送信許可が必要です";
+            if(store.text("encryptedKey","").isBlank() || !store.text("keyEndpoint","").equals(Keys.endpointBinding(store)))
+                return "この接続先のAPIキーを登録してください";
+        }
+        return "";
+    }
+    private void readyWhenBound(){
+        if(!awaitingOverlay || !foreground)return;
+        if(MuseOverlay.active==null || ScreenAccess.active==null && store.flag("observe")){
+            if(++bindingRetries<15){modelUi.postDelayed(this::readyWhenBound,200);return;}
+        }
+        awaitingOverlay=false;
+        if(MuseOverlay.active==null){toast("常駐できません。重ねて表示する権限を確認してください");return;}
+        if(veranda!=null)veranda.refreshControls(); else if("settings".equals(page))settings();
+        String hint=setupHint();
+        toast(hint.isEmpty()?"一緒に見るアプリを開いてください":hint+"（設定）");
+        if(store.flag("observe") && ScreenAccess.active!=null && store.flag("audioContext"))startPlayback();
+    }
     private void startOverlay() {
-        if (starting) return;
+        if (starting || awaitingOverlay) return;
         if (!store.flag("joinedV1")) {
             boolean[] choices = {store.prefs.getBoolean("observe", true),
                     store.prefs.getBoolean("audioContext", true), store.prefs.getBoolean("tools", true),
-                    !store.prefs.contains("allow")};
+                    store.prefs.getBoolean("ordinaryApps",store.text("allow","").isBlank() && !store.prefs.contains("allow"))};
             new AlertDialog.Builder(this).setTitle("一緒に過ごす範囲")
                     .setMultiChoiceItems(new String[]{
                         "画面を読み、感想を吹き出しで表示",
-                        "表示中のアプリの再生音を分析（マイク不使用）",
+                        "前面の再生音を分析（マイク不使用・送信許可時は認識文も共有）",
                         "会話で頼んだ操作を許可",
                         "除外したアプリ以外を対象にする（オフで指定制）"
                     }, choices, (d,i,v)->choices[i]=v)
@@ -290,22 +321,9 @@ public final class MainActivity extends Activity {
         starting=false;
         waiting=0;
         startForegroundService(new Intent(this,MuseOverlay.class));
-        modelUi.postDelayed(()->{
-            if(!foreground || MuseOverlay.active==null)return;
-            if("home".equals(page))home(); else if("settings".equals(page))settings();
-            if(ScreenAccess.active==null){toast("画面を利用するにはユーザー補助で Engawa を有効にしてください");return;}
-            if(!store.flag("observe")){toast("画面の観察はオフです。設定で変更できます");return;}
-            String mode=store.text("mode","mock");
-            if("mock".equals(mode))toast("お試し中です。実際の感想には設定でAIの接続先を選んでください");
-            else if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
-                toast("設定から端末内AIモデルを取得してください");
-            else if("cloud".equals(mode) && !store.flag("shareContext"))
-                toast("画面の感想には端末内AIかクラウドへのデータ送信許可が必要です");
-            else if("cloud".equals(mode) && store.text("encryptedKey","").isBlank())toast("設定でAPIキーを登録してください");
-            else if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())toast("設定で観察するアプリを選んでください");
-            else toast("一緒に見るアプリを開いてください");
-            if(store.flag("audioContext"))startPlayback();
-        },650);
+        bindingRetries=0;
+        awaitingOverlay=true;
+        modelUi.post(this::readyWhenBound);
     }
     // ==================== TAB 1: 縁側 (VERANDA) ====================
 
@@ -334,6 +352,10 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, Ui.dp(this, 48));
         params.bottomMargin = Ui.dp(this, 10);
         controls.addView(together, params);
+        TextView guide=Ui.chip(this,"",0xF2FFFDF9,Ui.WOOD);
+        guide.setOnClickListener(v->settings());
+        guide.setVisibility(View.GONE);
+        controls.addView(guide);
         controls.addView(tabs(0), new LinearLayout.LayoutParams(-1, -2));
 
         chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
@@ -776,7 +798,7 @@ public final class MainActivity extends Activity {
             new AlertDialog.Builder(this).setTitle("端末で使う音声モデル").setView(box).setPositiveButton("閉じる",null).show();
         }),6);
         privacyCard.addView(Ui.divider(this));
-        addToggleTo(privacyCard, "クラウドへのデータ送信を許可", "画面要約・会話履歴・関連記憶の送信許可", "shareContext");
+        addToggleTo(privacyCard, "クラウドへのデータ送信を許可", "画面の文字・許可した再生音の認識文・履歴・関連記憶を共有", "shareContext");
         addToggleTo(privacyCard, "会話を端末に保存する", null, "history");
         addToggleTo(privacyCard, "作品ごとの物語記憶を保存する", "人物・関係・予想を端末内SQLiteに記録", "narrativeMemory");
 
@@ -912,14 +934,17 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
-            if(key.equals("ordinaryApps")) { refreshObservation(); settings(); }
+            if(key.equals("ordinaryApps")) { PhoneTools.stop(); refreshObservation(); settings(); }
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();
                 stopService(new Intent(this, PlaybackService.class));
                 refreshObservation();
             }
-            if(key.equals("audioContext"))settings();
+            if(key.equals("audioContext")){
+                settings();
+                if(checked && MuseOverlay.active!=null && store.flag("observe"))startPlayback();
+            }
             if (key.equals("useWebp") && MuseOverlay.active != null) MuseOverlay.active.refreshCharacterSize();
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
@@ -1615,7 +1640,7 @@ public final class MainActivity extends Activity {
         EditText input = Ui.input(this, "具体的な操作を入力", "");
         root.addView(input);
         button("操作案を作成", () -> {
-            if (!store.flag("tools")) { toast("開発者向け設定で操作代行を許可してください"); return; }
+            if (!store.flag("tools")) { toast("設定で会話での操作を許可してください"); return; }
             String command = input.getText().toString().strip();
             if (command.isBlank() || command.length() > 1000) { toast("操作は1〜1000文字で入力してください"); return; }
             cancelPlan();
@@ -1676,7 +1701,7 @@ public final class MainActivity extends Activity {
         if (recognizer != null) recognizer.cancel();
         PhoneTools.stop();
         Ai.cancelAll();
-        starting=false; waiting=0; stopService(new Intent(this, PlaybackService.class));
+        starting=false; awaitingOverlay=false; waiting=0; stopService(new Intent(this, PlaybackService.class));
         stopService(new Intent(this, MuseOverlay.class));
         voice.stop();
         toast("常駐・観察・操作を停止しました");

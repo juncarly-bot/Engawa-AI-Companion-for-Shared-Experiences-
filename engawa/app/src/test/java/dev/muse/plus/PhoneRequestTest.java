@@ -15,6 +15,14 @@ public class PhoneRequestTest {
         for(String s:new String[]{"戻ってほしくない","再生しないで","「削除を押して」と出た","YouTubeを開いて、購入を押して","スクロールの方法は？"})
             assertNull(s,PhoneRequest.parse(s));
     }
+    @Test public void slowReplyRequiresMatchingPage(){
+        String text="ガウスの法則と電場についての解説";
+        assertTrue(Rules.samePage("reader",text,1,"reader",text,2));
+        assertFalse(Rules.samePage("reader",text,1,"reader",text+"二",2));
+        assertFalse(Rules.samePage("reader",text,1,"other",text,1));
+        assertFalse(Rules.samePage("reader","",1,"reader","",1));
+        assertFalse(Rules.samePage("reader",text,1,"reader",text,255));
+    }
     @Test public void privateScreens(){
         assertFalse(Rules.permittedPackage("dev.browser","*","dev.browser"));
         assertFalse(Rules.permittedPackage("dev.authenticator","*",""));
