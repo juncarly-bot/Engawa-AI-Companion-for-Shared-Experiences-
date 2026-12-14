@@ -1,0 +1,284 @@
+{
+  "version": "2.0.0-hi-res-1024",
+  "canvas": 1024,
+  "feetAnchorY": 954,
+  "sourceManifest": {
+    "expressions": {
+      "idle": "expressions/idle.png",
+      "happy": "expressions/happy.png",
+      "laugh": "expressions/laugh.png",
+      "laugh_big": "expressions/laugh_big.png",
+      "surprise": "expressions/surprise.png",
+      "surprise_mild": "expressions/surprise_mild.png",
+      "think": "expressions/think.png",
+      "serious": "expressions/serious.png",
+      "worry": "expressions/worry.png",
+      "sad": "expressions/sad.png",
+      "tear": "expressions/tear.png",
+      "sleepy": "expressions/sleepy.png",
+      "sleep": "expressions/sleep.png",
+      "blink": "expressions/blink.png",
+      "talk_small": "expressions/talk_small.png",
+      "talk_large": "expressions/talk_large.png",
+      "relaxed": "expressions/relaxed.png",
+      "curious": "expressions/curious.png",
+      "shy": "expressions/shy.png",
+      "blush": "expressions/blush.png",
+      "angry": "expressions/angry.png",
+      "pout": "expressions/pout.png",
+      "tea": "expressions/tea.png",
+      "read": "expressions/read.png",
+      "neutral": "expressions/neutral.png",
+      "excited": "expressions/excited.png",
+      "moved": "expressions/moved.png"
+    },
+    "poses": {
+      "tea_hold": "poses/tea_hold.png",
+      "tea_aroma": "poses/tea_aroma.png",
+      "tea_lift": "poses/tea_lift.png",
+      "tea_sip": "poses/tea_sip.png",
+      "tea_satisfied": "poses/tea_satisfied.png",
+      "tea_lower": "poses/tea_lower.png",
+      "read": "poses/read.png",
+      "read_open": "poses/read_open.png",
+      "read_page": "poses/read_page.png",
+      "read_bookmark": "poses/read_bookmark.png",
+      "think_idle": "poses/think_idle.png",
+      "sleep_doze": "poses/sleep_doze.png",
+      "doze_sway": "poses/doze_sway.png",
+      "sleep_deep": "poses/sleep_deep.png",
+      "sleep_wake": "poses/sleep_wake.png",
+      "rest": "poses/rest.png",
+      "rest_sit": "poses/rest_sit.png",
+      "stretch_1": "poses/stretch_1.png",
+      "stretch_2": "poses/stretch_2.png",
+      "win_jump": "poses/win_jump.png",
+      "win_pose": "poses/win_pose.png",
+      "pet_1": "poses/pet_1.png",
+      "pet_2": "poses/pet_2.png",
+      "surprise_1": "poses/surprise_1.png",
+      "surprise_2": "poses/surprise_2.png",
+      "sad_1": "poses/sad_1.png",
+      "sad_2": "poses/sad_2.png",
+      "interesting_1": "poses/interesting_1.png",
+      "interesting_2": "poses/interesting_2.png",
+      "laugh_1": "poses/laugh_1.png",
+      "laugh_2": "poses/laugh_2.png",
+      "music_1": "poses/music_1.png",
+      "music_2": "poses/music_2.png",
+      "tense_1": "poses/tense_1.png",
+      "lose_1": "poses/lose_1.png",
+      "walk_1": "poses/walk_1.png",
+      "coview_left": "poses/coview_left.png",
+      "coview_right": "poses/coview_right.png"
+    },
+    "layers": {
+      "blink_overlay": "layers/blink_overlay.png",
+      "eyes_normal": "layers/eyes_normal.png",
+      "pupil_left": "layers/pupil_left.png",
+      "pupil_right": "layers/pupil_right.png",
+      "talk_small": "layers/talk_small.png",
+      "talk_large": "layers/talk_large.png",
+      "blush": "layers/blush.png",
+      "sweat": "layers/sweat.png",
+      "sparkle": "layers/sparkle.png",
+      "music_note": "layers/music_note.png",
+      "heart": "layers/heart.png",
+      "question": "layers/question.png",
+      "exclamation": "layers/exclamation.png",
+      "sleep_z": "layers/sleep_z.png",
+      "cup": "layers/cup.png",
+      "book": "layers/book.png",
+      "steam": "layers/steam.png",
+      "tear_drop": "layers/tear_drop.png"
+    },
+    "animations": {
+      "pet": {
+        "frames": [
+          "poses/pet_1.png",
+          "poses/pet_2.png",
+          "expressions/shy.png"
+        ],
+        "durationsMs": [
+          500,
+          600,
+          500
+        ],
+        "loop": false
+      },
+      "win": {
+        "frames": [
+          "expressions/happy.png",
+          "poses/win_jump.png",
+          "poses/win_pose.png"
+        ],
+        "durationsMs": [
+          320,
+          620,
+          560
+        ],
+        "loop": false
+      },
+      "surprise": {
+        "frames": [
+          "poses/surprise_1.png",
+          "poses/surprise_2.png"
+        ],
+        "durationsMs": [
+          550,
+          500
+        ],
+        "loop": false
+      },
+      "sad": {
+        "frames": [
+          "poses/sad_1.png",
+          "poses/sad_2.png"
+        ],
+        "durationsMs": [
+          900,
+          900
+        ],
+        "loop": false
+      },
+      "interesting": {
+        "frames": [
+          "poses/interesting_1.png",
+          "poses/interesting_2.png"
+        ],
+        "durationsMs": [
+          700,
+          700
+        ],
+        "loop": false
+      },
+      "sleep": {
+        "frames": [
+          "poses/sleep_doze.png",
+          "poses/sleep_deep.png"
+        ],
+        "durationsMs": [
+          1600,
+          2000
+        ],
+        "loop": true
+      },
+      "tea": {
+        "frames": [
+          "poses/tea_hold.png",
+          "poses/tea_sip.png",
+          "poses/tea_satisfied.png"
+        ],
+        "durationsMs": [
+          900,
+          1200,
+          1000
+        ],
+        "loop": false
+      },
+      "read": {
+        "frames": [
+          "poses/read.png",
+          "poses/read_page.png",
+          "poses/read.png"
+        ],
+        "durationsMs": [
+          1400,
+          800,
+          1200
+        ],
+        "loop": true
+      },
+      "rest": {
+        "frames": [
+          "poses/rest.png",
+          "expressions/relaxed.png"
+        ],
+        "durationsMs": [
+          1600,
+          1400
+        ],
+        "loop": true
+      },
+      "laugh": {
+        "frames": [
+          "poses/laugh_1.png",
+          "poses/laugh_2.png",
+          "expressions/happy.png"
+        ],
+        "durationsMs": [
+          450,
+          550,
+          450
+        ],
+        "loop": false
+      },
+      "music": {
+        "frames": [
+          "poses/music_1.png",
+          "poses/music_2.png"
+        ],
+        "durationsMs": [
+          650,
+          650
+        ],
+        "loop": true
+      },
+      "tense": {
+        "frames": [
+          "poses/tense_1.png",
+          "expressions/serious.png"
+        ],
+        "durationsMs": [
+          800,
+          700
+        ],
+        "loop": false
+      },
+      "lose": {
+        "frames": [
+          "poses/lose_1.png",
+          "expressions/worry.png"
+        ],
+        "durationsMs": [
+          900,
+          900
+        ],
+        "loop": false
+      },
+      "walk": {
+        "frames": [
+          "poses/walk_1.png",
+          "expressions/happy.png"
+        ],
+        "durationsMs": [
+          420,
+          420
+        ],
+        "loop": true
+      },
+      "stretch": {
+        "frames": [
+          "poses/stretch_1.png",
+          "poses/stretch_2.png"
+        ],
+        "durationsMs": [
+          900,
+          900
+        ],
+        "loop": false
+      },
+      "idle_alive": {
+        "frames": [
+          "expressions/idle.png",
+          "expressions/relaxed.png"
+        ],
+        "durationsMs": [
+          2200,
+          1400
+        ],
+        "loop": true
+      }
+    }
+  }
+}

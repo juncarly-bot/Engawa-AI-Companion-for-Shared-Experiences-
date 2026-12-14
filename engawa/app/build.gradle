@@ -100,15 +100,18 @@ tfliteArtifacts.each { name, sha ->
     dependencies.add('implementation',files(dest))
 }
 
-// Optional private artwork, staged outside the checkout with tools/stage-mascot.py.
+// Bundled non-commercial fan-art assets live in src/main/assets/engawa/.
+// Optional external override via -PengawaPrivateAssets remains supported.
+def mascotAssetsRoot = providers.gradleProperty("engawaPrivateAssets").isPresent()
+        ? file(providers.gradleProperty("engawaPrivateAssets").get())
+        : file("src/main/assets")
 if (providers.gradleProperty("engawaPrivateAssets").isPresent()) {
-    def privateRoot = file(providers.gradleProperty("engawaPrivateAssets").get())
-    if (!new File(privateRoot, "engawa/manifest-light.json").isFile())
+    if (!new File(mascotAssetsRoot, "engawa/manifest-light.json").isFile())
         throw new GradleException("Missing staged Engawa artwork")
-    android.sourceSets.debug.assets.srcDir(privateRoot)
+    android.sourceSets.debug.assets.srcDir(mascotAssetsRoot)
 }
-if (providers.gradleProperty("engawaPrivateAssets").isPresent()) {
+if (new File(mascotAssetsRoot, "engawa/manifest-light.json").isFile()) {
     android.testOptions.unitTests.all {
-        systemProperty "mascot.root", file(providers.gradleProperty("engawaPrivateAssets").get()).absolutePath
+        systemProperty "mascot.root", mascotAssetsRoot.absolutePath
     }
 }

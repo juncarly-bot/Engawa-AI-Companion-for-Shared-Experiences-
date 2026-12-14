@@ -560,7 +560,7 @@ public final class MainActivity extends Activity {
         LinearLayout packCard = Ui.card(this);
         packCard.addView(Ui.title(this, "キャラクター素材", 16));
         try (var manifest = getAssets().open("engawa/manifest-light.json")) {
-            Ui.spaced(packCard, Ui.text(this, "内蔵 · 東北イタコ（非公式二次創作・個人試作専用）\n権利者：株式会社SSS LLC。素材・素材入りAPKの再配布禁止。", 12, Ui.MUTED), 6);
+            Ui.spaced(packCard, Ui.text(this, "内蔵 · 東北イタコ（非公式・非商用二次創作）\nキャラクター権利者：株式会社 SSS LLC。公式ガイドラインに基づき非商用・無料で配布しています。", 12, Ui.MUTED), 6);
             if (!store.text("characterPack", "").isEmpty()) {
                 addToggleTo(packCard, "取り込んだ PNG より内蔵素材を優先", null, "useWebp");
             }
