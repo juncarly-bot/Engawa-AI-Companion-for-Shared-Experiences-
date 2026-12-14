@@ -90,3 +90,12 @@ Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せ
 | 予想の考え直し | Predictions.Guess.revises、Prediction.revises / revisedBy、Status.REVISED、Predictions.history |
 | 声かけへの返答・生活の傾向 | LifeSupport.userSaid（「あと10分」）、usualLateMinute、earlierThanUsual、snooze |
 
+## 意味による答え合わせ（feature/judgement-and-stability）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 文 → 出来事の枠（人物・種類・相手・物・否定・未遂・台詞） | PredictionJudge.frames |
+| 予想と観測の枠 → 的中・外れ・部分・決めない、規則、決め手の文 | PredictionJudge.judge / judgeFrames / compare |
+| AI の check（result と evidence）→ 画面で確かめた結果 | PredictionJudge.grounded、Predictions.checks（値は "hit" または "hit:引用文"） |
+| 判定の規則 | Prediction.rule（JSON "ru"）、CompanionData.PredictionView.rule |
+

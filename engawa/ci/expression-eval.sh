@@ -13,7 +13,7 @@ expected=$(curl -fsSL https://repo1.maven.org/maven2/org/json/json/20240303/json
 echo "$expected  $json" | sha1sum -c
 classes="$work/classes"; mkdir -p "$classes"
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/platforms/android-35/android.jar"
-javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java -d "$classes" tools/eval/ExpressionEval.java
+javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java -d "$classes" tools/eval/ExpressionEval.java tools/eval/PredictionEval.java
 
 if [[ "$model" == github ]]; then
   export LLM_URL=https://models.github.ai/inference LLM_MODEL="${GITHUB_MODEL:-openai/gpt-4.1-mini}" LLM_KEY="$GITHUB_TOKEN"
@@ -40,6 +40,12 @@ else
   trap 'kill $pid 2>/dev/null || true' EXIT
   for _ in $(seq 150); do curl -fs http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
   export LLM_URL=http://127.0.0.1:8080/v1 LLM_MODEL="qwen3.5-$model" THINK_OFF=1 LABEL="qwen3.5-$model-$configs"
+fi
+if [[ "$configs" == predictions ]]; then
+  # Labelled answer checks (tools/eval/predictions): device, device+model and model alone.
+  OUT="$out" MAX_TOKENS=450 java -cp "$classes:$json" dev.muse.plus.PredictionEval > "$out/stdout-predictions-${LABEL//\//-}.txt"
+  { echo "### $LABEL predictions"; sed -n '1,/^各列/p' "$out"/predictions-*.md; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  exit 0
 fi
 CONFIGS="$configs" OUT="$out" MAX_TOKENS=550 java -cp "$classes:$json" dev.muse.plus.ExpressionEval > "$out/stdout-${LABEL//\//-}.txt"
 {

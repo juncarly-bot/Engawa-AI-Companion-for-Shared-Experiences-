@@ -26,9 +26,12 @@ final class CharacterPack {
     private static final String[] EXPRESSIONS = {"idle", "happy", "laugh", "surprise", "think",
             "worry", "sad", "serious", "sleepy", "sleep", "blink", "talk_small", "talk_large", "relaxed", "tea", "read"};
     private static final Set<String> LAYERS = Set.of("blink", "talk_small", "talk_large", "body", "face", "eyes", "hair", "ears", "hands", "cup", "book", "accessory");
-    private static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(16384) {
-        @Override protected int sizeOf(String key, Bitmap value) { return Math.max(1, value.getAllocationByteCount() / 1024); }
-    };
+    // Created on first bitmap use, so manifest validation (AnimationSpec, isExpression) needs no Android runtime.
+    private static final class Bitmaps {
+        static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(16384) {
+            @Override protected int sizeOf(String key, Bitmap value) { return Math.max(1, value.getAllocationByteCount() / 1024); }
+        };
+    }
     static boolean isExpression(String name) { return java.util.Arrays.asList(EXPRESSIONS).contains(name); }
     private static File root(Context c) { return new File(c.getNoBackupFilesDir(), "character-packs"); }
 
@@ -177,7 +180,7 @@ final class CharacterPack {
     private static Drawable drawable(Context context, File directory, String file) {
         if (!file.matches("[A-Za-z0-9_-]+\\.png")) return null;
         String key = directory.getName() + "/" + file;
-        Bitmap bitmap = CACHE.get(key);
+        Bitmap bitmap = Bitmaps.CACHE.get(key);
         if (bitmap == null) {
             File image = new File(directory, file);
             var options = new BitmapFactory.Options();
@@ -188,13 +191,13 @@ final class CharacterPack {
             while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > 512) options.inSampleSize *= 2;
             bitmap = BitmapFactory.decodeFile(image.getPath(), options);
             if (bitmap == null) return null;
-            CACHE.put(key, bitmap);
+            Bitmaps.CACHE.put(key, bitmap);
         }
         return new BitmapDrawable(context.getResources(), bitmap);
     }
 
     static void clear(Context context) throws IOException {
-        CACHE.evictAll();
+        Bitmaps.CACHE.evictAll();
         File directory = root(context);
         if (!directory.exists()) return;
         try (var paths = java.nio.file.Files.walk(directory.toPath())) {

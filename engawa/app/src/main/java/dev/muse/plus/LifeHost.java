@@ -57,13 +57,23 @@ final class LifeHost {
         LifeEngine engine = life(context);
         Mood m = mood(context);
         long now = SystemClock.elapsedRealtime();
-        if (MuseOverlay.active == null) {
+        homeSeenAt = now;
+        // The overlay ticks while it runs; if it is stopped or its loop is paused (chat open, hidden), the 縁側 does.
+        if (MuseOverlay.active == null || now - overlayTickAt > 1000) {
             String mode = store.text("sharedMode", "自動");
             engine.tick(now, context(store, m, "ゲーム".equals(mode) || "動画".equals(mode) ? "自動" : mode, java.time.LocalTime.now().getHour()));
             posture.tick(now, new ViewingPosture.Input(false, false, 0));
         }
         return view(context);
     }
+
+    private static volatile long overlayTickAt = -1_000_000, homeSeenAt = -1_000_000;
+
+    /** Called by the overlay after each tick of the shared life. */
+    static void overlayTicked(long now) { overlayTickAt = now; }
+
+    /** The 縁側 is on screen (it drew within the last second): the overlay is not co-viewing another app then. */
+    static boolean homeVisible(long now) { return now - homeSeenAt < 1000; }
 
     /** Pauses the shared clock while the 縁側 is hidden and the overlay is not running. */
     static void pauseHome(Context context) {

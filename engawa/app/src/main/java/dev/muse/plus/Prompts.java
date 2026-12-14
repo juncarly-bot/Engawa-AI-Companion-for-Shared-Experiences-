@@ -71,9 +71,10 @@ final class Prompts {
             + "作品内の出来事を利用者の事実として扱わない。作品の文脈にある推測は推測のまま扱う。";
 
     /** Engawa's own predictions; results are decided on the device from later observations. */
+    // A 19% shorter wording (4819255) cut Qwen3.5 4B's predictions from 39 to 16 in tools/eval; this one is kept.
     static final String PREDICT = " / 観測した手掛かりから展開・人物の行動・勝敗を予想したら、text で自分の予想として言い、JSON に"
             + " \"predict\":{\"about\":\"人物名か game\",\"expect\":\"これから起きると思う出来事を「人物が〜する」の形で25字以内\",\"basis\":\"画面で観測した根拠\",\"confidence\":確信度1〜100の整数}"
-            + " を追加。新しい手掛かりで未決の予想を考え直すときは predict に \"revises\":その予想の番号 を加える（前の予想は消さずに残る）。疑問・二択・すでに画面に出たことは予想ではないので書かない。未視聴の部分や作品外の知識で予想しない。未決の予想が今の画面で決着したと思えば \"check\":[{\"id\":番号,\"result\":\"hit|miss|partial\"}]。"
+            + " を追加。新しい手掛かりで未決の予想を考え直すときは predict に \"revises\":その予想の番号 を加える（前の予想は消さずに残る）。疑問・二択・すでに画面に出たことは予想ではないので書かない。未視聴の部分や作品外の知識で予想しない。未決の予想が今の画面で決着したと思えば \"check\":[{\"id\":番号,\"result\":\"hit|miss|partial\",\"evidence\":\"決め手になった画面の文をそのまま\"}]。台詞や「〜しようとした」だけでは決着にしない。"
             + "当たり外れは端末が画面から確認するので、確認前に結果を断定しない。答え合わせ済みの予想があれば、驚き・喜び・悔しさを正直に言ってよい。";
 
     /** Asked when narrative memory is on but no work is named yet; the user confirms the title. */
