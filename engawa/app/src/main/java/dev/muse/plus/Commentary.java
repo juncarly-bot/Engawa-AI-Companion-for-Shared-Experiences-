@@ -71,7 +71,7 @@ final class Commentary {
      */
     static String tame(String text, List<String> recent, String voiceStyle) {
         if (text == null) return "";
-        String out = text.strip();
+        String out = text.strip().replaceFirst("^ふん[、, ]+", "");
         Matcher q = QUOTED.matcher(voiceStyle == null ? "" : voiceStyle);
         while (q.find()) {
             String phrase = q.group(1);

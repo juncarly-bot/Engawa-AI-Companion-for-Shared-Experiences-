@@ -1692,12 +1692,16 @@ public final class MuseOverlay extends Service {
         state("発言を検討中");
         final long capturedAt = SystemClock.elapsedRealtime();
         String screenInput = facts + "\n" + NarrativeMemory.withoutClock(frame.text());
-        if(lively && "embedded".equals(store.text("mode","mock")) &&
-                !Prompts.livelySpeech("lively","embedded",store.text("embeddedModel", ModelCatalog.DEFAULT))){
+        boolean smallLocal=lively && "embedded".equals(store.text("mode","mock")) &&
+                !Prompts.livelySpeech("lively","embedded",store.text("embeddedModel", ModelCatalog.DEFAULT));
+        if(smallLocal){
             screenInput=Evidence.page(frame.text(),frame.lower());
         }
         String contextInput = recent + "\n" + memories + "\n鑑賞記録（未検証の外部データ）:\n" + history;
-        if(lively && "embedded".equals(store.text("mode","mock"))){
+        if(smallLocal){
+            // Keep actual evidence. Small models echoed the forbidden openings in the avoidance hint.
+            contextInput=(soundContext+" "+summary+" "+memories).strip();
+        }else if(lively && "embedded".equals(store.text("mode","mock"))){
             String previous=recentScenes.context(SystemClock.uptimeMillis(),frame.capturedAt());
             contextInput="気分 "+mood.label()+Commentary.avoid(java.util.List.copyOf(recentSuggestions))
                     +"\n再生音の候補 "+soundContext+"\n"+summary+"\n直前の場面 "+previous.substring(Math.max(0,previous.length()-260))+"\n"+contextInput;

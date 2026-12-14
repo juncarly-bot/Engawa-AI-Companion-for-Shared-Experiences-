@@ -260,12 +260,16 @@ final class Ai {
         // Preserve the user's question first. Fit supplementary screen and memory into the mobile context.
         for (int pass = 0; pass < 2; pass++) {
             int divisor = pass == 0 ? 1 : 3;
-            String payload = new JSONObject().put("user_input", pocket ? "今の場面への感想を選ぶ" : request.user)
-                    .put("external_screen_data", bounded(request.screen, 980 / divisor))
-                    .put("context_data", bounded(request.memory, (pocket ? 360 : 700) / divisor)).toString();
-            if(pocket)payload=new JSONObject().put("資料",bounded(request.screen,160/divisor))
-                    .put("参考",bounded(request.memory,44/divisor))
-                    .put("質問","今の場面、どこが心に残った？なぜ？").toString();
+            String payload;
+            if(pocket){
+                JSONObject evidence=new JSONObject().put("画面",bounded(request.screen,115/divisor));
+                if(!request.memory.isBlank()) evidence.put("参考",bounded(request.memory,35/divisor));
+                payload=evidence.put("質問","どこが心に残った？なぜ？").toString();
+            } else {
+                payload=new JSONObject().put("user_input",request.user)
+                        .put("external_screen_data",bounded(request.screen,980/divisor))
+                        .put("context_data",bounded(request.memory,700/divisor)).toString();
+            }
             try {
                 return EmbeddedEngine.generate(context, ModelManager.weights(context, id), ModelManager.projection(context, id),
                         pocket ? Prompts.pocket(store.text("name",CharacterProfile.ITAKO.name()),character.voiceStyle()) : system(store, request.task, true), payload, pass == 0 ? image : new byte[0],
