@@ -387,11 +387,7 @@ final class NarrativeMemory {
         // same screen is appraised too and the stronger feeling wins.
         StoryNote device = RuleStory.extract(evidence);
         // Answer check against this observation only; spoiler and evidence rules are inside Predictions.
-        List<String> observed = new ArrayList<>();
-        if (!note.scene().isEmpty()) observed.add(note.scene());
-        if (!device.scene().isEmpty()) observed.add(device.scene());
-        if (evidence != null && !evidence.isBlank()) observed.add(evidence);
-        var judged = predictions.observe(g.key, observed, pos, g.cap(), wall, checks);
+        var judged = predictions.observe(g.key, judgedTexts(evidence, device), pos, g.cap(), wall, checks, names(g), canon(g));
         settled.addAll(judged);
         predictions.expire(g.key, pos, wall);
         for (var r : judged) {
@@ -536,6 +532,27 @@ final class NarrativeMemory {
         String label = labels.getOrDefault(it.id(), it.layer());
         return "#" + it.id() + " " + other + label + (when.isEmpty() ? "" : " " + when) + (h.linked() ? " 関連" : "") + ": "
                 + it.text().substring(0, Math.min(it.text().length(), 140));
+    }
+
+    /**
+     * What answer checks may use: the screen and heard text, and the device's own action phrase. The model's
+     * scene line is a summary that may guess, so it is not evidence for a result.
+     */
+    private static List<String> judgedTexts(String evidence, StoryNote device) {
+        List<String> out = new ArrayList<>();
+        if (evidence != null && !evidence.isBlank()) out.add(evidence);
+        if (!device.scene().isEmpty()) out.add(device.scene());
+        return out;
+    }
+
+    private static java.util.Set<String> names(StoryGraph g) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (StoryGraph.Entity e : g.entities()) if (!e.disabled && !e.provisional) { out.add(e.name); out.addAll(e.aliases); }
+        return out;
+    }
+
+    private static java.util.function.UnaryOperator<String> canon(StoryGraph g) {
+        return name -> { StoryGraph.Entity e = g.lookup(name); return e == null ? name : e.name; };
     }
 
     /** Prompt block of predictions for an app or the bound work. */

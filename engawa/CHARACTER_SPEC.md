@@ -76,5 +76,11 @@ python3 tools/stage-expansion.py "$EXPANSION_ZIP" "$HOME/engawa-private"
 作品別の Appraisal による感情と強度を BodyMotion 経由で演技に反映。許可された作品文脈で連敗後の勝利、再登場への印象、疑問が解けたときの反応を選ぶ。音声と吹き出しの間隔は別々で、旧音声設定は秒に移行。素材と録音の配布条件は ../RIGHTS_AND_DISTRIBUTION.md を参照。
 
 ### 中断中の小物と斜め向き（feature/shared-life）
-注目中に中断した行動の小物を残すため、cup 層は stage `watch_cup`、book 層は `watch_book` でも表示する（閉じた本・手元の湯のみの見た目は既存の層をそのまま使う）。共同鑑賞中の斜め向きは素材ではなく表示側の回転（最大26度）で表すので、全身の正面素材のままでよい。専用の斜め向き素材を用意する場合は facing（front・screen・user）で切り替えられる。
+注目中に中断した行動の小物を残すため、cup 層は stage `watch_cup`、book 層は `watch_book` でも表示する（閉じた本・手元の湯のみの見た目は既存の層をそのまま使う）。共同鑑賞中の斜め向きは、専用の斜め向き素材（`poses/coview_left`・`poses/coview_right`）が存在する場合は `facing`（`front`・`screen`・`user`）に応じて直接切り替え、`View.setRotationY` による平面歪みを避ける。専用素材がないパックでは歪みを抑えた緩やかな傾きにフォールバックする。
+
+### 高解像度化とアニメーション安定化（feature/visual-ui-overhaul）
+- `WebpMascot` の `inSampleSize = 2`（256px 縮小デコード）を廃止し、RAM 上限付き `LruCache`（28 MB）＋非同期デコードで縁側は最大 1024px、常駐バッジは最大 512px の鮮明な表示と省メモリを両立。
+- 動作切替時の急激なジャンプ・拡大縮小・呼吸との競合・枠外はみ出しを防ぐため、足元基準 `(512, 954)` での移動・回転・拡大の安全クランプとフレーム間指数減衰補間を導入。
+- `layers/blink_overlay` による独立まばたき合成と発話・強表情時のまばたき調停を導入し、表情切替時の顔ズレを解消。
+
 

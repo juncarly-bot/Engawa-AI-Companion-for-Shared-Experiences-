@@ -235,9 +235,12 @@ final class Diary {
             return out;
         }
 
-        List<Entry> search(String query, int limit) {
+        List<Entry> search(String query, int limit) { return search(query, limit, 400); }
+
+        /** Searches the newest {@code days} entries only (the chat context looks back two months). */
+        List<Entry> search(String query, int limit, int days) {
             List<Entry> out = new ArrayList<>();
-            for (Entry e : days(400)) if (e.body().contains(query) || Rules.relevance(query, e.body()) >= 2) { out.add(e); if (out.size() >= limit) break; }
+            for (Entry e : days(days)) if (e.body().contains(query) || Rules.relevance(query, e.body()) >= 2) { out.add(e); if (out.size() >= limit) break; }
             return out;
         }
 
@@ -252,21 +255,50 @@ final class Diary {
         void delete(String date) { store.delete("diary:" + date); }
 
         /** Removes every sentence and item that came from a deleted source ("work:<key>", "entry:<id>", …). */
-        int forgetSource(String ref, String title) { return forget(it -> it.ref().equals(ref), title); }
+        int forgetSource(String ref, String title) { return forget(it -> it.ref().equals(ref), title, needles(List.of(ref), title)); }
 
         /** Several deleted sources in one pass (a work and the memories tagged with it). */
-        int forgetSources(Set<String> refs, String title) { return refs.isEmpty() && (title == null || title.isBlank()) ? 0 : forget(it -> refs.contains(it.ref()), title); }
+        int forgetSources(Set<String> refs, String title) {
+            return refs.isEmpty() && (title == null || title.isBlank()) ? 0 : forget(it -> refs.contains(it.ref()), title, needles(refs, title));
+        }
+
+        private static List<String> needles(java.util.Collection<String> refs, String title) {
+            List<String> out = new ArrayList<>();
+            for (String r : refs) out.add("\"" + r + "\"");
+            if (title != null && !title.isBlank()) out.add(title);
+            return out;
+        }
 
         /** A single deleted story event or opinion of a work. */
         int forgetEvent(String workKey, String text) {
             String bare = text.replaceAll("（[^）]*）$", "");
             return forget(it -> it.ref().equals("work:" + workKey) && !it.kind().equals("watched")
-                    && (it.text().equals(text) || it.text().startsWith(bare)), null);
+                    && (it.text().equals(text) || it.text().startsWith(bare)), null, List.of(bare.length() > 20 ? bare.substring(0, 20) : bare));
         }
 
-        private int forget(java.util.function.Predicate<Item> gone, String title) {
+        /**
+         * Entries whose stored text contains one of {@code needles}; others are not parsed. A memory deletion
+         * used to parse up to 400 entries; now only the few that mention the source.
+         */
+        private List<Entry> candidates(List<String> needles) {
+            List<Entry> out = new ArrayList<>();
+            List<String> keys = new ArrayList<>(store.keys("diary:"));
+            keys.sort(Comparator.reverseOrder());
+            for (String k : keys.subList(0, Math.min(400, keys.size()))) {
+                String raw = store.read(k);
+                if (raw == null) continue;
+                boolean hit = false;
+                for (String n : needles) if (!n.isEmpty() && raw.contains(n)) { hit = true; break; }
+                if (!hit) continue;
+                Entry e = get(k.substring(6));
+                if (e != null) out.add(e);
+            }
+            return out;
+        }
+
+        private int forget(java.util.function.Predicate<Item> gone, String title, List<String> needles) {
             int changed = 0;
-            for (Entry e : days(400)) {
+            for (Entry e : candidates(needles)) {
                 List<Item> kept = new ArrayList<>();
                 String body = e.body();
                 for (Item it : e.items()) {

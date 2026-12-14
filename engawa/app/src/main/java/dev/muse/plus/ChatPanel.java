@@ -1,16 +1,18 @@
 package dev.muse.plus;
 
 import android.content.Context;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
-import org.json.JSONObject;
 import java.util.Collections;
 import java.util.List;
+import org.json.JSONObject;
 
+/** Warm storybook conversation log and expanded chat panel shared by Veranda and Overlay. */
 final class ChatPanel {
     final LinearLayout view;
     private final Store store;
@@ -31,51 +33,80 @@ final class ChatPanel {
         this.voice = voice;
         store = Store.get(context);
         view = Ui.column(context);
-        status = Ui.text(context, label(), 13, Ui.MUTED);
+        view.setBackgroundColor(Ui.BG);
+        Ui.padding(view, 12, 8);
+
+        status = Ui.text(context, label(), 12, Ui.MUTED);
+        Ui.padding(status, 4, 4);
         view.addView(status);
+
         scroll = new ScrollView(context);
         scroll.setFillViewport(false);
         conversation = Ui.column(context);
+        Ui.padding(conversation, 2, 6);
         scroll.addView(conversation);
         view.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
         screen = new Switch(context);
-        screen.setText("画面を参照");
+        screen.setText("画面を見る");
+        screen.setTextSize(13);
+        screen.setTextColor(Ui.TEXT);
         save = new Switch(context);
-        save.setText("この会話を保存");
+        save.setText("会話を残す");
+        save.setTextSize(13);
+        save.setTextColor(Ui.TEXT);
         save.setChecked(store.flag("history"));
         LinearLayout toggles = Ui.row(context);
+        Ui.padding(toggles, 4, 4);
         toggles.addView(screen, new LinearLayout.LayoutParams(0, -2, 1));
         toggles.addView(save, new LinearLayout.LayoutParams(0, -2, 1));
         view.addView(toggles);
-        input = Ui.input(context, "メッセージ", "");
+
+        input = Ui.input(context, "メッセージを書く…", "");
         input.setMaxLines(3);
-        view.addView(input);
+        Ui.spaced(view, input, 4);
+
         LinearLayout controls = Ui.row(context);
-        controls.addView(Ui.button(context, "送信", this::send));
-        controls.addView(Ui.button(context, "音声入力", microphone));
-        controls.addView(Ui.button(context, "読み上げ", () -> {
+        controls.setGravity(Gravity.CENTER_VERTICAL);
+        var sendBtn = Ui.pillButton(context, "送信", Ui.ACCENT, 0xFFFFFDF9, 0, this::send);
+        var micBtn = Ui.pillButton(context, "音声", Ui.SURFACE, Ui.WOOD, Ui.BORDER, microphone);
+        var speakBtn = Ui.pillButton(context, "読む", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
             if (!lastAnswer.isEmpty() && !voice.speak(lastAnswer, store.localAudioOnly(), () -> {})) {
                 status.setText("端末の日本語音声を確認してください");
             }
-        }));
-        controls.addView(Ui.button(context, "停止", this::stop));
-        view.addView(controls);
+        });
+        var stopBtn = Ui.pillButton(context, "停止", Ui.SURFACE_TINT, Ui.MUTED, 0, this::stop);
+        for (var b : new android.widget.Button[]{sendBtn, micBtn, speakBtn, stopBtn}) {
+            b.setTextSize(13);
+            Ui.padding(b, 10, 6);
+            var lp = new LinearLayout.LayoutParams(0, Ui.dp(context, 42), 1);
+            lp.setMargins(Ui.dp(context, 3), 0, Ui.dp(context, 3), 0);
+            controls.addView(b, lp);
+        }
+        Ui.spaced(view, controls, 8);
+
         List<JSONObject> saved = store.rows("chat", 16);
         Collections.reverse(saved);
-        for (JSONObject row : saved) addLine(row.optString("source").startsWith("user:") ? "あなた" : name(), row.optString("body"));
+        for (JSONObject row : saved) {
+            addLine(row.optString("source").startsWith("user:") ? "あなた" : name(), row.optString("body"));
+        }
     }
+
     private String name() { return store.text("name", CharacterProfile.ITAKO.name()); }
+
     private String label() {
         return switch (store.text("mode", "mock")) {
-            case "mock" -> "モックモード";
-            case "embedded" -> "内蔵 Qwen · 完全ローカル";
+            case "mock" -> "お試しモード";
+            case "embedded" -> "端末内 AI";
             case "local" -> "ローカル AI";
-            case "auto" -> store.flag("offline") ? "ローカル限定" : "自動切替";
-            default -> store.flag("offline") ? "ローカル限定" : "クラウド AI";
+            case "auto" -> store.flag("offline") ? "端末内のみ" : "自動切替";
+            default -> store.flag("offline") ? "端末内のみ" : "クラウド AI";
         };
     }
+
     void setInput(String text) { input.setText(text); input.setSelection(input.length()); }
     String draft() { return input.getText().toString(); }
+
     void stop() {
         generation++;
         if (job != null) job.cancel();
@@ -87,55 +118,71 @@ final class ChatPanel {
         }
         status.setText(label());
     }
+
     void showSuggestion(String text, boolean alreadySaved) {
         if (!alreadySaved) addLine(name(), text);
         lastAnswer = text;
         rememberForSession(name(), text);
     }
+
     private void rememberForSession(String speaker, String value) {
         session.addLast(speaker + ": " + value.substring(0, Math.min(500, value.length())));
         if (session.size() > 8) session.removeFirst();
     }
+
     private TextView addLine(String speaker, String body) {
-        TextView line = Ui.text(view.getContext(), speaker + "\n" + body, 15, Ui.TEXT);
+        Context c = view.getContext();
+        boolean isUser = "あなた".equals(speaker);
+        TextView line = Ui.text(c, speaker + "\n" + body, 14, Ui.TEXT);
         line.setTextIsSelectable(true);
-        line.setBackground(Ui.background(view.getContext(), Ui.SURFACE, 14));
-        Ui.padding(line, 13, 10);
-        Ui.spaced(conversation, line, 8);
+        line.setBackground(isUser
+                ? Ui.outlined(c, Ui.ACCENT_SOFT, 0xFFF3CED9, 18)
+                : Ui.outlined(c, Ui.SURFACE, Ui.BORDER, 18));
+        Ui.padding(line, 14, 10);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = Ui.dp(c, 8);
+        lp.leftMargin = Ui.dp(c, isUser ? 28 : 0);
+        lp.rightMargin = Ui.dp(c, isUser ? 0 : 28);
+        conversation.addView(line, lp);
         if (conversation.getChildCount() > 40) conversation.removeViewAt(0);
         scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
         return line;
     }
-    private java.util.function.BiConsumer<String,Boolean> response;
-    void quick(String message, java.util.function.BiConsumer<String,Boolean> callback){
-        response=callback;
+
+    private java.util.function.BiConsumer<String, Boolean> response;
+
+    void quick(String message, java.util.function.BiConsumer<String, Boolean> callback) {
+        response = callback;
         screen.setChecked(false);
         setInput(message);
         send();
     }
-    private void reply(String text,boolean ok){
-        var callback=response;
-        response=null;
-        if(callback!=null)callback.accept(text,ok);
+
+    private void reply(String text, boolean ok) {
+        var callback = response;
+        response = null;
+        if (callback != null) callback.accept(text, ok);
     }
-    static String reaction(String answer){
-        if(answer.matches("(?s).*(悲しい|つらい|残念).*"))return "sad";
-        if(answer.matches("(?s).*(驚|びっくり|まさか).*"))return "surprise";
-        if(answer.matches("(?s).*(ふふ|面白い|笑っ).*"))return "funny";
-        if(answer.matches("(?s).*(やった|嬉し|おめでとう).*"))return "win";
+
+    static String reaction(String answer) {
+        if (answer.matches("(?s).*(悲しい|つらい|残念).*")) return "sad";
+        if (answer.matches("(?s).*(驚|びっくり|まさか).*")) return "surprise";
+        if (answer.matches("(?s).*(ふふ|面白い|笑っ).*")) return "funny";
+        if (answer.matches("(?s).*(やった|嬉し|おめでとう).*")) return "win";
         return "interesting";
     }
+
     private void send() {
         String message = draft().strip();
         if (message.isEmpty()) return;
         if (message.length() > 4000) { status.setText("メッセージは4000文字までです"); return; }
         stop();
-        if(MuseOverlay.active!=null){MuseOverlay.active.userSpeaking();MuseOverlay.active.userText(message);}
+        if (MuseOverlay.active != null) { MuseOverlay.active.userSpeaking(); MuseOverlay.active.userText(message); }
         int attempt = generation;
         if (!screen.isChecked()) { request(message, null, attempt); return; }
         ScreenAccess access = ScreenAccess.active;
-        if (access == null) { status.setText("設定から画面参照サービスを有効にしてください"); return; }
-        status.setText("画面を取得中");
+        if (access == null) { status.setText("設定から画面の観察を許可してください"); return; }
+        status.setText("画面を確認中…");
         String mode = store.text("mode", "mock");
         boolean vision = switch (mode) {
             case "embedded" -> store.flag("embeddedVision");
@@ -150,6 +197,7 @@ final class ChatPanel {
             if (attempt == generation) request(message, frame, attempt);
         }, error -> { if (attempt == generation) status.setText(error); });
     }
+
     private void request(String message, ScreenAccess.Frame frame, int attempt) {
         String previous = session.isEmpty() ? ContextData.recent(store) : String.join("\n", session);
         String query = frame == null ? message : frame.app() + " " + message + " " + frame.text();
@@ -157,10 +205,10 @@ final class ChatPanel {
         boolean remember = save.isChecked();
         setInput("");
         addLine("あなた", message);
-        pending = addLine(name(), "思考中…");
-        status.setText(label() + " · 思考中");
+        pending = addLine(name(), "考え中…");
+        status.setText(label() + " · 考え中");
         job = Ai.run(store, new Ai.Request("chat", message, frame == null ? "" : frame.text(),
-                previous + "\n" + related, frame == null ? "" : frame.image()),
+                        previous + "\n" + related, frame == null ? "" : frame.image()),
                 partial -> {
                     if (attempt != generation) return;
                     pending.setText(name() + "\n" + partial);
@@ -170,12 +218,12 @@ final class ChatPanel {
                     pending.setText(name() + "\n" + answer);
                     pending = null;
                     lastAnswer = answer;
-                    reply(answer,true);
+                    reply(answer, true);
                     rememberForSession("あなた", message);
                     rememberForSession(name(), answer);
                     status.setText(label());
                     if (remember) {
-                        if(view.getContext() instanceof MuseOverlay overlay)overlay.sharedComment(message);
+                        if (view.getContext() instanceof MuseOverlay overlay) overlay.sharedComment(message);
                         store.add("chat", message, "user", 2);
                         store.add("chat", frame == null ? answer : "画面を参照した回答（本文は保存しません）", "assistant", 2);
                     }
@@ -185,12 +233,13 @@ final class ChatPanel {
                 }, error -> {
                     if (attempt != generation) return;
                     pending.setText(name() + "\n" + error);
-                    reply(error,false);
+                    reply(error, false);
                     pending = null;
                     if (draft().isBlank()) setInput(message);
                     status.setText(label());
                 });
     }
+
     private void extract(String user, String answer, int attempt) {
         String content = user + "\n" + answer;
         job = Ai.run(store, new Ai.Request("memory", content.substring(0, Math.min(content.length(), 4500)), "", "", ""),
