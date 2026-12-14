@@ -264,7 +264,7 @@ final class Ai {
             if(pocket){
                 JSONObject evidence=new JSONObject().put("画面",bounded(request.screen,115/divisor));
                 if(!request.memory.isBlank()) evidence.put("参考",bounded(request.memory,35/divisor));
-                payload=evidence.put("質問","どこが心に残った？なぜ？").toString();
+                payload=evidence.put("質問","今の場面、どこが心に残った？なぜ？").toString();
             } else {
                 payload=new JSONObject().put("user_input",request.user)
                         .put("external_screen_data",bounded(request.screen,980/divisor))

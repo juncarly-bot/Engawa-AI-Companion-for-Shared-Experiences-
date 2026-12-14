@@ -8,7 +8,11 @@ final class Evidence {
         var lines=new LinkedHashSet<String>();
         for(String line:text.split("\n")){
             String clean=NarrativeMemory.withoutClock(line).strip();
-            if(!clean.isEmpty())lines.add(clean);
+            if(clean.isEmpty())continue;
+            // OCR often splits a line that the view hierarchy already supplies in full.
+            String key=clean.replaceAll("[\\s　]+","");
+            if(key.length()>=6 && lines.stream().anyMatch(old->old.replaceAll("[\\s　]+","").contains(key)))continue;
+            lines.add(clean);
         }
         String page=String.join("\n",lines);
         if(page.length()>450 && lower!=null && !lower.isBlank() && !page.startsWith(lower))

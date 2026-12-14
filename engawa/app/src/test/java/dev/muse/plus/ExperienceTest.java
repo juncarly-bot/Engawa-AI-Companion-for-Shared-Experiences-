@@ -15,6 +15,7 @@ public class ExperienceTest {
         assertNull(PhoneRequest.parse("0分タイマーをセットして"));
     }
     @Test public void noDoubleEvidence(){
+        assertEquals("灯台の明かりが海を照らした",Evidence.page("灯台の明かりが海を照らした\n灯台の 明かりが\n海を照らした",null));
         assertEquals("約束\n再会",Evidence.page("約束\n再会\n約束\n再会",null));
         assertTrue(Evidence.page("あ".repeat(500),"字幕").startsWith("字幕"));
     }
