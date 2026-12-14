@@ -101,7 +101,7 @@ public final class MuseOverlay extends Service {
         view.setTranslationY(Ui.dp(this,5));
         view.animate().alpha(1).translationY(0).setDuration(180).start();
         view.setContentDescription(bubbleStyle+" "+line);
-        view.setTextColor(store.flag("lightBubble")?0xff302442:"思い出".equals(bubbleStyle)?Ui.ACCENT:Ui.TEXT);
+        view.setTextColor(store.flag("lightBubble") ? 0xff463458 : "思い出".equals(bubbleStyle) ? Ui.ACCENT : Ui.TEXT);
         if("驚き".equals(bubbleStyle))view.setTranslationY(Ui.dp(this,12));
         view.post(new Runnable(){
             int shown;
@@ -210,7 +210,7 @@ public final class MuseOverlay extends Service {
                 String frame = routineAnimation == null ? null : routineAnimation.frameAt(life.elapsedInAction());
                 if (frame != null) expression = frame;
             }
-            badge.setScaleY(routineScale(routine, life.elapsedInAction()));
+            badge.setScaleY(nativePack() ? 1f : routineScale(routine, life.elapsedInAction()));
             if (nextBlink == 0) nextBlink = now + blinkInterval();
             boolean allowBlink = !store.flag("disableBlink") && !expression.equals("sleep");
             if (allowBlink && now >= nextBlink) {
@@ -237,6 +237,7 @@ public final class MuseOverlay extends Service {
             String frameKey = stage + "/" + expression + "/" + blink + "/" + mouth;
             if(nativePack()){
                 if(badge.getBackground()!=mascot){badge.setBackground(mascot);badge.setText("");}
+                mascot.setFacing(posture.facing().name().toLowerCase(java.util.Locale.ROOT), posture.angle());
                 mascot.update(expression,stage,life.elapsedInAction(),restMove!=null&&restMove.isRunning(),
                         speaking,mouth,blink,!store.flag("disableBreathing"),saving,
                         store.number("gestureAmplitude",75)/75f);
@@ -493,7 +494,7 @@ public final class MuseOverlay extends Service {
         var power=getSystemService(PowerManager.class);
         new Thread(()->{
             try{
-                var art=new WebpMascot(getAssets(),power::isInteractive);
+                var art=new WebpMascot(getAssets(),power::isInteractive,512);
                 main.post(()->{
                     if(destroyed)return;
                     mascot=art;
@@ -655,8 +656,12 @@ public final class MuseOverlay extends Service {
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), packageHint, "", "", mood.label(), "姿勢",
                     before + " → " + posture.facing(), posture.reason(), "", 0, 0, "", 1));
         if (badge != null) {
-            if (badge.getCameraDistance() < 4000) badge.setCameraDistance(8000 * getResources().getDisplayMetrics().density);
-            badge.setRotationY(posture.angle());
+            if (nativePack() && mascot.hasObliquePoses()) {
+                badge.setRotationY(0f);
+            } else {
+                if (badge.getCameraDistance() < 4000) badge.setCameraDistance(8000 * getResources().getDisplayMetrics().density);
+                badge.setRotationY(Math.max(-10f, Math.min(10f, posture.angle() * 0.45f)));
+            }
         }
     }
 
@@ -774,7 +779,7 @@ public final class MuseOverlay extends Service {
         // Opening the chat turns the character to the user; the posture returns after it closes.
         if (open) posture.tick(SystemClock.elapsedRealtime(), new ViewingPosture.Input(false, true, 0));
         surface = Ui.column(this);
-        if (open) surface.setBackground(Ui.background(this, Ui.BG, 22));
+        if (open) surface.setBackground(Ui.outlined(this, Ui.BG, Ui.BORDER, 22));
         Ui.padding(surface, open ? 14 : 2, open ? 7 : 2);
         int focus = open ? WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                 : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
@@ -852,9 +857,10 @@ public final class MuseOverlay extends Service {
             if (!bubble.isBlank()) {
                 suggestion = Ui.text(this,bubble,store.number("bubbleText",14),Ui.TEXT);
                 presentBubble(suggestion);
-                suggestion.setMaxWidth(Ui.dp(this, 190));
-                suggestion.setBackground(Ui.background(this, store.flag("lightBubble")?0xffe8dff8:Ui.SURFACE, 14));
-                Ui.padding(suggestion, 12, 9);
+                suggestion.setMaxWidth(Ui.dp(this, 200));
+                suggestion.setBackground(Ui.outlined(this, store.flag("lightBubble") ? Ui.BUBBLE_LAVENDER : Ui.BUBBLE_BG, Ui.BORDER, 20));
+                suggestion.setElevation(Ui.dp(this, 4));
+                Ui.padding(suggestion, 14, 10);
                 suggestion.setMaxLines(4);
                 suggestion.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 suggestion.setOnClickListener(v -> render(true));
@@ -883,8 +889,8 @@ public final class MuseOverlay extends Service {
             badge = Ui.title(this, "", 13);
             badge.setGravity(Gravity.CENTER);
             badge.setAlpha(store.number("characterOpacity", 100) / 100f);
-            badge.setTextColor(Ui.ACCENT);
-            badge.setBackground(Ui.background(this, Ui.SURFACE, 30));
+            badge.setTextColor(Ui.WOOD);
+            badge.setBackground(Ui.outlined(this, Ui.BUBBLE_BG, Ui.BORDER, 999));
             var artwork = nativePack()?mascot:CharacterPack.expression(this, mood.expression());
             if (artwork != null) {
                 badge.setBackground(artwork);
