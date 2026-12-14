@@ -14,7 +14,7 @@ mkdir -p "$ANDROID_AVD_HOME"
 adb start-server
 avdmanager create avd --name MuseCI --path "$ANDROID_AVD_HOME/MuseCI.avd" \
   --package 'system-images;android-35;default;x86_64' <<< no
-if [[ -n "${MUSE_REAL_MODEL:-}" ]]; then
+if [[ -n "${EXPERIENCE:-}${MUSE_REAL_MODEL:-}" ]]; then
   sed -i '/^disk\.dataPartition\.size=/d' "$ANDROID_AVD_HOME/MuseCI.avd/config.ini"
   printf '\ndisk.dataPartition.size=10G\n' >>"$ANDROID_AVD_HOME/MuseCI.avd/config.ini"
 fi
@@ -57,6 +57,7 @@ until [[ $(timeout 12 adb shell getprop sys.boot_completed 2>>"$adb_log" | tr -d
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
 gradle_args=(:app:connectedDebugAndroidTest)
 if [[ -n "${MUSE_REAL_MODEL:-}" ]]; then
   gradle_args+=(
