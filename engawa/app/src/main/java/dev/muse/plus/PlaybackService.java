@@ -24,20 +24,15 @@ public final class PlaybackService extends Service {
         try {
             getSystemService(NotificationManager.class).createNotificationChannel(
                     new NotificationChannel("playback","再生音の分析",NotificationManager.IMPORTANCE_LOW));
-            app=i.getStringExtra("app");
+            app="";
             var stop=PendingIntent.getService(this,42,new Intent(this,PlaybackService.class),PendingIntent.FLAG_IMMUTABLE);
             startForeground(407,new Notification.Builder(this,"playback").setSmallIcon(android.R.drawable.ic_media_play)
-                    .setContentTitle("Engawa · 再生音の分析").setContentText(app+" の表示中のみ")
+                    .setContentTitle("Engawa · 再生音の分析").setContentText("許可された前面アプリのみ")
                     .setOngoing(true).addAction(new Notification.Action.Builder(null,"停止",stop).build()).build());
-            int uid=getPackageManager().getPackageUid(app,0);
-            String[] names=getPackageManager().getPackagesForUid(uid);
-            if(uid==android.os.Process.myUid() || names==null || names.length!=1)throw new IllegalArgumentException();
             projection=getSystemService(MediaProjectionManager.class).getMediaProjection(Activity.RESULT_OK,i.getParcelableExtra("grant",Intent.class));
             projection.registerCallback(new MediaProjection.Callback(){
                 @Override public void onStop(){shutdown();stopSelf();}
             },main);
-            config=new AudioPlaybackCaptureConfiguration.Builder(projection).addMatchingUid(uid)
-                    .addMatchingUsage(AudioAttributes.USAGE_GAME).addMatchingUsage(AudioAttributes.USAGE_MEDIA).build();
             poll();
         }catch(Exception e){failed();}
         return START_NOT_STICKY;
@@ -48,7 +43,7 @@ public final class PlaybackService extends Service {
     }
     private boolean allowed(){
         var overlay=MuseOverlay.active;
-        return !closed && overlay!=null && overlay.audioAllowed(app)
+        return !closed && !app.isEmpty() && Store.get(this).flag("audioContext") && overlay!=null && overlay.audioAllowed(app)
                 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED;
     }
     private void pause(){
@@ -56,28 +51,49 @@ public final class PlaybackService extends Service {
         if(yam!=null){yam.close();yam=null;}
         if(words!=null){words.close();words=null;}
     }
+    private boolean bind(String candidate){
+        try {
+            int uid=getPackageManager().getPackageUid(candidate,0);
+            String[] names=getPackageManager().getPackagesForUid(uid);
+            if(uid==android.os.Process.myUid() || names==null || names.length!=1 || !candidate.equals(names[0]))return false;
+            config=new AudioPlaybackCaptureConfiguration.Builder(projection).addMatchingUid(uid)
+                    .addMatchingUsage(AudioAttributes.USAGE_GAME).addMatchingUsage(AudioAttributes.USAGE_MEDIA).build();
+            app=candidate;
+            return true;
+        }catch(Exception unavailable){return false;}
+    }
     private void poll(){
         if(closed)return;
         if(MuseOverlay.active==null || !Store.get(this).flag("observe")){shutdown();stopSelf();return;}
+        var access=ScreenAccess.active;
+        String next=access==null?"":access.foregroundApp();
+        if(!app.equals(next)){
+            if(running)pause();
+            if(!app.isEmpty())MuseOverlay.active.clearAudio();
+            app="";
+            if(!next.isEmpty())bind(next);
+        }
         if(!allowed()){if(running)pause();}
         else if(!running){
             running=true;
             int token=++generation;
-            new Thread(()->capture(token),"EngawaPlayback").start();
+            var bound=config;
+            new Thread(()->capture(token,bound),"EngawaPlayback").start();
         }
         main.postDelayed(this::poll,750);
     }
     @android.annotation.SuppressLint("MissingPermission")
-    private void capture(int token){
+    private void capture(int token,AudioPlaybackCaptureConfiguration bound){
         AudioRecord record=null;
         try{
-            record=new AudioRecord.Builder().setAudioPlaybackCaptureConfig(config)
+            record=new AudioRecord.Builder().setAudioPlaybackCaptureConfig(bound)
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000)
                             .setChannelMask(AudioFormat.CHANNEL_IN_MONO).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
                     .setBufferSizeInBytes(64000).build();
             record.startRecording();
             var sound=new SoundWindow();
             short[] block=new short[4000];
+            boolean installed=SoundModel.yam(this).isFile(), asr=SoundModel.ready(this);
             boolean priority=false;
             var slots=new java.util.concurrent.Semaphore(5);
             PhraseBuffer phrases=new PhraseBuffer();
@@ -91,7 +107,7 @@ public final class PlaybackService extends Service {
                 if(sample!=null)priority=false;
                 if(!slots.tryAcquire()){phrases=new PhraseBuffer();continue;}
                 long at=SystemClock.uptimeMillis();
-                short[] slice=Store.get(this).flag("yamnet")?block.clone():null;
+                short[] slice=installed && Store.get(this).flag("yamnet")?block.clone():null;
                 main.post(()->{
                     slots.release();
                     if(token!=generation)return;
@@ -103,7 +119,7 @@ public final class PlaybackService extends Service {
                             if(token==generation && allowed())MuseOverlay.active.acoustic(app,at,hits);
                         });
                     }
-                    if(sample!=null && !MuseOverlay.active.conserveObservationPower() && Store.get(this).flag("playbackWords")
+                    if(asr && sample!=null && !MuseOverlay.active.conserveObservationPower() && Store.get(this).flag("playbackWords")
                             && !getSystemService(PowerManager.class).isPowerSaveMode()){
 
                         if(words==null)words=new PlaybackWords();

@@ -45,6 +45,7 @@ public final class MuseOverlay extends Service {
     private final BroadcastReceiver display = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                PhoneTools.stop();
                 closeEditor();
                 if(quickChat!=null)quickChat.stop();
                 answering=false;
@@ -569,6 +570,7 @@ public final class MuseOverlay extends Service {
         active = this;
         startForeground(301, notification("待機中"));
         if (surface == null) render(false);
+        if(!main.hasCallbacks(recover)) main.postDelayed(recover,1500);
         if (intent != null && intent.hasExtra("voiceText")) {
             render(true);
             if (chat != null) chat.setInput(intent.getStringExtra("voiceText"));
@@ -1251,11 +1253,23 @@ public final class MuseOverlay extends Service {
     private void scheduleNarrativeSave() { main.removeCallbacks(saveNarrative); main.postDelayed(saveNarrative, 30000); }
     void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();}
 
+    // A transition can happen while the IME is still open or before the service binds.
+    // Re-arm only a missing observation. Do not reset the debounce timer on static screens.
+    private final Runnable recover = new Runnable() {
+        public void run(){
+            if(destroyed)return;
+            if(eligible() && !PhoneTools.running() && observationJob==null && !main.hasCallbacks(observe)){
+                String app=ScreenAccess.active.foregroundApp();
+                if(!app.isEmpty())schedule(app);
+            }
+            main.postDelayed(this,conserveObservationPower()?30000:10000);
+        }
+    };
+
     private boolean eligible() {
         PowerManager power = getSystemService(PowerManager.class);
         return !atVeranda && editor==null && !answering && surface != null && !expanded && store.flag("observe") && ScreenAccess.active != null
-                && power.isInteractive() && power.getCurrentThermalStatus() < PowerManager.THERMAL_STATUS_SEVERE
-                && !Rules.quiet(LocalTime.now().getHour(), store.number("quietFrom", 22), store.number("quietTo", 7));
+                && power.isInteractive() && power.getCurrentThermalStatus() < PowerManager.THERMAL_STATUS_SEVERE;
     }
 
     private void resetScene() {
@@ -1281,7 +1295,7 @@ public final class MuseOverlay extends Service {
 
     private void schedule(String pkg) {
         if (!eligible() || PhoneTools.running()) return;
-        if (!Rules.permittedPackage(pkg, store.text("allow", ""), store.text("deny", ""))) {
+        if (!store.permitted(pkg)) {
             if (!packageHint.isEmpty() && !ScreenAccess.active.stillOn(packageHint)) {
                 cancelObservation();
                 resetScene();
@@ -1293,6 +1307,7 @@ public final class MuseOverlay extends Service {
             resetScene();
             cancelObservation();
             packageHint = pkg;
+            lastEvaluation=0; // Rate and spend limits still apply across apps.
             var launcher=getPackageManager().resolveActivity(
                     new android.content.Intent(android.content.Intent.ACTION_MAIN)
                             .addCategory(android.content.Intent.CATEGORY_HOME),
@@ -1344,6 +1359,7 @@ public final class MuseOverlay extends Service {
     }
     private long lastVoiced;
     private boolean voiceReady(long now) {
+        if(Rules.quiet(LocalTime.now().getHour(),store.number("quietFrom",22),store.number("quietTo",7)))return false;
         return lastVoiced == 0 || now - lastVoiced >= 1000L * Math.max(20,store.number("voiceGapSeconds",90));
     }
     private boolean speechReady(long now) {
@@ -1383,7 +1399,8 @@ public final class MuseOverlay extends Service {
         boolean conserve = conserveObservationPower();
         long minimum = conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
-        long sampleInterval = cognition.interval(Rules.viewingSampleInterval(store.flag("sampleViewing"), conserve, viewing, minimum),SystemClock.uptimeMillis());
+        // Before the first classification a video may have no view events (SurfaceView).
+        long sampleInterval = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
         long wait = Rules.remainingInterval(now, sampleInterval == 0 ? lastEvaluation : lastScreenSample,
                 sampleInterval == 0 ? minimum : sampleInterval);
         if (wait > 0) {
@@ -1392,7 +1409,7 @@ public final class MuseOverlay extends Service {
         }
         boolean evaluateNow = Rules.remainingInterval(now, lastEvaluation, minimum) == 0;
         lastScreenSample = now;
-        if (evaluateNow) lastEvaluation = now;
+
         int attempt = generation;
         state("画面を観察中");
         ScreenAccess.active.capture(false, frame -> {
@@ -1402,7 +1419,7 @@ public final class MuseOverlay extends Service {
                 return;
             }
 
-            if (evaluateNow) evaluate(frame, attempt);
+            if (evaluateNow) { lastEvaluation=now; evaluate(frame, attempt); }
             else {
                 rememberFrame(frame);
                 state("観察待機中");
@@ -1416,7 +1433,8 @@ public final class MuseOverlay extends Service {
             awareness.sensor("画面", false, failure);
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), packageHint, "", "", mood.label(),
                     "画面を取得できない", "", "縮退（音声・会話は継続）", "", 0, 0, failure, 1));
-            state("観察待機中");
+            state("画面を取得できません。保護・入力中の画面を除き再試行します");
+            if(!main.hasCallbacks(observe))main.postDelayed(observe,conserve?90000:15000);
         });
     }
     private long lastHomePlay;
@@ -1467,9 +1485,14 @@ public final class MuseOverlay extends Service {
                 + (s.userSpeaking() ? " / 利用者発話中" : "") + (s.mediaDialogue() ? " / 再生音の会話" : "")
                 + (s.tense() ? " / 緊迫" : "") + " / 10分の発言 " + s.recentUtterances();
     }
+    private long samplePeriod(String activity,boolean conserve,long minimum){
+        if(!conserve && store.flag("sampleViewing") && (activity.isBlank() || "自動".equals(activity)))
+            return Math.min(15000,minimum);
+        return Rules.viewingSampleInterval(store.flag("sampleViewing"),conserve,activity,minimum);
+    }
     private void scheduleReplay(String activity, long fallback) {
         if (main.hasCallbacks(observe)) return;
-        long replay = Rules.viewingSampleInterval(store.flag("sampleViewing"), conserveObservationPower(), activity, 20000);
+        long replay = samplePeriod(activity,conserveObservationPower(),20000);
         main.postDelayed(observe, replay > 0 ? cognition.interval(replay,SystemClock.uptimeMillis()) : fallback);
     }
     /** Long quiet stretches in a game or study build shared concentration instead of chatter. */
@@ -1593,12 +1616,16 @@ public final class MuseOverlay extends Service {
             return;
         }
         long elapsed = SystemClock.elapsedRealtime();
+        boolean nativeVision=store.flag("observeVision") && store.flag("embeddedVision")
+                && "embedded".equals(store.text("mode","mock"))
+                && ModelManager.projection(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile()
+                && !conserveObservationPower() && frame.text().strip().length()<120;
         if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (salientAudio && !sameScreen ? 45000 : 120000))
-                && Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
+                && (nativeVision || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
                 (store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"))
                         || Ai.localVisionForDeepSeek(store),
-                frame.text().strip().length())) {
+                frame.text().strip().length()))) {
             lastVisualCapture = elapsed;
             // The capture API requires a minimum interval, and independently rechecks the allowed window.
             main.postDelayed(() -> {

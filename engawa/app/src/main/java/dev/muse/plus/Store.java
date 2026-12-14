@@ -49,6 +49,9 @@ final class Store extends SQLiteOpenHelper {
         }
     }
     String text(String key, String fallback) { return prefs.getString(key, fallback); }
+    boolean permitted(String app) {
+        return Rules.permittedPackage(app,flag("ordinaryApps")?"*":text("allow",""),text("deny",""));
+    }
     boolean flag(String key) { return prefs.getBoolean(key, false); }
     int number(String key, int fallback) { return prefs.getInt(key, fallback); }
 

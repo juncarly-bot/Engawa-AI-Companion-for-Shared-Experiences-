@@ -68,6 +68,51 @@ public final class ScreenAccess extends AccessibilityService {
         return current != null && current.app().equals(app);
     }
 
+    record Snapshot(Target target,int structure) {}
+    Snapshot snapshot(){
+        Target t=target();
+        if(t==null)return null;
+        String text=treeText(t.id());
+        return text==null?null:new Snapshot(t,text.hashCode());
+    }
+
+    // Require an unambiguous visible accessible control. Never guess coordinates.
+    AccessibilityNodeInfo control(Snapshot expected,String label){
+        if(expected==null || !expected.equals(snapshot()))return null;
+        AccessibilityNodeInfo found=null;
+        for(var w:getWindows()){
+            if(w.getId()!=expected.target.id())continue;
+            var nodes=new ArrayDeque<AccessibilityNodeInfo>();
+            var root=w.getRoot();
+            if(root==null)return null;
+            nodes.add(root);
+            int count=0;
+            while(!nodes.isEmpty() && ++count<=600){
+                var n=nodes.removeFirst();
+                if(n.isVisibleToUser() && n.isEnabled() && !n.isEditable() &&
+                        (label.equals(n.getText()==null?"":n.getText().toString()) ||
+                         label.equals(n.getContentDescription()==null?"":n.getContentDescription().toString()))){
+                    var button=n;
+                    for(int i=0;i<2 && button!=null && !button.isClickable();i++)button=button.getParent();
+                    if(button!=null && button.isClickable() && button.isEnabled() && button.isVisibleToUser()){
+                        if(found!=null && !found.equals(button))return null;
+                        found=button;
+                    }
+                }
+                for(int i=0;i<Math.min(100,n.getChildCount());i++){
+                    var child=n.getChild(i);
+                    if(child!=null)nodes.add(child);
+                }
+            }
+            if(!nodes.isEmpty())return null;
+        }
+        return found;
+    }
+    String foregroundApp() {
+        Target t=target();
+        return t==null ? "" : t.app();
+    }
+
     private Target target() {
         PowerManager power = getSystemService(PowerManager.class);
         if (!power.isInteractive() || getSystemService(KeyguardManager.class).isKeyguardLocked()) return null;
@@ -81,7 +126,7 @@ public final class ScreenAccess extends AccessibilityService {
             if (root == null || root.getPackageName() == null) continue;
             String pkg = root.getPackageName().toString();
             if (pkg.equals(getPackageName())) return null;
-            if (!Rules.permittedPackage(pkg, store.text("allow", ""), store.text("deny", ""))) return null;
+            if (!store.permitted(pkg)) return null;
             return new Target(window.getId(), pkg);
         }
         return null;
@@ -90,7 +135,7 @@ public final class ScreenAccess extends AccessibilityService {
     void capture(boolean includeImage, Consumer<Frame> success, Consumer<String> failure) {
         Target target = target();
         if (target == null) {
-            failure.accept("画面参照には Android 14 以降と許可リスト内の画面が必要です");
+            failure.accept("画面参照には Android 14 以降と観察できるアプリの画面が必要です");
             return;
         }
         if (captureInFlight || SystemClock.uptimeMillis() - lastCapture < 1100) {
@@ -185,6 +230,7 @@ public final class ScreenAccess extends AccessibilityService {
             return;
         }
         String text = structure + "\n" + recognized;
+        if (Rules.confidential(text)) { failure.accept("機密情報を検出したため観察を休止"); return; }
         success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower));
     }
 
@@ -213,7 +259,7 @@ public final class ScreenAccess extends AccessibilityService {
                     if (child != null) nodes.addLast(child);
                 }
             }
-            return nodes.isEmpty() ? content.toString() : null;
+            return nodes.isEmpty() && !Rules.confidential(content.toString()) ? content.toString() : null;
         }
         return null;
     }
