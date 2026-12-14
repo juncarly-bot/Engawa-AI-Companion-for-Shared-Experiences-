@@ -86,9 +86,12 @@ final class CompanionData {
     /**
      * status: open, hit, miss, partial, undecidable, revised. position: story position text ("第2話 12:40")
      * or "". revises / revisedBy: ids linking a change of mind (0 = none); the old record is unchanged.
+     * rule: how the result was decided ("同じ出来事", "反対の出来事", "起きなかったと明示", "別の人物が同じことをした",
+     * "相手が違う", "相手側が勝った", "モデルの判定と画面が一致", "画面の文によりモデルの判定を訂正", "語の一致"), "" while open.
      */
     record PredictionView(long id, String work, String subject, String expect, String basis, int confidence, String status,
-                          String statusLabel, String position, long made, long settled, String evidence, long revises, long revisedBy) {}
+                          String statusLabel, String position, long made, long settled, String evidence, long revises, long revisedBy,
+                          String rule) {}
 
     /** Newest first; {@code work} is a work title or null for all (games without a work use their app). */
     static List<PredictionView> predictions(Context context, String work, int limit) {
@@ -120,7 +123,7 @@ final class CompanionData {
     private static PredictionView view(Predictions.Prediction p) {
         return new PredictionView(p.id, p.title.isEmpty() ? p.scope.replaceFirst("^app:", "") : p.title, p.subject, p.expect, p.basis,
                 p.confidence, p.status.name().toLowerCase(java.util.Locale.ROOT), p.status.label(), p.pos >= 0 ? StoryGraph.describe(p.pos) : "",
-                p.made, p.resolvedWall, p.evidence, p.revises, p.revisedBy);
+                p.made, p.resolvedWall, p.evidence, p.revises, p.revisedBy, p.rule);
     }
 
     private static NarrativeMemory memory(Context context) {

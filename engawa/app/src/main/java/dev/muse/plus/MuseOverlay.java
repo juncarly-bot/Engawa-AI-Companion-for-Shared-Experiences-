@@ -162,6 +162,7 @@ public final class MuseOverlay extends Service {
             long now = SystemClock.elapsedRealtime();
             String activity = viewingStatus();
             life.tick(now, LifeHost.context(store, mood, activity, LocalTime.now().getHour()));
+            LifeHost.overlayTicked(now);
             applyPosture(now, activity);
             var routine = life.action();
             if (routine != presentedAction) {
@@ -641,7 +642,7 @@ public final class MuseOverlay extends Service {
 
     /** Three-quarter turn toward the watched screen, toward the user while talking, then back. */
     private void applyPosture(long now, String activity) {
-        boolean coViewing = !atHome && !packageHint.isEmpty() && ScreenAccess.active != null && store.flag("observe")
+        boolean coViewing = !atHome && !LifeHost.homeVisible(now) && !packageHint.isEmpty() && ScreenAccess.active != null && store.flag("observe")
                 && java.util.Set.of("動画", "ゲーム", "読書", "勉強").contains(activity);
         boolean talking = !bubble.isEmpty() || speaking || autoVoice || characterTouched
                 || awareness.userSpeaking(SystemClock.uptimeMillis());
