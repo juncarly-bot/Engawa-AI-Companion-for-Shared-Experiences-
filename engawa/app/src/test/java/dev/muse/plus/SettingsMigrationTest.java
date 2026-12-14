@@ -99,6 +99,15 @@ public class SettingsMigrationTest {
         assertEquals(88, prefs.getInt("gestureRate", -1));
     }
 
+    @Test public void freshInstallIsExpressiveWithoutGrantingConsent() {
+        FakePrefs prefs = new FakePrefs();
+        SettingsMigration.migrate(prefs);
+        assertEquals("lively", prefs.getString(SettingsMigration.KEY_PRESET, ""));
+        assertEquals(76, prefs.getInt("frequency", 0));
+        for (String key : new String[]{"joinedV1","ordinaryApps","observe","tools","speakProactive","shareContext"})
+            assertFalse(prefs.contains(key));
+    }
+
     @Test public void presetsApplyCleanlyWithoutSilentlyEnablingVoiceOrSharing() {
         FakePrefs prefs = new FakePrefs();
         prefs.data.put("speakProactive", false);
