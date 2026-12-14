@@ -81,6 +81,24 @@ public final class WalkTest {
             var in=new android.os.ParcelFileDescriptor.AutoCloseInputStream(fd)){in.readAllBytes();}
         SystemClock.sleep(1200);
     }
+    private void readTrace()throws Exception{
+        log.println("TRACE");
+        launch("dev.muse.plus/.MainActivity");
+        tap("設定");
+        String diagnostics="開発者向け設定・デバッグ情報";
+        for(int i=0;i<15 && find(diagnostics)==null;i++){
+            for(var n:nodes())if(n.isScrollable() && n.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))break;
+            SystemClock.sleep(500);
+        }
+        tap(diagnostics);
+        tap("AI の判断トレース");
+        for(int i=0;i<30;i++){
+            boolean more=false;
+            for(var n:nodes())if(n.isScrollable() && n.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)){more=true;break;}
+            if(!more)break;
+            SystemClock.sleep(500);
+        }
+    }
     @Test public void tenMinutes()throws Exception{
         Assume.assumeTrue("isolated AVD", "true".equals(InstrumentationRegistry.getArguments().getString("experience")));
         var ins=InstrumentationRegistry.getInstrumentation();
@@ -119,6 +137,7 @@ public final class WalkTest {
             waitFor("前のページ");
             SystemClock.sleep(2400);
             nodes();shot();
+            readTrace();
         }finally{log.close();}
     }
 }

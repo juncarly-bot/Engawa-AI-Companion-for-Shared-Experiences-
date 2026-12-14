@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
@@ -49,11 +48,9 @@ public final class MainActivity extends Activity {
     private ChatPanel chat;
     private Voice voice;
     private SpeechRecognizer recognizer;
-    private Ai.Job planner;
     private boolean overlayVoice;
     private boolean foreground;
     private String page = "";
-    private AlertDialog planDialog;
     private final Handler modelUi = new Handler(Looper.getMainLooper());
     private final Runnable refreshModelUi = this::updateModelUi;
     private TextView modelStatus;
@@ -126,12 +123,10 @@ public final class MainActivity extends Activity {
         foreground = false;
         if (veranda != null) veranda.running(false);
         modelUi.removeCallbacks(refreshModelUi);
-        cancelPlan();
         super.onPause();
     }
 
     @Override protected void onDestroy() {
-        cancelPlan();
         if (chat != null) chat.stop();
         if (recognizer != null) recognizer.destroy();
         voice.close();
@@ -250,7 +245,7 @@ public final class MainActivity extends Activity {
     String setupHint(){
         if(!store.flag("observe"))return "画面の観察はオフです";
         if(ScreenAccess.active==null)return "ユーザー補助で Engawa をオンにしてください";
-        if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "観察するアプリを選んでください";
+        if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "対象を広げるには設定で再同意してください";
         String mode=store.text("mode","mock");
         if("mock".equals(mode))return "お試し中 · 実際の感想にはAIを選んでください";
         if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
@@ -279,19 +274,18 @@ public final class MainActivity extends Activity {
         if (starting || awaitingOverlay) return;
         if (!store.flag("joinedV1")) {
             boolean[] choices = {store.prefs.getBoolean("observe", true),
-                    store.prefs.getBoolean("audioContext", true), store.prefs.getBoolean("tools", true),
-                    store.prefs.getBoolean("ordinaryApps",store.text("allow","").isBlank() && !store.prefs.contains("allow"))};
-            new AlertDialog.Builder(this).setTitle("一緒に過ごす範囲")
+                    store.prefs.getBoolean("audioContext", true), store.prefs.getBoolean("tools", true)};
+            boolean legacy=store.prefs.contains("allow") || store.prefs.contains("ordinaryApps");
+            new AlertDialog.Builder(this).setTitle(legacy?"以前の対象範囲で一緒に過ごす":"一緒に過ごす · 機密・除外アプリを除く")
                     .setMultiChoiceItems(new String[]{
                         "画面を読み、感想を吹き出しで表示",
                         "前面の再生音を分析（マイク不使用・送信許可時は認識文も共有）",
-                        "会話で頼んだ操作を許可",
-                        "除外したアプリ以外を対象にする（オフで指定制）"
+                        "会話で頼んだ操作を許可"
                     }, choices, (d,i,v)->choices[i]=v)
                     .setPositiveButton("同意して開始", (d,w)->{
                         var edit=store.prefs.edit().putBoolean("joinedV1",true)
                             .putBoolean("observe",choices[0]).putBoolean("audioContext",choices[0] && choices[1])
-                            .putBoolean("tools",choices[2]).putBoolean("ordinaryApps",choices[3]);
+                            .putBoolean("tools",choices[2]).putBoolean("ordinaryApps",store.prefs.getBoolean("ordinaryApps",!legacy));
                         for(String key:new String[]{"sampleViewing","observeVision","yamnet","playbackWords"})
                             if(!store.prefs.contains(key))edit.putBoolean(key,key.equals("observeVision")
                                     ? choices[0] && !store.flag("cloudVision") : true);
@@ -786,12 +780,22 @@ public final class MainActivity extends Activity {
             Ui.spaced(privacyCard, Ui.subtleRowButton(this, "アクセシビリティ設定を開く",
                     () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), 6);
         }
-        addToggleTo(privacyCard, "除外したアプリ以外を観察", "オフにすると指定したアプリだけを対象にします", "ordinaryApps");
-        Ui.spaced(privacyCard, Ui.subtleRowButton(this, store.flag("ordinaryApps")?"観察しないアプリを選ぶ":"観察を許可するアプリを選ぶ", this::chooseApps), 8);
+        if(!store.flag("ordinaryApps") && (store.prefs.contains("allow") || store.prefs.contains("ordinaryApps"))){
+            Ui.spaced(privacyCard,Ui.subtleRowButton(this,"以前の対象制限を解除する",()->
+                    new AlertDialog.Builder(this).setTitle("通常のアプリを対象にしますか？")
+                            .setMessage("以前の指定範囲を広げ、画面・再生音・操作の許可を通常アプリに適用します。機密画面と除外リストは維持します。")
+                            .setPositiveButton("同意する",(d,w)->{
+                                store.prefs.edit().putBoolean("ordinaryApps",true).apply();
+                                refreshObservation();
+                                settings();
+                            }).setNegativeButton("以前のまま",null).show()),6);
+        }
+        Ui.spaced(privacyCard,Ui.subtleRowButton(this,"観察・操作から除外するアプリ",this::excludeApps),6);
 
         addToggleTo(privacyCard, "再生音の認識を観察に利用する", "録音ファイルは保存しません", "audioContext");
         addToggleTo(privacyCard, "会話で頼んだ操作を許可する", "画面のボタンは押す前に確認します", "tools");
-        addToggleTo(privacyCard, "画像対応AIで画面も見る", "外部画像送信には別途クラウドと画像の許可が必要です", "observeVision");
+        if(store.flag("embeddedVision") || store.flag("cloudVision") || store.flag("localVision") || store.flag("deepseekLocalVision"))
+            addToggleTo(privacyCard,"画像理解を許可","外部画像送信は別の許可が必要です","observeVision");
         if(store.flag("audioContext")) Ui.spaced(privacyCard,Ui.subtleRowButton(this,"音の種類・日本語の認識を追加",()->{
             var box=Ui.column(this);
             soundModels(box);
@@ -859,7 +863,6 @@ public final class MainActivity extends Activity {
         Ui.spaced(diagCard, Ui.subtleRowButton(this, "デバッグ情報・53動作プレビュー", this::diagnostics), 8);
         Ui.spaced(diagCard, Ui.subtleRowButton(this, "AI の判断トレース", this::decisionTrace), 8);
         Ui.spaced(diagCard, Ui.subtleRowButton(this, "観察・操作ログ", this::logs), 8);
-        Ui.spaced(diagCard, Ui.subtleRowButton(this, "スマートフォン操作テスト", this::tools), 8);
         Ui.spaced(root, diagCard, 12);
 
         LinearLayout expCard = Ui.card(this);
@@ -934,7 +937,6 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
-            if(key.equals("ordinaryApps")) { PhoneTools.stop(); refreshObservation(); settings(); }
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();
@@ -1013,7 +1015,7 @@ public final class MainActivity extends Activity {
         catch (Exception error) { toast("Android Keystore に保存できませんでした"); }
     }
 
-    private void chooseApps() {
+    private void excludeApps() {
         var intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         ArrayList<String> pkg = new ArrayList<>();
         ArrayList<String> labels = new ArrayList<>();
@@ -1026,15 +1028,16 @@ public final class MainActivity extends Activity {
                 labels.add(item.loadLabel(getPackageManager()).toString());
             }
         }
-        String listKey=store.flag("ordinaryApps")?"deny":"allow";
+        String listKey="deny";
         var chosen = new java.util.LinkedHashSet<>(java.util.Arrays.asList(store.text(listKey, "").split("[,\\s]+")));
         chosen.remove("");
         boolean[] selected = new boolean[pkg.size()];
         for (int i = 0; i < pkg.size(); i++) selected[i] = chosen.contains(pkg.get(i));
-        new AlertDialog.Builder(this).setTitle(store.flag("ordinaryApps")?"観察しないアプリ":"観察を許可するアプリ")
+        new AlertDialog.Builder(this).setTitle("チェックしたアプリは除外")
                 .setMultiChoiceItems(labels.toArray(new String[0]), selected, (d, i, checked) -> {
                     if (checked) chosen.add(pkg.get(i)); else chosen.remove(pkg.get(i));
                 }).setPositiveButton("保存", (d, w) -> {
+                    PhoneTools.stop();
                     store.prefs.edit().putString(listKey, String.join(",", chosen)).apply();
                     refreshObservation();
                 }).setNegativeButton("取消", null).show();
@@ -1633,71 +1636,7 @@ public final class MainActivity extends Activity {
                 }).show();
     }
 
-    private void tools() {
-        page = "tools";
-        base("スマートフォン操作", true);
-        button("開発者向け設定に戻る", this::developerSettings);
-        EditText input = Ui.input(this, "具体的な操作を入力", "");
-        root.addView(input);
-        button("操作案を作成", () -> {
-            if (!store.flag("tools")) { toast("設定で会話での操作を許可してください"); return; }
-            String command = input.getText().toString().strip();
-            if (command.isBlank() || command.length() > 1000) { toast("操作は1〜1000文字で入力してください"); return; }
-            cancelPlan();
-            planner = Ai.run(store, new Ai.Request("tools", command, "", installedApps(), ""), ignored -> {}, raw -> {
-                if (!foreground || !page.equals("tools")) return;
-                try { confirmTools(Rules.checkedTools(raw)); }
-                catch (Exception error) { toast("対応できる明確な操作がありません"); }
-            }, this::toast);
-        });
-        button("操作を中断", () -> {
-            cancelPlan();
-            PhoneTools.stop();
-            if (MuseOverlay.active != null) MuseOverlay.active.operationState(false);
-            toast("操作を中断しました");
-        });
-    }
-
-    private String installedApps() {
-        var launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
-        StringBuilder result = new StringBuilder();
-        for (var app : getPackageManager().queryIntentActivities(launcher, 0)) {
-            if (result.length() > 3000) break;
-            result.append(app.loadLabel(getPackageManager())).append(": ").append(app.activityInfo.packageName).append('\n');
-        }
-        return result.toString();
-    }
-
-    private void confirmTools(JSONArray steps) {
-        StringBuilder summary = new StringBuilder();
-        for (int i = 0; i < steps.length(); i++) {
-            JSONObject step = steps.optJSONObject(i);
-            summary.append(i + 1).append(". ").append(step.optString("tool")).append("  ").append(step.optString("arg")).append('\n');
-        }
-        planDialog = new AlertDialog.Builder(this).setTitle("操作内容を確認")
-                .setMessage(summary + "\n表示した操作のみ実行します。")
-                .setNegativeButton("取消", null).setPositiveButton("実行", (d, w) -> {
-                    if (!foreground || !store.flag("tools")) return;
-                    if (steps.length() > 1 && MuseOverlay.active == null) {
-                        toast("複数操作には、中断ボタンを使えるよう先に常駐を開始してください。");
-                        return;
-                    }
-                    PhoneTools.execute(this, steps, value -> {
-                        if (MuseOverlay.active != null) MuseOverlay.active.operationState(false);
-                        toast(value);
-                    });
-                }).show();
-    }
-
-    private void cancelPlan() {
-        if (planner != null) planner.cancel();
-        planner = null;
-        if (planDialog != null) planDialog.dismiss();
-        planDialog = null;
-    }
-
     private void stopAll() {
-        cancelPlan();
         if (recognizer != null) recognizer.cancel();
         PhoneTools.stop();
         Ai.cancelAll();

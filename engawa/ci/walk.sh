@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Called only on a disposable fresh AVD from run-android-tests.sh.
-[[ $ANDROID_SERIAL == emulator-5556 && $(adb shell getprop ro.kernel.qemu | tr -d '\r') == 1 ]]
+[[ $ANDROID_SERIAL == emulator-5556 ]]
+adb shell getprop | grep -E "\[(ro.boot.qemu|ro.kernel.qemu)\]: \[1\]"
 mkdir -p build/walk
 adb shell wm size 1080x2160
 adb shell wm density 420
