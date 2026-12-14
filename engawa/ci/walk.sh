@@ -21,8 +21,6 @@ adb shell -T "run-as dev.muse.plus sh -c 'cat > shared_prefs/muse.xml'" <<'XML'
 <string name="talkStyle">lively</string><int name="frequency" value="76"/><int name="bubbleGapSeconds" value="40"/></map>
 XML
 adb shell settings put system screen_off_timeout 1800000
-adb shell settings put secure enabled_accessibility_services dev.muse.plus/dev.muse.plus.ScreenAccess
-adb shell settings put secure accessibility_enabled 1
 adb shell am instrument -w -e experience true -e class dev.muse.plus.WalkTest dev.muse.plus.test/androidx.test.runner.AndroidJUnitRunner | tee build/walk/run.txt
 adb exec-out run-as dev.muse.plus tar cf - cache/walk | tar xf - -C build/walk
 grep -F 'OK (1 test)' build/walk/run.txt

@@ -52,6 +52,7 @@ public final class WalkTest {
             if(n!=null)return n;
             SystemClock.sleep(400);
         }
+        for(var n:nodes())log.println("window "+n.getPackageName()+" "+n.getText());
         throw new AssertionError("Missing "+name+" "+last);
     }
     private void tap(String name){
@@ -112,6 +113,10 @@ public final class WalkTest {
         start=SystemClock.elapsedRealtime();
         try{
             launch("dev.muse.plus/.MainActivity");
+            for(String cmd:new String[]{"enabled_accessibility_services dev.muse.plus/dev.muse.plus.ScreenAccess","accessibility_enabled 1"}){
+                try(var fd=ui.executeShellCommand("settings put secure "+cmd); var in=new android.os.ParcelFileDescriptor.AutoCloseInputStream(fd)){in.readAllBytes();}
+            }
+            SystemClock.sleep(3500);
             tap("一緒に過ごす");
             tap("同意して開始");
             waitFor("常駐を停止");
