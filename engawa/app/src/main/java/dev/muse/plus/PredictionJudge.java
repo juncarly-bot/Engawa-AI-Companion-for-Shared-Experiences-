@@ -44,7 +44,7 @@ final class PredictionJudge {
         /** A passive form keeps the subject for these ("カイが連行された" = カイが捕まる); others swap roles. */
         boolean patientSubject() { return PATIENT.contains(id); }
     }
-    private static final Set<String> PATIENT = Set.of("found", "lose", "die", "survive", "reconcile", "split", "leave", "stay", "appear",
+    private static final Set<String> PATIENT = Set.of("advance", "found", "lose", "die", "survive", "reconcile", "split", "leave", "stay", "appear",
             "escape", "arrest", "succeed", "fail", "cry", "meet", "marry");
     /** Kinds whose object matters ("鍵を見つける" is not "地図を見つける"). */
     private static final Set<String> OBJECT = Set.of("find", "get", "steal", "give", "sell", "open", "break");
@@ -81,7 +81,9 @@ final class PredictionJudge {
             new Kind("apologize", new String[]{"謝罪", "謝っ", "謝る", "謝り"}, "", false, false),
             new Kind("cry", new String[]{"泣い", "泣く", "泣き", "涙を流"}, "", false, false),
             new Kind("meet", new String[]{"再会", "出会"}, "", true, false),
-            new Kind("marry", new String[]{"結婚"}, "", true, false));
+            new Kind("marry", new String[]{"結婚"}, "", true, false),
+            // Games: moving on to the next stage ("次のステージへ進む" is settled by a STAGE CLEAR banner).
+            new Kind("advance", new String[]{"STAGE CLEAR", "ステージクリア", "NEXT STAGE", "先へ進", "進む", "進ん", "進め", "進出"}, "", false, false));
 
     private static final Pattern NAME = Pattern.compile("[\\p{IsKatakana}ー]{2,8}|[\\p{IsHan}]{1,4}(?=さん|くん|ちゃん|様)");
     private static final Pattern THING = Pattern.compile("([\\p{IsHan}\\p{IsKatakana}ー]{1,8})を");
@@ -133,7 +135,7 @@ final class PredictionJudge {
         List<Kind> kinds = new ArrayList<>();
         List<String> stems = new ArrayList<>();
         List<Object[]> found = new ArrayList<>();
-        String search = text;
+        String search = text.toUpperCase(Locale.ROOT);
         for (String m : MASK) search = search.replace(m, "＿".repeat(m.length()));
         for (Kind k : KINDS) for (String stem : k.stems()) {
             int at = search.indexOf(stem);
@@ -319,10 +321,13 @@ final class PredictionJudge {
     static Judgement grounded(String subject, String expect, String claim, String quote, List<String> observed, Set<String> known,
                               UnaryOperator<String> canon) {
         if (quote == null || quote.isBlank() || claim == null) return Judgement.NONE;
+        // The prompt shows player clocks as "（再生位置 …）"; the model often copies that note into its quote.
+        quote = quote.replaceAll("[（(]再生位置[^）)]*[）)]", "").replaceAll("(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\\s*/\\s*(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}", "");
         String q = flat(quote);
         if (q.length() < 4) return Judgement.NONE;
         boolean onScreen = false;
-        for (String o : observed) if (flat(o).contains(q)) { onScreen = true; break; }
+        for (String o : observed) if (flat(NarrativeMemory.withoutClock(o).replaceAll("[（(]再生位置[^）)]*[）)]", "")
+                .replaceAll("(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\\s*/\\s*(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}", "")).contains(q)) { onScreen = true; break; }
         if (!onScreen) return new Judgement(Verdict.NONE, "モデルの根拠が画面に無い", "");
         String s = subject == null ? "" : subject.strip();
         if (!s.isEmpty() && !"game".equalsIgnoreCase(s) && !q.contains(flat(canon.apply(s))) && !q.contains(flat(s)))

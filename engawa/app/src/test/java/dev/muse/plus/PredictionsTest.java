@@ -107,6 +107,10 @@ public class PredictionsTest {
         assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("ミナ", "ミナが灯台の重みに気づくか、祖父の話を続ける", "灯台の重要性", "ミナ 灯台の重要性"));
         assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("", "なぜこの本が記録がないのか説明する", "貸し出し記録がない", "貸し出し記録がない"));
         assertNull(Predictions.rejectReason("アキラ", "アキラはミナに嘘をつき続ける", "アキラはカイの命令に屈した", "アキラ ミナ カイの命令に屈した"));
+        // From the Qwen3.5 4B run in tools/eval (feature/judgement-and-stability).
+        assertEquals("疑問・二択・推量だけ", Predictions.rejectReason("ハル", "ハルは鍵をどう使うか考え込む", "銀の鍵をポケットに入れた", "ハルは銀の鍵をポケットに入れた"));
+        assertEquals("台詞の言い直し", Predictions.rejectReason("", "この灯台は守る", "アキラが約束した", "アキラ「約束する。この灯台は守る」"));
+        assertEquals("すでに観測済み", Predictions.rejectReason("カイ", "カイは灯台の秘密を隠した罪で捕まった", "カイが警察に連行された", "カイが警察に連行された"));
         assertEquals("すでに観測済み", Predictions.rejectReason("アキラ", "アキラがカイに勝利し権利書を取り戻す", "アキラがカイを止め", seen));
         assertEquals("未観測の人物", Predictions.rejectReason("ユウ", "ユウが灯台を守る", "ミナが灯台を守る", seen));
         assertNull(Predictions.rejectReason("ミナ", "ミナが灯台を売る", "カイが灯台を欲しがる", seen + " カイ「灯台を売れ」"));

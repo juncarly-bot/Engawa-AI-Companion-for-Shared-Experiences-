@@ -89,7 +89,7 @@ final class Predictions {
     private static final Pattern LOSE = Pattern.compile("負け|ゲームオーバー|やられ|失敗|lose", Pattern.CASE_INSENSITIVE);
     // Not predictions: questions, open alternatives ("倒すか和解するか") and wondering ("どうなるか").
     private static final Pattern NOT_A_PREDICTION = Pattern.compile(
-            "[？?]|誰|なぜ|どこ[でにへがを]|どちら|どう(なる|する|なった|影響|動く|受け止め)|何(が|を)(起き|する)|か[、,]|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
+            "[？?]|誰|なぜ|どこ[でにへがを]|どちら|どう(なる|する|なった|影響|動く|受け止め)|どう[^、。]{0,8}か|何(が|を)(起き|する)|か[、,]|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
     private static final Pattern NEGATION = Pattern.compile("ない|なかった|ません|ず[、。に]|ずじまい|ず$|ぬまま|失敗|未遂|やめ");
 
     private final List<Prediction> items = new ArrayList<>();
@@ -176,6 +176,20 @@ final class Predictions {
         java.util.Set<String> shared = new java.util.HashSet<>(want);
         shared.retainAll(Rules.tokens(String.join(" ", narration(List.of(seen), java.util.Set.of()))));
         if (!want.isEmpty() && shared.size() >= 3 && (double) shared.size() / want.size() >= .6) return "すでに観測済み";
+        // By meaning: "カイは…罪で捕まった" right after "カイが警察に連行された" restates what was seen.
+        if (PredictionJudge.judge(subject, expect, narration(List.of(seen), java.util.Set.of()), java.util.Set.of(),
+                java.util.function.UnaryOperator.identity()).verdict() == PredictionJudge.Verdict.HIT) return "すでに観測済み";
+        // A character's line repeated as a guess ("この灯台は守る" after アキラ「約束する。この灯台は守る」).
+        // A prediction that someone else will do what was said ("カイ「灯を消せ」" → "ミナが灯を消す") is a real guess.
+        String actor = !subject.isEmpty() && !"game".equalsIgnoreCase(subject) ? subject : "";
+        java.util.regex.Matcher line = java.util.regex.Pattern.compile("([\\p{IsKatakana}ー]{2,8})?「([^」]{2,80})」?").matcher(seen);
+        while (line.find()) {
+            if (!actor.isEmpty() && line.group(1) != null && !line.group(1).equals(actor)) continue;
+            java.util.Set<String> said = Rules.tokens(line.group(2));
+            java.util.Set<String> common = new java.util.HashSet<>(want);
+            common.retainAll(said);
+            if (!want.isEmpty() && common.size() >= 2 && (double) common.size() / want.size() >= .6) return "台詞の言い直し";
+        }
         return null;
     }
 

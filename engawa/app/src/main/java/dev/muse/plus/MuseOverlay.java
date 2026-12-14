@@ -393,6 +393,9 @@ public final class MuseOverlay extends Service {
     private void reactToPredictions(String app, boolean allowLine) {
         if (narrative == null) return;
         for (var r : narrative.takeSettled()) {
+            // For checking answer checks on a device: the rule and the deciding sentence (no raw screen beyond it).
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), "答え合わせ",
+                    r.prediction().describe(), r.prediction().rule.isEmpty() ? "端末の規則" : r.prediction().rule, "", 0, 0, "", 1));
             if (!r.feeling().present()) continue;
             feel(r.feeling(), app, "予想の答え合わせ");
             if (allowLine && bubble.isEmpty()) {

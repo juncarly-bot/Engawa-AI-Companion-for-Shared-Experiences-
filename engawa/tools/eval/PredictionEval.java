@@ -21,7 +21,7 @@ public final class PredictionEval {
     static final List<String> LABELS = List.of("hit", "miss", "partial", "open");
 
     record Row(String set, String id, String why, String gold, String device, String combined, String model, String rule,
-               String claims, int calls, long ms) {}
+               String claims, int calls, long ms, List<String> raw) {}
 
     public static void main(String[] args) throws Exception {
         String url = ExpressionEval.env("LLM_URL", ""), model = ExpressionEval.env("LLM_MODEL", "local");
@@ -37,7 +37,7 @@ public final class PredictionEval {
                 String device = replay(c, null, null).status;
                 Run withModel = replay(c, url, model);
                 rows.add(new Row(set, c.getString("id"), c.optString("why"), c.getString("gold"), device, withModel.status,
-                        withModel.modelClaim, withModel.rule, withModel.claims.toString(), withModel.calls, withModel.ms));
+                        withModel.modelClaim, withModel.rule, withModel.claims.toString(), withModel.calls, withModel.ms, withModel.raw));
                 System.err.println(c.getString("id") + " gold=" + c.getString("gold") + " device=" + device + " combined=" + withModel.status
                         + " model=" + withModel.modelClaim + " " + withModel.claims);
             }
@@ -46,14 +46,14 @@ public final class PredictionEval {
         Files.writeString(out.resolve("predictions-" + ExpressionEval.safe(label) + ".md"), report);
         JSONArray all = new JSONArray();
         for (Row r : rows) all.put(new JSONObject().put("set", r.set).put("id", r.id).put("gold", r.gold).put("device", r.device)
-                .put("combined", r.combined).put("model", r.model).put("rule", r.rule).put("claims", r.claims).put("ms", r.ms));
+                .put("combined", r.combined).put("model", r.model).put("rule", r.rule).put("claims", r.claims).put("ms", r.ms).put("raw", new JSONArray(r.raw)));
         Files.writeString(out.resolve("predictions-" + ExpressionEval.safe(label) + ".json"), all.toString(1));
         System.out.println(report);
     }
 
     static final class Run {
         String status = "open", modelClaim = "open", rule = "";
-        final List<String> claims = new ArrayList<>();
+        final List<String> claims = new ArrayList<>(), raw = new ArrayList<>();
         int calls; long ms;
     }
 
@@ -89,6 +89,7 @@ public final class PredictionEval {
                 run.ms += (System.nanoTime() - started) / 1_000_000;
                 run.calls++;
                 checks = Predictions.checks(answer);
+                run.raw.add(ExpressionEval.clip(answer, 600));
                 String claim = checks.getOrDefault(p.id, "");
                 if (!claim.isEmpty()) {
                     run.claims.add("#" + (i + 1) + " " + claim);
@@ -170,6 +171,10 @@ public final class PredictionEval {
             for (String l : LABELS) out.append(" | ").append(rows.stream().filter(r -> r.gold.equals(g) && r.combined.equals(l)).count());
             out.append(" |\n");
         }
+        long claimed = rows.stream().filter(r -> !r.model.equals("open")).count();
+        long claimedRight = rows.stream().filter(r -> !r.model.equals("open") && r.model.equals(r.gold)).count();
+        long overruled = rows.stream().filter(r -> !r.model.equals("open") && !r.model.equals(r.gold) && r.combined.equals(r.gold)).count();
+        out.append(String.format(Locale.ROOT, "\nモデルが判定を書いた題材 %d/%d、そのうち正しい %d、誤りを端末が退けた %d。\n", claimed, rows.size(), claimedRight, overruled));
         long calls = rows.stream().mapToInt(Row::calls).sum(), ms = rows.stream().mapToLong(Row::ms).sum();
         out.append(String.format(Locale.ROOT, "\nモデル呼び出し %d 回、平均 %.1f 秒。\n\n## 各題材\n\n| 題材 | id | 内容 | 正解 | device | device+model | model | 規則 | モデルの判定 |\n|---|---|---|---|---|---|---|---|---|\n",
                 calls, calls == 0 ? 0 : ms / 1000.0 / calls));
