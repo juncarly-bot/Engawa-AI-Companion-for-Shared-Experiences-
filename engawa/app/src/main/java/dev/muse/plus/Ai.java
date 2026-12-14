@@ -263,8 +263,9 @@ final class Ai {
             String payload = new JSONObject().put("user_input", pocket ? "今の場面への感想を選ぶ" : request.user)
                     .put("external_screen_data", bounded(request.screen, 980 / divisor))
                     .put("context_data", bounded(request.memory, (pocket ? 360 : 700) / divisor)).toString();
-            if(pocket)payload=new JSONObject().put("画面",bounded(request.screen,150/divisor))
-                    .put("参考",bounded(request.memory,36/divisor)).toString();
+            if(pocket)payload=new JSONObject().put("資料",bounded(request.screen,160/divisor))
+                    .put("参考",bounded(request.memory,44/divisor))
+                    .put("質問","今の場面、どこが心に残った？なぜ？").toString();
             try {
                 return EmbeddedEngine.generate(context, ModelManager.weights(context, id), ModelManager.projection(context, id),
                         pocket ? Prompts.pocket(store.text("name",CharacterProfile.ITAKO.name()),character.voiceStyle()) : system(store, request.task, true), payload, pass == 0 ? image : new byte[0],

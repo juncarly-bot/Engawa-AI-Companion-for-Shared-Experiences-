@@ -93,7 +93,10 @@ public final class WalkTest {
             SystemClock.sleep(500);
         }
         tap(diagnostics);
+        // The command reply may still cover the bottom of settings.
+        for(int i=0;i<40 && last.contains("返答 ");i++){SystemClock.sleep(500);nodes();}
         tap("AI の判断トレース");
+        waitFor("開発者向け設定に戻る");
         for(int i=0;i<30;i++){
             boolean more=false;
             for(var n:nodes())if(n.isScrollable() && n.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)){more=true;break;}
