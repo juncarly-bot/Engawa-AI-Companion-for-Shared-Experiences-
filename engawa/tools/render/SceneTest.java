@@ -34,4 +34,30 @@ public class SceneTest {
    }
    controller.pause().stop().destroy();
  }
+ @Test public void invitationUsesTheSameClockAsTheActor() throws Exception {
+   LifeHost.reset();
+   var controller=Robolectric.buildActivity(MainActivity.class).setup();
+   var a=controller.get();
+   Store.get(a).prefs.edit().putString("mode","mock").apply();
+   var root=(ViewGroup)a.findViewById(android.R.id.content);
+   var v=(Veranda)root.getChildAt(0);
+   var engine=LifeHost.life(a);
+   v.getChildAt(1).performClick();
+   var input=(Composer)v.getChildAt(4);
+   input.field.setText("一緒にお茶にしよう");
+   input.field.onEditorAction(android.view.inputmethod.EditorInfo.IME_ACTION_SEND);
+   Assert.assertFalse(v.editing());
+   Assert.assertEquals(LifeEngine.Action.TEA,engine.action());
+   var looper=Shadows.shadowOf(android.os.Looper.getMainLooper());
+   for(int i=0;i<18;i++){
+     Thread.sleep(100);
+     looper.idleFor(220,TimeUnit.MILLISECONDS);
+   }
+   var actor=v.getChildAt(1);
+   var art=(WebpMascot)actor.getBackground();
+   Assert.assertSame(engine,LifeHost.life(a));
+   Assert.assertEquals("sip",engine.stage());
+   Assert.assertEquals("poses/tea_sip",art.track.choose(android.os.SystemClock.elapsedRealtime(),"idle",engine.stage(),engine.elapsedInAction(),false,false,"").path());
+   controller.pause().stop().destroy();
+ }
 }

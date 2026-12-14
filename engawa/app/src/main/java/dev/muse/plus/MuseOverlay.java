@@ -229,8 +229,8 @@ public final class MuseOverlay extends Service {
             String stage = life.stage();
             if(!stage.equals(lastStage)){
                 lastStage=stage;
-                if(stage.equals("ponder") || stage.equals("page"))gesture("nod",true,.6f);
-                if(stage.equals("satisfied") || stage.equals("wake"))gesture("nod",true,.85f);
+                if(!nativePack() && (stage.equals("ponder") || stage.equals("page")))gesture("nod",true,.6f);
+                if(!nativePack() && (stage.equals("satisfied") || stage.equals("wake")))gesture("nod",true,.85f);
             }
             // While watching, the interrupted tea or book stays in hand (PNG packs with cup/book layers).
             if (stage.equals("watch") && !life.prop().isEmpty()) stage = "watch_" + life.prop();
@@ -403,7 +403,9 @@ public final class MuseOverlay extends Service {
     }
 
     /** Text the user typed to the companion; only its effect on life support is kept. */
+    private long openQuestionAt = -1;
     void userText(String message) {
+        openQuestionAt = -1;
         if (wellbeing != null) { wellbeing.userSaid(message, System.currentTimeMillis()); saveWellbeing(); }
     }
 
@@ -769,9 +771,9 @@ public final class MuseOverlay extends Service {
         if(quickChat==null)quickChat=new ChatPanel(this,voice,()->openActivity("voice"));
         answering=true;
         userSpeaking();
-        mood.event("interesting");
+        mood.event("talk");
         state("思考中");
-        gesture("interesting",false,.6f);
+        gesture("glance",true,.45f);
         quickChat.quick(text,(answer,ok)->{
             answering=false;
             if(active!=this || expanded || surface==null || editor!=null
@@ -1703,6 +1705,8 @@ public final class MuseOverlay extends Service {
                         // Lively: a generic or repetitive remark becomes a silent expression instead.
                         if (lively) text = Commentary.dropInventedPast(text, frame.text() + " " + summary);
                         String rejected = lively ? Commentary.reject(text, frame.text() + " " + summary, java.util.List.copyOf(recentSuggestions)) : "";
+                        if (openQuestionAt >= 0 && Together.holdQuestion(nowElapsed-openQuestionAt,act,text))
+                            rejected = "質問を重ねずに見守る";
                         String proposalAct = rejected.isEmpty() ? act : "react";
                         String proposalText = rejected.isEmpty() ? text : "";
                         var verdict = CompanionPolicy.decide(current, new CompanionPolicy.Proposal(proposalAct, score, proposalText,
@@ -1821,6 +1825,7 @@ public final class MuseOverlay extends Service {
                         lastSpoken = SystemClock.elapsedRealtime();
                         awareness.spoke(SystemClock.uptimeMillis());
                         life.interrupt(lastSpoken);
+                        if (Together.holdQuestion(0,act,text)) openQuestionAt = lastSpoken;
                         store.prefs.edit().putLong("spokeAt", System.currentTimeMillis()).apply();
                         recentSuggestions.addLast(text);
                         if (recentSuggestions.size() > 8) recentSuggestions.removeFirst();

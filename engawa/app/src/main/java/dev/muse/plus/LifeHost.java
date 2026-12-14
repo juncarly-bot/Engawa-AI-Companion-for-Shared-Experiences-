@@ -11,6 +11,7 @@ import android.os.SystemClock;
  * prefs as before ("lifeState", mood keys), so nothing is migrated.
  */
 final class LifeHost {
+    static final Together.Welcome welcome = new Together.Welcome();
     private static LifeEngine life;
     private static Mood mood;
     private static final ViewingPosture posture = new ViewingPosture();
@@ -42,6 +43,21 @@ final class LifeHost {
     static synchronized void save(Context context) {
         if (life != null) Store.get(context).prefs.edit().putString("lifeState", life.snapshot(System.currentTimeMillis())).apply();
         if (mood != null) mood.save();
+    }
+
+    static String userTurn(Context context, String message) {
+        long now = SystemClock.elapsedRealtime();
+        LifeEngine engine = life(context);
+        var request = Together.invitation(message);
+        if (request != null) {
+            var overlay = MuseOverlay.active;
+            String mode = overlay == null || homeVisible(now) ? "自動" : overlay.viewingStatus();
+            if (engine.join(request, now, context(Store.get(context), mood(context), mode, java.time.LocalTime.now().getHour())))
+                save(context);
+        }
+        engine.wake(now);
+        String moment = Together.moment(engine);
+        return moment.isEmpty() ? "" : "キャラクター自身の今の仕草（利用者の行動ではない）：" + moment + "\n";
     }
 
     /** The same Context the overlay builds, so both places choose routines identically. */

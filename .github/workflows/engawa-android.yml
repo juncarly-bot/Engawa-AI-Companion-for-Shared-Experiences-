@@ -37,6 +37,7 @@ jobs:
           name: Engawa-unit-test-results
           path: engawa/app/build/test-results/testDebugUnitTest/
       - uses: actions/upload-artifact@v4
+        if: github.event.repository.private || hashFiles('engawa/app/src/main/assets/engawa/**/*.webp') == ''
         with:
           name: Engawa-debug
           path: engawa/app/build/outputs/apk/debug/app-debug.apk

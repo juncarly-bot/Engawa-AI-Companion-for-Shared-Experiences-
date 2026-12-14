@@ -2,14 +2,20 @@
 # Render the production activity outside the app test suite. Keep private images outside Git.
 set -eu
 cd "$(dirname "$0")/../.."
-assets=$(realpath "${1:?provide staged asset directory}")
+assets=$(realpath "${1:-app/src/main/assets}")
 test -f "$assets/engawa/expansion/manifest-expansion.json"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 dest="$work/app/src/test/java/dev/muse/plus"
 mkdir -p "$dest"
 cp settings.gradle gradle.properties "$work/"
-ln -s "$PWD/app/src/main" "$work/app/src/main"
+if [[ "$assets" == "$(realpath app/src/main/assets)" ]]; then
+    ln -s "$PWD/app/src/main" "$work/app/src/main"
+else
+    cp -R app/src/main "$work/app/src/main"
+    rm -rf "$work/app/src/main/assets/engawa"
+    cp -R "$assets/engawa" "$work/app/src/main/assets/"
+fi
 cp tools/render/SceneTest.java "$dest/"
 cp app/build.gradle "$work/app/"
 cat >>"$work/app/build.gradle" <<'GRADLE'
@@ -20,5 +26,5 @@ android.testOptions.unitTests.all {
 }
 GRADLE
 export PREVIEWS=$(mktemp -d)
-./gradlew -p "$work" -PengawaPrivateAssets="$assets" :app:testDebugUnitTest
+./gradlew -p "$work" :app:testDebugUnitTest
 echo "$PREVIEWS"
