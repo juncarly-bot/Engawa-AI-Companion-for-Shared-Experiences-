@@ -210,6 +210,7 @@ final class Predictions {
         List<Result> out = new ArrayList<>();
         String evidence = String.join(" ", observed);
         String norm = StoryGraph.normalize(evidence);
+        List<PredictionJudge.Frame> frames = null;
         for (Prediction p : items) {
             if (p.disabled || p.status != Status.OPEN || !p.scope.equals(scope)) continue;
             // Spoiler guard: only observations after the prediction and within what has been watched.
@@ -219,7 +220,8 @@ final class Predictions {
             String hint = raw.contains(":") ? raw.substring(0, raw.indexOf(':')) : raw;
             String quote = raw.contains(":") ? raw.substring(raw.indexOf(':') + 1) : "";
             if (PredictionJudge.predicted(p.subject, p.expect, known) != null) {
-                var j = PredictionJudge.judge(p.subject, p.expect, observed, known, canon);
+                if (frames == null) { frames = new ArrayList<>(); for (String o : observed) frames.addAll(PredictionJudge.frames(o, known)); }
+                var j = PredictionJudge.judgeFrames(p.subject, p.expect, frames, known, canon);
                 if (j.verdict() == PredictionJudge.Verdict.NONE && !quote.isEmpty())
                     j = PredictionJudge.grounded(p.subject, p.expect, hint, quote, observed, known, canon);
                 if (j.verdict() != PredictionJudge.Verdict.NONE) {

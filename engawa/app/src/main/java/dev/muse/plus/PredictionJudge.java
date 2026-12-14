@@ -235,11 +235,18 @@ final class PredictionJudge {
     static final String PLAYER = "（プレイヤー）";
 
     static Judgement judge(String subject, String expect, List<String> observed, Set<String> known, UnaryOperator<String> canon) {
+        List<Frame> seen = new ArrayList<>();
+        for (String o : observed) seen.addAll(frames(o, known));
+        return judgeFrames(subject, expect, seen, known, canon);
+    }
+
+    /** As {@link #judge} with the observation already read (one reading serves every open prediction). */
+    static Judgement judgeFrames(String subject, String expect, List<Frame> observed, Set<String> known, UnaryOperator<String> canon) {
         Frame want = predicted(subject, expect, known);
         if (want == null) return Judgement.NONE;
         boolean game = "game".equalsIgnoreCase(subject == null ? "" : subject.strip());
         Judgement best = Judgement.NONE;
-        for (String o : observed) for (Frame f : frames(o, known)) {
+        for (Frame f : observed) {
             Frame seen = game && f.actors().isEmpty()
                     ? new Frame(Set.of(PLAYER), f.kind(), f.targets(), f.thing(), f.negated(), f.attempt(), f.quoted(), f.text(), f.at()) : f;
             Judgement j = compare(want, seen, canon);

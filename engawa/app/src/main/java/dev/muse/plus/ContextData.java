@@ -26,7 +26,7 @@ final class ContextData {
             StringBuilder b = new StringBuilder();
             java.util.Set<String> seen = new java.util.HashSet<>();
             for (Diary.Entry e : book.days(1)) { b.append("日記 ").append(e.date()).append(": ").append(e.preview(160)).append('\n'); seen.add(e.date()); }
-            for (Diary.Entry e : book.search(message, 2))
+            for (Diary.Entry e : book.search(message, 2, 60))
                 if (seen.add(e.date())) b.append("日記 ").append(e.date()).append(": ").append(e.preview(160)).append('\n');
             return b.length() == 0 ? "" : b.insert(0, "Engawa の日記（記録のみ。内容を足さない）\n").toString();
         } catch (RuntimeException broken) { return ""; }

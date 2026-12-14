@@ -109,6 +109,28 @@ public class PredictionCasesTest {
         }
     }
 
+    /** Cost on the main thread: one observation with three open predictions, measured over 2,000 screens. */
+    @Test public void judgingIsCheapEnoughForEveryObservation() {
+        var m = new NarrativeMemory(new NarrativeScenarioTest.MapStore());
+        var ref = NarrativeMemory.ref("灯台守の娘 第1話");
+        m.bind(ref, "player", "動画", "01:00 / 24:00", T0);
+        m.apply(RuleStory.extract("カイがアキラに封筒を渡した。ミナは灯台の上にいる"), "カイがアキラに封筒を渡した。ミナは灯台の上にいる", 60, "", "", T0, Map.of());
+        m.predict("player", new Predictions.Guess("アキラ", "アキラがミナを裏切る", "カイがアキラに封筒を渡した", 60), false, "カイ アキラ 封筒", "", T0);
+        m.predict("player", new Predictions.Guess("カイ", "カイが灯台を手に入れる", "カイがアキラに封筒を渡した", 50), false, "カイ アキラ 封筒 灯台", "", T0);
+        m.predict("player", new Predictions.Guess("ミナ", "ミナが灯台に再び灯をともす", "ミナは灯台の上にいる", 40), false, "ミナ 灯台", "", T0);
+        String screen = "ミナ「どうして…信じてたのに」 ミナが泣いている。アキラは港を見つめた。カイは書類を読み上げる 15:00 / 24:00";
+        long started = System.nanoTime();
+        int n = 2000;
+        for (int i = 0; i < n; i++) {
+            long t = T0 + (i + 2) * 1000L;
+            m.bind(ref, "player", "動画", String.format("%02d:%02d / 24:00", 2 + i / 60 % 20, i % 60), t);
+            m.apply(StoryNote.EMPTY, screen, 60, "", "", t, Map.of());
+        }
+        double ms = (System.nanoTime() - started) / 1e6 / n;
+        System.out.printf("apply with 3 open predictions: %.3f ms per observation%n", ms);
+        assertTrue("per observation " + ms + " ms", ms < 5);
+    }
+
     @Test public void framesReadWhoDidWhatToWhom() {
         var f = PredictionJudge.frames("アキラはカイに倒された", java.util.Set.of()).get(0);
         assertEquals("win", f.kind());
