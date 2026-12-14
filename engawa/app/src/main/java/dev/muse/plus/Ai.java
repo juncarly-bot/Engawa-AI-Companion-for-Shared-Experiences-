@@ -251,7 +251,7 @@ final class Ai {
         boolean pocket=request.task.equals("observe") && !store.text("talkStyle","lively").equals("calm")
                 && !Prompts.livelySpeech("lively","embedded",id);
         int limit = switch (request.task) {
-            case "observe" -> pocket ? 88 : 176;
+            case "observe" -> pocket ? 72 : 176;
             case "tools", "memory" -> 216;
             default -> 320;
         };
@@ -263,11 +263,11 @@ final class Ai {
             String payload = new JSONObject().put("user_input", pocket ? "今の場面への感想を選ぶ" : request.user)
                     .put("external_screen_data", bounded(request.screen, 980 / divisor))
                     .put("context_data", bounded(request.memory, (pocket ? 360 : 700) / divisor)).toString();
-            if(pocket)payload=new JSONObject().put("画面",bounded(request.screen,260/divisor))
-                    .put("参考",bounded(request.memory,85/divisor)).toString();
+            if(pocket)payload=new JSONObject().put("画面",bounded(request.screen,150/divisor))
+                    .put("参考",bounded(request.memory,36/divisor)).toString();
             try {
                 return EmbeddedEngine.generate(context, ModelManager.weights(context, id), ModelManager.projection(context, id),
-                        pocket ? Prompts.pocket(store.text("name",CharacterProfile.ITAKO.name()),character.prompt()) : system(store, request.task, true), payload, pass == 0 ? image : new byte[0],
+                        pocket ? Prompts.pocket(store.text("name",CharacterProfile.ITAKO.name()),character.voiceStyle()) : system(store, request.task, true), payload, pass == 0 ? image : new byte[0],
                         !chat, limit, job.nativeJob, () -> job.cancelled, chat ? progress : null);
             } catch (EmbeddedEngine.LocalError error) {
                 if (error.lowMemory || pass != 0 || !error.getMessage().contains("生成に失敗")) throw error;

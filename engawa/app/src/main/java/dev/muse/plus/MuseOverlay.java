@@ -1420,7 +1420,12 @@ public final class MuseOverlay extends Service {
                 return;
             }
 
-            if (evaluateNow) { lastEvaluation=now; lastEvaluatedPackage=frame.app(); evaluate(frame, attempt); }
+            // A periodic check on an unchanged page must not consume the next scene's slot.
+            if (evaluateNow) {
+                lastEvaluatedPackage=frame.app();
+                evaluate(frame, attempt);
+                if (sampleInterval==0 && observationJob==null) lastEvaluation=now;
+            }
             else {
                 rememberFrame(frame);
                 state("観察待機中");
@@ -1890,6 +1895,7 @@ public final class MuseOverlay extends Service {
                         state("判定形式が不正です");
                     }
                 };
+        lastEvaluation = SystemClock.elapsedRealtime();
         observationJob = Ai.run(store, new Ai.Request("observe", preferences, screenInput, contextInput, frame.image()),
                 ignored -> {}, raw -> {
                     if(attempt!=generation)return;

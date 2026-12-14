@@ -42,7 +42,7 @@ public final class WalkTest {
     private AccessibilityNodeInfo find(String name){
         for(var n:nodes()){
             if(name.equals(String.valueOf(n.getText())) || name.equals("input") && n.isEditable()
-                    || name.equals("actor") && String.valueOf(n.getContentDescription()).startsWith("Engawa "))return n;
+                    || name.equals("actor") && "dev.muse.plus".contentEquals(String.valueOf(n.getPackageName())) && String.valueOf(n.getContentDescription()).startsWith("Engawa "))return n;
         }
         return null;
     }
