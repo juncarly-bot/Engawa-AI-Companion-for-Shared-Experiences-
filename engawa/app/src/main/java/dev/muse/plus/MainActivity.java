@@ -116,6 +116,8 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
+        if(starting) modelUi.postDelayed(this::advanceStart, 400);
+        if(awaitingOverlay)modelUi.post(this::readyWhenBound);
         if (veranda != null) veranda.running(true);
         if ("models".equals(page)) updateModelUi();
     }
@@ -241,14 +243,88 @@ public final class MainActivity extends Activity {
         outer.addView(tabs(index), new LinearLayout.LayoutParams(-1, -2));
     }
 
+    private boolean starting;
+    private int waiting;
+    private boolean awaitingOverlay;
+    private int bindingRetries;
+    String setupHint(){
+        if(!store.flag("observe"))return "画面の観察はオフです";
+        if(ScreenAccess.active==null)return "ユーザー補助で Engawa をオンにしてください";
+        if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "観察するアプリを選んでください";
+        String mode=store.text("mode","mock");
+        if("mock".equals(mode))return "お試し中 · 実際の感想にはAIを選んでください";
+        if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
+            return "端末内AIモデルを取得してください";
+        if("cloud".equals(mode)){
+            if(store.flag("offline"))return "オフライン中です。端末内AIを選べます";
+            if(!store.flag("shareContext"))return "画面の感想には端末内AIか送信許可が必要です";
+            if(store.text("encryptedKey","").isBlank() || !store.text("keyEndpoint","").equals(Keys.endpointBinding(store)))
+                return "この接続先のAPIキーを登録してください";
+        }
+        return "";
+    }
+    private void readyWhenBound(){
+        if(!awaitingOverlay || !foreground)return;
+        if(MuseOverlay.active==null || ScreenAccess.active==null && store.flag("observe")){
+            if(++bindingRetries<15){modelUi.postDelayed(this::readyWhenBound,200);return;}
+        }
+        awaitingOverlay=false;
+        if(MuseOverlay.active==null){toast("常駐できません。重ねて表示する権限を確認してください");return;}
+        if(veranda!=null)veranda.refreshControls(); else if("settings".equals(page))settings();
+        String hint=setupHint();
+        toast(hint.isEmpty()?"一緒に見るアプリを開いてください":hint+"（設定）");
+        if(store.flag("observe") && ScreenAccess.active!=null && store.flag("audioContext"))startPlayback();
+    }
     private void startOverlay() {
-        if (!Settings.canDrawOverlays(this)) {
-            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+        if (starting || awaitingOverlay) return;
+        if (!store.flag("joinedV1")) {
+            boolean[] choices = {store.prefs.getBoolean("observe", true),
+                    store.prefs.getBoolean("audioContext", true), store.prefs.getBoolean("tools", true),
+                    store.prefs.getBoolean("ordinaryApps",store.text("allow","").isBlank() && !store.prefs.contains("allow"))};
+            new AlertDialog.Builder(this).setTitle("一緒に過ごす範囲")
+                    .setMultiChoiceItems(new String[]{
+                        "画面を読み、感想を吹き出しで表示",
+                        "前面の再生音を分析（マイク不使用・送信許可時は認識文も共有）",
+                        "会話で頼んだ操作を許可",
+                        "除外したアプリ以外を対象にする（オフで指定制）"
+                    }, choices, (d,i,v)->choices[i]=v)
+                    .setPositiveButton("同意して開始", (d,w)->{
+                        var edit=store.prefs.edit().putBoolean("joinedV1",true)
+                            .putBoolean("observe",choices[0]).putBoolean("audioContext",choices[0] && choices[1])
+                            .putBoolean("tools",choices[2]).putBoolean("ordinaryApps",choices[3]);
+                        for(String key:new String[]{"sampleViewing","observeVision","yamnet","playbackWords"})
+                            if(!store.prefs.contains(key))edit.putBoolean(key,key.equals("observeVision")
+                                    ? choices[0] && !store.flag("cloudVision") : true);
+                        edit.apply();
+                        startOverlay();
+                    }).setNegativeButton("やめる",null).show();
             return;
         }
-        startForegroundService(new Intent(this, MuseOverlay.class));
+        starting=true;
+        advanceStart();
     }
 
+    private void advanceStart() {
+        if(!foreground || !starting)return;
+        if(!Settings.canDrawOverlays(this)){
+            if(waiting==1){starting=false;waiting=0;toast("他のアプリの上に表示を許可してください");return;}
+            waiting=1;
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName())));
+            return;
+        }
+        if((store.flag("observe") || store.flag("tools")) && ScreenAccess.active==null && waiting!=2){
+            waiting=2;
+            toast("ユーザー補助で Engawa をオンにして戻ってください");
+            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            return;
+        }
+        starting=false;
+        waiting=0;
+        startForegroundService(new Intent(this,MuseOverlay.class));
+        bindingRetries=0;
+        awaitingOverlay=true;
+        modelUi.post(this::readyWhenBound);
+    }
     // ==================== TAB 1: 縁側 (VERANDA) ====================
 
     void home() {
@@ -276,6 +352,10 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, Ui.dp(this, 48));
         params.bottomMargin = Ui.dp(this, 10);
         controls.addView(together, params);
+        TextView guide=Ui.chip(this,"",0xF2FFFDF9,Ui.WOOD);
+        guide.setOnClickListener(v->settings());
+        guide.setVisibility(View.GONE);
+        controls.addView(guide);
         controls.addView(tabs(0), new LinearLayout.LayoutParams(-1, -2));
 
         chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
@@ -593,12 +673,7 @@ public final class MainActivity extends Activity {
                     if (MuseOverlay.active != null) {
                         stopAll();
                         settings();
-                    } else if (Settings.canDrawOverlays(this)) {
-                        startOverlay();
-                        settings();
-                    } else {
-                        toast("下のボタンから「ほかのアプリの上に表示」を許可してください");
-                    }
+                    } else startOverlay();
                 });
         overlayRow.addView(startStopBtn, new LinearLayout.LayoutParams(-1, Ui.dp(this, 44)));
         Ui.spaced(togetherCard, overlayRow, 10);
@@ -611,46 +686,14 @@ public final class MainActivity extends Activity {
         togetherCard.addView(Ui.text(this, "反応の多さ", 14, Ui.TEXT));
         String currentPreset = store.text(SettingsMigration.KEY_PRESET, SettingsMigration.PRESET_BALANCED);
 
-        // 2x2 warm pill grid for the 4 reaction presets
-        String[][] presetRows = {
-                {SettingsMigration.PRESET_QUIET, SettingsMigration.PRESET_BALANCED},
-                {SettingsMigration.PRESET_LIVELY, SettingsMigration.PRESET_CUSTOM}
-        };
-        for (String[] pair : presetRows) {
-            LinearLayout row = Ui.row(this);
-            for (int j = 0; j < 2; j++) {
-                String code = pair[j];
-                boolean selected = code.equals(currentPreset);
-                Button pBtn = Ui.pillButton(this,
-                        SettingsMigration.presetLabel(code),
-                        selected ? Ui.ACCENT_SOFT : Ui.SURFACE,
-                        selected ? Ui.ACCENT : Ui.TEXT,
-                        selected ? Ui.ACCENT : Ui.BORDER,
-                        () -> {
-                            SettingsMigration.applyPreset(store.prefs, code);
-                            refreshObservation();
-                            settings();
-                        });
-                pBtn.setTextSize(13);
-                Ui.padding(pBtn, 10, 8);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1);
-                if (j == 0) lp.rightMargin = Ui.dp(this, 6);
-                row.addView(pBtn, lp);
-            }
-            Ui.spaced(togetherCard, row, 8);
-        }
-
-        // Independent voice / bubble / body frequency sliders — expanded ONLY when "自分で調整する" is chosen!
-        if (SettingsMigration.PRESET_CUSTOM.equals(currentPreset)) {
-            LinearLayout customBox = Ui.column(this);
-            customBox.setBackground(Ui.outlined(this, Ui.BG, Ui.BORDER, 16));
-            Ui.padding(customBox, 12, 10);
-            customBox.addView(Ui.text(this, "音声・吹き出し・身体動作の個別調整", 13, Ui.WOOD));
-            addSliderTo(customBox, "音声の間隔（秒・小さいほどよく話す）", "voiceGapSeconds", 20, 600, 240);
-            addSliderTo(customBox, "吹き出しの間隔（秒）", "bubbleGapSeconds", 15, 300, 90);
-            addSliderTo(customBox, "身体動作の豊かさ", "gestureRate", 0, 100, 72);
-            Ui.spaced(togetherCard, customBox, 10);
-        }
+        String[] options={SettingsMigration.PRESET_QUIET,SettingsMigration.PRESET_BALANCED,SettingsMigration.PRESET_LIVELY};
+        String[] labels=java.util.Arrays.stream(options).map(SettingsMigration::presetLabel).toArray(String[]::new);
+        Ui.spaced(togetherCard,Ui.subtleRowButton(this,SettingsMigration.presetLabel(currentPreset),()->
+                new AlertDialog.Builder(this).setTitle("反応の多さ").setItems(labels,(dialog,index)->{
+                    SettingsMigration.applyPreset(store.prefs,options[index]);
+                    refreshObservation();
+                    settings();
+                }).show()),6);
 
         togetherCard.addView(Ui.divider(this));
         addToggleTo(togetherCard, "自発的な発言を声で読み上げる", "台詞や会話中は自動で控えます", "speakProactive");
@@ -743,23 +786,19 @@ public final class MainActivity extends Activity {
             Ui.spaced(privacyCard, Ui.subtleRowButton(this, "アクセシビリティ設定を開く",
                     () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), 6);
         }
-        Ui.spaced(privacyCard, Ui.subtleRowButton(this, "観察を許可するアプリを選ぶ", this::chooseApps), 8);
+        addToggleTo(privacyCard, "除外したアプリ以外を観察", "オフにすると指定したアプリだけを対象にします", "ordinaryApps");
+        Ui.spaced(privacyCard, Ui.subtleRowButton(this, store.flag("ordinaryApps")?"観察しないアプリを選ぶ":"観察を許可するアプリを選ぶ", this::chooseApps), 8);
 
         addToggleTo(privacyCard, "再生音の認識を観察に利用する", "録音ファイルは保存しません", "audioContext");
-        LinearLayout audioRow = Ui.row(this);
-        Button audioStart = Ui.pillButton(this, "再生音の分析を開始", Ui.SURFACE, Ui.WOOD, Ui.BORDER, this::startPlayback);
-        Button audioStop = Ui.pillButton(this, "分析を停止", Ui.SURFACE_TINT, Ui.MUTED, 0,
-                () -> { stopService(new Intent(this, PlaybackService.class)); toast("再生音の分析を停止しました"); });
-        audioStart.setTextSize(12);
-        audioStop.setTextSize(12);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1);
-        alp.rightMargin = Ui.dp(this, 6);
-        audioRow.addView(audioStart, alp);
-        audioRow.addView(audioStop, new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1));
-        Ui.spaced(privacyCard, audioRow, 8);
-
+        addToggleTo(privacyCard, "会話で頼んだ操作を許可する", "画面のボタンは押す前に確認します", "tools");
+        addToggleTo(privacyCard, "画像対応AIで画面も見る", "外部画像送信には別途クラウドと画像の許可が必要です", "observeVision");
+        if(store.flag("audioContext")) Ui.spaced(privacyCard,Ui.subtleRowButton(this,"音の種類・日本語の認識を追加",()->{
+            var box=Ui.column(this);
+            soundModels(box);
+            new AlertDialog.Builder(this).setTitle("端末で使う音声モデル").setView(box).setPositiveButton("閉じる",null).show();
+        }),6);
         privacyCard.addView(Ui.divider(this));
-        addToggleTo(privacyCard, "クラウドへのデータ送信を許可", "画面要約・会話履歴・関連記憶の送信許可", "shareContext");
+        addToggleTo(privacyCard, "クラウドへのデータ送信を許可", "画面の文字・許可した再生音の認識文・履歴・関連記憶を共有", "shareContext");
         addToggleTo(privacyCard, "会話を端末に保存する", null, "history");
         addToggleTo(privacyCard, "作品ごとの物語記憶を保存する", "人物・関係・予想を端末内SQLiteに記録", "narrativeMemory");
 
@@ -826,25 +865,10 @@ public final class MainActivity extends Activity {
         LinearLayout expCard = Ui.card(this);
         expCard.addView(Ui.title(this, "実験・認識モデル管理", 16));
         addFieldTo(expCard, "鑑賞作品名・話数（手動指定）", "workTitle", "");
-        addToggleTo(expCard, "操作代行を許可する（毎回確認）", null, "tools");
+
         addToggleTo(expCard, "観察・操作をログに記録", null, "logs");
         addToggleTo(expCard, "画面からの記憶候補を表示", null, "screenCandidates");
         addToggleTo(expCard, "吹き出しを淡い紫にする", null, "lightBubble");
-        Ui.spaced(expCard, Ui.pillButton(this, "YAMNet 音響モデル取得（4.1 MB）", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
-            if (SoundModel.yam(this).isFile()) { toast("導入済みです"); return; }
-            if (store.flag("offline")) { toast("初回取得には通信が必要です"); return; }
-            SoundModel.installYam(getApplicationContext());
-        }), 8);
-        Ui.spaced(expCard, Ui.pillButton(this, SoundModel.ready(this) ? "SenseVoice 導入済み" : "SenseVoice 取得（約240 MB）",
-                Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
-                    if (SoundModel.ready(this)) { toast("検証済みのモデルを利用できます"); return; }
-                    if (store.flag("offline")) { toast("取得時のみ完全オフラインを解除してください"); return; }
-                    new AlertDialog.Builder(this).setTitle("SenseVoice Small / FunASR")
-                            .setMessage("Hugging Face から端末へ取得します。個人・非商用向け。モデル規約をご確認ください。")
-                            .setNeutralButton("規約", (d, w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE"))))
-                            .setPositiveButton("同意して取得", (d, w) -> SoundModel.install(getApplicationContext()))
-                            .setNegativeButton("キャンセル", null).show();
-                }), 8);
         Ui.spaced(root, expCard, 14);
     }
 
@@ -910,10 +934,16 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
+            if(key.equals("ordinaryApps")) { PhoneTools.stop(); refreshObservation(); settings(); }
+            if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();
                 stopService(new Intent(this, PlaybackService.class));
                 refreshObservation();
+            }
+            if(key.equals("audioContext")){
+                settings();
+                if(checked && MuseOverlay.active!=null && store.flag("observe"))startPlayback();
             }
             if (key.equals("useWebp") && MuseOverlay.active != null) MuseOverlay.active.refreshCharacterSize();
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
@@ -996,15 +1026,16 @@ public final class MainActivity extends Activity {
                 labels.add(item.loadLabel(getPackageManager()).toString());
             }
         }
-        var chosen = new java.util.LinkedHashSet<>(java.util.Arrays.asList(store.text("allow", "").split("[,\\s]+")));
+        String listKey=store.flag("ordinaryApps")?"deny":"allow";
+        var chosen = new java.util.LinkedHashSet<>(java.util.Arrays.asList(store.text(listKey, "").split("[,\\s]+")));
         chosen.remove("");
         boolean[] selected = new boolean[pkg.size()];
         for (int i = 0; i < pkg.size(); i++) selected[i] = chosen.contains(pkg.get(i));
-        new AlertDialog.Builder(this).setTitle("観察を許可するアプリ")
+        new AlertDialog.Builder(this).setTitle(store.flag("ordinaryApps")?"観察しないアプリ":"観察を許可するアプリ")
                 .setMultiChoiceItems(labels.toArray(new String[0]), selected, (d, i, checked) -> {
                     if (checked) chosen.add(pkg.get(i)); else chosen.remove(pkg.get(i));
                 }).setPositiveButton("保存", (d, w) -> {
-                    store.prefs.edit().putString("allow", String.join(",", chosen)).apply();
+                    store.prefs.edit().putString(listKey, String.join(",", chosen)).apply();
                     refreshObservation();
                 }).setNegativeButton("取消", null).show();
     }
@@ -1331,7 +1362,23 @@ public final class MainActivity extends Activity {
 
     // ==================== AUDIO PLAYBACK, MODELS, FILES, TOOLS, DIAGNOSTICS ====================
 
-    private String playbackApp;
+    private void soundModels(LinearLayout expCard){
+        Ui.spaced(expCard, Ui.pillButton(this, "YAMNet 音響モデル取得（4.1 MB）", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+            if (SoundModel.yam(this).isFile()) { toast("導入済みです"); return; }
+            if (store.flag("offline")) { toast("初回取得には通信が必要です"); return; }
+            SoundModel.installYam(getApplicationContext());
+        }), 8);
+        Ui.spaced(expCard, Ui.pillButton(this, SoundModel.ready(this) ? "SenseVoice 導入済み" : "SenseVoice 取得（約240 MB）",
+                Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+                    if (SoundModel.ready(this)) { toast("検証済みのモデルを利用できます"); return; }
+                    if (store.flag("offline")) { toast("取得時のみ完全オフラインを解除してください"); return; }
+                    new AlertDialog.Builder(this).setTitle("SenseVoice Small / FunASR")
+                            .setMessage("Hugging Face から端末へ取得します。個人・非商用向け。モデル規約をご確認ください。")
+                            .setNeutralButton("規約", (d, w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE"))))
+                            .setPositiveButton("同意して取得", (d, w) -> SoundModel.install(getApplicationContext()))
+                            .setNegativeButton("キャンセル", null).show();
+                }), 8);
+    }
 
     private void startPlayback() {
         if (MuseOverlay.active == null || !store.flag("observe") || ScreenAccess.active == null) {
@@ -1342,20 +1389,7 @@ public final class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 71);
             return;
         }
-        if (store.flag("yamnet") && !SoundModel.yam(this).isFile()) { toast("先に YAMNet を取得してください"); return; }
-        String allow = store.text("allow", "");
-        String[] choices = java.util.Arrays.stream(allow.split("[,\\s]+"))
-                .filter(pkg -> Rules.permittedPackage(pkg, allow, store.text("deny", ""))).distinct().toArray(String[]::new);
-        if (choices.length == 0) { toast("観察対象アプリを登録してください"); return; }
-        new AlertDialog.Builder(this).setTitle("再生音を分析するアプリ（録音保存なし）")
-                .setItems(choices, (dialog, index) -> {
-                    playbackApp = choices[index];
-                    if (store.flag("playbackWords") && !SoundModel.ready(this)) {
-                        toast("音声モデルを取得するか日本語認識をオフにしてください");
-                        return;
-                    }
-                    grantPlayback();
-                }).show();
+        grantPlayback();
     }
 
     private void grantPlayback() {
@@ -1366,10 +1400,10 @@ public final class MainActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == 72) {
-            if (result == RESULT_OK && data != null && playbackApp != null) {
-                startForegroundService(new Intent(this, PlaybackService.class).putExtra("app", playbackApp).putExtra("grant", data));
+            if (result == RESULT_OK && data != null && store.flag("observe") && store.flag("audioContext") && MuseOverlay.active != null) {
+                startForegroundService(new Intent(this, PlaybackService.class).putExtra("grant", data));
             }
-            playbackApp = null;
+            else toast("再生音なしで続けます");
             return;
         }
         if (result != RESULT_OK || data == null || data.getData() == null) return;
@@ -1606,7 +1640,7 @@ public final class MainActivity extends Activity {
         EditText input = Ui.input(this, "具体的な操作を入力", "");
         root.addView(input);
         button("操作案を作成", () -> {
-            if (!store.flag("tools")) { toast("開発者向け設定で操作代行を許可してください"); return; }
+            if (!store.flag("tools")) { toast("設定で会話での操作を許可してください"); return; }
             String command = input.getText().toString().strip();
             if (command.isBlank() || command.length() > 1000) { toast("操作は1〜1000文字で入力してください"); return; }
             cancelPlan();
@@ -1667,7 +1701,7 @@ public final class MainActivity extends Activity {
         if (recognizer != null) recognizer.cancel();
         PhoneTools.stop();
         Ai.cancelAll();
-        store.prefs.edit().putBoolean("observe", false).apply();
+        starting=false; awaitingOverlay=false; waiting=0; stopService(new Intent(this, PlaybackService.class));
         stopService(new Intent(this, MuseOverlay.class));
         voice.stop();
         toast("常駐・観察・操作を停止しました");
@@ -1722,7 +1756,10 @@ public final class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {
         super.onRequestPermissionsResult(request, names, results);
-        if (request == 71 && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startPlayback();
+        if(request==71){
+            if(results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED && store.flag("audioContext"))startPlayback();
+            else toast("再生音なしで続けます");
+        }
         if (request == MIC && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startSpeech();
     }
 

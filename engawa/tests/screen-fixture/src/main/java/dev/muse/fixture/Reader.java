@@ -30,6 +30,19 @@ public class Reader extends Activity {
             setContentView(captions);
             return;
         }
+        if(getIntent().getBooleanExtra("controls",false)){
+            android.widget.LinearLayout column=new android.widget.LinearLayout(this);
+            column.setOrientation(android.widget.LinearLayout.VERTICAL);
+            TextView lesson=new TextView(this);
+            lesson.setText("ガウスの法則と電場の関係を勉強しよう。電気力線と閉曲面の問題です。");
+            column.addView(lesson);
+            android.widget.Button next=new android.widget.Button(this);
+            next.setText("次のページ");
+            next.setOnClickListener(v->next.setText("前のページ"));
+            column.addView(next);
+            setContentView(column);
+            return;
+        }
         TextView text = new TextView(this);
         text.setText(getIntent().getStringExtra("text"));
         text.setPadding(36, 140, 36, 30);

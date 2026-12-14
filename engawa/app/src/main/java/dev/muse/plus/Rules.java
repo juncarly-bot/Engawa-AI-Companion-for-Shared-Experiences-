@@ -28,11 +28,15 @@ final class Rules {
     static boolean permittedPackage(String name, String allow, String deny) {
         if (name == null || name.isBlank()) return false;
         String lower = name.toLowerCase(Locale.ROOT);
-        if (lower.matches(".*(bank|wallet|password|authenticator|payment|paypay|broker|finance|bitwarden|1password|keepass|keyguard).*")
+        if (lower.matches(".*(bank|wallet|creditcard|authenticat|payjp|rakuten.pay|paypal|passkey|keychain|permissioncontroller|credential|incognito|securities|mufg|smbc|mizuhobank|moneyforward|japanpost.jp|com.google.android.gms|com.android.vending|wallet|password|authenticator|payment|paypay|broker|finance|bitwarden|1password|keepass|keyguard).*")
                 || lower.equals("com.android.systemui") || lower.equals("com.android.settings")) return false;
         Set<String> allowed = packages(allow);
-        return allowed.contains(name) && !packages(deny).contains(name);
+        return (allowed.contains(name) || "*".equals(allow)) && !packages(deny).contains(name);
     }
+    private static final java.util.regex.Pattern PRIVATE = java.util.regex.Pattern.compile(
+            "(?iu)パスワード|暗証番号|認証コード|確認コード|ログインしてください|カード番号|口座残高|お支払い方法|ワンタイム|password|verification code|one.time code|credit card number|验证码|密码");
+    static boolean confidential(String text) { return PRIVATE.matcher(text).find(); }
+
     private static Set<String> packages(String list) {
         return new HashSet<>(java.util.Arrays.asList(list.split("[,\\s]+")));
     }
@@ -163,6 +167,11 @@ final class Rules {
 
     static int restingPosition(int anchor, int bottom, int distance) {
         return anchor <= bottom / 2 ? Math.min(bottom, anchor + distance) : Math.max(0, anchor - distance);
+    }
+
+    static boolean samePage(String app,String text,long hash,String nextApp,String next,long nextHash){
+        return app.equals(nextApp) && text.strip().length()>=12 && Long.bitCount(hash^nextHash)<5
+                && text.replaceAll("\\s+"," ").strip().equals(next.replaceAll("\\s+"," ").strip());
     }
 
     static int sceneTextHash(String text) {

@@ -153,7 +153,8 @@ final class ChatPanel {
 
     void quick(String message, java.util.function.BiConsumer<String, Boolean> callback) {
         response = callback;
-        screen.setChecked(false);
+        screen.setChecked(view.getContext() instanceof MuseOverlay && store.flag("observe")
+                && message.matches("(?s).*(この画面|今の画面|画面を見て|この動画|この問題|この式|このページ|ここに書いて).*"));
         setInput(message);
         send();
     }
@@ -175,9 +176,22 @@ final class ChatPanel {
         stop();
         if (MuseOverlay.active != null) { MuseOverlay.active.userSpeaking(); MuseOverlay.active.userText(message); }
         int attempt = generation;
+        PhoneRequest action=PhoneRequest.parse(message);
+        if(action!=null){
+            setInput("");
+            addLine("あなた",message);
+            status.setText("操作を確認中…");
+            PhoneTools.conversation(view.getContext(),action,result->{
+                if(attempt!=generation)return;
+                addLine(name(),result);
+                status.setText(label());
+                reply(result,true);
+            });
+            return;
+        }
         if (!screen.isChecked()) { request(message, null, attempt); return; }
         ScreenAccess access = ScreenAccess.active;
-        if (access == null) { status.setText("設定から画面の観察を許可してください"); return; }
+        if (access == null) { status.setText("ユーザー補助で Engawa をオンにしてください"); reply(status.getText().toString(),false); return; }
         status.setText("画面を確認中…");
         String mode = store.text("mode", "mock");
         boolean vision = switch (mode) {
@@ -189,9 +203,19 @@ final class ChatPanel {
             case "auto" -> store.flag("localVision");
             default -> false;
         };
+        view.getContext().getMainExecutor().execute(()->capture(access,vision,message,attempt,0));
+    }
+    private void capture(ScreenAccess access,boolean vision,String message,int attempt,int tries){
+        if(attempt!=generation)return;
+        if(access!=ScreenAccess.active || response!=null && !store.flag("observe")){reply("画面参照を停止しました",false);return;}
         access.capture(vision, frame -> {
             if (attempt == generation) request(message, frame, attempt);
-        }, error -> { if (attempt == generation) status.setText(error); });
+        }, error -> {
+            if(attempt!=generation)return;
+            if(tries<2 && (error.contains("間隔")||error.contains("観察できる")))
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->capture(access,vision,message,attempt,tries+1),650);
+            else { status.setText(error); reply(error,false); }
+        });
     }
 
     private void request(String message, ScreenAccess.Frame frame, int attempt) {

@@ -229,9 +229,16 @@ final class Veranda extends FrameLayout {
         }
     }
 
+    private boolean guideShown;
     void refreshControls() {
         if (dock.getChildAt(0) instanceof TextView label) {
             boolean active = MuseOverlay.active != null;
+            if(guideShown!=active && dock.getChildAt(1) instanceof TextView guide && getContext() instanceof MainActivity host){
+                guideShown=active;
+                String message=active?host.setupHint():"";
+                guide.setText(message.isEmpty()?"":message+" ›");
+                guide.setVisibility(message.isEmpty()?GONE:VISIBLE);
+            }
             String target = active ? "常駐を停止" : "一緒に過ごす";
             if (!label.getText().toString().equals(target)) {
                 label.setText(target);

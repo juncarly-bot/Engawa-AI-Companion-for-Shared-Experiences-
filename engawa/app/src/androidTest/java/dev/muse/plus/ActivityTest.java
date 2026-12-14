@@ -96,7 +96,7 @@ public final class ActivityTest {
         return null;
     }
 
-    private static void click(View root, String text) {
+    static void click(View root, String text) {
         Button found = findButton(root, text);
         assertNotNull("Missing button: " + text, found);
         assertTrue(found.performClick());

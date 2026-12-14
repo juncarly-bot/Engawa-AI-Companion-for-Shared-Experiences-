@@ -21,7 +21,7 @@ final class SoundModel {
                 folder(c).mkdirs();
                 fetch(c,"tokens.txt",315894,"f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc");
                 fetch(c,"model.int8.onnx",239233841,"c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51");
-                notify(c,"音声モデルの検証完了。再生音の日本語認識をオンにしてください");
+                notify(c,"日本語音声モデルを検証しました。再生音の分析時に使えます");
             }catch(Exception e){notify(c,"取得または検証に失敗。通信と空き容量をご確認ください");}
             finally{busy.set(false);}
         },"SenseVoice-install").start();
@@ -37,7 +37,7 @@ final class SoundModel {
                 folder(c).mkdirs();
                 fetch(c,"yamnet.tflite",4126810,"4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
                         "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite");
-                notify(c,"YAMNet 検証完了。音響分類をオンにしてください");
+                notify(c,"音の分類モデルを検証しました。再生音の分析時に使えます");
             }catch(Exception e){notify(c,"YAMNet の取得・検証に失敗しました");}
             finally{busy.set(false);}
         },"yamnet-install").start();

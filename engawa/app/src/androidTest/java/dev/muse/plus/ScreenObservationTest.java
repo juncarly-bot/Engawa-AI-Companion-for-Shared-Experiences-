@@ -170,6 +170,72 @@ public class ScreenObservationTest {
         }
     }
 
+    private static Object field(Object owner,String name) {
+        try{
+            var f=(owner instanceof Class<?> type?type:owner.getClass()).getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(owner);
+        }catch(Exception e){throw new AssertionError(e);}
+    }
+    private static void await(String label,java.util.function.BooleanSupplier check)throws Exception{
+        var ins=InstrumentationRegistry.getInstrumentation();
+        long end=SystemClock.elapsedRealtime()+35000;
+        var ok=new java.util.concurrent.atomic.AtomicBoolean();
+        while(SystemClock.elapsedRealtime()<end){
+            ins.runOnMainSync(()->ok.set(check.getAsBoolean()));
+            if(ok.get())return;
+            Thread.sleep(150);
+        }
+        fail(label+" / "+(MuseOverlay.active==null?"no overlay":MuseOverlay.active.debugReport()));
+    }
+
+    @Test public void oneTapSeesReaderAndConversationOperatesIt()throws Exception{
+        Assume.assumeTrue("isolated CI only","true".equals(InstrumentationRegistry.getArguments().getString("rebindFixtureService")));
+        var ins=InstrumentationRegistry.getInstrumentation();
+        connectScreenService(true);
+        var context=ins.getTargetContext();
+        var prefs=Store.get(context).prefs;
+        boolean granted=Settings.canDrawOverlays(context);
+        var before=prefs.getAll();
+        var activity=ins.startActivitySync(new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            if(!granted)shell("appops set "+context.getPackageName()+" SYSTEM_ALERT_WINDOW allow");
+            prefs.edit().putBoolean("joinedV1",true).putBoolean("ordinaryApps",true).putString("allow","")
+                .putString("deny","").putBoolean("audioContext",false).putBoolean("observe",true)
+                .putBoolean("tools",true).putString("mode","mock").putString("sharedMode","自動")
+                .putBoolean("preferSilent",false).putString("talkStyle","lively").remove("spokeAt").commit();
+            ins.runOnMainSync(()->ActivityTest.click(activity.getWindow().getDecorView(),"一緒に過ごす"));
+            await("start",()->MuseOverlay.active!=null);
+            Thread.sleep(1000);
+            context.startActivity(new Intent().setClassName("dev.muse.fixture","dev.muse.fixture.Reader")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra("controls",true));
+            var overlay=MuseOverlay.active;
+            await("spontaneous bubble",()->String.valueOf(field(overlay,"bubble")).contains("ガウス"));
+            ins.runOnMainSync(()->((android.view.View)field(overlay,"badge")).performClick());
+            await("editor",()->field(overlay,"editor")!=null);
+            ins.runOnMainSync(()->{
+                var bar=(Composer)field(overlay,"editor");
+                bar.field.setText("次のページを押して");
+                ActivityTest.click(bar,"送信");
+            });
+            await("confirmation",()->field(PhoneTools.class,"confirmation") instanceof android.app.AlertDialog d && d.isShowing());
+            ins.runOnMainSync(()->((android.app.AlertDialog)field(PhoneTools.class,"confirmation"))
+                    .getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick());
+            await("verified change in reader",()->{
+                var access=ScreenAccess.active;
+                return !PhoneTools.running() && access!=null && access.control(access.snapshot(),"前のページ")!=null;
+            });
+        }finally{
+            ins.runOnMainSync(()->{PhoneTools.stop();context.stopService(new Intent(context,MuseOverlay.class));activity.finish();});
+            shell("am force-stop dev.muse.fixture");
+            if(!granted)shell("appops set "+context.getPackageName()+" SYSTEM_ALERT_WINDOW default");
+            var restore=prefs.edit();
+            for(String key:new String[]{"joinedV1","ordinaryApps","allow","deny","audioContext","observe","tools","mode","sharedMode","preferSilent","talkStyle"})put(restore,key,before.get(key));
+            if(before.get("spokeAt") instanceof Long value)restore.putLong("spokeAt",value);else restore.remove("spokeAt");
+            restore.commit();
+        }
+    }
+
     private static void put(android.content.SharedPreferences.Editor edit, String key, Object value) {
         if (value instanceof Boolean flag) edit.putBoolean(key, flag);
         else if (value instanceof Integer number) edit.putInt(key, number);
