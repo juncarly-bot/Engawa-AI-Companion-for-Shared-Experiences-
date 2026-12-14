@@ -22,7 +22,7 @@ public class PredictionCasesTest {
     static Path cases() { return file("cases.json"); }
 
     static Path file(String name) {
-        Path dir = Path.of("").toAbsolutePath();
+        Path dir = java.nio.file.Paths.get("").toAbsolutePath();
         for (int i = 0; i < 8 && dir != null; i++, dir = dir.getParent()) {
             Path p = dir.resolve("tools/eval/predictions/" + name);
             if (Files.isRegularFile(p)) return p;
@@ -37,7 +37,7 @@ public class PredictionCasesTest {
     }
 
     static List<Outcome> replay(Path file, java.util.function.BiFunction<JSONObject, String, Map<Long, String>> checks) throws Exception {
-        JSONArray all = new JSONObject(Files.readString(file)).getJSONArray("cases");
+        JSONArray all = new JSONObject(new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8)).getJSONArray("cases");
         List<Outcome> out = new ArrayList<>();
         for (int i = 0; i < all.length(); i++) out.add(replay(all.getJSONObject(i), checks));
         return out;
