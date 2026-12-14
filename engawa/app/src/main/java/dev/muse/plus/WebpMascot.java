@@ -34,7 +34,7 @@ import org.json.JSONObject;
 final class WebpMascot extends Drawable {
     private static final String ROOT = "engawa/webp512/";
     private static final float PIVOT_X = 512f;
-    private static final float PIVOT_Y = 954f;
+    private static final float PIVOT_Y = 972f;
 
     // Safe motion clamps inside the 1024x1024 coordinate space so head/ears never clip and feet stay grounded.
     static final float MAX_DX = 26f;
@@ -149,6 +149,7 @@ final class WebpMascot extends Drawable {
         // so the very first rendered frame is instant and razor-sharp.
         for (String hot : new String[]{
                 "expressions/idle", "expressions/blink", "layers/blink_overlay",
+                "layers/eyes_normal", "layers/pupil_left", "layers/pupil_right",
                 "expressions/talk_small", "expressions/talk_large", "expressions/happy",
                 "poses/coview_left", "poses/coview_right"
         }) {

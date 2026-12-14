@@ -1,284 +1,474 @@
 {
-  "version": "2.0.0-hi-res-1024",
-  "canvas": 1024,
-  "feetAnchorY": 954,
+  "name": "engawa-character-assets-light",
+  "version": "1.0.0",
+  "note": "Runtime-only webp512 subset; sourceManifest is unchanged and uses the original 1024 coordinate system and PNG logical names. Resolve .png to .webp under webp512/; scale source pixel coordinates by 0.5.",
+  "variants": {
+    "webp512": {
+      "canvas": 512,
+      "quality": 90,
+      "totalBytes": 3987350,
+      "anchorBottomCenter": [
+        256,
+        486
+      ],
+      "faceCenter": [
+        300,
+        222.5
+      ]
+    }
+  },
   "sourceManifest": {
+    "name": "engawa-character-assets",
+    "version": "1.0.0",
+    "character": "Tohoku Itako (deformed, based on the previous Muse+ Itako assets)",
+    "canvas": {
+      "width": 1024,
+      "height": 1024,
+      "anchorBottomCenter": [
+        512,
+        972
+      ],
+      "characterHeightPx": 860,
+      "faceCenter": [
+        600,
+        445
+      ]
+    },
     "expressions": {
-      "idle": "expressions/idle.png",
+      "angry": "expressions/angry.png",
+      "blink": "expressions/blink.png",
+      "blush": "expressions/blush.png",
+      "confused": "expressions/confused.png",
+      "cry": "expressions/cry.png",
+      "curious": "expressions/curious.png",
+      "excited": "expressions/excited.png",
+      "focus": "expressions/focus.png",
       "happy": "expressions/happy.png",
+      "idle": "expressions/idle.png",
       "laugh": "expressions/laugh.png",
       "laugh_big": "expressions/laugh_big.png",
+      "pout": "expressions/pout.png",
+      "relaxed": "expressions/relaxed.png",
+      "sad": "expressions/sad.png",
+      "serious": "expressions/serious.png",
+      "shy": "expressions/shy.png",
+      "sleep": "expressions/sleep.png",
+      "sleepy": "expressions/sleepy.png",
+      "smug": "expressions/smug.png",
       "surprise": "expressions/surprise.png",
       "surprise_mild": "expressions/surprise_mild.png",
-      "think": "expressions/think.png",
-      "serious": "expressions/serious.png",
-      "worry": "expressions/worry.png",
-      "sad": "expressions/sad.png",
-      "tear": "expressions/tear.png",
-      "sleepy": "expressions/sleepy.png",
-      "sleep": "expressions/sleep.png",
-      "blink": "expressions/blink.png",
-      "talk_small": "expressions/talk_small.png",
       "talk_large": "expressions/talk_large.png",
-      "relaxed": "expressions/relaxed.png",
-      "curious": "expressions/curious.png",
-      "shy": "expressions/shy.png",
-      "blush": "expressions/blush.png",
-      "angry": "expressions/angry.png",
-      "pout": "expressions/pout.png",
-      "tea": "expressions/tea.png",
-      "read": "expressions/read.png",
-      "neutral": "expressions/neutral.png",
-      "excited": "expressions/excited.png",
-      "moved": "expressions/moved.png"
-    },
-    "poses": {
-      "tea_hold": "poses/tea_hold.png",
-      "tea_aroma": "poses/tea_aroma.png",
-      "tea_lift": "poses/tea_lift.png",
-      "tea_sip": "poses/tea_sip.png",
-      "tea_satisfied": "poses/tea_satisfied.png",
-      "tea_lower": "poses/tea_lower.png",
-      "read": "poses/read.png",
-      "read_open": "poses/read_open.png",
-      "read_page": "poses/read_page.png",
-      "read_bookmark": "poses/read_bookmark.png",
-      "think_idle": "poses/think_idle.png",
-      "sleep_doze": "poses/sleep_doze.png",
-      "doze_sway": "poses/doze_sway.png",
-      "sleep_deep": "poses/sleep_deep.png",
-      "sleep_wake": "poses/sleep_wake.png",
-      "rest": "poses/rest.png",
-      "rest_sit": "poses/rest_sit.png",
-      "stretch_1": "poses/stretch_1.png",
-      "stretch_2": "poses/stretch_2.png",
-      "win_jump": "poses/win_jump.png",
-      "win_pose": "poses/win_pose.png",
-      "pet_1": "poses/pet_1.png",
-      "pet_2": "poses/pet_2.png",
-      "surprise_1": "poses/surprise_1.png",
-      "surprise_2": "poses/surprise_2.png",
-      "sad_1": "poses/sad_1.png",
-      "sad_2": "poses/sad_2.png",
-      "interesting_1": "poses/interesting_1.png",
-      "interesting_2": "poses/interesting_2.png",
-      "laugh_1": "poses/laugh_1.png",
-      "laugh_2": "poses/laugh_2.png",
-      "music_1": "poses/music_1.png",
-      "music_2": "poses/music_2.png",
-      "tense_1": "poses/tense_1.png",
-      "lose_1": "poses/lose_1.png",
-      "walk_1": "poses/walk_1.png",
-      "coview_left": "poses/coview_left.png",
-      "coview_right": "poses/coview_right.png"
+      "talk_small": "expressions/talk_small.png",
+      "tear": "expressions/tear.png",
+      "think": "expressions/think.png",
+      "worry": "expressions/worry.png"
     },
     "layers": {
-      "blink_overlay": "layers/blink_overlay.png",
+      "angry_brow": "layers/angry_brow.png",
+      "arm_up": "layers/arm_up.png",
+      "arm_wave": "layers/arm_wave.png",
+      "blink": "layers/blink.png",
+      "body_lean_back": "layers/body_lean_back.png",
+      "body_lean_forward": "layers/body_lean_forward.png",
+      "ear_down": "layers/ear_down.png",
+      "ear_up": "layers/ear_up.png",
       "eyes_normal": "layers/eyes_normal.png",
+      "hair_sway_left": "layers/hair_sway_left.png",
+      "hair_sway_right": "layers/hair_sway_right.png",
       "pupil_left": "layers/pupil_left.png",
       "pupil_right": "layers/pupil_right.png",
-      "talk_small": "layers/talk_small.png",
+      "smile_eyes": "layers/smile_eyes.png",
+      "surprise_eyes": "layers/surprise_eyes.png",
       "talk_large": "layers/talk_large.png",
-      "blush": "layers/blush.png",
-      "sweat": "layers/sweat.png",
-      "sparkle": "layers/sparkle.png",
-      "music_note": "layers/music_note.png",
-      "heart": "layers/heart.png",
-      "question": "layers/question.png",
-      "exclamation": "layers/exclamation.png",
-      "sleep_z": "layers/sleep_z.png",
-      "cup": "layers/cup.png",
-      "book": "layers/book.png",
-      "steam": "layers/steam.png",
-      "tear_drop": "layers/tear_drop.png"
+      "talk_small": "layers/talk_small.png",
+      "tear_eyes": "layers/tear_eyes.png"
+    },
+    "poses": {
+      "cheer_end": "poses/cheer_end.png",
+      "cheer_jump": "poses/cheer_jump.png",
+      "cheer_start": "poses/cheer_start.png",
+      "doze_sway": "poses/doze_sway.png",
+      "greeting": "poses/greeting.png",
+      "interest_lean": "poses/interest_lean.png",
+      "laugh_sway": "poses/laugh_sway.png",
+      "lose_droop": "poses/lose_droop.png",
+      "music_sway": "poses/music_sway.png",
+      "pet_happy": "poses/pet_happy.png",
+      "petting_end": "poses/petting_end.png",
+      "petting_start": "poses/petting_start.png",
+      "read": "poses/read.png",
+      "rest": "poses/rest.png",
+      "rest_sit": "poses/rest_sit.png",
+      "sad_droop": "poses/sad_droop.png",
+      "sleep_stand": "poses/sleep_stand.png",
+      "sleep_start": "poses/sleep_start.png",
+      "sleep_wake": "poses/sleep_wake.png",
+      "stretch": "poses/stretch.png",
+      "surprise_end": "poses/surprise_end.png",
+      "surprise_jump": "poses/surprise_jump.png",
+      "surprise_peak": "poses/surprise_peak.png",
+      "surprise_start": "poses/surprise_start.png",
+      "tea": "poses/tea.png",
+      "tea_raise": "poses/tea_raise.png",
+      "tea_relax": "poses/tea_relax.png",
+      "tea_sip": "poses/tea_sip.png",
+      "tense_lean": "poses/tense_lean.png",
+      "think_end": "poses/think_end.png",
+      "think_idle": "poses/think_idle.png",
+      "think_start": "poses/think_start.png",
+      "walk_a": "poses/walk_a.png",
+      "walk_b": "poses/walk_b.png",
+      "wave": "poses/wave.png",
+      "win_jump": "poses/win_jump.png",
+      "win_sway": "poses/win_sway.png",
+      "yawn": "poses/yawn.png"
+    },
+    "rootFiles": [
+      "blink.png",
+      "blush.png",
+      "excited.png",
+      "focus.png",
+      "happy.png",
+      "idle.png",
+      "laugh.png",
+      "pout.png",
+      "read.png",
+      "rest.png",
+      "sad.png",
+      "serious.png",
+      "sleep.png",
+      "sleepy.png",
+      "surprise.png",
+      "talk_large.png",
+      "talk_small.png",
+      "tea.png",
+      "think.png",
+      "worry.png"
+    ],
+    "emotionLevels": {
+      "joy": [
+        "happy",
+        "excited",
+        "laugh_big"
+      ],
+      "surprise": [
+        "surprise_mild",
+        "surprise",
+        "poses/surprise_jump"
+      ],
+      "sadness": [
+        "sad",
+        "tear",
+        "cry",
+        "poses/sad_droop"
+      ],
+      "interest": [
+        "curious",
+        "focus",
+        "poses/interest_lean"
+      ],
+      "anger": [
+        "pout",
+        "angry"
+      ],
+      "shyness": [
+        "shy",
+        "blush"
+      ]
+    },
+    "aliveBehavior": {
+      "breathing": {
+        "scaleFrom": 1.0,
+        "scaleTo": 1.011,
+        "translateYpx": -7,
+        "periodMs": 3200,
+        "pivot": [
+          512,
+          972
+        ]
+      },
+      "bodySway": {
+        "rotateDeg": 0.7,
+        "periodMs": 3200,
+        "pivot": [
+          512,
+          972
+        ]
+      },
+      "blink": {
+        "intervalMs": [
+          2600,
+          5200
+        ],
+        "durationMs": 130,
+        "doubleBlinkChance": 0.12,
+        "asset": "blink.png"
+      },
+      "gaze": {
+        "pupilLayers": [
+          "layers/pupil_left.png",
+          "layers/pupil_right.png"
+        ],
+        "rangePx": {
+          "x": 10,
+          "y": 7
+        },
+        "note": "use with layers/eyes_normal.png"
+      },
+      "ears": {
+        "rotateDeg": 2.2,
+        "periodMs": 1600,
+        "pivots": {
+          "ear_left": [
+            378,
+            320
+          ],
+          "ear_right": [
+            664,
+            320
+          ]
+        },
+        "upAsset": "layers/ear_up.png",
+        "downAsset": "layers/ear_down.png"
+      },
+      "hair": {
+        "rotateDeg": 1.2,
+        "delayMs": 150,
+        "pivot": [
+          600,
+          300
+        ],
+        "swayAssets": [
+          "layers/hair_sway_left.png",
+          "layers/hair_sway_right.png"
+        ]
+      },
+      "lipSync": {
+        "small": "talk_small.png",
+        "large": "talk_large.png",
+        "rmsThresholds": {
+          "small": 0.18,
+          "large": 0.55
+        },
+        "intervalMs": [
+          90,
+          140
+        ]
+      }
     },
     "animations": {
       "pet": {
         "frames": [
-          "poses/pet_1.png",
-          "poses/pet_2.png",
-          "expressions/shy.png"
+          "poses/petting_start.png",
+          "poses/pet_happy.png",
+          "poses/pet_happy.png",
+          "poses/petting_end.png"
         ],
         "durationsMs": [
-          500,
-          600,
+          350,
+          900,
+          900,
           500
         ],
-        "loop": false
+        "loop": false,
+        "transform": "pet_happy: rotate +-2.4deg, bob -8px, 1.8s"
       },
       "win": {
         "frames": [
-          "expressions/happy.png",
+          "poses/win_sway.png",
           "poses/win_jump.png",
-          "poses/win_pose.png"
+          "poses/win_sway.png",
+          "poses/win_jump.png",
+          "poses/win_sway.png"
         ],
         "durationsMs": [
-          320,
-          620,
-          560
+          300,
+          380,
+          300,
+          380,
+          600
         ],
-        "loop": false
+        "loop": false,
+        "transform": "jump frames already raised; add dy -40px at peak"
       },
       "surprise": {
         "frames": [
-          "poses/surprise_1.png",
-          "poses/surprise_2.png"
+          "expressions/surprise_mild.png",
+          "surprise.png",
+          "poses/surprise_jump.png",
+          "surprise.png",
+          "idle.png"
         ],
         "durationsMs": [
-          550,
-          500
+          220,
+          160,
+          520,
+          420,
+          700
         ],
         "loop": false
       },
       "sad": {
         "frames": [
-          "poses/sad_1.png",
-          "poses/sad_2.png"
+          "sad.png",
+          "expressions/tear.png",
+          "poses/sad_droop.png"
         ],
         "durationsMs": [
-          900,
-          900
+          600,
+          600,
+          1600
         ],
-        "loop": false
+        "loop": false,
+        "transform": "slow sink dy +16px, scale 0.99"
       },
       "interesting": {
         "frames": [
-          "poses/interesting_1.png",
-          "poses/interesting_2.png"
+          "expressions/curious.png",
+          "focus.png",
+          "poses/interest_lean.png",
+          "excited.png"
         ],
         "durationsMs": [
-          700,
-          700
+          500,
+          450,
+          1100,
+          800
         ],
         "loop": false
       },
       "sleep": {
         "frames": [
-          "poses/sleep_doze.png",
-          "poses/sleep_deep.png"
+          "sleepy.png",
+          "poses/sleep_start.png",
+          "sleep.png"
         ],
         "durationsMs": [
-          1600,
-          2000
+          700,
+          700,
+          2400
         ],
-        "loop": true
+        "loop": true,
+        "transform": "breathing scale 1.0-1.010, period 4.5s"
       },
       "tea": {
         "frames": [
-          "poses/tea_hold.png",
+          "poses/tea_raise.png",
           "poses/tea_sip.png",
-          "poses/tea_satisfied.png"
+          "poses/tea_relax.png"
         ],
         "durationsMs": [
-          900,
-          1200,
-          1000
+          500,
+          1600,
+          900
         ],
         "loop": false
       },
       "read": {
         "frames": [
-          "poses/read.png",
-          "poses/read_page.png",
           "poses/read.png"
         ],
         "durationsMs": [
-          1400,
-          800,
-          1200
+          2600
         ],
-        "loop": true
+        "loop": true,
+        "transform": "gentle sway rotate +-0.8deg, blink every 3-5s"
       },
       "rest": {
         "frames": [
-          "poses/rest.png",
-          "expressions/relaxed.png"
+          "poses/rest_sit.png"
         ],
         "durationsMs": [
-          1600,
-          1400
+          3200
         ],
-        "loop": true
+        "loop": true,
+        "transform": "breathing scale 1.0-1.008, bob -5px"
       },
       "laugh": {
         "frames": [
-          "poses/laugh_1.png",
-          "poses/laugh_2.png",
-          "expressions/happy.png"
+          "poses/laugh_sway.png"
         ],
         "durationsMs": [
-          450,
-          550,
-          450
+          640
         ],
-        "loop": false
+        "loop": true,
+        "transform": "rotate +-4deg, bob -12px, 0.64s cycle"
       },
       "music": {
         "frames": [
-          "poses/music_1.png",
-          "poses/music_2.png"
+          "poses/music_sway.png"
         ],
         "durationsMs": [
-          650,
-          650
+          1140
         ],
-        "loop": true
+        "loop": true,
+        "transform": "rotate +-5deg synced to beat, bob -14px"
       },
       "tense": {
         "frames": [
-          "poses/tense_1.png",
-          "expressions/serious.png"
+          "poses/tense_lean.png"
         ],
         "durationsMs": [
-          800,
-          700
+          750
         ],
-        "loop": false
+        "loop": true,
+        "transform": "small tremble dx +-3px"
       },
       "lose": {
         "frames": [
-          "poses/lose_1.png",
-          "expressions/worry.png"
+          "poses/lose_droop.png",
+          "poses/sad_droop.png"
         ],
         "durationsMs": [
-          900,
-          900
+          1200,
+          1600
         ],
         "loop": false
       },
       "walk": {
         "frames": [
-          "poses/walk_1.png",
-          "expressions/happy.png"
+          "poses/walk_a.png",
+          "poses/walk_b.png"
         ],
         "durationsMs": [
-          420,
-          420
+          210,
+          210
         ],
-        "loop": true
+        "loop": true,
+        "transform": "bob -14px on step change, translate X by speed"
       },
       "stretch": {
         "frames": [
-          "poses/stretch_1.png",
-          "poses/stretch_2.png"
+          "poses/yawn.png",
+          "poses/stretch.png",
+          "idle.png"
         ],
         "durationsMs": [
-          900,
-          900
+          700,
+          1100,
+          600
         ],
         "loop": false
       },
       "idle_alive": {
         "frames": [
-          "expressions/idle.png",
-          "expressions/relaxed.png"
+          "idle.png",
+          "blink.png"
         ],
         "durationsMs": [
-          2200,
-          1400
+          3000,
+          130
         ],
-        "loop": true
+        "loop": true,
+        "transform": "see aliveBehavior: breathing+gaze+ears+hair"
       }
-    }
+    },
+    "notes": [
+      "All PNGs are 1024x1024 RGBA with real alpha transparency and a common coordinate system.",
+      "Expressions share the same body layers, so switching expressions does not move the body.",
+      "Poses are full-body emotion/life poses anchored at bottom center (512,972); jump poses are raised above the anchor.",
+      "Pupil layers pair with layers/eyes_normal.png for gaze movement.",
+      "Emotion intensity: see emotionLevels (mild -> strong)."
+    ]
   }
 }

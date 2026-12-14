@@ -121,7 +121,7 @@ final class Veranda extends FrameLayout {
     @Override protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
         if (child == actor && actor.getWidth() > 0 && actor.getHeight() > 0 && art != null) {
             float cx = actor.getLeft() + actor.getWidth() * 0.5f;
-            float footY = actor.getTop() + actor.getHeight() * (954f / 1024f);
+            float footY = actor.getTop() + actor.getHeight() * (972f / 1024f);
             float rx = actor.getWidth() * 0.23f;
             float ry = rx * 0.24f;
             int saved = canvas.save();
@@ -327,9 +327,9 @@ final class Veranda extends FrameLayout {
 
         int bottomUi = (editing() ? editor : dock).getMeasuredHeight();
         int maxBottom = h - getPaddingBottom() - bottomUi - Ui.dp(getContext(), editing() ? 6 : 2);
-        // Align character's feet (954/1024 of sprite height) smoothly onto the veranda cushion/floor anchor!
+        // Align character's feet (972/1024 of sprite height — matching [256, 486] on 512px canvas) onto the zabuton floor!
         int size = actor.getMeasuredWidth();
-        int footInset = Math.round(size * (1f - 954f / 1024f));
+        int footInset = Math.round(size * (1f - 972f / 1024f));
         int desiredFootY = Math.round(sky.anchorFloorY());
         int actorBottom = Math.min(desiredFootY + footInset, maxBottom);
         if (actorBottom - size < safeTop) {

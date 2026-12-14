@@ -1,599 +1,1277 @@
 {
-  "version": "2.0.0",
-  "newPoses": {},
-  "newLayers": {},
+  "name": "engawa-expression-expansion",
+  "version": "1.0.0",
+  "extends": "engawa-character-assets (webp512). Asset paths prefixed 'existing:' live in the previous pack; 'expansion:' live in this pack. This manifest is additive: previous manifest.json animations remain valid unchanged.",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "anchorBottomCenter": [
+      256,
+      486
+    ],
+    "faceCenter": [
+      300,
+      222
+    ]
+  },
+  "newPoses": {
+    "angry_big": "poses/angry_big.webp",
+    "arms_crossed": "poses/arms_crossed.webp",
+    "book_laugh": "poses/book_laugh.webp",
+    "book_sad": "poses/book_sad.webp",
+    "book_surprise": "poses/book_surprise.webp",
+    "clap": "poses/clap.webp",
+    "cover_eyes": "poses/cover_eyes.webp",
+    "dance_excited": "poses/dance_excited.webp",
+    "dance_happy": "poses/dance_happy.webp",
+    "dance_small": "poses/dance_small.webp",
+    "debate": "poses/debate.webp",
+    "disbelief": "poses/disbelief.webp",
+    "explain": "poses/explain.webp",
+    "fist_pump": "poses/fist_pump.webp",
+    "foot_tap": "poses/foot_tap.webp",
+    "hand_on_chest": "poses/hand_on_chest.webp",
+    "head_tilt": "poses/head_tilt.webp",
+    "hide": "poses/hide.webp",
+    "hide_edge": "poses/hide_edge.webp",
+    "hum": "poses/hum.webp",
+    "interrupted_reading": "poses/interrupted_reading.webp",
+    "laugh_hard": "poses/laugh_hard.webp",
+    "lifted": "poses/lifted.webp",
+    "moved": "poses/moved.webp",
+    "music_moved": "poses/music_moved.webp",
+    "peek": "poses/peek.webp",
+    "peek_edge": "poses/peek_edge.webp",
+    "peek_fingers": "poses/peek_fingers.webp",
+    "pet_shy": "poses/pet_shy.webp",
+    "point_up": "poses/point_up.webp",
+    "protest": "poses/protest.webp",
+    "proud": "poses/proud.webp",
+    "realization": "poses/realization.webp",
+    "relieved": "poses/relieved.webp",
+    "scared": "poses/scared.webp",
+    "skeptical": "poses/skeptical.webp",
+    "step_back": "poses/step_back.webp",
+    "stomp": "poses/stomp.webp",
+    "sulk": "poses/sulk.webp",
+    "sway_left": "poses/sway_left.webp",
+    "sway_right": "poses/sway_right.webp",
+    "tea_hot": "poses/tea_hot.webp",
+    "ticklish": "poses/ticklish.webp",
+    "turn_page": "poses/turn_page.webp",
+    "walk_left_a": "poses/walk_left_a.webp",
+    "walk_left_b": "poses/walk_left_b.webp",
+    "wipe_tears": "poses/wipe_tears.webp"
+  },
+  "newLayers": {
+    "anger_mark": "layers/anger_mark.webp",
+    "blush_cheeks": "layers/blush_cheeks.webp",
+    "book": "layers/book.webp",
+    "cup": "layers/cup.webp",
+    "heart": "layers/heart.webp",
+    "music_note": "layers/music_note.webp",
+    "sparkle": "layers/sparkle.webp",
+    "sweat_drop": "layers/sweat_drop.webp",
+    "tear_drops": "layers/tear_drops.webp"
+  },
+  "emotionLevels": {
+    "joy": [
+      "happy_small",
+      "happy_big",
+      "laugh_hard",
+      "victory_double_jump"
+    ],
+    "anger": [
+      "annoyed",
+      "angry",
+      "angry_big"
+    ],
+    "sadness": [
+      "sad_small",
+      "tearful",
+      "cry"
+    ],
+    "surprise": [
+      "surprise_small",
+      "surprise_big",
+      "startled_jump"
+    ],
+    "fear": [
+      "nervous",
+      "scared",
+      "cover_eyes"
+    ],
+    "interest": [
+      "curious",
+      "lean_forward",
+      "realization"
+    ],
+    "music": [
+      "foot_tap",
+      "dance_small",
+      "dance_happy",
+      "dance_excited"
+    ]
+  },
   "animations": {
     "victory": {
-      "loop": false,
-      "interruptible": true,
+      "event": "game_win",
+      "emotion": "joy",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:poses/win_jump.webp",
-          "durationMs": 650,
-          "transform": "dy -14px"
+          "phase": "anticipation",
+          "asset": "existing:expressions/excited.webp",
+          "durationMs": 180,
+          "transform": "scale 0.97 squash"
         },
         {
+          "phase": "onset",
+          "asset": "existing:poses/win_sway.webp",
+          "durationMs": 220
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/win_jump.webp",
+          "durationMs": 420,
+          "transform": "dy -40px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/clap.webp",
+          "durationMs": 700,
+          "transform": "bob -8px x2"
+        },
+        {
+          "phase": "return",
           "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "victory_comeback": {
-      "loop": false,
-      "interruptible": false,
+      "event": "game_win_comeback",
+      "emotion": "joy",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:poses/win_jump.webp",
-          "durationMs": 650,
-          "transform": "dy -20px"
+          "phase": "anticipation",
+          "asset": "existing:expressions/surprise.webp",
+          "durationMs": 220
         },
         {
+          "phase": "onset",
+          "asset": "expansion:poses/fist_pump.webp",
+          "durationMs": 300
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/win_jump.webp",
+          "durationMs": 380,
+          "transform": "dy -55px"
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/win_jump.webp",
+          "durationMs": 380,
+          "transform": "dy -55px (second jump)"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/dance_excited.webp",
+          "durationMs": 800,
+          "transform": "rotate +-4deg"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/proud.webp",
+          "durationMs": 900
+        },
+        {
+          "phase": "return",
           "asset": "existing:expressions/laugh_big.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": false,
+      "returnTo": "idle"
     },
     "victory_double_jump": {
-      "loop": false,
-      "interruptible": false,
+      "event": "game_win_big",
+      "emotion": "joy",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:poses/win_jump.webp",
-          "durationMs": 650,
-          "transform": "dy -20px x2"
+          "phase": "anticipation",
+          "asset": "existing:poses/win_sway.webp",
+          "durationMs": 200,
+          "transform": "scale 0.97"
         },
         {
-          "asset": "existing:expressions/laugh.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "existing:poses/win_jump.webp",
+          "durationMs": 360,
+          "transform": "dy -50px"
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/win_sway.webp",
+          "durationMs": 180
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/win_jump.webp",
+          "durationMs": 360,
+          "transform": "dy -50px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/clap.webp",
+          "durationMs": 700
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "laugh_shoulder": {
-      "loop": false,
-      "interruptible": true,
+      "event": "funny",
+      "emotion": "joy",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "onset",
           "asset": "existing:expressions/laugh.webp",
-          "durationMs": 650,
-          "transform": "rotate 2deg"
+          "durationMs": 200
         },
         {
+          "phase": "peak",
+          "asset": "existing:expressions/laugh.webp",
+          "durationMs": 900,
+          "transform": "bob -6px, rotate +-2deg, 0.3s cycle"
+        },
+        {
+          "phase": "afterglow",
           "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 500
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 400
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "laugh_hard": {
-      "loop": false,
-      "interruptible": true,
+      "event": "funny_big",
+      "emotion": "joy",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/laugh_big.webp",
-          "durationMs": 650,
-          "transform": "rotate 3deg dy -10px"
+          "phase": "anticipation",
+          "asset": "existing:expressions/surprise_mild.webp",
+          "durationMs": 180
         },
         {
-          "asset": "existing:expressions/laugh.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:expressions/laugh_big.webp",
+          "durationMs": 250
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/laugh_hard.webp",
+          "durationMs": 1100,
+          "transform": "rotate +-5deg, bob -14px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/relieved.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "angry": {
-      "loop": false,
-      "interruptible": true,
+      "event": "game_lose_unfair",
+      "emotion": "anger",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:expressions/pout.webp",
-          "durationMs": 650,
-          "transform": "rotate 2deg"
+          "durationMs": 250
         },
         {
+          "phase": "onset",
           "asset": "existing:expressions/angry.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 300,
+          "transform": "layer layers/anger_mark.webp"
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/protest.webp",
+          "durationMs": 800,
+          "transform": "shake dx +-4px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/arms_crossed.webp",
+          "durationMs": 1000
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "angry_big": {
-      "loop": false,
-      "interruptible": true,
+      "event": "game_lose_unfair_big",
+      "emotion": "anger",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/angry.webp",
-          "durationMs": 650,
-          "transform": "dx 4px"
+          "phase": "anticipation",
+          "asset": "existing:expressions/surprise.webp",
+          "durationMs": 180
         },
         {
-          "asset": "existing:expressions/pout.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/angry_big.webp",
+          "durationMs": 350,
+          "transform": "layer layers/anger_mark.webp, scale 1.03"
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/stomp.webp",
+          "durationMs": 900,
+          "transform": "stomp bob dy +6/-10px x3"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/sulk.webp",
+          "durationMs": 1400
+        },
+        {
+          "phase": "return",
+          "asset": "expansion:poses/arms_crossed.webp",
+          "durationMs": 800
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "frustrated": {
-      "loop": false,
-      "interruptible": true,
+      "event": "game_miss",
+      "emotion": "anger",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/pout.webp",
-          "durationMs": 650,
-          "transform": "dx 4px"
+          "phase": "onset",
+          "asset": "expansion:poses/stomp.webp",
+          "durationMs": 500
         },
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/stomp.webp",
+          "durationMs": 700,
+          "transform": "tremble dx +-2px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "existing:expressions/tear.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "head_shake": {
-      "loop": false,
-      "interruptible": true,
+      "event": "disagree",
+      "emotion": "anger",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 650,
-          "transform": "rotate 3deg"
+          "phase": "onset",
+          "asset": "existing:expressions/pout.webp",
+          "durationMs": 200
         },
         {
-          "asset": "existing:expressions/serious.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "existing:expressions/pout.webp",
+          "durationMs": 800,
+          "transform": "rotate +-6deg, 0.27s cycle"
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 400
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "sad": {
-      "loop": false,
-      "interruptible": true,
+      "event": "sad_scene",
+      "emotion": "sadness",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:expressions/sad.webp",
-          "durationMs": 650,
-          "transform": "sink +8px"
+          "durationMs": 400
         },
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:expressions/tear.webp",
+          "durationMs": 600,
+          "transform": "layer layers/tear_drops.webp"
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/sad_droop.webp",
+          "durationMs": 1200,
+          "transform": "sink dy +14px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/wipe_tears.webp",
+          "durationMs": 900
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "cry": {
-      "loop": false,
-      "interruptible": true,
+      "event": "sad_scene_big",
+      "emotion": "sadness",
+      "intensity": 3,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:expressions/tear.webp",
-          "durationMs": 650,
-          "transform": "sink +8px"
+          "durationMs": 400
         },
         {
+          "phase": "onset",
+          "asset": "existing:expressions/cry.webp",
+          "durationMs": 700,
+          "transform": "layer layers/tear_drops.webp"
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/wipe_tears.webp",
+          "durationMs": 1200,
+          "transform": "bob dy +4px slow"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "existing:poses/sad_droop.webp",
+          "durationMs": 1400
+        },
+        {
+          "phase": "return",
           "asset": "existing:expressions/sad.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 800
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": false,
+      "returnTo": "idle"
     },
     "moved": {
-      "loop": false,
-      "interruptible": true,
+      "event": "moved_scene",
+      "emotion": "sadness",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/tear.webp",
-          "durationMs": 650,
-          "transform": "scale breathing"
+          "phase": "anticipation",
+          "asset": "expansion:poses/hand_on_chest.webp",
+          "durationMs": 500
         },
         {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/moved.webp",
+          "durationMs": 900,
+          "transform": "layer layers/tear_drops.webp + layers/sparkle.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/hand_on_chest.webp",
+          "durationMs": 1200,
+          "transform": "slow breathing"
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/relaxed.webp",
+          "durationMs": 700
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "emotional_silence": {
-      "loop": false,
-      "interruptible": true,
+      "event": "afterglow_quiet",
+      "emotion": "sadness",
+      "intensity": 1,
       "phases": [
         {
+          "phase": "peak",
           "asset": "existing:expressions/relaxed.webp",
-          "durationMs": 650,
-          "transform": "scale breathing"
+          "durationMs": 3000,
+          "transform": "breathing scale 1.0-1.008, gaze down"
         },
         {
-          "asset": "existing:expressions/tear.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 800
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "startled": {
-      "loop": false,
-      "interruptible": true,
+      "event": "jump_scare",
+      "emotion": "surprise",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/surprise.webp",
-          "durationMs": 650,
-          "transform": "dy -14px"
+          "phase": "anticipation",
+          "asset": "existing:poses/tense_lean.webp",
+          "durationMs": 300
         },
         {
-          "asset": "existing:expressions/surprise_mild.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:expressions/surprise.webp",
+          "durationMs": 140,
+          "transform": "scale 1.04"
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/surprise_jump.webp",
+          "durationMs": 450,
+          "transform": "dy -60px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/step_back.webp",
+          "durationMs": 700,
+          "transform": "layer layers/sweat_drop.webp"
+        },
+        {
+          "phase": "return",
+          "asset": "expansion:poses/scared.webp",
+          "durationMs": 900
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": false,
+      "returnTo": "idle"
     },
     "scared_watch": {
-      "loop": false,
-      "interruptible": true,
+      "event": "horror_scene",
+      "emotion": "fear",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 650,
-          "transform": "dx slow"
+          "phase": "anticipation",
+          "asset": "expansion:poses/scared.webp",
+          "durationMs": 600,
+          "transform": "tremble dx +-2px"
         },
         {
-          "asset": "existing:expressions/serious.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/cover_eyes.webp",
+          "durationMs": 700
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/peek_fingers.webp",
+          "durationMs": 1200,
+          "transform": "tremble dx +-2px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/scared.webp",
+          "durationMs": 900
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/worry.webp",
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "hide_peek": {
-      "loop": false,
-      "interruptible": true,
+      "event": "horror_hide",
+      "emotion": "fear",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/shy.webp",
-          "durationMs": 650,
-          "transform": "dx slow"
+          "phase": "onset",
+          "asset": "expansion:poses/hide_edge.webp",
+          "durationMs": 400,
+          "transform": "move to screen edge (code)"
         },
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/hide.webp",
+          "durationMs": 900,
+          "transform": "tremble dx +-2px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/peek_edge.webp",
+          "durationMs": 1100
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 600,
+          "transform": "move back (code)"
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "trembling": {
-      "loop": false,
-      "interruptible": true,
+      "event": "fear_loop",
+      "emotion": "fear",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 650,
-          "transform": "dx 4px"
-        },
-        {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/scared.webp",
+          "durationMs": 1000,
+          "transform": "dx +-2px, 0.08s cycle"
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "nervous": {
-      "loop": false,
-      "interruptible": true,
+      "event": "tense_wait",
+      "emotion": "fear",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:expressions/worry.webp",
-          "durationMs": 650,
-          "transform": "dx slow"
+          "phase": "peak",
+          "asset": "existing:expressions/confused.webp",
+          "durationMs": 1200,
+          "transform": "dx +-2px slow, gaze sweep"
         },
         {
-          "asset": "existing:expressions/serious.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "curious_lean": {
-      "loop": false,
-      "interruptible": true,
+      "event": "interesting",
+      "emotion": "interest",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:expressions/curious.webp",
-          "durationMs": 650,
-          "transform": "gaze"
+          "durationMs": 350
         },
         {
-          "asset": "existing:expressions/think.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:expressions/focus.webp",
+          "durationMs": 400
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/interest_lean.webp",
+          "durationMs": 1000,
+          "transform": "scale 1.02"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/head_tilt.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "realization": {
-      "loop": false,
-      "interruptible": true,
+      "event": "aha",
+      "emotion": "interest",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/surprise_mild.webp",
-          "durationMs": 650,
-          "transform": "dy -10px"
+          "phase": "anticipation",
+          "asset": "expansion:poses/head_tilt.webp",
+          "durationMs": 400
         },
         {
+          "phase": "onset",
+          "asset": "expansion:poses/realization.webp",
+          "durationMs": 500,
+          "transform": "layer layers/sparkle.webp, dy -10px"
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/point_up.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/explain.webp",
+          "durationMs": 900
+        },
+        {
+          "phase": "return",
           "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "explain": {
-      "loop": false,
-      "interruptible": true,
+      "event": "commentary",
+      "emotion": "interest",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/talk_large.webp",
-          "durationMs": 650,
-          "transform": "rotate 2deg"
+          "phase": "onset",
+          "asset": "expansion:poses/point_up.webp",
+          "durationMs": 500
         },
         {
+          "phase": "peak",
+          "asset": "expansion:poses/explain.webp",
+          "durationMs": 1400,
+          "transform": "lip-sync talk_small/talk_large"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/proud.webp",
+          "durationMs": 700
+        },
+        {
+          "phase": "return",
           "asset": "existing:expressions/idle.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "debate": {
-      "loop": false,
-      "interruptible": true,
+      "event": "opinion",
+      "emotion": "interest",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/serious.webp",
-          "durationMs": 650,
-          "transform": "rotate 2deg"
+          "phase": "anticipation",
+          "asset": "expansion:poses/skeptical.webp",
+          "durationMs": 500
         },
         {
-          "asset": "existing:expressions/talk_small.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/debate.webp",
+          "durationMs": 1100,
+          "transform": "chop bob dy -6px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/arms_crossed.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "nod": {
-      "loop": false,
-      "interruptible": true,
+      "event": "agree",
+      "emotion": "interest",
+      "intensity": 1,
       "phases": [
         {
+          "phase": "peak",
           "asset": "existing:expressions/happy.webp",
-          "durationMs": 650,
-          "transform": "bob 7px"
+          "durationMs": 700,
+          "transform": "dy bob +8px x2"
         },
         {
+          "phase": "return",
           "asset": "existing:expressions/idle.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 400
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "book_react": {
-      "loop": false,
-      "interruptible": true,
+      "event": "reading_reaction",
+      "emotion": "interest",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:poses/read_page.webp",
-          "durationMs": 650,
-          "transform": "bob 7px"
+          "phase": "anticipation",
+          "asset": "existing:poses/read.webp",
+          "durationMs": 600
         },
         {
+          "phase": "onset",
+          "asset": "expansion:poses/book_surprise.webp",
+          "durationMs": 500
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/book_laugh.webp",
+          "durationMs": 900,
+          "transform": "bob -6px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/turn_page.webp",
+          "durationMs": 700
+        },
+        {
+          "phase": "return",
           "asset": "existing:poses/read.webp",
-          "durationMs": 550,
-          "transform": ""
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "book_sad": {
-      "loop": false,
-      "interruptible": true,
+      "event": "reading_sad",
+      "emotion": "sadness",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:poses/read.webp",
-          "durationMs": 650,
-          "transform": "sink +8px"
+          "durationMs": 600
         },
         {
-          "asset": "existing:expressions/sad.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/book_sad.webp",
+          "durationMs": 900,
+          "transform": "layer layers/tear_drops.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/wipe_tears.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:poses/read.webp",
+          "durationMs": 700
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "dance": {
-      "loop": true,
-      "interruptible": true,
+      "event": "music_play",
+      "emotion": "joy",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 650,
-          "transform": "sway 4deg beat"
+          "phase": "anticipation",
+          "asset": "expansion:poses/foot_tap.webp",
+          "durationMs": 800,
+          "transform": "foot bob on beat"
         },
         {
-          "asset": "existing:expressions/laugh.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/dance_small.webp",
+          "durationMs": 800,
+          "transform": "sway rotate +-4deg on beat"
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/dance_happy.webp",
+          "durationMs": 1600,
+          "transform": "alternate sway_left/sway_right on beat"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/hum.webp",
+          "durationMs": 1000
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "dance_excited": {
-      "loop": true,
-      "interruptible": true,
+      "event": "music_climax",
+      "emotion": "joy",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/laugh_big.webp",
-          "durationMs": 650,
-          "transform": "sway 5deg dy -14px beat"
+          "phase": "onset",
+          "asset": "expansion:poses/dance_happy.webp",
+          "durationMs": 800
         },
         {
-          "asset": "existing:poses/win_jump.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/dance_excited.webp",
+          "durationMs": 1400,
+          "transform": "jump dy -30px on beat, layer layers/music_note.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/music_moved.webp",
+          "durationMs": 1100
+        },
+        {
+          "phase": "return",
+          "asset": "expansion:poses/hum.webp",
+          "durationMs": 800
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "music_end": {
-      "loop": false,
-      "interruptible": true,
+      "event": "music_stop",
+      "emotion": "joy",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:expressions/relaxed.webp",
-          "durationMs": 650,
-          "transform": "scale breathing"
+          "phase": "anticipation",
+          "asset": "expansion:poses/music_moved.webp",
+          "durationMs": 800
         },
         {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/hand_on_chest.webp",
+          "durationMs": 1000,
+          "transform": "slow breathing"
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/relaxed.webp",
+          "durationMs": 700
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "head_bob": {
+      "event": "music_beat",
+      "emotion": "joy",
+      "intensity": 1,
+      "phases": [
+        {
+          "phase": "peak",
+          "asset": "existing:poses/music_sway.webp",
+          "durationMs": 1000,
+          "transform": "dy bob -8px on beat"
+        }
+      ],
       "loop": true,
       "interruptible": true,
-      "phases": [
-        {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 650,
-          "transform": "bob 7px beat"
-        },
-        {
-          "asset": "existing:expressions/relaxed.webp",
-          "durationMs": 550,
-          "transform": ""
-        }
-      ]
+      "returnTo": "idle"
     },
     "walk_left": {
-      "loop": false,
-      "interruptible": true,
+      "event": "move_left",
+      "emotion": "life",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:expressions/idle.webp",
-          "durationMs": 650,
-          "transform": "bob 7px"
+          "phase": "peak",
+          "asset": "expansion:poses/walk_left_a.webp",
+          "durationMs": 210,
+          "transform": "translate X by speed"
         },
         {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/walk_left_b.webp",
+          "durationMs": 210,
+          "transform": "bob -7px"
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "sit_down": {
-      "loop": false,
-      "interruptible": true,
+      "event": "sit",
+      "emotion": "life",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:poses/rest.webp",
-          "durationMs": 650,
-          "transform": "sink +8px"
+          "phase": "anticipation",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 300
         },
         {
-          "asset": "existing:expressions/relaxed.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:poses/rest_sit.webp",
+          "durationMs": 600,
+          "transform": "sink dy +20px, scale 0.96"
+        },
+        {
+          "phase": "peak",
+          "asset": "existing:poses/rest_sit.webp",
+          "durationMs": 1200,
+          "transform": "breathing"
+        },
+        {
+          "phase": "return",
+          "asset": "existing:poses/rest_sit.webp",
+          "durationMs": 400
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "sit_relaxed"
     },
     "stand_up": {
-      "loop": false,
-      "interruptible": true,
+      "event": "stand",
+      "emotion": "life",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:expressions/idle.webp",
-          "durationMs": 650,
-          "transform": "dy -7px"
+          "phase": "anticipation",
+          "asset": "existing:poses/rest_sit.webp",
+          "durationMs": 300
         },
         {
-          "asset": "existing:expressions/happy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "existing:poses/stretch.webp",
+          "durationMs": 700,
+          "transform": "rise dy -14px"
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "look_around": {
-      "loop": false,
-      "interruptible": true,
+      "event": "idle_look",
+      "emotion": "life",
+      "intensity": 1,
       "phases": [
         {
-          "asset": "existing:poses/coview_left.webp",
-          "durationMs": 650,
-          "transform": "gaze"
-        },
-        {
-          "asset": "existing:poses/coview_right.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 2400,
+          "transform": "pupil gaze left/right/up sweep"
         }
-      ]
+      ],
+      "loop": true,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "tea_hot": {
-      "loop": false,
-      "interruptible": true,
+      "event": "tea_too_hot",
+      "emotion": "surprise",
+      "intensity": 2,
       "phases": [
         {
+          "phase": "anticipation",
           "asset": "existing:poses/tea_sip.webp",
-          "durationMs": 650,
-          "transform": "bob 7px"
+          "durationMs": 500
         },
         {
-          "asset": "existing:expressions/surprise_mild.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "onset",
+          "asset": "expansion:poses/tea_hot.webp",
+          "durationMs": 800,
+          "transform": "layer layers/sweat_drop.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "existing:poses/tea_relax.webp",
+          "durationMs": 1000
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "pet_shy": {
-      "loop": false,
-      "interruptible": true,
+      "event": "petted_shy",
+      "emotion": "joy",
+      "intensity": 2,
       "phases": [
         {
-          "asset": "existing:poses/pet_1.webp",
-          "durationMs": 650,
-          "transform": "sway 2deg"
+          "phase": "anticipation",
+          "asset": "existing:poses/petting_start.webp",
+          "durationMs": 350
         },
         {
-          "asset": "existing:expressions/shy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/pet_shy.webp",
+          "durationMs": 1200,
+          "transform": "layer layers/heart.webp, sway +-2deg"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "existing:expressions/blush.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "ticklish": {
-      "loop": false,
-      "interruptible": true,
+      "event": "tickled",
+      "emotion": "joy",
+      "intensity": 3,
       "phases": [
         {
-          "asset": "existing:expressions/laugh.webp",
-          "durationMs": 650,
-          "transform": "sway 3deg"
+          "phase": "onset",
+          "asset": "existing:expressions/surprise_mild.webp",
+          "durationMs": 200
         },
         {
-          "asset": "existing:expressions/shy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/ticklish.webp",
+          "durationMs": 1200,
+          "transform": "rotate +-6deg fast, bob -10px"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/relieved.webp",
+          "durationMs": 800
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/laugh.webp",
+          "durationMs": 500
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     },
     "lifted": {
-      "loop": false,
-      "interruptible": true,
+      "event": "picked_up",
+      "emotion": "surprise",
+      "intensity": 3,
       "phases": [
         {
+          "phase": "onset",
           "asset": "existing:expressions/surprise.webp",
-          "durationMs": 650,
-          "transform": "dy -14px"
+          "durationMs": 200
         },
         {
-          "asset": "existing:expressions/shy.webp",
-          "durationMs": 550,
-          "transform": ""
+          "phase": "peak",
+          "asset": "expansion:poses/lifted.webp",
+          "durationMs": 1000,
+          "transform": "dy -35px, rotate +-3deg, layer layers/sweat_drop.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "expansion:poses/step_back.webp",
+          "durationMs": 700
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/pout.webp",
+          "durationMs": 600
         }
-      ]
+      ],
+      "loop": false,
+      "interruptible": false,
+      "returnTo": "idle"
     }
-  }
+  },
+  "notes": [
+    "Each animation has anticipation/onset/peak/afterglow/return phases where applicable.",
+    "interruptible=false animations (comeback victory, cry, startled, lifted) should finish before another emotion event replaces them.",
+    "Effect layers (tear_drops, sweat_drop, blush_cheeks, anger_mark, sparkle, heart, music_note) contain only the effect, drawn at face-relative positions on the 512 canvas; composite them over the character, never under.",
+    "cup/book layers are cropped prop regions with feathered edges; they are for overlay use and may include small parts of hands/sleeves at the edge.",
+    "hide_edge/peek_edge assume Android code moves the character to the screen edge; no screen frame is drawn in the assets."
+  ]
 }
