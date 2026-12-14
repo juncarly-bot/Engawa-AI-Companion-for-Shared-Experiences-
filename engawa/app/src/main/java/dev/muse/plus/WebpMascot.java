@@ -275,7 +275,27 @@ final class WebpMascot extends Drawable {
             case "surprise" -> ty += -20f * (float) Math.exp(-t / 350.0) * Math.max(0f, wave(t, 320)) * actionEnv;
             case "sad", "lose" -> { float p = Math.min(1f, t / 2400f) * actionEnv; ty += 4f * p; tzoom -= 0.008f * p; }
             case "sleep" -> { tzoom = breathing ? 0.005f * (1f + wave(t, 4600)) : 0f; ty = 0f; tangle = 0.6f * wave(t, 4600); }
-            case "read" -> tangle += 0.7f * wave(t, 2800);
+            case "read" -> {
+                tangle += 0.7f * wave(t, 2800);
+                // A small lean into the next page, without moving the feet.
+                if (stage.equals("page") || stage.equals("bookmark")) {
+                    long start = stage.equals("page") ? t / 6000 * 6000 : t < 1000 ? 0 : 17000;
+                    float turn = (float)Math.sin(Math.PI * clamp((t-start)/900f,0,1));
+                    tangle += 2.1f * turn;
+                    tzoom += .012f * turn;
+                }
+            }
+            case "wave", "greeting" -> {
+                float arc = (float)Math.sin(Math.PI * clamp(t/1450f,0,1));
+                tangle += action.equals("wave") ? 3.5f * wave(t,700)*arc : -2.5f*arc;
+                ty += (action.equals("wave") ? -6f : 5f)*arc;
+            }
+            case "tea" -> {
+                float savor = (float)Math.sin(Math.PI * clamp((t-800)/1400f,0,1));
+                tangle -= 2.4f * savor;
+                tzoom += .012f * savor;
+                ty += 4f * (float)Math.sin(Math.PI * clamp((t-5200)/2000f,0,1));
+            }
             case "rest" -> { tzoom = 0.006f * breath; ty = -2.5f * breath; }
             case "angry", "pout" -> { tx += 4.5f * wave(t, 220) * actionEnv; tangle -= 2.2f * actionEnv; tzoom += 0.010f * actionEnv; }
             case "shy", "blush", "tear" -> { tangle += 2.8f * wave(t, 2400) * actionEnv; ty += 3f * wave(t, 2300) * actionEnv; }
@@ -342,7 +362,7 @@ final class WebpMascot extends Drawable {
         boolean overlayBlink = canBlink && assetPaths.containsKey("layers/blink_overlay")
                 && (key.equals("expressions/idle") || key.equals("expressions/curious") || key.equals("expressions/think")
                 || key.equals("expressions/serious") || key.equals("expressions/worry") || key.equals("expressions/shy")
-                || key.equals("poses/tea_hold") || key.equals("poses/read"));
+                || key.equals("poses/tea") || key.equals("poses/read"));
         if (canBlink && !overlayBlink && (GAZE.contains(key) || key.equals("expressions/sleepy"))) {
             key = "expressions/blink";
         }

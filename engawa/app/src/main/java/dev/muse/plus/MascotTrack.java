@@ -41,6 +41,15 @@ final class MascotTrack {
     private float strength;
     private boolean major;
     void clear(){extra=null;until=0;action="";}
+    void welcome(String pose,long now) {
+        if (now < until || !(pose.equals("wave") || pose.equals("greeting"))) return;
+        extra=null;
+        start=now;
+        until=now+1450;
+        action=pose;
+        strength=.72f;
+        major=false;
+    }
     boolean preview(String key,long now){
         extra=expansion==null?null:expansion.clips.get(key);
         if(extra!=null){
@@ -102,6 +111,8 @@ final class MascotTrack {
                 var sample=extra.at(now-start);
                 if(sample!=null)return new Frame(sample.phase().path(),action,now-start,strength);
             }
+            if (action.equals("wave") || action.equals("greeting"))
+                return new Frame("poses/"+action,action,now-start,strength);
             Sequence clip=sequences.get(action);
             return new Frame(clip==null?"expressions/"+action:clip.at(now-start),action,now-start,strength);
         }
@@ -110,16 +121,24 @@ final class MascotTrack {
         if(stage.equals("wake"))return new Frame("poses/sleep_wake","",life,1);
         if(stage.equals("doze"))return new Frame("poses/doze_sway","rest",life,1);
         if(stage.equals("ponder"))return new Frame("poses/think_idle","read",life,1);
-        String name=switch(stage){
-            case "hold","aroma","lift","sip","satisfied","lower" -> "tea";
-            case "read","page","open_book","bookmark" -> "read";
-            case "rest","stretch" -> life<2400?"stretch":"rest";
+        // The short preview loops have a different clock. Follow the real sip and page turns.
+        String pose = switch(stage){
+            case "hold","aroma" -> "tea";
+            case "lift" -> "tea_raise";
+            case "sip" -> "tea_sip";
+            case "satisfied","lower" -> "tea_relax";
+            case "open_book","bookmark","page","read" -> "read";
             case "sleep" -> "sleep";
             default -> "";
         };
+        if (pose.equals("sleep")) return new Frame("expressions/sleep","sleep",life,1);
+        if (!pose.isEmpty()) return new Frame("poses/"+pose,pose.equals("read")?"read":"tea",life,1);
+        String name=switch(stage){
+            case "rest","stretch" -> life<2400?"stretch":"rest";
+            default -> "";
+        };
         if(!name.isEmpty()){
-            // Keep the original 3s sip sequence aligned to the longer FSM tea routine.
-            long t=name.equals("tea")?Math.max(0,life-2700):name.equals("sleep")?life-3500:life;
+            long t=life;
             String path=sequences.get(name).at(Math.max(0,t));
             if(path!=null)return new Frame(path,name,Math.max(0,t),1);
         }

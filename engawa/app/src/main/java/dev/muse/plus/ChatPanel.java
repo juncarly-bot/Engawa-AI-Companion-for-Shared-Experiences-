@@ -165,11 +165,7 @@ final class ChatPanel {
     }
 
     static String reaction(String answer) {
-        if (answer.matches("(?s).*(悲しい|つらい|残念).*")) return "sad";
-        if (answer.matches("(?s).*(驚|びっくり|まさか).*")) return "surprise";
-        if (answer.matches("(?s).*(ふふ|面白い|笑っ).*")) return "funny";
-        if (answer.matches("(?s).*(やった|嬉し|おめでとう).*")) return "win";
-        return "interesting";
+        return Together.expression(answer);
     }
 
     private void send() {
@@ -199,16 +195,21 @@ final class ChatPanel {
     }
 
     private void request(String message, ScreenAccess.Frame frame, int attempt) {
+        String moment = LifeHost.userTurn(view.getContext(), message);
         String previous = session.isEmpty() ? ContextData.recent(store) : String.join("\n", session);
         String query = frame == null ? message : frame.app() + " " + message + " " + frame.text();
-        String related = ContextData.memories(store, query) + ContextData.diary(store, message);
+        String related = ContextData.memories(store, query);
+        String diary = ContextData.diary(store, message);
+        String context = "embedded".equals(store.text("mode", "mock"))
+                ? Together.context(moment, previous, diary, related)
+                : moment + previous + "\n" + diary + related;
         boolean remember = save.isChecked();
         setInput("");
         addLine("あなた", message);
         pending = addLine(name(), "考え中…");
         status.setText(label() + " · 考え中");
         job = Ai.run(store, new Ai.Request("chat", message, frame == null ? "" : frame.text(),
-                        previous + "\n" + related, frame == null ? "" : frame.image()),
+                        context, frame == null ? "" : frame.image()),
                 partial -> {
                     if (attempt != generation) return;
                     pending.setText(name() + "\n" + partial);

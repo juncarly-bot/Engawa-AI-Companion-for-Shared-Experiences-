@@ -219,7 +219,8 @@ final class Veranda extends FrameLayout {
 
     private void react(String event) {
         var current = LifeHost.mood(getContext());
-        current.event(event);
+        current.event(event.equals("nod") ? "talk" : event);
+        if (store.number("gestureRate", 75) == 0) return;
         var cue = motion.choose(event, SystemClock.elapsedRealtime(), false, store.number("gestureRate", 75),
                 store.number("gestureAmplitude", 75), store.number("expressionStrength", 60), current.activation(), .8f);
         if (art != null && cue != null) {
@@ -242,6 +243,7 @@ final class Veranda extends FrameLayout {
         }
     }
 
+    private boolean arriving;
     void running(boolean value) {
         if (resumed == value) return;
         MuseOverlay.homeVisible(value);
@@ -249,10 +251,12 @@ final class Veranda extends FrameLayout {
         sky.running(value);
         actor.removeCallbacks(tick);
         if (value) {
+            arriving = true;
             sky.setRain(store.flag("verandaRain"));
             refreshControls();
             actor.post(tick);
         } else {
+            LifeHost.welcome.leave(SystemClock.elapsedRealtime());
             CompanionData.pauseHome(getContext());
         }
     }
@@ -284,9 +288,18 @@ final class Veranda extends FrameLayout {
             if (blinkAt == 0 || now > blinkAt + 140) blinkAt = now + 2800 + (long) (Math.random() * 3200);
             boolean blink = now >= blinkAt && !store.flag("disableBlink");
             if (art != null) {
+                if (arriving) {
+                    arriving = false;
+                    boolean quiet = editing() || thinking || bubble.isShown() || store.number("gestureRate",75) <= 0
+                            || store.number("expressionStrength",60) <= 0 || store.number("gestureAmplitude",75) <= 0
+                            || store.number("lifeFrequency",45) <= 0 || power != null && power.isPowerSaveMode();
+                    String greeting = LifeHost.welcome.arrive(now,java.time.LocalTime.now().getHour(),quiet,
+                            state.action().equals("idle") && state.interrupted().isEmpty() && face.equals("idle"));
+                    if (!greeting.isEmpty()) art.track.welcome(greeting,now);
+                }
                 syncAmbientTint();
                 art.setFacing("front", 0f);
-                art.update(face, thinking ? "idle" : state.stage(), state.elapsed(), false, false, "",
+                art.update(face, state.stage(), state.elapsed(), false, false, "",
                         blink, !store.flag("disableBreathing"), power != null && power.isPowerSaveMode(),
                         store.number("gestureAmplitude", 75) / 75f);
             } else if (!shown.equals(face)) {
