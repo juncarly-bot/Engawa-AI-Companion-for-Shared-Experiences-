@@ -9,6 +9,8 @@ jobs:
   walk:
     runs-on: ubuntu-latest
     timeout-minutes: 48
+    env:
+      WALK_MODEL: ${{ endsWith(github.ref_name, '-small') && '0.8B' || '2B' }}
     defaults:
       run:
         working-directory: engawa
@@ -19,9 +21,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
-      - name: Build APK and stage verified offline Qwen 2B
+      - name: Build APK and stage verified offline Qwen
         run: |
-          read -r url size sha < <(python3 ci/qwen_file.py 2B)
+          read -r url size sha < <(python3 ci/qwen_file.py "$WALK_MODEL")
           curl -fsSL --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/model"
           echo "$sha  $RUNNER_TEMP/model" | sha256sum -c
           ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
