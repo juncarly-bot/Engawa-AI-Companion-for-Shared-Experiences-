@@ -1,5 +1,6 @@
 # Engawa
 
+**日本語** | [Read in English](README.en.md)
 **AI Companion for Shared Experiences**
 
 ゲームも、映画も、勉強も。スマートフォンの中で日常を一緒に過ごす AI コンパニオン。
@@ -34,19 +35,19 @@ Engawa は質問に答えるだけのチャットボットではなく、ユー�
 
 統合開発版の実装コミット `301c1c4` では、JVM 単体テスト101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が報告されています。これは実機での使用感や映画・ゲームの理解精度を保証するものではありません。
 
-- [統合開発版の検証結果](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566)
-- [統合開発ブランチ](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/integrated-cognition)
+- [統合開発版の検証結果](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566)
+- [統合開発ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/integrated-cognition)
 - [詳細な開発記録（main）](engawa/PROGRESS.md)
 
 ## 試す・開発する
 
 対象は Android 14 以降です。主要検証対象は Android 15。実機の長時間動作、発熱、電池消費は未検証です。
 
-1. [GitHub Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions) から目的のブランチの成功した実行を選び、Engawa-debug アーティファクトを取得します。
+1. [GitHub Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions) から目的のブランチの成功した実行を選び、Engawa-debug アーティファクトを取得します。
 2. ZIP を展開し、APK をインストールします。最初は API キー不要のモックモードで確認できます。
 3. 必要に応じて常駐表示、通知、画面観察の権限を個別に許可します。
 
-[確認済み統合開発版の APK（ログインが必要な場合があります）](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) は完成キャラクター素材の統合前のビルドです。署名が異なる版を更新する場合は記憶を事前に書き出してください。
+[確認済み統合開発版の APK（ログインが必要な場合があります）](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) は完成キャラクター素材の統合前のビルドです。署名が異なる版を更新する場合は記憶を事前に書き出してください。
 
 詳しい設定・ビルド方法は [Android アプリの README](engawa/README.md) を参照してください。
 
