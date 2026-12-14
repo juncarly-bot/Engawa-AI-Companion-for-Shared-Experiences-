@@ -54,10 +54,10 @@ public class PredictionsTest {
 
         var m2 = watching(new NarrativeScenarioTest.MapStore(), 0);
         var q = predicted(m2, 50);
-        see(m2, 10, "アキラが井戸から何かを探した", Map.of());
-        assertEquals("a few shared words alone settle nothing", Predictions.Status.OPEN, q.status);
-        see(m2, 11, "アキラが井戸から何かを探した", Map.of(q.id, "partial"));
-        assertEquals(Predictions.Status.PARTIAL, q.status);
+        see(m2, 10, "アキラが井戸から何かを探した", Map.of(q.id, "partial"));
+        assertEquals("searching is not taking out, whatever the model says", Predictions.Status.OPEN, q.status);
+        see(m2, 11, "ミナが井戸から青い鍵を取り出した", Map.of());
+        assertEquals("someone else did it", Predictions.Status.PARTIAL, q.status);
         assertEquals("interesting", m2.takeSettled().get(0).feeling().event());
     }
 

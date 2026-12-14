@@ -25,7 +25,8 @@ final class Predictions {
 
     static final class Prediction {
         long id, made, pos = -1, resolvedWall, resolvedPos = -1, revises, revisedBy;
-        String scope = "", title = "", subject = "", expect = "", basis = "", kind = "event", evidence = "", said = "";
+        /** rule: how the result was decided (e.g. "同じ出来事", "反対の出来事", "語の一致"), for display and the eval. */
+        String scope = "", title = "", subject = "", expect = "", basis = "", kind = "event", evidence = "", said = "", rule = "";
         int confidence;
         Status status = Status.OPEN;
         boolean disabled;
@@ -71,7 +72,8 @@ final class Predictions {
                 JSONObject x = a.optJSONObject(i);
                 if (x == null || !(x.opt("id") instanceof Integer id)) continue;
                 String r = x.optString("result");
-                if (r.equals("hit") || r.equals("miss") || r.equals("partial")) out.put((long) id, r);
+                String quote = x.opt("evidence") instanceof String q && !q.isBlank() && q.length() <= 120 ? q.strip() : "";
+                if (r.equals("hit") || r.equals("miss") || r.equals("partial")) out.put((long) id, quote.isEmpty() ? r : r + ":" + quote);
             }
         } catch (Exception invalid) { /* no checks */ }
         return out;
@@ -88,7 +90,7 @@ final class Predictions {
     // Not predictions: questions, open alternatives ("倒すか和解するか") and wondering ("どうなるか").
     private static final Pattern NOT_A_PREDICTION = Pattern.compile(
             "[？?]|誰|なぜ|どこ[でにへがを]|どちら|どう(なる|する|なった|影響|動く|受け止め)|何(が|を)(起き|する)|か[、,]|するか$|か$|か。$|かも$|かな$|だろう$|でしょう$|の続き$");
-    private static final Pattern NEGATION = Pattern.compile("ない|なかった|ません|ず[、。]|失敗|未遂|やめ");
+    private static final Pattern NEGATION = Pattern.compile("ない|なかった|ません|ず[、。に]|ずじまい|ず$|ぬまま|失敗|未遂|やめ");
 
     private final List<Prediction> items = new ArrayList<>();
     private long nextId = 1;
@@ -169,9 +171,10 @@ final class Predictions {
         if (Rules.relevance(basis, seen) == 0) return "根拠が観測と一致しない";
         if (!subject.isEmpty() && !"game".equalsIgnoreCase(subject) && !StoryGraph.normalize(seen).contains(StoryGraph.normalize(subject)))
             return "未観測の人物";
+        // An order or a line in dialogue ("灯を消せ") is not the event having happened.
         java.util.Set<String> want = Rules.tokens(subject.isEmpty() ? expect : expect.replace(subject, ""));
         java.util.Set<String> shared = new java.util.HashSet<>(want);
-        shared.retainAll(Rules.tokens(seen));
+        shared.retainAll(Rules.tokens(String.join(" ", narration(List.of(seen), java.util.Set.of()))));
         if (!want.isEmpty() && shared.size() >= 3 && (double) shared.size() / want.size() >= .6) return "すでに観測済み";
         return null;
     }
@@ -190,34 +193,76 @@ final class Predictions {
 
     /**
      * Checks open story predictions against observations made after them. {@code observed} are texts of
-     * this observation (scene line, device action phrase, screen text). {@code suggested} maps prediction
-     * ids to the model's claimed result ("hit", "miss", "partial"); it is used only when grounded.
+     * this observation (screen text, device action phrase). {@code suggested} maps prediction ids to the
+     * model's claimed result, "hit", "miss" or "partial", optionally followed by ":" and the quoted sentence.
      */
     List<Result> observe(String scope, List<String> observed, long pos, long cap, long wall, java.util.Map<Long, String> suggested) {
+        return observe(scope, observed, pos, cap, wall, suggested, java.util.Set.of(), java.util.function.UnaryOperator.identity());
+    }
+
+    /**
+     * Predictions whose event is one of PredictionJudge's kinds are judged by meaning (who did what to whom,
+     * done, negated or only attempted, narration or dialogue). Others fall back to word rules, which never
+     * use dialogue or attempts. {@code known} and {@code canon} are the story's names and aliases.
+     */
+    List<Result> observe(String scope, List<String> observed, long pos, long cap, long wall, java.util.Map<Long, String> suggested,
+                         java.util.Set<String> known, java.util.function.UnaryOperator<String> canon) {
         List<Result> out = new ArrayList<>();
         String evidence = String.join(" ", observed);
         String norm = StoryGraph.normalize(evidence);
         for (Prediction p : items) {
-            if (p.disabled || p.status != Status.OPEN || !p.scope.equals(scope) || !"event".equals(p.kind)) continue;
+            if (p.disabled || p.status != Status.OPEN || !p.scope.equals(scope)) continue;
             // Spoiler guard: only observations after the prediction and within what has been watched.
             if (p.pos >= 0 && (pos <= p.pos || pos > cap)) continue;
             if (p.pos < 0 && wall <= p.made) continue;
+            String raw = suggested == null ? "" : suggested.getOrDefault(p.id, "");
+            String hint = raw.contains(":") ? raw.substring(0, raw.indexOf(':')) : raw;
+            String quote = raw.contains(":") ? raw.substring(raw.indexOf(':') + 1) : "";
+            if (PredictionJudge.predicted(p.subject, p.expect, known) != null) {
+                var j = PredictionJudge.judge(p.subject, p.expect, observed, known, canon);
+                if (j.verdict() == PredictionJudge.Verdict.NONE && !quote.isEmpty())
+                    j = PredictionJudge.grounded(p.subject, p.expect, hint, quote, observed, known, canon);
+                if (j.verdict() != PredictionJudge.Verdict.NONE) {
+                    Status st = switch (j.verdict()) { case HIT -> Status.HIT; case MISS -> Status.MISS; default -> Status.PARTIAL; };
+                    Result r = settle(p, st, j.evidence(), pos, wall);
+                    p.rule = j.rule();
+                    out.add(r);
+                }
+                continue;
+            }
+            if (!"event".equals(p.kind)) continue; // game win/loss without a readable sentence: result banners only
             // "game" is the prompt's word for the match itself, not a name that appears on screen.
             boolean subject = p.subject.isEmpty() || "game".equalsIgnoreCase(p.subject) || norm.contains(StoryGraph.normalize(p.subject));
             // Share of the predicted words (without the subject) seen now; a few common bigrams are not enough.
             java.util.Set<String> want = Rules.tokens(p.subject.isEmpty() || "game".equalsIgnoreCase(p.subject) ? p.expect : p.expect.replace(p.subject, ""));
+            String line = bestLine(narration(observed, known), p);
             java.util.Set<String> seen = new java.util.HashSet<>(want);
-            seen.retainAll(Rules.tokens(evidence));
+            seen.retainAll(Rules.tokens(line));
             int overlap = seen.size();
             double share = want.isEmpty() ? 0 : (double) overlap / want.size();
-            String hint = suggested == null ? "" : suggested.getOrDefault(p.id, "");
-            String line = bestLine(observed, p);
             boolean negated = !line.isEmpty() && NEGATION.matcher(line).find();
             if (!subject || overlap < 2) continue;
-            if (!negated && overlap >= 3 && share >= .6) out.add(settle(p, Status.HIT, line, pos, wall));
-            else if (negated && share >= .5 || "miss".equals(hint) && share >= .4) out.add(settle(p, Status.MISS, line, pos, wall));
-            else if (("partial".equals(hint) || "hit".equals(hint)) && share >= .3) out.add(settle(p, Status.PARTIAL, line, pos, wall));
+            Status st = null;
+            if (!negated && overlap >= 3 && share >= .6) st = Status.HIT;
+            else if (negated && share >= .5 || "miss".equals(hint) && share >= .4) st = Status.MISS;
+            else if (("partial".equals(hint) || "hit".equals(hint)) && share >= .3) st = Status.PARTIAL;
             // A model claim without matching words on screen is ignored: no result without a basis.
+            if (st != null) { out.add(settle(p, st, line, pos, wall)); p.rule = "語の一致"; }
+        }
+        return out;
+    }
+
+    /** Sentences that are narration (not dialogue) and not an unfinished attempt, for the word rules. */
+    private static List<String> narration(List<String> observed, java.util.Set<String> known) {
+        List<String> out = new ArrayList<>();
+        for (String o : observed) {
+            String plain = o.replaceAll("「[^」]*」?", "。");
+            for (String sentence : plain.split("[。！？!?\\n]+")) {
+                if (sentence.isBlank()) continue;
+                boolean skip = false;
+                for (var f : PredictionJudge.frames(sentence, known)) if (f.quoted() || f.attempt()) skip = true;
+                if (!skip) out.add(sentence.strip());
+            }
         }
         return out;
     }
@@ -300,7 +345,7 @@ final class Predictions {
             for (Prediction p : items) a.put(new JSONObject().put("id", p.id).put("sc", p.scope).put("ti", p.title).put("su", p.subject)
                     .put("ex", p.expect).put("ba", p.basis).put("k", p.kind).put("c", p.confidence).put("st", p.status.name())
                     .put("m", p.made).put("p", p.pos).put("rw", p.resolvedWall).put("rp", p.resolvedPos).put("ev", p.evidence)
-                    .put("sa", p.said).put("d", p.disabled).put("rv", p.revises).put("rb", p.revisedBy));
+                    .put("sa", p.said).put("d", p.disabled).put("rv", p.revises).put("rb", p.revisedBy).put("ru", p.rule));
             return new JSONObject().put("v", 1).put("next", nextId).put("items", a).toString();
         } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
     }
@@ -319,7 +364,7 @@ final class Predictions {
                 p.expect = x.optString("ex"); p.basis = x.optString("ba"); p.kind = x.optString("k", "event"); p.confidence = x.optInt("c");
                 p.status = Status.valueOf(x.optString("st", "OPEN")); p.made = x.optLong("m"); p.pos = x.optLong("p", -1);
                 p.resolvedWall = x.optLong("rw"); p.resolvedPos = x.optLong("rp", -1); p.evidence = x.optString("ev"); p.said = x.optString("sa");
-                p.disabled = x.optBoolean("d"); p.revises = x.optLong("rv"); p.revisedBy = x.optLong("rb");
+                p.disabled = x.optBoolean("d"); p.revises = x.optLong("rv"); p.revisedBy = x.optLong("rb"); p.rule = x.optString("ru");
                 out.items.add(p);
             }
         } catch (Exception broken) { return new Predictions(); }
