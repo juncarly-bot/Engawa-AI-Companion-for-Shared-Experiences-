@@ -11,7 +11,7 @@ last = ""
 count = 0
 for row in film.splitlines():
     ms, _, ui = row.partition(" ")
-    match = re.search(r"(?:^|\|)(?:質問|驚き|思い出|相づち|感想|独り言|発言) ([^|]+)", ui)
+    match = re.search(r"(?:^|\|)(?:予想|質問|驚き|思い出|相づち|感想|独り言|発言) ([^|]+)", ui)
     if not match:
         last = ""
         continue
@@ -21,4 +21,14 @@ for row in film.splitlines():
     count += 1
     print(f"{int(ms)/1000:.1f}s scene {int(ms)//60000+1} {last}")
 print(f"{count} bubble onsets. Inspect grounding, originality and repeats manually.")
-print(tail.partition("TRACE")[0][:800])
+if not 6 <= count <= 10:
+    print("::warning::Outside provisional range of 6–10 visible remarks. Assess quality manually.")
+command, _, trace = tail.partition("TRACE")
+print(command[:800])
+# Scrollable diagnostics overlap between pages. Collapse identical displayed records.
+records = dict.fromkeys(re.findall(r"\d\d:\d\d:\d\d  dev\.muse\.fixture 結果: [^|\n]+", trace))
+for record in records:
+    if " ms" in record:
+        print(record.split(" 判定:")[0], record.rsplit("処理 ", 1)[-1])
+if not records:
+    print("::warning::No decision trace captured. Check for an obscured control.")

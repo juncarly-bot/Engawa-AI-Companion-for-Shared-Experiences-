@@ -14,6 +14,13 @@ public class ExperienceTest {
         assertNull(PhoneRequest.parse("「次へを押して」と書いてある"));
         assertNull(PhoneRequest.parse("0分タイマーをセットして"));
     }
+    @Test public void guardUnsupportedExperiences(){
+        var recent=java.util.List.of("あの光が心に残った。");
+        assertFalse(Commentary.reject("窓割れる音が心に残る。","窓が割れた",java.util.List.of(),false).isEmpty());
+        assertFalse(Commentary.reject("わたくしは隣で泣きながら待っていた。","嵐",recent).isEmpty());
+        assertFalse(Commentary.reject("あの人の言葉が胸に響いた。","船",recent).isEmpty());
+        assertEquals("",Commentary.reject("鏡で小さな光を集める工夫、好きですわ。","鏡",recent));
+    }
     @Test public void noDoubleEvidence(){
         assertEquals("灯台の明かりが海を照らした",Evidence.page("灯台の明かりが海を照らした\n灯台の 明かりが\n海を照らした",null));
         assertEquals("約束\n再会",Evidence.page("約束\n再会\n約束\n再会",null));

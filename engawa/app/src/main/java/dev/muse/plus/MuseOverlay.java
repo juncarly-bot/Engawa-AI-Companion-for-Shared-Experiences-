@@ -1750,7 +1750,8 @@ public final class MuseOverlay extends Service {
                         long nowElapsed = SystemClock.elapsedRealtime();
                         // Lively: a generic or repetitive remark becomes a silent expression instead.
                         if (lively) text = Commentary.dropInventedPast(text, frame.text() + " " + summary);
-                        String rejected = lively ? Commentary.reject(text, frame.text() + " " + summary, java.util.List.copyOf(recentSuggestions)) : "";
+                        String rejected = lively ? Commentary.reject(text, frame.text() + " " + summary, java.util.List.copyOf(recentSuggestions),
+                                store.flag("audioContext") && !soundContext.isBlank()) : "";
                         if (openQuestionAt >= 0 && Together.holdQuestion(nowElapsed-openQuestionAt,act,text))
                             rejected = "質問を重ねずに見守る";
                         String proposalAct = rejected.isEmpty() ? act : "react";

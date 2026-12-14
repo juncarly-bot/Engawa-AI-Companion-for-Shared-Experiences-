@@ -264,7 +264,8 @@ final class Ai {
             if(pocket){
                 JSONObject evidence=new JSONObject().put("画面",bounded(request.screen,115/divisor));
                 if(!request.memory.isBlank()) evidence.put("参考",bounded(request.memory,35/divisor));
-                payload=evidence.put("質問","今の場面、どこが心に残った？なぜ？").toString();
+                String[] prompts={"今の場面、どこが心に残った？なぜ？","あなたはどう感じた？理由も一言。","どの描写が気になった？なぜ？"};
+                payload=evidence.put("質問",prompts[Math.floorMod(request.screen.hashCode(),prompts.length)]).toString();
             } else {
                 payload=new JSONObject().put("user_input",request.user)
                         .put("external_screen_data",bounded(request.screen,980/divisor))

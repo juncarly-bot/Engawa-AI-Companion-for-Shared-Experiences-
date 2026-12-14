@@ -46,8 +46,24 @@ final class Commentary {
 
     /** "" when the remark may be shown; otherwise a short reason for the decision trace. */
     static String reject(String text, String evidence, List<String> recent) {
+        return reject(text,evidence,recent,false);
+    }
+
+    private static final Pattern HEARD = Pattern.compile(
+            "(?:聞|聴)こえ(?:た|る|まし)|耳に(?:残|響|届)|(?:音|声|音色)(?:が|は|を)(?:心に残|響|聞|聴|感じ|楽し|素敵|印象)");
+    private static final Pattern PARTICIPANT = Pattern.compile(
+            "(?:私|わたくし|わたし)(?:は|も).{0,14}(?:隣|現場|あそこ|その場|そば)で.{0,12}(?:待っていた|見ていた|助けた|一緒にいた)");
+    private static final Pattern STOCK = Pattern.compile("心に残|胸に響|胸に残|印象に残");
+
+    static String reject(String text, String evidence, List<String> recent, boolean audioEvidence) {
         if (text == null || text.isBlank()) return "";
         String clean = Normalizer.normalize(text, Normalizer.Form.NFKC).strip();
+        if (!audioEvidence && HEARD.matcher(clean).find()) return "再生音の根拠がない";
+        if (PARTICIPANT.matcher(clean).find()) return "場面への参加を断定";
+        if (STOCK.matcher(clean).find()) {
+            for (int i=Math.max(0,recent.size()-2);i<recent.size();i++)
+                if (STOCK.matcher(recent.get(i)).find()) return "同じ感想の繰り返し";
+        }
         if (looping(clean)) return "繰り返しの多い発言";
         if (GENERIC.matcher(clean).matches()) return "中身のない定型の感想";
         // Starting with the same name is natural ("アキラ君が…"); only a near-verbatim start is monotonous.
