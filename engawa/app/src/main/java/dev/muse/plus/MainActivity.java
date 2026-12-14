@@ -136,6 +136,14 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN) {
+            VerandaScene.trimCache();
+            if (MuseOverlay.active == null) WebpMascot.trimCache();
+        }
+    }
+
     /** Clean warm parchment page shell for sub-screens and non-veranda tabs. */
     private void base(String title, boolean scroll) {
         if (veranda != null) veranda.running(false);

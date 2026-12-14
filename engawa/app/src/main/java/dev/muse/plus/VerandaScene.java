@@ -71,6 +71,11 @@ final class VerandaScene extends View {
     };
     private static final java.util.Set<Phase> LOADING = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
 
+    /** Releases cached scene bitmaps when the app moves to background under memory pressure. */
+    static void trimCache() {
+        synchronized (CACHE) { CACHE.clear(); }
+    }
+
     private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint fxPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path petalPath = new Path();

@@ -63,6 +63,11 @@ final class WebpMascot extends Drawable {
         return bitmapCache;
     }
 
+    /** Releases non-essential decoded sprites under background/low-memory pressure. */
+    static synchronized void trimCache() {
+        if (bitmapCache != null) bitmapCache.evictAll();
+    }
+
     final MascotTrack track;
     private final AssetManager assets;
     private final Map<String, String> assetPaths = new HashMap<>();

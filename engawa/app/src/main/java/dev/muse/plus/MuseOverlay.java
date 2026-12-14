@@ -61,8 +61,7 @@ public final class MuseOverlay extends Service {
                 if (badge != null) badge.animate().cancel();
                 if (restMove != null) restMove.cancel();
             } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
-                main.removeCallbacks(dailyTick);
-                main.postDelayed(dailyTick, 20000);
+                armDailyTick(20000);
                 TextView character = badge;
                 if (character != null && !expanded) {
                     main.removeCallbacks(expressionUpdate);
@@ -175,6 +174,7 @@ public final class MuseOverlay extends Service {
             long now = SystemClock.elapsedRealtime();
             String activity = viewingStatus();
             life.tick(now, LifeHost.context(store, mood, activity, LocalTime.now().getHour()));
+            LifeHost.overlayTicked(now);
             applyPosture(now, activity);
             var routine = life.action();
             if (routine != presentedAction) {
@@ -291,9 +291,26 @@ public final class MuseOverlay extends Service {
         @Override public void run() {
             if (active != MuseOverlay.this || !getSystemService(PowerManager.class).isInteractive()) return;
             try { lifeTick(); } catch (RuntimeException broken) { awareness.sensor("生活サポート", false, "集計失敗"); }
-            // Three minutes is enough for minute-level totals and keeps the cost of queryEvents negligible.
-            main.postDelayed(this, conserveObservationPower() ? 6 * 60000L : 3 * 60000L);
+            long next = dailyInterval();
+            if (next > 0) main.postDelayed(this, next);
         }
+    };
+
+    /**
+     * Three minutes is enough for minute-level totals and keeps queryEvents negligible; the diary alone needs
+     * a check every half hour; with both off nothing is scheduled (refreshSettings re-arms it).
+     */
+    private long dailyInterval() {
+        if (store.number("lifeSupport", 0) > 0) return conserveObservationPower() ? 6 * 60000L : 3 * 60000L;
+        return store.flag("diary") ? 30 * 60000L : 0;
+    }
+    private void armDailyTick(long delay) {
+        main.removeCallbacks(dailyTick);
+        if (dailyInterval() > 0) main.postDelayed(dailyTick, delay);
+    }
+    // Any screen (settings, Astra's UI) that turns life support or the diary on re-arms the tick.
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener dailySettings = (prefs, key) -> {
+        if ("lifeSupport".equals(key) || "diary".equals(key)) main.post(() -> armDailyTick(5000));
     };
 
     /** Reads usage, asks LifeSupport for one nudge and writes yesterday's diary once. */
@@ -394,6 +411,9 @@ public final class MuseOverlay extends Service {
     private void reactToPredictions(String app, boolean allowLine) {
         if (narrative == null) return;
         for (var r : narrative.takeSettled()) {
+            // For checking answer checks on a device: the rule and the deciding sentence (no raw screen beyond it).
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), "答え合わせ",
+                    r.prediction().describe(), r.prediction().rule.isEmpty() ? "端末の規則" : r.prediction().rule, "", 0, 0, "", 1));
             if (!r.feeling().present()) continue;
             feel(r.feeling(), app, "予想の答え合わせ");
             if (allowLine && bubble.isEmpty()) {
@@ -529,7 +549,8 @@ public final class MuseOverlay extends Service {
         wellbeing = LifeSupport.fromJson(store.text("wellbeing", ""), java.time.ZoneId.systemDefault());
         usage = new UsageReader(this);
         diary = new Diary.Book(store.narrative());
-        main.postDelayed(dailyTick, 20000);
+        armDailyTick(20000);
+        store.prefs.registerOnSharedPreferenceChangeListener(dailySettings);
         wm = getSystemService(WindowManager.class);
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
                 CHANNEL, "Engawa 常駐ステータス", NotificationManager.IMPORTANCE_LOW));
@@ -644,7 +665,7 @@ public final class MuseOverlay extends Service {
 
     /** Three-quarter turn toward the watched screen, toward the user while talking, then back. */
     private void applyPosture(long now, String activity) {
-        boolean coViewing = !atHome && !packageHint.isEmpty() && ScreenAccess.active != null && store.flag("observe")
+        boolean coViewing = !atHome && !LifeHost.homeVisible(now) && !packageHint.isEmpty() && ScreenAccess.active != null && store.flag("observe")
                 && java.util.Set.of("動画", "ゲーム", "読書", "勉強").contains(activity);
         boolean talking = !bubble.isEmpty() || speaking || autoVoice || characterTouched
                 || awareness.userSpeaking(SystemClock.uptimeMillis());
@@ -1289,6 +1310,7 @@ public final class MuseOverlay extends Service {
         saveNarrative.run();
         openNarrative();
         if (store.number("lifeSupport", 0) == 0) usageReadUpTo = 0;
+        armDailyTick(5000);
         if (narrative != null) narrative.indexEntries(store.rows("memory", 2000));
         life.profile(CharacterProfile.configured(store));
         shownFrame = "";
@@ -1854,6 +1876,7 @@ public final class MuseOverlay extends Service {
         if (chat != null) chat.stop();
         removeSurface();
         unregisterReceiver(display);
+        store.prefs.unregisterOnSharedPreferenceChangeListener(dailySettings);
         voice.close();
         // stopService is asynchronous. A full wipe may already have replaced this session.
         if (LifeHost.owns(life)) {

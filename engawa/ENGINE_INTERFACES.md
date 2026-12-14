@@ -64,11 +64,6 @@ Voice の onRangeStart は対応 TTS が返した文字範囲を口の開きに�
 
 これらは Android に依存しない（Store を除く）。ObservationDecision の既存フィールドは変更せず、story は ObservationDecision.story(raw) で別に検証する。物語記憶が無効のときは ViewingSession の従来経路が使われる。
 
-## Issue #5 · 縁側 UI と Kiro の境界
-
-DiaryPort は CompanionData の日記一覧・訂正・削除へ接続。思い出には直近3日分を表示し、検索から過去の日記を開ける。生活状況は画面を開く時のみ取得。作品詳細から予想と履歴を読む。生活時計は常駐中はサービス、それ以外は縁側で進める。LifeHost が生活と気分を共有する。
-
-Composer はキーボード入力のみを担当。ChatPanel.quick は画面参照を既定で使わず、送信先・記憶・保存の規則は通常の ChatPanel と同じ。長押しメニューから会話履歴・画面参照へ進む。通常オーバーレイは非フォーカス、入力時だけ別の小さい保護ウィンドウを使う。
 ## 予想・日記・生活サポート（feature/daily-life）
 
 | 入力と出力 | 実装 |
@@ -94,3 +89,13 @@ Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せ
 | UI（Astra）への読み出しと操作 | CompanionData（生活・日記・予想と考え直しの履歴・一日の利用状況）。詳細は ASTRA_INTERFACE.md |
 | 予想の考え直し | Predictions.Guess.revises、Prediction.revises / revisedBy、Status.REVISED、Predictions.history |
 | 声かけへの返答・生活の傾向 | LifeSupport.userSaid（「あと10分」）、usualLateMinute、earlierThanUsual、snooze |
+
+## 意味による答え合わせ（feature/judgement-and-stability）
+
+| 入力と出力 | 実装 |
+|---|---|
+| 文 → 出来事の枠（人物・種類・相手・物・否定・未遂・台詞） | PredictionJudge.frames |
+| 予想と観測の枠 → 的中・外れ・部分・決めない、規則、決め手の文 | PredictionJudge.judge / judgeFrames / compare |
+| AI の check（result と evidence）→ 画面で確かめた結果 | PredictionJudge.grounded、Predictions.checks（値は "hit" または "hit:引用文"） |
+| 判定の規則 | Prediction.rule（JSON "ru"）、CompanionData.PredictionView.rule |
+

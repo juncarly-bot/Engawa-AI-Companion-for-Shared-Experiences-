@@ -130,4 +130,28 @@ public class SettingsMigrationTest {
         assertEquals("深夜 0:00", SettingsMigration.formatBedHour(24));
         assertEquals("深夜 2:00", SettingsMigration.formatBedHour(26));
     }
+
+    @Test public void overwriteUpgradeIsIdempotentAndPreservesAllowListAndMode() {
+        FakePrefs prefs = new FakePrefs();
+        prefs.data.put("mode", "cloud");
+        prefs.data.put("provider", "gemini");
+        prefs.data.put("allow", "com.google.android.youtube,com.example.reader");
+        prefs.data.put("observe", true);
+        prefs.data.put("shareContext", false);
+        prefs.data.put("history", true);
+        prefs.data.put("narrativeMemory", true);
+        prefs.data.put("diary", true);
+
+        SettingsMigration.migrate(prefs);
+        SettingsMigration.migrate(prefs); // idempotent on repeated launches
+
+        assertEquals("cloud", prefs.getString("mode", ""));
+        assertEquals("gemini", prefs.getString("provider", ""));
+        assertEquals("com.google.android.youtube,com.example.reader", prefs.getString("allow", ""));
+        assertTrue(prefs.getBoolean("observe", false));
+        assertFalse("Disabled shareContext must stay disabled", prefs.getBoolean("shareContext", true));
+        assertTrue(prefs.getBoolean("history", false));
+        assertTrue(prefs.getBoolean("narrativeMemory", false));
+        assertTrue(prefs.getBoolean("diary", false));
+    }
 }
