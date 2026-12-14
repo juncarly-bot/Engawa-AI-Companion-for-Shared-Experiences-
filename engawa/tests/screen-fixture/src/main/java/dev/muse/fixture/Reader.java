@@ -26,7 +26,7 @@ public class Reader extends Activity {
             android.widget.LinearLayout col=new android.widget.LinearLayout(this);
             col.setOrientation(1);
             TextView caption=new TextView(this);
-            caption.setPadding(20,60,20,20);
+            caption.setPadding(20, (int)(125*getResources().getDisplayMetrics().density),20,20);
             caption.setTextSize(22);
             col.addView(caption);
             android.widget.Button next=new android.widget.Button(this);

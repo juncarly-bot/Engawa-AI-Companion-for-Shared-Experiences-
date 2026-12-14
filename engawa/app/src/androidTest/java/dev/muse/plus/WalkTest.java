@@ -59,6 +59,7 @@ public final class WalkTest {
         var n=waitFor(name);
         Rect r=new Rect();
         n.getBoundsInScreen(r);
+        log.println("TAP "+name+" "+r);
         long t=SystemClock.uptimeMillis();
         for(int action:new int[]{0,1}){
             var event=MotionEvent.obtain(t,SystemClock.uptimeMillis(),action,r.centerX(),r.centerY(),0);
@@ -132,7 +133,11 @@ public final class WalkTest {
                 }
             }
             log.println("COMMAND");
-            tap("actor");
+            for(int attempt=0;attempt<3 && find("input")==null;attempt++){
+                tap("actor");
+                SystemClock.sleep(1250);
+                shot();
+            }
             var field=waitFor("input");
             var args=new Bundle();
             args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,"次のページを押して");
@@ -143,6 +148,10 @@ public final class WalkTest {
             SystemClock.sleep(2400);
             nodes();shot();
             readTrace();
+        }catch(AssertionError failure){
+            log.println("FAIL "+failure);
+            try { readTrace(); }catch(Throwable ignored){log.println("trace unavailable "+ignored);}
+            throw failure;
         }finally{log.close();}
     }
 }
