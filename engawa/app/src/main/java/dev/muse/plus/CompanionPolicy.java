@@ -206,6 +206,7 @@ final class CompanionPolicy {
         if (lively && !p.voiceReady()) voiceBlockers.add("音声の間隔");
         // Lively: a climax may go two remarks over the ten-minute cap.
         int cap = utteranceCap(s.activity(), lively) + (lively && (s.importance() >= 60 || q.score() >= 90) ? 2 : 0);
+        if(lively && settings.frequency()>=65 && ("動画".equals(s.activity()) || "ゲーム".equals(s.activity())))cap=10;
         if (s.recentUtterances() >= cap) blockers.add("10分間の発言回数の上限");
         if (silentPreferred) blockers.add("無言の反応を優先");
         if (q.recentTexts().stream().anyMatch(previous -> Rules.duplicate(q.text(), previous))) blockers.add("発言の重複");

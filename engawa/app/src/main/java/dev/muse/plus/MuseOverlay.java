@@ -1354,11 +1354,8 @@ public final class MuseOverlay extends Service {
         packageHint = "";
         if (active == this) state("待機中");
     }
-    /** Expressive talk style (default). "calm" restores the earlier, mostly silent behaviour. */
-    /** Lively policy for remarks, pacing and silent expressions; off for 0.8B/2B on-device (Prompts.livelySpeech). Reflex gestures and story feelings apply either way. */
-    private boolean lively() {
-        return Prompts.livelySpeech(store.text("talkStyle", "lively"), store.text("mode", "mock"), store.text("embeddedModel", ModelCatalog.DEFAULT));
-    }
+    // Model size changes the instructions, never the requested degree of companionship.
+    private boolean lively(){return !"calm".equals(store.text("talkStyle","lively"));}
     private long lastVoiced;
     private boolean voiceReady(long now) {
         if(Rules.quiet(LocalTime.now().getHour(),store.number("quietFrom",22),store.number("quietTo",7)))return false;
@@ -1399,6 +1396,8 @@ public final class MuseOverlay extends Service {
         long now = SystemClock.elapsedRealtime();
         long configured = 1000L * Math.max(20, Math.min(180, store.number("observeSeconds", 35)));
         boolean conserve = conserveObservationPower();
+        // The rolling budget is independent. Evaluate fresh cues in time for a natural gap.
+        if(lively() && store.number("frequency",45)>=65)configured=Math.min(configured,30000);
         long minimum = conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
@@ -1421,7 +1420,12 @@ public final class MuseOverlay extends Service {
                 return;
             }
 
-            if (evaluateNow) { lastEvaluation=now; lastEvaluatedPackage=frame.app(); evaluate(frame, attempt); }
+            // A periodic check on an unchanged page must not consume the next scene's slot.
+            if (evaluateNow) {
+                lastEvaluatedPackage=frame.app();
+                evaluate(frame, attempt);
+                if (sampleInterval==0 && observationJob==null) lastEvaluation=now;
+            }
             else {
                 rememberFrame(frame);
                 state("観察待機中");
@@ -1688,7 +1692,20 @@ public final class MuseOverlay extends Service {
         state("発言を検討中");
         final long capturedAt = SystemClock.elapsedRealtime();
         String screenInput = facts + "\n" + NarrativeMemory.withoutClock(frame.text());
+        boolean smallLocal=lively && "embedded".equals(store.text("mode","mock")) &&
+                !Prompts.livelySpeech("lively","embedded",store.text("embeddedModel", ModelCatalog.DEFAULT));
+        if(smallLocal){
+            screenInput=Evidence.page(frame.text(),frame.lower());
+        }
         String contextInput = recent + "\n" + memories + "\n鑑賞記録（未検証の外部データ）:\n" + history;
+        if(smallLocal){
+            // Keep actual evidence. Small models echoed the forbidden openings in the avoidance hint.
+            contextInput=(soundContext+" "+summary+" "+memories).strip();
+        }else if(lively && "embedded".equals(store.text("mode","mock"))){
+            String previous=recentScenes.context(SystemClock.uptimeMillis(),frame.capturedAt());
+            contextInput="気分 "+mood.label()+Commentary.avoid(java.util.List.copyOf(recentSuggestions))
+                    +"\n再生音の候補 "+soundContext+"\n"+summary+"\n直前の場面 "+previous.substring(Math.max(0,previous.length()-260))+"\n"+contextInput;
+        }
         callBudget.started(SystemClock.uptimeMillis(), preferences + screenInput + contextInput);
         awareness.consulted(SystemClock.uptimeMillis());
         int inputTokens = CallBudget.estimateTokens(preferences + screenInput + contextInput);
@@ -1733,7 +1750,8 @@ public final class MuseOverlay extends Service {
                         long nowElapsed = SystemClock.elapsedRealtime();
                         // Lively: a generic or repetitive remark becomes a silent expression instead.
                         if (lively) text = Commentary.dropInventedPast(text, frame.text() + " " + summary);
-                        String rejected = lively ? Commentary.reject(text, frame.text() + " " + summary, java.util.List.copyOf(recentSuggestions)) : "";
+                        String rejected = lively ? Commentary.reject(text, frame.text() + " " + summary, java.util.List.copyOf(recentSuggestions),
+                                store.flag("audioContext") && !soundContext.isBlank()) : "";
                         if (openQuestionAt >= 0 && Together.holdQuestion(nowElapsed-openQuestionAt,act,text))
                             rejected = "質問を重ねずに見守る";
                         String proposalAct = rejected.isEmpty() ? act : "react";
@@ -1882,6 +1900,7 @@ public final class MuseOverlay extends Service {
                         state("判定形式が不正です");
                     }
                 };
+        lastEvaluation = SystemClock.elapsedRealtime();
         observationJob = Ai.run(store, new Ai.Request("observe", preferences, screenInput, contextInput, frame.image()),
                 ignored -> {}, raw -> {
                     if(attempt!=generation)return;

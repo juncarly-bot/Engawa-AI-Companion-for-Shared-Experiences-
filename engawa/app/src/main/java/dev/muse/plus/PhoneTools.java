@@ -12,8 +12,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.AlarmClock;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import java.util.function.Consumer;
 
 final class PhoneTools {
@@ -37,6 +35,12 @@ final class PhoneTools {
     }
 
     static void conversation(Context c,PhoneRequest request,Consumer<String> result){
+        if(request.tool().equals("help")){
+            Store store=Store.get(c);
+            String screen=store.flag("observe") && ScreenAccess.active!=null?"許可された画面は「この画面を説明して」で一緒に見られますわ。":"画面参照は今オフです。";
+            result.accept(screen+(store.flag("tools")?"「YouTubeを開いて」「下にスクロールして」「次へを押して」のように頼んでくださいね。":"操作はオフです。設定から許可できます。"));
+            return;
+        }
         if(running){result.accept("操作中です。タップで中断できます");return;}
         if(!Store.get(c).flag("tools")){result.accept("設定で「会話で頼んだ操作」を許可してください");return;}
         running=true;
@@ -70,8 +74,9 @@ final class PhoneTools {
                 arg=resolve(c,arg);
                 if(arg==null || !store.permitted(arg)){finish("アプリ名が一致しないか、操作の対象外です");return;}
             } else if(r.tool().equals("search")){
+                if(Rules.confidential(arg)){finish("機密情報を含む可能性があるため、検索しませんでした");return;}
                 if(store.flag("offline")){finish("オフライン中は検索できません");return;}
-            } else if(!r.tool().equals("volume") && before==null){
+            } else if(!java.util.Set.of("volume","copy","timer").contains(r.tool()) && before==null){
                 finish("対象が見えません。ユーザー補助と対象アプリを確認してください");return;
             }
             if(r.tool().equals("select") || r.tool().equals("media")){
@@ -94,6 +99,7 @@ final class PhoneTools {
                 return;
             }
             int volume=c.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_MUSIC);
+            if(r.tool().equals("scroll"))access.beginScrollCheck();
             apply(c,r.tool(),arg,store.flag("offline"));
             verify(c,before,r.tool(),arg,volume,id);
         }catch(RuntimeException failure){finish("操作できませんでした。権限と対象を確認してください");}
@@ -114,9 +120,18 @@ final class PhoneTools {
         MAIN.postDelayed(()->{
             if(id!=generation)return;
             var access=ScreenAccess.active;
+            if(!Store.get(c).flag("tools")){stop();return;}
             var after=access==null?null:access.snapshot();
             if(tool.equals("launch") && after!=null && after.target().app().equals(arg))finish("指定のアプリが開いています");
             else if(tool.equals("volume") && c.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_MUSIC)!=volume)finish("音量が変わりました");
+            else if(tool.equals("scroll") && after!=null && before.target().equals(after.target()) && access.didScroll(after.target()))
+                finish("ページのスクロールを確認しました");
+            else if(tool.equals("back") && after!=null && !before.target().equals(after.target()))finish("別の画面に移りました");
+            else if(tool.equals("search") && after!=null && !after.equals(before) && access.containsText(after.target(),arg))
+                finish("検索語が移動先に表示されています");
+            else if(tool.equals("select") && after!=null && before.target().equals(after.target()) &&
+                    !before.equals(after) && !access.containsText(after.target(),arg))
+                finish("押したボタンが消え、表示が変わりました");
             else if(tool.equals("media") && after!=null && before.target().equals(after.target()) &&
                     access.control(after,arg.equals("再生")?"一時停止":"再生")!=null)finish("再生ボタンの切り替わりを確認しました");
             else if(after!=null && before!=null && !before.equals(after))finish("画面が変化しました。目的の操作が完了したかは未確認です");
@@ -126,30 +141,6 @@ final class PhoneTools {
 
     static boolean running() { return running; }
 
-    static void execute(Context context, JSONArray steps, Consumer<String> result) {
-        int attempt = ++generation;
-        running = true;
-        next(context.getApplicationContext(), steps, 0, attempt, result);
-    }
-    private static void next(Context context, JSONArray steps, int index, int attempt, Consumer<String> result) {
-        if (attempt != generation) return;
-        if (index == steps.length()) { running = false; result.accept("操作を要求しました。完了は未確認です"); return; }
-        JSONObject step = steps.optJSONObject(index);
-        String tool = step.optString("tool");
-        String arg = step.optString("arg");
-        Store store = Store.get(context);
-        if (MuseOverlay.active != null) MuseOverlay.active.operationState(true);
-        try {
-            if (!store.flag("tools")) throw new IllegalStateException("操作許可が無効です");
-            apply(context, tool, arg, store.flag("offline"));
-            if (store.flag("logs")) store.add("log", "操作 " + tool + " / 要求を送信", "tool", 1);
-            MAIN.postDelayed(() -> next(context, steps, index + 1, attempt, result), 850);
-        } catch (Exception error) {
-            running = false;
-            if (store.flag("logs")) store.add("log", "操作 " + tool + " / 失敗", "tool", 1);
-            result.accept("操作 " + tool + " を実行できません。権限と対象アプリを確認してください。");
-        }
-    }
     private static void apply(Context c, String tool, String arg, boolean offline) {
         ScreenAccess service = ScreenAccess.active;
         switch (tool) {

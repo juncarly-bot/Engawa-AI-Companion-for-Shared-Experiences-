@@ -55,9 +55,20 @@ public final class ScreenAccess extends AccessibilityService {
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
         CharSequence pkg = event.getPackageName();
         if (pkg == null || pkg.toString().equals(getPackageName())) return;
+        if(event.getEventType()==AccessibilityEvent.TYPE_VIEW_SCROLLED && scrollStarted>0 && event.getEventTime()>=scrollStarted
+                && SystemClock.uptimeMillis()-scrollStarted<=2000 && (event.getScrollDeltaY()!=0 || event.getScrollY()>0))
+            scrollWindow=event.getWindowId();
         MuseOverlay.screenChanged(pkg.toString());
     }
 
+    private int scrollWindow=-1;
+    private long scrollStarted;
+    void beginScrollCheck(){scrollWindow=-1;scrollStarted=SystemClock.uptimeMillis();}
+    boolean didScroll(Target t){return scrollWindow==t.id() && SystemClock.uptimeMillis()-scrollStarted<=2000;}
+    boolean containsText(Target t,String query){
+        String text=t.equals(target())?treeText(t.id()):null;
+        return text!=null && text.contains(query);
+    }
     boolean gestureAllowed() { return target() != null; }
     boolean playbackSafe(String app) {
         Target current=target();

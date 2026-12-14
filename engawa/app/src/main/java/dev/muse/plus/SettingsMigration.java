@@ -65,6 +65,8 @@ final class SettingsMigration {
      */
     static void migrate(SharedPreferences prefs) {
         if (prefs == null) return;
+        // Only a pristine installation. Never reinterpret a returning user’s choices.
+        if (prefs.getAll().isEmpty()) applyPreset(prefs, PRESET_LIVELY);
         SharedPreferences.Editor edit = prefs.edit();
         boolean changed = false;
 
