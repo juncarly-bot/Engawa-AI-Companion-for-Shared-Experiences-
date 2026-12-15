@@ -1321,7 +1321,10 @@ public final class MuseOverlay extends Service {
         changeAt = now;
         windowRetries = 0;
         main.removeCallbacks(observe);
-        main.postDelayed(observe, Rules.observationDelay(now, firstChangeAt));
+        long settle = Rules.observationDelay(now, firstChangeAt);
+        if (lively() && Ai.flash(store) && !conserveObservationPower())
+            settle = Math.min(settle, Math.max(0, Math.min(1500, 5000 - (now - firstChangeAt))));
+        main.postDelayed(observe, settle);
     }
     private void saveLife() { LifeHost.save(this); }
 
