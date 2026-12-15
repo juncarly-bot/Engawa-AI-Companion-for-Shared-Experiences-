@@ -937,6 +937,7 @@ public final class MainActivity extends Activity {
         view.setChecked(store.flag(key));
         view.setMinHeight(Ui.dp(this, 44));
         view.setOnCheckedChangeListener((item, checked) -> {
+            if (key.equals("shareContext") && !checked) store.prefs.edit().putBoolean("deepseekImages", false).apply();
             if (key.equals("offline") || key.equals("shareContext") || key.equals("observeVision")
                     || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) Ai.cancelAll();
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
@@ -1042,7 +1043,7 @@ public final class MainActivity extends Activity {
         scroll.addView(box);
         var dialog=new AlertDialog.Builder(this).setTitle("DeepSeek Flash")
                 .setView(scroll).setNegativeButton("取消",null).setPositiveButton("保存",null);
-        if(registered)dialog.setNeutralButton("キーを消去",(d,w)->{Ai.cancelAll();saveKey("");refreshObservation();settings();});
+        if(registered)dialog.setNeutralButton("キーを消去",(d,w)->{Ai.cancelAll();PhoneTools.stop();saveKey("");refreshObservation();settings();});
         var window=dialog.create();
         window.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         window.show();
@@ -1053,7 +1054,7 @@ public final class MainActivity extends Activity {
             if(!day.getText().toString().matches("[0-9]{1,7}")||!month.getText().toString().matches("[0-9]{1,7}")){
                 toast("上限は7桁以内の整数です");return;
             }
-            Ai.cancelAll();
+            Ai.cancelAll();PhoneTools.stop();
             try{
                 if(!value.isEmpty())Keys.save(store,value,"deepseek\nhttps://api.deepseek.com");
             }catch(Exception failure){toast("キーを安全に保存できませんでした");return;}
