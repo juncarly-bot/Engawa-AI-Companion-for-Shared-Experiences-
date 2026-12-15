@@ -1,0 +1,14 @@
+name: DeepSeek review
+on:
+  push:
+    branches: [lab/deepseek-check]
+permissions: {}
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check test credential availability without printing it
+        env:
+          DS_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [[ -z "$DS_KEY" ]]; then echo '::error::DEEPSEEK_API_KEY unavailable'; exit 1; fi
