@@ -1,7 +1,7 @@
 name: Scoped APK preview 0.5
 on:
   push:
-    branches: [lab/publish-050]
+    branches: [lab/publish-051]
 permissions:
   contents: read
 jobs:
@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 003d7b683206d2b5dd66f390ee13b8fa11636fb3
+          ref: 1bf2881158df8561df76c004b1d5af6d7d097a95
           persist-credentials: false
       - uses: actions/setup-java@v5
         with:
@@ -20,26 +20,26 @@ jobs:
         run: |
           bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1'
           ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-          file=Engawa-0.5.0-preview.apk
+          file=Engawa-0.5.1-preview.apk
           cp app/build/outputs/apk/debug/app-debug.apk "$file"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$file" | tee signing.txt
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$file" > manifest.txt
-          grep "^package: name='dev.muse.plus' versionCode='4'" manifest.txt
+          grep "^package: name='dev.muse.plus' versionCode='5'" manifest.txt
           python3 - <<'PY'
           import pathlib,zipfile
           root=pathlib.Path('app/src/main')
           webp=list((root/'assets/engawa').rglob('*.webp'))
-          with zipfile.ZipFile('Engawa-0.5.0-preview.apk') as z:
+          with zipfile.ZipFile('Engawa-0.5.1-preview.apk') as z:
               assert len(webp)==159 and all(z.read(str(p.relative_to(root)))==p.read_bytes() for p in webp)
               assert not any(n.endswith(('.keystore','.jks','.gguf','muse.xml')) for n in z.namelist())
           PY
           sha256sum "$file" | tee "$file.sha256"
       - uses: actions/upload-artifact@v4
         with:
-          name: preview-050
+          name: preview-051
           retention-days: 1
           path: |
-            engawa/Engawa-0.5.0-preview.apk*
+            engawa/Engawa-0.5.1-preview.apk*
             engawa/signing.txt
   publish:
     needs: assemble
@@ -54,11 +54,11 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
-          name: preview-050
+          name: preview-051
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum -c Engawa-0.5.0-preview.apk.sha256
+          sha256sum -c Engawa-0.5.1-preview.apk.sha256
           echo >>preview.md
           grep 'certificate SHA-256' signing.txt >>preview.md
-          gh release create v0.5.0-preview --target 003d7b683206d2b5dd66f390ee13b8fa11636fb3 --prerelease --latest=false --title 'Engawa 0.5.0-preview · DeepSeek Flash Vision（旧デザイン159点）' --notes-file preview.md Engawa-0.5.0-preview.apk Engawa-0.5.0-preview.apk.sha256
+          gh release create v0.5.1-preview --target 1bf2881158df8561df76c004b1d5af6d7d097a95 --prerelease --latest=false --title 'Engawa 0.5.1-preview · DeepSeek 共同鑑賞の応答改善（旧デザイン159点）' --notes-file preview.md Engawa-0.5.1-preview.apk Engawa-0.5.1-preview.apk.sha256
