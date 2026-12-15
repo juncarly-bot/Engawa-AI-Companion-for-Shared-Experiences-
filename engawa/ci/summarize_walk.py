@@ -32,3 +32,17 @@ for record in records:
         print(record.split(" 判定:")[0], record.rsplit("処理 ", 1)[-1])
 if not records:
     print("::warning::No decision trace captured. Check for an obscured control.")
+
+# Trace is bounded and sampled through the UI. Do not extrapolate to missing rows.
+from statistics import median
+
+timed = [(row, int(m[1])) for row in records
+         if (m := re.search(r"処理 (\d+) ms", row)) and int(m[1]) > 0 and "AI 提案:" in row]
+if timed:
+    durations = sorted(t for _, t in timed)
+    discarded = sum("応答を破棄" in row or "判定を破棄" in row for row, _ in timed)
+    print(f"Visible timed AI trace only: {len(timed)} entries, median {median(durations)} ms, "
+          f"max {max(durations)} ms, stale/invalid {discarded}/{len(timed)}. "
+          "Processing time excludes display delay. Evaluate scene accuracy against screenshots.")
+if "BUDGET " in trace:
+    print("Device estimate:", trace.rsplit("BUDGET ", 1)[1][:500])
