@@ -12,7 +12,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: engawa/ci
-      - run: python3 -m pip install --only-binary=:all: cryptography==46.0.5
+      - run: 'python3 -m pip install --only-binary=:all: cryptography==46.0.5'
       - name: Verify public certificate only
         working-directory: engawa/ci
         env:
