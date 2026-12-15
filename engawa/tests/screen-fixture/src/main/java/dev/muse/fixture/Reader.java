@@ -43,7 +43,7 @@ public class Reader extends Activity {
                     board.setBackgroundColor(win?0xffffeb99:Color.WHITE);
                     score.setText(text);
                     if(win){
-                        var tone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,75);
+                        android.media.ToneGenerator tone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,75);
                         tone.startTone(android.media.ToneGenerator.TONE_PROP_ACK,700);
                         score.postDelayed(tone::release,1000);
                     }
