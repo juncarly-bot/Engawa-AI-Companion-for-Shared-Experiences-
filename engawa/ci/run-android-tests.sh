@@ -57,6 +57,7 @@ until [[ $(timeout 12 adb shell getprop sys.boot_completed 2>>"$adb_log" | tr -d
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+if [[ "${UPDATE_CHECK:-}" == 1 ]]; then bash ci/check-update.sh; exit; fi
 if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
 gradle_args=(:app:connectedDebugAndroidTest)
 if [[ -n "${MUSE_REAL_MODEL:-}" ]]; then

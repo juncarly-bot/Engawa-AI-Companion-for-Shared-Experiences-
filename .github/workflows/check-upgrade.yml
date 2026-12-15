@@ -1,0 +1,27 @@
+name: APK update check
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab/check-upgrade]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - run: |
+          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+          python3 -m pip install --only-binary=:all: cryptography==46.0.5
+          UPDATE_CHECK=1 bash ci/run-android-tests.sh
