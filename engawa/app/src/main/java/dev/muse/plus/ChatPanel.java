@@ -198,8 +198,7 @@ final class ChatPanel {
             case "embedded" -> store.flag("embeddedVision");
             case "local" -> store.flag("localVision");
             case "cloud" -> store.flag("offline") ? store.flag("localVision")
-                    : store.flag("shareContext") && store.flag("cloudVision")
-                    && !store.text("provider", "openai").equals("deepseek") || Ai.localVisionForDeepSeek(store);
+                    : Ai.cloudImage(store) || Ai.localVisionForDeepSeek(store);
             case "auto" -> store.flag("localVision");
             default -> false;
         };

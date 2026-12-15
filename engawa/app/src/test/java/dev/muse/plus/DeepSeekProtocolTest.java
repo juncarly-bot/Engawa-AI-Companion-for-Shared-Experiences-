@@ -71,4 +71,38 @@ public class DeepSeekProtocolTest {
         assertEquals("こんにちは", DeepSeekProtocol.content(new JSONObject("{\"choices\":[{\"delta\":{\"content\":\"こんにちは\"}}]}"), true));
         assertEquals("", DeepSeekProtocol.content(new JSONObject("{\"choices\":[],\"usage\":{}}"), true));
     }
+    @Test public void reasoningIsExplicitAndPrivate()throws Exception{
+        assertTrue(DeepSeekProtocol.deliberate("chat","じっくり考えて"));
+        assertFalse(DeepSeekProtocol.deliberate("observe","じっくり考えて"));
+        assertFalse(DeepSeekProtocol.deliberate("chat","おはよう"));
+        var req=DeepSeekProtocol.request("deepseek-flash","system","test","",true,true);
+        assertEquals("enabled",req.getJSONObject("thinking").getString("type"));
+        assertEquals("",DeepSeekProtocol.content(new JSONObject("{\"choices\":[{\"delta\":{\"reasoning_content\":\"secret\"}}]}"),true));
+        assertTrue(DeepSeekProtocol.error(402).contains("残高"));
+    }
+    @Test public void onlyOneValidProposedButton()throws Exception{
+        JSONObject req=DeepSeekProtocol.selection("次のページを押して","[\"戻る\",\"次へ\"]");
+        assertFalse(req.has("response_format"));
+        assertEquals(1,req.getJSONArray("tools").length());
+        JSONObject value=new JSONObject("""
+            {"choices":[{"finish_reason":"tool_calls","message":{"tool_calls":[
+            {"type":"function","function":{"name":"propose_button","arguments":"{\\"index\\":1}"}}]}}]}
+            """);
+        assertEquals(1,DeepSeekProtocol.selected(value,2));
+        assertEquals(-1,DeepSeekProtocol.selected(value,1));
+        var calls=value.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getJSONArray("tool_calls");
+        var fn=calls.getJSONObject(0).getJSONObject("function");
+        fn.put("arguments","{\"index\":1,\"intent\":true}");
+        assertEquals(-1,DeepSeekProtocol.selected(value,2));
+        fn.put("arguments","{\"index\":1}").put("name","delete");
+        assertEquals(-1,DeepSeekProtocol.selected(value,2));
+        fn.put("name","propose_button");
+        calls.put(calls.getJSONObject(0));
+        assertEquals(-1,DeepSeekProtocol.selected(value,2));
+    }
+    @Test public void cacheDiscountUsesReportedHitsOnly()throws Exception{
+        assertEquals(6000L,UsageBudget.peakMicros(new long[]{1000000,0,1000000}));
+        assertEquals(1500000L,UsageBudget.peakMicros(new long[]{1000000,1000000}));
+        assertArrayEquals(new long[]{7,1,5},UsageBudget.reportedTokens(new JSONObject("{\"usage\":{\"prompt_tokens\":7,\"completion_tokens\":1,\"prompt_cache_hit_tokens\":5}}")));
+    }
 }

@@ -31,6 +31,9 @@ final class Keys {
         return provider + "\n" + endpoint;
     }
     static synchronized void save(Store store, String value) throws Exception {
+        save(store,value,endpointBinding(store));
+    }
+    static synchronized void save(Store store,String value,String binding)throws Exception{
         if (value.isBlank()) {
             store.prefs.edit().remove("encryptedKey").remove("keyEndpoint").apply();
             return;
@@ -39,7 +42,7 @@ final class Keys {
         cipher.init(Cipher.ENCRYPT_MODE, key());
         store.prefs.edit().putString("encryptedKey", Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + ":"
                 + Base64.encodeToString(cipher.doFinal(value.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP))
-                .putString("keyEndpoint", endpointBinding(store)).apply();
+                .putString("keyEndpoint", binding).apply();
     }
     static synchronized String read(Store store, String binding) throws Exception {
         String data = store.text("encryptedKey", "");

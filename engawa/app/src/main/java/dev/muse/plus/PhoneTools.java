@@ -20,7 +20,37 @@ final class PhoneTools {
     private static boolean running;
     private static android.app.AlertDialog confirmation;
     private static Consumer<String> pending;
+    private static Ai.Job proposal;
+    private static boolean maySuggest(Store store){
+        return Ai.flash(store) && !store.flag("offline") && store.flag("shareContext")
+                && store.flag("tools") && store.flag("observe");
+    }
+
+    private static void suggest(Context c,ScreenAccess access,ScreenAccess.Snapshot before,String arg,int id){
+        // Use only the original user's requested label and visible buttons from the permitted window.
+        access.capture(false,frame->{
+            if(id!=generation)return;
+            if(!before.equals(access.snapshot()) || !maySuggest(Store.get(c))){
+                finish("画面または設定が変わりました");return;
+            }
+            var labels=access.buttonLabels(before);
+            if(labels.isEmpty()){finish("候補が見つかりません。表示名で頼んでください");return;}
+            proposal=Ai.run(Store.get(c),new Ai.Request("selectTool",arg+"を押して",
+                    new org.json.JSONArray(labels).toString(),"",""),ignored->{},answer->{
+                if(id!=generation)return;
+                proposal=null;
+                int index=Integer.parseInt(answer);
+                if(index<0 || index>=labels.size() || access!=ScreenAccess.active
+                        || !before.equals(access.snapshot()) || !maySuggest(Store.get(c))){
+                    finish("対象を確認できなかったため操作していません");return;
+                }
+                prepare(c,new PhoneRequest("select",labels.get(index)),id,false);
+            },error->{if(id==generation)finish(error);});
+        },error->{if(id==generation)finish(error);});
+    }
+
     static void stop() {
+        if(proposal!=null){proposal.cancel();proposal=null;}
         generation++;
         running=false;
         if(confirmation!=null){confirmation.dismiss();confirmation=null;}
@@ -48,7 +78,7 @@ final class PhoneTools {
         int id=++generation;
         if(MuseOverlay.active!=null)MuseOverlay.active.operationState(true);
         // Wait for the input window to leave before examining the foreground.
-        MAIN.postDelayed(()->prepare(c,request,id),450);
+        MAIN.postDelayed(()->prepare(c,request,id,true),450);
     }
     private static String resolve(Context c,String label){
         var pm=c.getPackageManager();
@@ -61,7 +91,7 @@ final class PhoneTools {
         }
         return app;
     }
-    private static void prepare(Context c,PhoneRequest r,int id){
+    private static void prepare(Context c,PhoneRequest r,int id,boolean allowProposal){
         if(id!=generation)return;
         Store store=Store.get(c);
         if(!store.flag("tools") || !c.getSystemService(android.os.PowerManager.class).isInteractive()
@@ -81,6 +111,12 @@ final class PhoneTools {
             }
             if(r.tool().equals("select") || r.tool().equals("media")){
                 var button=access.control(before,arg);
+                if(button==null && allowProposal && "select".equals(r.tool()) && maySuggest(store)
+                        && ScreenAccess.safeLabel(arg) && !arg.matches(".*[「」].*")){
+                    suggest(c,access,before,arg,id);
+                    MAIN.postDelayed(()->{if(id==generation && running && confirmation==null)stop();},20000);
+                    return;
+                }
                 if(button==null){finish("「"+arg+"」を一つに特定できません。操作ボタンを表示してください");return;}
                 boolean media=r.tool().equals("media") && "com.google.android.youtube".equals(before.target().app())
                         && "android.widget.ImageButton".contentEquals(String.valueOf(button.getClassName()));

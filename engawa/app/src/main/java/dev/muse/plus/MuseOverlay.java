@@ -1321,7 +1321,10 @@ public final class MuseOverlay extends Service {
         changeAt = now;
         windowRetries = 0;
         main.removeCallbacks(observe);
-        main.postDelayed(observe, Rules.observationDelay(now, firstChangeAt));
+        long settle = Rules.observationDelay(now, firstChangeAt);
+        if (lively() && Ai.flash(store) && !conserveObservationPower())
+            settle = Math.min(settle, Math.max(0, Math.min(1500, 5000 - (now - firstChangeAt))));
+        main.postDelayed(observe, settle);
     }
     private void saveLife() { LifeHost.save(this); }
 
@@ -1401,7 +1404,11 @@ public final class MuseOverlay extends Service {
         long minimum = conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
-        long sampleInterval = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
+        long normalSample = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
+        // A real accessibility change can end static-screen backoff. Never advance the AI budget.
+        long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
+                && Rules.remainingInterval(now, lastEvaluation, minimum) == 0)
+            ? Math.min(normalSample, 4000) : normalSample;
         long wait = Rules.remainingInterval(now, sampleInterval == 0 ? lastEvaluation : lastScreenSample,
                 sampleInterval == 0 ? minimum : sampleInterval);
         if (wait > 0) {
@@ -1413,7 +1420,9 @@ public final class MuseOverlay extends Service {
 
         int attempt = generation;
         state("画面を観察中");
-        ScreenAccess.active.capture(false, frame -> {
+        boolean firstImage=evaluateNow && Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
+                && !conserve && (lastVisualCapture==0 || now-lastVisualCapture>=30000);
+        ScreenAccess.active.capture(firstImage, frame -> {
             if (attempt != generation) return;
             if (!eligible() || !frame.app().equals(packageHint)) {
                 state("待機中");
@@ -1626,8 +1635,11 @@ public final class MuseOverlay extends Service {
                 && "embedded".equals(store.text("mode","mock"))
                 && ModelManager.projection(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile()
                 && !conserveObservationPower() && frame.text().strip().length()<120;
-        if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (salientAudio && !sameScreen ? 45000 : 120000))
-                && (nativeVision || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
+        if(!frame.image().isEmpty())lastVisualCapture=elapsed;
+        boolean direct=Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
+                && !conserveObservationPower();
+        if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : salientAudio && !sameScreen ? 45000 : 120000))
+                && (direct || nativeVision || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
                 (store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"))
                         || Ai.localVisionForDeepSeek(store),
