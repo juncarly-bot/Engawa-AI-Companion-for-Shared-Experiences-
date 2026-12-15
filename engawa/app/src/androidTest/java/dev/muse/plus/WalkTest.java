@@ -175,6 +175,7 @@ public final class WalkTest {
             readTrace();
             if(live){
                 var store=Store.get(ins.getTargetContext());
+                log.println("Vision observation responses "+Ai.visionResponses.get());
                 log.println("BUDGET "+new UsageBudget(store).summary());
                 Assert.assertTrue("Missing real API usage",store.prefs.getLong("reportedOutput",0)>0);
             }

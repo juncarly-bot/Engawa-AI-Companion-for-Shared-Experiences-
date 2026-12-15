@@ -45,4 +45,5 @@ if timed:
           f"max {max(durations)} ms, stale/invalid {discarded}/{len(timed)}. "
           "Processing time excludes display delay. Evaluate scene accuracy against screenshots.")
 if "BUDGET " in trace:
+    if match := re.search(r"Vision observation responses \d+", trace): print(match[0])
     print("Device estimate:", trace.rsplit("BUDGET ", 1)[1][:500])
