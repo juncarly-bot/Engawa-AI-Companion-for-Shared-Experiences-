@@ -2,7 +2,7 @@ name: DeepSeek review
 on:
   workflow_dispatch:
   push:
-    branches: [lab/deepseek-check]
+    branches: [lab/rapid-visual]
 permissions:
   contents: read
 jobs:
@@ -36,7 +36,7 @@ jobs:
           FLASH_WALK: '1'
           RAPID: "true"
           TURBO: "true"
-          AV: "true"
+          AV: "false"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: bash ci/run-android-tests.sh
       - name: Report responses, timing and cost
