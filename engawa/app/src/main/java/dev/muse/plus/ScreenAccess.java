@@ -87,6 +87,36 @@ public final class ScreenAccess extends AccessibilityService {
         return text==null?null:new Snapshot(t,text.hashCode());
     }
 
+    java.util.List<String> buttonLabels(Snapshot expected){
+        var result=new java.util.LinkedHashSet<String>();
+        if(!expected.equals(snapshot()))return java.util.List.of();
+        for(var w:getWindows()){
+            if(w.getId()!=expected.target.id())continue;
+            var nodes=new ArrayDeque<AccessibilityNodeInfo>();
+            var root=w.getRoot();
+            if(root==null)return java.util.List.of();
+            nodes.add(root);
+            int left=600;
+            while(!nodes.isEmpty() && left-->0 && result.size()<16){
+                var n=nodes.removeFirst();
+                if(n.isVisibleToUser() && n.isEnabled() && n.isClickable() && !n.isEditable() && !n.isPassword()){
+                    var value=n.getText()!=null?n.getText():n.getContentDescription();
+                    if(value!=null && safeLabel(value.toString()))result.add(value.toString());
+                }
+                for(int i=0;i<Math.min(100,n.getChildCount());i++){
+                    var child=n.getChild(i);
+                    if(child!=null)nodes.add(child);
+                }
+            }
+        }
+        return java.util.List.copyOf(result);
+    }
+
+    static boolean safeLabel(String s){
+        return s.length()<=36 && !s.isBlank() && !Rules.confidential(s)
+                && !s.matches("(?is).*(購入|決済|送信|削除|消去|権限|許可|契約|注文|同意|登録|課金|支払|送金|承認|delete|buy|send|pay|allow|confirm|https?://|@|[\\r\\n]).*");
+    }
+
     // Require an unambiguous visible accessible control. Never guess coordinates.
     AccessibilityNodeInfo control(Snapshot expected,String label){
         if(expected==null || !expected.equals(snapshot()))return null;

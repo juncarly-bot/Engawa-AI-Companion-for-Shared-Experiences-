@@ -107,6 +107,21 @@ public final class WalkTest {
     @Test public void tenMinutes()throws Exception{
         Assume.assumeTrue("isolated AVD", "true".equals(InstrumentationRegistry.getArguments().getString("experience")));
         var ins=InstrumentationRegistry.getInstrumentation();
+        boolean live="true".equals(InstrumentationRegistry.getArguments().getString("flash"));
+        if(live){
+            Assert.assertTrue(android.os.Build.FINGERPRINT.contains("generic")||android.os.Build.MODEL.contains("sdk"));
+            var target=ins.getTargetContext();
+            var store=Store.get(target);
+            var tokenFile=new File(target.getCacheDir(),"lab-token");
+            String token=new String(java.nio.file.Files.readAllBytes(tokenFile.toPath()),java.nio.charset.StandardCharsets.UTF_8).strip();
+            Assert.assertTrue(tokenFile.delete());
+            Assert.assertFalse(token.isBlank());
+            store.prefs.edit().putString("mode","cloud").putString("provider","deepseek")
+                    .putBoolean("shareContext",true).putBoolean("deepseekImages",true).putBoolean("observeVision",true)
+                    .putInt("dailyBudgetCents",25).putInt("monthlyBudgetCents",25)
+                    .putBoolean("audioContext",false).putInt("frequency",76).putInt("bubbleGapSeconds",40).commit();
+            Keys.save(store,token);
+        }
         dir=new File(ins.getTargetContext().getCacheDir(),"walk");
         Assert.assertTrue(dir.mkdirs());
         log=new PrintWriter(new FileOutputStream(new File(dir,"ui.txt")),true);
@@ -125,7 +140,7 @@ public final class WalkTest {
             tap("同意して開始");
             waitFor("常駐を停止");
             SystemClock.sleep(2300);
-            launch("dev.muse.fixture/.Reader --ez film true");
+            launch("dev.muse.fixture/.Reader --ez film true"+(live?" --ez mixed true":""));
             start=SystemClock.elapsedRealtime();
             log.println("FILM");
             for(int scene=0;scene<10;scene++){
@@ -143,7 +158,7 @@ public final class WalkTest {
             }
             var field=waitFor("input");
             var args=new Bundle();
-            args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,"次のページを押して");
+            args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,live?"続きを見るボタンを押して":"次のページを押して");
             Assert.assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,args));
             tap("送信");
             tap("押す");
@@ -151,10 +166,15 @@ public final class WalkTest {
             SystemClock.sleep(2400);
             nodes();shot();
             readTrace();
+            if(live){
+                var store=Store.get(ins.getTargetContext());
+                log.println("BUDGET "+new UsageBudget(store).summary());
+                Assert.assertTrue("Missing real API usage",store.prefs.getLong("reportedOutput",0)>0);
+            }
         }catch(AssertionError failure){
             log.println("FAIL "+failure);
             try { readTrace(); }catch(Throwable ignored){log.println("trace unavailable "+ignored);}
             throw failure;
-        }finally{log.close();}
+        }finally{log.close();if(live)Keys.clear();}
     }
 }

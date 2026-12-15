@@ -251,7 +251,8 @@ public final class MainActivity extends Activity {
         if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
             return "端末内AIモデルを取得してください";
         if("cloud".equals(mode)){
-            if(store.flag("offline"))return "オフライン中です。端末内AIを選べます";
+            if(store.flag("offline"))return Ai.flash(store)&&ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile()
+                    ?"":"オフライン中です。端末内AIを選べます";
             if(!store.flag("shareContext"))return "画面の感想には端末内AIか送信許可が必要です";
             if(store.text("encryptedKey","").isBlank() || !store.text("keyEndpoint","").equals(Keys.endpointBinding(store)))
                 return "この接続先のAPIキーを登録してください";
@@ -732,6 +733,8 @@ public final class MainActivity extends Activity {
         LinearLayout aiCard = Ui.card(this);
         aiCard.addView(Ui.title(this, "AIの利用", 17));
         String mode = store.text("mode", "mock");
+        if(Ai.flash(store) || "mock".equals(mode) && store.text("encryptedKey","").isEmpty())
+            Ui.spaced(aiCard,Ui.pillButton(this,Ai.flash(store)?"DeepSeek Flash · 送信範囲と利用額":"DeepSeek Flash を設定",Ui.LAVENDER_SOFT,Ui.LAVENDER_TEXT,0,this::flashSettings),8);
         String[] modeLabels = {"お試し（モック）", "端末内AI（内蔵Qwen）", "クラウドAI", "外部ローカル"};
         String[] modeVals = {"mock", "embedded", "cloud", "local"};
         int modeIdx = Math.max(0, java.util.Arrays.asList(modeVals).indexOf(mode.equals("auto") ? "cloud" : mode));
@@ -760,8 +763,10 @@ public final class MainActivity extends Activity {
                         d.dismiss();
                         settings();
                     }).setNegativeButton("取消", null).show()), 8);
+            if(!Ai.flash(store)){
             Ui.spaced(aiCard, Ui.pillButton(this, "API キーを登録・消去", Ui.SURFACE, Ui.WOOD, Ui.BORDER, this::apiKey), 8);
             Ui.spaced(aiCard, Ui.subtleRowButton(this, "クラウドモデル・利用上限の設定", this::cloudDetailsDialog), 8);
+            }
         } else if ("local".equals(mode)) {
             addFieldTo(aiCard, "ローカル URL", "localUrl", "http://127.0.0.1:8080/v1");
             addFieldTo(aiCard, "ローカルモデル名", "localModel", "qwen3.5");
@@ -794,7 +799,7 @@ public final class MainActivity extends Activity {
 
         addToggleTo(privacyCard, "再生音の認識を観察に利用する", "録音ファイルは保存しません", "audioContext");
         addToggleTo(privacyCard, "会話で頼んだ操作を許可する", "画面のボタンは押す前に確認します", "tools");
-        if(store.flag("embeddedVision") || store.flag("cloudVision") || store.flag("localVision") || store.flag("deepseekLocalVision"))
+        if(store.flag("deepseekImages") || store.flag("embeddedVision") || store.flag("cloudVision") || store.flag("localVision") || store.flag("deepseekLocalVision"))
             addToggleTo(privacyCard,"画像理解を許可","外部画像送信は別の許可が必要です","observeVision");
         if(store.flag("audioContext")) Ui.spaced(privacyCard,Ui.subtleRowButton(this,"音の種類・日本語の認識を追加",()->{
             var box=Ui.column(this);
@@ -952,7 +957,8 @@ public final class MainActivity extends Activity {
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
                     || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision")
                     || key.equals("deepseekLocalVision")) refreshObservation();
-            if (key.equals("tools") && !checked) PhoneTools.stop();
+            if ((key.equals("tools") || key.equals("observe") || key.equals("shareContext")) && !checked
+                    || key.equals("offline") && checked) PhoneTools.stop();
         });
         row.addView(view);
         if (subtitle != null && !subtitle.isEmpty()) {
@@ -999,6 +1005,69 @@ public final class MainActivity extends Activity {
 
     private static int indexOf(String[] entries, String value) {
         return Math.max(0, java.util.Arrays.asList(entries).indexOf(value));
+    }
+
+    private Switch consent(String label,boolean value){
+        Switch option=new Switch(this);
+        option.setText(label);
+        option.setTextColor(Ui.TEXT);
+        option.setChecked(value);
+        return option;
+    }
+
+    private void flashSettings(){
+        boolean registered="deepseek\nhttps://api.deepseek.com".equals(store.text("keyEndpoint",""))
+                && !store.text("encryptedKey","").isBlank();
+        var box=Ui.column(this);
+        Ui.padding(box,18,8);
+        EditText key=Ui.input(this,registered?"登録済み（空欄で維持）":"DeepSeek API キー","");
+        key.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setSaveEnabled(false);
+        key.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        box.addView(key);
+        box.addView(Ui.text(this,"手入力した会話を DeepSeek に送ります。自動の感想には下の共有許可が必要です。画像は別に選べます。",13,Ui.MUTED));
+        Switch share=consent("画面の文字・再生音の認識結果・履歴・関連記憶を共有",store.flag("shareContext"));
+        Switch pictures=consent("許可した画面の画像も DeepSeek へ送信",store.flag("deepseekImages"));
+        box.addView(share);
+        box.addView(pictures);
+        box.addView(Ui.text(this,"利用上限（米セント・0で停止）",13,Ui.MUTED));
+        EditText day=Ui.input(this,"日額",String.valueOf(store.number("dailyBudgetCents",100)));
+        EditText month=Ui.input(this,"月額",String.valueOf(store.number("monthlyBudgetCents",1000)));
+        day.setInputType(InputType.TYPE_CLASS_NUMBER);
+        month.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(Ui.text(this,"1日",12,Ui.MUTED));box.addView(day);
+        box.addView(Ui.text(this,"1か月",12,Ui.MUTED));box.addView(month);
+        box.addView(Ui.text(this,new UsageBudget(store).summary(),12,Ui.MUTED));
+        ScrollView scroll=new ScrollView(this);
+        scroll.addView(box);
+        var dialog=new AlertDialog.Builder(this).setTitle("DeepSeek Flash")
+                .setView(scroll).setNegativeButton("取消",null).setPositiveButton("保存",null);
+        if(registered)dialog.setNeutralButton("キーを消去",(d,w)->{Ai.cancelAll();saveKey("");refreshObservation();settings();});
+        var window=dialog.create();
+        window.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        window.show();
+        window.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            if(pictures.isChecked()&&!share.isChecked()){toast("画像送信にはデータ共有の同意が必要です");return;}
+            String value=key.getText().toString().strip();
+            if(!registered&&value.isEmpty()){key.setError("API キーを入力してください");return;}
+            if(!day.getText().toString().matches("[0-9]{1,7}")||!month.getText().toString().matches("[0-9]{1,7}")){
+                toast("上限は7桁以内の整数です");return;
+            }
+            Ai.cancelAll();
+            try{
+                if(!value.isEmpty())Keys.save(store,value,"deepseek\nhttps://api.deepseek.com");
+            }catch(Exception failure){toast("キーを安全に保存できませんでした");return;}
+            var edit=store.prefs.edit().putString("mode","cloud").putString("provider","deepseek")
+                    .putBoolean("shareContext",share.isChecked()).putBoolean("deepseekImages",pictures.isChecked())
+                    .putInt("dailyBudgetCents",Integer.parseInt(day.getText().toString()))
+                    .putInt("monthlyBudgetCents",Integer.parseInt(month.getText().toString()));
+            if(pictures.isChecked()&&!store.flag("deepseekImages"))edit.putBoolean("observeVision",true);
+            edit.apply();
+            window.dismiss();
+            refreshObservation();
+            settings();
+            if(store.flag("offline"))toast("完全オフライン設定を維持しています");
+        });
     }
 
     private void apiKey() {

@@ -23,6 +23,15 @@ public class Reader extends Activity {
                 "灯台の約束　第九幕\n船から降りてきたのはミナの母だった。\n「ただいま。灯りが見えたわ」",
                 "灯台の約束　終幕\nミナ「みんなのおかげで約束を守れたよ」\n猫は鏡の前で眠っていた。"
             };
+            if(getIntent().getBooleanExtra("mixed",false)){
+                scenes[3]="星の砦・第3ステージ　敗北　得点 1200　敵の残りHP 5";
+                scenes[4]="星の砦・再挑戦　敗北　得点 1540　敵の残りHP 1";
+                scenes[5]="星の砦・再挑戦　勝利！　得点 2100　初クリア";
+                scenes[6]="短編『紙の船』　母から届いた手紙を、少年は小さな舟に折った。";
+                scenes[7]="短編『紙の船』　行き先は書かない。川はきっと母の海までつながっている。";
+                scenes[8]="暮らしの科学ブログ　雨のあとの土の匂いには、土の中の微生物が作る物質も関係する。";
+                scenes[9]="暮らしの科学ブログ　弱い雨が土に落ちると、小さな泡が弾けて香りが空気中に広がる。";
+            }
             android.widget.LinearLayout col=new android.widget.LinearLayout(this);
             col.setOrientation(1);
             TextView caption=new TextView(this);
