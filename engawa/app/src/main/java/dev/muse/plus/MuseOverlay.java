@@ -1324,6 +1324,7 @@ public final class MuseOverlay extends Service {
         long settle = Rules.observationDelay(now, firstChangeAt);
         if (lively() && Ai.flash(store) && !conserveObservationPower())
             settle = Math.min(settle, Math.max(0, Math.min(1500, 5000 - (now - firstChangeAt))));
+        if(turbo()) settle=Math.min(settle,Math.max(0,Math.min(260,850-(now-firstChangeAt))));
         main.postDelayed(observe, settle);
     }
     private void saveLife() { LifeHost.save(this); }
@@ -1358,6 +1359,10 @@ public final class MuseOverlay extends Service {
         if (active == this) state("待機中");
     }
     // Model size changes the instructions, never the requested degree of companionship.
+    private boolean turbo(){
+        return store.flag("turbo") && Ai.flash(store) && store.flag("shareContext") && !store.flag("offline")
+                && !conserveObservationPower() && getSystemService(PowerManager.class).getCurrentThermalStatus()<PowerManager.THERMAL_STATUS_MODERATE;
+    }
     private boolean lively(){return !"calm".equals(store.text("talkStyle","lively"));}
     private long lastVoiced;
     private boolean voiceReady(long now) {
@@ -1367,6 +1372,7 @@ public final class MuseOverlay extends Service {
     private boolean speechReady(long now) {
         long gap = lively() ? 1000L * Math.max(15, store.number("bubbleGapSeconds", 35))
                 : 60000L * Math.max(1, store.number("interval", 5));
+        if(turbo() && lively()) gap=6000;
         long previousWallTime = store.prefs.getLong("spokeAt", 0);
         long wallElapsed = System.currentTimeMillis() - previousWallTime;
         long cooldown = lastSpoken != 0 ? gap - (now - lastSpoken)
@@ -1384,7 +1390,7 @@ public final class MuseOverlay extends Service {
         firstChangeAt = 0;
         if (!eligible() || PhoneTools.running()) return;
         if (observationJob != null) {
-            main.postDelayed(observe, 3500);
+            main.postDelayed(observe, turbo()?350:3500);
             return;
         }
         if (!ScreenAccess.active.stillOn(packageHint)) {
@@ -1401,12 +1407,13 @@ public final class MuseOverlay extends Service {
         boolean conserve = conserveObservationPower();
         // The rolling budget is independent. Evaluate fresh cues in time for a natural gap.
         if(lively() && store.number("frequency",45)>=65)configured=Math.min(configured,30000);
-        long minimum = conserve ? Math.max(90000, configured) : configured;
+        boolean fast=turbo();
+        long minimum = fast ? 1800 : conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
         long normalSample = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
         // A real accessibility change can end static-screen backoff. Never advance the AI budget.
-        long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
+        long sampleInterval = fast ? minimum : (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
                 && Rules.remainingInterval(now, lastEvaluation, minimum) == 0)
             ? Math.min(normalSample, 4000) : normalSample;
         long wait = Rules.remainingInterval(now, sampleInterval == 0 ? lastEvaluation : lastScreenSample,
@@ -1421,7 +1428,7 @@ public final class MuseOverlay extends Service {
         int attempt = generation;
         state("画面を観察中");
         boolean firstImage=evaluateNow && Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
-                && !conserve && (lastVisualCapture==0 || now-lastVisualCapture>=30000);
+                && !conserve && (lastVisualCapture==0 || now-lastVisualCapture>=(fast?1800:30000));
         ScreenAccess.active.capture(firstImage, frame -> {
             if (attempt != generation) return;
             if (!eligible() || !frame.app().equals(packageHint)) {
@@ -1440,7 +1447,7 @@ public final class MuseOverlay extends Service {
                 state("観察待機中");
             }
             if(attempt==generation && sampleInterval>0 && !main.hasCallbacks(observe))
-                main.postDelayed(observe,cognition.interval(10000,SystemClock.uptimeMillis()));
+                main.postDelayed(observe,fast?1800:cognition.interval(10000,SystemClock.uptimeMillis()));
         }, failure -> {
             if (attempt != generation) return;
             if (store.flag("logs")) store.add("log", "画面取得 / " + failure, "observation", 1);
@@ -1507,6 +1514,7 @@ public final class MuseOverlay extends Service {
     }
     private void scheduleReplay(String activity, long fallback) {
         if (main.hasCallbacks(observe)) return;
+        if(turbo()){ main.postDelayed(observe, 2000); return; }
         long replay = samplePeriod(activity,conserveObservationPower(),20000);
         main.postDelayed(observe, replay > 0 ? cognition.interval(replay,SystemClock.uptimeMillis()) : fallback);
     }
@@ -1587,6 +1595,7 @@ public final class MuseOverlay extends Service {
                 && Rules.sharedAppBonus(query, row.optString("body")) > 0);
         String fingerprint = frame.app() + ":" + textHash + ":" + (frame.hash() >>> 40);
         callBudget.limit(store.number("observeCallsPerHour", lively() ? 60 : 40));
+        if(turbo())callBudget.turboLimit();
         var situation = awareness.snapshot(gateAt);
         Appraisal.Feeling recurring = narrative != null && narrative.current() != null
                 ? narrative.reappearance(frame.text(), System.currentTimeMillis()) : Appraisal.Feeling.NONE;
@@ -1595,7 +1604,12 @@ public final class MuseOverlay extends Service {
         var dispatch = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
                 pastShared, store.number("frequency", 45), lively());
         // Resuming a work is always worth one remark; without a model call it is said from memory.
-        final var gate = resume != null && !dispatch.consult() && callBudget.allow(gateAt) && !situation.userSpeaking()
+        boolean visualTurn=turbo() && !frame.image().isEmpty() && !situation.userSpeaking()
+                && !sameScreen && !callBudget.quiet(fingerprint,gateAt) && callBudget.allow(gateAt)
+                && (!frame.app().equals(lastApp) || Long.bitCount(frame.hash() ^ lastHash)>=5 || textHash!=lastTextHash);
+        final var gate = visualTurn && !dispatch.consult()
+                ? new CompanionPolicy.Gate(true,CompanionPolicy.Action.NONE,75,dispatch.threshold(),java.util.List.of("ターボ・画面変化"))
+                : resume != null && !dispatch.consult() && callBudget.allow(gateAt) && !situation.userSpeaking()
                 ? new CompanionPolicy.Gate(true, CompanionPolicy.Action.NONE, 100, dispatch.threshold(), java.util.List.of("作品の再開"))
                 : dispatch;
         if (resume != null && !gate.consult()) {
@@ -1638,7 +1652,7 @@ public final class MuseOverlay extends Service {
         if(!frame.image().isEmpty())lastVisualCapture=elapsed;
         boolean direct=Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
                 && !conserveObservationPower();
-        if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : salientAudio && !sameScreen ? 45000 : 120000))
+        if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? (turbo()?1800:30000) : salientAudio && !sameScreen ? 45000 : 120000))
                 && (direct || nativeVision || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
                 (store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"))
@@ -1773,7 +1787,7 @@ public final class MuseOverlay extends Service {
                                         speechReady(nowElapsed), lastSilentReaction == 0 ? -1 : nowElapsed - lastSilentReaction,
                                         lastSilentEmotion, java.util.List.copyOf(recentSuggestions), voiceReady(nowElapsed)),
                                 new CompanionPolicy.Settings(store.number("frequency", 45), store.number("feedbackBias", 0),
-                                        mood.energy(), store.flag("preferSilent"), store.flag("screenCandidates"),store.number("gestureRate",75), lively));
+                                        mood.energy(), store.flag("preferSilent"), store.flag("screenCandidates"),store.number("gestureRate",75), lively,turbo()));
                         if (!rejected.isEmpty()) verdict.reasons().add(0, "発言案を棄却: " + rejected);
                         boolean say = verdict.speaks();
                         voiceAllowed = verdict.voice();
@@ -1917,6 +1931,7 @@ public final class MuseOverlay extends Service {
                 ignored -> {}, raw -> {
                     if(attempt!=generation)return;
                     long age=SystemClock.uptimeMillis()-frame.capturedAt();
+                    if(turbo() && age>4500){ decide.accept(raw,-1L); return; }
                     if(age<12000 || age>60000 || !eligible() || !ScreenAccess.active.stillOn(frame.app())){
                         decide.accept(raw,age<12000 ? frame.capturedAt() : -1L);
                         return;

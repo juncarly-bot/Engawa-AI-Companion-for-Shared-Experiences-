@@ -174,6 +174,8 @@ final class Ai {
         if(deepseek && "observe".equals(request.task))system+="\n吹き出しは一息で読める一言、20〜40字を目安に。見出し・ページ番号・操作ボタン・得点一覧は読まない。"
                 +"得点やステージ名を言わず、数字は感情を動かした一つだけ。前置きなしで感情から入ってもいい。先にあらすじを復唱せず、今ひっかかった細部ひとつにあなた自身の好みや驚き、疑問を重ねる。隣で同じものを見ている人に話して。"
                 +"同じ作品で前との差がわかる時は変化を味わう。別作品やメニューを混ぜない。根拠のない補完や毎回同じ褒め方は禁止。";
+        if(deepseek && "observe".equals(request.task) && store.flag("turbo"))
+            system+="\n場面は刻々と変わる。現在の画像を最優先。直前からの転機や意外な変化に短い一言。前のスコアを今の状態と取り違えない。単なる途中経過はreact。UIやマスコット自身を話題にしない。";
         boolean stream = request.task.equals("chat");
         JSONObject body;
         String url = base.strip().replaceAll("/+$", "");

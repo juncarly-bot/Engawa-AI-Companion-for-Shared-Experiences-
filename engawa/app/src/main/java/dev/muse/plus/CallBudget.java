@@ -26,6 +26,8 @@ final class CallBudget {
 
     void limit(int value) { perHour = Math.max(1, Math.min(600, value)); }
 
+    void turboLimit(){perHour=1200;}
+
     boolean allow(long now) {
         while (!calls.isEmpty() && now - calls.peekFirst() >= HOUR) calls.removeFirst();
         return now >= backoffUntil && calls.size() < perHour;

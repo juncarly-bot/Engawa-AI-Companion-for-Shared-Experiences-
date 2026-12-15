@@ -735,6 +735,7 @@ public final class MainActivity extends Activity {
         String mode = store.text("mode", "mock");
         if(Ai.flash(store) || "mock".equals(mode) && store.text("encryptedKey","").isEmpty())
             Ui.spaced(aiCard,Ui.pillButton(this,Ai.flash(store)?"DeepSeek Flash · 送信範囲と利用額":"DeepSeek Flash を設定",Ui.LAVENDER_SOFT,Ui.LAVENDER_TEXT,0,this::flashSettings),8);
+        if(Ai.flash(store)) addToggleTo(aiCard,"ターボモード", "変化した場面を最短約2秒ごとに判断。通信量・料金・発熱が増えます。画像は別途同意が必要です。","turbo");
         String[] modeLabels = {"お試し（モック）", "端末内AI（内蔵Qwen）", "クラウドAI", "外部ローカル"};
         String[] modeVals = {"mock", "embedded", "cloud", "local"};
         int modeIdx = Math.max(0, java.util.Arrays.asList(modeVals).indexOf(mode.equals("auto") ? "cloud" : mode));
@@ -943,6 +944,7 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
+            if(key.equals("turbo")) refreshObservation();
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();

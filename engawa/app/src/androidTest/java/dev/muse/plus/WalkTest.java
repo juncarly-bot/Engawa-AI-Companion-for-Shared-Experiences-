@@ -125,6 +125,7 @@ public final class WalkTest {
             Assert.assertTrue(tokenFile.delete());
             Assert.assertFalse(token.isBlank());
             store.prefs.edit().putString("mode","cloud").putString("provider","deepseek")
+                    .putBoolean("turbo","true".equals(InstrumentationRegistry.getArguments().getString("turbo")))
                     .putBoolean("shareContext",true).putBoolean("deepseekImages",true).putBoolean("observeVision",true)
                     .putInt("dailyBudgetCents",25).putInt("monthlyBudgetCents",25)
                     .putBoolean("audioContext",false).putInt("frequency",76).putInt("bubbleGapSeconds",40).commit();
