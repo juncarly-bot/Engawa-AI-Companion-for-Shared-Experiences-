@@ -2,7 +2,7 @@ name: DeepSeek review
 on:
   workflow_dispatch:
   push:
-    branches: [lab/deepseek-check]
+    branches: [lab/rapid-control]
 permissions:
   contents: read
 jobs:
