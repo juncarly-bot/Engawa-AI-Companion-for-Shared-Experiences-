@@ -1401,11 +1401,11 @@ public final class MuseOverlay extends Service {
         long minimum = conserve ? Math.max(90000, configured) : configured;
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
-        long sampleInterval = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
+        long normalSample = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
         // A real accessibility change can end static-screen backoff. Never advance the AI budget.
-        if (!conserve && sampleInterval > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
+        long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
                 && Rules.remainingInterval(now, lastEvaluation, minimum) == 0)
-            sampleInterval = Math.min(sampleInterval, 4000);
+            ? Math.min(normalSample, 4000) : normalSample;
         long wait = Rules.remainingInterval(now, sampleInterval == 0 ? lastEvaluation : lastScreenSample,
                 sampleInterval == 0 ? minimum : sampleInterval);
         if (wait > 0) {
