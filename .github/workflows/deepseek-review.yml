@@ -40,4 +40,4 @@ jobs:
         if: always() && hashFiles('engawa/build/walk/cache/walk/ui.txt') != ''
         run: |
           python3 ci/summarize_walk.py build/walk/cache/walk/ui.txt
-          grep -A2 '^BUDGET ' build/walk/cache/walk/ui.txt
+          if grep -q "^BUDGET " build/walk/cache/walk/ui.txt; then grep -A2 "^BUDGET " build/walk/cache/walk/ui.txt; else echo "No completed budget sample"; exit 1; fi

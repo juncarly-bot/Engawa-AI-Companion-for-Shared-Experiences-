@@ -33,5 +33,6 @@ XML
 fi
 adb shell settings put system screen_off_timeout 1800000
 adb shell am instrument -w -e experience true -e flash "$flash" -e class dev.muse.plus.WalkTest dev.muse.plus.test/androidx.test.runner.AndroidJUnitRunner | tee build/walk/run.txt
+adb shell run-as dev.muse.plus test -f cache/walk/ui.txt || { echo "Walk failed before UI capture"; exit 1; }
 adb exec-out run-as dev.muse.plus tar cf - cache/walk | tar xf - -C build/walk
 grep -F 'OK (1 test)' build/walk/run.txt

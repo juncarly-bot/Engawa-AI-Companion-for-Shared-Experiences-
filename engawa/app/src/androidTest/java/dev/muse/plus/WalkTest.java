@@ -109,7 +109,14 @@ public final class WalkTest {
         var ins=InstrumentationRegistry.getInstrumentation();
         boolean live="true".equals(InstrumentationRegistry.getArguments().getString("flash"));
         if(live){
-            Assert.assertTrue(android.os.Build.FINGERPRINT.contains("generic")||android.os.Build.MODEL.contains("sdk"));
+            var automation=ins.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
+            boolean emulator=false;
+            for(String prop:new String[]{"ro.boot.qemu","ro.kernel.qemu"}) {
+                try(var in=new android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand("getprop "+prop))) {
+                    emulator |= "1".equals(new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8).trim());
+                }
+            }
+            Assert.assertTrue("QEMU guest required",emulator);
             var target=ins.getTargetContext();
             var store=Store.get(target);
             var tokenFile=new File(target.getCacheDir(),"lab-token");
