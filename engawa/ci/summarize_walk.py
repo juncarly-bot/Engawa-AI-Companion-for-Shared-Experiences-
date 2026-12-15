@@ -1,6 +1,7 @@
 """Summarize UI samples from the isolated reader only. Never equate display count with quality."""
 import re
 import sys
+from statistics import mean, median
 from pathlib import Path
 
 raw = Path(sys.argv[1]).read_text(encoding="utf8")
@@ -9,6 +10,8 @@ if not marker:
     raise SystemExit("incomplete ten-minute walk")
 last = ""
 count = 0
+first_seen = {}
+lengths = []
 for row in film.splitlines():
     ms, _, ui = row.partition(" ")
     match = re.search(r"(?:^|\|)(?:予想|質問|驚き|思い出|相づち|感想|独り言|発言) ([^|]+)", ui)
@@ -19,8 +22,13 @@ for row in film.splitlines():
         continue
     last = match[1]
     count += 1
+    first_seen.setdefault(int(ms)//60000, int(ms)%60000)
+    lengths.append(len(last))
     print(f"{int(ms)/1000:.1f}s scene {int(ms)//60000+1} {last}")
 print(f"{count} bubble onsets. Inspect grounding, originality and repeats manually.")
+if first_seen:
+    print(f"First visible onset per occupied minute: {len(first_seen)} scenes, median {median(first_seen.values())/1000:.2f}s, "
+          f"max {max(first_seen.values())/1000:.2f}s, mean {mean(lengths):.1f} characters. Check scene attribution manually.")
 if not 6 <= count <= 10:
     print("::warning::Outside provisional range of 6–10 visible remarks. Assess quality manually.")
 command, _, trace = tail.partition("TRACE")
@@ -34,7 +42,7 @@ if not records:
     print("::warning::No decision trace captured. Check for an obscured control.")
 
 # Trace is bounded and sampled through the UI. Do not extrapolate to missing rows.
-from statistics import median
+
 
 timed = [(row, int(m[1])) for row in records
          if (m := re.search(r"処理 (\d+) ms", row)) and int(m[1]) > 0 and "AI 提案:" in row]

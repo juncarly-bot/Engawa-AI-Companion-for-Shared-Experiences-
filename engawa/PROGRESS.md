@@ -397,3 +397,6 @@ PR #11 a614cae 起点。生活・会話・日記の既存処理を使用。素�
 
 ## 0.5.0-preview
 DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認、Android 15レビュー経路を追加。初回JVM 225件成功、lint 0 errors / 31 warnings。実APIはActions run 49473450002でキー未登録のため事前停止。EXPERIENCE.mdの手順で再試験し、内容・遅延・誤認・棄却率・料金を実測する。Motorola実機未検証。
+
+## 0.5.1-preview
+実APIでAndroid 15の10分試験を3回完走。比較と残課題はEXPERIENCE.md末尾。配布対象1bf2881。実サービス・実機は未検証。
