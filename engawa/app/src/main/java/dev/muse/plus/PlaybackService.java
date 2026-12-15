@@ -8,6 +8,7 @@ import android.os.*;
 import android.widget.Toast;
 
 public final class PlaybackService extends Service {
+    static final java.util.concurrent.atomic.AtomicInteger activeBlocks=new java.util.concurrent.atomic.AtomicInteger();
     private final Handler main=new Handler(Looper.getMainLooper());
     private MediaProjection projection;
     private AudioPlaybackCaptureConfiguration config;
@@ -101,6 +102,7 @@ public final class PlaybackService extends Service {
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
                 var cue=sound.analyze(block);
+                if(cue.busy() && token==generation) activeBlocks.incrementAndGet();
                 priority|=cue.salient();
                 short[] sample=phrases.push(block,cue.busy(),loaded);
                 boolean important=priority;

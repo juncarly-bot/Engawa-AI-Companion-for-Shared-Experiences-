@@ -109,6 +109,7 @@ public final class WalkTest {
         var ins=InstrumentationRegistry.getInstrumentation();
         boolean live="true".equals(InstrumentationRegistry.getArguments().getString("flash"));
         boolean rapid="true".equals(InstrumentationRegistry.getArguments().getString("rapid"));
+        boolean av="true".equals(InstrumentationRegistry.getArguments().getString("av"));
         if(live){
             var automation=ins.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
             boolean emulator=false;
@@ -128,7 +129,7 @@ public final class WalkTest {
                     .putBoolean("turbo","true".equals(InstrumentationRegistry.getArguments().getString("turbo")))
                     .putBoolean("shareContext",true).putBoolean("deepseekImages",true).putBoolean("observeVision",true)
                     .putInt("dailyBudgetCents",25).putInt("monthlyBudgetCents",25)
-                    .putBoolean("audioContext",false).putInt("frequency",76).putInt("bubbleGapSeconds",40).commit();
+                    .putBoolean("audioContext",av).putInt("frequency",76).putInt("bubbleGapSeconds",40).commit();
             Keys.save(store,token);
         }
         dir=new File(ins.getTargetContext().getCacheDir(),"walk");
@@ -147,6 +148,22 @@ public final class WalkTest {
             SystemClock.sleep(3500);
             tap("一緒に過ごす");
             tap("同意して開始");
+            if(av){
+                SystemClock.sleep(2200);
+                // Standard system projection permission. Only on the empty QEMU fixture.
+                for(String s:new String[]{"A single app","A single app only","Share one app","One app","1 つのアプリ","1 つのアプリのみ"}){
+                    if(find(s)!=null){tap(s);break;}
+                }
+                for(String s:new String[]{"Entire screen","Share entire screen","画面全体"}){
+                    if(find(s)!=null){tap(s);break;}
+                }
+                for(String s:new String[]{"Start now","Share screen","Share","今すぐ開始","共有"}){
+                    if(find(s)!=null){tap(s);break;}
+                }
+                SystemClock.sleep(1500);
+                for(var n:nodes())if("com.android.systemui".equals(String.valueOf(n.getPackageName())) && n.getText()!=null)
+                    log.println("SYSTEM "+n.getText());
+            }
             waitFor("常駐を停止");
             SystemClock.sleep(2300);
             if(rapid){
@@ -184,6 +201,7 @@ public final class WalkTest {
             readTrace();
             if(live){
                 var store=Store.get(ins.getTargetContext());
+                log.println("Audio busy blocks "+PlaybackService.activeBlocks.get());
                 log.println("Vision observation responses "+Ai.visionResponses.get());
                 log.println("BUDGET "+new UsageBudget(store).summary());
                 Assert.assertTrue("Missing real API usage",store.prefs.getLong("reportedOutput",0)>0);
