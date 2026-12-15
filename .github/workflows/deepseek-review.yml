@@ -34,10 +34,11 @@ jobs:
         env:
           EXPERIENCE: '1'
           FLASH_WALK: '1'
+          RAPID: "true"
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: bash ci/run-android-tests.sh
       - name: Report responses, timing and cost
         if: always() && hashFiles('engawa/build/walk/cache/walk/ui.txt') != ''
         run: |
-          python3 ci/summarize_walk.py build/walk/cache/walk/ui.txt
+          python3 ci/summarize_walk.py --rapid build/walk/cache/walk/ui.txt
           if grep -q "^BUDGET " build/walk/cache/walk/ui.txt; then grep -A2 "^BUDGET " build/walk/cache/walk/ui.txt; else echo "No completed budget sample"; exit 1; fi

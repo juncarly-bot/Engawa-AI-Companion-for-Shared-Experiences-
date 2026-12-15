@@ -10,6 +10,49 @@ import android.widget.TextView;
 public class Reader extends Activity {
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
+        if(getIntent().getBooleanExtra("rapid",false)){
+            android.widget.FrameLayout board=new android.widget.FrameLayout(this);
+            long start=android.os.SystemClock.elapsedRealtime();
+            View visual=new View(this){
+                final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+                @Override protected void onDraw(Canvas c){
+                    int step=(int)((android.os.SystemClock.elapsedRealtime()-start)/5000);
+                    c.drawColor(Color.WHITE);
+                    paint.setColor(step%2==0?Color.RED:Color.BLUE);
+                    float x=getWidth()*(step%2==0?.25f:.75f), y=getHeight()*.45f;
+                    if(step%2==0)c.drawCircle(x,y,getWidth()*.2f,paint);
+                    else c.drawRect(getWidth()*.54f,y-220,getWidth()*.96f,y+220,paint);
+                }
+            };
+            board.addView(visual);
+            TextView score=new TextView(this);
+            score.setTextSize(31);score.setTextColor(Color.BLACK);
+            score.setGravity(android.view.Gravity.CENTER);
+            board.addView(score);
+            android.widget.Button next=new android.widget.Button(this);
+            next.setText("次のページ");next.setOnClickListener(v->{next.setText("前のページ");score.setText("あとがき");});
+            setContentView(board);
+            for(int i=1;i<4;i++)visual.postDelayed(visual::invalidate,i*5000L);
+            String[] plays={"青 0 対 赤 1　先制された","青 0 対 赤 2　追加点","青 1 対 赤 2　反撃","青 2 対 赤 2　同点","青 2 対 赤 3　再びリードを許す","青 4 対 赤 3　逆転勝利！"};
+            long delay=20000;
+            for(int seconds:new int[]{10,5,3,1})for(int i=0;i<plays.length;i++){
+                String text="星空リーグ　第"+seconds+"戦\n"+plays[i];
+                boolean win=i==plays.length-1;
+                score.postDelayed(()->{
+                    visual.setVisibility(View.GONE);
+                    board.setBackgroundColor(win?0xffffeb99:Color.WHITE);
+                    score.setText(text);
+                    if(win){
+                        var tone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,75);
+                        tone.startTone(android.media.ToneGenerator.TONE_PROP_ACK,700);
+                        score.postDelayed(tone::release,1000);
+                    }
+                },delay);
+                delay+=seconds*1000L;
+            }
+            score.postDelayed(()->board.addView(next,new android.widget.FrameLayout.LayoutParams(-2,-2,android.view.Gravity.TOP|android.view.Gravity.CENTER_HORIZONTAL)),delay+5000);
+            return;
+        }
         if(getIntent().getBooleanExtra("film",false)){
             String[] scenes={
                 "灯台の約束　第一幕\nミナ「嵐の夜でも、灯台の火は絶やさないとお母さんに約束したの」",

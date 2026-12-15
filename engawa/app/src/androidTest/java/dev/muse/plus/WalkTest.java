@@ -108,6 +108,7 @@ public final class WalkTest {
         Assume.assumeTrue("isolated AVD", "true".equals(InstrumentationRegistry.getArguments().getString("experience")));
         var ins=InstrumentationRegistry.getInstrumentation();
         boolean live="true".equals(InstrumentationRegistry.getArguments().getString("flash"));
+        boolean rapid="true".equals(InstrumentationRegistry.getArguments().getString("rapid"));
         if(live){
             var automation=ins.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
             boolean emulator=false;
@@ -147,6 +148,12 @@ public final class WalkTest {
             tap("同意して開始");
             waitFor("常駐を停止");
             SystemClock.sleep(2300);
+            if(rapid){
+                start=SystemClock.elapsedRealtime();
+                launch("dev.muse.fixture/.Reader --ez rapid true");
+                log.println("FILM");
+                while(SystemClock.elapsedRealtime()-start<147000){nodes();SystemClock.sleep(160);}
+            }else{
             launch("dev.muse.fixture/.Reader --ez film true"+(live?" --ez mixed true":""));
             start=SystemClock.elapsedRealtime();
             log.println("FILM");
@@ -156,6 +163,7 @@ public final class WalkTest {
                     nodes();
                     SystemClock.sleep(850);
                 }
+            }
             }
             log.println("COMMAND");
             for(int attempt=0;attempt<3 && find("input")==null;attempt++){

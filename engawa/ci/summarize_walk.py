@@ -4,7 +4,7 @@ import sys
 from statistics import mean, median
 from pathlib import Path
 
-raw = Path(sys.argv[1]).read_text(encoding="utf8")
+raw = Path(sys.argv[-1]).read_text(encoding="utf8")
 film, marker, tail = raw.partition("FILM\n")[2].partition("COMMAND\n")
 if not marker:
     raise SystemExit("incomplete ten-minute walk")
@@ -24,12 +24,15 @@ for row in film.splitlines():
     count += 1
     first_seen.setdefault(int(ms)//60000, int(ms)%60000)
     lengths.append(len(last))
+    if "--rapid" in sys.argv:
+        print(f"{int(ms)/1000:.2f}s rapid {last}")
+        continue
     print(f"{int(ms)/1000:.1f}s scene {int(ms)//60000+1} {last}")
 print(f"{count} bubble onsets. Inspect grounding, originality and repeats manually.")
-if first_seen:
+if first_seen and "--rapid" not in sys.argv:
     print(f"First visible onset per occupied minute: {len(first_seen)} scenes, median {median(first_seen.values())/1000:.2f}s, "
           f"max {max(first_seen.values())/1000:.2f}s, mean {mean(lengths):.1f} characters. Check scene attribution manually.")
-if not 6 <= count <= 10:
+if "--rapid" not in sys.argv and not 6 <= count <= 10:
     print("::warning::Outside provisional range of 6–10 visible remarks. Assess quality manually.")
 command, _, trace = tail.partition("TRACE")
 print(command[:800])
