@@ -1,0 +1,29 @@
+name: Check preview identity
+on:
+  push:
+    branches: [lab/engawa-signing]
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: engawa/ci
+      - run: python3 -m pip install --only-binary=:all: cryptography==46.0.5
+      - name: Verify public certificate only
+        working-directory: engawa/ci
+        env:
+          ENGAWA_SIGNING_SEED: ${{ secrets.ENGAWA_SIGNING_SEED }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from sign_preview import identity, hashes
+          seed=os.environ.pop('ENGAWA_SIGNING_SEED','').encode()
+          if not seed: raise SystemExit('ENGAWA_SIGNING_SEED unavailable')
+          first=identity(seed)[1].fingerprint(hashes.SHA256())
+          assert first == identity(seed)[1].fingerprint(hashes.SHA256())
+          print("Public certificate SHA256", first.hex())
+          PY
