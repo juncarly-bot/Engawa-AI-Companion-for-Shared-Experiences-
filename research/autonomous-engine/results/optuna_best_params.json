@@ -1,0 +1,24 @@
+{
+  "best_value_dev": 0.89907,
+  "n_trials": 100,
+  "params": {
+    "think_threshold": 0.3777889055159506,
+    "speak_threshold": 0.6839744630724882,
+    "defer_threshold": 0.23095336899475383,
+    "gesture_threshold": 0.29583282622880985,
+    "base_cooldown_sec": 27.876687945671296,
+    "max_unanswered_proactive": 2,
+    "utterances_per_10min_cap": 3,
+    "topic_ttl_sec": 1639.3873262589061,
+    "resurface_resonance_boost": 0.36617686670548893,
+    "user_pressure_weight": 0.023208653579224726,
+    "evidence_weight": 0.6968849144052399,
+    "revision_delta_threshold": 0.42544745171410914,
+    "anti_repeat_fg_ttl_sec": 780.966623955744,
+    "reflection_importance_threshold": 26.052002047033817,
+    "mem_w_relevance": 2.9239737164491486,
+    "w_timing": 0.24781344671507935,
+    "w_novelty": 0.10755199962235625,
+    "study_focus_penalty": 0.18724029357563995
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "eval_001": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_002": {
+    "A": "baseline_engawa_lively",
+    "B": "autonomous_optuna",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_003": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_004": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_lively",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_005": {
+    "A": "baseline_engawa_calm",
+    "B": "autonomous_optuna",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_006": {
+    "A": "baseline_engawa_lively",
+    "B": "autonomous_optuna",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_007": {
+    "A": "baseline_engawa_calm",
+    "B": "autonomous_optuna",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_008": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_lively",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_009": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_010": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_lively",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_011": {
+    "A": "autonomous_optuna",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s06_music_study_night"
+  },
+  "eval_012": {
+    "A": "baseline_engawa_lively",
+    "B": "autonomous_optuna",
+    "session_id": "test_s06_music_study_night"
+  }
+}
