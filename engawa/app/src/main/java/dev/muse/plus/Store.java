@@ -268,7 +268,8 @@ final class Store extends SQLiteOpenHelper {
     @android.annotation.SuppressLint("ApplySharedPref") // Erasure must persist before reporting completion.
     synchronized void clearAll() {
         SQLiteDatabase db = getWritableDatabase();
-        db.execSQL("PRAGMA secure_delete=ON");
+        // This PRAGMA returns a row, which execSQL rejects on Android ("Queries can be performed using ... rawQuery").
+        try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }
         db.delete("entries", null, null);
         db.delete("narrative", null, null);
         db.delete("api_usage", null, null);

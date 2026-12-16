@@ -9,7 +9,7 @@
 | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | `5cf92330404ea5860077b488557bdce2268e980e` | Apache-2.0。Android デモと Paddle Lite の追加を確認。日本語／中国語には既存 ML Kit があるため精度比較が必要になった時点で再評価。 |
 | Miru、xiaokeai、N.E.K.O.、Mochi、Droy | [取得したコミットと比較](OSS_RESEARCH.md) | Miru の感情・注意管理と xiaokeai のタイムラインを移植。N.E.K.O. の共同体験設計と Mochi の生活表現を調査。Droy のソースは AGPL-3.0-only。 |
 
-既存の llama.cpp、ML Kit、Android 音声 API の経路は継続使用します。
+ML Kit、Android 音声 API の経路は継続使用します。llama.cpp は 0.6 で Android アプリから削除し、研究用の評価（tools/eval）にのみ残します。
 
 ## 旧版 23a88bc の再生音・音声表現の選定（2026-12-12）
 
