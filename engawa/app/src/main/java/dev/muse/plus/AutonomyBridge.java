@@ -18,7 +18,24 @@ final class AutonomyBridge {
     /** One moment as observed on the device. Screen text is the permitted OCR/accessibility text; nothing is stored raw. */
     record Observation(long wallMs, int hour, String app, String work, String activity, String screenText, String subtitle,
                        long frameHash, List<AutonomyTypes.AudioEvent> audio, String userText, boolean userSpeaking,
-                       boolean mediaDialogue, boolean tense, boolean permitted, List<String> entities, String openQuestion) {}
+                       boolean mediaDialogue, boolean tense, boolean permitted, List<String> entities, String openQuestion,
+                       int storyPos, String resolvedQuestion, List<AutonomyTypes.Evidence> evidence) {
+        /** Without the story memory (Phase 8 Stage 1 inputs only). */
+        Observation(long wallMs, int hour, String app, String work, String activity, String screenText, String subtitle,
+                    long frameHash, List<AutonomyTypes.AudioEvent> audio, String userText, boolean userSpeaking,
+                    boolean mediaDialogue, boolean tense, boolean permitted, List<String> entities, String openQuestion) {
+            this(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking, mediaDialogue,
+                    tense, permitted, entities, openQuestion, -1, "", List.of());
+        }
+
+        /** The same moment with what NarrativeLink derived from the story memory (position, questions, evidence). */
+        Observation withStory(NarrativeLink.Frame f) {
+            if (f == null || f == NarrativeLink.Frame.NONE) return this;
+            return new Observation(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking,
+                    mediaDialogue, tense, permitted, entities, f.openQuestion().isEmpty() ? openQuestion : f.openQuestion(),
+                    f.storyPos(), f.resolvedQuestion(), f.evidence());
+        }
+    }
 
     /** A viewing session continues while the app and work stay the same and the gap stays below the limit. */
     static final class Sessions {
@@ -48,9 +65,9 @@ final class AutonomyBridge {
     static AutonomyTypes.Tick tick(Observation o, String session, double tSec, int seq) {
         var frame = o.frameHash() == 0 ? null : new AutonomyTypes.Frame(hex(o.frameHash()), "", .5, 0.0);
         return new AutonomyTypes.Tick("dev_" + seq, session, (int) Math.floorDiv(o.wallMs(), 86_400_000L), tSec, o.hour(),
-                o.app(), activity(o.activity()), o.work(), -1, o.subtitle(), o.screenText(), frame, o.audio(), o.userText(),
+                o.app(), activity(o.activity()), o.work(), o.storyPos(), o.subtitle(), o.screenText(), frame, o.audio(), o.userText(),
                 o.userSpeaking(), null, null, "", false, o.mediaDialogue(), o.tense(), o.permitted(), !o.permitted(),
-                o.entities(), List.of(), o.openQuestion(), "", List.of());
+                o.entities(), List.of(), o.openQuestion(), o.resolvedQuestion(), o.evidence());
     }
 
     /** Python json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True). */

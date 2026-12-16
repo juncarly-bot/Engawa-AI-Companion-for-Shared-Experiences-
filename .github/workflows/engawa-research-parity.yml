@@ -1,0 +1,38 @@
+name: Engawa research parity
+# The restored research engine (research/autonomous-engine, Phase 7 daa7c0f mirror) is run again: pytest, then the
+# Android parity fixture is re-exported with the deterministic offline responder and compared with the committed one.
+# The live-cache half of the fixture needs the private SQLite cache and is not re-exported here.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/phase8-**']
+    paths: ['engawa/app/src/test/resources/autonomy/**', 'engawa/app/src/main/assets/autonomy/**', 'engawa/ci/research-parity.py',
+            '.github/workflows/engawa-research-parity.yml', 'engawa/app/src/main/java/dev/muse/plus/Autonomy*.java']
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check out the research branch next to the app
+        run: |
+          git fetch --depth 1 origin research/autonomous-engine
+          git worktree add ../research FETCH_HEAD
+          git -C ../research log -1 --format='research %H %s'
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install the research dependencies
+        working-directory: ../research/research/autonomous-engine
+        run: pip install -q -r requirements.txt pytest
+      - name: Research tests (v4 torch test excluded, as in the restore audit)
+        working-directory: ../research/research/autonomous-engine
+        run: PYTHONPATH=src python -m pytest -q --ignore tests/test_v4_hybrid.py
+      - name: Re-export the offline parity runs and compare with the app fixture
+        working-directory: ../research/research/autonomous-engine
+        run: |
+          PYTHONPATH=src python scripts/export_android_parity.py --out /tmp/fresh.json.gz
+          python "$GITHUB_WORKSPACE/engawa/ci/research-parity.py" /tmp/fresh.json.gz \
+            "$GITHUB_WORKSPACE/engawa/app/src/test/resources/autonomy/parity.json.gz" \
+            results/v3_optimized_config.json "$GITHUB_WORKSPACE/engawa/app/src/main/assets/autonomy/v3_optimized_config.json" | tee /tmp/parity.txt
+          { echo '### Research parity'; echo '```'; cat /tmp/parity.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

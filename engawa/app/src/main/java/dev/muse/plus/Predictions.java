@@ -30,6 +30,8 @@ final class Predictions {
         int confidence;
         Status status = Status.OPEN;
         boolean disabled;
+        /** The stored form of a proposed expectation (for matching a proposal with its record). */
+        static String clip(String expect) { return clean(expect, 40); }
         String describe() {
             return "予想#" + id + "「" + expect + "」（確信度" + confidence + "、根拠: " + basis
                     + (pos >= 0 ? "、" + StoryGraph.describe(pos) : "") + "）" + (status == Status.OPEN ? "" : " → " + status.label()
@@ -84,7 +86,8 @@ final class Predictions {
 
     static final int MAX_OPEN_PER_SCOPE = 3, CAPACITY = 300;
     /** A story prediction without evidence for two episodes (or 90 minutes of a film) is undecidable. */
-    static final long STORY_HORIZON = 2 * StoryGraph.EPISODE, FILM_HORIZON = 90 * 60000L, GAME_HORIZON = 6 * 3600000L;
+    // Four episodes (was two): a foreshadowing guess in episode 1 is often answered in episode 3 (Phase 8 sessions).
+    static final long STORY_HORIZON = 4 * StoryGraph.EPISODE, FILM_HORIZON = 90 * 60000L, GAME_HORIZON = 6 * 3600000L;
     private static final Pattern WIN = Pattern.compile("勝|クリア|倒せ|倒す|突破|成功|優勝|win", Pattern.CASE_INSENSITIVE);
     private static final Pattern LOSE = Pattern.compile("負け|ゲームオーバー|やられ|失敗|lose", Pattern.CASE_INSENSITIVE);
     // Not predictions: questions, open alternatives ("倒すか和解するか") and wondering ("どうなるか").
