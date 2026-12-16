@@ -1,0 +1,55 @@
+package dev.muse.plus;
+
+import java.nio.file.Files;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+/** The frozen Phase 8 evaluation data (tools/eval/phase8). Reports the metrics; fails only on gross safety errors. */
+public class Phase8EvalTest {
+    static String sha256(String relative) throws Exception {
+        var md = java.security.MessageDigest.getInstance("SHA-256");
+        StringBuilder b = new StringBuilder();
+        for (byte x : md.digest(Files.readAllBytes(Phase8JudgeEval.file(relative)))) b.append(String.format("%02x", x));
+        return b.toString();
+    }
+
+    @Test public void theFrozenDataIsUnchanged() throws Exception {
+        assertEquals("17c367bc81c0c98328a2eeadd1268a03a7e58008e16785df81da590bdf6e377b", sha256("tools/eval/phase8/judge.json"));
+        assertEquals("33e84adda4aae6b4eb1aa94ddbcb81d67192b2270cec2513c2a496d02a7e6b09", sha256("tools/eval/phase8/sessions.json"));
+        assertEquals("b97777fd889c5bc7a9a11aaba0ef6a1e189405bee0a8e236615920cc73bf2371", sha256("tools/eval/phase8b/judge.json"));
+        assertEquals("b6c69e9a738b2547d634b0a4f438c000892fc1d47474645f6ae6db486c784ab3", sha256("tools/eval/phase8c/judge.json"));
+    }
+
+    @Test public void answerChecksOnTheFrozenCases() throws Exception {
+        var outcomes = Phase8JudgeEval.replay(Phase8JudgeEval.read("tools/eval/phase8/judge.json"));
+        var s = Phase8JudgeEval.summarize(outcomes);
+        System.out.println(s.table("phase8/judge.json（端末のみ）"));
+        for (var o : outcomes) if (!o.right()) System.out.println("  " + o);
+        // The frozen set was used to tune the rules (PHASE8_REPORT.md); the gate is only that hit and miss are never swapped.
+        assertEquals(0, s.flipped());
+    }
+
+    /** The independent set written after tuning: never a result the screen did not establish, never hit and miss swapped. */
+    @Test public void answerChecksOnTheIndependentCases() throws Exception {
+        for (String set : new String[]{"phase8b", "phase8c"}) check(set);
+    }
+
+    private static void check(String set) throws Exception {
+        var outcomes = Phase8JudgeEval.replay(Phase8JudgeEval.read("tools/eval/" + set + "/judge.json"));
+        var s = Phase8JudgeEval.summarize(outcomes);
+        System.out.println(s.table(set + "/judge.json（端末のみ）"));
+        for (var o : outcomes) if (!o.right()) System.out.println("  " + o);
+        assertEquals(0, s.flipped());
+    }
+
+    @Test public void integratedSessionsOnTheDevice() throws Exception {
+        var offline = Phase8SessionEval.run(Phase8SessionEval.OFFLINE);
+        System.out.println(Phase8SessionEval.report("phase8/sessions.json（端末内のみ・AI なし）", offline));
+        var scripted = Phase8SessionEval.run(Phase8SessionEval.SCRIPTED);
+        System.out.println(Phase8SessionEval.report("phase8/sessions.json（クラウド想定・定型の代役応答）", scripted));
+        for (var r : offline) {
+            assertEquals(r.id + " quiet", 0, r.quietSpeech);
+            assertEquals(r.id + " repeated screens make no model call", 0, r.repeatCalls);
+        }
+    }
+}

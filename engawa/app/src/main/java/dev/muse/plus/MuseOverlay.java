@@ -287,6 +287,8 @@ public final class MuseOverlay extends Service {
 
     // Autonomous persona engine v3 (Issue #5, 2026-12-16). Null only with the developer switch "legacyCompanion".
     private AutonomyHost autonomy;
+    /** Story memory ↔ v3 engine (questions, evidence and answer checks); main thread. */
+    private final NarrativeLink storyLink = new NarrativeLink();
     AutonomyHost autonomy() { return autonomy; }
     /** The mock mode keeps the 0.5 path and its canned replies for demonstrations and the device tests. */
     private boolean autonomous() { return autonomy != null && !"mock".equals(store.text("mode", "mock")); }
@@ -423,7 +425,12 @@ public final class MuseOverlay extends Service {
     /** Feelings and remarks for settled predictions; spoken from memory only when no remark is showing. */
     private void reactToPredictions(String app, boolean allowLine) {
         if (narrative == null) return;
-        for (var r : narrative.takeSettled()) {
+        reactToPredictions(app, allowLine, narrative.takeSettled());
+    }
+
+    private void reactToPredictions(String app, boolean allowLine, java.util.List<Predictions.Result> results) {
+        if (narrative == null) return;
+        for (var r : results) {
             // For checking answer checks on a device: the rule and the deciding sentence (no raw screen beyond it).
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), "答え合わせ",
                     r.prediction().describe(), r.prediction().rule.isEmpty() ? "端末の規則" : r.prediction().rule, "", 0, 0, "", 1));
@@ -1477,7 +1484,18 @@ public final class MuseOverlay extends Service {
         cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
-        if(autonomous() && eligible())autonomy.observe(observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work),frame.image());
+        if(autonomous() && eligible()){
+            // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
+            var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
+            if(narrative!=null){
+                String heardText=store.flag("audioContext")?recentScenes.sounds(SystemClock.uptimeMillis(),frame.capturedAt()):"";
+                var story=storyLink.frame(narrative,frame.app(),frame.text(),heardText,System.currentTimeMillis());
+                reactToPredictions(frame.app(),true,story.settled());
+                if(!story.settled().isEmpty())scheduleNarrativeSave();
+                obs=obs.withStory(story);
+            }
+            autonomy.observe(obs,frame.image(),narrative==null?"":NarrativeLink.prompt(narrative,frame.app()));
+        }
         if(atHome && store.number("lifeFrequency",45)>0){
             long now=SystemClock.elapsedRealtime();
             if(now-lastHomePlay>45000 && !conserveObservationPower() && life.action()==LifeEngine.Action.IDLE){
@@ -1602,6 +1620,18 @@ public final class MuseOverlay extends Service {
             if (active == MuseOverlay.this) state("観察待機中");
         }
         @Override public void perform(AutonomyTypes.Decision d, AutonomyBridge.Observation o) { performDecision(d, o); }
+        @Override public void thought(String raw, AutonomyBridge.Observation o) {
+            if (narrative == null) return;
+            // The model's checks are re-read on this screen, its prediction validated, as on the legacy path (PR #10).
+            var reply = storyLink.modelReply(narrative, o.app(), o.screenText(), raw, "ゲーム".equals(o.activity()),
+                    o.screenText(), System.currentTimeMillis());
+            reactToPredictions(o.app(), bubble.isEmpty(), reply.settled());
+            var guess = Predictions.guess(raw);
+            if (guess != null) decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "予想",
+                    "「" + guess.expect() + "」", narrative.predictions().all().stream().anyMatch(p -> p.expect.equals(Predictions.Prediction.clip(guess.expect())))
+                            ? "記録（判定は後の観測で端末が行う）" : "不採用（根拠・重複・上限・疑問など）", "", 0, 0, "", 1));
+            scheduleNarrativeSave();
+        }
     };
 
     /**

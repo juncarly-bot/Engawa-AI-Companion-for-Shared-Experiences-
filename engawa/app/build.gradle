@@ -18,8 +18,10 @@ android {
     }
     // The v3 parity fixture (written by research/autonomous-engine/scripts/export_android_parity.py) is also checked
     // on the device, where regex and Unicode normalisation come from Android rather than the JVM.
+    // src/sharedTest holds measurement code run by both the JVM tests and the Android 15 tests (Phase8LongRun).
     sourceSets {
-        androidTest { resources.srcDirs += 'src/test/resources' }
+        test { java.srcDirs += 'src/sharedTest/java' }
+        androidTest { resources.srcDirs += 'src/test/resources'; java.srcDirs += 'src/sharedTest/java' }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

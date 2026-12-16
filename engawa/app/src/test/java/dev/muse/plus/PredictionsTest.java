@@ -154,7 +154,8 @@ public class PredictionsTest {
     @Test public void openStoryPredictionsExpireAsUndecidableWithoutFeelings() {
         var m = watching(new NarrativeScenarioTest.MapStore(), 0);
         var p = predicted(m, 60);
-        for (int ep = 2; ep <= 4; ep++) {
+        for (int ep = 2; ep <= 6; ep++) {
+            if (ep == 4) assertEquals("still open three episodes later", Predictions.Status.OPEN, p.status);
             m.bind(NarrativeMemory.ref("霧の町 第" + ep + "話"), "player", "動画", at(5), T0 + ep * 30 * MIN);
             m.apply(NarrativeScenarioTest.note("ミナが歌った", List.of("ミナ"), 40), "", 60, "", "", T0 + ep * 30 * MIN, Map.of());
         }

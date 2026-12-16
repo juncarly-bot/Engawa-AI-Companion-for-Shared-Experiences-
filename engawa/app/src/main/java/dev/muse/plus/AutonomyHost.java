@@ -38,6 +38,8 @@ final class AutonomyHost {
         void callFinished(boolean ok);
         /** Shows the decision through the existing bubble, voice, mood and body. */
         void perform(AutonomyTypes.Decision decision, AutonomyBridge.Observation observation);
+        /** The raw think reply, for its optional prediction and checks (NarrativeLink.modelReply). Main thread. */
+        default void thought(String raw, AutonomyBridge.Observation observation) {}
     }
 
     private final Store store;
@@ -50,7 +52,8 @@ final class AutonomyHost {
     private int seq;
     private long lastSave;
     private volatile boolean closed;
-    private volatile String image = "";
+    private volatile String image = "", predictionNote = "";
+    private volatile AutonomyBridge.Observation current;
     private volatile boolean userTurn;
 
     AutonomyHost(Context context, Store store, Stage stage) {
@@ -93,13 +96,21 @@ final class AutonomyHost {
     }
 
     /** A screen moment. Dropped when the previous one is still being processed. */
-    void observe(AutonomyBridge.Observation o, String frameImage) {
+    void observe(AutonomyBridge.Observation o, String frameImage) { observe(o, frameImage, ""); }
+
+    /**
+     * {@code note}: the prediction instructions and open predictions (NarrativeLink.prompt), appended to a think request
+     * after the canonical context so the persona prefix and context stay those of the research engine.
+     */
+    void observe(AutonomyBridge.Observation o, String frameImage, String note) {
         if (closed || !busy.compareAndSet(false, true)) return;
         worker.execute(() -> {
             try {
                 image = frameImage == null ? "" : frameImage;
+                predictionNote = note == null ? "" : note;
+                current = o;
                 step(o);
-            } finally { image = ""; busy.set(false); }
+            } finally { image = ""; predictionNote = ""; current = null; busy.set(false); }
         });
     }
 
@@ -190,8 +201,10 @@ final class AutonomyHost {
                 // User turns are answered by the conversation panel; a second model reply would double the cost.
                 if (!allowed || userTurn || !cloudAllowed(store)) return new Reply(null, false);
                 String picture = Ai.cloudImage(store) && store.flag("observeVision") ? image : "";
-                String raw = call(new Ai.Request("think", AutonomyBridge.canonical(context), "", "", picture,
+                String raw = call(new Ai.Request("think", AutonomyBridge.canonical(context) + predictionNote, "", "", picture,
                         picture.isEmpty() ? ApiUsage.SPONTANEOUS : ApiUsage.SCREEN));
+                var seen = current;
+                if (raw != null && seen != null && !predictionNote.isEmpty()) main.post(() -> { if (!closed) stage.thought(raw, seen); });
                 return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
             }
 

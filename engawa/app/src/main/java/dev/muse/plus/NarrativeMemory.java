@@ -284,6 +284,24 @@ final class NarrativeMemory {
         if (!judged.isEmpty()) { settled.addAll(judged); dirty = true; }
     }
 
+    /**
+     * The model's checks for the frame just applied (v3 think reply, NarrativeLink.modelReply). Each check counts only
+     * with its quoted sentence on this screen, re-read by PredictionJudge; nothing else about the story is recorded.
+     */
+    void check(String app, String screen, java.util.Map<Long, String> checks, long wall) {
+        if (checks == null || checks.isEmpty()) return;
+        if (current == null) { observeApp(app, screen, wall, checks); return; }
+        StoryGraph g = current;
+        long pos = g.cap();
+        var judged = predictions.observe(g.key, judgedTexts(screen, RuleStory.extract(screen)), pos, g.cap(), wall, checks, names(g), canon(g));
+        for (var r : judged) {
+            var e = g.event("check", "予想#" + r.prediction().id + "「" + r.prediction().expect + "」は" + r.prediction().status.label()
+                    + (r.prediction().evidence.isEmpty() ? "" : "（" + r.prediction().evidence + "）"), List.of(), 60, 100, r.feeling().event(), pos, wall, 0, "engawa");
+            if (e != null) put(g, e);
+        }
+        if (!judged.isEmpty()) { settled.addAll(judged); dirty = true; }
+    }
+
     /** An explicit game result banner (RoundReaction). */
     void round(String app, boolean won, long wall) {
         settled.addAll(predictions.round(scope(app), won, wall));
