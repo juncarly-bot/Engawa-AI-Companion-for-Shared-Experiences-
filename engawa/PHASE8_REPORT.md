@@ -130,7 +130,13 @@
 - 公開中の 0.5.1-preview の署名証明書 SHA-256 は `dc1a4163…0143c6`（CI の一時デバッグ鍵）。この作業環境の APK は別のデバッグ鍵（`65197ba4…e53839`）。署名が異なるため、**0.5.1 に上書きインストールできない**。CI ごとに鍵が変わる問題は以前の記録（0.4.0）と同じ。
 - `lab/engawa-signing` に固定の署名方式（`ENGAWA_SIGNING_SEED`）の試作があるが、どの署名を継続利用するかは配布方針の判断が必要なため、今回は使っていない。
 
-**開発 APK のインストール手順（現状）**
+**開発 APK**
+
+- `Engawa-0.6.0-dev.apk`：107,239,395 bytes、SHA-256 `4ad535748d90c29ade8edf270d89ac8c2058d182cb3c9002accc62ae61235c4e`。a84a57e のコードからこの作業環境でクリーンビルドした。APK Signature Scheme v2 で署名し、`apksigner verify` で検証済み。
+- 同梱内容の確認：WebP 164点（キャラクター159点、縁側背景5点）。`.gguf`、鍵ファイル、`libmuse_local.so` は含まない。
+- 公開 CI は、素材を含む APK を Artifact として添付しない設定。この作業環境からはリリースへのファイル添付ができなかったため、APK は作業環境の `phase8-apk/` に置いた。公開リリースは作成していない。
+
+**インストール手順（現状）**
 
 1. 0.5.1 などの既存版を使っている場合は、先に「設定 → 記憶の管理・バックアップ（JSON）」で記憶を書き出す。署名が異なるため、既存版をアンインストールしないとインストールできない。アンインストールすると端末内のデータ（記憶・設定・人格状態・モデルファイル）は消える。
 2. APK の SHA-256 を照合する。
@@ -140,9 +146,17 @@
 
 同じ署名の旧版からの更新（設定移行・モデル削除の確認ダイアログ・DB v4 更新）は、エミュレーター試験の DB・設定移行テストでのみ確認しています。実際の更新インストールは**実機検証待ち**です。
 
-## 8. Android 15 エミュレーター試験の結果
+## 8. Android 15 エミュレーター試験の結果（GitHub Actions、x86_64、API 35）
 
-（push 後の GitHub Actions の結果を記入）
+| 実行 | コミット | 結果 |
+| --- | --- | --- |
+| 基準 [49499849238](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49499849238) | e202e14 | 28 成功・0 失敗・3 スキップ（実 Qwen、実 PCM、10分試験） |
+| [49725250741](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49725250741) | e86952a | 34 成功・**1 失敗**・2 スキップ。`clearAllRemovesUsageRows` が失敗 |
+| [49725923531](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49725923531) | b33a2dc | **35 成功・0 失敗・2 スキップ**（実 PCM、10分試験：従来どおり専用条件のみ）。同じ実行の JVM 238件成功 |
+
+- 失敗の原因は Phase 8 以前からの不具合：`Store.clearAll()` が `PRAGMA secure_delete=ON` を `execSQL` で実行しており、Android では例外になっていた。そのため設定の「アプリ内データをすべて削除」は、行を消す前に失敗していた。`rawQuery` で実行するよう修正した（a84a57e）。
+- 画面観察（試験用アプリ）と字幕の定期取得の試験も成功。
+- エミュレーターの結果であり、実機での動作・性能を示すものではない。
 
 ## 9. 未検証事項
 
