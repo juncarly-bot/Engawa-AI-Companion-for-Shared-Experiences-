@@ -9,8 +9,6 @@ jobs:
   walk:
     runs-on: ubuntu-latest
     timeout-minutes: 48
-    env:
-      WALK_MODEL: ${{ endsWith(github.ref_name, '-small') && '0.8B' || '2B' }}
     defaults:
       run:
         working-directory: engawa
@@ -20,12 +18,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
-      - name: Build APK and stage verified offline Qwen
+      - run: bash ci/setup-android.sh 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      # Without FLASH_WALK the walk runs in the device-only mode (no model; the on-device Qwen was retired in 0.6).
+      - name: Build APK
         run: |
-          read -r url size sha < <(python3 ci/qwen_file.py "$WALK_MODEL")
-          curl -fsSL --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/model"
-          echo "$sha  $RUNNER_TEMP/model" | sha256sum -c
           ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
           ./gradlew -p tests/screen-fixture assembleDebug
       - name: Walk Android 15

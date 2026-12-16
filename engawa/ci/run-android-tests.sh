@@ -14,7 +14,7 @@ mkdir -p "$ANDROID_AVD_HOME"
 adb start-server
 avdmanager create avd --name MuseCI --path "$ANDROID_AVD_HOME/MuseCI.avd" \
   --package 'system-images;android-35;default;x86_64' <<< no
-if [[ -n "${EXPERIENCE:-}${MUSE_REAL_MODEL:-}" ]]; then
+if [[ -n "${EXPERIENCE:-}" ]]; then
   sed -i '/^disk\.dataPartition\.size=/d' "$ANDROID_AVD_HOME/MuseCI.avd/config.ini"
   printf '\ndisk.dataPartition.size=10G\n' >>"$ANDROID_AVD_HOME/MuseCI.avd/config.ini"
 fi
@@ -59,19 +59,12 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
 gradle_args=(:app:connectedDebugAndroidTest)
-if [[ -n "${MUSE_REAL_MODEL:-}" ]]; then
-  gradle_args+=(
-    -Pandroid.testInstrumentationRunnerArguments.class=dev.muse.plus.EmbeddedModelTest
-    "-Pandroid.testInstrumentationRunnerArguments.museRealModel=$MUSE_REAL_MODEL"
-  )
-else
-  ./gradlew -p tests/screen-fixture assembleDebug
-  adb install tests/screen-fixture/build/outputs/apk/debug/MuseFixture-debug.apk
-  # Android can discard an enabled-service entry for a package that is not installed yet.
-  # The isolated instrumentation run enables it after Gradle installs Muse+.
-  gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.rebindFixtureService=true)
-  source ci/pcm-fixture.sh
-fi
+./gradlew -p tests/screen-fixture assembleDebug
+adb install tests/screen-fixture/build/outputs/apk/debug/MuseFixture-debug.apk
+# Android can discard an enabled-service entry for a package that is not installed yet.
+# The isolated instrumentation run enables it after Gradle installs Muse+.
+gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.rebindFixtureService=true)
+source ci/pcm-fixture.sh
 result=0
 ./gradlew "${gradle_args[@]}" || result=$?
 python3 - <<'PYTHON'

@@ -142,7 +142,7 @@ final class Rules {
                                             boolean offline, boolean share, boolean localVision,
                                             boolean cloudVision, int textLength) {
         if (!enabled || textLength >= 120 || !("自動".equals(activity) || "ゲーム".equals(activity) || "動画".equals(activity))) return false;
-        if ("mock".equals(aiMode) || "embedded".equals(aiMode)) return false;
+        if ("mock".equals(aiMode) || "device".equals(aiMode)) return false;
         if (offline || "local".equals(aiMode) || "auto".equals(aiMode)) return localVision;
         return "cloud".equals(aiMode) && share && cloudVision;
     }

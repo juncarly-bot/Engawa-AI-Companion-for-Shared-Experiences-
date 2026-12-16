@@ -134,6 +134,46 @@ public class SettingsMigrationTest {
         assertEquals(480, prefs.getInt("voiceGapSeconds", 0));
     }
 
+    @Test public void retiredOnDeviceModelMovesToDeviceOnlyWithoutEnablingCloud() {
+        FakePrefs prefs = new FakePrefs();
+        prefs.data.put(SettingsMigration.KEY_VERSION, 2);
+        prefs.data.put("mode", "embedded");
+        prefs.data.put("embeddedModel", "4B");
+        prefs.data.put("embeddedVision", true);
+        prefs.data.put("provider", "deepseek");
+        prefs.data.put("shareContext", false);
+        prefs.data.put("deepseekImages", false);
+        prefs.data.put("observeVision", true);
+        prefs.data.put("diary", true);
+        prefs.data.put("mood_joy", .7f);
+        prefs.data.put("frequency", 60);
+
+        SettingsMigration.migrate(prefs);
+        SettingsMigration.migrate(prefs);
+
+        assertEquals("device", prefs.getString("mode", ""));
+        assertTrue(prefs.getBoolean(SettingsMigration.KEY_RETIRED_MODEL, false));
+        assertFalse(prefs.getBoolean("shareContext", true));
+        assertFalse(prefs.getBoolean("deepseekImages", true));
+        // Everything else is kept as it was, including the now unused model keys and the image consent.
+        assertEquals("4B", prefs.getString("embeddedModel", ""));
+        assertTrue(prefs.getBoolean("observeVision", false));
+        assertTrue(prefs.getBoolean("diary", false));
+        assertEquals(.7f, prefs.getFloat("mood_joy", 0), 0);
+        assertEquals(60, prefs.getInt("frequency", 0));
+        assertEquals(SettingsMigration.CURRENT_VERSION, prefs.getInt(SettingsMigration.KEY_VERSION, 0));
+    }
+
+    @Test public void otherModesAreNotFlaggedForModelCleanup() {
+        for (String mode : new String[]{"mock", "cloud", "local", "auto"}) {
+            FakePrefs prefs = new FakePrefs();
+            prefs.data.put("mode", mode);
+            SettingsMigration.migrate(prefs);
+            assertEquals(mode, prefs.getString("mode", ""));
+            assertFalse(prefs.contains(SettingsMigration.KEY_RETIRED_MODEL));
+        }
+    }
+
     @Test public void bedtimeLabelFormatsLateNightClearly() {
         assertEquals("夜 23:00", SettingsMigration.formatBedHour(23));
         assertEquals("深夜 0:00", SettingsMigration.formatBedHour(24));

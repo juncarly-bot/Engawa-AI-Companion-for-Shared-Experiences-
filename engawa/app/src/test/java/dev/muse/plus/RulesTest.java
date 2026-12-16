@@ -96,6 +96,8 @@ public class RulesTest {
         assertFalse(Rules.visualObservationAllowed(true, "動画", "cloud", true, true, false, true, 10));
         assertTrue(Rules.visualObservationAllowed(true, "ゲーム", "local", true, false, true, false, 10));
         assertFalse(Rules.visualObservationAllowed(true, "勉強", "local", true, false, true, false, 10));
+        assertFalse(Rules.visualObservationAllowed(true, "動画", "device", false, true, true, true, 10));
+        // A stale pre-0.6 value never enables visual capture.
         assertFalse(Rules.visualObservationAllowed(true, "動画", "embedded", false, true, true, true, 10));
         assertFalse(Rules.visualObservationAllowed(true, "動画", "cloud", false, true, false, true, 120));
     }

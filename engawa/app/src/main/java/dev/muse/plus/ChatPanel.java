@@ -97,7 +97,7 @@ final class ChatPanel {
     private String label() {
         return switch (store.text("mode", "mock")) {
             case "mock" -> "お試しモード";
-            case "embedded" -> "端末内 AI";
+            case "device" -> "端末内のみ";
             case "local" -> "ローカル AI";
             case "auto" -> store.flag("offline") ? "端末内のみ" : "自動切替";
             default -> store.flag("offline") ? "端末内のみ" : "クラウド AI";
@@ -195,10 +195,9 @@ final class ChatPanel {
         status.setText("画面を確認中…");
         String mode = store.text("mode", "mock");
         boolean vision = switch (mode) {
-            case "embedded" -> store.flag("embeddedVision");
             case "local" -> store.flag("localVision");
             case "cloud" -> store.flag("offline") ? store.flag("localVision")
-                    : Ai.cloudImage(store) || Ai.localVisionForDeepSeek(store);
+                    : Ai.cloudImage(store);
             case "auto" -> store.flag("localVision");
             default -> false;
         };
@@ -223,9 +222,7 @@ final class ChatPanel {
         String query = frame == null ? message : frame.app() + " " + message + " " + frame.text();
         String related = ContextData.memories(store, query);
         String diary = ContextData.diary(store, message);
-        String context = "embedded".equals(store.text("mode", "mock"))
-                ? Together.context(moment, previous, diary, related)
-                : moment + previous + "\n" + diary + related;
+        String context = moment + previous + "\n" + diary + related;
         boolean remember = save.isChecked();
         setInput("");
         addLine("あなた", message);
@@ -251,7 +248,7 @@ final class ChatPanel {
                         store.add("chat", message, "user", 2);
                         store.add("chat", frame == null ? answer : "画面を参照した回答（本文は保存しません）", "assistant", 2);
                     }
-                    if (remember && frame == null && store.flag("extract") && !store.text("mode", "mock").equals("mock")) {
+                    if (remember && frame == null && store.flag("extract") && !store.text("mode", "mock").equals("mock") && Ai.generative(store)) {
                         extract(message, answer, attempt);
                     }
                 }, error -> {

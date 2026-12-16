@@ -15,7 +15,9 @@ import java.util.Map;
  *   the formally adopted independent voice/bubble/body controls accessible under "custom".
  */
 final class SettingsMigration {
-    static final int CURRENT_VERSION = 2;
+    static final int CURRENT_VERSION = 3;
+    /** Set when a user of the retired on-device LLM was moved to the device-only mode; cleared once they decide about the files. */
+    static final String KEY_RETIRED_MODEL = "retiredLocalModel";
     static final String KEY_VERSION = "settingsSchemaVersion";
     static final String KEY_PRESET = "reactionPreset";
 
@@ -100,6 +102,14 @@ final class SettingsMigration {
             if (!prefs.contains("lifeFrequency")) edit.putInt("lifeFrequency", 50);
 
             edit.putInt(KEY_VERSION, CURRENT_VERSION);
+            changed = true;
+        }
+        // v3 (0.6): the on-device LLM is retired. Its users move to the device-only mode, which sends nothing;
+        // DeepSeek is never enabled here. Downloaded weights stay until the user confirms deletion.
+        // The obsolete keys (embeddedModel, embeddedVision, deepseekLocalVision, ...) are left untouched and unused.
+        // Checked independently of the version so that an install already at v3 can never keep the retired mode.
+        if ("embedded".equals(prefs.getString("mode", ""))) {
+            edit.putString("mode", "device").putBoolean(KEY_RETIRED_MODEL, true);
             changed = true;
         }
 

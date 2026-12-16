@@ -214,12 +214,9 @@ public class ExpressionTest {
         assertFalse(quick.present());
     }
 
-    @Test public void smallOnDeviceModelsKeepCalmSpeech() {
-        assertTrue(Prompts.livelySpeech("lively", "embedded", "4B"));
-        assertFalse(Prompts.livelySpeech("lively", "embedded", "2B"));
-        assertFalse(Prompts.livelySpeech("lively", "embedded", "0.8B"));
-        assertTrue(Prompts.livelySpeech("lively", "local", "0.8B"));
-        assertFalse(Prompts.livelySpeech("calm", "cloud", "4B"));
+    @Test public void talkStyleAloneSelectsTheSpeechPolicy() {
+        assertTrue(Prompts.livelySpeech("lively"));
+        assertFalse(Prompts.livelySpeech("calm"));
     }
 
     @Test public void deviceActionPhraseIsAppraisedWhenTheModelSceneOmitsIt() {

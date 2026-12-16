@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Real-model experience evaluation (tools/eval). Usage: ci/expression-eval.sh <4B|2B|0.8B|github> <configs>
-# Builds the inference server at the same pinned llama.cpp commit as the app, downloads the pinned
+# Research only: builds llama-server at the llama.cpp commit the app pinned before 0.6, downloads the pinned
 # Qwen3.5 GGUF and verifies its SHA-256, or uses GitHub Models with the job token as a cloud-class model.
 set -euo pipefail
 model="$1"; configs="$2"

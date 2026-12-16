@@ -108,6 +108,19 @@ final class CompanionPolicy {
         return new Gate(true, Action.NONE, salience, threshold, reasons);
     }
 
+    /**
+     * Without a usable model (device-only mode, or DeepSeek while offline) a consult becomes a local decision:
+     * a salient moment still gets an attentive expression, everything else stays quiet. Never WAIT, which would
+     * keep retrying a call that cannot happen.
+     */
+    static Gate deviceOnly(Gate proposal) {
+        if (!proposal.consult()) return proposal;
+        List<String> reasons = new ArrayList<>(proposal.reasons());
+        reasons.add("端末内のみ（AI を呼ばない）");
+        return new Gate(false, proposal.salience() >= 60 ? Action.EXPRESSION : Action.NONE,
+                proposal.salience(), proposal.threshold(), reasons);
+    }
+
     /** Same formula as the previous inline rule so that existing user settings keep their meaning. */
     /** Apply the final cost boundary before dispatch. Raw changes may orient the body. */
     static Gate dispatchGate(ContextEngine.Situation s, boolean budget, boolean cached, boolean past, int frequency){

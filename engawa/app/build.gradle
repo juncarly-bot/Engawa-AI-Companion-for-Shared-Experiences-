@@ -3,29 +3,15 @@ plugins { id 'com.android.application' version '8.8.2' }
 android {
     namespace 'dev.muse.plus'
     compileSdk 35
-    ndkVersion '28.2.13676358'
-    externalNativeBuild {
-        cmake {
-            path 'src/main/cpp/CMakeLists.txt'
-            version '3.22.1'
-        }
-    }
     defaultConfig {
         applicationId 'dev.muse.plus'
         minSdk 34
         targetSdk 35
-        versionCode 5
-        versionName '0.5.1-preview'
+        versionCode 6
+        versionName '0.6.0-dev'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Prebuilt recognition libraries only (sherpa-onnx, TFLite, ML Kit). The on-device LLM was retired in 0.6.
         ndk { abiFilters "arm64-v8a", "x86_64" }
-        externalNativeBuild {
-            cmake {
-                arguments '-DANDROID_STL=c++_shared'
-                if (System.getenv('MUSE_LLAMA_SOURCE')) {
-                    arguments "-DFETCHCONTENT_SOURCE_DIR_LLAMA=${System.getenv('MUSE_LLAMA_SOURCE')}"
-                }
-            }
-        }
     }
     buildFeatures {
         buildConfig true

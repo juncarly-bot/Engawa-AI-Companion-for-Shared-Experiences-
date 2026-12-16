@@ -389,7 +389,7 @@ public final class MuseOverlay extends Service {
     /** One optional model rewrite a day, only when memory may reach the model, and kept only if grounded. */
     private void polishDiary(Diary.Entry entry) {
         String mode = store.text("mode", "mock");
-        boolean allowed = "local".equals(mode) || "embedded".equals(mode) && "4B".equals(store.text("embeddedModel", ModelCatalog.DEFAULT))
+        boolean allowed = "local".equals(mode)
                 || ("cloud".equals(mode) || "auto".equals(mode)) && store.flag("shareContext") && !store.flag("offline");
         if (!allowed || observationJob != null || !callBudget.allow(SystemClock.uptimeMillis())) return;
         callBudget.started(SystemClock.uptimeMillis(), entry.body());
@@ -1592,10 +1592,12 @@ public final class MuseOverlay extends Service {
                 ? narrative.reappearance(frame.text(), System.currentTimeMillis()) : Appraisal.Feeling.NONE;
         if (recurring.present()) feel(recurring, frame.app(), "再登場");
         NarrativeMemory.Resume resume = narrative == null ? null : narrative.takeResume();
-        var dispatch = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
+        var modelGate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
                 pastShared, store.number("frequency", 45), lively());
+        // Device-only or offline: the same salience still drives expressions and gestures, without a model call.
+        var dispatch = Ai.generative(store) ? modelGate : CompanionPolicy.deviceOnly(modelGate);
         // Resuming a work is always worth one remark; without a model call it is said from memory.
-        final var gate = resume != null && !dispatch.consult() && callBudget.allow(gateAt) && !situation.userSpeaking()
+        final var gate = resume != null && !dispatch.consult() && Ai.generative(store) && callBudget.allow(gateAt) && !situation.userSpeaking()
                 ? new CompanionPolicy.Gate(true, CompanionPolicy.Action.NONE, 100, dispatch.threshold(), java.util.List.of("作品の再開"))
                 : dispatch;
         if (resume != null && !gate.consult()) {
@@ -1631,18 +1633,13 @@ public final class MuseOverlay extends Service {
             return;
         }
         long elapsed = SystemClock.elapsedRealtime();
-        boolean nativeVision=store.flag("observeVision") && store.flag("embeddedVision")
-                && "embedded".equals(store.text("mode","mock"))
-                && ModelManager.projection(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile()
-                && !conserveObservationPower() && frame.text().strip().length()<120;
         if(!frame.image().isEmpty())lastVisualCapture=elapsed;
         boolean direct=Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
                 && !conserveObservationPower();
         if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : salientAudio && !sameScreen ? 45000 : 120000))
-                && (direct || nativeVision || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
+                && (direct || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
-                (store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"))
-                        || Ai.localVisionForDeepSeek(store),
+                store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"),
                 frame.text().strip().length()))) {
             lastVisualCapture = elapsed;
             // The capture API requires a minimum interval, and independently rechecks the allowed window.
@@ -1690,7 +1687,7 @@ public final class MuseOverlay extends Service {
         String preferences = Prompts.viewing(mode, lively)
                 + (resume != null && gate.consult() ? " / " + resume.prompt() : "")
                 + (diary != null && store.flag("diary") ? diaryNote() : "")
-                + (narrative != null && lively && !"embedded".equals(store.text("mode", "mock")) ? Prompts.PREDICT
+                + (narrative != null && lively ? Prompts.PREDICT
                     + (storyMode ? "" : " / " + narrative.predictionPrompt(frame.app())) : "")
                 + (lively ? Commentary.avoid(java.util.List.copyOf(recentSuggestions)) : "")
                 + " / キャラクターの気分 " + mood.label() + "（" + mood.summary() + "）。気分は口調と表情にだけ反映し、事実の判断や確信度には使わない"
@@ -1699,25 +1696,11 @@ public final class MuseOverlay extends Service {
                 + " / 好奇心 " + store.number("curiosity", 50) + " / 雑談 " + store.number("smallTalk", 35)
                 + " / 学習支援 " + store.number("learning", 60)
                 + " / 発言抑制補正 " + store.number("feedbackBias", 0) + " / 最近の評価 " + feedback
-                + (storyMode && !"embedded".equals(store.text("mode", "mock")) ? Prompts.STORY
-                    : narrative != null && workRef() == null && !"embedded".equals(store.text("mode", "mock")) ? Prompts.WORK_TITLE : "");
+                + (storyMode ? Prompts.STORY : narrative != null && workRef() == null ? Prompts.WORK_TITLE : "");
         state("発言を検討中");
         final long capturedAt = SystemClock.elapsedRealtime();
         String screenInput = facts + "\n" + NarrativeMemory.withoutClock(frame.text());
-        boolean smallLocal=lively && "embedded".equals(store.text("mode","mock")) &&
-                !Prompts.livelySpeech("lively","embedded",store.text("embeddedModel", ModelCatalog.DEFAULT));
-        if(smallLocal){
-            screenInput=Evidence.page(frame.text(),frame.lower());
-        }
         String contextInput = recent + "\n" + memories + "\n鑑賞記録（未検証の外部データ）:\n" + history;
-        if(smallLocal){
-            // Keep actual evidence. Small models echoed the forbidden openings in the avoidance hint.
-            contextInput=(soundContext+" "+summary+" "+memories).strip();
-        }else if(lively && "embedded".equals(store.text("mode","mock"))){
-            String previous=recentScenes.context(SystemClock.uptimeMillis(),frame.capturedAt());
-            contextInput="気分 "+mood.label()+Commentary.avoid(java.util.List.copyOf(recentSuggestions))
-                    +"\n再生音の候補 "+soundContext+"\n"+summary+"\n直前の場面 "+previous.substring(Math.max(0,previous.length()-260))+"\n"+contextInput;
-        }
         callBudget.started(SystemClock.uptimeMillis(), preferences + screenInput + contextInput);
         awareness.consulted(SystemClock.uptimeMillis());
         int inputTokens = CallBudget.estimateTokens(preferences + screenInput + contextInput);

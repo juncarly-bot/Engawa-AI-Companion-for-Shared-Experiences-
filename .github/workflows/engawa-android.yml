@@ -1,12 +1,6 @@
 name: Engawa APK
 on:
   workflow_dispatch:
-    inputs:
-      qwen:
-        description: Full Android download and inference test profile
-        type: choice
-        options: ['none', '4B', '2B', '0.8B']
-        default: 'none'
   pull_request:
     paths: ['engawa/**', '.github/workflows/engawa-android.yml']
   push:
@@ -29,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install Android SDK 35 packages
-        run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1'
+        run: bash ci/setup-android.sh
       - run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - uses: actions/upload-artifact@v4
         if: always()
@@ -56,7 +50,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install Android 15 emulator packages
-        run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+        run: bash ci/setup-android.sh 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
       - name: Run device tests on Android 15
         run: bash ci/run-android-tests.sh
       - uses: actions/upload-artifact@v4
@@ -70,33 +64,4 @@ jobs:
         with:
           name: Engawa-Android-emulator-diagnostics
           path: ${{ runner.temp }}/muse-android/
-          if-no-files-found: ignore
-
-  qwen-integration:
-    if: (inputs.qwen && inputs.qwen != 'none') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[qwen-smoke]') || contains(github.event.head_commit.message, '[qwen-0.8-smoke]')))
-    runs-on: ubuntu-latest
-    timeout-minutes: 50
-    env:
-      MUSE_REAL_MODEL: ${{ contains(github.event.head_commit.message, '[qwen-0.8-smoke]') && '0.8B' || inputs.qwen || '4B' }}
-      MUSE_EMULATOR_MEMORY: 6144
-    defaults:
-      run:
-        working-directory: engawa
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Install Android SDK, NDK and emulator
-        run: bash ci/setup-android.sh 'ndk;28.2.13676358' 'cmake;3.22.1' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
-      - name: Verify pinned Qwen download and Android inference
-        run: bash ci/run-android-tests.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Engawa-Qwen-test-results
-          path: |
-            engawa/app/build/outputs/androidTest-results/
-            ${{ runner.temp }}/muse-android/
           if-no-files-found: ignore

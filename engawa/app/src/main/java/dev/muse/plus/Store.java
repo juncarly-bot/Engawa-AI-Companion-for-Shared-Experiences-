@@ -19,7 +19,7 @@ final class Store extends SQLiteOpenHelper {
     Context context() { return appContext; }
 
     boolean localAudioOnly() {
-        return flag("offline") || text("mode", "mock").equals("embedded");
+        return flag("offline") || text("mode", "mock").equals(Ai.DEVICE);
     }
     private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
     static final int VERSION = 3;

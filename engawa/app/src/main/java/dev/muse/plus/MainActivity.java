@@ -39,7 +39,7 @@ import java.util.Map;
 import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
-    private static final int EXPORT = 41, IMPORT = 42, MIC = 43, NOTIFY = 44, IMPORT_MODEL = 45, IMPORT_CHARACTER = 46;
+    private static final int EXPORT = 41, IMPORT = 42, MIC = 43, NOTIFY = 44, IMPORT_CHARACTER = 46;
     private static final String[] KINDS = {"long", "study", "episode", "project", "open", "summary"};
     private static final String[] KIND_LABELS = {"好み・目標", "学習", "エピソード", "プロジェクト", "未完了の話題", "要約"};
 
@@ -51,14 +51,7 @@ public final class MainActivity extends Activity {
     private boolean overlayVoice;
     private boolean foreground;
     private String page = "";
-    private final Handler modelUi = new Handler(Looper.getMainLooper());
-    private final Runnable refreshModelUi = this::updateModelUi;
-    private TextView modelStatus;
-    private android.widget.ProgressBar modelProgress;
-    private android.widget.CheckBox modelVision;
-    private android.widget.Spinner modelSelector;
-    private Button modelDownload;
-    private String modelChoice;
+    private final Handler ui = new Handler(Looper.getMainLooper());
     private Veranda veranda;
     private WebpMascot profileArt;
 
@@ -102,7 +95,8 @@ public final class MainActivity extends Activity {
     private void handle(Intent intent) {
         String action = intent == null ? null : intent.getAction();
         if ("settings".equals(action)) settings();
-        else if ("models".equals(action)) models();
+        // Notifications of pre-0.6 model downloads may still open this action.
+        else if ("models".equals(action)) settings();
         else if ("voice".equals(action) && MuseOverlay.consumeVoiceRequest(intent.getStringExtra("museVoiceRequest"))) {
             home();
             overlayVoice = true;
@@ -113,16 +107,15 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         foreground = true;
-        if(starting) modelUi.postDelayed(this::advanceStart, 400);
-        if(awaitingOverlay)modelUi.post(this::readyWhenBound);
+        if(starting) ui.postDelayed(this::advanceStart, 400);
+        if(awaitingOverlay)ui.post(this::readyWhenBound);
         if (veranda != null) veranda.running(true);
-        if ("models".equals(page)) updateModelUi();
+        offerRetiredModelCleanup();
     }
 
     @Override protected void onPause() {
         foreground = false;
         if (veranda != null) veranda.running(false);
-        modelUi.removeCallbacks(refreshModelUi);
         super.onPause();
     }
 
@@ -146,7 +139,6 @@ public final class MainActivity extends Activity {
         if (veranda != null) veranda.running(false);
         veranda = null;
         profileArt = null;
-        modelUi.removeCallbacks(refreshModelUi);
         if (chat != null) chat.stop();
         chat = null;
 
@@ -248,12 +240,10 @@ public final class MainActivity extends Activity {
         if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "対象を広げるには設定で再同意してください";
         String mode=store.text("mode","mock");
         if("mock".equals(mode))return "お試し中 · 実際の感想にはAIを選んでください";
-        if("embedded".equals(mode) && !ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile())
-            return "端末内AIモデルを取得してください";
+        if(Ai.DEVICE.equals(mode))return "端末内のみ · 表情と生活で一緒に過ごします";
         if("cloud".equals(mode)){
-            if(store.flag("offline"))return Ai.flash(store)&&ModelManager.weights(this,store.text("embeddedModel",ModelCatalog.DEFAULT)).isFile()
-                    ?"":"オフライン中です。端末内AIを選べます";
-            if(!store.flag("shareContext"))return "画面の感想には端末内AIか送信許可が必要です";
+            if(store.flag("offline"))return "オフライン中 · 表情と生活で一緒に過ごします";
+            if(!store.flag("shareContext"))return "画面の感想にはクラウドへの送信許可が必要です";
             if(store.text("encryptedKey","").isBlank() || !store.text("keyEndpoint","").equals(Keys.endpointBinding(store)))
                 return "この接続先のAPIキーを登録してください";
         }
@@ -262,7 +252,7 @@ public final class MainActivity extends Activity {
     private void readyWhenBound(){
         if(!awaitingOverlay || !foreground)return;
         if(MuseOverlay.active==null || ScreenAccess.active==null && store.flag("observe")){
-            if(++bindingRetries<15){modelUi.postDelayed(this::readyWhenBound,200);return;}
+            if(++bindingRetries<15){ui.postDelayed(this::readyWhenBound,200);return;}
         }
         awaitingOverlay=false;
         if(MuseOverlay.active==null){toast("常駐できません。重ねて表示する権限を確認してください");return;}
@@ -318,7 +308,7 @@ public final class MainActivity extends Activity {
         startForegroundService(new Intent(this,MuseOverlay.class));
         bindingRetries=0;
         awaitingOverlay=true;
-        modelUi.post(this::readyWhenBound);
+        ui.post(this::readyWhenBound);
     }
     // ==================== TAB 1: 縁側 (VERANDA) ====================
 
@@ -327,7 +317,6 @@ public final class MainActivity extends Activity {
         if (veranda != null) veranda.running(false);
         if (chat != null) chat.stop();
         profileArt = null;
-        modelUi.removeCallbacks(refreshModelUi);
 
         LinearLayout controls = Ui.column(this);
         controls.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -651,6 +640,7 @@ public final class MainActivity extends Activity {
 
     void settings() {
         section("設定", 3);
+        page = "settings";
 
         // ---- CARD 1: 一緒に過ごす ----
         LinearLayout togetherCard = Ui.card(this);
@@ -735,8 +725,8 @@ public final class MainActivity extends Activity {
         String mode = store.text("mode", "mock");
         if(Ai.flash(store) || "mock".equals(mode) && store.text("encryptedKey","").isEmpty())
             Ui.spaced(aiCard,Ui.pillButton(this,Ai.flash(store)?"DeepSeek Flash · 送信範囲と利用額":"DeepSeek Flash を設定",Ui.LAVENDER_SOFT,Ui.LAVENDER_TEXT,0,this::flashSettings),8);
-        String[] modeLabels = {"お試し（モック）", "端末内AI（内蔵Qwen）", "クラウドAI", "外部ローカル"};
-        String[] modeVals = {"mock", "embedded", "cloud", "local"};
+        String[] modeLabels = {"お試し（モック）", "端末内のみ（AI なし）", "クラウドAI", "外部ローカル"};
+        String[] modeVals = {"mock", Ai.DEVICE, "cloud", "local"};
         int modeIdx = Math.max(0, java.util.Arrays.asList(modeVals).indexOf(mode.equals("auto") ? "cloud" : mode));
         Ui.spaced(aiCard, Ui.subtleRowButton(this, "AIの接続先 · " + modeLabels[modeIdx], () -> new AlertDialog.Builder(this)
                 .setTitle("AIの接続先")
@@ -748,8 +738,8 @@ public final class MainActivity extends Activity {
                     settings();
                 }).setNegativeButton("取消", null).show()), 8);
 
-        if ("embedded".equals(mode)) {
-            Ui.spaced(aiCard, Ui.pillButton(this, "端末内AIモデルの取得・削除", Ui.LAVENDER_SOFT, Ui.LAVENDER_TEXT, 0, this::models), 8);
+        if (Ai.DEVICE.equals(mode)) {
+            Ui.spaced(aiCard, Ui.text(this, "AI へは何も送りません。生活・表情・記憶は端末内で続きます。会話には DeepSeek などを選んでください。", 12, Ui.MUTED), 6);
         } else if ("cloud".equals(mode) || "auto".equals(mode)) {
             String[] provLabels = {"OpenAI 互換", "Gemini", "DeepSeek"};
             String[] provVals = {"openai", "gemini", "deepseek"};
@@ -772,6 +762,9 @@ public final class MainActivity extends Activity {
             addFieldTo(aiCard, "ローカルモデル名", "localModel", "qwen3.5");
         }
         addToggleTo(aiCard, "完全オフラインで使う", "外部サーバーへ通信しません", "offline");
+        long leftover = RetiredModels.size(RetiredModels.directory(getNoBackupFilesDir()));
+        if (leftover > 0) Ui.spaced(aiCard, Ui.subtleRowButton(this, "使われなくなった端末内AIモデルを削除 · " + sizeText(leftover),
+                () -> confirmRetiredModelDeletion(leftover)), 8);
         Ui.spaced(root, aiCard, 14);
 
         // ---- CARD 4: プライバシーと記憶 ----
@@ -799,7 +792,7 @@ public final class MainActivity extends Activity {
 
         addToggleTo(privacyCard, "再生音の認識を観察に利用する", "録音ファイルは保存しません", "audioContext");
         addToggleTo(privacyCard, "会話で頼んだ操作を許可する", "画面のボタンは押す前に確認します", "tools");
-        if(store.flag("deepseekImages") || store.flag("embeddedVision") || store.flag("cloudVision") || store.flag("localVision") || store.flag("deepseekLocalVision"))
+        if(store.flag("deepseekImages") || store.flag("cloudVision") || store.flag("localVision"))
             addToggleTo(privacyCard,"画像理解を許可","外部画像送信は別の許可が必要です","observeVision");
         if(store.flag("audioContext")) Ui.spaced(privacyCard,Ui.subtleRowButton(this,"音の種類・日本語の認識を追加",()->{
             var box=Ui.column(this);
@@ -939,9 +932,8 @@ public final class MainActivity extends Activity {
         view.setOnCheckedChangeListener((item, checked) -> {
             if (key.equals("shareContext") && !checked) store.prefs.edit().putBoolean("deepseekImages", false).apply();
             if (key.equals("offline") || key.equals("shareContext") || key.equals("observeVision")
-                    || key.equals("localVision") || key.equals("cloudVision") || key.equals("deepseekLocalVision")) Ai.cancelAll();
+                    || key.equals("localVision") || key.equals("cloudVision")) Ai.cancelAll();
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
-            if (key.equals("offline") && checked) ModelManager.pause(false);
             store.prefs.edit().putBoolean(key, checked).apply();
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
@@ -956,8 +948,7 @@ public final class MainActivity extends Activity {
             if (key.equals("useWebp") && MuseOverlay.active != null) MuseOverlay.active.refreshCharacterSize();
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
-                    || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision")
-                    || key.equals("deepseekLocalVision")) refreshObservation();
+                    || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision")) refreshObservation();
             if ((key.equals("tools") || key.equals("observe") || key.equals("shareContext")) && !checked
                     || key.equals("offline") && checked) PhoneTools.stop();
         });
@@ -1496,10 +1487,6 @@ public final class MainActivity extends Activity {
                 }, "character-import").start();
                 return;
             }
-            if (request == IMPORT_MODEL) {
-                ModelManager.launch(this, ModelManager.IMPORTED, false, data.getData());
-                return;
-            }
             if (request == EXPORT) {
                 try (var target = getContentResolver().openOutputStream(data.getData(), "wt")) {
                     target.write(store.exportMemories().getBytes(StandardCharsets.UTF_8));
@@ -1521,112 +1508,53 @@ public final class MainActivity extends Activity {
         } catch (Exception error) { toast("JSON ファイルを読み書きできませんでした"); }
     }
 
-    private void models() {
-        page = "models";
-        base("端末内 AI（内蔵 Qwen）", true);
-        button("設定に戻る", this::settings);
-
-        LinearLayout card = Ui.card(this);
-        card.addView(Ui.text(this, "モデルの取得時だけ通信を使います。完了後は端末内だけで動作します。", 13, Ui.MUTED));
-        modelChoice = store.text("embeddedChoice", ModelCatalog.DEFAULT);
-        modelSelector = new android.widget.Spinner(this);
-        var names = new ArrayList<String>();
-        var ids = new ArrayList<String>();
-        for (var model : ModelCatalog.MODELS) { names.add(model.label()); ids.add(model.id()); }
-        if (ModelManager.weights(this, ModelManager.IMPORTED).isFile()) {
-            names.add("インポート済み GGUF");
-            ids.add(ModelManager.IMPORTED);
-        }
-        modelSelector.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, names));
-        modelSelector.setSelection(Math.max(0, ids.indexOf(modelChoice)));
-        Ui.spaced(card, modelSelector, 10);
-
-        modelVision = new android.widget.CheckBox(this);
-        modelVision.setText("画面画像も解析する（追加ダウンロード）");
-        modelVision.setTextColor(Ui.TEXT);
-        modelVision.setChecked(store.prefs.getBoolean("embeddedVisionChoice", true));
-        modelVision.setOnCheckedChangeListener((view, value) -> {
-            store.prefs.edit().putBoolean("embeddedVisionChoice", value).apply();
-            updateModelUi();
-        });
-        Ui.spaced(card, modelVision, 6);
-
-        modelStatus = Ui.text(this, "", 13, Ui.TEXT);
-        Ui.spaced(card, modelStatus, 8);
-        modelProgress = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        modelProgress.setMax(100);
-        Ui.spaced(card, modelProgress, 6);
-
-        modelDownload = Ui.pillButton(this, "ダウンロードして使用開始", Ui.ACCENT, 0xFFFFFDF9, 0, this::startModel);
-        Ui.spaced(card, modelDownload, 10);
-
-        modelSelector.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(android.widget.AdapterView<?> view, View item, int position, long row) {
-                modelChoice = ids.get(position);
-                store.prefs.edit().putString("embeddedChoice", modelChoice).apply();
-                updateModelUi();
-            }
-            @Override public void onNothingSelected(android.widget.AdapterView<?> view) {}
-        });
-
-        LinearLayout controls = Ui.row(this);
-        controls.addView(Ui.pillButton(this, "一時停止", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> ModelManager.pause(false)), new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1));
-        controls.addView(Ui.pillButton(this, "再開", Ui.SURFACE, Ui.WOOD, Ui.BORDER, this::startModel), new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1));
-        controls.addView(Ui.pillButton(this, "取消", Ui.SURFACE_TINT, Ui.MUTED, 0, () -> {
-            if (ModelManager.busy()) ModelManager.pause(true); else ModelManager.discardPartial(this, modelChoice);
-        }), new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1));
-        Ui.spaced(card, controls, 8);
-
-        Ui.spaced(card, Ui.subtleRowButton(this, "GGUF ファイルを読み込む", () -> {
-            if (ModelManager.busy()) { toast("モデルを準備中です"); return; }
-            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                    .setType("application/octet-stream"), IMPORT_MODEL);
-        }), 8);
-        Ui.spaced(card, Ui.pillButton(this, "選択したモデルを削除", Ui.SURFACE, Ui.DANGER, 0xFFE8B4BF, () -> {
-            if (ModelManager.busy()) { toast("モデルを準備中です"); return; }
-            String id = modelChoice;
-            new AlertDialog.Builder(this).setTitle("選択したモデルを端末から削除しますか？")
-                    .setNegativeButton("取消", null).setPositiveButton("削除", (dialog, button) -> ModelManager.delete(this, id)).show();
-        }), 8);
-        Ui.spaced(root, card, 12);
-        updateModelUi();
-    }
-
-    private void startModel() {
-        try { ModelManager.launch(this, modelChoice, modelVision.isChecked(), null); }
-        catch (IllegalStateException error) { toast("アプリを開いた状態でモデルの準備を開始してください"); }
-    }
-
-    private void updateModelUi() {
-        if (!"models".equals(page) || modelStatus == null || modelDownload == null) return;
-        modelUi.removeCallbacks(refreshModelUi);
-        boolean vision = modelVision.isChecked() && !ModelManager.IMPORTED.equals(modelChoice);
-        var status = ModelManager.status();
-        var engine = EmbeddedEngine.status();
-        long missing = ModelManager.remaining(this, modelChoice, vision);
-        var spec = ModelCatalog.find(modelChoice);
-        long space = getNoBackupFilesDir().getUsableSpace();
-        long total = spec == null ? ModelManager.weights(this, modelChoice).length()
-                : spec.weights().size() + (vision ? spec.projection().size() : 0);
-        boolean busy = ModelManager.busy();
-        String state = busy || status.state().equals("エラー") || status.state().equals("メモリ不足")
-                || status.state().equals("一時停止中") ? status.state()
-                : missing > 0 ? "未ダウンロード" : engine.state();
-        modelStatus.setText(state + "\n容量 " + sizeText(total) + " · 残り " + sizeText(missing)
-                + "\n空き容量 " + sizeText(space)
-                + (status.speed() > 0 && busy ? "\n" + sizeText(status.speed()) + "/秒" : "")
-                + (status.message().isEmpty() ? "" : "\n" + status.message()));
-        modelDownload.setEnabled(!busy);
-        modelSelector.setEnabled(!busy);
-        modelVision.setEnabled(!busy && !ModelManager.IMPORTED.equals(modelChoice));
-        modelDownload.setText(missing > 0 ? "ダウンロードして使用開始" : "このモデルを使用開始");
-        modelProgress.setVisibility(busy ? View.VISIBLE : View.GONE);
-        modelProgress.setIndeterminate(status.total() <= 0);
-        if (status.total() > 0) modelProgress.setProgress((int) (100 * status.bytes() / status.total()));
-        if (foreground) modelUi.postDelayed(refreshModelUi, 600);
-    }
-
     private String sizeText(long bytes) { return android.text.format.Formatter.formatShortFileSize(this, bytes); }
+
+    // ==================== Retired on-device LLM files ====================
+
+    private boolean retiredModelAsked;
+
+    /** Asks once per launch while pre-0.6 model files remain, unless the user chose to keep them. */
+    private void offerRetiredModelCleanup() {
+        if (retiredModelAsked || store.flag("retiredModelKept")) return;
+        retiredModelAsked = true;
+        new Thread(() -> {
+            long bytes = RetiredModels.size(RetiredModels.directory(getNoBackupFilesDir()));
+            runOnUiThread(() -> {
+                boolean switched = store.flag(SettingsMigration.KEY_RETIRED_MODEL);
+                if (bytes <= 0) {
+                    if (switched) store.prefs.edit().remove(SettingsMigration.KEY_RETIRED_MODEL).apply();
+                    return;
+                }
+                if (!foreground || isFinishing()) { retiredModelAsked = false; return; }
+                new AlertDialog.Builder(this).setTitle("端末内AIモデルを削除しますか？")
+                        .setMessage((switched ? "端末内AI（Qwen）は廃止され、AI へ何も送らない「端末内のみ」に切り替えました。"
+                                + "DeepSeek は自動では有効になりません。\n\n" : "端末内AI（Qwen）は廃止されました。\n\n")
+                                + "ダウンロード済みのモデル " + sizeText(bytes) + " は使われません。会話・記憶・人格・キャラクター素材・設定は削除しません。")
+                        .setPositiveButton("削除", (d, w) -> deleteRetiredModels())
+                        .setNegativeButton("残す", (d, w) -> store.prefs.edit().putBoolean("retiredModelKept", true)
+                                .remove(SettingsMigration.KEY_RETIRED_MODEL).apply())
+                        .setOnCancelListener(d -> retiredModelAsked = true).show();
+            });
+        }, "retired-model-size").start();
+    }
+
+    private void confirmRetiredModelDeletion(long bytes) {
+        new AlertDialog.Builder(this).setTitle("端末内AIモデルを削除しますか？")
+                .setMessage("使われなくなったモデル " + sizeText(bytes) + " を削除します。会話・記憶・人格・キャラクター素材・設定は削除しません。")
+                .setPositiveButton("削除", (d, w) -> deleteRetiredModels()).setNegativeButton("取消", null).show();
+    }
+
+    private void deleteRetiredModels() {
+        new Thread(() -> {
+            boolean done = RetiredModels.delete(RetiredModels.directory(getNoBackupFilesDir()));
+            runOnUiThread(() -> {
+                if (done) store.prefs.edit().remove(SettingsMigration.KEY_RETIRED_MODEL).remove("retiredModelKept").apply();
+                toast(done ? "端末内AIモデルを削除しました" : "一部のファイルを削除できませんでした");
+                if ("settings".equals(page)) settings();
+            });
+        }, "retired-model-delete").start();
+    }
 
     private void logs() {
         page = "logs";
