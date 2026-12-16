@@ -41,7 +41,7 @@ final class NarrativeLink {
         } else {
             m.observeApp(app, screen, wall, Map.of());
         }
-        return result(m, m.takeSettled());
+        return result(m, m.takeSettled(), true);
     }
 
     /**
@@ -55,7 +55,8 @@ final class NarrativeLink {
         List<Predictions.Result> settled = new ArrayList<>(m.takeSettled());
         var guess = Predictions.guess(raw);
         if (guess != null) m.predict(app, guess, game, evidence, "", wall);
-        return result(m, settled);
+        // The reply comes after the engine stepped on this frame: a new prediction becomes the next frame's question.
+        return result(m, settled, false);
     }
 
     /** A prediction recorded outside a frame (the legacy path or the evaluations) becomes the next tick's question. */
@@ -67,10 +68,10 @@ final class NarrativeLink {
         }
     }
 
-    private Frame result(NarrativeMemory m, List<Predictions.Result> settled) {
+    private Frame result(NarrativeMemory m, List<Predictions.Result> settled, boolean forTick) {
         noticePredictions(m);
-        String open = pendingOpen;
-        pendingOpen = "";
+        String open = forTick ? pendingOpen : "";
+        if (forTick) pendingOpen = "";
         String resolved = "";
         List<AutonomyTypes.Evidence> evidence = new ArrayList<>();
         for (var r : settled) {
