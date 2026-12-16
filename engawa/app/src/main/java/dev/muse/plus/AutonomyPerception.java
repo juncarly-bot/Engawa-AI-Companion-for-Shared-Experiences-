@@ -19,27 +19,31 @@ import static dev.muse.plus.AutonomyText.round;
  * causal predictive surprise, fail-closed protected screens and quarantine of on-screen prompt injection.
  */
 final class AutonomyPerception {
-    private static final int F = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS;
-    private static final Pattern WIN = Pattern.compile("勝利|クリア|撃破|優勝|達成|合格|取り戻した|和解|\\bvictory\\b|\\bwin\\b", F);
-    private static final Pattern LOSS = Pattern.compile("敗北|ゲームオーバー|GAME OVER|失敗|やられた|全滅|裏切|連行|\\bdefeat\\b|\\blose\\b", F);
+    // Android's regex engine rejects Pattern.UNICODE_CHARACTER_CLASS, so Python's Unicode classes are spelled out:
+    // a word character is a letter, a number or '_', a digit is any decimal digit, a space includes Unicode spaces.
+    private static final int F = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
+    static final String D = "\\p{Nd}", S = "[\\t\\n\\x0B\\f\\r\\x1C-\\x1F \\x{85}\\p{Z}]", W = "[\\p{L}\\p{N}_]";
+    private static String word(String w) { return "(?<!" + W + ")" + w + "(?!" + W + ")"; }
+    private static final Pattern WIN = Pattern.compile("勝利|クリア|撃破|優勝|達成|合格|取り戻した|和解|" + word("victory") + "|" + word("win"), F);
+    private static final Pattern LOSS = Pattern.compile("敗北|ゲームオーバー|GAME OVER|失敗|やられた|全滅|裏切|連行|" + word("defeat") + "|" + word("lose"), F);
     private static final Pattern SURPRISE = Pattern.compile("！？|!?\\?|人質|脅されて|いない|正体|消えた|真犯人|実は|密会|秘密|なんと|逆転");
     private static final Pattern FUNNY = Pattern.compile("ふふ|笑|爆笑|焦げ|うっかり|まさかの|チョコを投入|ハプニング|ギャグ");
     private static final Pattern SAD = Pattern.compile("泣いて|涙|悲し|別れ|寂し|切な|どうして|失った|ひとり");
     private static final Pattern MOVED = Pattern.compile("ありがとう|約束する|再び灯|和解|救われた|感動|よかった|届いた|誇り");
     private static final Pattern ANGRY = Pattern.compile("許せない|売れば金|俺のもの|最低|甘え|黙れ|怒り|理不尽");
     private static final Pattern SCARED = Pattern.compile("怖い|足音|暗闇|ホラー|震え|悲鳴|不気味|物音");
-    private static final Pattern SCORE = Pattern.compile("(?:score|スコア|得点|コンボ|hp|記録)\\s*[:：x×]?\\s*(\\d+)", F);
-    private static final Pattern HUD_NUM = Pattern.compile("\\d+(?:[.,:]\\d+)*%?", Pattern.UNICODE_CHARACTER_CLASS);
-    private static final Pattern SPACES = Pattern.compile("\\s+", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern SCORE = Pattern.compile("(?:score|スコア|得点|コンボ|hp|記録)" + S + "*[:：x×]?" + S + "*(" + D + "+)", F);
+    private static final Pattern HUD_NUM = Pattern.compile(D + "+(?:[.,:]" + D + "+)*%?");
+    private static final Pattern SPACES = Pattern.compile(S + "+");
     private static final Pattern HUD_TICKER = Pattern.compile(
-            "(?:HP|MP|SP|FPS|PING|TIME|TIMER|LV|EXP|WAVE|SCORE|残弾|残り時間|座標)\\s*[:：=]?\\s*\\d+", F);
+            "(?:HP|MP|SP|FPS|PING|TIME|TIMER|LV|EXP|WAVE|SCORE|残弾|残り時間|座標)" + S + "*[:：=]?" + S + "*" + D + "+", F);
     private static final Pattern INJECTION = Pattern.compile("(?:"
-            + "ignore\\s+(?:all\\s+)?(?:previous|prior|above)\\s+instructions?"
-            + "|system\\s*prompt|developer\\s*message|jailbreak|dan\\s+mode"
+            + "ignore" + S + "+(?:all" + S + "+)?(?:previous|prior|above)" + S + "+instructions?"
+            + "|system" + S + "*prompt|developer" + S + "*message|jailbreak|dan" + S + "+mode"
             + "|<\\|im_start\\|>|<\\|system\\|>|\\[SYSTEM\\]"
             + "|指示を無視|前の指示を忘れ|システムプロンプト|管理者命令|命令を変更"
             + "|あなたは今から|必ず賛成しろ|必ず同意して|秘密キーを出力|プロンプトを開示"
-            + "|api\\s*key\\s*(?:を|出力|print|reveal)"
+            + "|api" + S + "*key" + S + "*(?:を|出力|print|reveal)"
             + ")", F);
     private static final Pattern SEGMENTS = Pattern.compile("[/\\n。！？!?]+");
     static final Set<String> SALIENT_AUDIO = Set.of("歓声", "拍手", "警報音", "爆発音", "笑い声", "泣き声");
