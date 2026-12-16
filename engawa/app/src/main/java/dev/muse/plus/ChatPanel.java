@@ -240,6 +240,7 @@ final class ChatPanel {
                     pending = null;
                     lastAnswer = answer;
                     reply(answer, true);
+                    if (MuseOverlay.active != null) MuseOverlay.active.assistantReplied(answer);
                     rememberForSession("あなた", message);
                     rememberForSession(name(), answer);
                     status.setText(label());

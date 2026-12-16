@@ -236,6 +236,54 @@ public class ScreenObservationTest {
         }
     }
 
+    /** Device-only mode: the v3 engine reacts to a permitted screen on the device, calls no model and saves its state. */
+    @Test public void autonomousEngineReactsOnTheDeviceWithoutAModel() throws Exception {
+        Assume.assumeTrue("isolated CI only", "true".equals(InstrumentationRegistry.getArguments().getString("rebindFixtureService")));
+        var ins = InstrumentationRegistry.getInstrumentation();
+        connectScreenService(true);
+        var context = ins.getTargetContext();
+        var store = Store.get(context);
+        var prefs = store.prefs;
+        boolean granted = Settings.canDrawOverlays(context);
+        var before = prefs.getAll();
+        String[] keys = {"joinedV1", "ordinaryApps", "allow", "deny", "audioContext", "observe", "mode", "sharedMode", "legacyCompanion", "sampleViewing"};
+        var activity = ins.startActivitySync(new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        var service = new Intent(context, MuseOverlay.class);
+        int responses = Ai.visionResponses.get();
+        try {
+            if (!granted) shell("appops set " + context.getPackageName() + " SYSTEM_ALERT_WINDOW allow");
+            prefs.edit().putBoolean("joinedV1", true).putBoolean("ordinaryApps", true).putString("allow", "").putString("deny", "")
+                    .putBoolean("audioContext", false).putBoolean("observe", true).putString("mode", Ai.DEVICE)
+                    .putString("sharedMode", "ゲーム").putBoolean("legacyCompanion", false).putBoolean("sampleViewing", true).commit();
+            store.narrative().delete(AutonomyHost.KEY);
+            ins.runOnMainSync(() -> activity.startForegroundService(service));
+            await("start", () -> MuseOverlay.active != null);
+            var overlay = MuseOverlay.active;
+            assertNotNull("v3 engine is the standard path", overlay.autonomy());
+            context.startActivity(new Intent().setClassName("dev.muse.fixture", "dev.muse.fixture.Reader")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK).putExtra("text", "【模擬勝利】ボス撃破 勝利"));
+            await("v3 decision", () -> overlay.recentDecisions(20).stream().anyMatch(e -> DecisionTrace.render(e).contains("自律人格 v3")));
+            var traced = new AtomicReference<java.util.List<DecisionTrace.Entry>>();
+            ins.runOnMainSync(() -> traced.set(overlay.recentDecisions(20)));
+            var v3 = traced.get().stream().map(DecisionTrace::render).filter(r -> r.contains("自律人格 v3")).toList();
+            assertTrue(v3.toString(), v3.stream().allMatch(r -> r.contains("（端末内）")));
+            assertTrue("screen text must not reach the trace", v3.stream().noneMatch(r -> r.contains("模擬勝利") || r.contains("ボス撃破")));
+            assertEquals("no model response in device-only mode", responses, Ai.visionResponses.get());
+            ins.runOnMainSync(() -> context.stopService(service));
+            await("saved state", () -> store.narrative().read(AutonomyHost.KEY) != null);
+            var saved = new org.json.JSONObject(store.narrative().read(AutonomyHost.KEY));
+            assertEquals(AutonomyState.VERSION, saved.getInt("version"));
+            assertFalse("default retention keeps no screen text", saved.toString().contains("ボス撃破"));
+        } finally {
+            ins.runOnMainSync(() -> { context.stopService(service); activity.finish(); });
+            shell("am force-stop dev.muse.fixture");
+            if (!granted) shell("appops set " + context.getPackageName() + " SYSTEM_ALERT_WINDOW default");
+            var restore = prefs.edit();
+            for (String key : keys) put(restore, key, before.get(key));
+            restore.commit();
+        }
+    }
+
     private static void put(android.content.SharedPreferences.Editor edit, String key, Object value) {
         if (value instanceof Boolean flag) edit.putBoolean(key, flag);
         else if (value instanceof Integer number) edit.putInt(key, number);

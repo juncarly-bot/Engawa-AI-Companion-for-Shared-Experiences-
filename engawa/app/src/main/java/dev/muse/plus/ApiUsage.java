@@ -44,8 +44,8 @@ final class ApiUsage {
     static String purpose(String explicit, String task, boolean imageSent) {
         if (explicit != null && PURPOSES.contains(explicit)) return explicit;
         return switch (task == null ? "" : task) {
-            case "observe" -> imageSent ? SCREEN : SPONTANEOUS;
-            case "memory" -> MEMORY;
+            case "observe", "think" -> imageSent ? SCREEN : SPONTANEOUS;
+            case "memory", "reflect" -> MEMORY;
             default -> CHAT;
         };
     }

@@ -1,0 +1,223 @@
+package dev.muse.plus;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * Runs the v3 engine for the overlay: one worker thread, state restored from and saved to {@link Store}
+ * (narrative row {@value #KEY}), model calls through the existing {@link Ai} client with its consent, budget and usage
+ * log, and decisions handed back to the overlay on the main thread. Screen frames that arrive while a step is still
+ * running are dropped (the next frame carries the newer state); user turns are always queued.
+ *
+ * Consent mapping: a tick is processed on the device whenever the screen is permitted for observation. The cloud is
+ * reached only when {@link #cloudAllowed} holds: a generative mode, not offline, data sharing on, a DeepSeek key when
+ * DeepSeek is chosen. Images are attached only with the existing Flash Vision consent (deepseekImages and observeVision).
+ */
+final class AutonomyHost {
+    static final String KEY = "autonomy:v3";
+    private static final long SAVE_EVERY_MS = 60_000;
+
+    /** Implemented by the overlay; called on the main thread. */
+    interface Stage {
+        /** Whether a model call fits the overlay's hourly budget right now. */
+        boolean mayCall();
+        void callStarted();
+        void callFinished(boolean ok);
+        /** Shows the decision through the existing bubble, voice, mood and body. */
+        void perform(AutonomyTypes.Decision decision, AutonomyBridge.Observation observation);
+    }
+
+    private final Store store;
+    private final Stage stage;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "engawa-autonomy"));
+    private final AtomicBoolean busy = new AtomicBoolean();
+    private final AutonomyBridge.Sessions sessions = new AutonomyBridge.Sessions();
+    private AutonomyEngine engine;
+    private int seq;
+    private long lastSave;
+    private volatile boolean closed;
+    private volatile String image = "";
+    private volatile boolean userTurn;
+
+    AutonomyHost(Context context, Store store, Stage stage) {
+        this.store = store;
+        this.stage = stage;
+        AutonomyConfig config = config(context);
+        worker.execute(() -> {
+            String saved = null;
+            try { saved = store.narrative().read(KEY); } catch (RuntimeException unreadable) { /* start fresh */ }
+            engine = AutonomyState.load(config, model(), saved);
+        });
+    }
+
+    static AutonomyConfig config(Context context) {
+        try (InputStream in = context.getAssets().open("autonomy/v3_optimized_config.json")) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] b = new byte[4096];
+            for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
+            return AutonomyConfig.v3(out.toString(StandardCharsets.UTF_8.name()));
+        } catch (Exception missing) {
+            throw new IllegalStateException("v3 configuration asset is missing", missing);
+        }
+    }
+
+    /** Screen-derived memories are kept only with the work-memory consent, typed text only with chat history on. */
+    static AutonomyState.Retention retention(Store store) {
+        return new AutonomyState.Retention(store.flag("narrativeMemory"), store.flag("history"));
+    }
+
+    /** The v3 engine is the standard companion since 0.6; the developer switch keeps the 0.5 decision path reachable. */
+    static boolean enabled(Store store) { return !store.flag("legacyCompanion"); }
+
+    static boolean cloudAllowed(Store store) {
+        String mode = store.text("mode", "mock");
+        if (!Ai.generative(store) || "mock".equals(mode) || Ai.DEVICE.equals(mode) || store.flag("offline") || !store.flag("shareContext"))
+            return false;
+        if (Ai.flash(store))
+            return "deepseek\nhttps://api.deepseek.com".equals(store.text("keyEndpoint", "")) && !store.text("encryptedKey", "").isBlank();
+        return true;
+    }
+
+    /** A screen moment. Dropped when the previous one is still being processed. */
+    void observe(AutonomyBridge.Observation o, String frameImage) {
+        if (closed || !busy.compareAndSet(false, true)) return;
+        worker.execute(() -> {
+            try {
+                image = frameImage == null ? "" : frameImage;
+                step(o);
+            } finally { image = ""; busy.set(false); }
+        });
+    }
+
+    /** What the user typed. The reply itself comes from the existing conversation panel; the engine only learns. */
+    void userSaid(AutonomyBridge.Observation o) {
+        if (closed) return;
+        worker.execute(() -> {
+            userTurn = true;
+            try { step(o); } finally { userTurn = false; }
+        });
+    }
+
+    /** The conversation panel's reply, so that the arc, repetition checks and topic turns know it. */
+    void replied(String text) {
+        if (closed || text == null || text.isBlank()) return;
+        worker.execute(() -> {
+            if (engine == null) return;
+            engine.conversation.recordEmitted(Math.max(engine.lastT, System.currentTimeMillis() / 1000.0), AutonomyBridge.speakable(text), "chat", false);
+        });
+    }
+
+    /** Called when the user deletes a work: the engine forgets its memories of it too. */
+    void forgetWork(String title) {
+        if (closed) return;
+        worker.execute(() -> { if (engine != null && AutonomyState.forgetWork(engine, title) >= 0) save(); });
+    }
+
+    /** Forgets a deleted work in the running engine, or in the saved state when the overlay is not running. */
+    static void forget(Context context, Store store, String title) {
+        var overlay = MuseOverlay.active;
+        if (overlay != null && overlay.autonomy() != null) { overlay.autonomy().forgetWork(title); return; }
+        Context app = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                String saved = store.narrative().read(KEY);
+                if (saved == null) return;
+                var engine = AutonomyState.load(config(app), null, saved);
+                if (AutonomyState.forgetWork(engine, title) > 0) store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
+            } catch (RuntimeException ignored) { /* nothing saved to change */ }
+        }, "engawa-autonomy-forget").start();
+    }
+
+    /** Debug summary without screen text. */
+    void summary(java.util.function.Consumer<String> out) {
+        worker.execute(() -> {
+            if (engine == null) return;
+            var s = engine.emotion.state;
+            String text = String.format(java.util.Locale.ROOT,
+                    "自律人格 v3 · 会話 %s · 勢い %.2f · 気分 v%.2f a%.2f · 好奇心 %.2f · 疲れ %.2f · 意見 %d · 関心 %d · 保留話題 %d · 記憶 %d",
+                    engine.conversation.s.arc, engine.conversation.s.momentum, s.moodValence, s.moodArousal, s.curiosity, s.fatigue,
+                    engine.opinion.activeList().size(), engine.interest.interests.size(), engine.topicBuffer.activeCount(), engine.memory.nodes.size());
+            main.post(() -> out.accept(text));
+        });
+    }
+
+    void close() {
+        closed = true;
+        worker.execute(this::save);
+        worker.shutdown();
+    }
+
+    private void step(AutonomyBridge.Observation o) {
+        if (engine == null) return;
+        double now = Math.max(engine.lastT, o.wallMs() / 1000.0);
+        String session = sessions.at(o.app(), o.work(), o.wallMs());
+        AutonomyTypes.Decision decision;
+        try {
+            decision = engine.step(AutonomyBridge.tick(o, session, now, ++seq), List.of(), List.of()).decision();
+        } catch (RuntimeException broken) {
+            return;
+        }
+        main.post(() -> { if (!closed) stage.perform(decision, o); });
+        long wall = System.currentTimeMillis();
+        if (wall - lastSave >= SAVE_EVERY_MS) save();
+    }
+
+    private void save() {
+        if (engine == null) return;
+        try {
+            store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
+            lastSave = System.currentTimeMillis();
+        } catch (RuntimeException storage) { /* next save retries */ }
+    }
+
+    private AutonomyEngine.Model model() {
+        return new AutonomyEngine.Model() {
+            @Override public Reply think(JSONObject context, String model, boolean allowed) {
+                // User turns are answered by the conversation panel; a second model reply would double the cost.
+                if (!allowed || userTurn || !cloudAllowed(store)) return new Reply(null, false);
+                String picture = Ai.cloudImage(store) && store.flag("observeVision") ? image : "";
+                String raw = call(new Ai.Request("think", AutonomyBridge.canonical(context), "", "", picture,
+                        picture.isEmpty() ? ApiUsage.SPONTANEOUS : ApiUsage.SCREEN));
+                return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
+            }
+
+            @Override public Reply reflect(JSONArray nodes, JSONArray opinions, String model, boolean allowed) {
+                if (!allowed || !cloudAllowed(store)) return new Reply(null, false);
+                JSONObject payload = new JSONObject();
+                try { payload.put("recent_memories", nodes).put("active_opinions", opinions); }
+                catch (org.json.JSONException impossible) { return new Reply(null, false); }
+                String raw = call(new Ai.Request("reflect", AutonomyBridge.canonical(payload), "", "", "", ApiUsage.MEMORY));
+                return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
+            }
+        };
+    }
+
+    /** Blocks the worker (never the main thread) until the existing client answers; null when nothing was sent. */
+    private String call(Ai.Request request) {
+        var done = new CountDownLatch(1);
+        var answer = new AtomicReference<String>();
+        main.post(() -> {
+            if (closed || !stage.mayCall()) { done.countDown(); return; }
+            stage.callStarted();
+            var job = Ai.run(store, request, ignored -> {}, text -> { answer.set(text); stage.callFinished(true); done.countDown(); },
+                    error -> { stage.callFinished(false); done.countDown(); });
+            if (job == null) done.countDown();
+        });
+        try { done.await(60, TimeUnit.SECONDS); } catch (InterruptedException stop) { Thread.currentThread().interrupt(); }
+        return answer.get();
+    }
+}

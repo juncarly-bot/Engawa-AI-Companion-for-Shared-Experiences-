@@ -284,6 +284,14 @@ public final class MuseOverlay extends Service {
     private int lineVariant;
     LifeSupport wellbeing() { return wellbeing; }
     Diary.Book diaryBook() { return diary; }
+
+    // Autonomous persona engine v3 (Issue #5, 2026-12-16). Null only with the developer switch "legacyCompanion".
+    private AutonomyHost autonomy;
+    AutonomyHost autonomy() { return autonomy; }
+    /** The mock mode keeps the 0.5 path and its canned replies for demonstrations and the device tests. */
+    private boolean autonomous() { return autonomy != null && !"mock".equals(store.text("mode", "mock")); }
+    // Strong sound events heard since the last engine tick (categories only, no audio).
+    private final java.util.List<AutonomyTypes.AudioEvent> heard = new java.util.ArrayList<>();
     private PersonaLines lines() { return new PersonaLines(CharacterProfile.configured(store)); }
     private LifeSupport.Settings supportSettings() {
         return new LifeSupport.Settings(store.number("lifeSupport", 0), store.number("bedHour", 24));
@@ -408,6 +416,7 @@ public final class MuseOverlay extends Service {
     private long openQuestionAt = -1;
     void userText(String message) {
         openQuestionAt = -1;
+        if (autonomous()) autonomy.userSaid(observation(packageHint, "", "", 0, message, workRef()));
         if (wellbeing != null) { wellbeing.userSaid(message, System.currentTimeMillis()); saveWellbeing(); }
     }
 
@@ -553,6 +562,10 @@ public final class MuseOverlay extends Service {
         wellbeing = LifeSupport.fromJson(store.text("wellbeing", ""), java.time.ZoneId.systemDefault());
         usage = new UsageReader(this);
         diary = new Diary.Book(store.narrative());
+        if (AutonomyHost.enabled(store)) {
+            try { autonomy = new AutonomyHost(this, store, autonomyStage); }
+            catch (IllegalStateException missing) { autonomy = null; android.util.Log.w("Engawa", "v3 engine unavailable", missing); }
+        }
         armDailyTick(20000);
         store.prefs.registerOnSharedPreferenceChangeListener(dailySettings);
         wm = getSystemService(WindowManager.class);
@@ -1169,6 +1182,9 @@ public final class MuseOverlay extends Service {
             }
         }
         awareness.acoustic(at,trusted);
+        if(autonomous() && trusted!=null)synchronized(heard){
+            for(var hit:trusted)if(heard.size()<12)heard.add(new AutonomyTypes.AudioEvent(hit.category(),hit.score(),hit.duration()/1000.0));
+        }
         if(hits!=null && !hits.isEmpty()){
             var top=hits.get(0);
             switch(top.category()){
@@ -1461,6 +1477,7 @@ public final class MuseOverlay extends Service {
         cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
+        if(autonomous() && eligible())autonomy.observe(observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work),frame.image());
         if(atHome && store.number("lifeFrequency",45)>0){
             long now=SystemClock.elapsedRealtime();
             if(now-lastHomePlay>45000 && !conserveObservationPower() && life.action()==LifeEngine.Action.IDLE){
@@ -1475,10 +1492,13 @@ public final class MuseOverlay extends Service {
             boolean won="win".equals(round.event());
             if(wellbeing!=null)wellbeing.round(frame.app(),won,System.currentTimeMillis());
             if(narrative!=null){narrative.round(frame.app(),won,System.currentTimeMillis());reactToPredictions(frame.app(),true);scheduleNarrativeSave();}
+            // With v3 the engine chooses the reaction (victory, comeback, frustration) from the same frame.
+            if(autonomous())return;
             mood.event(round.event());
             gesture(round.event(),false,round.weight(),round.precedingLosses()>=2);
             return;
         }
+        if(autonomous())return;
         if(signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.OUTCOME)){
             gesture("interesting",true,1);
             return;
@@ -1546,6 +1566,91 @@ public final class MuseOverlay extends Service {
         main.postDelayed(dismissBubble, Math.min(1000L * store.number("bubbleSeconds", 20), 4000L + text.length() * 160L));
     }
 
+    /** What the device observed, for the v3 engine. Screen text only from permitted apps; no image is kept here. */
+    private AutonomyBridge.Observation observation(String app, String text, String lower, long hash, String userText,
+                                                   NarrativeMemory.WorkRef work) {
+        long now = SystemClock.uptimeMillis();
+        java.util.List<AutonomyTypes.AudioEvent> audio;
+        synchronized (heard) { audio = java.util.List.copyOf(heard); heard.clear(); }
+        String activity = viewingStatus();
+        String title = work != null ? work.title() : ViewingSession.clean(store.text("workTitle", ""));
+        java.util.List<String> names = narrative != null && narrative.current() != null && !text.isEmpty()
+                ? NarrativeMemory.mentioned(narrative.current(), text) : java.util.List.of();
+        boolean permitted = app.isEmpty() || store.permitted(app);
+        String subtitle = lower == null || lower.isBlank() || text.contains(lower.strip()) ? "" : lower.strip();
+        return new AutonomyBridge.Observation(System.currentTimeMillis(), LocalTime.now().getHour(), app, title, activity,
+                text == null ? "" : text, subtitle, hash, audio, userText, awareness.userSpeaking(now), awareness.mediaDialogue(now),
+                now < tenseUntil, permitted, AutonomyBridge.distinct(names, 4), "");
+    }
+
+    /** The conversation panel answered; the engine records it as a non-proactive turn. */
+    void assistantReplied(String text) { if (autonomy != null) autonomy.replied(text); }
+
+    private final AutonomyHost.Stage autonomyStage = new AutonomyHost.Stage() {
+        @Override public boolean mayCall() {
+            long now = SystemClock.uptimeMillis();
+            callBudget.limit(store.number("observeCallsPerHour", lively() ? 60 : 40));
+            return callBudget.allow(now) && observationJob == null && !answering && !PhoneTools.running() && !conserveObservationPower();
+        }
+        @Override public void callStarted() {
+            callBudget.started(SystemClock.uptimeMillis(), "");
+            awareness.consulted(SystemClock.uptimeMillis());
+            state("発言を検討中");
+        }
+        @Override public void callFinished(boolean ok) {
+            if (ok) callBudget.finished(SystemClock.uptimeMillis(), ""); else callBudget.failed(SystemClock.uptimeMillis(), "思考の呼び出し失敗");
+            if (active == MuseOverlay.this) state("観察待機中");
+        }
+        @Override public void perform(AutonomyTypes.Decision d, AutonomyBridge.Observation o) { performDecision(d, o); }
+    };
+
+    /**
+     * Shows a v3 decision with the existing presentation: bubble and voice, Mood (Miru) for the face, LifeEngine for tea
+     * and rest, and MascotTrack for the 53 clips. Choosing (the engine) and playing (MascotTrack) stay separate.
+     */
+    private void performDecision(AutonomyTypes.Decision d, AutonomyBridge.Observation o) {
+        decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", String.format(java.util.Locale.ROOT,
+                "注目%.2f 思考%.2f 会話%s 気分%.2f/%.2f", d.salience(), d.thinkStrength(), d.arc(), d.moodValence(), d.moodArousal()),
+                mood.label(), "自律人格 v3 " + d.reasonCode(), d.intent() + (d.text().isEmpty() ? "" : " / 発言案 " + d.text().length() + "文字"),
+                d.action() + " " + d.animation() + (d.delegated() ? "（AI に相談）" : "（端末内）"), String.join(", ", d.usedMemoryIds()),
+                0, 0, "", 1));
+        if (surface == null || expanded || badge == null) return;
+        boolean userTurn = !o.userText().isBlank();
+        String event = AutonomyBridge.moodEvent(d.emotion());
+        boolean speech = d.emitsText() && !userTurn;
+        // "静かに過ごす" keeps spontaneous remarks to the body; replies to the user are unaffected.
+        if (speech && store.flag("preferSilent")) speech = false;
+        if (speech && bubble.isEmpty()) {
+            String text = AutonomyBridge.speakable(d.text());
+            sayFromMemory(text, o.app(), switch (d.action()) {
+                case "QUESTION" -> "質問"; case "SHORT_REACTION" -> "相づち";
+                default -> "resurface".equals(d.intent()) || "association".equals(d.intent()) ? "思い出" : "感想";
+            });
+            long nowElapsed = SystemClock.elapsedRealtime();
+            if (d.voiceAllowed() && !"BUBBLE_ONLY".equals(d.action()) && store.flag("speakProactive") && voiceReady(nowElapsed)
+                    && !awareness.userSpeaking(SystemClock.uptimeMillis())) {
+                lastVoiced = nowElapsed;
+                autoVoice = voice.speak(text, store.localAudioOnly(), () -> autoVoice = false);
+            }
+        }
+        if (!event.isEmpty() && (speech || "BODY_GESTURE".equals(d.action()))) mood.event(event);
+        express(d.animation(), speech ? .8f : .65f);
+    }
+
+    /** Plays one of the 53 clip ids, or the life behaviour it names (tea, rest). */
+    private void express(String animation, float strength) {
+        if (animation == null || animation.isEmpty() || "idle_alive".equals(animation) || characterTouched || speaking && !"nod".equals(animation)) return;
+        long now = SystemClock.elapsedRealtime();
+        var ctx = LifeHost.context(store, mood, viewingStatus(), LocalTime.now().getHour());
+        if ("tea".equals(animation) || "tea_hot".equals(animation)) { if (life.join(LifeEngine.Action.TEA, now, ctx)) { saveLife(); return; } }
+        if ("rest".equals(animation)) { if (life.join(LifeEngine.Action.REST, now, ctx)) { saveLife(); return; } }
+        if ("read".equals(animation) && life.join(LifeEngine.Action.READ, now, ctx)) { saveLife(); return; }
+        life.interrupt(now);
+        if (nativePack() && mascot != null && mascot.track.perform(animation, now, strength)) { mascot.invalidateSelf(); return; }
+        String cue = AutonomyBridge.gestureCue(animation);
+        if (!cue.isEmpty()) gesture(cue, false, strength);
+    }
+
     String debugReport() {
         long now = SystemClock.uptimeMillis();
         return "現在の状況\n" + awareness.snapshot(now).debug() + "\n\n感情 " + mood.label() + " / 表情 "
@@ -1557,6 +1662,14 @@ public final class MuseOverlay extends Service {
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
     private void evaluate(ScreenAccess.Frame frame, int attempt) {
         rememberFrame(frame);
+        if (autonomous()) {
+            // The v3 engine decides on the device and calls the model only when it is worth it (AutonomyHost).
+            lastApp = frame.app();
+            lastHash = frame.hash();
+            scheduleReplay(viewingStatus(), 15000);
+            state("観察待機中");
+            return;
+        }
         int textHash = Rules.sceneTextHash(frame.text());
         boolean sameScreen = frame.app().equals(lastApp) && Long.bitCount(frame.hash() ^ lastHash) < 8 && textHash == lastTextHash;
         if (sameScreen && !salientAudio && !Rules.mayRevisitScreen(SystemClock.elapsedRealtime() - lastContentDecision)) {
@@ -1931,6 +2044,7 @@ public final class MuseOverlay extends Service {
         destroyed=true;
         if (active == this) active = null;
         cancelObservation();
+        if (autonomy != null) autonomy.close();
         main.removeCallbacksAndMessages(null);
         PhoneTools.stop();
         closeEditor();

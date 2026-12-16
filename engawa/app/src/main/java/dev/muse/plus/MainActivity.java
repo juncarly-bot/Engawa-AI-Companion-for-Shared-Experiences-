@@ -876,6 +876,7 @@ public final class MainActivity extends Activity {
         addToggleTo(expCard, "観察・操作をログに記録", null, "logs");
         addToggleTo(expCard, "画面からの記憶候補を表示", null, "screenCandidates");
         addToggleTo(expCard, "吹き出しを淡い紫にする", null, "lightBubble");
+        addToggleTo(expCard, "旧来の発話判断（0.5）を使う", "自律人格エンジン v3 を止めて以前の判断に戻します。常駐の再開後に反映", "legacyCompanion");
         Ui.spaced(root, expCard, 14);
     }
 
@@ -1395,6 +1396,7 @@ public final class MainActivity extends Activity {
                 .setPositiveButton("削除", (d, w) -> {
                     memory.deleteWork(g.key);
                     int removed = store.deleteWorkEntries(g.title, g.key).size();
+                    AutonomyHost.forget(this, store, g.title);
                     if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
                     toast("削除しました（共同体験 " + removed + " 件を含む）");
                     narrativeWorks();

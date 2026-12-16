@@ -69,6 +69,17 @@ final class MascotTrack {
         major=true;
         return true;
     }
+    /**
+     * Plays a clip chosen by the autonomous engine by its id (one of the 53 manifest clips). Expansion clips win over
+     * base sequences of the same name. A clip that must not be interrupted keeps playing. False when nothing was played.
+     */
+    boolean perform(String id,long now,float level){
+        if(extra!=null && now<until && !extra.interruptible())return false;
+        String key=expansion!=null && expansion.clips.containsKey("extra/"+id)?"extra/"+id:sequences.containsKey(id)?id:null;
+        if(key==null || !preview(key,now))return false;
+        strength=Math.max(.2f,Math.min(1f,level));
+        return true;
+    }
     void trigger(BodyMotion.Cue cue){trigger(cue,"",false);}
     void trigger(BodyMotion.Cue cue,String mode,boolean comeback){
         if(extra!=null && cue.start()<until && !extra.interruptible())return;
