@@ -157,6 +157,7 @@ public class AutonomyParityTest {
         List<String> problems = new ArrayList<>();
         var replay = new Replay(problems);
         var engine = new AutonomyEngine(config(), replay);
+        engine.memory.grounded = false; // research M10 as published (the Android deviation is tested in Phase8EvalTest)
         JSONArray ticks = run.getJSONArray("ticks");
         for (int i = 0; i < ticks.length(); i++) {
             JSONObject rec = ticks.getJSONObject(i);
@@ -245,6 +246,7 @@ public class AutonomyParityTest {
             if (restarts.contains(i)) {
                 String saved = AutonomyState.save(engine);
                 engine = new AutonomyEngine(config(), replay);
+                engine.memory.grounded = false;
                 if (!AutonomyState.restore(engine, saved)) problems.add(where + ": state could not be restored");
                 if (!saved.equals(AutonomyState.save(engine))) problems.add(where + ": restored state differs when saved again");
             }

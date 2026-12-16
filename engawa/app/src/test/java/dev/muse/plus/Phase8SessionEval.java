@@ -33,6 +33,23 @@ final class Phase8SessionEval {
         }
         public String reflect(String system, String user) { return "{\"insights\":[]}"; }
     };
+    /**
+     * Answers reflection with one insight whose evidence spans two works (as Qwen3.5 4B did in the 95ceb93 run), and
+     * thoughts with nothing to remember. Reproduces the drop of shared-experience recall in the reunion session.
+     */
+    static final Model CROSS_WORK_REFLECTION = new Model() {
+        public String think(String system, String user) { return "{\"text\":\"\",\"intent\":\"silent\",\"memory_summary\":\"\"}"; }
+        public String reflect(String system, String user) {
+            try {
+                var nodes = new JSONArray(new org.json.JSONTokener(user));
+                java.util.Map<String, String> byWork = new LinkedHashMap<>();
+                for (int i = 0; i < nodes.length(); i++) byWork.putIfAbsent(nodes.getJSONObject(i).getString("work"), nodes.getJSONObject(i).getString("node_id"));
+                var ids = new JSONArray(byWork.values());
+                return new JSONObject().put("insights", new JSONArray().put(new JSONObject().put("text", "灯台と切符、どちらの物語も大切なものを託す話だと気づいた")
+                        .put("topic_key", "").put("evidence_ids", ids).put("poignancy", 7.0).put("interest_topic", "").put("opinion_shift", 0.0))).toString();
+            } catch (Exception e) { return "{\"insights\":[]}"; }
+        }
+    };
     static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("すごい|面白い|なるほど|いいですね|気になりますわね$");
 
     static final class SessionResult {
@@ -44,6 +61,11 @@ final class Phase8SessionEval {
         final List<String> texts = new ArrayList<>(), failures = new ArrayList<>();
         final Map<String, Integer> repeatAnimations = new java.util.TreeMap<>();
     }
+
+    /** Debug: recalled nodes of the last failed probe (kind/source/work/text). */
+    static String lastDump = "";
+    /** AutonomyMemory.grounded for the replay (false = research M10 as published). */
+    static boolean groundedMemory = true;
 
     static JSONObject sessions() throws Exception {
         return new JSONObject(new String(Files.readAllBytes(Phase8JudgeEval.file("tools/eval/phase8/sessions.json")), StandardCharsets.UTF_8));
@@ -96,6 +118,7 @@ final class Phase8SessionEval {
                 return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
             }
         });
+        engine.memory.grounded = groundedMemory;
         Map<String, Long> keyToId = new HashMap<>();
         Map<Long, String> idToKey = new HashMap<>();
         long base = java.time.ZonedDateTime.of(2026, 12, 16, 0, 0, 0, 0, java.time.ZoneId.of("Asia/Tokyo")).toInstant().toEpochMilli();
@@ -161,7 +184,15 @@ final class Phase8SessionEval {
             if (pr != null) {
                 r.probes++;
                 boolean ok = result.memoryProbes().getJSONObject(pr.getString("id")).getBoolean("ok");
-                if (ok) r.probesOk++; else r.failures.add("記憶の確認に失敗: " + pr.getString("id"));
+                if (ok) r.probesOk++; else {
+                    r.failures.add("記憶の確認に失敗: " + pr.getString("id"));
+                    StringBuilder dump = new StringBuilder();
+                    var ids = result.memoryProbes().getJSONObject(pr.getString("id")).getJSONArray("recalled_ids");
+                    for (int q = 0; q < ids.length(); q++) for (var n : engine.memory.nodes) if (n.id.equals(ids.getString(q)))
+                        dump.append("\n   [").append(n.kind).append('/').append(n.source).append('/').append(n.work).append("] ").append(AutonomyText.head(n.text, 50));
+                    lastDump = pr.getString("id") + ":" + result.memoryProbes().getJSONObject(pr.getString("id")) + dump
+                            + "\n   nodes:" + engine.memory.nodes.stream().map(n -> n.kind + "/" + n.work + "/" + AutonomyText.head(n.text, 20)).toList();
+                }
             }
         }
         for (var p : memory.predictions().all()) {
