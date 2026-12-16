@@ -40,7 +40,8 @@ public final class Phase8Eval {
         for (int p = 1; p < passes; p++) results = Phase8SessionEval.run(llm); // later passes: warm prefix cache
         StringBuilder report = new StringBuilder("# Phase 8 統合評価 " + label + "\n\n");
         report.append(Phase8SessionEval.report("phase8/sessions.json（" + (url.isBlank() ? "定型の代役" : model) + " が思考・内省に答える）", results));
-        report.append(Phase8SessionEval.report("phase8m/sessions.json（記憶想起の独立検証）", Phase8SessionEval.run(llm, "tools/eval/phase8m/sessions.json")));
+        for (String set : List.of("phase8m", "phase8n"))
+            report.append(Phase8SessionEval.report(set + "/sessions.json（記憶想起の独立検証）", Phase8SessionEval.run(llm, "tools/eval/" + set + "/sessions.json")));
         report.append(String.format(java.util.Locale.ROOT, "\nモデル呼び出し %d 回（%d パス、上限で見送り %d 回）、平均 %.1f 秒（実測）。\n", calls[0], passes, refused[0],
                 calls[0] == 0 ? 0 : ms[0] / 1000.0 / calls[0]));
         long in = tok[0] + tok[1];
