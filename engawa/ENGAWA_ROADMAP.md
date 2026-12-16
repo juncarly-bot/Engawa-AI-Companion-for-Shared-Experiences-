@@ -1,6 +1,6 @@
 # Engawa 開発ロードマップ
 
-更新：2026-12-12
+更新：2026-12-16（Phase 8）
 
 ## 開発方針
 
@@ -15,11 +15,25 @@ Engawa は日常を共有する Android AI コンパニオンです。知性・�
 | 音声・音響・統合認知 | 開発ブランチで実装・試験済み、一部未検証 | [統合版の記録](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/blob/feature/integrated-cognition/muse-plus/PROGRESS.md) |
 | 名称の統一 | main に反映済み | [PR #1](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/pull/1) |
 | 完成キャラクター素材の統合 | 作業中、完成 APK の確認待ち | 512px WebP を標準とする方針 |
+| 端末内 LLM（Qwen / llama.cpp）の廃止 | 実装済み・JVM 試験済み（Phase 8 Stage 2） | [Phase 8 報告](PHASE8_REPORT.md) |
+| API 使用状況タブ（5タブ化） | 実装済み・JVM 試験済み（Phase 8 Stage 3） | [Phase 8 報告](PHASE8_REPORT.md) |
+| 自律人格エンジン v3（M1〜M10）の移植 | 未着手：研究成果 `daa7c0f` の受け渡し待ち | [Phase 8 報告](PHASE8_REPORT.md) |
 | 実機での日常利用 | 未検証 | Android 15 エミュレーター試験と区別する |
 
-統合版 `301c1c4` の [CI](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) では JVM 101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が開発記録に記載されています。LiteRT-LM は Linux 上での比較実験段階であり、Android 上の優位性は未確認です。現時点の標準推論は llama.cpp を維持します。
+統合版 `301c1c4` の [CI](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) では JVM 101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が開発記録に記載されています。2026-12-16 の採用方針（[Issue #5](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5)）により、標準構成は「端末内の軽量な自律人格エンジン v3 ＋ DeepSeek API」です。端末内の汎用 LLM は 0.6 で廃止し、Qwen・LiteRT-LM は研究用の比較にのみ残します。
 
 ## 次の優先事項
+
+Phase 8（`feature/phase8-autonomous-engine`）：
+
+- [x] Stage 0：現状調査・基準測定（研究成果の復元は受け渡し待ち）
+- [x] Stage 2：端末内 LLM の廃止、設定移行、モデルファイルの確認付き削除
+- [x] Stage 3：API 使用量の記録と API タブ、5タブ構成
+- [ ] Stage 1：研究成果 `daa7c0f` の復元・検証後に M1〜M10 を既存 Java へ移植し、Python 版との状態遷移比較試験を追加
+- [ ] Stage 4：通し試験（通信切断・API エラー・再起動、電池・メモリ・負荷）
+- [ ] Stage 5：継続利用できる署名での開発 APK（現行 0.5.1 は CI の一時鍵で署名されており上書き不可）
+
+以前からの項目：
 
 - [ ] P0：完成素材（512px WebP）と既存感情・身体動作・生活行動の接続。素材と制御コードを再利用し、重複実装を避ける。
 - [ ] P0：名称変更済み main と統合開発ブランチの差分を整理し、機能・設定・記憶・権限管理を維持して統合試験を行う。

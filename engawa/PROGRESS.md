@@ -400,3 +400,13 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 
 ## 0.5.1-preview
 実APIでAndroid 15の10分試験を3回完走。比較と残課題はEXPERIENCE.md末尾。配布対象1bf2881。実サービス・実機は未検証。
+
+## Phase 8 · 0.6.0-dev（feature/phase8-autonomous-engine）
+`feature/deepseek-vision` e202e14 起点。Issue #5 の 2026-12-16 採用方針。詳細は [PHASE8_REPORT.md](PHASE8_REPORT.md)。
+
+- [x] Stage 0：基準測定（e202e14、この作業環境のクリーンビルド）：JVM 225件成功、lint 0エラー31警告、デバッグ APK 130.6 MB。
+- [ ] Stage 0：研究成果 daa7c0f は GitHub に無く、Google Drive は作業環境から取得不可。下書きリリースでの受け渡し待ち。Stage 1（M1〜M10 の移植）は未着手。
+- [x] Stage 2（81d0f57）：端末内 LLM（llama.cpp/JNI、内蔵 Qwen、モデル取得・管理画面、GGUF 取り込み）を廃止。新モード「端末内のみ」。embedded 利用者は端末内のみへ移行し、クラウドは有効にしない。残ったモデルは確認後に削除。JVM 227件成功、lint 0エラー27警告、APK 107.2 MB。
+- [x] Stage 3（e86952a）：5タブ（縁側・思い出・人物・API・設定）と閲覧専用の API タブ。SQLite v4 に試行ごとの使用量（数値のみ）を1行ずつ記録し、重複を防止。未報告の使用量は不明扱い。JVM 238件成功、lint 0エラー27警告、APK 107.2 MB。
+- [ ] Android 15 エミュレーター（GitHub Actions）：PHASE8_REPORT.md §8 に記録。
+- 未検証：実機（表示・更新インストール・電池・発熱・メモリ）、実 DeepSeek API での使用量記録、端末内のみの体験試験。公開中の 0.5.1 とは署名が異なり上書き不可。
