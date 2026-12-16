@@ -18,37 +18,32 @@ Engawa aims to be more than a chatbot that answers questions. With the user's pe
 - **Memory:** Save shared experiences with user approval and recall them in later conversations.
 - **On-device processing:** Prioritize lightweight local recognition and decision-making, consulting authorized AI models when needed.
 
-## Development status
+## Development status (December 16, 2026)
 
-This overview is based on verified development records as of December 12, 2026.
+**The main branch contains the earlier foundation and documentation; v0.5.1-preview is the latest published APK; Phase 8 (draft PR #16) is the latest development build and is not merged.** The features below are not all present in main or the published APK.
 
-| Area | Foundation on main | Integrated development build |
-| --- | --- | --- |
-| Persistent overlay and conversation | Implemented | Retained and extended |
-| Screen recognition | ML Kit OCR and image differencing | Improved subtitle, score, and screen-change tracking |
-| Voice and audio | Voice input and text-to-speech | Added SenseVoice / sherpa-onnx and YAMNet |
-| Cognition and behavior | Observation decisions, quiet watching, and silent reactions | Event-driven context understanding, attention, and speech arbitration |
-| Daily life and memory | Everyday behaviors and SQLite memory | Emotion intensity, bodily animation, and memory v2 |
-| Character assets | Legacy PNG pack | Integration of finished 512px WebP assets is a next step |
-| Local inference | llama.cpp / Qwen | Continued use; LiteRT-LM is at the comparative experiment stage |
+| Area | Latest development status |
+| --- | --- |
+| Shared experiences | DeepSeek Flash Vision, screen/audio observation, proactive conversation, opt-in image sharing and confirmed user-requested actions (#15) |
+| Autonomous personality | Java port of v3 modules M1–M10, connecting attention, emotion, interests, opinions, conversation, memory/reflection and 53 animation choices (#16) |
+| Inference | Phase 8 removes embedded Qwen/llama.cpp in favor of a lightweight local personality engine and authorized DeepSeek API. Device-only mode has no generative LLM or offline image understanding; OCR remains |
+| Memory and daily life | Story memory, prediction checks, diary, lifestyle support and nonverbal reactions implemented in development branches |
+| UI | Five tabs: Veranda, Memories, Character, API and Settings; API usage and estimated cost tracking (#16) |
+| Character | Earlier preview uses 159 WebP assets and 53 actions. A new video-based animation direction and catalog of 11 clips are documented; source upload, conversion and runtime integration remain pending |
+| Validation | Phase 8 report records 37 Android 15 emulator tests passing, zero failures; latest CI passed. Physical-device and real game/video experience remain unverified |
 
-For integrated development commit `301c1c4`, the reported results were 101 passing JVM unit tests and 20 passing Android 15 emulator tests, with zero failures and one skipped test. These results do not guarantee real-device usability or accurate understanding of movies and games.
-
-- [Integrated development test results](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566)
-- [Integrated development branch](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/integrated-cognition)
-- [Detailed development records (main; Japanese)](engawa/PROGRESS.md)
+- [Phase 8 PR #16](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/16) · [Phase 8 report (Japanese)](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md) · [Latest CI (05fb596)](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49746495049)
+- [DeepSeek co-viewing PR #15](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/15) · [Research branch](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/autonomous-engine)
+- [Development and branch index (Japanese)](engawa/DEVELOPMENT_STATUS.md) · [Development history](engawa/PROGRESS.md)
 
 ## Try it or build it
 
-Engawa targets Android 14 and newer, with Android 15 as the primary test environment. Long-running operation, heat generation, and battery consumption on physical devices have not yet been verified.
+Android 14 and newer are targeted; Android 15 emulator is the primary test environment.
 
-1. Open [GitHub Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions), choose a successful run for the desired branch, and download the Engawa-debug artifact.
-2. Extract the ZIP file and install the APK. You can start in mock mode without an API key.
-3. Grant overlay, notification, and screen observation permissions individually as needed.
-
-The [verified integrated development APK (sign-in may be required)](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) was built before the finished character assets were integrated. Export your memories before switching to an APK signed with a different signing key.
-
-For detailed configuration and build instructions, see the [Android app README (Japanese)](engawa/README.md).
+- Published preview: [v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) uses the earlier character and inference architecture. Read its asset terms, signing and backup warnings. It is not a stable release.
+- Latest development build: [Phase 8 Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49746495049). Artifacts may require sign-in and access. Do not publicly distribute builds containing assets without confirming rights.
+- Persistent signing key registration is pending. APKs signed with different keys cannot be installed over each other. Back up memories/settings and do not uninstall if irreplaceable data remains. [Signing guide](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
+- The [Android README (Japanese)](engawa/README.md) describes the older main foundation; consult the [Phase 8 report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md) for the latest branch.
 
 ## Technical architecture
 
@@ -60,11 +55,11 @@ flowchart TD
     C --> P["Behavior selection"]
     P --> E["Expressions / Animation / Daily actions"]
     P --> S["Conversation / Quiet observation"]
-    C -. When needed .-> L["Local AI / Authorized cloud AI"]
+    C -. When needed .-> L["DeepSeek API / Consent and budget"]
     L --> C
 ```
 
-This diagram illustrates the intended integrated architecture. See the development records for the actual implementation and validation scope of each feature. Sources and usage of open-source software (OSS) are documented separately.
+This diagram describes the Phase 8 development direction, not the older main architecture. See the development records for the actual implementation and validation scope of each feature. Sources and usage of open-source software (OSS) are documented separately.
 
 ## Documentation
 
@@ -72,6 +67,8 @@ Most detailed technical documents are currently in Japanese.
 
 | Document | Description |
 | --- | --- |
+| [Current development and branch index](engawa/DEVELOPMENT_STATUS.md) | Status, PRs, releases and branch organization |
+| [Video animation handoff](engawa/VIDEO_ANIMATION_HANDOFF.md) | Next asset conversion and playback integration |
 | [Android README](engawa/README.md) | Setup, AI integration, building, and limitations |
 | [Roadmap](engawa/ENGAWA_ROADMAP.md) | Development stages, upcoming priorities, and branch management |
 | [Development records](engawa/PROGRESS.md) | Implementation and validation history |

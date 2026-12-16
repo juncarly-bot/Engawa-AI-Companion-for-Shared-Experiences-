@@ -19,37 +19,32 @@ Engawa は質問に答えるだけのチャットボットではなく、ユー�
 - **記憶**：ユーザーの承認を経て共有した出来事を保存し、後の会話に活かす。
 - **端末内処理**：軽量な認識・判断を優先し、必要に応じて許可された AI モデルへ問い合わせる。
 
-## 開発状況
+## 開発状況（2026-12-16）
 
-2026-12-12 時点の確認済み開発記録に基づく概要です。
+**main は旧基盤・案内文書、公開試験版は v0.5.1-preview、最新開発版は Phase 8（PR #16、下書き・未マージ）です。** 以下の新機能は main や公開 APK にすべて含まれるわけではありません。
 
-| 領域 | main の基盤 | 統合開発版 |
-| --- | --- | --- |
-| 常駐表示・会話 | 実装済み | 維持・拡張 |
-| 画面認識 | ML Kit OCR・画像差分 | 字幕・得点・画面変化の追跡を改善 |
-| 音声・音響 | 音声入力・読み上げ | SenseVoice / sherpa-onnx・YAMNet を追加 |
-| 認知・行動 | 観察判定・静観・無言反応 | イベント駆動の状況理解・注意・発話調停 |
-| 生活・記憶 | 生活行動・SQLite 記憶 | 感情強度・身体動作・記憶 v2 |
-| キャラクター | 旧形式 PNG パック | 512px WebP 完成素材の統合が次の課題 |
-| ローカル推論 | llama.cpp / Qwen | 継続使用。LiteRT-LM は比較実験段階 |
+| 領域 | 最新の開発状況 |
+| --- | --- |
+| 共同鑑賞・会話 | DeepSeek Flash Vision、画面・音響の観察、自発発話、同意付き画像送信、明示操作の確認（#15） |
+| 自律人格 | v3 の M1〜M10 を Java に移植。注意、感情、関心、意見、会話、記憶・内省、53 動作選択を接続（#16） |
+| 推論 | Phase 8 では端末内 Qwen / llama.cpp を廃止。軽量な端末内人格エンジン＋許可された DeepSeek API。端末内のみでは生成 LLM・画像理解を使わず OCR 等で動作 |
+| 記憶・生活 | 作品記憶、予想と答え合わせ、日記、生活支援、身体反応を開発系列で実装 |
+| UI | 縁側・思い出・人物・API・設定の5タブ。API使用量・推定費用を記録（#16） |
+| キャラクター | 旧 WebP 159点・53動作の試験版あり。生成動画11本の活用方針を採用、原本登録・変換・再生統合は未完了 |
+| 検証 | Phase 8 の Android 15 エミュレーター試験37成功・0失敗（報告書）。最新CIも成功。実機・実動画・実ゲームの品質は未確認 |
 
-統合開発版の実装コミット `301c1c4` では、JVM 単体テスト101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が報告されています。これは実機での使用感や映画・ゲームの理解精度を保証するものではありません。
-
-- [統合開発版の検証結果](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566)
-- [統合開発ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/integrated-cognition)
-- [詳細な開発記録（main）](engawa/PROGRESS.md)
+- [Phase 8 PR #16](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/16) · [詳細報告](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md) · [最新CI（05fb596）](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49746495049)
+- [DeepSeek共同鑑賞 PR #15](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/15) · [研究ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/autonomous-engine)
+- [開発状況・PR・ブランチ索引](engawa/DEVELOPMENT_STATUS.md) · [開発履歴](engawa/PROGRESS.md)
 
 ## 試す・開発する
 
-対象は Android 14 以降です。主要検証対象は Android 15。実機の長時間動作、発熱、電池消費は未検証です。
+対象は Android 14 以降、主要検証環境は Android 15 エミュレーターです。
 
-1. [GitHub Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions) から目的のブランチの成功した実行を選び、Engawa-debug アーティファクトを取得します。
-2. ZIP を展開し、APK をインストールします。最初は API キー不要のモックモードで確認できます。
-3. 必要に応じて常駐表示、通知、画面観察の権限を個別に許可します。
-
-[確認済み統合開発版の APK（ログインが必要な場合があります）](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) は完成キャラクター素材の統合前のビルドです。署名が異なる版を更新する場合は記憶を事前に書き出してください。
-
-詳しい設定・ビルド方法は [Android アプリの README](engawa/README.md) を参照してください。
+- 公開試験版：[v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview)（旧デザイン、旧推論構成）。リリースの素材条件・署名・バックアップ注意を必ず確認してください。安定版ではありません。
+- 最新開発版：[Phase 8 の Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49746495049)。開発用 Artifact はログイン・権限が必要な場合があります。素材を含むビルドの公開配布は権利確認を優先してください。
+- Phase 8 の継続署名鍵は登録待ちです。署名が異なる APK は上書きできません。記憶・設定を先に保全し、失ってはいけないデータがある場合はアンインストールしないでください。[署名手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
+- [Android README](engawa/README.md) は main の旧基盤向けです。Phase 8 の仕様は [報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md) を優先してください。
 
 ## 技術構成
 
@@ -61,16 +56,18 @@ flowchart TD
     C --> P["行動選択"]
     P --> E["表情・身体動作・生活行動"]
     P --> S["会話・静観"]
-    C -. 必要時 .-> L["ローカル AI / 許可済みクラウド AI"]
+    C -. 必要時 .-> L["DeepSeek API（同意・予算付き）"]
     L --> C
 ```
 
-図は目標とする統合構成です。各機能の実装・検証範囲は開発記録を参照してください。利用した OSS の出典と採用範囲は個別に記録します。
+図は Phase 8 の開発方針を示します（main は旧構成）。各機能の実装・検証範囲は開発記録を参照してください。利用した OSS の出典と採用範囲は個別に記録します。
 
 ## ドキュメント
 
 | 資料 | 内容 |
 | --- | --- |
+| [現在の開発状況・ブランチ索引](engawa/DEVELOPMENT_STATUS.md) | 最新状況・PR・リリース・整理方針 |
+| [動画アニメーション引き継ぎ](engawa/VIDEO_ANIMATION_HANDOFF.md) | 次の素材変換・再生統合 |
 | [Android README](engawa/README.md) | 導入・AI 接続・ビルド・制約 |
 | [ロードマップ](engawa/ENGAWA_ROADMAP.md) | 開発段階・次の優先事項・ブランチ運用 |
 | [開発記録](engawa/PROGRESS.md) | 実装と検証の履歴 |

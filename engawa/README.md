@@ -1,5 +1,7 @@
 # Engawa — Android 導入・開発ガイド
 
+> **適用範囲（2026-12-16）**：本書は main の旧 Android 基盤向けです。公開 v0.5.1-preview と最新開発版 Phase 8 は別系列です。Phase 8 では端末内 LLM を廃止し、5タブ・自律人格エンジン・API 使用状況を実装しています。最新の導入・署名・制約は [開発状況索引](DEVELOPMENT_STATUS.md) と [Phase 8 報告](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md) を参照してください。以下の旧 Qwen 導入手順は Phase 8 に適用しません。
+
 Android 14 以降で動く個人向け AI コンパニオンの開発版です。Engawa は独立した Android プロジェクトで、旧プロジェクトのバックエンドには依存しません。想定端末は Motorola edge 40（Android 15、arm64）です。
 
 > このガイドは main ブランチの実装を対象とします。統合開発版の新機能と試験結果は [ルート README](../README.md) と [開発ロードマップ](ENGAWA_ROADMAP.md) を参照してください。ブランチによって設定や素材形式が異なります。

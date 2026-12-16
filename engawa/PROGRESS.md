@@ -1,5 +1,16 @@
 # 開発進捗
 
+## 最新スナップショット（2026-12-16）
+
+- 公開 v0.5.1-preview（#15）：Android 15 の独立試験アプリで DeepSeek 実APIを各10分×3回。発言表示6→10→9回、表示遅延中央値10.25→7.30→4.30秒。実動画・実ゲーム・実機は未確認。[PR #15](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/15)
+- Phase 8（#16、下書き・未マージ）：自律人格 v3 の Java 移植、端末内LLM廃止、API専用タブ・使用量SQLite v4、端末内のみモード。報告書でエミュレーター37成功・0失敗。[報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md)
+- 最新コミット 05fb596 の APK CI は成功（単体試験、lint、ビルド、Android 15、更新試験）。表現評価ワークフローはスキップ。継続署名鍵は未登録、署名済みリリースは未発行。[CI](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49746495049)
+- 研究成果は c312ee4 に内容復元済み。元の Git bundle 未受領のため daa7c0f の履歴復元ではない。
+- 生成動画11本によるアニメーション強化は採用方針・カタログのみ。[引き継ぎ](VIDEO_ANIMATION_HANDOFF.md)
+- 現在のブランチ・次の優先作業は [開発状況索引](DEVELOPMENT_STATUS.md) を参照。以下は旧開発段階の履歴であり、現在の仕様ではありません。
+
+## 過去の開発履歴
+
 - 専用ブランチ `project-muse-plus` に独立した Android プロジェクトを作成。
 - JDK 21 を確認。Android SDK 35 と Gradle 8.10.2 を準備中。実機は接続されておらず、Cloud に /dev/kvm はない。
 - Java 17 と Android 標準 UI を採用。常駐パネルと設定画面に同じ会話コンポーネントを使用する。
