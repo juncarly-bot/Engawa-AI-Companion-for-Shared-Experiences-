@@ -467,7 +467,12 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 - 修正：未決の予想の結果を断定する発言は表示せず、判断トレースに残す（`NarrativeLink.claimsUnsettled`、`MuseOverlay.performDecision`）。結果は画面の文から端末が決める方針を守る。
 - 試験：JVM 275件すべて成功。
 
+### 工程5：実 DeepSeek の3回目・回帰試験・APK（完了）
+- DeepSeek（CI 49780952352）：54回、キャッシュヒット率0.63、$0.0224。想起 2/2・2/2・3/3、食い違い0。DeepSeek の累計は $0.067 / $1（上限側の値）。
+- CI 49780952386（22e8370）：JVM 275件・Android 15 40件で失敗0、0.5.1 からの更新は成功、APK `Engawa-0.6.0-dev-22e8370-debug`（SHA-256 17a45716…）。詳細は PHASE8_REPORT.md §12。
+
 ### 次の作業手順（引き継ぎ用）
-1. 実 DeepSeek の2回目（phase8・phase8m・phase8n）：`[deepseek-phase8]` を含むコミットを push する。予算の累計は約 $0.02 / $1。
-2. CI（Engawa APK）で単体テスト・Android 15・APK を確認し、PHASE8_REPORT.md に §12 を追記する。
-3. 残課題：前の字幕の主語、噂の言い回し、ゲームで変化が無い時の「休憩」の頻度（71段中23段）、実機評価。
+1. PR #18（feature/phase8-memory → feature/phase8-integration）を確認する。main へはマージしない。
+2. 実機評価の結果を受ける（チェックリストは PHASE8_REPORT.md §10）。
+3. 残課題：前の字幕の主語、噂の言い回し、変化の無いゲーム画面での「休憩」の頻度、発言の書き出しの繰り返し。
+4. DeepSeek で再評価する場合：`[deepseek-phase8]` を含むコミットを push する（1回 約 $0.02、上限 $0.40/回）。
