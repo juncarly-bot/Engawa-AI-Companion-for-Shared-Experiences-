@@ -1650,6 +1650,11 @@ public final class MuseOverlay extends Service {
         boolean speech = d.emitsText() && !userTurn;
         // "静かに過ごす" keeps spontaneous remarks to the body; replies to the user are unaffected.
         if (speech && store.flag("preferSilent")) speech = false;
+        if (speech && NarrativeLink.claimsUnsettled(narrative, d.text())) {
+            speech = false;
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "答え合わせ前の断定",
+                    "発言を表示しない", "未決の予想の結果を AI が断定した", "", 0, 0, "", 1));
+        }
         if (speech && bubble.isEmpty()) {
             String text = AutonomyBridge.speakable(d.text());
             sayFromMemory(text, o.app(), switch (d.action()) {

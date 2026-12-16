@@ -93,6 +93,26 @@ final class NarrativeLink {
         return new Frame(List.copyOf(settled), pos, open, resolved, List.copyOf(evidence), List.of());
     }
 
+    static final java.util.regex.Pattern SAYS_RESULT = java.util.regex.Pattern.compile(
+            "当たっ|当たり|的中|予想どおり|予想通り|思った通り|思ったとおり|裏付け|外れ|はずれ|読み違");
+
+    /**
+     * A remark that announces the result of a prediction the device has not settled ("…という予想が当たりましたわね"
+     * while it is still open; DeepSeek flash, phase8 subject session). Such a remark is not shown: results come from
+     * the screen through PredictionJudge, never from the model's wording.
+     */
+    static boolean claimsUnsettled(NarrativeMemory m, String text) {
+        if (m == null || text == null || !SAYS_RESULT.matcher(text).find()) return false;
+        Predictions.Prediction best = null;
+        int score = 1;
+        for (var p : m.predictions().all()) {
+            if (p.disabled) continue;
+            int r = Rules.relevance(p.expect, text);
+            if (r > score || r == score && best != null && p.status != Predictions.Status.OPEN) { score = r; best = p; }
+        }
+        return best != null && best.status == Predictions.Status.OPEN;
+    }
+
     /** The prediction block appended to a think request: instructions and the open predictions at the viewing position. */
     static String prompt(NarrativeMemory m, String app) {
         if (m == null) return "";

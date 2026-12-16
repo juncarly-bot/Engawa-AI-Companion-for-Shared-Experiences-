@@ -461,6 +461,12 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 - 実行方法：コミットメッセージに `[deepseek-phase8]` を入れて `feature/phase8-**` に push するか、ワークフロー `Engawa DeepSeek phase8` を手動で実行する。キーは Secrets の `DEEPSEEK_API_KEY`。結果は Artifact `Engawa-deepseek-phase8` の `phase8-deepseek-flash.md`。
 - 測る項目：自発的発言の全文と自然さの代替指標、AI 呼び出し回数、API が報告したキャッシュヒット率と費用、記憶の確認、答え合わせ直後の発言が端末の判定と食い違うか（`Phase8SessionEval.SAYS_HIT/SAYS_MISS`）。
 
+### 工程4：答え合わせと AI の発言の矛盾（完了）
+- 実 DeepSeek の2回目（CI 49779518233、8f13bd0）：55回、入力69,688トークン（キャッシュヒット率0.56）、費用 $0.0244。再会の想起は phase8 2/2・phase8m 3/3・phase8n 3/3。予想に触れた発言3件は、判定済みの結果と一致していた。
+- 見つかった矛盾：端末がまだ決めていない予想（前の字幕に主語がある「そして、トウマを裏切った」）について、DeepSeek が「という予想が当たりましたわね」と断定した。
+- 修正：未決の予想の結果を断定する発言は表示せず、判断トレースに残す（`NarrativeLink.claimsUnsettled`、`MuseOverlay.performDecision`）。結果は画面の文から端末が決める方針を守る。
+- 試験：JVM 275件すべて成功。
+
 ### 次の作業手順（引き継ぎ用）
 1. 実 DeepSeek の2回目（phase8・phase8m・phase8n）：`[deepseek-phase8]` を含むコミットを push する。予算の累計は約 $0.02 / $1。
 2. CI（Engawa APK）で単体テスト・Android 15・APK を確認し、PHASE8_REPORT.md に §12 を追記する。

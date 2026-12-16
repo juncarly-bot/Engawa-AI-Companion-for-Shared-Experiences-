@@ -59,7 +59,7 @@ final class Phase8SessionEval {
         String id, label;
         int steps, speech, body, quietSteps, quietSpeech, repeatSteps, repeatSpeech, repeatBody, repeatCalls, thinkCalls, reflectCalls;
         long promptChars, maxStepNanos, totalStepNanos;
-        int probes, probesOk, stateBytes, proposed, checkMentions, contradictions;
+        int probes, probesOk, stateBytes, proposed, checkMentions, contradictions, blockedClaims;
         final Map<String, String> predictions = new LinkedHashMap<>(), gold = new LinkedHashMap<>();
         final List<String> texts = new ArrayList<>(), failures = new ArrayList<>();
         final Map<String, Integer> repeatAnimations = new java.util.TreeMap<>();
@@ -185,6 +185,7 @@ final class Phase8SessionEval {
             r.maxStepNanos = Math.max(r.maxStepNanos, took);
             var d = result.decision();
             boolean speaks = d.emitsText() && s.optString("user").isBlank();
+            if (speaks && NarrativeLink.claimsUnsettled(memory, d.text())) { speaks = false; r.blockedClaims++; r.failures.add("未決の予想の結果を断定（表示しない）: " + d.text()); }
             boolean body = "BODY_GESTURE".equals(d.action()) || !d.animation().isEmpty() && !"idle_alive".equals(d.animation());
             r.steps++;
             if (speaks) {
@@ -258,8 +259,8 @@ final class Phase8SessionEval {
         b.append(String.format(Locale.ROOT, "\nAI 呼び出し %d 回、入力 %,d 文字、推定費用 $%.4f（推定：1 トークン≒1.3 文字、キャッシュヒット 6 割、出力 120 トークン/回、DeepSeek flash ピーク単価）。\n",
                 calls, chars, estimatedUsd(chars, calls)));
         b.append("\n").append(naturalness(rs)).append("\n");
-        b.append(String.format(Locale.ROOT, "答え合わせ直後に予想に触れた発言 %d、そのうち端末の判定と食い違う発言 %d。\n",
-                rs.stream().mapToInt(x -> x.checkMentions).sum(), rs.stream().mapToInt(x -> x.contradictions).sum()));
+        b.append(String.format(Locale.ROOT, "答え合わせ直後に予想に触れた発言 %d、そのうち端末の判定と食い違う発言 %d。未決の予想の結果を断定して表示しなかった発言 %d。\n",
+                rs.stream().mapToInt(x -> x.checkMentions).sum(), rs.stream().mapToInt(x -> x.contradictions).sum(), rs.stream().mapToInt(x -> x.blockedClaims).sum()));
         for (var r : rs) if (!r.repeatAnimations.isEmpty()) b.append("- ").append(r.id).append(" 繰り返し画面での身体（理由:動作=回数）: ").append(r.repeatAnimations).append('\n');
         for (var r : rs) for (String f : r.failures) b.append("- ").append(r.id).append(": ").append(f).append('\n');
         return b.toString();
