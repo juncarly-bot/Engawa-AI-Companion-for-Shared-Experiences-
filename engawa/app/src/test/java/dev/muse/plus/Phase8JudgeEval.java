@@ -63,7 +63,7 @@ final class Phase8JudgeEval {
     }
 
     static Outcome replayCase(JSONObject c) throws Exception {
-        var m = new NarrativeMemory(new NarrativeScenarioTest.MapStore());
+        var m = new NarrativeMemory(new Phase8LongRun.MemStore());
         var link = new NarrativeLink();
         String work = c.optString("work"), mode = c.optString("mode", "動画");
         boolean game = work.isEmpty();

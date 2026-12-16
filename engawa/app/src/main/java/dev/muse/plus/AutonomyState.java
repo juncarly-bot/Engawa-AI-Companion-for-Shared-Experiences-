@@ -195,7 +195,8 @@ final class AutonomyState {
             if (root.optInt("version") != VERSION) return false;
             apply(e, root);
             return true;
-        } catch (JSONException | RuntimeException broken) {
+        } catch (Exception broken) {
+            // JSONException is checked on Android and unchecked in the standalone org.json used by tools/eval.
             return false;
         }
     }

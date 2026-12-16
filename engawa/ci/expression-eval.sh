@@ -13,7 +13,8 @@ expected=$(curl -fsSL https://repo1.maven.org/maven2/org/json/json/20240303/json
 echo "$expected  $json" | sha1sum -c
 classes="$work/classes"; mkdir -p "$classes"
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/platforms/android-35/android.jar"
-javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java -d "$classes" tools/eval/ExpressionEval.java tools/eval/PredictionEval.java
+javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java:app/src/test/java:app/src/sharedTest/java -d "$classes" \
+  tools/eval/ExpressionEval.java tools/eval/PredictionEval.java tools/eval/Phase8Eval.java
 
 if [[ "$model" == github ]]; then
   export LLM_URL=https://models.github.ai/inference LLM_MODEL="${GITHUB_MODEL:-openai/gpt-4.1-mini}" LLM_KEY="$GITHUB_TOKEN"
@@ -40,6 +41,12 @@ else
   trap 'kill $pid 2>/dev/null || true' EXIT
   for _ in $(seq 150); do curl -fs http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
   export LLM_URL=http://127.0.0.1:8080/v1 LLM_MODEL="qwen3.5-$model" THINK_OFF=1 LABEL="qwen3.5-$model-$configs"
+fi
+if [[ "$configs" == phase8 ]]; then
+  # Phase 8 sessions with the model answering the v3 think/reflect calls (tools/eval/phase8), plus the answer-check sets.
+  OUT="$out" java -cp "$classes:$json:$sdk" dev.muse.plus.Phase8Eval > "$out/stdout-phase8-${LABEL//\//-}.txt"
+  { echo "### $LABEL phase8"; sed -n '1,40p' "$out"/phase8-*.md; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  exit 0
 fi
 if [[ "$configs" == predictions ]]; then
   # Labelled answer checks (tools/eval/predictions): device, device+model and model alone.

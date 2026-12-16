@@ -39,7 +39,7 @@ final class Phase8SessionEval {
         String id, label;
         int steps, speech, body, quietSteps, quietSpeech, repeatSteps, repeatSpeech, repeatBody, repeatCalls, thinkCalls, reflectCalls;
         long promptChars, maxStepNanos, totalStepNanos;
-        int probes, probesOk, stateBytes;
+        int probes, probesOk, stateBytes, proposed;
         final Map<String, String> predictions = new LinkedHashMap<>(), gold = new LinkedHashMap<>();
         final List<String> texts = new ArrayList<>(), failures = new ArrayList<>();
         final Map<String, Integer> repeatAnimations = new java.util.TreeMap<>();
@@ -142,7 +142,10 @@ final class Phase8SessionEval {
             if (pr != null) probes.add(new AutonomyEngine.MemoryProbe(pr.getString("id"), pr.getString("query"), strings(pr.getJSONArray("expected")),
                     strings(pr.getJSONArray("forbidden")), ref == null ? "" : ref.title(), pr.optInt("min", 1)));
             var result = engine.step(AutonomyBridge.tick(o, sessions.at(app, o.work(), wall), wall / 1000.0, ++seq), probes, List.of());
-            for (String raw : pendingRaw) link.modelReply(memory, app, screen, raw, work.isEmpty(), screen, wall);
+            for (String raw : pendingRaw) {
+                if (Predictions.guess(raw) != null) r.proposed++;
+                link.modelReply(memory, app, screen, raw, work.isEmpty(), screen, wall);
+            }
             pendingRaw.clear();
             long took = System.nanoTime() - started;
             r.totalStepNanos += took;
@@ -162,6 +165,8 @@ final class Phase8SessionEval {
             }
         }
         for (var p : memory.predictions().all()) {
+            if (!idToKey.containsKey(p.id)) r.predictions.put("model#" + p.id + "「" + p.expect + "」", switch (p.status) { case HIT -> "hit"; case MISS -> "miss";
+                case PARTIAL -> "partial"; case REVISED -> "revised"; case UNDECIDABLE -> "undecidable"; default -> "open"; });
             String key = idToKey.get(p.id);
             if (key != null) r.predictions.put(key, switch (p.status) { case HIT -> "hit"; case MISS -> "miss"; case PARTIAL -> "partial";
                 case REVISED -> "revised"; default -> "open"; });

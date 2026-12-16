@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   eval:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval') || contains(github.event.head_commit.message, '[prediction-eval')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[expression-eval') || contains(github.event.head_commit.message, '[prediction-eval') || contains(github.event.head_commit.message, '[phase8-eval')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -34,6 +34,7 @@ jobs:
           - {model: '0.8B', configs: 'lively-memory'}
           - {model: '4B', configs: 'predictions'}
           - {model: '2B', configs: 'predictions'}
+          - {model: '4B', configs: 'phase8'}
     defaults:
       run:
         working-directory: engawa
@@ -49,7 +50,9 @@ jobs:
           # "[prediction-eval]" / "[prediction-eval:4B]" runs only the answer-check entries; "[expression-eval…]" the others.
           kind=expression; [[ "$MESSAGE" == *'[prediction-eval'* ]] && kind=prediction
           [[ "$MESSAGE" == *'[prediction-eval'* && "$MESSAGE" == *'[expression-eval'* ]] && kind=both
+          [[ "$MESSAGE" == *'[phase8-eval'* ]] && kind=phase8
           entry=expression; [[ '${{ matrix.configs }}' == predictions ]] && entry=prediction
+          [[ '${{ matrix.configs }}' == phase8 ]] && entry=phase8
           only=$(printf '%s' "$MESSAGE" | sed -n "s/.*\[${entry}-eval:\([^]]*\)\].*/\1/p" | head -1)
           if [[ "${{ github.event_name }}" == workflow_dispatch || "$kind" == both || "$kind" == "$entry" ]] \
              && [[ -z "$only" || "$only" == '${{ matrix.model }}' ]]; then echo run=1 >> "$GITHUB_OUTPUT"; fi
