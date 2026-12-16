@@ -22,9 +22,10 @@ import java.util.Set;
  */
 final class NarrativeLink {
     /** What one frame adds to the engine's tick, and the predictions settled by it (for feelings and remarks). */
+    /** people: the names read on this screen (RuleStory), so M10 keeps the moment as a shared experience. */
     record Frame(List<Predictions.Result> settled, int storyPos, String openQuestion, String resolvedQuestion,
-                 List<AutonomyTypes.Evidence> evidence) {
-        static final Frame NONE = new Frame(List.of(), -1, "", "", List.of());
+                 List<AutonomyTypes.Evidence> evidence, List<String> people) {
+        static final Frame NONE = new Frame(List.of(), -1, "", "", List.of(), List.of());
     }
 
     private final Set<Long> announced = new HashSet<>();
@@ -41,7 +42,10 @@ final class NarrativeLink {
         } else {
             m.observeApp(app, screen, wall, Map.of());
         }
-        return result(m, m.takeSettled(), true);
+        Frame f = result(m, m.takeSettled(), true);
+        // Research ticks name who is on screen; the device read nobody unless the story already knew them, so plain
+        // narration ("時計職人のヨシは…") fell below M10's admission and the shared moment was never remembered.
+        return new Frame(f.settled(), f.storyPos(), f.openQuestion(), f.resolvedQuestion(), f.evidence(), RuleStory.extract(screen).people());
     }
 
     /**
@@ -86,7 +90,7 @@ final class NarrativeLink {
         }
         var g = m.current();
         int pos = g == null || g.cap() < 0 ? -1 : (int) Math.min(Integer.MAX_VALUE, g.cap() / 1000L);
-        return new Frame(List.copyOf(settled), pos, open, resolved, List.copyOf(evidence));
+        return new Frame(List.copyOf(settled), pos, open, resolved, List.copyOf(evidence), List.of());
     }
 
     /** The prediction block appended to a think request: instructions and the open predictions at the viewing position. */

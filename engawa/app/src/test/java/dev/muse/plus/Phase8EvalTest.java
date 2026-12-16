@@ -70,4 +70,13 @@ public class Phase8EvalTest {
         var grounded = Phase8SessionEval.run(reunion, Phase8SessionEval.config(), Phase8SessionEval.CROSS_WORK_REFLECTION);
         assertEquals(2, grounded.probesOk);
     }
+
+    /** Independent memory set written after the fix (phase8m): reported for the device alone and with cross-work insights. */
+    @Test public void independentRecallSet() throws Exception {
+        assertEquals("ceff7378ba5b1a4e7a58be2c3903c78f44b3c879fdb33afd07039e684da88f27", sha256("tools/eval/phase8m/sessions.json"));
+        for (var m : new Phase8SessionEval.Model[]{Phase8SessionEval.OFFLINE, Phase8SessionEval.CROSS_WORK_REFLECTION}) {
+            var rs = Phase8SessionEval.run(m, "tools/eval/phase8m/sessions.json");
+            System.out.println(Phase8SessionEval.report("phase8m/sessions.json（" + (m == null ? "端末のみ" : "他作品にまたがる気づき") + "）", rs) + "\n" + Phase8SessionEval.lastDump);
+        }
+    }
 }

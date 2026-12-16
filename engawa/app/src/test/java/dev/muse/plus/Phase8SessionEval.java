@@ -70,8 +70,10 @@ final class Phase8SessionEval {
     /** AutonomyMemory.grounded for the replay (false = research M10 as published). */
     static boolean groundedMemory = true;
 
-    static JSONObject sessions() throws Exception {
-        return new JSONObject(new String(Files.readAllBytes(Phase8JudgeEval.file("tools/eval/phase8/sessions.json")), StandardCharsets.UTF_8));
+    static JSONObject sessions() throws Exception { return sessions("tools/eval/phase8/sessions.json"); }
+
+    static JSONObject sessions(String relative) throws Exception {
+        return new JSONObject(new String(Files.readAllBytes(Phase8JudgeEval.file(relative)), StandardCharsets.UTF_8));
     }
 
     static AutonomyConfig config() throws Exception {
@@ -79,8 +81,10 @@ final class Phase8SessionEval {
                 StandardCharsets.UTF_8));
     }
 
-    static List<SessionResult> run(Model model) throws Exception {
-        JSONArray all = sessions().getJSONArray("sessions");
+    static List<SessionResult> run(Model model) throws Exception { return run(model, "tools/eval/phase8/sessions.json"); }
+
+    static List<SessionResult> run(Model model, String relative) throws Exception {
+        JSONArray all = sessions(relative).getJSONArray("sessions");
         AutonomyConfig cfg = config();
         List<SessionResult> out = new ArrayList<>();
         for (int i = 0; i < all.length(); i++) out.add(run(all.getJSONObject(i), cfg, model));
