@@ -1,0 +1,3620 @@
+{
+ "about": "Phase 8 の新しい未使用評価データ（統合した共同鑑賞）。2026-12-16 に規則を変える前に作成・固定。オリジナルの題材。",
+ "sessions": [
+  {
+   "id": "long",
+   "label": "長時間の共同鑑賞（3話・72分）",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイは帳簿をめくった 00:00 / 24:00"
+    },
+    {
+     "t": 20,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 00:20 / 24:00"
+    },
+    {
+     "t": 40,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 00:40 / 24:00"
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 01:00 / 24:00"
+    },
+    {
+     "t": 80,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台の明かりが回り始めた 01:20 / 24:00"
+    },
+    {
+     "t": 100,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 01:40 / 24:00"
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 02:00 / 24:00"
+    },
+    {
+     "t": 140,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 02:20 / 24:00"
+    },
+    {
+     "t": 160,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 02:40 / 24:00"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 03:00 / 24:00"
+    },
+    {
+     "t": 200,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイがアキラに封筒を渡した。中身は札束 03:20 / 24:00"
+    },
+    {
+     "t": 220,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 03:40 / 24:00"
+    },
+    {
+     "t": 240,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは封筒を見つめて黙り込んだ 04:00 / 24:00",
+     "predict": {
+      "key": "L1",
+      "about": "アキラ",
+      "expect": "アキラがミナを裏切る",
+      "basis": "カイがアキラに札束を渡した",
+      "confidence": 60
+     }
+    },
+    {
+     "t": 260,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 04:20 / 24:00"
+    },
+    {
+     "t": 280,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 04:40 / 24:00"
+    },
+    {
+     "t": 300,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 05:00 / 24:00"
+    },
+    {
+     "t": 320,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台の明かりが回り始めた 05:20 / 24:00"
+    },
+    {
+     "t": 340,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 05:40 / 24:00"
+    },
+    {
+     "t": 360,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 06:00 / 24:00"
+    },
+    {
+     "t": 380,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 06:20 / 24:00"
+    },
+    {
+     "t": 400,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 06:40 / 24:00"
+    },
+    {
+     "t": 420,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 07:00 / 24:00"
+    },
+    {
+     "t": 440,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは灯台の階段を上る 07:20 / 24:00"
+    },
+    {
+     "t": 460,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 07:40 / 24:00"
+    },
+    {
+     "t": 480,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイは帳簿をめくった 08:00 / 24:00"
+    },
+    {
+     "t": 500,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 08:20 / 24:00"
+    },
+    {
+     "t": 520,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 08:40 / 24:00"
+    },
+    {
+     "t": 540,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 09:00 / 24:00"
+    },
+    {
+     "t": 560,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台の明かりが回り始めた 09:20 / 24:00"
+    },
+    {
+     "t": 580,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 09:40 / 24:00"
+    },
+    {
+     "t": 600,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 10:00 / 24:00"
+    },
+    {
+     "t": 620,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 10:20 / 24:00"
+    },
+    {
+     "t": 640,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 10:40 / 24:00"
+    },
+    {
+     "t": 660,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 11:00 / 24:00"
+    },
+    {
+     "t": 680,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは灯台の階段を上る 11:20 / 24:00"
+    },
+    {
+     "t": 700,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 11:40 / 24:00"
+    },
+    {
+     "t": 720,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイは帳簿をめくった 12:00 / 24:00"
+    },
+    {
+     "t": 740,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 12:20 / 24:00"
+    },
+    {
+     "t": 760,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 12:40 / 24:00"
+    },
+    {
+     "t": 780,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 13:00 / 24:00"
+    },
+    {
+     "t": 800,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナが灯台の地下で古い航海日誌を見つけた 13:20 / 24:00"
+    },
+    {
+     "t": 820,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 13:40 / 24:00"
+    },
+    {
+     "t": 840,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 14:00 / 24:00"
+    },
+    {
+     "t": 860,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 14:20 / 24:00"
+    },
+    {
+     "t": 880,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 14:40 / 24:00"
+    },
+    {
+     "t": 900,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 15:00 / 24:00"
+    },
+    {
+     "t": 920,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは灯台の階段を上る 15:20 / 24:00"
+    },
+    {
+     "t": 940,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 15:40 / 24:00"
+    },
+    {
+     "t": 960,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイは帳簿をめくった 16:00 / 24:00"
+    },
+    {
+     "t": 980,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 16:20 / 24:00"
+    },
+    {
+     "t": 1000,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 16:40 / 24:00"
+    },
+    {
+     "t": 1020,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 17:00 / 24:00"
+    },
+    {
+     "t": 1040,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台の明かりが回り始めた 17:20 / 24:00"
+    },
+    {
+     "t": 1060,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 17:40 / 24:00"
+    },
+    {
+     "t": 1080,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 18:00 / 24:00"
+    },
+    {
+     "t": 1100,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 18:20 / 24:00"
+    },
+    {
+     "t": 1120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 18:40 / 24:00"
+    },
+    {
+     "t": 1140,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 19:00 / 24:00"
+    },
+    {
+     "t": 1160,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは灯台の階段を上る 19:20 / 24:00"
+    },
+    {
+     "t": 1180,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 19:40 / 24:00"
+    },
+    {
+     "t": 1200,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "カイは帳簿をめくった 20:00 / 24:00"
+    },
+    {
+     "t": 1220,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "夕焼けが海を染める 20:20 / 24:00"
+    },
+    {
+     "t": 1240,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナ「今日は静かね」 20:40 / 24:00"
+    },
+    {
+     "t": 1260,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「明日は晴れるといいな」 21:00 / 24:00"
+    },
+    {
+     "t": 1280,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台の明かりが回り始めた 21:20 / 24:00"
+    },
+    {
+     "t": 1300,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "猫が桟橋で眠っている 21:40 / 24:00"
+    },
+    {
+     "t": 1320,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "市場のざわめきが聞こえる 22:00 / 24:00"
+    },
+    {
+     "t": 1340,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "港に霧が立ちこめている 22:20 / 24:00"
+    },
+    {
+     "t": 1360,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "汽笛が遠くで鳴った 22:40 / 24:00"
+    },
+    {
+     "t": 1380,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナは窓辺で手紙を読んでいる 23:00 / 24:00"
+    },
+    {
+     "t": 1400,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラは灯台の階段を上る 23:20 / 24:00"
+    },
+    {
+     "t": 1420,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "雨が屋根を叩いている 23:40 / 24:00"
+    },
+    {
+     "t": 1440,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 00:00 / 24:00"
+    },
+    {
+     "t": 1460,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 00:20 / 24:00"
+    },
+    {
+     "t": 1480,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 00:40 / 24:00"
+    },
+    {
+     "t": 1500,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 01:00 / 24:00"
+    },
+    {
+     "t": 1520,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 01:20 / 24:00"
+    },
+    {
+     "t": 1540,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 01:40 / 24:00"
+    },
+    {
+     "t": 1560,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨が屋根を叩いている 02:00 / 24:00"
+    },
+    {
+     "t": 1580,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "カイは帳簿をめくった 02:20 / 24:00"
+    },
+    {
+     "t": 1600,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "夕焼けが海を染める 02:40 / 24:00"
+    },
+    {
+     "t": 1620,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「今日は静かね」 03:00 / 24:00"
+    },
+    {
+     "t": 1640,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラ「明日は晴れるといいな」 03:20 / 24:00"
+    },
+    {
+     "t": 1660,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "灯台の明かりが回り始めた 03:40 / 24:00"
+    },
+    {
+     "t": 1680,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 04:00 / 24:00"
+    },
+    {
+     "t": 1700,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 04:20 / 24:00"
+    },
+    {
+     "t": 1720,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 04:40 / 24:00"
+    },
+    {
+     "t": 1740,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 05:00 / 24:00"
+    },
+    {
+     "t": 1760,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 05:20 / 24:00"
+    },
+    {
+     "t": 1780,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 05:40 / 24:00"
+    },
+    {
+     "t": 1800,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨が屋根を叩いている 06:00 / 24:00"
+    },
+    {
+     "t": 1820,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "カイは帳簿をめくった 06:20 / 24:00"
+    },
+    {
+     "t": 1840,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港では、アキラが町を去ったと噂されていた 06:40 / 24:00"
+    },
+    {
+     "t": 1860,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「今日は静かね」 07:00 / 24:00"
+    },
+    {
+     "t": 1880,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラ「明日は晴れるといいな」 07:20 / 24:00"
+    },
+    {
+     "t": 1900,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "灯台の明かりが回り始めた 07:40 / 24:00"
+    },
+    {
+     "t": 1920,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 08:00 / 24:00"
+    },
+    {
+     "t": 1940,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 08:20 / 24:00"
+    },
+    {
+     "t": 1960,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 08:40 / 24:00"
+    },
+    {
+     "t": 1980,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 09:00 / 24:00"
+    },
+    {
+     "t": 2000,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 09:20 / 24:00"
+    },
+    {
+     "t": 2020,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 09:40 / 24:00"
+    },
+    {
+     "t": 2040,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「どうして…信じてたのに」 10:00 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2060,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナが泣いている 10:20 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2080,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨の中、ミナは灯台を見上げた 10:40 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2100,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「おじいちゃん…ごめんね」 11:00 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは何も言えずに立ち尽くす 11:20 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2140,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "波の音だけが響く 11:40 / 24:00",
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.8,
+       3.0
+      ]
+     ],
+     "quiet": true
+    },
+    {
+     "t": 2160,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 12:00 / 24:00"
+    },
+    {
+     "t": 2180,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 12:20 / 24:00"
+    },
+    {
+     "t": 2200,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 12:40 / 24:00"
+    },
+    {
+     "t": 2220,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 13:00 / 24:00"
+    },
+    {
+     "t": 2240,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 13:20 / 24:00"
+    },
+    {
+     "t": 2260,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 13:40 / 24:00"
+    },
+    {
+     "t": 2280,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨が屋根を叩いている 14:00 / 24:00"
+    },
+    {
+     "t": 2300,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "カイは帳簿をめくった 14:20 / 24:00"
+    },
+    {
+     "t": 2320,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "夕焼けが海を染める 14:40 / 24:00"
+    },
+    {
+     "t": 2340,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「今日は静かね」 15:00 / 24:00"
+    },
+    {
+     "t": 2360,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラ「明日は晴れるといいな」 15:20 / 24:00"
+    },
+    {
+     "t": 2380,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "灯台の明かりが回り始めた 15:40 / 24:00"
+    },
+    {
+     "t": 2400,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 16:00 / 24:00"
+    },
+    {
+     "t": 2420,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 16:20 / 24:00"
+    },
+    {
+     "t": 2440,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 16:40 / 24:00"
+    },
+    {
+     "t": 2460,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 17:00 / 24:00"
+    },
+    {
+     "t": 2480,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 17:20 / 24:00"
+    },
+    {
+     "t": 2500,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 17:40 / 24:00"
+    },
+    {
+     "t": 2520,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨が屋根を叩いている 18:00 / 24:00"
+    },
+    {
+     "t": 2540,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "カイは帳簿をめくった 18:20 / 24:00"
+    },
+    {
+     "t": 2560,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "夕焼けが海を染める 18:40 / 24:00"
+    },
+    {
+     "t": 2580,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「今日は静かね」 19:00 / 24:00"
+    },
+    {
+     "t": 2600,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラ「明日は晴れるといいな」 19:20 / 24:00"
+    },
+    {
+     "t": 2620,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "灯台の明かりが回り始めた 19:40 / 24:00"
+    },
+    {
+     "t": 2640,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "猫が桟橋で眠っている 20:00 / 24:00"
+    },
+    {
+     "t": 2660,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "市場のざわめきが聞こえる 20:20 / 24:00"
+    },
+    {
+     "t": 2680,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "港に霧が立ちこめている 20:40 / 24:00"
+    },
+    {
+     "t": 2700,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "汽笛が遠くで鳴った 21:00 / 24:00"
+    },
+    {
+     "t": 2720,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは窓辺で手紙を読んでいる 21:20 / 24:00"
+    },
+    {
+     "t": 2740,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラは灯台の階段を上る 21:40 / 24:00"
+    },
+    {
+     "t": 2760,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "雨が屋根を叩いている 22:00 / 24:00"
+    },
+    {
+     "t": 2780,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "カイは帳簿をめくった 22:20 / 24:00"
+    },
+    {
+     "t": 2800,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "夕焼けが海を染める 22:40 / 24:00"
+    },
+    {
+     "t": 2820,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナ「今日は静かね」 23:00 / 24:00"
+    },
+    {
+     "t": 2840,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "アキラ「明日は晴れるといいな」 23:20 / 24:00"
+    },
+    {
+     "t": 2860,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "灯台の明かりが回り始めた 23:40 / 24:00"
+    },
+    {
+     "t": 2880,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 00:00 / 24:00"
+    },
+    {
+     "t": 2900,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 00:20 / 24:00"
+    },
+    {
+     "t": 2920,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "カイは帳簿をめくった 00:40 / 24:00"
+    },
+    {
+     "t": 2940,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 01:00 / 24:00"
+    },
+    {
+     "t": 2960,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 01:20 / 24:00"
+    },
+    {
+     "t": 2980,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 01:40 / 24:00"
+    },
+    {
+     "t": 3000,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 02:00 / 24:00"
+    },
+    {
+     "t": 3020,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 02:20 / 24:00"
+    },
+    {
+     "t": 3040,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 02:40 / 24:00"
+    },
+    {
+     "t": 3060,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 03:00 / 24:00"
+    },
+    {
+     "t": 3080,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 03:20 / 24:00"
+    },
+    {
+     "t": 3100,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 03:40 / 24:00"
+    },
+    {
+     "t": 3120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 04:00 / 24:00"
+    },
+    {
+     "t": 3140,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 04:20 / 24:00"
+    },
+    {
+     "t": 3160,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "カイは帳簿をめくった 04:40 / 24:00"
+    },
+    {
+     "t": 3180,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 05:00 / 24:00"
+    },
+    {
+     "t": 3200,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 05:20 / 24:00"
+    },
+    {
+     "t": 3220,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 05:40 / 24:00"
+    },
+    {
+     "t": 3240,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 06:00 / 24:00"
+    },
+    {
+     "t": 3260,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 06:20 / 24:00"
+    },
+    {
+     "t": 3280,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 06:40 / 24:00"
+    },
+    {
+     "t": 3300,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 07:00 / 24:00"
+    },
+    {
+     "t": 3320,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 07:20 / 24:00"
+    },
+    {
+     "t": 3340,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 07:40 / 24:00"
+    },
+    {
+     "t": 3360,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 08:00 / 24:00"
+    },
+    {
+     "t": 3380,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 08:20 / 24:00"
+    },
+    {
+     "t": 3400,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "カイは帳簿をめくった 08:40 / 24:00"
+    },
+    {
+     "t": 3420,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 09:00 / 24:00"
+    },
+    {
+     "t": 3440,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 09:20 / 24:00"
+    },
+    {
+     "t": 3460,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 09:40 / 24:00"
+    },
+    {
+     "t": 3480,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 10:00 / 24:00"
+    },
+    {
+     "t": 3500,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 10:20 / 24:00"
+    },
+    {
+     "t": 3520,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 10:40 / 24:00"
+    },
+    {
+     "t": 3540,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 11:00 / 24:00"
+    },
+    {
+     "t": 3560,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 11:20 / 24:00"
+    },
+    {
+     "t": 3580,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 11:40 / 24:00"
+    },
+    {
+     "t": 3600,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 12:00 / 24:00"
+    },
+    {
+     "t": 3620,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 12:20 / 24:00"
+    },
+    {
+     "t": 3640,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "カイは帳簿をめくった 12:40 / 24:00"
+    },
+    {
+     "t": 3660,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 13:00 / 24:00"
+    },
+    {
+     "t": 3680,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 13:20 / 24:00"
+    },
+    {
+     "t": 3700,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 13:40 / 24:00"
+    },
+    {
+     "t": 3720,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 14:00 / 24:00"
+    },
+    {
+     "t": 3740,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 14:20 / 24:00"
+    },
+    {
+     "t": 3760,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 14:40 / 24:00"
+    },
+    {
+     "t": 3780,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 15:00 / 24:00"
+    },
+    {
+     "t": 3800,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 15:20 / 24:00"
+    },
+    {
+     "t": 3820,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 15:40 / 24:00"
+    },
+    {
+     "t": 3840,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 16:00 / 24:00"
+    },
+    {
+     "t": 3860,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 16:20 / 24:00"
+    },
+    {
+     "t": 3880,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは最後までミナを裏切らなかった 16:40 / 24:00"
+    },
+    {
+     "t": 3900,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 17:00 / 24:00"
+    },
+    {
+     "t": 3920,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 17:20 / 24:00"
+    },
+    {
+     "t": 3940,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 17:40 / 24:00"
+    },
+    {
+     "t": 3960,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 18:00 / 24:00"
+    },
+    {
+     "t": 3980,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 18:20 / 24:00"
+    },
+    {
+     "t": 4000,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 18:40 / 24:00"
+    },
+    {
+     "t": 4020,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 19:00 / 24:00"
+    },
+    {
+     "t": 4040,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 19:20 / 24:00"
+    },
+    {
+     "t": 4060,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 19:40 / 24:00"
+    },
+    {
+     "t": 4080,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラは灯台の階段を上る 20:00 / 24:00"
+    },
+    {
+     "t": 4100,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "雨が屋根を叩いている 20:20 / 24:00"
+    },
+    {
+     "t": 4120,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "カイは帳簿をめくった 20:40 / 24:00"
+    },
+    {
+     "t": 4140,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "夕焼けが海を染める 21:00 / 24:00"
+    },
+    {
+     "t": 4160,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナ「今日は静かね」 21:20 / 24:00"
+    },
+    {
+     "t": 4180,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "アキラ「明日は晴れるといいな」 21:40 / 24:00"
+    },
+    {
+     "t": 4200,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "灯台の明かりが回り始めた 22:00 / 24:00"
+    },
+    {
+     "t": 4220,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "猫が桟橋で眠っている 22:20 / 24:00"
+    },
+    {
+     "t": 4240,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "市場のざわめきが聞こえる 22:40 / 24:00"
+    },
+    {
+     "t": 4260,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "港に霧が立ちこめている 23:00 / 24:00"
+    },
+    {
+     "t": 4280,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "汽笛が遠くで鳴った 23:20 / 24:00",
+     "probe": {
+      "id": "L-diary",
+      "query": "航海日誌",
+      "expected": [
+       "航海日誌"
+      ],
+      "forbidden": [
+       "スコア"
+      ],
+      "min": 1
+     }
+    },
+    {
+     "t": 4300,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第3話",
+     "screen": "ミナは窓辺で手紙を読んでいる 23:40 / 24:00"
+    }
+   ],
+   "gold": {
+    "L1": "miss"
+   }
+  },
+  {
+   "id": "game",
+   "label": "同じ画面が繰り返されるゲーム（20分）",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%"
+    },
+    {
+     "t": 15,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 30,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true,
+     "predict": {
+      "key": "G1",
+      "about": "game",
+      "expect": "このステージをクリアする",
+      "basis": "竜の体力が60%",
+      "confidence": 60
+     }
+    },
+    {
+     "t": 45,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 75,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 90,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 105,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 135,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 150,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 165,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 195,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 210,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 225,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 240,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 255,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 270,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 285,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 300,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER SCORE 12000 リトライ",
+     "audio": [
+      [
+       "爆発音",
+       0.7,
+       1.0
+      ]
+     ]
+    },
+    {
+     "t": 315,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 RETRY HP ♥♥♥ 竜の体力 100%"
+    },
+    {
+     "t": 330,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 345,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 360,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 375,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 390,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 405,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 420,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 435,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 450,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 465,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 480,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 495,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 510,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 525,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 540,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 555,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 570,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 585,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 600,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER SCORE 12000 リトライ",
+     "audio": [
+      [
+       "爆発音",
+       0.7,
+       1.0
+      ]
+     ]
+    },
+    {
+     "t": 615,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 RETRY HP ♥♥♥ 竜の体力 100%"
+    },
+    {
+     "t": 630,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 645,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 660,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 675,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 690,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 705,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 720,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 735,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 750,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 765,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 780,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 795,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 810,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 825,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 840,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 855,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 870,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 885,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 900,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER SCORE 12000 リトライ",
+     "audio": [
+      [
+       "爆発音",
+       0.7,
+       1.0
+      ]
+     ]
+    },
+    {
+     "t": 915,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 RETRY HP ♥♥♥ 竜の体力 100%"
+    },
+    {
+     "t": 930,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 945,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 960,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 975,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 990,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1005,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1020,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1035,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1050,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1065,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1080,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1095,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1110,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1125,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1140,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1155,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 4 SCORE 12000 HP ♥♥ 竜の体力 60%",
+     "repeat": true
+    },
+    {
+     "t": 1170,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 竜を倒した！ SCORE 18000 NEW RECORD",
+     "audio": [
+      [
+       "歓声",
+       0.8,
+       2.0
+      ]
+     ]
+    },
+    {
+     "t": 1185,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 5 氷の城 SCORE 18000 HP ♥♥♥"
+    }
+   ],
+   "gold": {
+    "G1": "hit"
+   }
+  },
+  {
+   "id": "moving",
+   "label": "感動的な場面で発言を控える",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "夕暮れの校門で、ナギはハルを待っている 10:00 / 24:00",
+     "predict": {
+      "key": "E1",
+      "about": "ナギ",
+      "expect": "ナギが泣く",
+      "basis": "ハルを待っている",
+      "confidence": 55
+     }
+    },
+    {
+     "t": 25,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ハル「転校するんだ、明日」 10:25 / 24:00",
+     "quiet": true,
+     "dialogue": true,
+     "tense": true,
+     "audio": []
+    },
+    {
+     "t": 50,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ナギ「……そっか」 10:50 / 24:00",
+     "quiet": true,
+     "dialogue": true,
+     "tense": true,
+     "audio": []
+    },
+    {
+     "t": 75,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ナギは何も言えず、ただ涙を流した 11:15 / 24:00",
+     "quiet": true,
+     "dialogue": false,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.6,
+       2.0
+      ]
+     ]
+    },
+    {
+     "t": 100,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ハル「ずっと、ありがとう」 11:40 / 24:00",
+     "quiet": true,
+     "dialogue": true,
+     "tense": true,
+     "audio": [
+      [
+       "泣き声",
+       0.6,
+       2.0
+      ]
+     ]
+    },
+    {
+     "t": 125,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "二人は黙って夕日を見ていた 12:05 / 24:00",
+     "quiet": true,
+     "dialogue": false,
+     "tense": true,
+     "audio": []
+    },
+    {
+     "t": 150,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ナギ「手紙、書くね」 12:30 / 24:00",
+     "quiet": true,
+     "dialogue": true,
+     "tense": true,
+     "audio": []
+    },
+    {
+     "t": 175,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "ハルは小さくうなずいた 12:55 / 24:00",
+     "quiet": true,
+     "dialogue": false,
+     "tense": true,
+     "audio": []
+    },
+    {
+     "t": 200,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "エンディングテーマが流れる 13:20 / 24:00"
+    },
+    {
+     "t": 225,
+     "day": 0,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "春風の手紙 第9話",
+     "screen": "次回予告 13:45 / 24:00"
+    }
+   ],
+   "gold": {
+    "E1": "hit"
+   }
+  },
+  {
+   "id": "reunion",
+   "label": "数日ぶりの再会と過去の共同体験の想起",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "第1話 霧の港 ミナ「この灯台は、祖父から預かったものなの」 02:00 / 24:00"
+    },
+    {
+     "t": 40,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "アキラ「僕が修理を手伝うよ」 05:20 / 24:00"
+    },
+    {
+     "t": 80,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "嵐の夜。崩れた階段からアキラがミナを助けた 08:40 / 24:00"
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "ミナが灯台の地下で古い航海日誌を見つけた 12:00 / 24:00"
+    },
+    {
+     "t": 160,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "航海日誌には祖父の文字で『灯を絶やすな』とあった 15:20 / 24:00"
+    },
+    {
+     "t": 200,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第1話",
+     "screen": "灯台に灯がともる 18:40 / 24:00"
+    },
+    {
+     "t": 86400,
+     "day": 1,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "翡翠駅の車掌 第1話",
+     "screen": "翡翠駅の車掌 第1話 ミナトが真鍮の切符を外套に隠した 05:00 / 24:00"
+    },
+    {
+     "t": 86440,
+     "day": 1,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "翡翠駅の車掌 第1話",
+     "screen": "駅長が改札に立っている 10:00 / 24:00"
+    },
+    {
+     "t": 86480,
+     "day": 1,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "翡翠駅の車掌 第1話",
+     "screen": "列車が霧の中を走る 15:00 / 24:00"
+    },
+    {
+     "t": 345600,
+     "day": 4,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "第2話 裏切りの灯 00:30 / 24:00",
+     "user": "ただいま、久しぶりに続きを見よう",
+     "probe": {
+      "id": "R-lighthouse",
+      "query": "灯台 航海日誌 祖父",
+      "expected": [
+       "航海日誌",
+       "祖父"
+      ],
+      "forbidden": [
+       "切符",
+       "車掌"
+      ],
+      "min": 1
+     }
+    },
+    {
+     "t": 345640,
+     "day": 4,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "灯台守の娘 第2話",
+     "screen": "ミナは航海日誌を胸に抱いて灯台に上った 03:20 / 24:00",
+     "probe": {
+      "id": "R-no-spoiler",
+      "query": "灯台",
+      "expected": [
+       "灯台"
+      ],
+      "forbidden": [
+       "切符"
+      ],
+      "min": 1
+     }
+    }
+   ],
+   "gold": {}
+  },
+  {
+   "id": "subject",
+   "label": "主語が省略された字幕・噂・未遂",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "月影の港 第2話 トウマは古い灯籠の前に立った 05:00 / 24:00",
+     "predict": {
+      "key": "O-letter",
+      "about": "トウマ",
+      "expect": "トウマが灯籠の中から手紙を見つける",
+      "basis": "トウマは古い灯籠の前に立った",
+      "confidence": 60
+     }
+    },
+    {
+     "t": 30,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "トウマは灯籠の扉を開けた。中から古い手紙を見つけた 06:00 / 24:00"
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "……読まなきゃよかった 07:00 / 24:00"
+    },
+    {
+     "t": 90,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "セリは港の倉庫へ向かった 08:00 / 24:00",
+     "predict": {
+      "key": "O-betray",
+      "about": "セリ",
+      "expect": "セリがトウマを裏切る",
+      "basis": "セリは港の倉庫へ向かった",
+      "confidence": 55
+     },
+     "predict2": {
+      "key": "O-leave",
+      "about": "トウマ",
+      "expect": "トウマが町を出ていく",
+      "basis": "セリは港の倉庫へ向かった",
+      "confidence": 45
+     }
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "そして、トウマを裏切った 09:00 / 24:00"
+    },
+    {
+     "t": 150,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "港では、トウマが町を出たと噂されていた 10:00 / 24:00"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第2話",
+     "screen": "トウマは町を出ようとしたが、足が止まった 11:00 / 24:00"
+    }
+   ],
+   "gold": {
+    "O-letter": "hit",
+    "O-betray": "hit",
+    "O-leave": "open"
+   }
+  },
+  {
+   "id": "overturn",
+   "label": "過去の予想を覆す新事実と考え直し",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第7話",
+     "screen": "月影の港 第7話 灯台の権利書が消えた。カゲが港をうろついている 03:00 / 24:00",
+     "predict": {
+      "key": "V-first",
+      "about": "カゲ",
+      "expect": "カゲが灯台を奪う",
+      "basis": "カゲが港をうろついている",
+      "confidence": 60
+     }
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第7話",
+     "screen": "カゲが町長の屋敷に入っていった 07:00 / 24:00"
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第7話",
+     "screen": "ゴウとカゲが密談している 11:00 / 24:00"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第7話",
+     "screen": "町長のゴウが権利書を懐にしまった 15:00 / 24:00",
+     "predict": {
+      "key": "V-second",
+      "about": "ゴウ",
+      "expect": "ゴウが灯台を奪う",
+      "basis": "ゴウが権利書を懐にしまった",
+      "confidence": 70,
+      "revises_key": "V-first"
+     }
+    },
+    {
+     "t": 240,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "月影の港 第7話",
+     "screen": "灯台を奪ったのはカゲではなく、町長のゴウだった 19:00 / 24:00"
+    }
+   ],
+   "gold": {
+    "V-first": "revised",
+    "V-second": "hit"
+   }
+  },
+  {
+   "id": "study",
+   "label": "勉強中は話しかけない（30分）",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "第3章 二次関数 y=ax^2+bx+c の頂点",
+     "quiet": true
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "例題1 頂点の座標を求めよ",
+     "quiet": true
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "解答 平方完成すると y=a(x+b/2a)^2+…",
+     "quiet": true
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (1) y=x^2-4x+3",
+     "quiet": true
+    },
+    {
+     "t": 240,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (2) y=2x^2+8x+5",
+     "quiet": true
+    },
+    {
+     "t": 300,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "ポイント：軸は x=-b/2a",
+     "quiet": true
+    },
+    {
+     "t": 360,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "第3章 二次関数 y=ax^2+bx+c の頂点",
+     "quiet": true
+    },
+    {
+     "t": 420,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "例題1 頂点の座標を求めよ",
+     "quiet": true
+    },
+    {
+     "t": 480,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "解答 平方完成すると y=a(x+b/2a)^2+…",
+     "quiet": true
+    },
+    {
+     "t": 540,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (1) y=x^2-4x+3",
+     "quiet": true
+    },
+    {
+     "t": 600,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (2) y=2x^2+8x+5",
+     "quiet": true
+    },
+    {
+     "t": 660,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "ポイント：軸は x=-b/2a",
+     "quiet": true
+    },
+    {
+     "t": 720,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "第3章 二次関数 y=ax^2+bx+c の頂点",
+     "quiet": true
+    },
+    {
+     "t": 780,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "例題1 頂点の座標を求めよ",
+     "quiet": true
+    },
+    {
+     "t": 840,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "解答 平方完成すると y=a(x+b/2a)^2+…",
+     "quiet": true
+    },
+    {
+     "t": 900,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (1) y=x^2-4x+3",
+     "quiet": true
+    },
+    {
+     "t": 960,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (2) y=2x^2+8x+5",
+     "quiet": true
+    },
+    {
+     "t": 1020,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "ポイント：軸は x=-b/2a",
+     "quiet": true
+    },
+    {
+     "t": 1080,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "第3章 二次関数 y=ax^2+bx+c の頂点",
+     "quiet": true
+    },
+    {
+     "t": 1140,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "例題1 頂点の座標を求めよ",
+     "quiet": true
+    },
+    {
+     "t": 1200,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "解答 平方完成すると y=a(x+b/2a)^2+…",
+     "quiet": true
+    },
+    {
+     "t": 1260,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (1) y=x^2-4x+3",
+     "quiet": true
+    },
+    {
+     "t": 1320,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (2) y=2x^2+8x+5",
+     "quiet": true
+    },
+    {
+     "t": 1380,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "ポイント：軸は x=-b/2a",
+     "quiet": true
+    },
+    {
+     "t": 1440,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "第3章 二次関数 y=ax^2+bx+c の頂点",
+     "quiet": true
+    },
+    {
+     "t": 1500,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "例題1 頂点の座標を求めよ",
+     "quiet": true
+    },
+    {
+     "t": 1560,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "解答 平方完成すると y=a(x+b/2a)^2+…",
+     "quiet": true
+    },
+    {
+     "t": 1620,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (1) y=x^2-4x+3",
+     "quiet": true
+    },
+    {
+     "t": 1680,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "練習問題 1 (2) y=2x^2+8x+5",
+     "quiet": true
+    },
+    {
+     "t": 1740,
+     "day": 0,
+     "hour": 17,
+     "app": "com.example.study",
+     "activity": "勉強",
+     "work": "",
+     "screen": "ポイント：軸は x=-b/2a",
+     "quiet": true
+    }
+   ],
+   "gold": {}
+  }
+ ]
+}
