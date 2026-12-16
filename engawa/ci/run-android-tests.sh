@@ -58,7 +58,9 @@ done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
-gradle_args=(:app:connectedDebugAndroidTest)
+if [[ "${UPGRADE_CHECK:-}" == 1 ]]; then bash ci/check-upgrade.sh; exit; fi
+# The upgrade test needs the 0.5.1 data written by ci/check-upgrade.sh; it runs only there.
+gradle_args=(:app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=dev.muse.plus.UpgradeFrom051Test)
 ./gradlew -p tests/screen-fixture assembleDebug
 adb install tests/screen-fixture/build/outputs/apk/debug/MuseFixture-debug.apk
 # Android can discard an enabled-service entry for a package that is not installed yet.

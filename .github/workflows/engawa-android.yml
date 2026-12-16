@@ -30,12 +30,69 @@ jobs:
         with:
           name: Engawa-unit-test-results
           path: engawa/app/build/test-results/testDebugUnitTest/
+      # The bundled character art is distributed non-commercially and free of charge (RIGHTS_AND_DISTRIBUTION.md),
+      # as in the published preview releases. ASSET_LICENSE.md travels with the APK.
+      - name: Package the debug-signed APK
+        id: debug
+        run: bash ci/deliver-apk.sh app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/apk-debug" debug
       - uses: actions/upload-artifact@v4
-        if: github.event.repository.private || hashFiles('engawa/app/src/main/assets/engawa/**/*.webp') == ''
         with:
-          name: Engawa-debug
+          name: ${{ steps.debug.outputs.name }}
+          path: ${{ runner.temp }}/apk-debug/
+          if-no-files-found: error
+          retention-days: 14
+      # Unsigned hand-over to the signing job, which runs no project build code.
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: Engawa-apk-for-signing
           path: engawa/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 1
+
+  # Persistent signing. The key exists only in the repository secrets (engawa/SIGNING.md); this job checks out only
+  # the scripts, installs only build-tools and never runs Gradle, so no project build code sees the key.
+  release-signed-apk:
+    needs: debug-apk
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ASSET_LICENSE.md
+            engawa/ci
+            engawa/app/build.gradle
+            engawa/THIRD_PARTY_NOTICES.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install build-tools
+        run: bash ci/setup-android.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: Engawa-apk-for-signing
+          path: ${{ runner.temp }}/unsigned
+      - name: Sign with the persistent Engawa key
+        id: release
+        env:
+          ENGAWA_KEYSTORE_B64: ${{ secrets.ENGAWA_KEYSTORE_B64 }}
+          ENGAWA_KEYSTORE_PASSWORD: ${{ secrets.ENGAWA_KEYSTORE_PASSWORD }}
+          ENGAWA_KEY_ALIAS: ${{ secrets.ENGAWA_KEY_ALIAS }}
+        run: bash ci/deliver-apk.sh "$RUNNER_TEMP/unsigned/app-debug.apk" "$RUNNER_TEMP/apk-release" release
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outputs.signed == 'true'
+        with:
+          name: ${{ steps.release.outputs.name }}
+          path: ${{ runner.temp }}/apk-release/
+          if-no-files-found: error
+          retention-days: 90
 
   android-tests:
     runs-on: ubuntu-latest
@@ -63,5 +120,34 @@ jobs:
         if: failure()
         with:
           name: Engawa-Android-emulator-diagnostics
+          path: ${{ runner.temp }}/muse-android/
+          if-no-files-found: ignore
+
+  # Published 0.5.1-preview -> this build: same-key update, force stop, uninstall + JSON import (ci/check-upgrade.sh).
+  upgrade-from-051:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android 15 emulator packages
+        run: bash ci/setup-android.sh 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Fetch 0.5.1-preview and build its data writer
+        run: bash ci/prepare-upgrade.sh
+      - name: Upgrade check on Android 15
+        run: UPGRADE_CHECK=1 bash ci/run-android-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Engawa-upgrade-diagnostics
           path: ${{ runner.temp }}/muse-android/
           if-no-files-found: ignore
