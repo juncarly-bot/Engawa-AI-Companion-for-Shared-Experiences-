@@ -1,0 +1,122 @@
+{
+  "eval_001": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_002": {
+    "A": "baseline_engawa_lively",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_003": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_004": {
+    "A": "v4_D_Qwen3_1.7B_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s01_mystery_ep1"
+  },
+  "eval_005": {
+    "A": "baseline_engawa_calm",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_006": {
+    "A": "baseline_engawa_lively",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_007": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_008": {
+    "A": "v4_D_Qwen3_1.7B_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s02_mystery_ep2"
+  },
+  "eval_009": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_010": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "baseline_engawa_lively",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_011": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_012": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v4_D_Qwen3_1.7B_DeepSeek",
+    "session_id": "test_s03_mystery_ep3"
+  },
+  "eval_013": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "baseline_engawa_calm",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_014": {
+    "A": "baseline_engawa_lively",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_015": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_016": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v4_D_Qwen3_1.7B_DeepSeek",
+    "session_id": "test_s04_essay_reading"
+  },
+  "eval_017": {
+    "A": "baseline_engawa_calm",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_018": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "baseline_engawa_lively",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_019": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_020": {
+    "A": "v4_B_MiniCPM5_DeepSeek",
+    "B": "v4_D_Qwen3_1.7B_DeepSeek",
+    "session_id": "test_s05_game_starforge"
+  },
+  "eval_021": {
+    "A": "baseline_engawa_calm",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s06_music_study_night"
+  },
+  "eval_022": {
+    "A": "baseline_engawa_lively",
+    "B": "v3_A_Engine_DeepSeek",
+    "session_id": "test_s06_music_study_night"
+  },
+  "eval_023": {
+    "A": "v3_A_Engine_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s06_music_study_night"
+  },
+  "eval_024": {
+    "A": "v4_D_Qwen3_1.7B_DeepSeek",
+    "B": "v4_B_MiniCPM5_DeepSeek",
+    "session_id": "test_s06_music_study_night"
+  }
+}

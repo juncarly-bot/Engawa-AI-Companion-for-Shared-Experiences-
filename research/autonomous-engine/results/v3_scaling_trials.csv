@@ -1,0 +1,4 @@
+﻿n_trials,gpu_max_opt,naive_gpu_best_val_cpu,two_stage_best_opt_cpu,two_stage_best_val_cpu,two_stage_val_shared,two_stage_val_miss,two_stage_val_intr,two_stage_val_calls
+1000,0.95275,0.87185,0.92034,0.90747,0.9325,0.0833,0.0,68
+10000,0.95384,0.84475,0.91309,0.90697,0.9373,0.0833,0.0,76
+50000,0.95384,0.83772,0.90774,0.90724,0.9305,0.0833,0.0,69

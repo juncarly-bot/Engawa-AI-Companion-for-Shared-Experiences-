@@ -1,0 +1,3 @@
+﻿architecture,full_obj,drop_M5,drop_M6,joint_drop_M5_M6,synergy_obj,full_shared,synergy_shared,full_api_calls
+ConfigA_DeepSeek,0.89565,0.03763,-0.01398,0.05028,0.02663,0.9255,-0.0019,174
+ConfigB_MiniCPM5_Hybrid,0.90458,0.04585,0.00201,0.07587,0.02801,0.9216,0.0043,91

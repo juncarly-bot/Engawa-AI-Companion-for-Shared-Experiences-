@@ -1,0 +1,368 @@
+{
+  "hard_cap_usd": 0.95,
+  "total_spend_usd": 0.191471,
+  "remaining_usd": 0.758529,
+  "total_network_calls": 1007,
+  "events": [
+    {
+      "ts_utc": "2026-12-15T16:43:03Z",
+      "split": "showcase",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.002646,
+      "cumulative_spend_usd": 0.002646,
+      "new_network_calls": 12,
+      "total_model_calls": 12,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:43:09Z",
+      "split": "showcase",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.00061,
+      "cumulative_spend_usd": 0.003256,
+      "new_network_calls": 3,
+      "total_model_calls": 15,
+      "cache_hits": 12
+    },
+    {
+      "ts_utc": "2026-12-15T16:43:26Z",
+      "split": "showcase",
+      "model": "v3_engine_deepseek",
+      "new_spend_usd": 0.002062,
+      "cumulative_spend_usd": 0.005318,
+      "new_network_calls": 10,
+      "total_model_calls": 10,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:44:07Z",
+      "split": "showcase",
+      "model": "v4_minicpm5_deepseek",
+      "new_spend_usd": 0.001083,
+      "cumulative_spend_usd": 0.006401,
+      "new_network_calls": 5,
+      "total_model_calls": 5,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:44:26Z",
+      "split": "showcase",
+      "model": "v4_minicpm5_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.006401,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:45:12Z",
+      "split": "showcase",
+      "model": "v4_qwen3_1_7b_deepseek",
+      "new_spend_usd": 0.000815,
+      "cumulative_spend_usd": 0.007216,
+      "new_network_calls": 4,
+      "total_model_calls": 5,
+      "cache_hits": 1
+    },
+    {
+      "ts_utc": "2026-12-15T16:45:38Z",
+      "split": "showcase",
+      "model": "v4_qwen3_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.007216,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:46:21Z",
+      "split": "short_test",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.004033,
+      "cumulative_spend_usd": 0.011249,
+      "new_network_calls": 23,
+      "total_model_calls": 23,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:46:43Z",
+      "split": "short_test",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.002193,
+      "cumulative_spend_usd": 0.013442,
+      "new_network_calls": 14,
+      "total_model_calls": 37,
+      "cache_hits": 23
+    },
+    {
+      "ts_utc": "2026-12-15T16:47:15Z",
+      "split": "short_test",
+      "model": "v3_engine_deepseek",
+      "new_spend_usd": 0.004176,
+      "cumulative_spend_usd": 0.017618,
+      "new_network_calls": 17,
+      "total_model_calls": 17,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:48:04Z",
+      "split": "short_test",
+      "model": "v4_minicpm5_deepseek",
+      "new_spend_usd": 0.001226,
+      "cumulative_spend_usd": 0.018844,
+      "new_network_calls": 6,
+      "total_model_calls": 9,
+      "cache_hits": 3
+    },
+    {
+      "ts_utc": "2026-12-15T16:48:41Z",
+      "split": "short_test",
+      "model": "v4_minicpm5_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.018844,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:49:46Z",
+      "split": "short_test",
+      "model": "v4_qwen3_1_7b_deepseek",
+      "new_spend_usd": 0.001196,
+      "cumulative_spend_usd": 0.02004,
+      "new_network_calls": 6,
+      "total_model_calls": 9,
+      "cache_hits": 3
+    },
+    {
+      "ts_utc": "2026-12-15T16:51:01Z",
+      "split": "short_test",
+      "model": "v4_qwen3_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.02004,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:52:48Z",
+      "split": "showcase_fixed",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.02004,
+      "new_network_calls": 0,
+      "total_model_calls": 12,
+      "cache_hits": 12
+    },
+    {
+      "ts_utc": "2026-12-15T16:52:49Z",
+      "split": "showcase_fixed",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.02004,
+      "new_network_calls": 0,
+      "total_model_calls": 15,
+      "cache_hits": 15
+    },
+    {
+      "ts_utc": "2026-12-15T16:53:01Z",
+      "split": "showcase_fixed",
+      "model": "v3_engine_deepseek",
+      "new_spend_usd": 0.001367,
+      "cumulative_spend_usd": 0.021407,
+      "new_network_calls": 6,
+      "total_model_calls": 10,
+      "cache_hits": 4
+    },
+    {
+      "ts_utc": "2026-12-15T16:53:24Z",
+      "split": "showcase_fixed",
+      "model": "v4_minicpm5_deepseek",
+      "new_spend_usd": 0.000597,
+      "cumulative_spend_usd": 0.022004,
+      "new_network_calls": 3,
+      "total_model_calls": 5,
+      "cache_hits": 2
+    },
+    {
+      "ts_utc": "2026-12-15T16:53:57Z",
+      "split": "showcase_fixed",
+      "model": "v4_qwen3_1_7b_deepseek",
+      "new_spend_usd": 0.000626,
+      "cumulative_spend_usd": 0.02263,
+      "new_network_calls": 3,
+      "total_model_calls": 5,
+      "cache_hits": 2
+    },
+    {
+      "ts_utc": "2026-12-15T16:54:11Z",
+      "split": "showcase_fixed",
+      "model": "v4_qwen3_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.02263,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:56:28Z",
+      "split": "val_3week",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.014379,
+      "cumulative_spend_usd": 0.037009,
+      "new_network_calls": 81,
+      "total_model_calls": 81,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T16:57:28Z",
+      "split": "val_3week",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.006167,
+      "cumulative_spend_usd": 0.043176,
+      "new_network_calls": 40,
+      "total_model_calls": 120,
+      "cache_hits": 80
+    },
+    {
+      "ts_utc": "2026-12-15T16:59:33Z",
+      "split": "val_3week",
+      "model": "v3_engine_deepseek",
+      "new_spend_usd": 0.01524,
+      "cumulative_spend_usd": 0.058416,
+      "new_network_calls": 70,
+      "total_model_calls": 66,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T17:02:03Z",
+      "split": "val_3week",
+      "model": "v4_minicpm5_deepseek",
+      "new_spend_usd": 0.006227,
+      "cumulative_spend_usd": 0.064643,
+      "new_network_calls": 31,
+      "total_model_calls": 31,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T17:05:37Z",
+      "split": "val_3week",
+      "model": "v4_qwen3_1_7b_deepseek",
+      "new_spend_usd": 0.006162,
+      "cumulative_spend_usd": 0.070805,
+      "new_network_calls": 30,
+      "total_model_calls": 31,
+      "cache_hits": 1
+    },
+    {
+      "ts_utc": "2026-12-15T17:08:14Z",
+      "split": "val_3week",
+      "model": "v4_qwen3_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.070805,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T17:15:22Z",
+      "split": "test_90day",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.033892,
+      "cumulative_spend_usd": 0.104697,
+      "new_network_calls": 198,
+      "total_model_calls": 198,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T17:18:33Z",
+      "split": "test_90day",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.01928,
+      "cumulative_spend_usd": 0.123977,
+      "new_network_calls": 132,
+      "total_model_calls": 327,
+      "cache_hits": 195
+    },
+    {
+      "ts_utc": "2026-12-15T17:29:51Z",
+      "split": "test_90day",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.123977,
+      "new_network_calls": 0,
+      "total_model_calls": 198,
+      "cache_hits": 198
+    },
+    {
+      "ts_utc": "2026-12-15T17:29:53Z",
+      "split": "test_90day",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.123977,
+      "new_network_calls": 0,
+      "total_model_calls": 327,
+      "cache_hits": 327
+    },
+    {
+      "ts_utc": "2026-12-15T17:30:37Z",
+      "split": "test_90day",
+      "model": "existing_engawa_calm",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.123977,
+      "new_network_calls": 0,
+      "total_model_calls": 198,
+      "cache_hits": 198
+    },
+    {
+      "ts_utc": "2026-12-15T17:30:39Z",
+      "split": "test_90day",
+      "model": "existing_engawa_lively",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.123977,
+      "new_network_calls": 0,
+      "total_model_calls": 327,
+      "cache_hits": 327
+    },
+    {
+      "ts_utc": "2026-12-15T17:34:29Z",
+      "split": "test_90day",
+      "model": "v3_engine_deepseek",
+      "new_spend_usd": 0.032689,
+      "cumulative_spend_usd": 0.156666,
+      "new_network_calls": 133,
+      "total_model_calls": 175,
+      "cache_hits": 43
+    },
+    {
+      "ts_utc": "2026-12-15T17:39:49Z",
+      "split": "test_90day",
+      "model": "v4_minicpm5_deepseek",
+      "new_spend_usd": 0.017592,
+      "cumulative_spend_usd": 0.174258,
+      "new_network_calls": 91,
+      "total_model_calls": 91,
+      "cache_hits": 0
+    },
+    {
+      "ts_utc": "2026-12-15T17:46:56Z",
+      "split": "test_90day",
+      "model": "v4_qwen3_1_7b_deepseek",
+      "new_spend_usd": 0.017213,
+      "cumulative_spend_usd": 0.191471,
+      "new_network_calls": 89,
+      "total_model_calls": 91,
+      "cache_hits": 2
+    },
+    {
+      "ts_utc": "2026-12-15T17:52:33Z",
+      "split": "test_90day",
+      "model": "v4_qwen3_offline",
+      "new_spend_usd": 0.0,
+      "cumulative_spend_usd": 0.191471,
+      "new_network_calls": 0,
+      "total_model_calls": 0,
+      "cache_hits": 0
+    }
+  ]
+}

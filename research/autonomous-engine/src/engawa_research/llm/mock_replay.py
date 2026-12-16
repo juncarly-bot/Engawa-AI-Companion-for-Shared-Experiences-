@@ -204,6 +204,10 @@ def offline_think(context: dict[str, Any]) -> tuple[dict[str, Any], float]:
         text = f"前の「{mem}」を思い出しますわ。{subject}とどう響き合うのか楽しみですの。"
         anim = "explain"
         emotion = "curious"
+    elif context.get("reunion"):
+        text = f"お久しぶりですわね！また{subject}の続きをご一緒できて嬉しいですの。"
+        anim = "nod"
+        emotion = "happy"
     elif salience >= 0.42:
         text = f"{snippet}…{activity}の空気も少しずつ動いてきましたわね。"
         anim = "curious_lean"

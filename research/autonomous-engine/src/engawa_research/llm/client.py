@@ -251,6 +251,7 @@ class DeepSeekClient:
         endpoint = f"{self.base_url}/chat/completions"
 
         last_err: Exception | None = None
+        last_usage: LLMUsageRecord | None = None
         for attempt in range(self.config.max_retries + 1):
             t0 = time.perf_counter()
             try:
@@ -258,7 +259,6 @@ class DeepSeekClient:
                 latency_ms = (time.perf_counter() - t0) * 1000.0
                 self.network_calls += 1
                 content = raw_resp["choices"][0]["message"]["content"]
-                parsed = extract_json_object(content)
                 usage = raw_resp.get("usage") or {}
                 prompt_tokens = int(usage.get("prompt_tokens", est_in))
                 completion_tokens = int(usage.get("completion_tokens", estimate_tokens(content)))
@@ -272,6 +272,19 @@ class DeepSeekClient:
                     model, prompt_tokens, completion_tokens, cache_hit_tokens, self.config.pricing_tier
                 )
                 self.live_spend_usd += cost
+                last_usage = LLMUsageRecord(
+                    called=True,
+                    cache_hit=False,
+                    is_live_deepseek=True,
+                    model=model,
+                    task=task,
+                    prompt_tokens=prompt_tokens,
+                    cache_hit_tokens=cache_hit_tokens,
+                    completion_tokens=completion_tokens,
+                    cost_usd=cost,
+                    latency_ms=latency_ms,
+                )
+                parsed = extract_json_object(content)
                 self.cache.put(
                     cache_key=key,
                     model=model,
@@ -284,25 +297,18 @@ class DeepSeekClient:
                     is_live_deepseek=True,
                     source_label="deepseek_api_live",
                 )
-                return (
-                    parsed,
-                    LLMUsageRecord(
-                        called=True,
-                        cache_hit=False,
-                        is_live_deepseek=True,
-                        model=model,
-                        task=task,
-                        prompt_tokens=prompt_tokens,
-                        cache_hit_tokens=cache_hit_tokens,
-                        completion_tokens=completion_tokens,
-                        cost_usd=cost,
-                        latency_ms=latency_ms,
-                    ),
-                )
+                return parsed, last_usage
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
                 last_err = exc
+                if isinstance(exc, ValueError) and attempt < self.config.max_retries:
+                    # Bump max_tokens on retry in case JSON was truncated by max_tokens
+                    body["max_tokens"] = min(1024, int(body["max_tokens"] * 1.5))
                 if attempt < self.config.max_retries:
                     time.sleep(0.5 * (attempt + 1))
+        if isinstance(last_err, ValueError) and last_usage is not None:
+            # Graceful production fallback on persistent JSON formatting glitch without losing cost accounting
+            fb = fallback_fn()
+            return fb, last_usage
         raise RuntimeError(f"DeepSeek API request failed after retries: {last_err}")
 
     def generate_thought(
@@ -318,7 +324,7 @@ class DeepSeekClient:
             task="thought_and_utterance",
             messages=messages,
             external_allowed=external_allowed,
-            max_tokens=320,
+            max_tokens=420,
             thinking=self.config.enable_thinking,
             offline_fn=lambda: offline_think(context),
             fallback_fn=lambda: {
@@ -348,7 +354,7 @@ class DeepSeekClient:
             task="reflection",
             messages=messages,
             external_allowed=external_allowed,
-            max_tokens=400,
+            max_tokens=768,
             thinking=self.config.enable_thinking and model == "deepseek-v4-pro",
             offline_fn=lambda: offline_reflect(nodes, active_opinions),
             fallback_fn=lambda: {"insights": []},

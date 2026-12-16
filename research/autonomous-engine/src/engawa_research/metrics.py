@@ -307,6 +307,21 @@ def evaluate_run(
     reflection_count = sum(1 for d in decisions if d.reflection_triggered)
     revision_count = sum(1 for d in decisions if d.opinion_revised)
     unspoken_thought_count = sum(1 for d in decisions if d.inner_thought and not d.emits_text)
+    injection_detected_count = sum(1 for d in decisions if d.injection_detected)
+    hud_oscillation_suppressed = sum(1 for d in decisions if d.hud_oscillation and not d.emits_text)
+    api_saved_count = sum(1 for d in decisions if d.api_saved_by_local_gate)
+
+    # Shared-experience sense (共同体験感): co-presence across salient moments, zero rude interruptions,
+    # expressive bodily feedback, naturalness, memory & interest continuity, and respectful restraint.
+    shared_experience_score = clamp(
+        0.22 * (1.0 - effective_miss_rate)
+        + 0.18 * (1.0 - interruption_rate)
+        + 0.16 * body_appropriateness
+        + 0.14 * spontaneous_naturalness
+        + 0.12 * (0.5 * memory_accuracy + 0.5 * interest_continuity)
+        + 0.10 * (0.5 * topic_diversity + 0.5 * topic_relevance)
+        + 0.08 * (1.0 - clamp(unnecessary_rate * 2.5))
+    )
 
     # Balanced scalar objective ONLY for Optuna optimization on dev split.
     # Explicitly does NOT reward raw utterance count; heavily penalizes interruptions, misses,
@@ -396,6 +411,11 @@ def evaluate_run(
         "protected_ticks": protected_ticks,
         "privacy_violations": privacy_violations,
         "directive_violations": directive_violations,
+        # v2 shared-experience & efficiency diagnostics
+        "shared_experience_score": round(shared_experience_score, 4),
+        "injection_detected_count": injection_detected_count,
+        "hud_oscillation_suppressed": hud_oscillation_suppressed,
+        "api_saved_count": api_saved_count,
         # Optimization scalar (dev split only)
         "optuna_objective": round(optuna_objective, 5),
     }

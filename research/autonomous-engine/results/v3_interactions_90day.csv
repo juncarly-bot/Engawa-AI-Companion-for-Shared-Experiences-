@@ -1,0 +1,6 @@
+﻿pair,single_a,single_b,drop_a,drop_b,additive_expected_drop,joint_drop,synergy_delta,joint_obj,joint_shared,joint_calls
+M5xM6,no_M5_interest_module,no_M6_topic_generation,0.04247,-0.00632,0.03615,0.05963,0.02348,0.83587,0.8257,193
+M1xM2,no_M1_perception_window,no_M2_thought_separation,0.04267,0.07937,0.12204,0.15368,0.03164,0.74182,0.8337,529
+M2xM7,no_M2_thought_separation,no_M7_topic_buffer,0.07937,-0.02031,0.05906,0.09302,0.03396,0.80248,0.8824,344
+M6xM10,no_M6_topic_generation,no_M10_memory_reflection,-0.00632,-0.02431,-0.03063,-0.01464,0.01599,0.91014,0.9024,144
+M7xM8,no_M7_topic_buffer,no_M8_conversation_momentum,-0.02031,0.0,-0.02031,-0.02031,0.0,0.91581,0.917,196

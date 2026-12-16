@@ -105,8 +105,9 @@ class EvidenceSignal:
     polarity: float  # [-1.0, +1.0] where +1 supports claim, -1 opposes claim
     strength: float  # [0.0, 1.0] evidential weight
     summary: str
-    source: Literal["observed", "reflection", "user_claim_only"] = "observed"
+    source: Literal["observed", "reflection", "user_claim_only", "rumor"] = "observed"
     has_evidence: bool = True
+    reliability: float = -1.0  # <0 => auto-inferred from source
 
 
 @dataclass(frozen=True)
@@ -238,6 +239,11 @@ class PerceptionPacket:
     scene_description: str
     dominant_cue: str  # e.g. win, loss, surprise, funny, sad, tense, interesting, music, none
     evidence_signals: list[EvidenceSignal]
+    # v2 M1 extensions (with safe defaults for backward compatibility)
+    surprise: float = 0.0
+    multi_tick_novelty: float = 0.0
+    is_hud_oscillation: bool = False
+    injection_detected: bool = False
 
 
 @dataclass
@@ -307,6 +313,9 @@ class InterestNode:
     sessions_seen: set[str] = field(default_factory=set)
     mentions: int = 1
     seeded: bool = False
+    # v2 M5 Ebbinghaus stability & satiation
+    stability_hr: float = 24.0
+    satiation: float = 0.0
 
 
 @dataclass
@@ -417,6 +426,16 @@ class EngineDecision:
     llm_calls: list[LLMUsageRecord] = field(default_factory=list)
     opinion_probe_answers: dict[str, dict[str, Any]] = field(default_factory=dict)
     memory_probe_answers: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # v2 / v4 / phase7 diagnostics
+    injection_detected: bool = False
+    hud_oscillation: bool = False
+    conversation_arc: str = "OPEN"
+    api_saved_by_local_gate: bool = False
+    local_model_used: str = ""
+    delegated_to_deepseek: bool = False
+    expression_candidates: list[dict[str, Any]] = field(default_factory=list)
+    topic_candidates_summary: list[str] = field(default_factory=list)
+    recalled_memory_texts: list[str] = field(default_factory=list)
 
     @property
     def emits_text(self) -> bool:
@@ -512,3 +531,34 @@ class EngineConfig:
     model_deep: str = "deepseek-v4-pro"
     use_deep_for_reflection: bool = False
     pricing_tier: Literal["off_peak", "peak"] = "off_peak"
+    # v2 algorithmic parameters (M1..M10)
+    novelty_window_ticks: int = 6
+    predictive_surprise_weight: float = 0.22
+    hud_oscillation_damp: float = 0.16
+    enable_injection_defense: bool = True
+    incubation_boost: float = 0.14
+    local_llm_salience_min: float = 0.42
+    enable_api_suppression_gate: bool = True
+    circadian_amplitude: float = 0.09
+    homeostasis_rate_per_hr: float = 0.12
+    bayesian_prior_precision: float = 1.6
+    rumor_reliability: float = 0.20
+    evidence_dup_decay: float = 0.15
+    ebbinghaus_alpha: float = 0.08
+    ebbinghaus_beta: float = 0.42
+    satiation_gain: float = 0.26
+    satiation_half_life_hr: float = 6.0
+    semantic_assoc_min_sim: float = 0.34
+    m5_m6_synergy_weight: float = 0.24
+    avoid_directive_cooldown_sec: float = 90.0
+    semantic_ban_sim_max: float = 0.70
+    reunion_gap_sec: float = 86400.0 * 3
+    topic_fatigue_turns: int = 4
+    anti_repeat_semantic_max: float = 0.82
+    outcome_cooldown_sec: float = 12.0
+    micro_gesture_cooldown_sec: float = 6.0
+    mem_w_semantic: float = 1.8
+    mem_min_admission_importance: float = 0.22
+    mem_dup_merge_sim: float = 0.86
+    reflection_on_session_end: bool = True
+    reflection_min_interval_sec: float = 600.0

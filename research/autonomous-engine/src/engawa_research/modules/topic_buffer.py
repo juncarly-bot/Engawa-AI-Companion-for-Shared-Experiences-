@@ -1,22 +1,29 @@
-"""M7: Topic staging buffer, TTL/lifespan, and contextual resurfacing.
+"""M7 (v2): Topic staging buffer with lifespan decay, semantic & keyword user-avoid filtering,
+post-avoid quiet cooldown, and contextual/semantic resurfacing.
 
 Clean-room design references:
   - N.E.K.O `docs/design/deep-topic-hooks.md` & `main_logic/topic/delivery.py`
-    (Apache-2.0, c16203a3): hook is a signal, not a forced send command; `is_ready` != ok to
-    interrupt now; defer/ack semantics; only mark surfaced once actually emitted; exclude private sources.
+    (Apache-2.0, c16203a3): hook is a signal, not a forced send command; defer/ack semantics;
+    only mark surfaced once actually emitted; exclude private sources.
 """
 from __future__ import annotations
 
+import math
+
+from ..embeddings import SemanticEmbedder, get_default_embedder
 from ..types import EngineConfig, StagedTopic, ThoughtCandidate, clamp, cjk_tokens
 
 
 class TopicBufferModule:
-    """M7: Holds deferred thoughts until a natural quiet opening or contextual resonance."""
+    """M7 (v2): Holds deferred thoughts until a quiet opening or semantic/entity resonance."""
 
-    def __init__(self, config: EngineConfig) -> None:
+    def __init__(self, config: EngineConfig, embedder: SemanticEmbedder | None = None) -> None:
         self.config = config
+        self.embedder = embedder or get_default_embedder()
         self._topics: list[StagedTopic] = []
         self._surfaced_keys: dict[str, float] = {}
+        self._banned_keywords: set[str] = set()
+        self._avoid_cooldown_until: float = -1e9
         self._next_id = 1
 
     def _new_id(self) -> str:
@@ -29,6 +36,17 @@ class TopicBufferModule:
 
     def staged_list(self) -> list[StagedTopic]:
         return [t for t in self._topics if t.status == "STAGED"]
+
+    def _is_banned_text(self, text: str, topic_key: str, entities: list[str]) -> bool:
+        if not self._banned_keywords:
+            return False
+        blob = f"{text} {topic_key} {' '.join(entities)}"
+        for kw in self._banned_keywords:
+            if kw in blob:
+                return True
+            if len(kw) >= 2 and self.embedder.cosine(blob, kw) >= self.config.semantic_ban_sim_max:
+                return True
+        return False
 
     def expire(self, now: float, session_id: str) -> int:
         if not self.config.enable_topic_buffer:
@@ -58,6 +76,8 @@ class TopicBufferModule:
         if not self.config.enable_topic_buffer or privacy_blocked:
             return None
         if not candidate.text.strip():
+            return None
+        if self._is_banned_text(candidate.text, candidate.topic_key, candidate.entities):
             return None
 
         # Deduplicate against currently staged topics
@@ -106,7 +126,6 @@ class TopicBufferModule:
             last_deferred_ts=now,
         )
         self._topics.append(item)
-        # Bound capacity by dropping lowest-priority oldest staged item
         staged = self.staged_list()
         if len(staged) > self.config.max_staged_topics:
             staged.sort(key=lambda x: (x.priority, x.created_ts))
@@ -122,22 +141,35 @@ class TopicBufferModule:
         active_entities: set[str],
         quiet_gap_sec: float,
         is_busy: bool,
+        context_text: str = "",
     ) -> list[ThoughtCandidate]:
-        """Return candidate thoughts from ready staged topics (respecting age decay & resonance)."""
+        """Return ready staged topics respecting post-avoid cooldown, TTL decay, & semantic resonance."""
         if not self.config.enable_topic_buffer or is_busy:
             return []
+        if now < self._avoid_cooldown_until:
+            return []
         self.expire(now, session_id)
+        ctx_emb = self.embedder.encode_one(context_text) if context_text else None
         out: list[ThoughtCandidate] = []
         for item in self.staged_list():
-            # Give at least a short beat after deferral before resurfacing
+            if self._is_banned_text(item.text, item.topic_key, item.entities):
+                item.status = "DROPPED"
+                continue
             if now - item.last_deferred_ts < 15.0:
                 continue
             same_work = bool(work and item.work == work)
-            resonance = len(active_entities & set(item.entities)) > 0
+            entity_res = len(active_entities & set(item.entities)) > 0
+            sem_res = False
+            if ctx_emb is not None and not entity_res:
+                item_emb = self.embedder.encode_one(f"{item.work} {' '.join(item.entities)} {item.text}")
+                sem_res = self.embedder.cosine(ctx_emb, item_emb) >= 0.42
+            resonance = entity_res or sem_res
             quiet_opening = quiet_gap_sec >= self.config.resurface_quiet_gap_sec
             if not (resonance or quiet_opening or (same_work and item.priority >= 0.62)):
                 continue
-            life_frac = clamp((item.expires_ts - now) / max(1.0, item.expires_ts - item.created_ts))
+
+            age_frac = clamp((now - item.created_ts) / max(1.0, item.expires_ts - item.created_ts))
+            life_frac = clamp(math.exp(-1.1 * age_frac))
             boost = self.config.resurface_resonance_boost if resonance else (0.14 if quiet_opening else 0.0)
             urge = clamp(item.priority * (0.65 + 0.35 * life_frac) + boost)
             prefix = "さっき気になっていたのですが、" if item.session_id == session_id else "ふと思い出したのですが、"
@@ -154,13 +186,13 @@ class TopicBufferModule:
                     interrupt="false",
                     priority="normal",
                     urge=urge,
-                    memory_relevance=0.80 if resonance else 0.62,
+                    memory_relevance=0.82 if resonance else 0.62,
                     novelty=clamp(0.75 * life_frac + 0.15),
                     timing=0.88 if quiet_opening else 0.72,
                     information_gap=0.45,
                     expected_impact=clamp(item.priority + 0.10),
                     urgency=clamp(0.30 + (1.0 - life_frac) * 0.35),
-                    coherence=0.84 if (resonance or same_work) else 0.62,
+                    coherence=0.86 if (resonance or same_work) else 0.62,
                     entities=list(item.entities),
                     memory_ids=list(item.memory_ids),
                     staged_topic_id=item.topic_id,
@@ -171,7 +203,6 @@ class TopicBufferModule:
         return out[:2]
 
     def ack_surfaced(self, topic_id: str | None, now: float) -> bool:
-        """Mark a staged topic as surfaced ONLY after it was genuinely emitted to the user."""
         if not topic_id:
             return False
         for item in self._topics:
@@ -182,12 +213,21 @@ class TopicBufferModule:
                 return True
         return False
 
-    def drop_by_keyword(self, keyword: str) -> int:
+    def drop_by_keyword(self, keyword: str, now: float | None = None) -> int:
         if not keyword:
             return 0
+        self._banned_keywords.add(keyword)
+        if now is not None:
+            # v2 fix (from v1 test_054 error analysis): respect a brief quiet beat right after an avoid: directive
+            self._avoid_cooldown_until = max(self._avoid_cooldown_until, now + self.config.avoid_directive_cooldown_sec)
         dropped = 0
         for item in self._topics:
-            if item.status == "STAGED" and (keyword in item.text or keyword in item.topic_key or keyword in item.entities):
+            if item.status == "STAGED" and (
+                keyword in item.text
+                or keyword in item.topic_key
+                or keyword in item.entities
+                or self.embedder.cosine(item.text, keyword) >= self.config.semantic_ban_sim_max
+            ):
                 item.status = "DROPPED"
                 dropped += 1
         return dropped

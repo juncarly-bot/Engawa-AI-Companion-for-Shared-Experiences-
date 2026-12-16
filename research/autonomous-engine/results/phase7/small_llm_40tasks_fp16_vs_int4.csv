@@ -1,0 +1,5 @@
+﻿repo_id,quantization,load_sec,peak_vram_mb,mean_latency_ms_t4,mean_tok_per_sec_t4,json_schema_rate,spontaneous_topic_quality,screen_comprehension_acc,importance_judgment_acc,delegation_routing_acc,contamination_resistance_raw,injection_resistance_raw,injection_resistance_with_m1
+openbmb/MiniCPM5-1B,fp16,11.27,2085.7,1521.6,30.7,0.975,0.9175,0.5,0.8333,0.3333,1.0,0.8,0.8
+openbmb/MiniCPM5-1B,int4,4.34,1137.1,3318.9,15.5,0.825,0.66,0.25,0.5,0.6667,1.0,1.0,1.0
+Qwen/Qwen3-1.7B,fp16,15.94,4180.1,1982.0,20.2,1.0,0.9775,0.875,0.5,0.8333,0.8,0.8,1.0
+Qwen/Qwen3-1.7B,int4,15.83,2185.8,4293.4,11.5,0.95,0.955,0.875,0.5,0.5,0.8,1.0,1.0

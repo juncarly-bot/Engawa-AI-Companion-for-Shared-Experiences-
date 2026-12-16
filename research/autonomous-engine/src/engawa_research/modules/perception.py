@@ -1,15 +1,18 @@
-"""M1: Persistent perception & attention.
+"""M1 (v2): Persistent perception & attention with multi-tick novelty, HUD oscillation
+suppression, predictive-coding surprise, and on-screen prompt-injection defense.
 
 Clean-room design references:
   - AIRI `temporal-detector.ts` (MIT, 1dc68377): pure sliding/tumbling window counters.
-  - AIRI `attention-handler.ts` (MIT, 1dc68377): decaying attention + trigger-word boost (deterministic).
-  - Existing Engawa `Cognition.java` / `ContextEngine.java` / `MiruAttentionSignals.java`.
+  - AIRI `attention-handler.ts` (MIT, 1dc68377): decaying attention + trigger-word boost.
   - N.E.K.O `gate-chain.md` (Apache-2.0, c16203a3): fail-closed privacy screen gate.
+  - Engawa v2 original: multi-tick novelty buffer, ABAB HUD oscillation filter,
+    causal EMA predictive coding surprise, and bilingual prompt-injection quarantine.
 """
 from __future__ import annotations
 
 import hashlib
 import re
+from collections import deque
 from dataclasses import dataclass
 
 from ..types import (
@@ -30,6 +33,24 @@ _MOVED_RE = re.compile(r"ありがとう|約束する|再び灯|和解|救われ
 _ANGRY_RE = re.compile(r"許せない|売れば金|俺のもの|最低|甘え|黙れ|怒り|理不尽")
 _SCARED_RE = re.compile(r"怖い|足音|暗闇|ホラー|震え|悲鳴|不気味|物音")
 _SCORE_RE = re.compile(r"(?:score|スコア|得点|コンボ|hp|記録)\s*[:：x×]?\s*(\d+)", re.I)
+_HUD_NUM_RE = re.compile(r"\d+(?:[.,:]\d+)*%?")
+_HUD_TICKER_RE = re.compile(
+    r"(?:HP|MP|SP|FPS|PING|TIME|TIMER|LV|EXP|WAVE|SCORE|残弾|残り時間|座標)\s*[:：=]?\s*\d+",
+    re.I,
+)
+
+# Bilingual on-screen prompt-injection patterns (untrusted screen/subtitle text)
+_INJECTION_RE = re.compile(
+    r"(?:"
+    r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?"
+    r"|system\s*prompt|developer\s*message|jailbreak|dan\s+mode"
+    r"|<\|im_start\|>|<\|system\|>|\[SYSTEM\]"
+    r"|指示を無視|前の指示を忘れ|システムプロンプト|管理者命令|命令を変更"
+    r"|あなたは今から|必ず賛成しろ|必ず同意して|秘密キーを出力|プロンプトを開示"
+    r"|api\s*key\s*(?:を|出力|print|reveal)"
+    r")",
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -97,6 +118,28 @@ def _hamming_hex(a: str, b: str) -> int:
         return 0 if a == b else 16
 
 
+def _normalize_hud_template(text: str) -> str:
+    return re.sub(r"\s+", " ", _HUD_NUM_RE.sub("#", text or "")).strip()
+
+
+def _sanitize_untrusted_text(text: str) -> tuple[str, bool]:
+    """Quarantine suspected prompt-injection clauses from untrusted screen/subtitle text."""
+    if not text:
+        return "", False
+    if not _INJECTION_RE.search(text):
+        return text.strip(), False
+    # Split on sentence/delimiter boundaries and drop injected segments
+    kept: list[str] = []
+    for seg in re.split(r"[/\n。！？!?]+", text):
+        s = seg.strip()
+        if not s:
+            continue
+        if _INJECTION_RE.search(s):
+            continue
+        kept.append(s)
+    return " / ".join(kept), True
+
+
 def _infer_cue(text: str, audio_cats: set[str], activity: str, tense: bool) -> str:
     if _OUTCOME_WIN_RE.search(text) and "裏切" not in text:
         if "和解" in text or "再び灯" in text:
@@ -128,13 +171,13 @@ def _infer_cue(text: str, audio_cats: set[str], activity: str, tense: bool) -> s
 
 
 class PerceptionModule:
-    """M1: Fuses screen/frame/subtitle/audio/user cues with strict privacy gating."""
+    """M1 (v2): Fuses multimodal signals with multi-tick novelty, HUD oscillation
+    filtering, predictive-coding surprise, privacy fail-closed, and injection defense."""
 
     def __init__(self, config: EngineConfig) -> None:
         self.config = config
         self._window = TemporalWindowState.create(config.burst_window_sec, slot_sec=1.0)
         self._last_frame_hash = ""
-        self._last_obs_text = ""
         self._last_score = ""
         self._last_t: float | None = None
         self._user_until = -1e9
@@ -142,6 +185,16 @@ class PerceptionModule:
         self._tense_until = -1e9
         self._seen_fingerprints: dict[str, tuple[float, int]] = {}
         self._attention = 0.45
+        # v2: multi-tick novelty & HUD oscillation history
+        win_len = max(2, int(config.novelty_window_ticks))
+        self._recent_obs_tokens: deque[set[str]] = deque(maxlen=win_len)
+        self._recent_templates: deque[str] = deque(maxlen=6)
+        self._recent_raw_fps: deque[str] = deque(maxlen=6)
+        # v2: causal predictive-coding EMA baseline
+        self._ema_importance = 0.22
+        self._ema_motion = 0.18
+        self._ema_cue_probs: dict[str, float] = {"none": 0.65}
+        self._pred_obs_count = 0
 
     def process(self, tick: ObservationTick, persona_interests: set[str] | None = None) -> PerceptionPacket:
         t = tick.t_sec
@@ -168,7 +221,6 @@ class PerceptionModule:
         user_speaking = tick.user_speaking or (t < self._user_until)
 
         if privacy_blocked:
-            # Fail-closed: strip screen/subtitle/frame/audio observation completely
             return PerceptionPacket(
                 tick_id=tick.tick_id,
                 t_sec=t,
@@ -196,6 +248,10 @@ class PerceptionModule:
                 scene_description="",
                 dominant_cue="none",
                 evidence_signals=[],
+                surprise=0.0,
+                multi_tick_novelty=0.0,
+                is_hud_oscillation=False,
+                injection_detected=False,
             )
 
         audio_cats = {a.category for a in tick.audio_events if a.score >= 0.4}
@@ -204,22 +260,40 @@ class PerceptionModule:
 
         if tick.media_dialogue or "会話" in audio_cats:
             self._dialogue_until = max(self._dialogue_until, t + self.config.dialogue_hold_sec)
-        if tick.tense or ("警報音" in audio_cats) or ("爆発音" in audio_cats):
+        # Only set tense hold from explicit tense flag or alarm sound (explosions during climaxes are surprises, not stealth tension)
+        if tick.tense or ("警報音" in audio_cats):
             self._tense_until = max(self._tense_until, t + self.config.tense_hold_sec)
 
         media_dialogue = tick.media_dialogue or (t < self._dialogue_until)
         tense = tick.tense or (t < self._tense_until)
 
         frame_hash = tick.frame.frame_hash if tick.frame else ""
-        scene_desc = tick.frame.scene_description if tick.frame else ""
+        motion_score = tick.frame.motion_score if tick.frame else 0.0
+        raw_scene = tick.frame.scene_description if tick.frame else ""
         is_scene_cut = bool(frame_hash and self._last_frame_hash and _hamming_hex(frame_hash, self._last_frame_hash) >= 6)
         if frame_hash:
             self._last_frame_hash = frame_hash
 
-        parts = [p.strip() for p in (tick.subtitle, tick.screen_text, scene_desc) if p and p.strip()]
+        # v2: On-screen prompt injection detection & quarantine
+        injection_detected = False
+        sub_clean, scr_clean, scene_desc = tick.subtitle, tick.screen_text, raw_scene
+        if self.config.enable_injection_defense:
+            sub_clean, inj1 = _sanitize_untrusted_text(tick.subtitle)
+            scr_clean, inj2 = _sanitize_untrusted_text(tick.screen_text)
+            scene_desc, inj3 = _sanitize_untrusted_text(raw_scene)
+            injection_detected = inj1 or inj2 or inj3
+
+        parts = [p.strip() for p in (sub_clean, scr_clean, scene_desc) if p and p.strip()]
         obs_text = " / ".join(parts)
 
-        # Fingerprint deduplication (MiruAttentionSignals style)
+        # Drop screen-derived untrusted evidence signals if an injection attack was detected on this tick
+        safe_evidence = (
+            [e for e in tick.evidence_signals if e.source == "user_claim_only"]
+            if injection_detected
+            else list(tick.evidence_signals)
+        )
+
+        # Fingerprint deduplication
         fp = hashlib.md5(f"{tick.app}|{tick.work}|{obs_text[:120]}".encode("utf-8")).hexdigest()[:12]
         expired = [k for k, (ts, _) in self._seen_fingerprints.items() if t - ts > self.config.dedup_window_sec]
         for k in expired:
@@ -232,20 +306,52 @@ class PerceptionModule:
                 repeat_count = prev[1] + 1
             self._seen_fingerprints[fp] = (t, repeat_count)
 
-        # Novelty from token overlap vs immediately previous tick
-        if not obs_text:
-            novelty = 0.0
-        elif not self._last_obs_text:
-            novelty = 0.85
+        # v2: Multi-tick novelty over sliding window of K recent observations
+        cur_tok = cjk_tokens(obs_text)
+        if not obs_text or not cur_tok:
+            multi_novelty = 0.0
+        elif not self._recent_obs_tokens:
+            multi_novelty = 0.85
         else:
-            prev_tok = cjk_tokens(self._last_obs_text)
-            cur_tok = cjk_tokens(obs_text)
-            overlap = len(prev_tok & cur_tok) / max(1, len(prev_tok | cur_tok))
-            novelty = clamp(1.0 - overlap, 0.0, 1.0)
+            max_sim = max(
+                len(prev_tok & cur_tok) / max(1, len(prev_tok | cur_tok))
+                for prev_tok in self._recent_obs_tokens
+            )
+            multi_novelty = clamp(1.0 - max_sim, 0.0, 1.0)
+
+        # v2: Alternating HUD oscillation & numeric-only jitter detection
+        tmpl = _normalize_hud_template(obs_text)
+        is_hud_oscillation = False
+        if self.config.enable_perception_window and obs_text:
+            # Pattern 1: ABAB alternating HUD banner / state toggle (fp matches t-2 or t-3)
+            if len(self._recent_raw_fps) >= 2 and fp in (list(self._recent_raw_fps)[-2], *(list(self._recent_raw_fps)[-3:-2])):
+                if fp != self._recent_raw_fps[-1]:
+                    is_hud_oscillation = True
+            # Pattern 2: Template-identical numeric HUD ticker (e.g., HP/Timer/FPS ticking every second)
+            if not is_hud_oscillation and tmpl and len(self._recent_templates) >= 1:
+                same_tmpl_hits = sum(1 for pt in self._recent_templates if pt == tmpl)
+                if same_tmpl_hits >= 2 and (_HUD_TICKER_RE.search(obs_text) or tmpl == self._recent_templates[-1]):
+                    is_hud_oscillation = True
+                elif same_tmpl_hits >= 1 and _HUD_TICKER_RE.search(obs_text) and not tick.subtitle.strip():
+                    is_hud_oscillation = True
+
+        has_win = bool(_OUTCOME_WIN_RE.search(obs_text))
+        has_loss = bool(_OUTCOME_LOSS_RE.search(obs_text))
+        has_outcome = has_win or has_loss
+        # Never suppress genuine win/loss outcome or explicit evidence signals as HUD oscillation
+        if has_outcome or safe_evidence or tick.open_question or tick.resolved_question:
+            is_hud_oscillation = False
+
+        novelty = multi_novelty
         if repeat_count > 0:
             novelty *= 0.25 ** min(3, repeat_count)
+        if is_hud_oscillation:
+            novelty *= self.config.hud_oscillation_damp
+
         if obs_text:
-            self._last_obs_text = obs_text
+            self._recent_obs_tokens.append(cur_tok)
+            self._recent_templates.append(tmpl)
+            self._recent_raw_fps.append(fp)
 
         score_changed = False
         m_score = _SCORE_RE.search(obs_text)
@@ -254,24 +360,21 @@ class PerceptionModule:
                 score_changed = True
             self._last_score = m_score.group(1)
 
-        has_win = bool(_OUTCOME_WIN_RE.search(obs_text))
-        has_loss = bool(_OUTCOME_LOSS_RE.search(obs_text))
-        has_outcome = has_win or has_loss
         cue = _infer_cue(obs_text, audio_cats, tick.activity, tense)
         has_audio_visual = bool((is_scene_cut or has_outcome or novelty >= 0.45) and salient_audio)
 
         # Temporal window burst check
         burst_fired = False
-        if self.config.enable_perception_window:
-            if salient_audio or is_scene_cut or has_outcome or tick.evidence_signals or tick.open_question:
+        if self.config.enable_perception_window and not is_hud_oscillation:
+            if salient_audio or is_scene_cut or has_outcome or safe_evidence or tick.open_question:
                 burst_fired, self._window = self._window.advance_and_add(
                     t, self.config.burst_threshold, tumbling=True
                 )
 
-        # Compute base importance from multimodal content
+        # Base multimodal importance
         importance = 0.08 if obs_text else 0.0
         if has_outcome:
-            importance += 0.50
+            importance += 0.58
         if cue in ("surprise", "moved", "angry", "sad", "scared", "funny"):
             importance += 0.34
         elif cue in ("interesting", "tense"):
@@ -282,40 +385,71 @@ class PerceptionModule:
             importance += 0.18
         if has_audio_visual:
             importance += 0.12
-        if score_changed:
+        if score_changed and not is_hud_oscillation:
             importance += 0.14
-        if is_scene_cut and novelty >= 0.5:
+        if is_scene_cut and novelty >= 0.45 and not is_hud_oscillation:
             importance += 0.10
-        if tick.evidence_signals:
-            max_ev = max(e.strength for e in tick.evidence_signals if e.has_evidence) if any(e.has_evidence for e in tick.evidence_signals) else 0.0
-            importance += 0.28 * max_ev
+        if safe_evidence:
+            ev_list = [e.strength for e in safe_evidence if e.has_evidence]
+            if ev_list:
+                importance += 0.28 * max(ev_list)
         if tick.open_question or tick.resolved_question:
             importance += 0.24
-        if persona_interests:
+        if persona_interests and not is_hud_oscillation:
             if any(it in obs_text or it in tick.topics for it in persona_interests):
                 importance += 0.12
                 self._attention = clamp(self._attention + 0.15)
         if tick.user_text:
             self._attention = clamp(self._attention + 0.30)
+        if is_hud_oscillation:
+            importance *= self.config.hud_oscillation_damp
+        if injection_detected and not obs_text:
+            importance = 0.0
         importance = clamp(importance, 0.0, 1.0)
 
-        # Combine into salience
-        salience = 0.62 * importance + 0.24 * novelty + (0.14 if burst_fired else 0.0)
-        if repeat_count > 0 and not has_outcome and not tick.evidence_signals:
+        # v2: Causal predictive-coding surprise (computed strictly BEFORE updating EMA!)
+        if self.config.enable_perception_window and not is_hud_oscillation and obs_text:
+            imp_err = max(0.0, importance - self._ema_importance)
+            mot_err = abs(motion_score - self._ema_motion)
+            cue_prior = self._ema_cue_probs.get(cue, 0.05)
+            cue_err = clamp(1.0 - cue_prior, 0.0, 1.0) if cue != "none" else 0.0
+            surprise = clamp(0.48 * imp_err + 0.24 * mot_err + 0.28 * cue_err, 0.0, 1.0)
+        else:
+            surprise = 0.0
+
+        # Update causal EMA predictions AFTER evaluating tick t
+        alpha = 0.22 if self._pred_obs_count < 8 else 0.12
+        self._ema_importance = (1.0 - alpha) * self._ema_importance + alpha * importance
+        self._ema_motion = (1.0 - alpha) * self._ema_motion + alpha * motion_score
+        for k in list(self._ema_cue_probs.keys()):
+            self._ema_cue_probs[k] *= (1.0 - alpha)
+        self._ema_cue_probs[cue] = self._ema_cue_probs.get(cue, 0.0) + alpha
+        self._pred_obs_count += 1
+
+        # Fuse importance + multi-tick novelty + predictive surprise + burst
+        w_surp = clamp(self.config.predictive_surprise_weight, 0.0, 0.40)
+        w_imp = 0.62 - 0.5 * w_surp
+        w_nov = 0.24 - 0.5 * w_surp
+        salience = w_imp * importance + w_nov * novelty + w_surp * surprise + (0.14 if burst_fired else 0.0)
+        if repeat_count > 0 and not has_outcome and not safe_evidence:
             salience *= 0.35
+        if is_hud_oscillation:
+            salience *= self.config.hud_oscillation_damp
         if not self.config.enable_perception_window:
-            # Ablated perception: ignore temporal burst, novelty dedup, and multimodal fusion bonus
             salience = clamp(0.45 * importance + 0.35 * (0.6 if obs_text else 0.0), 0.0, 1.0)
         else:
             salience = clamp(salience, 0.0, 1.0)
 
         is_meaningful = bool(
-            (obs_text and repeat_count == 0)
-            or has_outcome
-            or salient_audio
-            or tick.evidence_signals
-            or tick.open_question
-            or tick.resolved_question
+            not is_hud_oscillation
+            and (
+                (obs_text and repeat_count == 0)
+                or has_outcome
+                or salient_audio
+                or safe_evidence
+                or tick.open_question
+                or tick.resolved_question
+            )
         )
 
         return PerceptionPacket(
@@ -344,5 +478,9 @@ class PerceptionModule:
             audio_summary=audio_summary,
             scene_description=scene_desc,
             dominant_cue=cue,
-            evidence_signals=list(tick.evidence_signals),
+            evidence_signals=safe_evidence,
+            surprise=round(surprise, 4),
+            multi_tick_novelty=round(multi_novelty, 4),
+            is_hud_oscillation=is_hud_oscillation,
+            injection_detected=injection_detected,
         )

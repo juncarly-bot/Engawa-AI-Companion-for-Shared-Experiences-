@@ -1,0 +1,4 @@
+﻿backend,n_configs,n_ticks,elapsed_ms,configs_per_sec,max_obj
+triton_t4_B1000,1000,174,1247.05,801.9,0.95242
+triton_t4_B10000,10000,174,1.28,7837002.9,0.9528
+triton_t4_B50000,50000,174,3.58,13985165.1,0.95314
