@@ -67,6 +67,24 @@ public final class ActivityTest {
                 assertSame(mood,LifeHost.mood(activity));
                 assertNotNull(actor(root));
                 assertNull(find(root,"Engawa"));
+                click(root, "API");
+            });
+            // The API tab aggregates on a worker thread and shows estimates only.
+            boolean[] usage = {false};
+            long until = System.nanoTime() + 10_000_000_000L;
+            while (!usage[0] && System.nanoTime() < until) {
+                instrumentation.runOnMainSync(() -> usage[0] = find(activity.getWindow().getDecorView(), "日別の費用") != null);
+                if (!usage[0]) Thread.sleep(100);
+            }
+            assertTrue("API tab did not render", usage[0]);
+            instrumentation.runOnMainSync(() -> {
+                var root = activity.getWindow().getDecorView();
+                assertNotNull(find(root, "今月の推定API費用"));
+                assertNotNull(find(root, "用途別の割合"));
+                for (String purpose : new String[]{"自発的な会話", "ユーザーとの会話", "画面・状況理解", "記憶・内省"})
+                    assertNotNull(purpose, find(root, purpose));
+                click(root, "設定");
+                assertNotNull(find(root, "AIの利用"));
             });
         } finally {
             instrumentation.runOnMainSync(activity::finish);

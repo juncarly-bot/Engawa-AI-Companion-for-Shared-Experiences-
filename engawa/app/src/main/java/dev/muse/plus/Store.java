@@ -22,8 +22,13 @@ final class Store extends SQLiteOpenHelper {
         return flag("offline") || text("mode", "mock").equals(Ai.DEVICE);
     }
     private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
-    static final int VERSION = 3;
+    static final int VERSION = 4;
     private static final String NARRATIVE = "CREATE TABLE IF NOT EXISTS narrative (key TEXT PRIMARY KEY, body TEXT NOT NULL, updated INTEGER NOT NULL)";
+    // v4: one row per DeepSeek attempt (numbers only). NULL token/cost columns mean "not reported", never zero.
+    private static final String USAGE = "CREATE TABLE IF NOT EXISTS api_usage (id TEXT PRIMARY KEY, at INTEGER NOT NULL, day TEXT NOT NULL, "
+            + "month TEXT NOT NULL, purpose TEXT NOT NULL, model TEXT NOT NULL, outcome TEXT NOT NULL, input INTEGER, output INTEGER, "
+            + "hit INTEGER, cost_micros REAL, reserved_micros INTEGER NOT NULL, price_id TEXT NOT NULL, jpy_per_usd REAL NOT NULL)";
+    private static final String USAGE_INDEX = "CREATE INDEX IF NOT EXISTS api_usage_month ON api_usage(month, day)";
     static synchronized Store get(Context context) {
         if (instance == null) instance = new Store(context.getApplicationContext());
         return instance;
@@ -38,11 +43,15 @@ final class Store extends SQLiteOpenHelper {
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, confidence INTEGER NOT NULL DEFAULT 100, disabled INTEGER NOT NULL DEFAULT 0, UNIQUE(kind,body,source))");
         db.execSQL(NARRATIVE);
+        db.execSQL(USAGE);
+        db.execSQL(USAGE_INDEX);
     }
     @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // v2: confidence of AI-inferred memories and a reversible "do not use" switch. Existing rows keep their data.
         // v3: one JSON row per work graph plus the relationship row "bond" (NarrativeMemory).
+        // v4: per-call API usage. Earlier months stay as the totals kept in preferences (see usageBaseline).
         if (oldVersion < 3) db.execSQL(NARRATIVE);
+        if (oldVersion < 4) { db.execSQL(USAGE); db.execSQL(USAGE_INDEX); }
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE entries ADD COLUMN confidence INTEGER NOT NULL DEFAULT 100");
             db.execSQL("ALTER TABLE entries ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0");
@@ -262,7 +271,88 @@ final class Store extends SQLiteOpenHelper {
         db.execSQL("PRAGMA secure_delete=ON");
         db.delete("entries", null, null);
         db.delete("narrative", null, null);
+        db.delete("api_usage", null, null);
         db.execSQL("VACUUM");
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
+    }
+
+    // ==================== API usage (read-only tab) ====================
+
+    /** Idempotent: INSERT OR IGNORE on the attempt id, so a repeated settle cannot add a second row. */
+    ApiUsage.Log usageLog() {
+        return call -> {
+            synchronized (Store.this) {
+                ContentValues v = new ContentValues();
+                v.put("id", call.id()); v.put("at", call.at()); v.put("day", call.day()); v.put("month", call.month());
+                v.put("purpose", call.purpose()); v.put("model", call.model()); v.put("outcome", call.outcome().name());
+                if (call.input() != null) v.put("input", call.input());
+                if (call.output() != null) v.put("output", call.output());
+                if (call.hit() != null) v.put("hit", call.hit());
+                if (call.costMicros() != null) v.put("cost_micros", call.costMicros());
+                v.put("reserved_micros", call.reservedMicros()); v.put("price_id", call.priceId());
+                v.put("jpy_per_usd", call.jpyPerUsd());
+                SQLiteDatabase db = getWritableDatabase();
+                db.insertWithOnConflict("api_usage", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+                // Thirteen months are enough for the month switcher.
+                db.delete("api_usage", "month < ?", new String[]{java.time.YearMonth.parse(call.month()).minusMonths(12).toString()});
+            }
+        };
+    }
+
+    /**
+     * Freezes the provider-reported totals of the current month that were counted before per-call logging began
+     * (pre-0.6 builds kept only monthly totals). Runs once; earlier days and purposes stay unknown, never invented.
+     */
+    synchronized void usageBaseline() {
+        if (prefs.contains("usageLogSince")) return;
+        String month = java.time.YearMonth.now().toString();
+        var edit = prefs.edit().putString("usageLogSince", java.time.LocalDate.now().toString());
+        if (month.equals(prefs.getString("reportedMonth", "")) && prefs.getLong("reportedInput", 0) + prefs.getLong("reportedOutput", 0) > 0) {
+            edit.putString("usageLegacyMonth", month)
+                    .putLong("usageLegacyInput", prefs.getLong("reportedInput", 0))
+                    .putLong("usageLegacyOutput", prefs.getLong("reportedOutput", 0))
+                    .putLong("usageLegacyHits", Math.min(prefs.getLong("reportedInput", 0), prefs.getLong("cacheHits", 0)));
+        }
+        edit.apply();
+    }
+
+    synchronized ApiUsage.Legacy usageLegacy() {
+        String month = prefs.getString("usageLegacyMonth", "");
+        if (month.isEmpty()) return null;
+        return new ApiUsage.Legacy(month, prefs.getLong("usageLegacyInput", 0), prefs.getLong("usageLegacyOutput", 0),
+                prefs.getLong("usageLegacyHits", 0), ApiUsage.JPY_PER_USD);
+    }
+
+    synchronized java.time.LocalDate usageLogSince() {
+        String since = prefs.getString("usageLogSince", "");
+        try { return since.isEmpty() ? null : java.time.LocalDate.parse(since); } catch (RuntimeException bad) { return null; }
+    }
+
+    synchronized List<ApiUsage.Call> usageRows(String month) {
+        List<ApiUsage.Call> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().query("api_usage", new String[]{"id","at","day","month","purpose","model","outcome",
+                "input","output","hit","cost_micros","reserved_micros","price_id","jpy_per_usd"}, "month=?", new String[]{month},
+                null, null, "at, rowid")) {
+            while (c.moveToNext()) {
+                ApiUsage.Outcome outcome;
+                try { outcome = ApiUsage.Outcome.valueOf(c.getString(6)); } catch (RuntimeException unknown) { outcome = ApiUsage.Outcome.UNREPORTED; }
+                out.add(new ApiUsage.Call(c.getString(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5),
+                        outcome, c.isNull(7) ? null : c.getLong(7), c.isNull(8) ? null : c.getLong(8), c.isNull(9) ? null : c.getLong(9),
+                        c.isNull(10) ? null : c.getDouble(10), c.getLong(11), c.getString(12), c.getDouble(13)));
+            }
+        }
+        return out;
+    }
+
+    /** Months with a record, newest first; always includes the current month. */
+    synchronized List<java.time.YearMonth> usageMonths() {
+        java.util.TreeSet<java.time.YearMonth> months = new java.util.TreeSet<>(java.util.Comparator.reverseOrder());
+        months.add(java.time.YearMonth.now());
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT DISTINCT month FROM api_usage", null)) {
+            while (c.moveToNext()) try { months.add(java.time.YearMonth.parse(c.getString(0))); } catch (RuntimeException ignored) {}
+        }
+        var legacy = usageLegacy();
+        if (legacy != null) try { months.add(java.time.YearMonth.parse(legacy.month())); } catch (RuntimeException ignored) {}
+        return new ArrayList<>(months);
     }
 }

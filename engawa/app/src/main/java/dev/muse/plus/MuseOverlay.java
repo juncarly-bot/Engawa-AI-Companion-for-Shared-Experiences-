@@ -393,7 +393,7 @@ public final class MuseOverlay extends Service {
                 || ("cloud".equals(mode) || "auto".equals(mode)) && store.flag("shareContext") && !store.flag("offline");
         if (!allowed || observationJob != null || !callBudget.allow(SystemClock.uptimeMillis())) return;
         callBudget.started(SystemClock.uptimeMillis(), entry.body());
-        Ai.run(store, new Ai.Request("chat", Diary.rewritePrompt(entry.body()), "", "", ""), ignored -> {}, text -> {
+        Ai.run(store, new Ai.Request("chat", Diary.rewritePrompt(entry.body()), "", "", "", ApiUsage.MEMORY), ignored -> {}, text -> {
             callBudget.finished(SystemClock.uptimeMillis(), text);
             String clean = Rules.visibleAnswer(text).strip();
             boolean kept = Diary.grounded(clean, entry.body());

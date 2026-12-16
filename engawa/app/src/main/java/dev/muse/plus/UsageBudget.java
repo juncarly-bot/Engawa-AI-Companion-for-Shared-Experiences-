@@ -8,16 +8,33 @@ import org.json.JSONObject;
 /** Estimated DeepSeek reservations, in millionths of a dollar; not actual billing. */
 final class UsageBudget {
     private final Store store;
+    private final ApiUsage.Log log;
     private long reserved;
-    private String reservedDay,reservedMonth;
+    private String reservedDay,reservedMonth,callId;
+    private long reservedAt;
     // AI requests share one serial executor. Unreported usage retains the reservation.
     static long peakMicros(long[] tokens){
         long hit=tokens.length>2?Math.max(0,Math.min(tokens[0],tokens[2])):0;
         return ((tokens[0]-hit)*300+hit*6+tokens[1]*1200+999)/1000;
     }
-    void settle(long[] tokens,boolean rejected){
-        if(reserved==0 || tokens==null && !rejected)return;
-        long delta=(rejected?0:peakMicros(tokens))-reserved;
+
+    /** Kept for callers and tests that predate the per-call record (the purpose is then unknown: user chat). */
+    void settle(long[] tokens,boolean rejected){ settle(tokens,rejected,true,ApiUsage.CHAT,"deepseek-flash"); }
+
+    /**
+     * Settles the reservation of this attempt exactly once and writes one usage row for it.
+     * sent=false means the connection failed before any request byte was written: nothing can have been billed,
+     * so the reservation is refunded and no call is counted. A 4xx rejection is refunded and counted with cost 0.
+     * Without reported usage (network error, 5xx, cancellation, stream without a usage chunk) the reservation stays
+     * in the budget and the call is counted with an unknown cost.
+     */
+    synchronized void settle(long[] tokens,boolean rejected,boolean sent,String purpose,String model){
+        if(reserved==0)return;
+        // Freeze this month's earlier totals before the first logged call adds to them.
+        store.usageBaseline();
+        long hold=reserved;
+        boolean refund=rejected || !sent;
+        long delta=refund?-hold:tokens==null?0:peakMicros(tokens)-hold;
         reserved=0;
         var edit=store.prefs.edit();
         if(reservedDay.equals(store.text("usageDay","")))
@@ -25,9 +42,18 @@ final class UsageBudget {
         if(reservedMonth.equals(store.text("usageMonth","")))
             edit.putLong("usageMonthly",Math.max(0,store.prefs.getLong("usageMonthly",0)+delta));
         edit.apply();
-        if(!rejected)record(tokens);
+        if(!sent)return;
+        if(log!=null){
+            try{
+                log.insert(ApiUsage.call(callId,reservedAt,java.time.ZoneId.systemDefault(),purpose,model,tokens,rejected,hold));
+            }catch(RuntimeException storage){
+                // A usage row must never break the conversation; the budget above is already settled.
+            }
+        }
+        if(!rejected && tokens!=null)record(tokens);
     }
-    UsageBudget(Store store) { this.store = store; }
+    UsageBudget(Store store) { this(store, store.usageLog()); }
+    UsageBudget(Store store, ApiUsage.Log log) { this.store = store; this.log = log; }
 
     // Provider-reported token counts are separate from the conservative reservation.
     static long[] reportedTokens(JSONObject response) {
@@ -77,6 +103,8 @@ final class UsageBudget {
         reserved=cost;
         reservedDay=day;
         reservedMonth=month;
+        reservedAt=System.currentTimeMillis();
+        callId=java.util.UUID.randomUUID().toString();
         return store.prefs.edit().putString("usageDay", day).putString("usageMonth", month)
                 .putLong("usageDaily", daily + cost).putLong("usageMonthly", monthly + cost).commit();
     }

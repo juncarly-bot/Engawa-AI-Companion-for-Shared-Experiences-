@@ -17,7 +17,10 @@ import org.json.JSONObject;
 
 final class Ai {
     static final java.util.concurrent.atomic.AtomicInteger visionResponses = new java.util.concurrent.atomic.AtomicInteger();
-    record Request(String task, String user, String screen, String memory, String image) {}
+    /** purpose: one of ApiUsage.PURPOSES, or empty to derive it from the task (usage statistics only). */
+    record Request(String task, String user, String screen, String memory, String image, String purpose) {
+        Request(String task, String user, String screen, String memory, String image) { this(task, user, screen, memory, image, ""); }
+    }
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
     private static Job current;
@@ -179,18 +182,19 @@ final class Ai {
                 || request.task.equals("observe") && !store.flag("observeVision"))) {
             throw new IOException("設定が変更されました");
         }
-        UsageBudget budget=new UsageBudget(store);
-        if(deepseek){
-            if(key.isBlank())throw new IllegalArgumentException("DeepSeek のAPIキーを登録してください");
-            long estimate=(system+payload).getBytes(StandardCharsets.UTF_8).length+512L+(image.isEmpty()?0:1024);
-            if(!budget.reserve(estimate,body.getInt("max_tokens"),true))
-                throw new IllegalArgumentException("DeepSeek の日額または月額上限です。利用額を確認してください");
-        }
+        if(deepseek && key.isBlank())throw new IllegalArgumentException("DeepSeek のAPIキーを登録してください");
+        // Opening does not connect; it comes before the reservation so that every reservation reaches settle().
         HttpURLConnection connection = (HttpURLConnection) (local
                 ? URI.create(url).toURL().openConnection(Proxy.NO_PROXY)
                 : URI.create(url).toURL().openConnection());
         job.connection = connection;
-        boolean rejected=false;
+        UsageBudget budget=new UsageBudget(store);
+        if(deepseek){
+            long estimate=(system+payload).getBytes(StandardCharsets.UTF_8).length+512L+(image.isEmpty()?0:1024);
+            if(!budget.reserve(estimate,body.getInt("max_tokens"),true))
+                throw new IllegalArgumentException("DeepSeek の日額または月額上限です。利用額を確認してください");
+        }
+        boolean rejected=false, sent=false;
         long[] reportedUsage = null;
         try {
             if (job.cancelled) throw new IOException("停止");
@@ -205,7 +209,11 @@ final class Ai {
                 if (gemini) connection.setRequestProperty("x-goog-api-key", key);
                 else connection.setRequestProperty("Authorization", "Bearer " + key);
             }
-            try (var output = connection.getOutputStream()) { output.write(body.toString().getBytes(StandardCharsets.UTF_8)); }
+            try (var output = connection.getOutputStream()) {
+                // From here on the request may have reached DeepSeek, so the attempt is counted.
+                sent = true;
+                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
             int status = connection.getResponseCode();
             if(deepseek && status>=400 && status<500){
                 rejected=true;
@@ -252,7 +260,8 @@ final class Ai {
                 return answer;
             }
         } finally {
-            if (deepseek) budget.settle(reportedUsage,rejected);
+            if (deepseek) budget.settle(reportedUsage, rejected, sent,
+                    ApiUsage.purpose(request.purpose(), request.task(), !image.isEmpty()), model);
             connection.disconnect();
         }
     }

@@ -52,6 +52,7 @@ public final class MainActivity extends Activity {
     private boolean foreground;
     private String page = "";
     private final Handler ui = new Handler(Looper.getMainLooper());
+    private java.time.YearMonth usageMonth;
     private Veranda veranda;
     private WebpMascot profileArt;
 
@@ -178,7 +179,9 @@ public final class MainActivity extends Activity {
         root.addView(heading);
     }
 
-    /** Frosted warm ivory 4-tab bar with crisp vector icons and soft sakura active pill. */
+    static final int TAB_HOME = 0, TAB_MEMORIES = 1, TAB_PROFILE = 2, TAB_API = 3, TAB_SETTINGS = 4;
+
+    /** Frosted warm ivory 5-tab bar with crisp vector icons and soft sakura active pill. */
     private LinearLayout tabs(int index) {
         LinearLayout wrapper = Ui.column(this);
         wrapper.setBackgroundColor(Ui.TAB_BAR);
@@ -188,18 +191,21 @@ public final class MainActivity extends Activity {
 
         LinearLayout bar = Ui.row(this);
         Ui.padding(bar, 8, 6);
-        String[] names = {"縁側", "思い出", "人物", "設定"};
+        String[] names = {"縁側", "思い出", "人物", "API", "設定"};
         int[] icons = {
                 R.drawable.ic_tab_veranda,
                 R.drawable.ic_tab_memories,
                 R.drawable.ic_tab_profile,
+                R.drawable.ic_tab_api,
                 R.drawable.ic_tab_settings
         };
-        Runnable[] actions = {this::home, this::journal, this::profile, this::settings};
-        for (int i = 0; i < 4; i++) {
+        Runnable[] actions = {this::home, this::journal, this::profile, this::apiUsage, this::settings};
+        for (int i = 0; i < names.length; i++) {
             boolean active = i == index;
             Button b = Ui.button(this, names[i], actions[i]);
             b.setTextSize(12);
+            b.setAllCaps(false);
+            b.setSingleLine(true);
             b.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
             b.setSelected(active);
             b.setGravity(Gravity.CENTER);
@@ -340,7 +346,7 @@ public final class MainActivity extends Activity {
         guide.setOnClickListener(v->settings());
         guide.setVisibility(View.GONE);
         controls.addView(guide);
-        controls.addView(tabs(0), new LinearLayout.LayoutParams(-1, -2));
+        controls.addView(tabs(TAB_HOME), new LinearLayout.LayoutParams(-1, -2));
 
         chat = new ChatPanel(this, voice, () -> { overlayVoice = false; startSpeech(); });
         LifeHost.life(this).profile(CharacterProfile.configured(store));
@@ -354,7 +360,7 @@ public final class MainActivity extends Activity {
     // ==================== TAB 2: 思い出 (MEMORIES) ====================
 
     void journal() {
-        section("思い出", 1);
+        section("思い出", TAB_MEMORIES);
 
         // 1. Stationery Diary Card (今日の日記・最近の日記)
         LinearLayout diaryCard = Ui.stationeryCard(this);
@@ -493,7 +499,7 @@ public final class MainActivity extends Activity {
     void profile() {
         CharacterProfile who = CharacterProfile.configured(store);
         var life = CompanionData.life(this);
-        section("プロフィール帳", 2);
+        section("プロフィール帳", TAB_PROFILE);
 
         // 1. Hero Portrait Card
         LinearLayout hero = Ui.column(this);
@@ -639,7 +645,7 @@ public final class MainActivity extends Activity {
     // ==================== TAB 4: 設定 (SIMPLIFIED 4-CARD SETTINGS) ====================
 
     void settings() {
-        section("設定", 3);
+        section("設定", TAB_SETTINGS);
         page = "settings";
 
         // ---- CARD 1: 一緒に過ごす ----
@@ -875,7 +881,7 @@ public final class MainActivity extends Activity {
 
     /** Life-support level & bedtime sub-screen (keeps ActivityTest compatibility). */
     private void supportSettings() {
-        section("生活サポートと日記", 3);
+        section("生活サポートと日記", TAB_SETTINGS);
         button("設定に戻る", this::settings);
         LinearLayout card = Ui.card(this);
         card.addView(Ui.text(this,
@@ -1509,6 +1515,111 @@ public final class MainActivity extends Activity {
     }
 
     private String sizeText(long bytes) { return android.text.format.Formatter.formatShortFileSize(this, bytes); }
+
+    // ==================== TAB 4: API (read-only usage) ====================
+
+    /** Read-only DeepSeek usage of one month, from the per-call records. All money is an estimate. */
+    void apiUsage() {
+        section("API", TAB_API);
+        page = "api";
+        LinearLayout body = Ui.column(this);
+        root.addView(body);
+        body.addView(Ui.text(this, "集計中…", 13, Ui.MUTED));
+        java.time.YearMonth requested = usageMonth == null ? java.time.YearMonth.now() : usageMonth;
+        new Thread(() -> {
+            store.usageBaseline();
+            List<java.time.YearMonth> months = store.usageMonths();
+            java.time.YearMonth month = months.contains(requested) ? requested : months.get(0);
+            var summary = ApiUsage.summarize(month, store.usageRows(month.toString()), java.time.LocalDate.now(),
+                    store.usageLegacy(), store.usageLogSince());
+            runOnUiThread(() -> {
+                if (!"api".equals(page) || body.getParent() != root) return;
+                usageMonth = month;
+                body.removeAllViews();
+                renderUsage(body, summary, months);
+            });
+        }, "usage-summary").start();
+    }
+
+    private void renderUsage(LinearLayout body, ApiUsage.Month m, List<java.time.YearMonth> months) {
+        boolean current = m.month().equals(java.time.YearMonth.now());
+        // Month switcher: months are newest first.
+        int at = months.indexOf(m.month());
+        LinearLayout switcher = Ui.row(this);
+        switcher.setGravity(Gravity.CENTER_VERTICAL);
+        Button older = Ui.pillButton(this, "‹", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> { usageMonth = months.get(at + 1); apiUsage(); });
+        Button newer = Ui.pillButton(this, "›", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> { usageMonth = months.get(at - 1); apiUsage(); });
+        older.setEnabled(at + 1 < months.size());
+        newer.setEnabled(at > 0);
+        older.setContentDescription("前の月");
+        newer.setContentDescription("次の月");
+        older.setAlpha(older.isEnabled() ? 1 : .35f);
+        newer.setAlpha(newer.isEnabled() ? 1 : .35f);
+        TextView name = Ui.title(this, m.month().getYear() + "年" + m.month().getMonthValue() + "月", 17);
+        name.setGravity(Gravity.CENTER);
+        switcher.addView(older, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 40)));
+        switcher.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        switcher.addView(newer, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 40)));
+        Ui.spaced(body, switcher, 4);
+
+        LinearLayout total = Ui.card(this);
+        total.addView(Ui.text(this, current ? "今月の推定API費用" : "推定API費用", 13, Ui.MUTED));
+        TextView amount = Ui.title(this, "約 " + ApiUsage.yen(m.totalYen()), 28);
+        Ui.spaced(total, amount, 2);
+        LinearLayout stats = Ui.row(this);
+        if (current) {
+            stats.addView(stat("今日", "約 " + ApiUsage.yen(m.todayYen())), new LinearLayout.LayoutParams(0, -2, 1));
+            stats.addView(stat("月末の予測", m.projectionYen() == null ? "—" : "約 " + ApiUsage.yen(m.projectionYen())),
+                    new LinearLayout.LayoutParams(0, -2, 1));
+        }
+        stats.addView(stat("呼び出し", m.calls() + " 回"), new LinearLayout.LayoutParams(0, -2, 1));
+        Double rate = m.hitRate();
+        stats.addView(stat("キャッシュヒット", rate == null ? "不明" : Math.round(rate * 100) + "%"), new LinearLayout.LayoutParams(0, -2, 1));
+        Ui.spaced(total, stats, 12);
+        Ui.spaced(body, total, 10);
+
+        LinearLayout daily = Ui.card(this);
+        daily.addView(Ui.title(this, "日別の費用", 15));
+        int today = current ? java.time.LocalDate.now().getDayOfMonth() - 1 : -1;
+        Ui.spaced(daily, new UsageChart.Days(this, m.days(), today), 8);
+        daily.getChildAt(daily.getChildCount() - 1).setLayoutParams(new LinearLayout.LayoutParams(-1, Ui.dp(this, 120)));
+        Ui.spaced(body, daily, 10);
+
+        LinearLayout purposes = Ui.card(this);
+        purposes.addView(Ui.title(this, "用途別の割合", 15));
+        double[] parts = ApiUsage.PURPOSES.stream().mapToDouble(p -> m.byPurpose().getOrDefault(p, 0.0)).toArray();
+        double logged = java.util.Arrays.stream(parts).sum();
+        View share = new UsageChart.Share(this, parts);
+        Ui.spaced(purposes, share, 10);
+        share.setLayoutParams(new LinearLayout.LayoutParams(-1, Ui.dp(this, 12)));
+        for (int i = 0; i < parts.length; i++) {
+            LinearLayout line = Ui.row(this);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            View dot = new View(this);
+            dot.setBackground(Ui.background(this, UsageChart.PURPOSE_COLORS[i], 5));
+            line.addView(dot, new LinearLayout.LayoutParams(Ui.dp(this, 10), Ui.dp(this, 10)));
+            TextView label = Ui.text(this, ApiUsage.label(ApiUsage.PURPOSES.get(i)), 13, Ui.TEXT);
+            label.setPadding(Ui.dp(this, 8), 0, 0, 0);
+            line.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+            line.addView(Ui.text(this, logged <= 0 ? "—" : Math.round(parts[i] / logged * 100) + "%", 13, Ui.MUTED));
+            Ui.spaced(purposes, line, 8);
+        }
+        Ui.spaced(body, purposes, 10);
+
+        StringBuilder note = new StringBuilder("金額は推定です（DeepSeek の公表単価、1 USD = 150円）。公式の請求額とは異なります。");
+        if (m.unknown() > 0) note.append("\n使用量が返らなかった ").append(m.unknown()).append(" 回は費用不明として金額に含めていません。");
+        if (m.legacy() != null) note.append("\n記録開始前の今月分は合計のみで、日別・用途別には含みません。");
+        TextView foot = Ui.text(this, note.toString(), 11, Ui.MUTED);
+        Ui.spaced(body, foot, 12);
+        Ui.spaced(body, new View(this), 16);
+    }
+
+    private LinearLayout stat(String label, String value) {
+        LinearLayout box = Ui.column(this);
+        box.addView(Ui.text(this, label, 11, Ui.MUTED));
+        box.addView(Ui.text(this, value, 15, Ui.TEXT));
+        return box;
+    }
 
     // ==================== Retired on-device LLM files ====================
 
