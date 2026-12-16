@@ -26,10 +26,14 @@ public final class ActivityTest {
         try {
             instrumentation.runOnMainSync(() -> {
                 var root = activity.getWindow().getDecorView();
+                assertFalse(findInput(root).isShown());
+                assertTrue(actor(root).performClick());
                 EditText input = findInput(root);
+                assertTrue(input.isShown());
                 assertNotNull(input);
                 input.setText("テスト質問");
                 click(root, "送信");
+                assertFalse(input.isShown());
             });
             long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
             boolean[] visible = {false};
@@ -41,13 +45,46 @@ public final class ActivityTest {
             assertTrue("mock response did not render", visible[0]);
             instrumentation.runOnMainSync(() -> {
                 var root = activity.getWindow().getDecorView();
+                var engine=LifeHost.life(activity);
+                var mood=LifeHost.mood(activity);
+                click(root, "思い出");
+                assertNotNull(find(root,"今日の様子"));
+                click(root,"日記を書く・検索する");
+                click(root,"思い出に戻る");
+                assertNotNull(find(root,"日記"));
+                click(root,"人物");
+                assertNotNull(find(root,"好きなもの"));
                 click(root, "設定");
+                click(root,"生活サポートと日記");
+                assertNotNull(find(root,"就寝の目安"));
+                click(root,"設定に戻る");
                 if (!android.provider.Settings.canDrawOverlays(activity)) {
                     click(root, "常駐を開始");
                     assertNull(MuseOverlay.active);
                 }
-                click(root, "会話に戻る");
-                assertNotNull(find(root, "Engawa"));
+                click(root,"縁側");
+                assertSame(engine,LifeHost.life(activity));
+                assertSame(mood,LifeHost.mood(activity));
+                assertNotNull(actor(root));
+                assertNull(find(root,"Engawa"));
+                click(root, "API");
+            });
+            // The API tab aggregates on a worker thread and shows estimates only.
+            boolean[] usage = {false};
+            long until = System.nanoTime() + 10_000_000_000L;
+            while (!usage[0] && System.nanoTime() < until) {
+                instrumentation.runOnMainSync(() -> usage[0] = find(activity.getWindow().getDecorView(), "日別の費用") != null);
+                if (!usage[0]) Thread.sleep(100);
+            }
+            assertTrue("API tab did not render", usage[0]);
+            instrumentation.runOnMainSync(() -> {
+                var root = activity.getWindow().getDecorView();
+                assertNotNull(find(root, "今月の推定API費用"));
+                assertNotNull(find(root, "用途別の割合"));
+                for (String purpose : new String[]{"自発的な会話", "ユーザーとの会話", "画面・状況理解", "記憶・内省"})
+                    assertNotNull(purpose, find(root, purpose));
+                click(root, "設定");
+                assertNotNull(find(root, "AIの利用"));
             });
         } finally {
             instrumentation.runOnMainSync(activity::finish);
@@ -68,7 +105,16 @@ public final class ActivityTest {
         }
     }
 
-    private static void click(View root, String text) {
+    private static View actor(View view){
+        if("キャラクターに話しかける".contentEquals(view.getContentDescription()==null?"":view.getContentDescription()))return view;
+        if(view instanceof ViewGroup group)for(int i=0;i<group.getChildCount();i++){
+            View found=actor(group.getChildAt(i));
+            if(found!=null)return found;
+        }
+        return null;
+    }
+
+    static void click(View root, String text) {
         Button found = findButton(root, text);
         assertNotNull("Missing button: " + text, found);
         assertTrue(found.performClick());

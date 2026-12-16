@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.8.2' }
+android {
+ namespace 'dev.muse.plus'
+ compileSdk 35
+ defaultConfig {minSdk 34;targetSdk 35}
+ sourceSets.main.assets.srcDir(System.getenv('ARTWORK'))
+ compileOptions {sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
+ testOptions.unitTests.includeAndroidResources=true
+ testOptions.unitTests.all {systemProperty "robolectric.dependency.repo.url","https://repo.maven.apache.org/maven2"}
+}
+dependencies {testImplementation 'junit:junit:4.13.2';testImplementation 'org.robolectric:robolectric:4.14.1'}
+if(System.getenv('ROBO_SDK_DIR')) android.testOptions.unitTests.all {systemProperty 'robolectric.dependency.dir',System.getenv('ROBO_SDK_DIR')}

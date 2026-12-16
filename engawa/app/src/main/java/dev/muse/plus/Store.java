@@ -19,30 +19,59 @@ final class Store extends SQLiteOpenHelper {
     Context context() { return appContext; }
 
     boolean localAudioOnly() {
-        return flag("offline") || text("mode", "mock").equals("embedded");
+        return flag("offline") || text("mode", "mock").equals(Ai.DEVICE);
     }
-    private static final String[] COLUMNS = {"id","kind","body","source","weight","updated"};
+    private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
+    static final int VERSION = 4;
+    private static final String NARRATIVE = "CREATE TABLE IF NOT EXISTS narrative (key TEXT PRIMARY KEY, body TEXT NOT NULL, updated INTEGER NOT NULL)";
+    // v4: one row per DeepSeek attempt (numbers only). NULL token/cost columns mean "not reported", never zero.
+    private static final String USAGE = "CREATE TABLE IF NOT EXISTS api_usage (id TEXT PRIMARY KEY, at INTEGER NOT NULL, day TEXT NOT NULL, "
+            + "month TEXT NOT NULL, purpose TEXT NOT NULL, model TEXT NOT NULL, outcome TEXT NOT NULL, input INTEGER, output INTEGER, "
+            + "hit INTEGER, cost_micros REAL, reserved_micros INTEGER NOT NULL, price_id TEXT NOT NULL, jpy_per_usd REAL NOT NULL)";
+    private static final String USAGE_INDEX = "CREATE INDEX IF NOT EXISTS api_usage_month ON api_usage(month, day)";
     static synchronized Store get(Context context) {
         if (instance == null) instance = new Store(context.getApplicationContext());
         return instance;
     }
-    private Store(Context context) {
-        super(context, "muse.db", null, 1);
+    private Store(Context context) { this(context, "muse.db"); }
+    /** Separate database names are only used by migration tests. */
+    Store(Context context, String name) {
+        super(context, name, null, VERSION);
         appContext = context;
         prefs = context.getSharedPreferences("muse", Context.MODE_PRIVATE);
     }
     @Override public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, UNIQUE(kind,body,source))");
+        db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, confidence INTEGER NOT NULL DEFAULT 100, disabled INTEGER NOT NULL DEFAULT 0, UNIQUE(kind,body,source))");
+        db.execSQL(NARRATIVE);
+        db.execSQL(USAGE);
+        db.execSQL(USAGE_INDEX);
     }
-    @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { }
+    @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // v2: confidence of AI-inferred memories and a reversible "do not use" switch. Existing rows keep their data.
+        // v3: one JSON row per work graph plus the relationship row "bond" (NarrativeMemory).
+        // v4: per-call API usage. Earlier months stay as the totals kept in preferences (see usageBaseline).
+        if (oldVersion < 3) db.execSQL(NARRATIVE);
+        if (oldVersion < 4) { db.execSQL(USAGE); db.execSQL(USAGE_INDEX); }
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE entries ADD COLUMN confidence INTEGER NOT NULL DEFAULT 100");
+            db.execSQL("ALTER TABLE entries ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0");
+        }
+    }
     String text(String key, String fallback) { return prefs.getString(key, fallback); }
+    boolean permitted(String app) {
+        return Rules.permittedPackage(app,flag("ordinaryApps")?"*":text("allow",""),text("deny",""));
+    }
     boolean flag(String key) { return prefs.getBoolean(key, false); }
     int number(String key, int fallback) { return prefs.getInt(key, fallback); }
 
     synchronized long add(String kind, String body, String source, int weight) {
-        return write(getWritableDatabase(), kind, body, source, weight, System.currentTimeMillis());
+        return add(kind, body, source, weight, 100);
     }
-    private long write(SQLiteDatabase db, String kind, String body, String source, int weight, long updated) {
+    /** confidence is the model's own score for AI-inferred entries; user-entered rows use 100. */
+    synchronized long add(String kind, String body, String source, int weight, int confidence) {
+        return write(getWritableDatabase(), kind, body, source, weight, System.currentTimeMillis(), confidence);
+    }
+    private long write(SQLiteDatabase db, String kind, String body, String source, int weight, long updated, int confidence) {
         String normalized = body.strip().replaceAll("\\s+", " ");
         if (normalized.isEmpty()) return -1;
         normalized = normalized.substring(0, Math.min(normalized.length(), 4000));
@@ -52,6 +81,7 @@ final class Store extends SQLiteOpenHelper {
         values.put("source", source);
         values.put("weight", Math.max(1, Math.min(5, weight)));
         values.put("updated", updated);
+        values.put("confidence", Math.max(0, Math.min(100, confidence)));
         if (!kind.equals("chat")) {
             String[] args = {kind, normalized, source};
             try (Cursor cursor = db.query("entries", new String[]{"id"}, "kind=? AND body=? AND source=?",
@@ -95,17 +125,113 @@ final class Store extends SQLiteOpenHelper {
     List<JSONObject> related(String query) {
         ArrayList<JSONObject> matches = new ArrayList<>(rows("memory", 500));
         java.util.Map<Long, Integer> scores = new java.util.HashMap<>();
+        long now = System.currentTimeMillis();
         matches.removeIf(row -> {
-            int relevance = Rules.relevance(query, row.optString("body"));
-            int bonus = Rules.sharedAppBonus(query, row.optString("body"));
-            scores.put(row.optLong("id"), 3 * relevance + row.optInt("weight") + bonus);
-            return relevance == 0 && bonus == 0 && !row.optString("kind").equals("open");
+            if (row.optLong("disabled") != 0) return true;
+            String body=row.optString("body");
+            boolean shared=body.startsWith("共同体験（AI の推測）");
+            if(shared && !ViewingSession.matches(text("workTitle",""),body))return true;
+            if(shared){
+                String detail=query.replaceFirst("^[a-zA-Z0-9_.]+\\s*","");
+                if(Rules.relevance(detail,body.substring(body.indexOf('\n')+1))==0)return true;
+            }
+            int score = MemoryRank.score(row.optString("kind"), body, row.optString("source"), row.optInt("weight"),
+                    row.optLong("updated"), row.optInt("confidence", 100), false, query, now);
+            scores.put(row.optLong("id"), score);
+            return score < 0;
         });
         matches.sort(Comparator.comparingInt((JSONObject row) -> scores.get(row.optLong("id"))).reversed());
-        return matches.subList(0, Math.min(matches.size(), 4));
+        return matches.subList(0, Math.min(matches.size(), MemoryRank.RECALL_LIMIT));
+    }
+    /** Disabled memories stay visible and exportable but are never retrieved for the model. */
+    /** Durable rows of NarrativeMemory. Raw screen text, images and audio are never written here. */
+    NarrativeMemory.Persistence narrative() {
+        return new NarrativeMemory.Persistence() {
+            @Override public String read(String key) {
+                synchronized (Store.this) {
+                    try (Cursor c = getReadableDatabase().query("narrative", new String[]{"body"}, "key=?", new String[]{key}, null, null, null)) {
+                        return c.moveToFirst() ? c.getString(0) : null;
+                    }
+                }
+            }
+            @Override public void write(String key, String value) {
+                synchronized (Store.this) {
+                    ContentValues v = new ContentValues();
+                    v.put("key", key); v.put("body", value); v.put("updated", System.currentTimeMillis());
+                    getWritableDatabase().insertWithOnConflict("narrative", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+                }
+            }
+            @Override public void delete(String key) {
+                synchronized (Store.this) { getWritableDatabase().delete("narrative", "key=?", new String[]{key}); }
+            }
+            @Override public List<String> keys(String prefix) {
+                synchronized (Store.this) {
+                    List<String> out = new ArrayList<>();
+                    try (Cursor c = getReadableDatabase().query("narrative", new String[]{"key"}, "key LIKE ? ESCAPE '\\'",
+                            new String[]{prefix.replace("%", "\\%").replace("_", "\\_") + "%"}, null, null, "key")) {
+                        while (c.moveToNext()) out.add(c.getString(0));
+                    }
+                    return out;
+                }
+            }
+        };
+    }
+
+    /** Long-tail candidates for NarrativeMemory: rows containing the longest query words (AND, then OR). */
+    synchronized List<JSONObject> like(String query, int limit) {
+        List<String> words = NarrativeMemory.prefilterWords(query);
+        if (words.isEmpty()) return List.of();
+        for (String join : new String[]{" AND ", " OR "}) {
+            StringBuilder where = new StringBuilder("kind NOT IN ('chat','log','feedback') AND disabled=0 AND (");
+            String[] args = new String[words.size()];
+            for (int i = 0; i < words.size(); i++) {
+                if (i > 0) where.append(join);
+                where.append("body LIKE ? ESCAPE '\\'");
+                args[i] = "%" + words.get(i).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+            }
+            ArrayList<JSONObject> out = new ArrayList<>();
+            try (Cursor cursor = getReadableDatabase().query("entries", COLUMNS, where.append(')').toString(), args,
+                    null, null, "weight DESC, id DESC", Integer.toString(limit))) {
+                while (cursor.moveToNext()) {
+                    JSONObject row = new JSONObject();
+                    try {
+                        for (int i = 0; i < COLUMNS.length; i++) row.put(COLUMNS[i], i == 0 || i >= 4 ? cursor.getLong(i) : cursor.getString(i));
+                    } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+                    out.add(row);
+                }
+            }
+            if (!out.isEmpty() || words.size() == 1) return out;
+        }
+        return List.of();
+    }
+
+    /** Deleting a work also deletes the approved shared-experience memories tagged with its title. */
+    synchronized int deleteWorkEntries(String title) { return deleteWorkEntries(title, "").size(); }
+
+    /** Also removes the diary sentences made from the work and from the deleted memories. */
+    synchronized java.util.Set<String> deleteWorkEntries(String title, String workKey) {
+        java.util.Set<String> refs = new java.util.HashSet<>();
+        for (JSONObject row : rows("memory", 10000)) {
+            if (NarrativeMemory.tagged(title, row.optString("body"))) {
+                getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(row.optLong("id"))});
+                refs.add("entry:" + row.optLong("id"));
+            }
+        }
+        java.util.Set<String> diaryRefs = new java.util.HashSet<>(refs);
+        if (!workKey.isEmpty()) diaryRefs.add("work:" + workKey);
+        if (!workKey.isEmpty() || !refs.isEmpty()) new Diary.Book(narrative()).forgetSources(diaryRefs, workKey.isEmpty() ? null : title);
+        return refs;
+    }
+
+    synchronized void setDisabled(long id, boolean disabled) {
+        ContentValues values = new ContentValues();
+        values.put("disabled", disabled ? 1 : 0);
+        getWritableDatabase().update("entries", values, "id=?", new String[]{Long.toString(id)});
     }
     synchronized void delete(long id) {
         getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(id)});
+        // Deleting a memory removes the diary sentence written from it.
+        new Diary.Book(narrative()).forgetSource("entry:" + id, null);
     }
     synchronized void edit(long id, String body, int weight) {
         if (body.isBlank()) return;
@@ -128,8 +254,13 @@ final class Store extends SQLiteOpenHelper {
                 if (!Rules.MEMORY_KINDS.contains(kind)) throw new IllegalArgumentException("記憶の分類が不正です");
                 String source = row.optString("source");
                 if (!source.equals("user") && !source.equals("ai")) source = "import";
-                write(db, kind, row.getString("body"), source, row.optInt("weight", 3),
-                        row.optLong("updated", System.currentTimeMillis()));
+                long id = write(db, kind, row.getString("body"), source, row.optInt("weight", 3),
+                        row.optLong("updated", System.currentTimeMillis()), row.optInt("confidence", 100));
+                if (row.optLong("disabled") != 0 && id >= 0) {
+                    ContentValues off = new ContentValues();
+                    off.put("disabled", 1);
+                    db.update("entries", off, "id=?", new String[]{Long.toString(id)});
+                }
             }
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
@@ -137,9 +268,92 @@ final class Store extends SQLiteOpenHelper {
     @android.annotation.SuppressLint("ApplySharedPref") // Erasure must persist before reporting completion.
     synchronized void clearAll() {
         SQLiteDatabase db = getWritableDatabase();
-        db.execSQL("PRAGMA secure_delete=ON");
+        // This PRAGMA returns a row, which execSQL rejects on Android ("Queries can be performed using ... rawQuery").
+        try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }
         db.delete("entries", null, null);
+        db.delete("narrative", null, null);
+        db.delete("api_usage", null, null);
         db.execSQL("VACUUM");
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
+    }
+
+    // ==================== API usage (read-only tab) ====================
+
+    /** Idempotent: INSERT OR IGNORE on the attempt id, so a repeated settle cannot add a second row. */
+    ApiUsage.Log usageLog() {
+        return call -> {
+            synchronized (Store.this) {
+                ContentValues v = new ContentValues();
+                v.put("id", call.id()); v.put("at", call.at()); v.put("day", call.day()); v.put("month", call.month());
+                v.put("purpose", call.purpose()); v.put("model", call.model()); v.put("outcome", call.outcome().name());
+                if (call.input() != null) v.put("input", call.input());
+                if (call.output() != null) v.put("output", call.output());
+                if (call.hit() != null) v.put("hit", call.hit());
+                if (call.costMicros() != null) v.put("cost_micros", call.costMicros());
+                v.put("reserved_micros", call.reservedMicros()); v.put("price_id", call.priceId());
+                v.put("jpy_per_usd", call.jpyPerUsd());
+                SQLiteDatabase db = getWritableDatabase();
+                db.insertWithOnConflict("api_usage", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+                // Thirteen months are enough for the month switcher.
+                db.delete("api_usage", "month < ?", new String[]{java.time.YearMonth.parse(call.month()).minusMonths(12).toString()});
+            }
+        };
+    }
+
+    /**
+     * Freezes the provider-reported totals of the current month that were counted before per-call logging began
+     * (pre-0.6 builds kept only monthly totals). Runs once; earlier days and purposes stay unknown, never invented.
+     */
+    synchronized void usageBaseline() {
+        if (prefs.contains("usageLogSince")) return;
+        String month = java.time.YearMonth.now().toString();
+        var edit = prefs.edit().putString("usageLogSince", java.time.LocalDate.now().toString());
+        if (month.equals(prefs.getString("reportedMonth", "")) && prefs.getLong("reportedInput", 0) + prefs.getLong("reportedOutput", 0) > 0) {
+            edit.putString("usageLegacyMonth", month)
+                    .putLong("usageLegacyInput", prefs.getLong("reportedInput", 0))
+                    .putLong("usageLegacyOutput", prefs.getLong("reportedOutput", 0))
+                    .putLong("usageLegacyHits", Math.min(prefs.getLong("reportedInput", 0), prefs.getLong("cacheHits", 0)));
+        }
+        edit.apply();
+    }
+
+    synchronized ApiUsage.Legacy usageLegacy() {
+        String month = prefs.getString("usageLegacyMonth", "");
+        if (month.isEmpty()) return null;
+        return new ApiUsage.Legacy(month, prefs.getLong("usageLegacyInput", 0), prefs.getLong("usageLegacyOutput", 0),
+                prefs.getLong("usageLegacyHits", 0), ApiUsage.JPY_PER_USD);
+    }
+
+    synchronized java.time.LocalDate usageLogSince() {
+        String since = prefs.getString("usageLogSince", "");
+        try { return since.isEmpty() ? null : java.time.LocalDate.parse(since); } catch (RuntimeException bad) { return null; }
+    }
+
+    synchronized List<ApiUsage.Call> usageRows(String month) {
+        List<ApiUsage.Call> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().query("api_usage", new String[]{"id","at","day","month","purpose","model","outcome",
+                "input","output","hit","cost_micros","reserved_micros","price_id","jpy_per_usd"}, "month=?", new String[]{month},
+                null, null, "at, rowid")) {
+            while (c.moveToNext()) {
+                ApiUsage.Outcome outcome;
+                try { outcome = ApiUsage.Outcome.valueOf(c.getString(6)); } catch (RuntimeException unknown) { outcome = ApiUsage.Outcome.UNREPORTED; }
+                out.add(new ApiUsage.Call(c.getString(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5),
+                        outcome, c.isNull(7) ? null : c.getLong(7), c.isNull(8) ? null : c.getLong(8), c.isNull(9) ? null : c.getLong(9),
+                        c.isNull(10) ? null : c.getDouble(10), c.getLong(11), c.getString(12), c.getDouble(13)));
+            }
+        }
+        return out;
+    }
+
+    /** Months with a record, newest first; always includes the current month. */
+    synchronized List<java.time.YearMonth> usageMonths() {
+        java.util.TreeSet<java.time.YearMonth> months = new java.util.TreeSet<>(java.util.Comparator.reverseOrder());
+        months.add(java.time.YearMonth.now());
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT DISTINCT month FROM api_usage", null)) {
+            while (c.moveToNext()) try { months.add(java.time.YearMonth.parse(c.getString(0))); } catch (RuntimeException ignored) {}
+        }
+        var legacy = usageLegacy();
+        if (legacy != null) try { months.add(java.time.YearMonth.parse(legacy.month())); } catch (RuntimeException ignored) {}
+        return new ArrayList<>(months);
     }
 }

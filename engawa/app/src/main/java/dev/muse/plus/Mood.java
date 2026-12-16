@@ -43,12 +43,19 @@ final class Mood {
     synchronized void event(String event, Double valence, Double arousal) {
         relax(System.currentTimeMillis());
         float[] delta = switch (event) {
-            case "win", "pet", "funny" -> new float[]{.14f, .03f, 0, .08f, -.04f, 0, .03f, -.08f};
-            case "loss", "sad" -> new float[]{-.08f, 0, 0, -.04f, .12f, .03f, 0, 0};
+            case "win", "pet", "funny","moved","shy" -> new float[]{.14f, .03f, 0, .08f, -.04f, 0, .03f, -.08f};
+            case "loss", "sad","scared","frustrated" -> new float[]{-.08f, 0, 0, -.04f, .12f, .03f, 0, 0};
             case "surprise" -> new float[]{.02f, .12f, -.04f, .08f, .03f, .03f, 0, -.04f};
             case "interesting" -> new float[]{.03f, .14f, 0, .02f, 0, .08f, 0, -.08f};
             case "night", "sleep" -> new float[]{0, 0, .04f, -.15f, 0, -.06f, 0, 0};
             case "talk" -> new float[]{.03f, .03f, 0, .02f, 0, 0, .02f, -.06f};
+            // Shared concentration during games or study; it relaxes back like the other dimensions.
+            case "focus" -> new float[]{0, .02f, .02f, 0, 0, .08f, 0, -.04f};
+            // Story feelings (Appraisal). They decay like the other dimensions and through Miru valence.
+            case "angry" -> new float[]{-.06f, .02f, -.1f, .06f, .06f, .02f, 0, -.06f};
+            case "disappointed" -> new float[]{-.08f, 0, -.02f, -.05f, .05f, 0, 0, 0};
+            case "worry" -> new float[]{-.02f, .03f, -.05f, 0, .12f, .03f, .02f, -.04f};
+            case "relief" -> new float[]{.06f, 0, .08f, 0, -.1f, 0, .02f, -.03f};
             default -> new float[0];
         };
         for (int i = 0; i < delta.length; i++) values[i] = Math.max(0, Math.min(1, values[i] + delta[i]));
@@ -56,11 +63,17 @@ final class Mood {
         if (event.equals("rest") || event.equals("tea")) values[9] = Math.min(1, values[9] + .1f);
         double[] target = switch (event) {
             case "win", "pet", "funny" -> new double[]{.7, .65};
+            case "scared","frustrated" -> new double[]{-.55,.8};
+            case "moved","shy" -> new double[]{.5,.42};
             case "loss", "sad" -> new double[]{-.6, .35};
             case "surprise" -> new double[]{.15, .8};
             case "interesting" -> new double[]{.25, .55};
             case "night", "sleep" -> new double[]{-.05, .1};
             case "talk" -> new double[]{.2, .4};
+            case "angry" -> new double[]{-.5, .75};
+            case "disappointed" -> new double[]{-.45, .3};
+            case "worry" -> new double[]{-.2, .5};
+            case "relief" -> new double[]{.35, .25};
             default -> null;
         };
         if (target != null) {
@@ -68,18 +81,37 @@ final class Mood {
             miru = MiruEmotionDynamics.update(miru, supplied ? valence : target[0], supplied ? arousal : target[1], System.currentTimeMillis());
         }
         emotion = event;
-        emotionUntil = android.os.SystemClock.elapsedRealtime() + 5000;
+        long hold=switch(event){
+            case "surprise" -> 1800;
+            case "angry", "disappointed" -> 6000;
+            case "interesting","funny","pet" -> 3200;
+            case "loss","sad" -> 5500;
+            default -> 4500;
+        };
+        emotionUntil = android.os.SystemClock.elapsedRealtime() + Math.round(hold*(.85+.3*miru.arousal()));
         save();
     }
+
+    synchronized double activation(){relax(System.currentTimeMillis());return miru.arousal();}
 
     synchronized String expression() {
         relax(System.currentTimeMillis());
         if (android.os.SystemClock.elapsedRealtime() < emotionUntil) {
             return switch (emotion) {
-                case "win", "pet", "funny" -> "happy";
+                case "win", "pet" -> "happy";
+                case "funny" -> "laugh";
+                case "angry","shy" -> emotion;
+                case "moved" -> "tear";
+                case "scared" -> "worry";
+                case "frustrated" -> "pout";
+                case "tea", "rest" -> "relaxed";
                 case "surprise" -> "surprise";
                 case "loss", "sad" -> "sad";
                 case "interesting" -> "think";
+                case "focus" -> "serious";
+                case "disappointed" -> "sad";
+                case "worry" -> "worry";
+                case "relief" -> "relaxed";
                 case "sleep", "night" -> "sleep";
                 default -> "idle";
             };
@@ -91,6 +123,13 @@ final class Mood {
         if (miru.valence() < -.45) return "sad";
         if (miru.valence() > .5) return "happy";
         return "idle";
+    }
+
+    /** One of MoodMath.LABELS. It shapes tone and expression only; it never changes observed facts. */
+    synchronized String label() {
+        relax(System.currentTimeMillis());
+        boolean recent = android.os.SystemClock.elapsedRealtime() < emotionUntil;
+        return MoodMath.label(values.clone(), recent ? emotion : null, miru.valence());
     }
 
     synchronized float energy() { return values[3]; }

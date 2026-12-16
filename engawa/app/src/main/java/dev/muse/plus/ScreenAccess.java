@@ -23,9 +23,20 @@ import java.util.function.Consumer;
 
 public final class ScreenAccess extends AccessibilityService {
     record Target(int id, String app) {}
-    record Frame(String app, String text, long hash, String image, long capturedAt) {}
+    record Frame(String app, String text, long hash, String image, long capturedAt,String lower) {
+        Frame(String app,String text,long hash,String image,long capturedAt){
+            this(app,text,hash,image,capturedAt,null);
+        }
+    }
     static ScreenAccess active;
     private static boolean mlKitReady;
+
+    // ML Kit is process-wide. Both service rebinds and diagnostic readers share this initializer.
+    static synchronized void ensureOcr(android.content.Context context) {
+        if (mlKitReady) return;
+        MlKit.initialize(context.getApplicationContext());
+        mlKitReady = true;
+    }
     private TextRecognizer ocr;
     private boolean chinese;
     private long lastCapture;
@@ -44,26 +55,119 @@ public final class ScreenAccess extends AccessibilityService {
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
         CharSequence pkg = event.getPackageName();
         if (pkg == null || pkg.toString().equals(getPackageName())) return;
+        if(event.getEventType()==AccessibilityEvent.TYPE_VIEW_SCROLLED && scrollStarted>0 && event.getEventTime()>=scrollStarted
+                && SystemClock.uptimeMillis()-scrollStarted<=2000 && (event.getScrollDeltaY()!=0 || event.getScrollY()>0))
+            scrollWindow=event.getWindowId();
         MuseOverlay.screenChanged(pkg.toString());
     }
 
+    private int scrollWindow=-1;
+    private long scrollStarted;
+    void beginScrollCheck(){scrollWindow=-1;scrollStarted=SystemClock.uptimeMillis();}
+    boolean didScroll(Target t){return scrollWindow==t.id() && SystemClock.uptimeMillis()-scrollStarted<=2000;}
+    boolean containsText(Target t,String query){
+        String text=t.equals(target())?treeText(t.id()):null;
+        return text!=null && text.contains(query);
+    }
     boolean gestureAllowed() { return target() != null; }
+    boolean playbackSafe(String app) {
+        Target current=target();
+        return current!=null && current.app().equals(app) && treeText(current.id())!=null;
+    }
     boolean stillOn(String app) {
         Target current = target();
         return current != null && current.app().equals(app);
+    }
+
+    record Snapshot(Target target,int structure) {}
+    Snapshot snapshot(){
+        Target t=target();
+        if(t==null)return null;
+        String text=treeText(t.id());
+        return text==null?null:new Snapshot(t,text.hashCode());
+    }
+
+    java.util.List<String> buttonLabels(Snapshot expected){
+        var result=new java.util.LinkedHashSet<String>();
+        if(!expected.equals(snapshot()))return java.util.List.of();
+        for(var w:getWindows()){
+            if(w.getId()!=expected.target.id())continue;
+            var nodes=new ArrayDeque<AccessibilityNodeInfo>();
+            var root=w.getRoot();
+            if(root==null)return java.util.List.of();
+            nodes.add(root);
+            int left=600;
+            while(!nodes.isEmpty() && left-->0 && result.size()<16){
+                var n=nodes.removeFirst();
+                if(n.isVisibleToUser() && n.isEnabled() && n.isClickable() && !n.isEditable() && !n.isPassword()){
+                    var value=n.getText()!=null?n.getText():n.getContentDescription();
+                    if(value!=null && safeLabel(value.toString()))result.add(value.toString());
+                }
+                for(int i=0;i<Math.min(100,n.getChildCount());i++){
+                    var child=n.getChild(i);
+                    if(child!=null)nodes.add(child);
+                }
+            }
+        }
+        return java.util.List.copyOf(result);
+    }
+
+    static boolean safeLabel(String s){
+        return s.length()<=36 && !s.isBlank() && !Rules.confidential(s)
+                && !s.matches("(?is).*(購入|決済|送信|削除|消去|権限|許可|契約|注文|同意|登録|課金|支払|送金|承認|delete|buy|send|pay|allow|confirm|https?://|@|[\\r\\n]).*");
+    }
+
+    // Require an unambiguous visible accessible control. Never guess coordinates.
+    AccessibilityNodeInfo control(Snapshot expected,String label){
+        if(expected==null || !expected.equals(snapshot()))return null;
+        AccessibilityNodeInfo found=null;
+        for(var w:getWindows()){
+            if(w.getId()!=expected.target.id())continue;
+            var nodes=new ArrayDeque<AccessibilityNodeInfo>();
+            var root=w.getRoot();
+            if(root==null)return null;
+            nodes.add(root);
+            int count=0;
+            while(!nodes.isEmpty() && ++count<=600){
+                var n=nodes.removeFirst();
+                if(n.isVisibleToUser() && n.isEnabled() && !n.isEditable() &&
+                        (label.equals(n.getText()==null?"":n.getText().toString()) ||
+                         label.equals(n.getContentDescription()==null?"":n.getContentDescription().toString()))){
+                    var button=n;
+                    for(int i=0;i<2 && button!=null && !button.isClickable();i++)button=button.getParent();
+                    if(button!=null && button.isClickable() && button.isEnabled() && button.isVisibleToUser()){
+                        if(found!=null && !found.equals(button))return null;
+                        found=button;
+                    }
+                }
+                for(int i=0;i<Math.min(100,n.getChildCount());i++){
+                    var child=n.getChild(i);
+                    if(child!=null)nodes.add(child);
+                }
+            }
+            if(!nodes.isEmpty())return null;
+        }
+        return found;
+    }
+    String foregroundApp() {
+        Target t=target();
+        return t==null ? "" : t.app();
     }
 
     private Target target() {
         PowerManager power = getSystemService(PowerManager.class);
         if (!power.isInteractive() || getSystemService(KeyguardManager.class).isKeyguardLocked()) return null;
         Store store = Store.get(this);
-        for (AccessibilityWindowInfo window : getWindows()) {
+        var windows = getWindows();
+        // A display capture can include the IME and its private suggestions.
+        for (var window : windows) if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null;
+        for (AccessibilityWindowInfo window : windows) {
             if (window.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
             AccessibilityNodeInfo root = window.getRoot();
             if (root == null || root.getPackageName() == null) continue;
             String pkg = root.getPackageName().toString();
             if (pkg.equals(getPackageName())) return null;
-            if (!Rules.permittedPackage(pkg, store.text("allow", ""), store.text("deny", ""))) return null;
+            if (!store.permitted(pkg)) return null;
             return new Target(window.getId(), pkg);
         }
         return null;
@@ -72,7 +176,7 @@ public final class ScreenAccess extends AccessibilityService {
     void capture(boolean includeImage, Consumer<Frame> success, Consumer<String> failure) {
         Target target = target();
         if (target == null) {
-            failure.accept("画面参照には Android 14 以降と許可リスト内の画面が必要です");
+            failure.accept("画面参照には Android 14 以降と観察できるアプリの画面が必要です");
             return;
         }
         if (captureInFlight || SystemClock.uptimeMillis() - lastCapture < 1100) {
@@ -114,17 +218,15 @@ public final class ScreenAccess extends AccessibilityService {
                         Math.max(1, pixels.getHeight() * 1280 / edge), true);
                 if (pixels != scaled) pixels.recycle();
                 long hash = differenceHash(scaled);
+                int height=scaled.getHeight();
                 String image = includeImage ? jpeg(scaled) : "";
                 // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
                 main.removeCallbacks(timeout);
-                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", hash, image,
+                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", null, hash, image,
                         success, failure);
                 main.postDelayed(textFallback, 5500);
                 try {
-                    if (!mlKitReady) {
-                        MlKit.initialize(getApplicationContext());
-                        mlKitReady = true;
-                    }
+                    ensureOcr(ScreenAccess.this);
                     boolean useChinese = Store.get(ScreenAccess.this).flag("ocrChinese");
                     if (ocr == null || chinese != useChinese) {
                         if (ocr != null) ocr.close();
@@ -137,12 +239,20 @@ public final class ScreenAccess extends AccessibilityService {
                         main.removeCallbacks(textFallback);
                         scaled.recycle();
                         String recognized = result.isSuccessful() ? result.getResult().getText() : "";
-                        completeFrame(started, timeout, target, structure, recognized, hash, image, success, failure);
+                        var lines=new java.util.LinkedHashSet<String>();
+                        if(result.isSuccessful())for(var block:result.getResult().getTextBlocks())
+                            for(var line:block.getLines()){
+                                var box=line.getBoundingBox();
+                                if(box!=null && box.centerY()*5>=height*3)
+                                    lines.add(line.getText().replaceAll("\\s+",""));
+                            }
+                        completeFrame(started, timeout, target, structure, recognized,
+                                result.isSuccessful()?String.join(" ",lines):null, hash, image, success, failure);
                     });
                 } catch (RuntimeException error) {
                     main.removeCallbacks(textFallback);
                     scaled.recycle();
-                    completeFrame(started, timeout, target, structure, "", hash, image, success, failure);
+                    completeFrame(started, timeout, target, structure, "", null, hash, image, success, failure);
                 }
             }
         }); } catch (SecurityException | IllegalStateException error) {
@@ -152,7 +262,7 @@ public final class ScreenAccess extends AccessibilityService {
     }
 
     private void completeFrame(long started, Runnable timeout, Target target, String structure,
-                               String recognized, long hash, String image, Consumer<Frame> success,
+                               String recognized, String lower, long hash, String image, Consumer<Frame> success,
                                Consumer<String> failure) {
         if (!pending(started)) return;
         finish(timeout);
@@ -161,7 +271,8 @@ public final class ScreenAccess extends AccessibilityService {
             return;
         }
         String text = structure + "\n" + recognized;
-        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started));
+        if (Rules.confidential(text)) { failure.accept("機密情報を検出したため観察を休止"); return; }
+        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower));
     }
 
     private boolean pending(long started) { return captureInFlight && started == lastCapture; }
@@ -189,7 +300,7 @@ public final class ScreenAccess extends AccessibilityService {
                     if (child != null) nodes.addLast(child);
                 }
             }
-            return nodes.isEmpty() ? content.toString() : null;
+            return nodes.isEmpty() && !Rules.confidential(content.toString()) ? content.toString() : null;
         }
         return null;
     }

@@ -28,11 +28,15 @@ final class Rules {
     static boolean permittedPackage(String name, String allow, String deny) {
         if (name == null || name.isBlank()) return false;
         String lower = name.toLowerCase(Locale.ROOT);
-        if (lower.matches(".*(bank|wallet|password|authenticator|payment|paypay|broker|finance|bitwarden|1password|keepass|keyguard).*")
+        if (lower.matches(".*(bank|wallet|creditcard|authenticat|payjp|rakuten.pay|paypal|passkey|keychain|permissioncontroller|credential|incognito|securities|mufg|smbc|mizuhobank|moneyforward|japanpost.jp|com.google.android.gms|com.android.vending|wallet|password|authenticator|payment|paypay|broker|finance|bitwarden|1password|keepass|keyguard).*")
                 || lower.equals("com.android.systemui") || lower.equals("com.android.settings")) return false;
         Set<String> allowed = packages(allow);
-        return allowed.contains(name) && !packages(deny).contains(name);
+        return (allowed.contains(name) || "*".equals(allow)) && !packages(deny).contains(name);
     }
+    private static final java.util.regex.Pattern PRIVATE = java.util.regex.Pattern.compile(
+            "(?iu)パスワード|暗証番号|認証コード|確認コード|ログインしてください|カード番号|口座残高|お支払い方法|ワンタイム|password|verification code|one.time code|credit card number|验证码|密码");
+    static boolean confidential(String text) { return PRIVATE.matcher(text).find(); }
+
     private static Set<String> packages(String list) {
         return new HashSet<>(java.util.Arrays.asList(list.split("[,\\s]+")));
     }
@@ -79,22 +83,34 @@ final class Rules {
         return HIDDEN.matcher(output).replaceAll("");
     }
     static String silentEmotion(String action, int confidence, String emotion) {
-        if (!"react".equals(action) || confidence < 75 || confidence > 100) return "";
+        return silentEmotion(action, confidence, emotion, 75);
+    }
+
+    static String silentEmotion(String action, int confidence, String emotion, int minimum) {
+        if (!"react".equals(action) || confidence < minimum || confidence > 100) return "";
         return emotionEvent(emotion);
     }
 
     static String emotionEvent(String emotion) {
         return switch (emotion) {
             case "happy" -> "win";
+            case "funny" -> "funny";
             case "surprise" -> "surprise";
             case "sad" -> "sad";
             case "curious" -> "interesting";
+            case "angry","scared","moved","shy","frustrated" -> emotion;
+            case "disappointed" -> "disappointed";
+            case "worry" -> "worry";
             default -> "";
         };
     }
 
     static String speechEmotion(int confidence, String emotion) {
-        return confidence >= 75 && confidence <= 100 ? emotionEvent(emotion) : "";
+        return speechEmotion(confidence, emotion, 75);
+    }
+
+    static String speechEmotion(int confidence, String emotion, int minimum) {
+        return confidence >= minimum && confidence <= 100 ? emotionEvent(emotion) : "";
     }
 
     static boolean mayReact(long now, long previousAt, String previous, String next) {
@@ -126,7 +142,7 @@ final class Rules {
                                             boolean offline, boolean share, boolean localVision,
                                             boolean cloudVision, int textLength) {
         if (!enabled || textLength >= 120 || !("自動".equals(activity) || "ゲーム".equals(activity) || "動画".equals(activity))) return false;
-        if ("mock".equals(aiMode) || "embedded".equals(aiMode)) return false;
+        if ("mock".equals(aiMode) || "device".equals(aiMode)) return false;
         if (offline || "local".equals(aiMode) || "auto".equals(aiMode)) return localVision;
         return "cloud".equals(aiMode) && share && cloudVision;
     }
@@ -151,6 +167,11 @@ final class Rules {
 
     static int restingPosition(int anchor, int bottom, int distance) {
         return anchor <= bottom / 2 ? Math.min(bottom, anchor + distance) : Math.max(0, anchor - distance);
+    }
+
+    static boolean samePage(String app,String text,long hash,String nextApp,String next,long nextHash){
+        return app.equals(nextApp) && text.strip().length()>=12 && Long.bitCount(hash^nextHash)<5
+                && text.replaceAll("\\s+"," ").strip().equals(next.replaceAll("\\s+"," ").strip());
     }
 
     static int sceneTextHash(String text) {

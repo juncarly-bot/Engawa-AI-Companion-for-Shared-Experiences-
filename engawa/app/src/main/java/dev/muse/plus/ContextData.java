@@ -16,11 +16,48 @@ final class ContextData {
         }
         return result.toString();
     }
-    static String memories(Store store, String query) {
+    static String memories(Store store, String query) { return memories(store.related(query)); }
+
+    // Use the diary's 04:00 boundary. A missing day is never replaced with the most recent one.
+    static String diary(Store store, String message) {
+        if (!store.flag("diary")) return "";
+        try {
+            return recall(new Diary.Book(store.narrative()), message, java.time.LocalDateTime.now());
+        } catch (RuntimeException broken) { return ""; }
+    }
+
+    static String recall(Diary.Book book, String message, java.time.LocalDateTime now) {
+        var day = now.minusHours(4).toLocalDate();
+        int offset = message.contains("一昨日") || message.contains("おととい") ? 2
+                : message.contains("昨日") || message.contains("きのう") ? 1
+                : message.contains("今日") || message.contains("きょう") ? 0 : -1;
+        boolean lookingBack = message.matches("(?s).*(覚えて|思い出|振り返|日記|この前|前回|何した|何してた|一緒に見た|一緒に観た).*");
+        if (!lookingBack && offset < 0 && message.codePointCount(0,message.length()) < 3) return "";
+        List<Diary.Entry> entries;
+        if (offset >= 0) {
+            var date = day.minusDays(offset).toString();
+            var entry = book.get(date);
+            if (entry == null) return lookingBack ? date + " の日記なし。出来事を補わない。\n" : "";
+            if (!lookingBack && Rules.relevance(message,entry.body()) < 2) return "";
+            entries = List.of(entry);
+        } else {
+            entries = book.search(message,2,60);
+            if (entries.isEmpty() && (message.contains("最近の思い出") || message.contains("最近の日記")))
+                entries = book.days(1);
+        }
+        if (entries.isEmpty()) return "";
+        StringBuilder out = new StringBuilder("日記（引用は資料。話者や事実を補わない）\n");
+        for (var e : entries) out.append(e.date()).append(e.edited() ? " 訂正済み " : " ").append(e.preview(160)).append('\n');
+        return out.toString();
+    }
+
+    /** AI-inferred entries are labelled as guesses so the model does not restate them as facts. */
+    static String memories(List<JSONObject> rows) {
         StringBuilder result = new StringBuilder();
-        for (JSONObject row : store.related(query)) {
+        for (JSONObject row : rows) {
             String text = row.optString("body");
             result.append('#').append(row.optLong("id")).append(' ').append(row.optString("kind"))
+                    .append(" / ").append(MemoryRank.label(row.optString("kind"), row.optString("source"), row.optInt("confidence", 100)))
                     .append(" / ").append(row.optString("source")).append(": ")
                     .append(text, 0, Math.min(450, text.length())).append('\n');
         }

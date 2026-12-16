@@ -180,3 +180,233 @@
 - Android 15 で、Canvas に描いた字幕がアクセシビリティ通知を出さずに切り替わる試験画面を用意。OCR で前後の字幕を順に取得し、その間に追加の AI 評価を始めないことを確認した。従来の画面試験が同じ試験アプリの前画面を使ったため、試験間の画面分離を修正して再実行した。
 - Qwen3.5 0.8B の実モデルをアプリ内で取得し、機内モードでテキスト・画像の推論と中断を再確認した。Android 15 の実モデルジョブは1件合格。[Qwen 実モデル試験](https://github.com/juncarly-bot/shin-yakushin/actions/runs/48909787398/job/150421965308)
 - `87e0219` の再試験は Android 15 で14件合格・失敗0件。従来の画面観察と字幕の定期取得がともに合格。通常ジョブでスキップした実 Qwen 試験は上記の専用ジョブで合格。[Android 15 検証結果](https://github.com/juncarly-bot/shin-yakushin/actions/runs/48910783406/artifacts/16589120932) · [debug APK](https://github.com/juncarly-bot/shin-yakushin/actions/runs/48910783406/artifacts/16588774994)
+
+## feature/character-life（90fff54 から分岐）
+
+- [x] 既存の gdx-ai の行動に段階を追加。お茶・読書・睡眠・休憩、注目による中断と再開、短期復元。
+- [x] 独立 PNG の合成、手と湯のみの補間、視線・髪・耳、本、気分と連動する呼吸と音声、詳細設定、一時非表示。既存の常駐、共同鑑賞、通知、記憶の保存形式を維持。
+- [x] 記憶の読書候補を嗜好補正に利用。無言の笑いに確信度の判定を適用。
+- [x] 端末なしの Gradle 単体試験、lint、端末試験のコンパイル。長時間試験は仮想時計。
+- [ ] 再配布許諾済みの完成素材での位置合わせ、実機での発熱・電池・音声・滑らかさ、嗜好補正の対象拡大。次回は CHARACTER_SPEC.md の ZIP を端末で読み、縦横回転と消灯・復帰を含めて計測。
+
+### e5210bf 検証結果
+
+- [x] Gradle testDebugUnitTest 49件成功、lintDebug エラー0・警告19（タッチのアクセシビリティ、文字列、端末容量など）。assembleDebug、assembleDebugAndroidTest 成功。ローカル APK は apksigner v2 検証成功、dev.muse.plus、arm64-v8a と x86_64。
+- [x] [GitHub Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48934855713/artifacts/16600360416) を生成。Android 15 エミュレーターは14件成功、失敗0、スキップ1。画面テスト用アプリと周期字幕の試験も成功。前の実行では試験用依存の取得に失敗したが最終版は通過。
+- [ ] Qwen 実推論ジョブ、実 API、Motorola 実機未検証。1時間×4条件は状態遷移のシミュレーション。連続なで操作、低電池時の負荷、回転時の操作性、音声と表情の同期は実機で追加確認する。
+
+## feature/shared-audio 実装 65bf5ce
+
+起点は feature/character-life 9b5467c。開発開始時のリモートは main と同ブランチのみ。既存ブランチへの書き込みなし。
+
+- [x] Android 再生音の許可フロー、単一 UID の音響分析、任意の端末内認識、停止通知。生音は保存しない。設定・制約は CO_VIEWING_SYSTEM.md 参照。
+- [x] 時刻を揃えた短期記録、勝敗語とスコア、反応・利用者発言の経緯、保存前レビュー。音量と経過時間による発話抑制、段階表示とフェード、読み上げ範囲による口パク補助。
+- [x] Gradle testDebugUnitTest 55件成功。SharedAudioTest は無音、急増、休止、古い感想、アプリ境界、遅延した認識、連敗後の勝利等の模擬入力。lintDebug 0エラー・19警告。assembleDebug と apksigner v2 成功。
+- [x] tools/audio/Measure.java と SoundWindow.java を javac -d で一緒にコンパイルし dev.muse.plus.Measure を実行。クラウド JVM、1秒間の合成正弦波3600区間、30区間ごとに振幅500→12000。検出120/120、その他3480区間で誤検出0。信号処理のみ中央値21.6µs、95パーセンタイル91.8µs。実時間録音、Android 上の遅延、音声分類精度とは別。
+- [ ] 実ゲーム・字幕なし動画・端末内日本語認識の外部入力対応・権限解除の実機試験・実API料金・電池・温度・主観的な自然さは未確認。次回は許可したテストプレーヤーでマイク由来の混入がないことを検証し、非対応端末向けの独立したASRを比較する。
+- [ ] 話者分離、音高や笑い声・音楽の分類、専用の吐息や笑い声の生成、作品単位の長期追跡は未実装。言葉のない映像から内容を断定しない。
+- [x] [Actions 48936613728](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48936613728/artifacts/16600761713)。Android 15 エミュレーターの既存回帰試験14件成功、0件失敗、1件スキップ。画面 fixture と周期字幕も成功。実際の再生音キャプチャと ASR はこの試験に含まれない。
+
+## 共同鑑賞と直接 PCM 認識（5b4ee16）
+
+開始時に main 90fff54、feature/character-life 9b5467c、feature/shared-audio 23a88bc、名称変更 PR #1 の 1bc07a7 を確認。作業先は feature/shared-audio のみ。
+
+- [x] PlaybackWords の Android 音声認識サービス依存を削除。検証済みの sherpa-onnx AAR と別途取得する SenseVoice Small int8 を使用。録音ファイルの保存・生音のクラウド送信なし。UID 制限を維持。
+- [x] 文字のない Speech 推定を棄却。固定4秒から休止優先・最大8秒へ変更。手動作品名と関連性を組み合わせて過去の感想を検索。画面・会話・音響イベントを相対時刻で観察 AI に渡す。
+- [x] 発声待ち、鮮度、集中と気分、再生音再開時の中断。Android TTS の間と抑揚、任意の端末内 VOICEVOX 接続、口パク、吹き出しの文字サイズ・配色・表示時間。
+- [x] ローカル Gradle 単体61件成功、lint 0エラー19警告、debug APK と試験 APK を生成。署名 v2、arm64-v8a と x86_64、ラベル Engawa。別の作業ツリーで git -c merge.directoryRenames=true merge --no-commit --no-ff 1bc07a7 を使い、後続の変更も engawa/ に反映して61件、lint と assembleDebug に成功。PR と main は未変更。
+- [x] tools/audio/evaluate.py によるホスト音声比較。結果、失敗例、実機評価手順は AUDIO_EVALUATION.md。初回 Actions の UTP 側 Kotlin クラス欠落を修正。オンラインビルドでの全体除外を廃止し、オフライン時のみアプリの依存解決に限定。
+- [ ] 実ゲーム・実動画、話者分離、作品タイトル自動識別、長編の意味理解評価、実機上での VOICEVOX 発声と割り込み、RAM・電池・発熱と API 使用量を検証。端末内認識の遅延による区間欠落と誤認を測定し、無音反応と発話のバランスを調整する。
+- [x] 修正版 5b4ee16 [Actions](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027) 成功。[Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48944996027/artifacts/16604144623) を生成。Android 15 で16成功・0失敗・1スキップ。XML で JNI 読込と実モデルによる日本語 PCM 認識を確認。実機のライブ再生音は未検証。
+
+## feature/companion-intelligence（feature/shared-audio ae255ed から分岐）
+
+開始時に main 90fff54、PR #1（chore/engawa-branding 1bc07a7）、feature/character-life 9b5467c、feature/shared-audio ae255ed を確認。既存ブランチには書き込んでいない。仕様・設計・タスクは `.kiro/specs/companion-intelligence/`。
+
+- [x] 端末内の出来事検出（EventDetector）、状況モデル（ContextEngine）、呼び出し判定と最終行動（CompanionPolicy）を追加。AI を呼ぶのは注目度が基準を超え、1時間の上限内の場合だけ。行動は発話・短い反応・質問・表情・記憶・待機・何もしないの7種類。
+- [x] 割り込み防止：利用者の発話（12秒）、再生音の会話（3.5秒）、音量急増（4秒）、応答到着時の再確認、読み上げの吹き出し化。動画・勉強・読書は発言基準を上げ、10分の発言回数を制限。
+- [x] CallBudget（上限、30秒〜15分の再試行待ち、静観キャッシュ、推定トークン、処理時間）と DecisionTrace（メモリ上60件、メール・長い数字を伏せる）。デバッグ情報に「AI の判断トレース」を追加。
+- [x] 記憶 v2：confidence と disabled 列、v1 からの移行、無効化 UI、層（エピソード・意味・関係性）と「AI の推測 確信度N」の表示、想起スコアに新しさと確信度を追加。関係性記憶としてアプリ別の共同時間（SharedHistory）を追加。
+- [x] 感情ラベル（平穏・喜び・興味・驚き・心配・悲しみ・集中・眠気）と「集中」イベント。プロンプトで気分を事実判断に使わないよう指定。
+- [x] ローカル：android-35.jar と第三者ライブラリのスタブで main・test を javac で型検査し、JUnit 90件中88件成功。失敗2件は AnimationSpecTest で、スタブの LruCache が例外を出すローカル環境のみの問題（Gradle では成功）。
+- [x] [Actions 48963280517](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48963280517)（1f432bb）：testDebugUnitTest・lintDebug・assembleDebug 成功。Android 15 エミュレーターで18件成功・0件失敗・1件スキップ（実 Qwen）。追加した StoreTest 2件（再オープン後の確信度・無効化の保持、v1→v2 移行）と、判断トレースが記録され画面文字を含まないことを確認する ScreenObservationTest の追加検証が成功。[Engawa-debug APK](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48963280517/artifacts/16612039567)。
+- [ ] 実機（Motorola edge 40）、実ゲーム・実動画、ライブ再生音、実 API の費用、長時間の電池・発熱は未検証。13章のシナリオは JVM のモック試験であり、理解の正確さを示すものではない。
+
+### 引き継ぎ
+
+- 判断の入口は `MuseOverlay.evaluate`。順序は rememberFrame → 同一画面判定 → `CompanionPolicy.gate` → 視覚取得（任意）→ `Ai.run` → `CompanionPolicy.decide` → 表示・記憶候補・トレース。判断ロジックを変えるときは純 Java のクラスと `CompanionScenarioTest` を先に変更する。
+- 重み（重要度、基準、上限）は `EventDetector` と `CompanionPolicy` の定数。実機ログ（判断トレース）を見て調整する前提で、値は暫定。
+- ローカルで Gradle が使えない環境では、android.jar と ML Kit・sherpa-onnx の最小スタブで `javac` による型検査ができる。正式な確認は Actions の workflow_dispatch（`muse-plus-android.yml`）で行う。
+- 次の候補：実機での判断トレース収集と閾値調整、ViewingSession の場面要約と ContextEngine の統合（登場人物・出来事の継続追跡）、YAMNet 等の音響分類、表情アニメーションとの連携強化。
+
+## feature/integrated-cognition（2026-12-12）
+
+開発起点は feature/shared-audio ae255ed。feature/character-life 9b5467c の既存基盤を維持。開発中に公開された PR #2 feature/companion-intelligence の処理 1f432bb と資料 220d377 を当ブランチに取り込んだ。main と他担当のブランチへの書き込みなし。
+
+- [x] 6bbd915 で上限付き PCM 待機、SenseVoice の区間境界処理、YAMNet、ML Kit 字幕候補、AIRI 時間窓を追加。
+- [x] c2acdd7 と 856b6c6 で SceneEvent、ContextEngine、CompanionPolicy、Miru の覚醒度と gdx-ai を身体表現へ接続。視線・耳・髪・全体の移動を合成。短い反応と発話を分離。素材追加の窓口は CHARACTER_SPEC.md。
+- [x] 実モデル確認済みの範囲は YAMNet の日本語 PCM と ESC-50、Linux CPU 上の隔離 LLM 比較。AUDIO_EVALUATION.md に使用例、原音の出典、結果を記録。
+- [x] 模擬試験済みは時系列、判断、発話抑制、動作、記憶候補、API 失敗の扱い。仮想時計10分・1時間・3時間。JVM 101件成功、失敗・スキップ0。lint エラー0、警告20。通常版と計装用 debug APK のビルド成功。ローカル APK は apksigner v2 確認、arm64-v8a と x86_64、Engawa / dev.muse.plus.MainActivity。
+- [x] 初回 [48964134219](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48964134219) は Android 15 で19件成功、字幕1件失敗、Qwen 1件スキップ。新設した多言語試験と常駐サービスが ML Kit を個別に初期化し、後者で OCR が使えず画面構造のみ残る事象を確認。301c1c4 で初期化を共用、複数回呼び出す試験に変更。中間 [48964637765](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48964637765) は端末試験用依存解決時に Maven Central HTTP 429。
+- [ ] 実装済み・実機未検証はライブ再生音、権限取消中の負荷、節電動作、完成レイヤーの描画と体感。APIキーを使ったクラウド認識・実料金は未検証。
+- [ ] 部分実装は下部字幕領域と得点語、音楽での揺れ、作品内の文脈。字幕全領域の追跡、曲の拍推定、話者分離、作品の自動同定、Android 上の LiteRT-LM は未実装。VOICEVOX の機能追加なし。
+- [ ] 技術負債は閾値の小標本調整、履歴の要約と短期イベントの二重管理、ライブラリ呼び出し中の即時中断、lint 警告。次は実機で許可済みアプリの録音開始→解除→再開、アプリ切替、睡眠復帰を試し、次に Muse のレイヤー差し替え、実映像と雑音下での誤反応を評価する。
+
+### 最終確認 301c1c4
+
+- [x] [GitHub Actions 48965017566](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) 成功。Android 15 x86_64 は21件中20件成功、失敗0、スキップ1（pinnedQwenRunsTextAndImageOffline、専用プロファイルなし）。周期字幕2件の順序と追加判断なし、ML Kit 合成多言語画面の数字・座標、YAMNet 実モデルの Speech ピーク、SenseVoice 実モデルの日本語単語、身体変換中の View の位置・寸法、口・まばたき合成、吹き出し開閉、記憶 v1 移行等。多言語の文字誤り率と実動画での反応品質は未測定。
+- [x] [Engawa-debug](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566/artifacts/16613123146) を取得し、展開後 APK の署名 v2 を確認。SHA-256 a59896081216069ae52b2737ffdec0ac6342f47fa1ead6157858f461dfa789cf。端末内の既存ビルドと署名が異なる場合は直接更新できないため、アンインストールの前に記憶をエクスポートし設定を控える。
+- [x] PR #1 1bc07a7 は独立した作業領域で統合確認。通常の merge-tree は追加ファイルの移転先が競合。リポジトリ直下で git -c merge.directoryRenames=true merge-tree --write-tree 301c1c4 1bc07a7 を実行し、生成したツリー b8abe16971f29aadfe181e4924c44a8bf7f033cb を git archive で一時展開。engawa/ でオフラインビルド、JVM 101件成功、lint エラー0・警告20、両 APK 生成。PR #1 統合ツリーのエミュレーター試験は未実施。実際の開発ブランチのディレクトリは muse-plus/ のまま。
+
+### 2026-12-12 · feature/webp-mascot
+
+- [x] 認知統合版 05e8a1a から分岐。提供された Compose の時間制御・視線・足元基準変形を既存の MuseOverlay に移植。私用 WebP 版は README の外部ステージ手順でビルド。素材の公開配布なし。
+- [x] 既存 BodyMotion、Mood、生活 FSM、共同鑑賞判定を接続。デバッグで16動作を試せる。新しい感情5種、明確なゲーム結果と連敗の強調、ホーム画面での伸び、活動別の感想方針、音声と吹き出しの間隔分離。既存の観察同意と音声停止を維持。
+- [ ] 実機でゲーム、読書、音楽、動画、ホームを順に試し、台詞中の抑制、全身差分の位置、操作と字幕の重なり、発熱、消費電力を記録。人物別の印象は既存の作品記憶と観察プロンプトに依存し、人物ごとの永続的な変化の追跡は未実装。音楽は音響候補や音量変化への反応で厳密な拍同期は未検証。
+- [x] 私用構成で JVM 104件成功（失敗・スキップ0）、lint エラー0・警告20、debug APK と試験 APK ビルド、v2 署名検証、WebP 103点の入力ファイルとの一致を確認。Android 15 の端末試験は別記。
+- [x] 通常版 Android 15 CI。初回は画面観察の試験でサービス再接続中に null 参照。c16c841 で対象ウィンドウ確認と取得開始を同じメインスレッド処理にまとめ、再試験 https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48993117274 では集計20成功、失敗0、スキップ1。Qwen追加試験は対象外。
+- [ ] 私用版は KVM なしのローカル AVD で system_server が繰り返し再起動し、インストール時に Broken pipe。描画未確認。次回は仮想化支援のある隔離端末で README の手順に加え同じ Gradle プロパティ付きで :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.privateMascot=true -Pandroid.testInstrumentationRunnerArguments.class=dev.muse.plus.OverlayTest を実行。公開 CI に私用素材を置かない。
+## feature/narrative-memory（2026-12-12）
+
+起点は feature/integrated-cognition 05e8a1a（PR #2 の 1f432bb・220d377 を取り込み済み）。開始時に main a5f40bb（PR #1 をマージし engawa/ に改名）、feature/integrated-cognition、PR #1（クローズ・マージ済み）と PR #2（オープン）を確認。Astra の作業ブランチと main には書き込んでいない。キャラクター素材・身体表現のコードは変更していない。仕様・設計・タスクは `.kiro/specs/narrative-memory/`、調査と比較は MEMORY_RESEARCH.md。
+
+- [x] 作品単位の時間的知識グラフ StoryGraph：人物・別名・未特定の人物、物語上の期間を持つ事実、矛盾と取り消し、出来事・疑問・伏線・感想・未観測区間、Engawa の印象と原因、抽出型の階層要約と圧縮。SQLite v3 の narrative 表に作品ごとの JSON で保存。
+- [x] NarrativeMemory：作品と位置（画面の再生位置または観察時間）、観察応答の任意の story の検証と保存（追加の LLM 呼び出しなし）、想起と予算内の文脈。想起は発話判断と独立。好意を持つ人物の出来事は既存の Mood（Miru）へ valence として渡す。
+- [x] NarrativeRecall：文字 bigram BM25（mem0 正規化＋相対値）、作品内の人物 ID、ネタバレ上限、重要度・感情・新しさ・確信度・承認、直近の重複の減点、Letta 型の予算。メモリ上は 5,000 件、超えた分は SQLite LIKE の第2段。
+- [x] Bond：共同体験、利用者の発言だけを証拠とする好みの推測（N.E.K.O. の二重半減期）、繰り返した話題。設定画面で作品ごとの確認・確認済み化・無効化・削除（派生記録と作品タグ付きの承認済み記憶も削除）。
+- [x] 模擬試験：指定10シナリオ（NarrativeScenarioTest）、比較実験と負荷試験（NarrativeBench）、StoryGraphTest。ローカル JVM 123件中121件成功（失敗2件は従来どおりスタブ環境固有の AnimationSpecTest）。比較では既存方式に対し recall@4 0.458→0.759、人物混同 0.125→0、古い事実が上位 0.563→0、ネタバレ 0.750→0。100,000件はヒープ約22 MB・p50 約10 ms（JVM）。RAPTOR の要約検索と A-MEM のリンク展開は改善がなく既定で無効。
+- [x] [Actions 48977158030](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48977158030)（7d7ee14）：testDebugUnitTest・lintDebug・assembleDebug 成功。Android 15 エミュレーターで25件中24件成功・0件失敗・1件スキップ（実 Qwen）。NarrativeTest 4件（模擬応答→保存→再読込、作品削除の連鎖、v2→v3 移行、FTS と遅延）成功。端末の SQLite 3.44.3 は FTS5 なし。[Engawa-debug APK](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48977158030/artifacts/16618217191)。先行の a73a290 も [48976508928](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48976508928) で同結果。
+- [x] main との統合確認：`git -c merge.directoryRenames=true merge-tree --write-tree origin/main HEAD` で Java ファイルは engawa/ へ自動移動し、競合は README.md と ENGAWA_ROADMAP.md の2件のみ（feature/integrated-cognition と main の間に既にある競合と同じ）。生成ツリーの engawa/app を javac で型検査し、NarrativeScenarioTest・StoryGraphTest・CompanionScenarioTest 27件成功。
+- [ ] 実モデルが story を正しく書けるか、実作品での人物抽出・関係の誤り率、実機（Motorola edge 40）の長時間の電池・メモリは未検証。LongMemEval の公開データは作業環境から取得できず、同じ設問種別の人工データで代替した。端末内埋め込みモデルとの比較は未実施。
+
+### 引き継ぎ
+
+- 入口は MuseOverlay.rememberFrame（bind）と evaluate（context → Ai.run → apply）。物語記憶は設定 `narrativeMemory` と作品名が両方ある場合だけ動く。無効時は ViewingSession の従来経路。
+- 事実の更新規則と状態は StoryGraph.assertFact に集約。判断を変えるときは NarrativeScenarioTest と NarrativeBench を先に変更し、比較表（MEMORY_RESEARCH.md）を更新する。`ENGAWA_BENCH=1` で 100,000 件の負荷試験。
+- 観察プロンプトの story 指示は MuseOverlay.STORY_INSTRUCTION。内蔵 Qwen には送らない。応答の検証は StoryNote と NarrativeMemory.apply（画面に無い語の「観測」を推測へ格下げ）。
+- 次の候補：実 API での story 品質評価と STORY_INSTRUCTION の調整、実機の長時間試験、シーク時の位置推定、言い換えに弱い場合の端末内埋め込みの実測比較。
+
+### 統合版 integration/engawa-experience
+main a5f40bb の engawa/ 配置に統一。webp-mascot 1c1fbc5 と narrative-memory c89816a (#3) は共に integrated-cognition 05e8a1a を含む。重複する発話ゲートと怒りの定義を整理。控えめモードの上限を回帰試験に合わせ修正。追加素材の管理と再現手順は CHARACTER_SPEC.md を参照。公開 CI と個人用 APK は区別する。
+- API 35 Robolectric 4.14.1 Native Graphics でフォルダ列挙による拡張検出失敗を再現。マニフェストを直接開くよう修正後、53演技、100ms 刻みの1,374サンプルで描画範囲の試験に成功。再現は bash tools/render/run.sh "$HOME/engawa-private"。実機の滑らかさや意味の適切さは別途評価する。
+
+### 2026-12-13 · feature/engawa-veranda
+#4 dd90dcb 起点。#5 の4タブ、時刻に追従する背景、内外の簡易入力、設定の分離、日記の接続口を追加。素材は非公開のまま。次は Kiro の Diary.Book 接続、Motorola の IME・回転・ドラッグ・全画面共存、長時間の電力と発熱を確認する。
+- 素材ありの JVM 142 件成功。bash tools/render/veranda.sh "$HOME/engawa-private" で API 35 の Robolectric Native Graphics を使用し、縦・縦入力・横入力の3サイズで WebP 表示と入力欄の非重複を検査。実キーボードではなく表示領域を縮めた試験。出力画像は非公開で扱う。
+- IME 表示中の観察を止め、履歴ダイアログにも FLAG_SECURE を指定。非表示時の描画停止と省電力時の更新間隔は実機の電池・温度測定が必要。
+## 長期記憶を楽しさへ（feature/narrative-memory 続き、688a865〜）
+
+物語記憶・時間的知識グラフ・階層要約・検索基盤は変更せず、それを感想と感情に使う段階。新しい記憶フレームワーク、外部 DB、VOICEVOX は追加していない。Astra の素材・描画とは Mood.event、BodyMotion.choose、CharacterPack.animation の既存インターフェースだけで接続した（BodyMotion には angry・disappointed・worry・relief の姿勢を追加）。仕様は `.kiro/specs/expressive-companion/`、評価は EXPRESSION_EVAL.md。
+
+- [x] 話し方の方針 talkStyle（lively が既定、calm は従来）。吹き出し・音声・身体反応を別々に判断。台詞と利用者の発話中は音声だけを控える。
+- [x] Appraisal：人物への印象（好意・警戒・信頼・同情・興味・怒り・失望）から、感情の種類と強度を決める。人物に残り、再登場で無言の反応。再開時の想起（Resume）。
+- [x] 表現豊かなプロンプトと Commentary。一度の同意で有効化する「一緒に楽しむ設定」と、作品名の提案。
+- [x] 実モデル評価 tools/eval：Qwen3.5 4B/2B/0.8B を、固定版の llama.cpp の llama-server で5本のオリジナル題材に対して実行。5回の改善を経て、4B の吹き出しは calm 4件から lively-memory 41件（47場面中）、感情の種類は2から9、ドラマでの過去への言及は0.39、先の展開への言及は0。JSON モードの指定、JSON の抽出、小数の score の整数化など、実モデルで見つかった不具合も修正。
+- [x] 内蔵向けの比較：story 欄は 4B でも記入率と人物の再現率が RuleStory を下回るため、story が空なら RuleStory を使う。0.8B と 2B は内容が支離滅裂で繰り返すため、表現豊かな発言を自動で無効化。
+- [x] JVM 単体 142件中140件成功（失敗2件はスタブ環境固有の AnimationSpecTest で従来どおり）。Engawa APK ワークフローの Android 15 エミュレーターは c89816a・c8b072c で失敗0（途中の 16bbc34・4ebe3ce の失敗は、Maven の依存解決とアクセシビリティサービスの切断による一時的なもので、再実行で成功）。
+- [ ] 人が採点した面白さ、クラウドの大きなモデル、実際の動画・ゲーム・電子書籍、Motorola edge 40 実機。4B に物語記憶を付けた1回の判断は CPU で中央値37秒。
+
+### 引き継ぎ
+
+- 実モデル評価は、コミットメッセージに `[expression-eval]`（全モデル）か `[expression-eval:4B]`（1モデル）を入れて push すると、`.github/workflows/engawa-expression-eval.yml` が実行される。結果は Artifact の report-*.md と turns-*.json。Hugging Face が 429 を返すことがある。
+- 話し方の閾値は CompanionPolicy（lively 分岐）、感情の規則は Appraisal、発言の整形は Commentary にまとまっている。変える前に ExpressionTest と tools/eval で比較する。
+- 次の候補：人による A/B 採点、クラウドモデルでの story 欄の品質、Motorola edge 40 での内蔵 4B の遅延測定、皮肉など規則で読めない感情表現の扱い。
+
+## 予想と答え合わせ・共同体験の日記・生活サポート（feature/daily-life）
+
+起点は integration/engawa-experience（PR #4、dd90dcb）。PR #4 に未収録だった物語記憶の続き（c8b072c、aa6f866）を取り込んだ。仕様は Issue #5 と `.kiro/specs/daily-life/`。新しいフレームワーク、DB スキーマの変更、新規素材、VOICEVOX は追加していない。指さしは未実装。
+
+- [x] 予想（Predictions）：観察 AI の任意の predict を端末で検証して記録し、後の画面だけで的中・外れ・部分的中を決める。決着しない予想は判定不能。結果は Appraisal.Feeling として Mood と表情に渡す。巻き戻し中は後で立てた予想を AI に渡さない。
+- [x] 日記（Diary）：その日の作品の出来事・Engawa の気持ち・利用者の感想・予想・承認済みの記憶・利用時間の合計だけから、東北イタコの言葉で書く。1日1回の任意の書き直しは記録外の語があれば捨てる。訂正・検索・削除の画面、作品・記憶・感想の削除の連鎖、翌日のプロンプトと会話パネルでの参照。
+- [x] 生活サポート（LifeSupport・UsageReader）：使用状況へのアクセスを許可した場合だけ、端末内で分類別の利用時間を集計し、夜更かし・長時間の動画やゲーム・脱線・休憩不足・連敗に声をかけ、勉強と目標達成を褒める。AI は呼ばない。段階、間隔、1日の上限、「今日は不要」、休日、試験に対応。画面消灯は利用に数えない。
+- [x] 人格（PersonaLines・CharacterProfile）：判断と口調を分離。東北イタコを面倒見のよい姉に変更。
+- [x] JVM 試験 179件中177件成功（新規 32件。失敗2件は従来どおりスタブ環境固有の AnimationSpecTest）。Engawa APK ワークフローの Android 15 エミュレーター試験は 500d77c・8054cc3・4fa4ea7 で失敗0（新規 DailyLifeTest 2件を含む）。
+- [x] 実モデル（Qwen3.5 4B、tools/eval）：3回実行。発言の未視聴の展開への言及は0、日記の書き直しで記録外の語は0。4B の予想の多くは疑問や言い直しで、除外規則を追加した。採用された予想は抽象的で、端末による判定は0件（誤判定も0件）。詳しくは EXPRESSION_EVAL.md。
+- [ ] 実機（Motorola edge 40）：UsageStats の精度、声かけの頻度と受け止め方、電池。端末は未接続。
+- [ ] クラウドの大きなモデルでの予想の具体性と答え合わせの発生率。API キーが無く、GitHub Models は評価に使える応答を返さなかった。
+
+### 引き継ぎ
+
+- 入口：観察の判断後に MuseOverlay が NarrativeMemory.apply(…, checks)（作品あり）または observeApp（作品なし）で答え合わせを行い、その後 predict で新しい予想を記録する。生活サポートは MuseOverlay.dailyTick（3分ごと、画面点灯中のみ）→ lifeTick → UsageReader.read → LifeSupport.check → deliver。日記は同じ tick の writeDiaryIfDue。
+- 設定キー：lifeSupport（0〜3、既定0）、bedHour（既定24）、diary、wellbeing（日ごとの集計 JSON）、diaryTried。予想は narrative 表の "predictions"、日記は "diary:YYYY-MM-DD"。
+- 規則を変える前に PredictionsTest・LifeSupportTest・DiaryTest を先に変え、`[expression-eval:4B]` で実モデルの指標（EXPRESSION_EVAL.md の「予想と日記」）を比較する。
+- 次の候補：予想を具体的な行動（「〇〇が△△する」）に限るよう 4B に例を示す、クラウドモデルでの比較、実機での声かけの感じ方の聞き取り、任意の指さし。
+
+## 共同生活・知性・人格の拡張（feature/shared-life）
+
+起点は feature/daily-life（PR #6）。Issue #5 の追加採用記録3件に沿って、PR #6 に無い部分を足した。UI は Astra が担当するため、画面は変えずにデータ接続（CompanionData、ASTRA_INTERFACE.md、合意待ち）を用意した。仕様は `.kiro/specs/shared-life/`。
+
+- [x] 予想の考え直し：前の予想を書き換えずに revised とし、履歴でたどれる。日記と記憶からの一言にも反映。
+- [x] 日記に会話（利用者の発言数と最初の発言。Engawa の答えは引用しない）。
+- [x] 生活サポート：声かけへの「あと10分」を一度だけ受け入れる、本人の夜の傾向（いつもより遅い・早く休めた）、区別できないアプリは不明、判断から決める表情、UI からの「今日は不要」。
+- [x] 東北イタコに「穏やか・好奇心旺盛」を追加。
+- [x] 縁側と常駐で一つの生活と気分（LifeHost）。中断中の小物と進み、読みかけの本は12時間、お茶は30分で冷める。
+- [x] 共同鑑賞中の斜め向き、利用者への振り向き、鑑賞再開、画面の変化での覗き込み、アプリ切替の猶予（ViewingPosture。既存素材を回転して表示）。
+- [x] JVM 試験 190件中188件成功（新規 11件。失敗2件は従来どおりスタブ環境固有）。Android 15 エミュレーター試験 f2799a5 で失敗0（UI 接続の新規1件を含む）。
+- [x] 実モデル（Qwen3.5 4B）：考え直し7件、未視聴の展開への言及0、日記の記録外の語0。端末の判定は0件のまま（EXPRESSION_EVAL.md）。
+- [ ] Astra との接続の合意。
+- [ ] 実機（Motorola edge 40）：斜め向きの回転の向きと見え方、振り向きの間合い、声かけの受け止め方、電池。
+- [ ] 指さし（任意）。
+
+### 引き継ぎ
+
+- 生活の状態は LifeHost が持つ。常駐の onCreate で `LifeHost.life/mood` を受け取り、縁側は `CompanionData.tickHome` を呼ぶ。向きは MuseOverlay.applyPosture で badge.setRotationY に反映し、変化は判断トレース（姿勢）に残る。
+- 回転の正負（画面の内容の側へ向くか）は実機で確認していない。逆なら ViewingPosture の angle の符号だけを変える。
+
+### 一時統合 integration/veranda-shared-life
+#7 に #6 を含む #8 を接続。LifeHost を共有し、常駐中の非表示側は生活更新後に描画を省略する。日記・生活状況・予想は画面遷移時に取得。実機の消費電力・発熱、操作感は未検証。main 反映は承認待ち。
+
+## 判定の精度と安定性（feature/judgement-and-stability）
+
+起点は feature/shared-life（PR #8）。新しい機能やアニメーションは追加していない。仕様は `.kiro/specs/judgement-and-stability/`。
+
+- [x] 予想の答え合わせを意味で判定（PredictionJudge）：誰が・何を・誰に、した／しなかった／しようとした、地の文か台詞か。言い換え・受け身・反対の出来事・勝負の相手側の勝ち・噂・意図を区別。AI の判定は画面にある決め手の文で確かめ、食い違えば端末を優先。詳細と結果は PREDICTION_JUDGE.md。
+- [x] 正解付き題材 51件（規則づくり用33件、確認用18件。確認用の初回は16/18、修正後18/18）。端末のみ・端末＋AI とも 51/51、決着していないのに判定0、取り違え0（模擬・JVM 試験）。
+- [x] Qwen3.5 4B で同じ題材を実行（実モデル）：アプリの方式で 51/51。AI のみでは 19/51。AI の誤った判定2件は端末が退けた。2B は判定を書かなかった。
+- [x] アプリと同じ流れの再生（4B）：予想45件、採用20件。4B 自身の予想が初めて答え合わせまで進んだ（ゲームの「次のステージへ進む」が STAGE CLEAR で的中）。手での照合では誤判定・判定漏れなし。
+- [x] 単体テスト2件の失敗：手元の検証環境（本物の android.jar はすべて "Stub!" を投げる）で、CharacterPack の静的初期化の LruCache が AnimationSpec の検証から呼ばれていたため。CI（AGP の模擬 android.jar）では元から成功していた。画像キャッシュを初回使用時に作るよう分離し、両方で成功。CI は単体テスト結果を Artifact に公開（197件、失敗0、スキップ2）。
+- [x] 最適化：
+  - 生活サポートと日記が両方オフなら定期処理をしない。日記だけなら30分ごと。設定の変更は即時に反映する。
+  - 記憶の削除時、日記はその記憶に触れる日だけを解析する。
+  - 会話パネルの日記検索は60日分に限る。
+  - 観察1回の判定は、未決の予想3件で0.36〜0.44 ms（JVM の目安）。
+  - 予想の指示文の短縮は試したが、4B の予想が39件から16件に減ったため元に戻した。
+- [x] Astra との接続：PR #9 の使い方と照合した。縁側を表示中に常駐の更新が止まっても、縁側が生活を進めるよう修正した。縁側に共同鑑賞の向きが残る問題も修正した。PredictionView.rule を追加し、文書とコードを AstraInterfaceTest で照合する。
+- [ ] 実機（Motorola edge 40）での実際の字幕・地の文での判定精度。利用者の評価待ち。
+
+### 引き継ぎ
+
+- 判定を変えるときは、先に `tools/eval/predictions/` に題材を足してから規則を変える。確認用の題材は規則づくりに使わない。
+- `[prediction-eval]`（または `[prediction-eval:4B]`）をコミットメッセージに入れて push すると、実モデルでの答え合わせ評価が走る。
+- デバッグの判断トレースに「答え合わせ」の行が出る。判定の規則と決め手の文が書かれているので、実機評価ではこの行を見る。
+
+
+### 2026-12-14 · 一緒に過ごす時間（feature/quiet-company）
+PR #11 a614cae 起点。生活・会話・日記の既存処理を使用。素材の変更なし。新しい通知、定期推論、永続的な訪問履歴は追加しない。
+
+- 「一緒に本を読もう」「お茶にしよう」「ひと息つこう」などの短い直接の誘いに、その場で応じる。ゲーム・動画への集中や無効設定を優先。読書中のお茶が終わったら同じ箇所へ戻る。生活時計に湯のみとページの動きを合わせ、睡眠中の入眠動作の反復を止めた。
+- 返答の一律の興味演技をやめ、短いうなずき・照れ・安心などへ分ける。縁側では起動時と30分以上離れた後、待機中だけ短い無言の挨拶。常駐中の自発質問は返事があるか3分経つまで次を控える。無反応を評価に使わない。
+- 直近の日記を無条件に添えず、話題か指定日で選ぶ。日付境界は生活記録と同じ午前4時。削除・訂正は既存の記録を都度参照。小型モデルに直近の会話が届くよう補助情報の順序を変更。
+- JVM 214件成功。追加の描画試験は bash tools/render/veranda.sh。試験結果はPR参照。端末での自然さ、会話の品質、消費電力は別途確認が必要。公開CIには素材入りAPKを添付しない。
+
+## PR #14 · 0.4.0-preview
+
+- 5d01723 でアプリの個別許可登録と専用操作画面を廃止。初回の対象範囲と拒否を区別。初期状態だけ積極的。小型内蔵モデル向けの画面情報を短縮し、端末で反復と根拠のない発言を抑制。会話からの操作は確認・中断・結果再観察を維持。
+- [APK利用試験の再現と失敗記録](EXPERIENCE.md)。JVM 222件成功、lint 0エラー28警告、通常の Android 15 試験は27成功・0失敗・3スキップ（実モデル画像、実PCM、専用10分試験）。10分試験は別ジョブで実行。Qwen 2B は10分2件で未達。実サービス、再生音込みの連続体験、Motorolaでの速度・熱・電池は未検証。
+- 公開版 v0.4.0-preview は 5d01723 を別ジョブ 49391945357 でビルド。再取得し署名とSHA-256、旧公開版とWebP 159点の一致を確認。旧公開版と署名が異なり上書き不可。テスト APK と同じソース、公開ファイル自体のインストールは未確認。次回配布前に継続利用する署名鍵の安全な管理方法を決める。main へはマージしていない。
+
+## 0.5.0-preview
+DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認、Android 15レビュー経路を追加。初回JVM 225件成功、lint 0 errors / 31 warnings。実APIはActions run 49473450002でキー未登録のため事前停止。EXPERIENCE.mdの手順で再試験し、内容・遅延・誤認・棄却率・料金を実測する。Motorola実機未検証。
+
+## 0.5.1-preview
+実APIでAndroid 15の10分試験を3回完走。比較と残課題はEXPERIENCE.md末尾。配布対象1bf2881。実サービス・実機は未検証。
+
+## Phase 8 · 0.6.0-dev（feature/phase8-autonomous-engine）
+`feature/deepseek-vision` e202e14 起点。Issue #5 の 2026-12-16 採用方針。詳細は [PHASE8_REPORT.md](PHASE8_REPORT.md)。
+
+- [x] Stage 0：基準測定（e202e14、この作業環境のクリーンビルド）：JVM 225件成功、lint 0エラー31警告、デバッグ APK 130.6 MB。
+- [ ] Stage 0：研究成果 daa7c0f は GitHub に無く、Google Drive は作業環境から取得不可。下書きリリースでの受け渡し待ち。Stage 1（M1〜M10 の移植）は未着手。
+- [x] Stage 2（81d0f57）：端末内 LLM（llama.cpp/JNI、内蔵 Qwen、モデル取得・管理画面、GGUF 取り込み）を廃止。新モード「端末内のみ」。embedded 利用者は端末内のみへ移行し、クラウドは有効にしない。残ったモデルは確認後に削除。JVM 227件成功、lint 0エラー27警告、APK 107.2 MB。
+- [x] Stage 3（e86952a）：5タブ（縁側・思い出・人物・API・設定）と閲覧専用の API タブ。SQLite v4 に試行ごとの使用量（数値のみ）を1行ずつ記録し、重複を防止。未報告の使用量は不明扱い。JVM 238件成功、lint 0エラー27警告、APK 107.2 MB。
+- [x] Android 15 エミュレーター（GitHub Actions 49725923531、b33a2dc）：35成功・0失敗・2スキップ（基準 e202e14 は28成功・3スキップ）。既存の不具合 `Store.clearAll()` の PRAGMA 実行エラー（全削除が失敗）を新しい試験で発見して修正（a84a57e）。
+- 未検証：実機（表示・更新インストール・電池・発熱・メモリ）、実 DeepSeek API での使用量記録、端末内のみの体験試験。公開中の 0.5.1 とは署名が異なり上書き不可。

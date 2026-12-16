@@ -8,7 +8,7 @@ import org.json.JSONObject;
 
 /** Small, bounded, non-looping expression sequences from a user-supplied pack. */
 final class AnimationSpec {
-    private static final Set<String> EVENTS = Set.of("pet", "win", "surprise", "sad", "interesting", "sleep", "tea", "read", "rest");
+    private static final Set<String> EVENTS = Set.of("pet", "funny", "win", "surprise", "sad", "interesting", "sleep", "music", "celebrate", "glance", "nod", "loss", "focus", "tea", "read", "rest");
     record Frame(String expression, int milliseconds) {}
     final List<Frame> frames;
     final int duration;

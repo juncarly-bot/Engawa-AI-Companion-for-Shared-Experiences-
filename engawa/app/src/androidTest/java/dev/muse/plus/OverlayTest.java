@@ -46,6 +46,53 @@ public class OverlayTest {
             while (MuseOverlay.active == null && android.os.SystemClock.elapsedRealtime() < until) Thread.sleep(100);
             assertNotNull("overlay did not start", MuseOverlay.active);
             MuseOverlay overlay = MuseOverlay.active;
+            instrumentation.runOnMainSync(()->{
+                try{
+                    assertSame(LifeHost.life(activity),overlay.routine());
+                    assertSame(LifeHost.mood(activity),overlay.moodState());
+                    MuseOverlay.homeVisible(false);
+                    var badge=(TextView)field(overlay,"badge");
+                    assertTrue(badge.performClick());
+                    var composer=(Composer)field(overlay,"editor");
+                    assertNotNull("compact input not opened",composer);
+                    assertEquals(Boolean.FALSE,field(overlay,"expanded"));
+                    assertTrue(((((android.view.WindowManager.LayoutParams)composer.getLayoutParams()).flags)
+                            & android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)==0);
+                    composer.field.setText("下書き");
+                    composer.getChildAt(0).performClick();
+                    assertNull(field(overlay,"editor"));
+                    assertEquals("下書き",field(overlay,"quickDraft"));
+                    assertTrue((((android.view.WindowManager.LayoutParams)field(overlay,"params")).flags
+                            & android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)!=0);
+                }catch(Exception e){throw new AssertionError(e);}
+            });
+            if("true".equals(InstrumentationRegistry.getArguments().getString("privateMascot"))){
+                var mounted=new java.util.concurrent.atomic.AtomicBoolean();
+                long timeout=android.os.SystemClock.elapsedRealtime()+120000;
+                while(!mounted.get() && android.os.SystemClock.elapsedRealtime()<timeout){
+                    instrumentation.runOnMainSync(()->{
+                        try{
+                            var badge=(TextView)field(overlay,"badge");
+                            if(badge==null || !(badge.getBackground() instanceof WebpMascot art))return;
+                            if(!badge.isAttachedToWindow() || badge.getWidth()==0)return;
+                            assertEquals(16,art.track.sequences.size());
+                            overlay.previewExpression("win");
+                            var image=android.graphics.Bitmap.createBitmap(128,128,android.graphics.Bitmap.Config.ARGB_8888);
+                            var canvas=new android.graphics.Canvas(image);
+                            canvas.scale(128f/badge.getWidth(),128f/badge.getHeight());
+                            badge.draw(canvas);
+                            int visible=0;
+                            for(int y=0;y<128;y++)for(int x=0;x<128;x++)
+                                if((image.getPixel(x,y)>>>24)>128)visible++;
+                            assertTrue("unexpected mascot coverage "+visible,visible>800 && visible<14500);
+                            image.recycle();
+                            mounted.set(true);
+                        }catch(Exception error){throw new AssertionError(error);}
+                    });
+                    if(!mounted.get())Thread.sleep(300);
+                }
+                assertTrue("WebP not mounted",mounted.get());
+            }
             instrumentation.runOnMainSync(() -> {
                 try {
                     var bubble = MuseOverlay.class.getDeclaredField("bubble");

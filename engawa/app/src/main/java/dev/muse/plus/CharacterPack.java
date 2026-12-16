@@ -25,10 +25,13 @@ final class CharacterPack {
     private static final int MAX_FILE = 8 * 1024 * 1024;
     private static final String[] EXPRESSIONS = {"idle", "happy", "laugh", "surprise", "think",
             "worry", "sad", "serious", "sleepy", "sleep", "blink", "talk_small", "talk_large", "relaxed", "tea", "read"};
-    private static final Set<String> LAYERS = Set.of("blink", "talk_small", "talk_large");
-    private static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(8192) {
-        @Override protected int sizeOf(String key, Bitmap value) { return Math.max(1, value.getAllocationByteCount() / 1024); }
-    };
+    private static final Set<String> LAYERS = Set.of("blink", "talk_small", "talk_large", "body", "face", "eyes", "hair", "ears", "hands", "cup", "book", "accessory");
+    // Created on first bitmap use, so manifest validation (AnimationSpec, isExpression) needs no Android runtime.
+    private static final class Bitmaps {
+        static final android.util.LruCache<String, Bitmap> CACHE = new android.util.LruCache<>(16384) {
+            @Override protected int sizeOf(String key, Bitmap value) { return Math.max(1, value.getAllocationByteCount() / 1024); }
+        };
+    }
     static boolean isExpression(String name) { return java.util.Arrays.asList(EXPRESSIONS).contains(name); }
     private static File root(Context c) { return new File(c.getNoBackupFilesDir(), "character-packs"); }
 
@@ -129,6 +132,14 @@ final class CharacterPack {
     }
 
     static Drawable frame(Context context, String name, boolean blink, String mouth) {
+        return frame(context, name, blink, mouth, "idle");
+    }
+
+    static Drawable frame(Context context, String name, boolean blink, String mouth, String stage) {
+        return frame(context, name, blink, mouth, stage, 0);
+    }
+
+    static Drawable frame(Context context, String name, boolean blink, String mouth, String stage, long elapsed) {
         String id = Store.get(context).text("characterPack", "");
         if (!id.matches("[a-f0-9-]{36}")) return null;
         File directory = new File(root(context), id);
@@ -146,21 +157,30 @@ final class CharacterPack {
                 return drawable(context, directory, expressions.getString(mouth));
             }
             Drawable base = drawable(context, directory, expressions.optString(name, expressions.getString("idle")));
-            if (base == null || eyeFile.isEmpty() && mouthFile.isEmpty()) return base;
+            if (base == null || layers == null) return base;
+            float strength = Store.get(context).number("expressionStrength", 60) / 100f;
             var parts = new java.util.ArrayList<Drawable>(3);
-            parts.add(base);
+            String[] order = {"body", "face", "eyes", "hair", "ears", "book", "cup", "hands", "accessory"};
+            for (String part : order) {
+                if (part.equals("face")) parts.add(base);
+                if (part.equals("eyes") && !eyeFile.isEmpty()) continue;
+                if (part.equals("book") && !Set.of("open_book","read","page","ponder","bookmark","watch_book").contains(stage)) continue;
+                if (part.equals("cup") && !Set.of("hold","aroma","lift","sip","satisfied","lower","watch_cup").contains(stage)) continue;
+                Drawable item = drawable(context, directory, layers.optString(part));
+                if (item != null) parts.add(new MovingLayer(item, part, stage, name, strength, elapsed));
+            }
             Drawable eyes = drawable(context, directory, eyeFile);
             Drawable lips = drawable(context, directory, mouthFile);
             if (eyes != null) parts.add(eyes);
             if (lips != null) parts.add(lips);
-            return new LayerDrawable(parts.toArray(Drawable[]::new));
+            return parts.size() == 1 ? base : new LayerDrawable(parts.toArray(Drawable[]::new));
         } catch (Exception error) { return null; }
     }
 
     private static Drawable drawable(Context context, File directory, String file) {
         if (!file.matches("[A-Za-z0-9_-]+\\.png")) return null;
         String key = directory.getName() + "/" + file;
-        Bitmap bitmap = CACHE.get(key);
+        Bitmap bitmap = Bitmaps.CACHE.get(key);
         if (bitmap == null) {
             File image = new File(directory, file);
             var options = new BitmapFactory.Options();
@@ -171,13 +191,13 @@ final class CharacterPack {
             while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > 512) options.inSampleSize *= 2;
             bitmap = BitmapFactory.decodeFile(image.getPath(), options);
             if (bitmap == null) return null;
-            CACHE.put(key, bitmap);
+            Bitmaps.CACHE.put(key, bitmap);
         }
         return new BitmapDrawable(context.getResources(), bitmap);
     }
 
     static void clear(Context context) throws IOException {
-        CACHE.evictAll();
+        Bitmaps.CACHE.evictAll();
         File directory = root(context);
         if (!directory.exists()) return;
         try (var paths = java.nio.file.Files.walk(directory.toPath())) {
