@@ -16,6 +16,11 @@ android {
     buildFeatures {
         buildConfig true
     }
+    // The v3 parity fixture (written by research/autonomous-engine/scripts/export_android_parity.py) is also checked
+    // on the device, where regex and Unicode normalisation come from Android rather than the JVM.
+    sourceSets {
+        androidTest { resources.srcDirs += 'src/test/resources' }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
