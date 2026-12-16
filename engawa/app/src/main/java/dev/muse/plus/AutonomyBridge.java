@@ -65,9 +65,21 @@ final class AutonomyBridge {
     static AutonomyTypes.Tick tick(Observation o, String session, double tSec, int seq) {
         var frame = o.frameHash() == 0 ? null : new AutonomyTypes.Frame(hex(o.frameHash()), "", .5, 0.0);
         return new AutonomyTypes.Tick("dev_" + seq, session, (int) Math.floorDiv(o.wallMs(), 86_400_000L), tSec, o.hour(),
-                o.app(), activity(o.activity()), o.work(), o.storyPos(), o.subtitle(), o.screenText(), frame, o.audio(), o.userText(),
+                o.app(), activity(o.activity()), o.work(), o.storyPos(), withoutPlayerClock(o.subtitle()), withoutPlayerClock(o.screenText()),
+                frame, o.audio(), o.userText(),
                 o.userSpeaking(), null, null, "", false, o.mediaDialogue(), o.tense(), o.permitted(), !o.permitted(),
                 o.entities(), List.of(), o.openQuestion(), o.resolvedQuestion(), o.evidence());
+    }
+
+    private static final java.util.regex.Pattern PLAYER_CLOCK =
+            java.util.regex.Pattern.compile("\\s*(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\\s*/\\s*(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\\s*");
+
+    /**
+     * The player's "04:20 / 24:00" is not part of the scene. Research ticks carry no clock; on the device it ended up in
+     * memories and in remarks quoting them (Qwen3.5 4B, tools/eval/phase8 sessions). The story position goes separately.
+     */
+    static String withoutPlayerClock(String text) {
+        return text == null || text.isEmpty() ? "" : PLAYER_CLOCK.matcher(text).replaceAll(" ").strip();
     }
 
     /** Python json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True). */
