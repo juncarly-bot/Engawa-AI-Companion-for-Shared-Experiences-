@@ -16,24 +16,35 @@ public final class Phase8Eval {
         String label = ExpressionEval.env("LABEL", model);
         Path out = Path.of(ExpressionEval.env("OUT", "build/eval"));
         Files.createDirectories(out);
-        int[] calls = {0};
-        long[] ms = {0};
+        int[] calls = {0}, refused = {0};
+        long[] ms = {0}, tok = new long[3]; // cache hit, cache miss, output tokens (reported by the API)
+        // Hard spending cap for paid endpoints: priced at DeepSeek's peak rate (the higher one), checked before each call.
+        double cap = Double.parseDouble(ExpressionEval.env("COST_CAP_USD", "0.40"));
+        java.util.function.DoubleSupplier spent = () -> (tok[0] * .006 + tok[1] * .30 + tok[2] * 1.20) / 1e6;
         Phase8SessionEval.Model llm = url.isBlank() ? Phase8SessionEval.SCRIPTED : new Phase8SessionEval.Model() {
             public String think(String system, String user) { return ask(system, user, 420); }
             public String reflect(String system, String user) { return ask(system, user, 768); }
             private String ask(String system, String user, int max) {
                 try {
+                    if (spent.getAsDouble() + (user.length() + system.length()) * .30 / 1e6 + max * 1.20 / 1e6 > cap) { refused[0]++; return null; }
                     long t = System.nanoTime();
                     var reply = ExpressionEval.call(url, model, system, user, max, "", true);
                     ms[0] += (System.nanoTime() - t) / 1_000_000; calls[0]++;
+                    tok[0] += reply.optInt("hit"); tok[1] += reply.optInt("miss"); tok[2] += reply.optInt("out");
                     return Rules.visibleAnswer(reply.optString("content")).strip();
                 } catch (Exception e) { return null; }
             }
         };
+        int passes = Integer.parseInt(ExpressionEval.env("PASSES", "1"));
         var results = Phase8SessionEval.run(llm);
+        for (int p = 1; p < passes; p++) results = Phase8SessionEval.run(llm); // later passes: warm prefix cache
         StringBuilder report = new StringBuilder("# Phase 8 統合評価 " + label + "\n\n");
         report.append(Phase8SessionEval.report("phase8/sessions.json（" + (url.isBlank() ? "定型の代役" : model) + " が思考・内省に答える）", results));
-        report.append(String.format(java.util.Locale.ROOT, "\nモデル呼び出し %d 回、平均 %.1f 秒（実測、GitHub Actions の CPU）。\n", calls[0], calls[0] == 0 ? 0 : ms[0] / 1000.0 / calls[0]));
+        report.append(String.format(java.util.Locale.ROOT, "\nモデル呼び出し %d 回（%d パス、上限で見送り %d 回）、平均 %.1f 秒（実測）。\n", calls[0], passes, refused[0],
+                calls[0] == 0 ? 0 : ms[0] / 1000.0 / calls[0]));
+        long in = tok[0] + tok[1];
+        report.append(String.format(java.util.Locale.ROOT, "API の報告値（実測）：入力 %,d トークン（キャッシュヒット %,d、ヒット率 %.2f）、出力 %,d トークン。費用 $%.4f（ピーク単価で計算した上限側の値、上限 $%.2f）。\n",
+                in, tok[0], in == 0 ? 0 : (double) tok[0] / in, tok[2], spent.getAsDouble(), cap));
         report.append("\n### 発言（全文）\n\n");
         for (var r : results) for (String t : r.texts) report.append("- ").append(r.id).append(": ").append(t).append('\n');
         report.append("\n### 予想\n\n");

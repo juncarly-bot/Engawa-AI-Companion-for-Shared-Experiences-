@@ -444,3 +444,8 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 - 試験：JVM 273件すべて成功。研究版との比較（parity）も一致。
 - 残課題：長時間鑑賞で「航海日誌を見つけた」場面が、どの方式でもエピソード記憶にならない（M1/M10 の採否の問題で、AI の思考とは無関係）。未着手。
 - 次の手順：工程2として、実 DeepSeek で統合セッションを実行する（上限 $1）。手順は §工程2 に記す。
+
+### 工程2：実 DeepSeek での統合セッション（実行中）
+- 承認：総額 $1 まで。1回の実行の上限は $0.40（`COST_CAP_USD`。API が返す使用量をピーク単価で計算し、超えそうなら呼ばない）。
+- 実行方法：コミットメッセージに `[deepseek-phase8]` を入れて `feature/phase8-**` に push するか、ワークフロー `Engawa DeepSeek phase8` を手動で実行する。キーは Secrets の `DEEPSEEK_API_KEY`。結果は Artifact `Engawa-deepseek-phase8` の `phase8-deepseek-flash.md`。
+- 測る項目：自発的発言の全文と自然さの代替指標、AI 呼び出し回数、API が報告したキャッシュヒット率と費用、記憶の確認、答え合わせ直後の発言が端末の判定と食い違うか（`Phase8SessionEval.SAYS_HIT/SAYS_MISS`）。

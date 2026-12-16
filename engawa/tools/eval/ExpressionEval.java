@@ -276,6 +276,8 @@ public final class ExpressionEval {
                 .put("messages", new JSONArray().put(new JSONObject().put("role", "system").put("content", system))
                         .put(new JSONObject().put("role", "user").put("content", user)));
         if ("1".equals(env("THINK_OFF", ""))) body.put("chat_template_kwargs", new JSONObject().put("enable_thinking", false));
+        // Same request shape as the app (DeepSeekProtocol.request): thinking disabled, no seed.
+        if (url.contains("api.deepseek.com")) { body.remove("seed"); body.put("thinking", new JSONObject().put("type", "disabled")); }
         if (json) body.put("response_format", new JSONObject().put("type", "json_object"));
         var request = HttpRequest.newBuilder(URI.create(url.replaceAll("/+$", "") + "/chat/completions")).timeout(Duration.ofSeconds(240))
                 .header("Content-Type", "application/json").header("Accept", "application/json");
@@ -299,7 +301,9 @@ public final class ExpressionEval {
             JSONObject usage = o.optJSONObject("usage");
             String content = o.getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content");
             return new JSONObject().put("content", content).put("in", usage == null ? 0 : usage.optInt("prompt_tokens"))
-                    .put("out", usage == null ? 0 : usage.optInt("completion_tokens"));
+                    .put("out", usage == null ? 0 : usage.optInt("completion_tokens"))
+                    .put("hit", usage == null ? 0 : usage.optInt("prompt_cache_hit_tokens"))
+                    .put("miss", usage == null ? 0 : usage.optInt("prompt_cache_miss_tokens", usage.optInt("prompt_tokens")));
         }
     }
 

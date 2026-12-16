@@ -1,0 +1,44 @@
+name: Engawa DeepSeek phase8
+# Phase 8 sessions with the real DeepSeek flash answering the v3 think/reflect calls (approved budget: $1 in total).
+# Runs only by hand or on a push whose message contains "[deepseek-phase8]". Phase8Eval stops calling once the cost,
+# priced at the peak rate from the API's own usage report, would pass COST_CAP_USD.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/phase8-**']
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deepseek-phase8]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - name: Android SDK 35 (compile-time classpath only)
+        run: bash ci/setup-android.sh
+      - name: Sessions with DeepSeek flash (two passes for the prefix cache)
+        env:
+          LLM_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [[ -z "$LLM_KEY" ]]; then echo '::error::DEEPSEEK_API_KEY unavailable'; exit 1; fi
+          json="$RUNNER_TEMP/json.jar"
+          curl -fsSL --retry 3 -o "$json" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          sdk="$ANDROID_HOME/platforms/android-35/android.jar"
+          mkdir -p "$RUNNER_TEMP/c" build/eval
+          javac --release 17 -nowarn -cp "$json:$sdk" -sourcepath app/src/main/java:app/src/test/java:app/src/sharedTest/java \
+            -d "$RUNNER_TEMP/c" tools/eval/ExpressionEval.java tools/eval/Phase8Eval.java
+          LLM_URL=https://api.deepseek.com LLM_MODEL=deepseek-flash LABEL=deepseek-flash PASSES=2 COST_CAP_USD=0.40 OUT=build/eval \
+            java -cp "$RUNNER_TEMP/c:$json:$sdk" dev.muse.plus.Phase8Eval > build/eval/stdout.txt
+          { echo '### DeepSeek phase8'; sed -n '1,30p' build/eval/phase8-*.md; grep -E "モデル呼び出し|API の報告|答え合わせ直後" build/eval/phase8-*.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Engawa-deepseek-phase8
+          path: engawa/build/eval/

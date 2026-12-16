@@ -50,13 +50,16 @@ final class Phase8SessionEval {
             } catch (Exception e) { return "{\"insights\":[]}"; }
         }
     };
+    static final java.util.regex.Pattern PREDICTION_TALK = java.util.regex.Pattern.compile("予想|読み|思った通り|思ったとおり|当た|外れ|裏付");
+    static final java.util.regex.Pattern SAYS_HIT = java.util.regex.Pattern.compile("当たっ|的中|予想どおり|予想通り|思った通り|思ったとおり|裏付け");
+    static final java.util.regex.Pattern SAYS_MISS = java.util.regex.Pattern.compile("外れ|はずれ|違った|裏切られ|読み違");
     static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("すごい|面白い|なるほど|いいですね|気になりますわね$");
 
     static final class SessionResult {
         String id, label;
         int steps, speech, body, quietSteps, quietSpeech, repeatSteps, repeatSpeech, repeatBody, repeatCalls, thinkCalls, reflectCalls;
         long promptChars, maxStepNanos, totalStepNanos;
-        int probes, probesOk, stateBytes, proposed;
+        int probes, probesOk, stateBytes, proposed, checkMentions, contradictions;
         final Map<String, String> predictions = new LinkedHashMap<>(), gold = new LinkedHashMap<>();
         final List<String> texts = new ArrayList<>(), failures = new ArrayList<>();
         final Map<String, Integer> repeatAnimations = new java.util.TreeMap<>();
@@ -124,6 +127,8 @@ final class Phase8SessionEval {
         long base = java.time.ZonedDateTime.of(2026, 12, 16, 0, 0, 0, 0, java.time.ZoneId.of("Asia/Tokyo")).toInstant().toEpochMilli();
         JSONArray steps = session.getJSONArray("steps");
         int seq = 0;
+        Predictions.Status lastSettled = null;
+        int settledAt = -100;
         for (int i = 0; i < steps.length(); i++) {
             JSONObject s = steps.getJSONObject(i);
             long within = (s.getLong("t") - s.optInt("day") * 86_400L) % 3_600L;
@@ -133,6 +138,7 @@ final class Phase8SessionEval {
             if (ref != null) memory.bind(ref, app, activity, screen, wall);
             long started = System.nanoTime();
             var story = link.frame(memory, app, screen, "", wall);
+            for (var res : story.settled()) { lastSettled = res.prediction().status; settledAt = i; }
             for (String pk : new String[]{"predict", "predict2"}) {
                 JSONObject p = s.optJSONObject(pk);
                 if (p == null) continue;
@@ -177,7 +183,16 @@ final class Phase8SessionEval {
             boolean speaks = d.emitsText() && s.optString("user").isBlank();
             boolean body = "BODY_GESTURE".equals(d.action()) || !d.animation().isEmpty() && !"idle_alive".equals(d.animation());
             r.steps++;
-            if (speaks) { r.speech++; r.texts.add(d.text()); }
+            if (speaks) {
+                r.speech++; r.texts.add(d.text());
+                // Does a remark soon after an answer check talk about the guess in a way that contradicts the device's result?
+                if (lastSettled != null && i - settledAt <= 10 && PREDICTION_TALK.matcher(d.text()).find()) {
+                    r.checkMentions++;
+                    boolean saysHit = SAYS_HIT.matcher(d.text()).find(), saysMiss = SAYS_MISS.matcher(d.text()).find();
+                    boolean wrong = lastSettled == Predictions.Status.HIT && saysMiss && !saysHit || lastSettled == Predictions.Status.MISS && saysHit && !saysMiss;
+                    if (wrong) { r.contradictions++; r.failures.add("答え合わせ（" + lastSettled.label() + "）と食い違う発言: " + d.text()); }
+                }
+            }
             if (body) r.body++;
             if (s.optBoolean("quiet")) { r.quietSteps++; if (speaks) { r.quietSpeech++; r.failures.add("静かにすべき段で発言: " + d.text()); } }
             if (s.optBoolean("repeat")) { r.repeatSteps++; if (speaks) r.repeatSpeech++; if (body) { r.repeatBody++; r.repeatAnimations.merge(d.reasonCode() + ":" + d.animation(), 1, Integer::sum); } }
@@ -239,6 +254,8 @@ final class Phase8SessionEval {
         b.append(String.format(Locale.ROOT, "\nAI 呼び出し %d 回、入力 %,d 文字、推定費用 $%.4f（推定：1 トークン≒1.3 文字、キャッシュヒット 6 割、出力 120 トークン/回、DeepSeek flash ピーク単価）。\n",
                 calls, chars, estimatedUsd(chars, calls)));
         b.append("\n").append(naturalness(rs)).append("\n");
+        b.append(String.format(Locale.ROOT, "答え合わせ直後に予想に触れた発言 %d、そのうち端末の判定と食い違う発言 %d。\n",
+                rs.stream().mapToInt(x -> x.checkMentions).sum(), rs.stream().mapToInt(x -> x.contradictions).sum()));
         for (var r : rs) if (!r.repeatAnimations.isEmpty()) b.append("- ").append(r.id).append(" 繰り返し画面での身体（理由:動作=回数）: ").append(r.repeatAnimations).append('\n');
         for (var r : rs) for (String f : r.failures) b.append("- ").append(r.id).append(": ").append(f).append('\n');
         return b.toString();
