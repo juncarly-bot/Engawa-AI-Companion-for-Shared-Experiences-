@@ -62,7 +62,7 @@ adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS
 adb shell appops set "$pkg" SYSTEM_ALERT_WINDOW allow
 adb shell settings put secure enabled_accessibility_services "$pkg/$pkg.ScreenAccess"
 adb shell settings put secure accessibility_enabled 1
-instrument dev.muse.plus.SeedFrom051
+instrument dev.muse.plus.SeedFrom051#seedAsA051User
 for f in export.json entries.json narrative.json prefs.json; do
   adb exec-out run-as "$pkg" cat "files/upgrade-051/$f" > "$lab/$f"
 done
@@ -77,7 +77,7 @@ adb shell run-as "$pkg" test -f databases/muse.db
 adb install -r "$lab/new.apk" >/dev/null
 adb shell dumpsys package "$pkg" | grep -q 'versionName=0.6.0-dev'
 adb install -r -t "$lab/new-test.apk" >/dev/null
-instrument dev.muse.plus.UpgradeFrom051Test updated
+instrument dev.muse.plus.UpgradeFrom051Test#updatedOver051 updated
 done_marker updated
 report+=("same-key update 0.5.1 -> 0.6.0-dev: data, settings, permissions, budget, device-only, retired-model question: passed")
 
@@ -85,7 +85,7 @@ report+=("same-key update 0.5.1 -> 0.6.0-dev: data, settings, permissions, budge
 adb shell am force-stop "$pkg"
 sleep 1
 [[ -z $(adb shell pidof "$pkg" | tr -d '\r') ]]
-instrument dev.muse.plus.UpgradeFrom051Test restarted
+instrument dev.muse.plus.UpgradeFrom051Test#restartedAfterForceStop restarted
 done_marker restarted
 report+=("persona state after force stop: identical")
 
@@ -94,7 +94,7 @@ adb uninstall "$pkg" >/dev/null
 adb install "$lab/new.apk" >/dev/null
 adb shell run-as "$pkg" mkdir -p files/upgrade-051
 adb shell -T "run-as $pkg sh -c 'cat > files/upgrade-051/export.json'" < "$lab/export.json"
-instrument dev.muse.plus.UpgradeFrom051Test reinstalled
+instrument dev.muse.plus.UpgradeFrom051Test#reinstalledAndImported051Export reinstalled
 done_marker reinstalled
 report+=("fresh install + import of the 0.5.1 JSON: all $memories memories restored, no duplicates on a second import")
 
