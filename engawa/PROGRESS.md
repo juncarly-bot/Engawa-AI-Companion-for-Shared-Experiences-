@@ -405,8 +405,11 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 `feature/deepseek-vision` e202e14 起点。Issue #5 の 2026-12-16 採用方針。詳細は [PHASE8_REPORT.md](PHASE8_REPORT.md)。
 
 - [x] Stage 0：基準測定（e202e14、この作業環境のクリーンビルド）：JVM 225件成功、lint 0エラー31警告、デバッグ APK 130.6 MB。
-- [ ] Stage 0：研究成果 daa7c0f は GitHub に無く、Google Drive は作業環境から取得不可。下書きリリースでの受け渡し待ち。Stage 1（M1〜M10 の移植）は未着手。
+- [x] Stage 0：研究成果 daa7c0f を下書きリリース `phase7-backup` の添付から復元（ZIP の SHA-256 はマニフェストと一致、144 ファイル）。Git bundle は未受領のため履歴は復元せず、`cdbc6fc` の上に内容を載せた 300f772 を `research/phase7-restore` と `research/autonomous-engine` に push。研究版 pytest 33件成功。公開前監査で秘密情報・個人情報・権利上の問題なし（SQLite キャッシュは .gitignore どおり除外）。
 - [x] Stage 2（81d0f57）：端末内 LLM（llama.cpp/JNI、内蔵 Qwen、モデル取得・管理画面、GGUF 取り込み）を廃止。新モード「端末内のみ」。embedded 利用者は端末内のみへ移行し、クラウドは有効にしない。残ったモデルは確認後に削除。JVM 227件成功、lint 0エラー27警告、APK 107.2 MB。
 - [x] Stage 3（e86952a）：5タブ（縁側・思い出・人物・API・設定）と閲覧専用の API タブ。SQLite v4 に試行ごとの使用量（数値のみ）を1行ずつ記録し、重複を防止。未報告の使用量は不明扱い。JVM 238件成功、lint 0エラー27警告、APK 107.2 MB。
 - [x] Android 15 エミュレーター（GitHub Actions 49725923531、b33a2dc）：35成功・0失敗・2スキップ（基準 e202e14 は28成功・3スキップ）。既存の不具合 `Store.clearAll()` の PRAGMA 実行エラー（全削除が失敗）を新しい試験で発見して修正（a84a57e）。
-- 未検証：実機（表示・更新インストール・電池・発熱・メモリ）、実 DeepSeek API での使用量記録、端末内のみの体験試験。公開中の 0.5.1 とは署名が異なり上書き不可。
+- [x] Stage 1（fbe054d、506a466、8919113、83a54ef）：v3（M1〜M10、53 動作の選択、hashed n-gram 埋め込み）を純 Java に移植。採用設定 `v3_optimized_config.json` をそのまま読み込む。観察・Ai（think / reflect）・Mood・LifeEngine・MascotTrack・Store に接続。研究版との比較 1,676 ティックが JVM と Android 15 で完全一致。既定では画面由来の文を保存しない。JVM 263件成功、lint 0エラー27警告。
+- [x] Android 15 エミュレーター（GitHub Actions 49738085519、83a54ef）：37成功・0失敗・2スキップ。Android が `UNICODE_CHARACTER_CLASS` を拒否する問題を発見して修正（8919113）。
+- [x] Stage 5：開発 APK `Engawa-0.6.0-dev.apk`（107,437,433 B、SHA-256 9f0cf694…6440、この作業環境のデバッグ鍵）。リリースへの添付はこの環境から不可のため作業環境に保管。公開リリースは作成していない。
+- 未検証：実機（表示・更新インストール・電池・発熱・メモリ、v3 の反応の自然さ）、実 DeepSeek API での v3 と使用量記録、端末内のみの体験試験。公開中の 0.5.1 とは署名が異なり上書き不可。

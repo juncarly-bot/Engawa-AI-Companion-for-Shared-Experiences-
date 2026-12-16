@@ -15,9 +15,9 @@ Engawa は日常を共有する Android AI コンパニオンです。知性・�
 | 音声・音響・統合認知 | 開発ブランチで実装・試験済み、一部未検証 | [統合版の記録](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/blob/feature/integrated-cognition/muse-plus/PROGRESS.md) |
 | 名称の統一 | main に反映済み | [PR #1](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/pull/1) |
 | 完成キャラクター素材の統合 | 作業中、完成 APK の確認待ち | 512px WebP を標準とする方針 |
-| 端末内 LLM（Qwen / llama.cpp）の廃止 | 実装済み・JVM 試験済み（Phase 8 Stage 2） | [Phase 8 報告](PHASE8_REPORT.md) |
-| API 使用状況タブ（5タブ化） | 実装済み・JVM 試験済み（Phase 8 Stage 3） | [Phase 8 報告](PHASE8_REPORT.md) |
-| 自律人格エンジン v3（M1〜M10）の移植 | 未着手：研究成果 `daa7c0f` の受け渡し待ち | [Phase 8 報告](PHASE8_REPORT.md) |
+| 端末内 LLM（Qwen / llama.cpp）の廃止 | 実装済み・JVM と Android 15 エミュレーターで試験済み（Phase 8 Stage 2） | [Phase 8 報告](PHASE8_REPORT.md) |
+| API 使用状況タブ（5タブ化） | 実装済み・JVM と Android 15 エミュレーターで試験済み（Phase 8 Stage 3） | [Phase 8 報告](PHASE8_REPORT.md) |
+| 自律人格エンジン v3（M1〜M10）の移植 | 実装済み・研究版との状態遷移比較が JVM と Android 15 エミュレーターで完全一致（Phase 8 Stage 1）。実機・実 DeepSeek は未検証 | [Phase 8 報告](PHASE8_REPORT.md) |
 | 実機での日常利用 | 未検証 | Android 15 エミュレーター試験と区別する |
 
 統合版 `301c1c4` の [CI](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) では JVM 101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が開発記録に記載されています。2026-12-16 の採用方針（[Issue #5](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5)）により、標準構成は「端末内の軽量な自律人格エンジン v3 ＋ DeepSeek API」です。端末内の汎用 LLM は 0.6 で廃止し、Qwen・LiteRT-LM は研究用の比較にのみ残します。
@@ -26,12 +26,12 @@ Engawa は日常を共有する Android AI コンパニオンです。知性・�
 
 Phase 8（`feature/phase8-autonomous-engine`）：
 
-- [x] Stage 0：現状調査・基準測定（研究成果の復元は受け渡し待ち）
+- [x] Stage 0：現状調査・基準測定、研究成果の復元と公開前監査（Git bundle は未受領のため履歴は復元せず、内容のみ）
 - [x] Stage 2：端末内 LLM の廃止、設定移行、モデルファイルの確認付き削除
 - [x] Stage 3：API 使用量の記録と API タブ、5タブ構成
-- [ ] Stage 1：研究成果 `daa7c0f` の復元・検証後に M1〜M10 を既存 Java へ移植し、Python 版との状態遷移比較試験を追加
-- [ ] Stage 4：通し試験（通信切断・API エラー・再起動、電池・メモリ・負荷）
-- [ ] Stage 5：継続利用できる署名での開発 APK（現行 0.5.1 は CI の一時鍵で署名されており上書き不可）
+- [x] Stage 1：M1〜M10 を純 Java へ移植し、既存の観察・Ai・MascotTrack・Store に接続。Python 版との状態遷移比較（1,676 ティック）を JVM と Android 15 で実行
+- [ ] Stage 4：通し試験。エミュレーター（37成功・0失敗・2スキップ）と再起動時の状態復元は済み。実ネットワーク切断、電池・メモリ・発熱は実機検証待ち
+- [ ] Stage 5：開発 APK（0.6.0-dev、107.4 MB）はデバッグ署名で生成済み。継続利用する署名の決定が必要（現行 0.5.1 は CI の一時鍵で署名されており上書き不可）
 
 以前からの項目：
 
