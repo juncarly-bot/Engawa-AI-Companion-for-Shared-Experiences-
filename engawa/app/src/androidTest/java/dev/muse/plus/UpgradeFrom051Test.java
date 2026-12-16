@@ -73,7 +73,7 @@ public final class UpgradeFrom051Test {
         Store store = Store.get(context);
         assertEquals(canonicalRows(new JSONArray(text("entries.json"))), canonicalRows(new JSONArray(store.rows(null, 10000))));
         assertEquals(text("narrative.json"), narrativeRows(store).toString());
-        File weights = new File(RetiredModels.directory(context.getNoBackupFilesDir()), "qwen3-vl-2b-q4/weights.gguf");
+        File weights = new File(RetiredModels.directory(context.getNoBackupFilesDir()), "4B/weights.gguf");
         assertTrue(weights.isFile());
 
         // 2. First start of 0.6, as the user opens it.

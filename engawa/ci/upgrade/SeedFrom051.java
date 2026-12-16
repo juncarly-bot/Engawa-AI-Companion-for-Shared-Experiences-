@@ -31,7 +31,7 @@ public final class SeedFrom051 {
 
         // A user of the built-in Qwen who also used DeepSeek earlier this month, with observation on and sharing off.
         assertTrue(store.prefs.edit()
-                .putString("mode", "embedded").putString("embeddedModel", "qwen3-vl-2b-q4")
+                .putString("mode", "embedded").putString("embeddedModel", "4B")
                 .putString("provider", "deepseek")
                 .putBoolean("observe", true).putBoolean("ordinaryApps", false).putString("allow", "com.example.game")
                 .putBoolean("shareContext", false).putBoolean("deepseekImages", false).putBoolean("observeVision", false)
@@ -69,8 +69,8 @@ public final class SeedFrom051 {
         LifeHost.save(context);
         Thread.sleep(500);
 
-        // A leftover model download (weights are not real; only the location matters).
-        File weights = ModelManager.weights(context, "qwen3-vl-2b-q4");
+        // A leftover download of the default 4B model (not real weights; only the location matters).
+        File weights = ModelManager.weights(context, "4B");
         assertTrue(weights.getParentFile().mkdirs() || weights.getParentFile().isDirectory());
         Files.write(weights.toPath(), new byte[4096]);
 
