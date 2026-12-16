@@ -50,9 +50,9 @@ final class PredictionJudge {
     private static final Set<String> OBJECT = Set.of("find", "get", "steal", "give", "sell", "open", "break");
 
     private static final List<Kind> KINDS = List.of(
-            new Kind("lose", new String[]{"負け", "負けた", "敗れ", "敗北", "敗退", "やられ", "ゲームオーバー", "倒れ"}, "win", false, true),
-            new Kind("win", new String[]{"勝利", "勝っ", "勝つ", "勝て", "勝ち", "倒し", "倒す", "倒せ", "倒さ", "撃破", "打ち負か", "優勝", "制し", "クリア", "突破"}, "lose", false, true),
-            new Kind("die", new String[]{"命を落と", "亡くな", "死ん", "死ぬ", "死亡", "息を引き取", "殺され"}, "survive", false, false),
+            new Kind("lose", new String[]{"負け", "負けた", "敗れ", "敗北", "敗退", "やられ", "ゲームオーバー", "倒れ", "YOU LOSE", "LOSE"}, "win", false, true),
+            new Kind("win", new String[]{"勝利", "勝っ", "勝つ", "勝て", "勝ち", "倒し", "倒す", "倒せ", "倒さ", "撃破", "打ち負か", "優勝", "制し", "クリア", "突破", "YOU WIN", "WIN"}, "lose", false, true),
+            new Kind("die", new String[]{"命を落と", "亡くな", "死ん", "死ぬ", "死亡", "息を引き取", "殺され", "帰らぬ人", "息絶え"}, "survive", false, false),
             new Kind("survive", new String[]{"生き延び", "生き残", "一命を取り留め", "助か", "生きて", "無事だ", "無事で"}, "die", false, false),
             new Kind("kill", new String[]{"殺し", "殺す", "殺害", "仕留め"}, "", false, false),
             new Kind("betray", new String[]{"裏切", "寝返", "見捨て", "欺", "騙"}, "", false, false),
@@ -67,7 +67,7 @@ final class PredictionJudge {
             new Kind("steal", new String[]{"奪っ", "奪う", "奪わ", "奪い", "盗"}, "", false, false),
             new Kind("give", new String[]{"手渡", "渡し", "渡す", "渡さ", "譲", "差し出"}, "", false, false),
             new Kind("sell", new String[]{"売っ", "売る", "売ら", "売り", "売却"}, "", false, false),
-            new Kind("leave", new String[]{"立ち去", "出て行", "出ていっ", "出ていく", "旅立", "去っ", "去る", "去り", "町を出"}, "stay", false, false),
+            new Kind("leave", new String[]{"立ち去", "出て行", "出ていっ", "出ていく", "旅立", "去っ", "去る", "去り", "町を出", "を後にし", "をあとにし"}, "stay", false, false),
             new Kind("stay", new String[]{"とどま", "留ま", "残っ", "残る"}, "leave", false, false),
             new Kind("appear", new String[]{"現れ", "出現", "登場", "出てく", "出てき", "姿を見せ"}, "", false, false),
             new Kind("escape", new String[]{"逃げ", "逃れ", "脱出", "逃亡"}, "", false, false),
@@ -93,6 +93,15 @@ final class PredictionJudge {
     private static final Pattern UNCERTAIN_AFTER = Pattern.compile("^[^。！？!?\\n]{0,8}?(?:という噂|との噂|らしい|かもしれ|と言われ|そうだ|ようだ|はずだ|だろう|でしょう)");
     private static final Pattern NEGATED_AFTER = Pattern.compile("^[^。！？!?\\n]{0,4}?(?:なかった|なかっ|ない|ません|ず[にのに、。]?|ずに|ぬ|られず|れず|ることはなかった|すに至らなかった|損ね|そこね|切れなかった)");
     private static final Pattern ATTEMPT_AFTER = Pattern.compile("^[^。！？!?\\n]{0,4}?(?:(?:よ)?うと(?:し|する)|かけ|そうに(?:なっ|なる)|たい|ようとして|つもり|予定|ろうとし)");
+    /** Pretence ("助けるふりをして") is not the act. */
+    private static final Pattern PRETEND_AFTER = Pattern.compile("^[^。！？!?\\n]{0,4}?(?:ふり|振り|まね|真似)");
+    /** Hearsay or guess anywhere in the sentence ("…と噂されていた", "…らしい", "どうやら"). */
+    static final Pattern HEARSAY = Pattern.compile("噂|うわさ|らしい|どうやら|かもしれ|と言われ|と伝えられ|との話");
+    /** "AしたのはBだった", "AしたのはXではなく、Bだった": the doer is B. */
+    private static final Pattern CLEFT = Pattern.compile("^(.*?[たる])のは(?:([\\p{IsKatakana}ー]{2,8})ではなく、?)?(?:[\\p{IsHan}\\p{IsHiragana}]{1,6}の)?([\\p{IsKatakana}ー]{2,8})(?:だった|である|だ|でした)");
+    /** "裏切り者はゴウではなかった": the agent noun of a verb denied for a person. */
+    private static final Pattern AGENT_DENIED = Pattern.compile("^り?者は([\\p{IsKatakana}ー]{2,8})ではな");
+    static final String ANYONE = "（誰も）";
     private static final Pattern PASSIVE_AFTER = Pattern.compile("^[^。！？!?\\n]{0,2}?(?:られ|され|れた|れる)");
     // Subtitles usually have no 「」; first person, second person or spoken endings mark a line as dialogue.
     private static final Pattern SPOKEN = Pattern.compile("僕|俺|私|わたし|あたし|わたくし|うち[がは]|君|お前|あなた|おまえ|[よねぜぞわさ]$|だろ$|でしょ$|かな$|のか$|って$|もん$");
@@ -120,16 +129,19 @@ final class PredictionJudge {
         while (q.find()) {
             narration.append(t, last, q.start()).append('。');
             last = q.end();
-            for (String s : q.group(2).split("[。！？!?…]+")) sentence(s, true, q.group(1), known, out);
+            for (String s : q.group(2).split("[。！？!?…]+")) sentence(s, true, q.group(1), known, out, null);
         }
         narration.append(t.substring(Math.min(last, t.length())));
-        for (String s : narration.toString().split("[。！？!?\\n]+|\\s{2,}")) sentence(s, false, null, known, out);
+        String carry = "";
+        for (String s : narration.toString().split("[。！？!?\\n]+|\\s{2,}")) carry = sentence(s, false, null, known, out, carry);
         return out;
     }
 
-    private static void sentence(String s, boolean quoted, String speaker, Set<String> known, List<Frame> out) {
+    private static String sentence(String s, boolean quoted, String speaker, Set<String> known, List<Frame> out, String carry) {
         String text = s.replaceAll("(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\\s*/\\s*(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}", " ").strip();
-        if (text.length() < 2) return;
+        if (text.length() < 2) return carry;
+        Matcher cleft = CLEFT.matcher(text);
+        if (!quoted && cleft.find()) text = cleft.group(3) + "が" + cleft.group(1).replaceAll("^[、\\s]+", "");
         // Every verb of a known kind in the sentence ("裏切って逃げた" has two); a longer stem wins an overlap.
         List<int[]> spans = new ArrayList<>();
         List<Kind> kinds = new ArrayList<>();
@@ -139,6 +151,10 @@ final class PredictionJudge {
         for (String m : MASK) search = search.replace(m, "＿".repeat(m.length()));
         for (Kind k : KINDS) for (String stem : k.stems()) {
             int at = search.indexOf(stem);
+            // ASCII banners ("WIN") only as whole words, so "WINDOW" or "CLOSE" do not count.
+            while (at >= 0 && stem.matches("[A-Z ]+") && (at > 0 && Character.isLetter(search.charAt(at - 1))
+                    || at + stem.length() < search.length() && Character.isLetter(search.charAt(at + stem.length()))))
+                at = search.indexOf(stem, at + 1);
             if (at >= 0) found.add(new Object[]{at, stem, k});
         }
         found.sort((a, b) -> ((String) b[1]).length() - ((String) a[1]).length());
@@ -153,14 +169,31 @@ final class PredictionJudge {
             spans.add(new int[]{at, end}); kinds.add((Kind) f[2]); stems.add((String) f[1]);
         }
         boolean spoken = quoted || SPOKEN.matcher(text).find();
-        for (int i = 0; i < spans.size(); i++) out.add(frame(text, spans.get(i)[0], stems.get(i), kinds.get(i), spoken, speaker, known));
+        boolean hearsay = HEARSAY.matcher(text).find();
+        for (int i = 0; i < spans.size(); i++) {
+            Frame f = frame(text, spans.get(i)[0], stems.get(i), kinds.get(i), spoken, speaker, known);
+            // Narration often drops a subject that the previous sentence of the same text named ("…扉を開けた。中から手紙を見つけた").
+            if (f.actors().isEmpty() && !spoken && carry != null && !carry.isEmpty() && f.targets().stream().noneMatch(carry::equals))
+                f = new Frame(Set.of(carry), f.kind(), f.targets(), f.thing(), f.negated(), f.attempt(), f.quoted(), f.text(), f.at());
+            if (hearsay && !f.attempt()) f = new Frame(f.actors(), f.kind(), f.targets(), f.thing(), f.negated(), true, f.quoted(), f.text(), f.at());
+            out.add(f);
+        }
+        if (spoken) return carry;
+        Matcher subject = Pattern.compile("([\\p{IsKatakana}ー]{2,8})(?:は|が)").matcher(text);
+        String next = carry;
+        while (subject.find()) if (isName(subject.group(1), known)) { next = subject.group(1); break; }
+        return next;
     }
 
     private static Frame frame(String text, int at, String stem, Kind k, boolean quoted, String speaker, Set<String> known) {
         String after = text.substring(at + stem.length());
         String before = text.substring(0, at);
         boolean negated = NEGATED_AFTER.matcher(after).find() || before.endsWith("未");
-        boolean attempt = !negated && (ATTEMPT_AFTER.matcher(after).find() || after.startsWith("未遂") || UNCERTAIN_AFTER.matcher(after).find());
+        boolean attempt = !negated && (ATTEMPT_AFTER.matcher(after).find() || after.startsWith("未遂") || UNCERTAIN_AFTER.matcher(after).find()
+                || PRETEND_AFTER.matcher(after).find());
+        Matcher denied = AGENT_DENIED.matcher(after);
+        boolean agentDenied = denied.find();
+        if (agentDenied) negated = true;
         // Potential forms ("見つけられない") look passive; a negated verb is read as active.
         boolean passive = !negated && PASSIVE_AFTER.matcher(after).find() && !k.patientSubject() && !stem.endsWith("され");
         String kind = k.id();
@@ -173,12 +206,26 @@ final class PredictionJudge {
             actors = agent;
         }
         if (stem.equals("殺され")) targets = new LinkedHashSet<>(); // the one who died stays the actor
+        if (agentDenied) { actors = new LinkedHashSet<>(Set.of(denied.group(1))); targets = new LinkedHashSet<>(); }
         if (actors.isEmpty() && quoted && speaker != null && first(before)) actors.add(speaker);
+        if (actors.isEmpty() && !quoted && before.contains("誰も") && negated) actors.add(ANYONE);
+        if (actors.isEmpty() && !passive) {
+            // "トウマの作戦が", "トウマの『完璧な作戦』は": the person whose plan, letter or attempt it is acts.
+            Matcher owner = Pattern.compile("([\\p{IsKatakana}ー]{2,8})の[『「]?[\\p{IsHan}\\p{IsHiragana}\\p{IsKatakana}ー]{0,10}[』」]?(?:が|は)").matcher(before);
+            if (owner.find() && isName(owner.group(1), known)) actors.add(owner.group(1));
+        }
         if (actors.isEmpty() && !passive) {
             Matcher n = NOUN_ACTOR.matcher(before);
             String noun = "";
             while (n.find()) noun = n.group(1);
             if (!noun.isEmpty() && !STOP.contains(noun)) actors.add(noun.replaceAll("^.*の", ""));
+        }
+        if (actors.isEmpty() && k.patientSubject() && !quoted) {
+            // A headline "灯台守トウマ、逮捕される": a single name without a particle is the one it happens to.
+            Matcher names = Pattern.compile("[\\p{IsKatakana}ー]{2,8}").matcher(before);
+            List<String> found = new ArrayList<>();
+            while (names.find()) if (isName(names.group(), known)) found.add(names.group());
+            if (found.size() == 1) actors.add(found.get(0));
         }
         Matcher th = THING.matcher(before);
         String thing = "";
@@ -280,13 +327,25 @@ final class PredictionJudge {
 
     static Judgement compare(Frame want, Frame seen, UnaryOperator<String> canon) {
         if (seen.quoted() || seen.attempt()) return Judgement.NONE;
-        want = contest(want);
-        seen = contest(seen);
+        // "セリがカゲに負ける" against "セリは負けなかった": compare as written first, then as one contest.
+        Judgement direct = compareOnce(want, seen, canon);
+        if (direct.verdict() != Verdict.NONE) return direct;
+        Frame w = contest(want), s = contest(seen);
+        if (w == want && s == seen) return direct;
+        return compareOnce(w, s, canon);
+    }
+
+    private static Judgement compareOnce(Frame want, Frame seen, UnaryOperator<String> canon) {
         Kind wk = kind(want.kind()), sk = kind(seen.kind());
         if (wk == null || sk == null) return Judgement.NONE;
         Set<String> wa = canon(want.actors(), canon), wt = canon(want.targets(), canon);
         Set<String> sa = canon(seen.actors(), canon), st = canon(seen.targets(), canon);
         if (wk.symmetric()) { wa.addAll(wt); wt.clear(); sa.addAll(st); st.clear(); }
+        // "誰も…なかった": nobody did it, including the predicted person.
+        if (sa.contains(ANYONE)) { sa = new LinkedHashSet<>(wa); }
+        // Killing fails when the victim is seen alive afterwards.
+        if (wk.id().equals("kill") && sk.id().equals("survive") && seen.done() && !wt.isEmpty() && intersects(wt, sa))
+            return new Judgement(want.negated() ? Verdict.HIT : Verdict.MISS, "対象が生きていた", seen.text());
         boolean actorKnown = !wa.isEmpty() && !sa.isEmpty();
         boolean sameActor = wa.isEmpty() || !sa.isEmpty() && (wk.symmetric() ? sa.containsAll(wa) || wa.containsAll(sa) : intersects(wa, sa));
         boolean otherActor = actorKnown && !intersects(wa, sa) && !wk.symmetric();

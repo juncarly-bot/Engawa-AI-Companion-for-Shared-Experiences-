@@ -275,7 +275,7 @@ final class Predictions {
             String plain = o.replaceAll("「[^」]*」?", "。");
             for (String sentence : plain.split("[。！？!?\\n]+")) {
                 if (sentence.isBlank()) continue;
-                boolean skip = false;
+                boolean skip = PredictionJudge.HEARSAY.matcher(sentence).find() || sentence.matches(".*(ふり|つもり|ようとし|うとし|かけて).*");
                 for (var f : PredictionJudge.frames(sentence, known)) if (f.quoted() || f.attempt()) skip = true;
                 if (!skip) out.add(sentence.strip());
             }
