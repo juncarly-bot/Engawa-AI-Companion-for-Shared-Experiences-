@@ -1,0 +1,141 @@
+{
+ "about": "Phase 8 記憶想起の最終の独立検証データ。画面の名前を v3 に渡す修正の後、結果を見ずに書いて実行前に固定。修正には使わない。",
+ "sessions": [
+  {
+   "id": "two-works-return",
+   "label": "二作品を見て、それぞれに戻る",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第1話",
+     "screen": "パン職人のミツは、町一番の窯を受け継いだ"
+    },
+    {
+     "t": 90,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第1話",
+     "screen": "窯の奥から、祖父の古いレシピ帳が出てきた"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第1話",
+     "screen": "ミツはレシピ帳の通りに黒糖パンを焼いた"
+    },
+    {
+     "t": 270,
+     "day": 0,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第1話",
+     "screen": "焼きたての黒糖パンに、町の人が行列を作った"
+    },
+    {
+     "t": 86400,
+     "day": 1,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "霧街の探偵 第3話",
+     "screen": "探偵のクロは、消えた宝石の謎を追っている"
+    },
+    {
+     "t": 86490,
+     "day": 1,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "霧街の探偵 第3話",
+     "screen": "クロは劇場の楽屋で赤い手袋を拾った"
+    },
+    {
+     "t": 86580,
+     "day": 1,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "霧街の探偵 第3話",
+     "screen": "手袋の持ち主は、看板女優のレイだった"
+    },
+    {
+     "t": 432000,
+     "day": 5,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第2話",
+     "screen": "第2話 春のパン祭り",
+     "user": "パン屋さんの続き、見ようか",
+     "probe": {
+      "id": "N-bakery",
+      "query": "パン レシピ帳 祖父",
+      "expected": [
+       "レシピ帳",
+       "黒糖パン"
+      ],
+      "forbidden": [
+       "宝石",
+       "手袋",
+       "クロ"
+      ],
+      "min": 1
+     }
+    },
+    {
+     "t": 432090,
+     "day": 5,
+     "hour": 19,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "ひだまりベーカリー 第2話",
+     "screen": "ミツは祭りのために新しい窯に火を入れた",
+     "probe": {
+      "id": "N-mitsu",
+      "query": "ミツ 窯",
+      "expected": [
+       "ミツ"
+      ],
+      "forbidden": [
+       "レイ",
+       "劇場"
+      ],
+      "min": 1
+     }
+    },
+    {
+     "t": 518400,
+     "day": 6,
+     "hour": 22,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "霧街の探偵 第4話",
+     "screen": "第4話 楽屋の秘密",
+     "probe": {
+      "id": "N-detective",
+      "query": "クロ 手袋 宝石",
+      "expected": [
+       "手袋"
+      ],
+      "forbidden": [
+       "パン",
+       "窯"
+      ],
+      "min": 1
+     }
+    }
+   ],
+   "gold": {}
+  }
+ ]
+}
