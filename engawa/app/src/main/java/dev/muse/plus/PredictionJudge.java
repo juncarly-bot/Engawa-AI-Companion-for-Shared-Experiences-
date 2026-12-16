@@ -96,7 +96,7 @@ final class PredictionJudge {
     /** Pretence ("助けるふりをして") is not the act. */
     private static final Pattern PRETEND_AFTER = Pattern.compile("^[^。！？!?\\n]{0,4}?(?:ふり|振り|まね|真似)");
     /** Hearsay or guess anywhere in the sentence ("…と噂されていた", "…らしい", "どうやら"). */
-    static final Pattern HEARSAY = Pattern.compile("噂|うわさ|らしい|どうやら|かもしれ|と言われ|と伝えられ|との話");
+    static final Pattern HEARSAY = Pattern.compile("噂|うわさ|らしい|どうやら|かもしれ|と言われ|と伝えられ|との話|という話|と聞い|と囁|とささや|ささやかれ|もちきり|とのこと");
     /** "AしたのはBだった", "AしたのはXではなく、Bだった": the doer is B. */
     private static final Pattern CLEFT = Pattern.compile("^(.*?[たる])のは(?:([\\p{IsKatakana}ー]{2,8})ではなく、?)?(?:[\\p{IsHan}\\p{IsHiragana}]{1,6}の)?([\\p{IsKatakana}ー]{2,8})(?:だった|である|だ|でした)");
     /** "裏切り者はゴウではなかった": the agent noun of a verb denied for a person. */
