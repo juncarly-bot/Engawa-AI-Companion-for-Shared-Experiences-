@@ -20,7 +20,7 @@ key() {
   pass=$(python3 -c 'import secrets; print(secrets.token_hex(24))')
   keytool -genkeypair -storetype PKCS12 -keystore "$lab/$1.p12" -storepass "$pass" -alias check -keyalg RSA -keysize 3072 \
     -validity 2 -dname "CN=Engawa upgrade check (disposable)" >/dev/null 2>&1
-  printf '%s' "$pass" > "$lab/$1.pass"
+  printf '%s\n' "$pass" > "$lab/$1.pass"  # apksigner reads one line
 }
 sign() { # key input output
   "$signer" sign --ks "$lab/$1.p12" --ks-key-alias check --ks-pass "file:$lab/$1.pass" --key-pass "file:$lab/$1.pass" --out "$3" "$2"
