@@ -86,4 +86,14 @@ public class NarrativeLinkTest {
         assertTrue(note.contains("\"check\"") && note.contains("evidence") && note.contains("アキラがミナを裏切る"));
         assertEquals("", NarrativeLink.prompt(null, "player"));
     }
+
+    @Test public void aRemarkAnnouncingAnUnsettledResultIsCaught() {
+        String screen = "セリは港の倉庫へ向かった 10:00 / 24:00";
+        var m = watching("月影の港 第2話", screen, T0);
+        new NarrativeLink().frame(m, "player", screen, "", T0);
+        m.predict("player", new Predictions.Guess("セリ", "セリがトウマを裏切る", "セリは港の倉庫へ向かった", 55), false, screen + " トウマ", "", T0);
+        assertTrue(NarrativeLink.claimsUnsettled(m, "セリがトウマを裏切る、という予想が当たりましたわね。"));
+        assertFalse("no result claimed", NarrativeLink.claimsUnsettled(m, "セリはトウマを裏切るのかしら、気になりますわ。"));
+        assertFalse(NarrativeLink.claimsUnsettled(null, "当たりましたわ"));
+    }
 }

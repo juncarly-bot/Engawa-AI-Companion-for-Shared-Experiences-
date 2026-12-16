@@ -31,8 +31,10 @@ final class AutonomyBridge {
         /** The same moment with what NarrativeLink derived from the story memory (position, questions, evidence). */
         Observation withStory(NarrativeLink.Frame f) {
             if (f == null || f == NarrativeLink.Frame.NONE) return this;
+            var names = new java.util.ArrayList<>(entities);
+            for (String p : f.people()) if (!names.contains(p)) names.add(p);
             return new Observation(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking,
-                    mediaDialogue, tense, permitted, entities, f.openQuestion().isEmpty() ? openQuestion : f.openQuestion(),
+                    mediaDialogue, tense, permitted, distinct(names, 4), f.openQuestion().isEmpty() ? openQuestion : f.openQuestion(),
                     f.storyPos(), f.resolvedQuestion(), f.evidence());
         }
     }

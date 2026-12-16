@@ -99,6 +99,7 @@ public class AutonomyDeviceParityTest {
                 public Reply think(JSONObject ctx, String m, boolean a) { return next("thought"); }
                 public Reply reflect(JSONArray n, JSONArray o, String m, boolean a) { return next("reflection"); }
             });
+            engine.memory.grounded = false; // research M10 as published
             JSONArray ticks = run.getJSONArray("ticks");
             for (int i = 0; i < ticks.length() && problems.size() < 20; i++) {
                 JSONObject rec = ticks.getJSONObject(i);

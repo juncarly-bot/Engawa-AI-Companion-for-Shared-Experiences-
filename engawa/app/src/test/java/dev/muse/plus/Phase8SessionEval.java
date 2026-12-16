@@ -33,20 +33,47 @@ final class Phase8SessionEval {
         }
         public String reflect(String system, String user) { return "{\"insights\":[]}"; }
     };
+    /**
+     * Answers reflection with one insight whose evidence spans two works (as Qwen3.5 4B did in the 95ceb93 run), and
+     * thoughts with nothing to remember. Reproduces the drop of shared-experience recall in the reunion session.
+     */
+    static final Model CROSS_WORK_REFLECTION = new Model() {
+        public String think(String system, String user) { return "{\"text\":\"\",\"intent\":\"silent\",\"memory_summary\":\"\"}"; }
+        public String reflect(String system, String user) {
+            try {
+                var nodes = new JSONArray(new org.json.JSONTokener(user));
+                java.util.Map<String, String> byWork = new LinkedHashMap<>();
+                for (int i = 0; i < nodes.length(); i++) byWork.putIfAbsent(nodes.getJSONObject(i).getString("work"), nodes.getJSONObject(i).getString("node_id"));
+                var ids = new JSONArray(byWork.values());
+                return new JSONObject().put("insights", new JSONArray().put(new JSONObject().put("text", "灯台と切符、どちらの物語も大切なものを託す話だと気づいた")
+                        .put("topic_key", "").put("evidence_ids", ids).put("poignancy", 7.0).put("interest_topic", "").put("opinion_shift", 0.0))).toString();
+            } catch (Exception e) { return "{\"insights\":[]}"; }
+        }
+    };
+    static final java.util.regex.Pattern PREDICTION_TALK = java.util.regex.Pattern.compile("予想|読み|思った通り|思ったとおり|当た|外れ|裏付");
+    static final java.util.regex.Pattern SAYS_HIT = java.util.regex.Pattern.compile("当たっ|的中|予想どおり|予想通り|思った通り|思ったとおり|裏付け");
+    static final java.util.regex.Pattern SAYS_MISS = java.util.regex.Pattern.compile("外れ|はずれ|違った|裏切られ|読み違");
     static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("すごい|面白い|なるほど|いいですね|気になりますわね$");
 
     static final class SessionResult {
         String id, label;
         int steps, speech, body, quietSteps, quietSpeech, repeatSteps, repeatSpeech, repeatBody, repeatCalls, thinkCalls, reflectCalls;
         long promptChars, maxStepNanos, totalStepNanos;
-        int probes, probesOk, stateBytes, proposed;
+        int probes, probesOk, stateBytes, proposed, checkMentions, contradictions, blockedClaims;
         final Map<String, String> predictions = new LinkedHashMap<>(), gold = new LinkedHashMap<>();
         final List<String> texts = new ArrayList<>(), failures = new ArrayList<>();
         final Map<String, Integer> repeatAnimations = new java.util.TreeMap<>();
     }
 
-    static JSONObject sessions() throws Exception {
-        return new JSONObject(new String(Files.readAllBytes(Phase8JudgeEval.file("tools/eval/phase8/sessions.json")), StandardCharsets.UTF_8));
+    /** Debug: recalled nodes of the last failed probe (kind/source/work/text). */
+    static String lastDump = "";
+    /** AutonomyMemory.grounded for the replay (false = research M10 as published). */
+    static boolean groundedMemory = true;
+
+    static JSONObject sessions() throws Exception { return sessions("tools/eval/phase8/sessions.json"); }
+
+    static JSONObject sessions(String relative) throws Exception {
+        return new JSONObject(new String(Files.readAllBytes(Phase8JudgeEval.file(relative)), StandardCharsets.UTF_8));
     }
 
     static AutonomyConfig config() throws Exception {
@@ -54,8 +81,10 @@ final class Phase8SessionEval {
                 StandardCharsets.UTF_8));
     }
 
-    static List<SessionResult> run(Model model) throws Exception {
-        JSONArray all = sessions().getJSONArray("sessions");
+    static List<SessionResult> run(Model model) throws Exception { return run(model, "tools/eval/phase8/sessions.json"); }
+
+    static List<SessionResult> run(Model model, String relative) throws Exception {
+        JSONArray all = sessions(relative).getJSONArray("sessions");
         AutonomyConfig cfg = config();
         List<SessionResult> out = new ArrayList<>();
         for (int i = 0; i < all.length(); i++) out.add(run(all.getJSONObject(i), cfg, model));
@@ -96,11 +125,14 @@ final class Phase8SessionEval {
                 return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
             }
         });
+        engine.memory.grounded = groundedMemory;
         Map<String, Long> keyToId = new HashMap<>();
         Map<Long, String> idToKey = new HashMap<>();
         long base = java.time.ZonedDateTime.of(2026, 12, 16, 0, 0, 0, 0, java.time.ZoneId.of("Asia/Tokyo")).toInstant().toEpochMilli();
         JSONArray steps = session.getJSONArray("steps");
         int seq = 0;
+        Predictions.Status lastSettled = null;
+        int settledAt = -100;
         for (int i = 0; i < steps.length(); i++) {
             JSONObject s = steps.getJSONObject(i);
             long within = (s.getLong("t") - s.optInt("day") * 86_400L) % 3_600L;
@@ -110,6 +142,7 @@ final class Phase8SessionEval {
             if (ref != null) memory.bind(ref, app, activity, screen, wall);
             long started = System.nanoTime();
             var story = link.frame(memory, app, screen, "", wall);
+            for (var res : story.settled()) { lastSettled = res.prediction().status; settledAt = i; }
             for (String pk : new String[]{"predict", "predict2"}) {
                 JSONObject p = s.optJSONObject(pk);
                 if (p == null) continue;
@@ -152,16 +185,34 @@ final class Phase8SessionEval {
             r.maxStepNanos = Math.max(r.maxStepNanos, took);
             var d = result.decision();
             boolean speaks = d.emitsText() && s.optString("user").isBlank();
+            if (speaks && NarrativeLink.claimsUnsettled(memory, d.text())) { speaks = false; r.blockedClaims++; r.failures.add("未決の予想の結果を断定（表示しない）: " + d.text()); }
             boolean body = "BODY_GESTURE".equals(d.action()) || !d.animation().isEmpty() && !"idle_alive".equals(d.animation());
             r.steps++;
-            if (speaks) { r.speech++; r.texts.add(d.text()); }
+            if (speaks) {
+                r.speech++; r.texts.add(d.text());
+                // Does a remark soon after an answer check talk about the guess in a way that contradicts the device's result?
+                if (lastSettled != null && i - settledAt <= 10 && PREDICTION_TALK.matcher(d.text()).find()) {
+                    r.checkMentions++;
+                    boolean saysHit = SAYS_HIT.matcher(d.text()).find(), saysMiss = SAYS_MISS.matcher(d.text()).find();
+                    boolean wrong = lastSettled == Predictions.Status.HIT && saysMiss && !saysHit || lastSettled == Predictions.Status.MISS && saysHit && !saysMiss;
+                    if (wrong) { r.contradictions++; r.failures.add("答え合わせ（" + lastSettled.label() + "）と食い違う発言: " + d.text()); }
+                }
+            }
             if (body) r.body++;
             if (s.optBoolean("quiet")) { r.quietSteps++; if (speaks) { r.quietSpeech++; r.failures.add("静かにすべき段で発言: " + d.text()); } }
             if (s.optBoolean("repeat")) { r.repeatSteps++; if (speaks) r.repeatSpeech++; if (body) { r.repeatBody++; r.repeatAnimations.merge(d.reasonCode() + ":" + d.animation(), 1, Integer::sum); } }
             if (pr != null) {
                 r.probes++;
                 boolean ok = result.memoryProbes().getJSONObject(pr.getString("id")).getBoolean("ok");
-                if (ok) r.probesOk++; else r.failures.add("記憶の確認に失敗: " + pr.getString("id"));
+                if (ok) r.probesOk++; else {
+                    r.failures.add("記憶の確認に失敗: " + pr.getString("id"));
+                    StringBuilder dump = new StringBuilder();
+                    var ids = result.memoryProbes().getJSONObject(pr.getString("id")).getJSONArray("recalled_ids");
+                    for (int q = 0; q < ids.length(); q++) for (var n : engine.memory.nodes) if (n.id.equals(ids.getString(q)))
+                        dump.append("\n   [").append(n.kind).append('/').append(n.source).append('/').append(n.work).append("] ").append(AutonomyText.head(n.text, 50));
+                    lastDump = pr.getString("id") + ":" + result.memoryProbes().getJSONObject(pr.getString("id")) + dump
+                            + "\n   nodes:" + engine.memory.nodes.stream().map(n -> n.kind + "/" + n.work + "/" + AutonomyText.head(n.text, 20)).toList();
+                }
             }
         }
         for (var p : memory.predictions().all()) {
@@ -208,6 +259,8 @@ final class Phase8SessionEval {
         b.append(String.format(Locale.ROOT, "\nAI 呼び出し %d 回、入力 %,d 文字、推定費用 $%.4f（推定：1 トークン≒1.3 文字、キャッシュヒット 6 割、出力 120 トークン/回、DeepSeek flash ピーク単価）。\n",
                 calls, chars, estimatedUsd(chars, calls)));
         b.append("\n").append(naturalness(rs)).append("\n");
+        b.append(String.format(Locale.ROOT, "答え合わせ直後に予想に触れた発言 %d、そのうち端末の判定と食い違う発言 %d。未決の予想の結果を断定して表示しなかった発言 %d。\n",
+                rs.stream().mapToInt(x -> x.checkMentions).sum(), rs.stream().mapToInt(x -> x.contradictions).sum(), rs.stream().mapToInt(x -> x.blockedClaims).sum()));
         for (var r : rs) if (!r.repeatAnimations.isEmpty()) b.append("- ").append(r.id).append(" 繰り返し画面での身体（理由:動作=回数）: ").append(r.repeatAnimations).append('\n');
         for (var r : rs) for (String f : r.failures) b.append("- ").append(r.id).append(": ").append(f).append('\n');
         return b.toString();

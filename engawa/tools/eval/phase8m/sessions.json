@@ -1,0 +1,411 @@
+{
+ "about": "Phase 8 の記憶想起の独立検証データ。AutonomyMemory.grounded の修正（30dc69e）の後、結果を見ずに書いて実行前に固定。数日空けて戻った作品の想起に、他作品やゲームの内容が混ざらないか。",
+ "sessions": [
+  {
+   "id": "three-works",
+   "label": "三作品を見た後、最初の作品に戻る",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第1話",
+     "screen": "時計職人のヨシは、止まった懐中時計を受け取った"
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第1話",
+     "screen": "懐中時計の裏蓋に、亡き妻の名前が刻まれていた"
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第1話",
+     "screen": "ヨシは一晩かけて懐中時計を直した"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第1話",
+     "screen": "朝、懐中時計が再び時を刻み始めた"
+    },
+    {
+     "t": 86400,
+     "day": 1,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "銀河鉄道の手紙 第1話",
+     "screen": "少年タクは、宛先のない手紙を拾った"
+    },
+    {
+     "t": 86460,
+     "day": 1,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "銀河鉄道の手紙 第1話",
+     "screen": "手紙には『銀河の終点で待つ』と書かれていた"
+    },
+    {
+     "t": 86520,
+     "day": 1,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "銀河鉄道の手紙 第1話",
+     "screen": "タクは夜行列車の切符を買った"
+    },
+    {
+     "t": 86580,
+     "day": 1,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "銀河鉄道の手紙 第1話",
+     "screen": "列車の窓に、流れ星が映った"
+    },
+    {
+     "t": 172800,
+     "day": 2,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "雪国の薬師 第1話",
+     "screen": "薬師のサエは、雪山で薬草を探している"
+    },
+    {
+     "t": 172860,
+     "day": 2,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "雪国の薬師 第1話",
+     "screen": "サエは凍えた子狐を見つけて懐に入れた"
+    },
+    {
+     "t": 172920,
+     "day": 2,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "雪国の薬師 第1話",
+     "screen": "子狐は朝には元気に走り回っていた"
+    },
+    {
+     "t": 172980,
+     "day": 2,
+     "hour": 21,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "雪国の薬師 第1話",
+     "screen": "サエは子狐に雪見草と名をつけた"
+    },
+    {
+     "t": 518400,
+     "day": 6,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第2話",
+     "screen": "第2話 秒針の約束",
+     "user": "ただいま。時計屋さんの続きを見よう",
+     "probe": {
+      "id": "M-clock",
+      "query": "懐中時計 妻 時計職人",
+      "expected": [
+       "懐中時計"
+      ],
+      "forbidden": [
+       "切符",
+       "子狐",
+       "雪見草",
+       "手紙"
+      ],
+      "min": 1
+     }
+    },
+    {
+     "t": 518460,
+     "day": 6,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "潮騒の時計店 第2話",
+     "screen": "ヨシは店の奥で古い設計図を広げた",
+     "probe": {
+      "id": "M-clock2",
+      "query": "ヨシ 時計",
+      "expected": [
+       "ヨシ"
+      ],
+      "forbidden": [
+       "タク",
+       "サエ"
+      ],
+      "min": 1
+     }
+    }
+   ],
+   "gold": {}
+  },
+  {
+   "id": "game-then-story",
+   "label": "ゲームの後に物語を見て、数日後に物語へ戻る",
+   "steps": [
+    {
+     "t": 0,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 2 SCORE 4000 HP ♥♥"
+    },
+    {
+     "t": 30,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "BOSS 岩の巨人 HP 50%"
+    },
+    {
+     "t": 60,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER"
+    },
+    {
+     "t": 90,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 岩の巨人を倒した"
+    },
+    {
+     "t": 120,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 2 SCORE 4000 HP ♥♥"
+    },
+    {
+     "t": 150,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "BOSS 岩の巨人 HP 50%"
+    },
+    {
+     "t": 180,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER"
+    },
+    {
+     "t": 210,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 岩の巨人を倒した"
+    },
+    {
+     "t": 240,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 2 SCORE 4000 HP ♥♥"
+    },
+    {
+     "t": 270,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "BOSS 岩の巨人 HP 50%"
+    },
+    {
+     "t": 300,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER"
+    },
+    {
+     "t": 330,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 岩の巨人を倒した"
+    },
+    {
+     "t": 360,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 2 SCORE 4000 HP ♥♥"
+    },
+    {
+     "t": 390,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "BOSS 岩の巨人 HP 50%"
+    },
+    {
+     "t": 420,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER"
+    },
+    {
+     "t": 450,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 岩の巨人を倒した"
+    },
+    {
+     "t": 480,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE 2 SCORE 4000 HP ♥♥"
+    },
+    {
+     "t": 510,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "BOSS 岩の巨人 HP 50%"
+    },
+    {
+     "t": 540,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "GAME OVER"
+    },
+    {
+     "t": 570,
+     "day": 0,
+     "hour": 15,
+     "app": "com.example.game",
+     "activity": "ゲーム",
+     "work": "",
+     "screen": "STAGE CLEAR 岩の巨人を倒した"
+    },
+    {
+     "t": 3600,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "森の歌姫 第1話",
+     "screen": "歌姫リラは、声を失った"
+    },
+    {
+     "t": 3660,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "森の歌姫 第1話",
+     "screen": "リラは森の泉で小鳥の歌を聞いた"
+    },
+    {
+     "t": 3720,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "森の歌姫 第1話",
+     "screen": "小鳥の歌をまねるうちに、リラの声が戻った"
+    },
+    {
+     "t": 3780,
+     "day": 0,
+     "hour": 16,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "森の歌姫 第1話",
+     "screen": "リラは村の祭りで再び歌った"
+    },
+    {
+     "t": 259200,
+     "day": 3,
+     "hour": 20,
+     "app": "com.example.player",
+     "activity": "動画",
+     "work": "森の歌姫 第2話",
+     "screen": "第2話 泉のほとり",
+     "user": "リラのお話の続き",
+     "probe": {
+      "id": "M-singer",
+      "query": "リラ 声 歌",
+      "expected": [
+       "リラ"
+      ],
+      "forbidden": [
+       "巨人",
+       "STAGE",
+       "GAME"
+      ],
+      "min": 1
+     }
+    }
+   ],
+   "gold": {}
+  }
+ ]
+}

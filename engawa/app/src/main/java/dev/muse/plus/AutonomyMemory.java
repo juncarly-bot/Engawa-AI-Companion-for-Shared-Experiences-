@@ -32,6 +32,13 @@ final class AutonomyMemory {
     double importanceAccum, lastReflectTs = -1e9;
     int sinceReflect;
     final Map<String, Integer> viewingCap = new LinkedHashMap<>();
+    /**
+     * Android deviation from the research M10 (Phase 8, tools/eval/phase8 reunion with Qwen): a reflection insight drawn
+     * from several works was filed under the current work and outranked the shared experience itself. When true, an
+     * insight belongs to a work only if all its evidence does, and AI-made memories (thoughts, insights) of another work
+     * or of no work are not recalled for a work-scoped query. The parity tests switch it off to compare with research.
+     */
+    boolean grounded = true;
 
     AutonomyMemory(AutonomyConfig config, AutonomyEmbedder embedder, int maxNodes) {
         c = config; this.embedder = embedder; this.maxNodes = maxNodes;
@@ -178,7 +185,16 @@ final class AutonomyMemory {
             List<String> entList = new ArrayList<>(ents);
             double poig = ins.optDouble("poignancy", 6.5);
             if (!Double.isFinite(poig)) poig = 6.5;
-            var node = add(t, day, session, work, viewingCap.getOrDefault(work, -1), "insight", "ai", text, poig, .80,
+            String home = work;
+            int pos = viewingCap.getOrDefault(work, -1);
+            if (grounded) {
+                var works = new LinkedHashSet<String>();
+                int last = -1;
+                for (String id : ev) { var e = byId.get(id); works.add(e.work); last = Math.max(last, e.storyPos); }
+                home = works.size() == 1 ? works.iterator().next() : "";
+                pos = home.isEmpty() ? -1 : last;
+            }
+            var node = add(t, day, session, home, pos, "insight", "ai", text, poig, .80,
                     entList.subList(0, Math.min(6, entList.size())), new ArrayList<>(topicSet), ev, true);
             if (node != null) created.add(node);
         }
@@ -194,6 +210,7 @@ final class AutonomyMemory {
         for (var n : nodes) {
             if (n.tSec > now || requireExternal && !n.externalAllowed) continue;
             if (!work.isEmpty() && n.work.equals(work) && cap >= 0 && n.storyPos > cap) continue;
+            if (grounded && !work.isEmpty() && "ai".equals(n.source) && !n.work.equals(work)) continue;
             cands.add(n);
         }
         if (cands.isEmpty()) return List.of();
@@ -231,6 +248,8 @@ final class AutonomyMemory {
             if (hasQuery && lex.get(node.id) <= .01 && sem.get(node.id) < .22) continue;
             double pen = "ai".equals(node.source) ? .65 * (1.0 - node.confidence) : 0.0;
             if ("thought".equals(node.kind) && "ai".equals(node.source)) pen += .25;
+            // Observed experiences come before the AI's own reflections about them (Android deviation, see grounded).
+            if (grounded && "insight".equals(node.kind) && "ai".equals(node.source)) pen += .25;
             double total = c.mem_w_recency * recN.get(node.id) + c.mem_w_importance * impN.get(node.id)
                     + c.mem_w_relevance * lexN.get(node.id) + c.mem_w_semantic * semN.get(node.id) - pen;
             scored.add(new Object[]{total, node});
