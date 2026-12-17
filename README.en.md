@@ -4,14 +4,14 @@
 
 **AI Companion for Shared Experiences**
 
-Games, movies, studying, and the little moments in between. Engawa is an independent Android AI companion designed to share everyday experiences, respond through expressive animation, and remember moments together.
+Games, movies, YouTube, reading, browsing, studying, and the little moments in between. Engawa is an independent Android AI companion designed to share everyday experiences, respond through expressive animation, and remember moments together.
 
 > **Development preview**  
 > Engawa is not yet available as a stable public release. The following sections distinguish the foundation on the main branch from work on experimental development branches.
 
 ## The idea: watch together, think together, feel together, remember together
 
-**Not just someone to chat with, but a companion that takes part in the same experience.** With permission to observe screen content and audio, Engawa is designed to share games, anime, reading, studying, and everyday moments on Android. Rich shared experiences take priority over general-purpose assistant functions or device automation.
+**Not just someone to chat with, but a companion that takes part in the same experience.** With permission to observe screen content and audio, Engawa is designed to share games, anime, videos, reading, browsing, studying, and everyday moments on Android. Rich shared experiences take priority over general-purpose assistant functions or device automation.
 
 ### Four distinctive design strengths
 
@@ -25,6 +25,48 @@ Games, movies, studying, and the little moments in between. Engawa is an indepen
 ### Everyday moments, shared
 
 Celebrate a hard-earned victory together. Make a prediction about a story and revisit it later. Read quietly while your companion drinks tea, then recall a story you watched together days ago. Engawa is designed around these small, accumulating experiences.
+
+## Latest update: from perception to continuous shared understanding (December 18, 2026 JST)
+
+**The next research goal is to share YouTube videos, web browsing, ebooks, games, and study sessions, even as the user moves between apps.** Engawa aims to follow people, topics, and events over time and react proactively in context, rather than merely reading subtitles or recognizing isolated screenshots.
+
+| Milestone | Status |
+| --- | --- |
+| Autonomous personality and shared memory (Phase 8) | Implemented and tested on development branches; not merged into main |
+| Perception Lab: vision, audio, and temporal fusion | GPU research complete; 36 publishable files saved to GitHub |
+| Android perception integration | Next implementation step; physical-device performance unverified |
+| Continuous Understanding Lab | Planned GPU research, not yet conducted |
+| Veranda, onboarding, conversation controls, and animation | Approved design; incremental integration after reviewing existing implementation |
+
+## Perception Lab: recognizing events from screen and audio (GPU research complete)
+
+The A100 80GB study froze 1,911 evaluation samples in advance, separating training and evaluation by work, speaker, and other relevant units. It compared vision, audio, temporal fusion, and distillation. New paid API spending was $0, excluding compute costs. Publishable artifacts are available on [research/perception-lab](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/perception-lab).
+
+| Benchmark | Result | Interpretation |
+| --- | --- | --- |
+| Short simulated-game event miss rate | Fixed 10s: 86.0% → adaptive Turbo: 13.3% | Sampling comparison, not real-device response latency |
+| Speech-turn gap detection with BGM | 20% → 100% with Silero VAD v5 | 15 mixed-audio examples; local integration candidate |
+| Non-speech processing | SenseVoice false recognition 46.7%; Silero gate false pass 6.7% | Different metrics; combined VAD/ASR pipeline needs device validation |
+| Unseen simulated-game recognition, Macro-F1 | Audio 0.358; vision 0.469; both 0.536; temporal cross-attention 0.655 | Evidence for combining modalities and time |
+| Lightweight distilled model | OOD 0.662 ± 0.028; 15.6 KB INT8 candidate | Other layout: 0.336 ± 0.167; insufficient generalization and noncommercial training data, research only |
+| Image-only important-event recognition | Qwen3-VL-8B F1 0.947 | GPU teacher on simulated games, not Android performance |
+| Sound event and emotion classification | CLAP OOD F1 0.946; Qwen2-Audio OOD F1 0.864 | Separate GPU teacher benchmarks, not on-device deployment targets |
+
+Priority Android candidates include Silero VAD, automatic multilingual SenseVoice recognition, visual delta and OCR rule improvements, adaptive Turbo (3s baseline, 1.1–1.5s bursts, 10–20s idle), parallel audio processing, abstention when evidence conflicts, and selective DeepSeek Vision calls. Estimated emotion is not a confirmed fact; cloud image sharing remains subject to consent and budgets.
+
+**Research results are not product performance.** Long co-viewing sessions with commercial games or YouTube, continuous browsing understanding, battery, thermal behavior, latency, and live API cost remain unverified on physical devices. Restricted assets and distilled checkpoints are not included in the public branch.
+
+[Research report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/PERCEPTION_LAB_REPORT.md) · [Android handoff](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/ANDROID_PERCEPTION_HANDOFF.md) · [License audit](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/LICENSE_AUDIT.md) · [Reproduction guide](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/REPRODUCE.md)
+
+## Next research: Continuous Understanding Lab (planned)
+
+Evaluate complete 30–60 minute shared sessions and connect recent observations, medium-term event/topic memory, and past shared experiences. The goal is to understand video explanations and silent acting, relationships across book pages, comparisons between web articles, and persistent people or objects without relying on app-specific rules.
+
+GPU teacher or architecture candidates include StreamForest (hierarchical video memory), VideoChat3 (video understanding), V-JEPA 2 (nonverbal state changes), OmniParser (screen structure), Qwen3-Omni (audio-visual fusion), and StreamAPD/Dispider (streaming observation and reaction policies). These are not adopted models. Verify the model, dataset, teacher-output terms and runtime feasibility before experimentation.
+
+Distillation targets specific decisions rather than an entire general-purpose LLM: event segmentation and salience, entity/topic tracking, memory compression and retrieval, conflict abstention, speaking versus watching quietly, and cloud escalation. Compare the baseline, teachers, and lightweight students on held-out works and sessions without future-frame leakage; evaluate understanding, critical errors, retention, latency and API load. DeepSeek remains the backend for deeper semantic reasoning and conversation.
+
+The intended division of work is GPU research on Colab for continuous understanding and distillation, and Android engineering (Astra or similar tools) for perception integration, personality and memory, UI, animation, and device optimization. Research branches will not be merged directly into main; implementation should be validated in small increments.
 
 ## Frequent observation, selective cloud inference
 
@@ -89,11 +131,13 @@ A living space rather than a control panel: soft paper and wood textures, rounde
 | 16:00–19:00 | Honey & afternoon light | `#F5EADC` / `#B48D58` |
 | 19:00–06:00 next day | Moonlight & wisteria | `#222532` / `#AD9FCB` |
 
+The home stays in the same veranda and garden, with lightweight layers for time of day, seasons, wind, rain, and clouds. Memories draw on a living-room motif and Settings on a study. Approved plans include tap-to-type, long-press observation controls, emotion-responsive speech bubbles, and six-stage onboarding; integration is pending. Background effects do not require API calls.
+
 The two daytime themes are chosen with equal probability each day and remain consistent across restarts that day. Colors transition gently without moving controls. Everyday settings focus on watching together, talkativeness, and thinking depth, while technical settings and API usage stay in their dedicated areas. Observation state and immediate stop controls remain visible and accessible.
 
 See [approved UI design, Issue #5 §8](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5).
 
-## Development status (December 17, 2026)
+## Development status (December 18, 2026 JST)
 
 **The main branch contains the earlier foundation and documentation; v0.5.1-preview is the latest published APK; the latest development series is Phase 8 (PRs #16 → #17 → #19, not merged).** Not all of the following features are included in the published APK.
 
@@ -154,6 +198,7 @@ Most detailed technical documents are currently in Japanese.
 | Document | Description |
 | --- | --- |
 | [Approved UI design #5](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5) | Time-of-day themes, settings, observation consent |
+| [Perception Lab](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/perception-lab) | Vision, audio, temporal recognition results and Android handoff |
 | [GPU research plan #18](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/18) | Turbo, animation, and distillation |
 | [Current development and branch index](engawa/DEVELOPMENT_STATUS.md) | Status, PRs, releases and branch organization |
 | [Video animation handoff](engawa/VIDEO_ANIMATION_HANDOFF.md) | Next asset conversion and playback integration |
