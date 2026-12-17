@@ -1,0 +1,162 @@
+{
+  "film_splits": {
+    "train": [
+      "Elephants Dream"
+    ],
+    "val": [
+      "Elephants Dream"
+    ],
+    "test_id": [
+      "Big Buck Bunny",
+      "Tears of Steel"
+    ],
+    "test_ood": [
+      "Sintel"
+    ]
+  },
+  "game_splits": {
+    "train": [
+      "StarVanguard"
+    ],
+    "val": [
+      "ChronoBlade"
+    ],
+    "test_id": [
+      "NeonPulse"
+    ],
+    "test_ood": [
+      "CavernQuest"
+    ]
+  },
+  "ravdess_actor_splits": {
+    "train": [
+      11
+    ],
+    "test_id": [
+      16,
+      18
+    ],
+    "test_ood": [
+      20,
+      21
+    ]
+  },
+  "esc50_src_file_overlaps": {},
+  "visual_near_dup_checks": {
+    "real_film": {
+      "checked_cross_split_pairs": 75000,
+      "near_duplicates_hamming_le_4": 44
+    },
+    "reading_study": {
+      "checked_cross_split_pairs": 1344,
+      "near_duplicates_hamming_le_4": 8
+    },
+    "simulated_game_aux": {
+      "checked_cross_split_pairs": 36864,
+      "near_duplicates_hamming_le_4": 0
+    }
+  },
+  "audio_near_dup_checks": {
+    "esc50": {
+      "checked_cross_split_pairs": 14400,
+      "near_duplicates_cos_ge_0995": 101
+    },
+    "ravdess": {
+      "checked_cross_split_pairs": 4664,
+      "near_duplicates_cos_ge_0995": 3638
+    },
+    "fleurs": {
+      "checked_cross_split_pairs": 3600,
+      "near_duplicates_cos_ge_0995": 817
+    }
+  },
+  "frozen_manifests": {
+    "real_film": {
+      "count": 562,
+      "sha256": "17d59032e6a30da47bdc726e2107354869ab00418790df3e5bea74c426af9a69",
+      "splits": {
+        "test_id": 212,
+        "test_ood": 50,
+        "train": 180,
+        "val": 120
+      },
+      "data_origins": [
+        "real_film"
+      ]
+    },
+    "reading_study": {
+      "count": 80,
+      "sha256": "61d043cb069a40b8a0aa52443cda6634f59fab6a5b776f3d1f98494f4b529a75",
+      "splits": {
+        "test_id": 36,
+        "test_ood": 20,
+        "val": 24
+      },
+      "data_origins": [
+        "real_document"
+      ]
+    },
+    "fleurs": {
+      "count": 135,
+      "sha256": "fc20f0d2d2564eee29f69e7150a371d6662417059a54f04b511fb384966bc6df",
+      "splits": {
+        "test_ood": 75,
+        "val": 60
+      },
+      "data_origins": [
+        "real_speech"
+      ]
+    },
+    "ravdess": {
+      "count": 150,
+      "sha256": "5a27416ec8acdc8e46039e24e2cad31e65473bbb79ba9b6cb53a2a876d8ecaa6",
+      "splits": {
+        "test_id": 53,
+        "test_ood": 53,
+        "train": 44
+      },
+      "data_origins": [
+        "real_emotion_speech"
+      ]
+    },
+    "esc50_eval": {
+      "count": 480,
+      "sha256": "5c361d900556733d7722386b82fa5a7872e8d20994b5e0df04de9634b769fe57",
+      "splits": {
+        "test_id": 96,
+        "test_ood": 96,
+        "train": 192,
+        "val": 96
+      },
+      "data_origins": [
+        "real_sfx"
+      ]
+    },
+    "real_mixed_audio": {
+      "count": 120,
+      "sha256": "95cb91c1fd5ea192f1d8131b39a65d6c30266db8d73b4ef132c1d2fdf32ea007",
+      "splits": {
+        "test_id": 45,
+        "test_ood": 75
+      },
+      "data_origins": [
+        "real_mixed_audio",
+        "real_sfx",
+        "synthetic_aux"
+      ]
+    },
+    "simulated_game_aux": {
+      "count": 384,
+      "sha256": "af904225ca2fcb7ff10ccc7f97bf30611e3ec2885efbbb4d2e626075947d8036",
+      "splits": {
+        "test_id": 96,
+        "test_ood": 96,
+        "train": 96,
+        "val": 96
+      },
+      "data_origins": [
+        "simulated_game_aux"
+      ]
+    }
+  }
+}

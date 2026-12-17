@@ -1,0 +1,41 @@
+task,data_origin,split,model,condition,wer_or_cer,metric_type,hallucination_rate,turn_gap_detection_rate,precision,recall,macro_f1,mean_uncertainty_entropy,latency_ms,peak_vram_mb,n_samples
+asr_clean_multilingual,real_speech,test_ood_ja_jp,SenseVoice_int8_ja_baseline,clean,0.1028,CER,,,,,,,635.5,0.0,25
+asr_clean_multilingual,real_speech,test_ood_en_us,SenseVoice_int8_ja_baseline,clean,0.0919,WER,,,,,,,542.5,0.0,25
+asr_clean_multilingual,real_speech,test_ood_cmn_hans_cn,SenseVoice_int8_ja_baseline,clean,0.0572,CER,,,,,,,546.1,0.0,25
+asr_clean_multilingual,real_speech,test_ood_ja_jp,SenseVoice_int8_auto,clean,0.1045,CER,,,,,,,637.0,0.0,25
+asr_clean_multilingual,real_speech,test_ood_en_us,SenseVoice_int8_auto,clean,0.0909,WER,,,,,,,539.1,0.0,25
+asr_clean_multilingual,real_speech,test_ood_cmn_hans_cn,SenseVoice_int8_auto,clean,0.056,CER,,,,,,,546.1,0.0,25
+asr_bgm_overlap_ab,real_mixed_audio,snr_10dB,SenseVoice_int8_auto,demucs=False_snr=10dB,0.0823,mixed_CER_WER,,,,,,,577.7,0.0,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_3dB,SenseVoice_int8_auto,demucs=False_snr=3dB,0.093,mixed_CER_WER,,,,,,,577.2,0.0,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_0dB,SenseVoice_int8_auto,demucs=False_snr=0dB,0.0882,mixed_CER_WER,,,,,,,578.0,0.0,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_10dB,Demucs+SenseVoice_auto,demucs=True_snr=10dB,0.0884,mixed_CER_WER,,,,,,,757.7,161.8,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_3dB,Demucs+SenseVoice_auto,demucs=True_snr=3dB,0.091,mixed_CER_WER,,,,,,,758.4,161.8,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_0dB,Demucs+SenseVoice_auto,demucs=True_snr=0dB,0.1065,mixed_CER_WER,,,,,,,757.5,161.8,30
+asr_clean_multilingual,real_speech,test_ood_ja_jp,Whisper-large-v3-turbo,clean,0.0501,CER,,,,,,,425.3,1755.5,25
+asr_clean_multilingual,real_speech,test_ood_en_us,Whisper-large-v3-turbo,clean,0.0635,WER,,,,,,,262.6,1755.5,25
+asr_clean_multilingual,real_speech,test_ood_cmn_hans_cn,Whisper-large-v3-turbo,clean,0.0473,CER,,,,,,,359.0,1755.5,25
+asr_bgm_overlap_ab,real_mixed_audio,snr_10dB,Whisper-large-v3-turbo,demucs=False_snr=10dB,0.0637,mixed_CER_WER,,,,,,,331.7,1755.5,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_3dB,Whisper-large-v3-turbo,demucs=False_snr=3dB,0.0741,mixed_CER_WER,,,,,,,332.5,1755.5,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_0dB,Whisper-large-v3-turbo,demucs=False_snr=0dB,0.0762,mixed_CER_WER,,,,,,,335.8,1755.5,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_10dB,Demucs+Whisper-large-v3-turbo,demucs=True_snr=10dB,0.0641,mixed_CER_WER,,,,,,,512.0,1755.5,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_3dB,Demucs+Whisper-large-v3-turbo,demucs=True_snr=3dB,0.0694,mixed_CER_WER,,,,,,,511.6,1755.5,30
+asr_bgm_overlap_ab,real_mixed_audio,snr_0dB,Demucs+Whisper-large-v3-turbo,demucs=True_snr=0dB,0.0775,mixed_CER_WER,,,,,,,513.0,1755.5,30
+asr_hallucination_stress,real_sfx+synthetic_aux,test_ood,SenseVoice_int8_auto_noVAD,silence_and_nonspeech,,,0.4667,,,,,,,,15
+asr_hallucination_stress,real_sfx+synthetic_aux,test_ood,Whisper-large-v3-turbo_noVAD,silence_and_nonspeech,,,1.0,,,,,,,,15
+vad_and_turn_detection,real_mixed_audio,test_ood_clean_turns,Engawa_SoundWindow_-49dB,clean_turns,,,,1.0,0.9669,0.5407,0.5769,,2.46,0.0,15
+vad_and_turn_detection,real_mixed_audio,test_ood_clean_turns,Silero_VAD_v5 (MIT),clean_turns,,,,1.0,0.965,0.663,0.6546,,200.1,0.0,15
+vad_and_turn_detection,real_mixed_audio,test_ood_bgm_snr3dB_turns,Engawa_SoundWindow_-49dB,bgm_snr3dB_turns,,,,0.2,0.8277,0.8093,0.5243,,2.27,0.0,15
+vad_and_turn_detection,real_mixed_audio,test_ood_bgm_snr3dB_turns,Silero_VAD_v5 (MIT),bgm_snr3dB_turns,,,,1.0,0.9601,0.5796,0.5971,,189.93,0.0,15
+asr_hallucination_stress,real_sfx+synthetic_aux,test_ood,Silero_VAD_v5_Gate,silence_and_nonspeech,,,0.0667,,,,,,,,15
+acoustic_event_esc50,real_sfx,test_id,Engawa_YAMNet_TFLite,12group_mapping,,,,,0.9114,0.9219,0.9062,,10.0,0.0,80
+acoustic_event_esc50,real_sfx,test_ood,Engawa_YAMNet_TFLite,12group_mapping,,,,,0.8215,0.8203,0.8076,,10.04,0.0,80
+acoustic_event_esc50,real_sfx,test_id,AST-AudioSet (BSD-3),527_to_8_mapping,,,,,0.9079,0.9141,0.9043,,26.97,383.0,80
+acoustic_event_esc50,real_sfx,test_ood,AST-AudioSet (BSD-3),527_to_8_mapping,,,,,0.8901,0.875,0.8746,,25.78,383.0,80
+acoustic_event_esc50,real_sfx,test_id,CLAP-general_ZeroShot (Apache-2.0),zero_shot_text_audio,,,,,0.9611,0.9766,0.9664,,74.31,786.0,80
+acoustic_event_esc50,real_sfx,test_ood,CLAP-general_ZeroShot (Apache-2.0),zero_shot_text_audio,,,,,0.9464,0.9531,0.9461,,84.75,786.0,80
+emotion_estimate_ravdess,real_emotion_speech,test_id,CLAP-general_ZeroShot,uncertain_estimate_6cls,,,,,0.31,0.2407,0.1538,0.8232,84.21,786.0,53
+emotion_estimate_ravdess,real_emotion_speech,test_ood,CLAP-general_ZeroShot,uncertain_estimate_6cls,,,,,0.4119,0.4051,0.3638,0.7901,87.28,786.0,53
+emotion_estimate_ravdess,real_emotion_speech,test_id,Engawa_SenseVoice_EmotionTag,uncertain_estimate_6cls,,,,,0.3284,0.2593,0.1771,,238.16,0.0,53
+emotion_estimate_ravdess,real_emotion_speech,test_ood,Engawa_SenseVoice_EmotionTag,uncertain_estimate_6cls,,,,,0.1923,0.1852,0.0778,,239.86,0.0,53
+emotion_estimate_ravdess,real_emotion_speech,test_id,Qwen2-Audio-7B-Instruct (Apache-2.0),uncertain_estimate_6cls,,,,,0.9125,0.9276,0.9095,,603.2,16173.3,36
+emotion_estimate_ravdess,real_emotion_speech,test_ood,Qwen2-Audio-7B-Instruct (Apache-2.0),uncertain_estimate_6cls,,,,,0.9095,0.8651,0.8638,,657.8,16179.5,36

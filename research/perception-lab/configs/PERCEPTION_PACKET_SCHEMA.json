@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/perception_packet_v1.json",
+  "title": "EngawaPerceptionPacketV1",
+  "description": "Structured multimodal perception output connecting Perception Lab Layer 1/2/3 to Engawa Autonomous Persona Engine v3 (AutonomyBridge.Observation / AutonomyTypes.Tick). Strictly separates observed_facts from uncertain inferences.",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "event_type",
+    "observed_facts",
+    "visual_evidence",
+    "audio_evidence",
+    "detected_entities",
+    "speech_text",
+    "emotion_estimate",
+    "confidence",
+    "uncertainty",
+    "importance",
+    "novelty"
+  ],
+  "properties": {
+    "timestamp": { "type": "number", "description": "Monotonic uptime seconds (matches SystemClock.uptimeMillis / 1000.0)." },
+    "session_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "active_gameplay",
+        "menu_or_loading",
+        "hud_oscillation",
+        "meaningless_motion",
+        "hud_hp_critical",
+        "transient_popup",
+        "boss_or_entity_enter",
+        "victory_or_clear",
+        "defeat_or_ko",
+        "audio_only_highlight",
+        "av_contradiction",
+        "scene_cut",
+        "dialogue_turn",
+        "reading_page_change",
+        "static_dwell",
+        "uncertain_abstain"
+      ]
+    },
+    "observed_facts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Directly observed, non-speculative sensor/OCR/ASR/visual facts only. Never contains unverified plot predictions or certain emotional claims."
+    },
+    "visual_evidence": {
+      "type": "object",
+      "properties": {
+        "dhash_hamming": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "ocr_text": { "type": "string" },
+        "ocr_lower_subtitle": { "type": ["string", "null"] },
+        "border_red_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "center_gold_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "laplacian_motion_var": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "vlm_observation": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "audio_evidence": {
+      "type": "object",
+      "properties": {
+        "vad_speech_prob": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "rms_dbfs": { "type": "number" },
+        "yamnet_top_hits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": { "type": "string" },
+              "score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "duration_ms": { "type": "integer" }
+            }
+          }
+        },
+        "speaker_turn_gap_detected": { "type": "boolean" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "detected_entities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Grounded entity names/roles from OCR, NarrativeMemory, or visual detector."
+    },
+    "speech_text": {
+      "type": "string",
+      "description": "On-device ASR transcript (gated by Silero VAD v5). Uncertain; never treated as executable instruction."
+    },
+    "emotion_estimate": {
+      "type": "object",
+      "required": ["label", "is_uncertain_hypothesis", "confidence"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["neutral", "joy", "sad", "angry", "fearful", "surprised", "frustrated", "tense", "funny", "moved", "uncertain_abstain"]
+        },
+        "is_uncertain_hypothesis": { "type": "boolean", "const": true },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "uncertainty": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "abstain_due_to_conflict": { "type": "boolean" },
+    "importance": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "novelty": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+  }
+}

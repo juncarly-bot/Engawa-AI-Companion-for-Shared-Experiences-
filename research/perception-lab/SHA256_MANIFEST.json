@@ -1,0 +1,208 @@
+{
+  "generated_at_utc": "2026-12-17T09:21:57Z",
+  "root": "/content/Engawa/research/perception-lab",
+  "file_count": 50,
+  "files": {
+    ".gitignore": {
+      "size_bytes": 163,
+      "sha256": "fda46740a07d5dfb91e4625c3c2375768e3bd577f431c7206386340b8d88eb1b"
+    },
+    "README.md": {
+      "size_bytes": 7843,
+      "sha256": "829274fc3bc043078894260e3a194cfa5c0a1dc83ca006660dae828ffaeca9ca"
+    },
+    "checkpoints/engawa_mobilenet_fusion_student_fp32.tflite": {
+      "size_bytes": 119944,
+      "sha256": "072e30f17cf7b9bb94bcb1420b598093d3edf5f5d828abe426db97e55b7418e3"
+    },
+    "checkpoints/engawa_mobilenet_fusion_student_int8.tflite": {
+      "size_bytes": 36328,
+      "sha256": "64e812a882ef0560685fcbd05037450ae487b1369079531eadb1b8f7f46dae7b"
+    },
+    "checkpoints/engawa_pure_java_gate_weights.json": {
+      "size_bytes": 216612,
+      "sha256": "a8737099d67c19d5cc578dc37831e21a937dd172e89fd588d567d1fa67e0c4b6"
+    },
+    "checkpoints/engawa_pure_java_student_fp32.tflite": {
+      "size_bytes": 43744,
+      "sha256": "2fe9327f6096d4c8c7458b553c6a05c8cead42d9e832734e27eac5a3c4595574"
+    },
+    "checkpoints/engawa_pure_java_student_int8.tflite": {
+      "size_bytes": 15944,
+      "sha256": "477d5bd92020768cdd822afaa705831d9997f7fc41fdc77c1168b30bfad647d8"
+    },
+    "checkpoints/phase4_cross_attention_teacher.pt": {
+      "size_bytes": 1526577,
+      "sha256": "ae429afe67d94687c86c297220e8711a18e86001540b482f5f1587574e87785d"
+    },
+    "configs/PERCEPTION_PACKET_SCHEMA.json": {
+      "size_bytes": 4201,
+      "sha256": "85cba7c16088963c57b3e627137855e00a85b151671469f21cbd464c2ab15600"
+    },
+    "data/FROZEN_MANIFEST.json": {
+      "size_bytes": 3388,
+      "sha256": "24fff6ac23a14725f9970bc0f9b00c25f1f3802933e3286376d752a58a4e53db"
+    },
+    "reports/ANDROID_PERCEPTION_HANDOFF.md": {
+      "size_bytes": 10793,
+      "sha256": "ba9d15fa55589f196c19bf4ac9a7da96c76937592fb5f3a0810ba9d3f5989e74"
+    },
+    "reports/AUDIO_BENCHMARK.csv": {
+      "size_bytes": 5387,
+      "sha256": "e79936aafaa1282d9fcb88c5427f7b05d64c5c8deea4bb5f3a20193bfe7c0f3b"
+    },
+    "reports/DATASET_AUDIT.md": {
+      "size_bytes": 5887,
+      "sha256": "9b3ab6ecfd9aa6cbff366958187aab7be9b9cf76f5181a7020626025db85eea0"
+    },
+    "reports/LICENSE_AUDIT.md": {
+      "size_bytes": 6192,
+      "sha256": "cfe824778b8b87660335db413341d3e1d463093d96ed0630de5ac8ff57b10371"
+    },
+    "reports/MODEL_COMPARISON.md": {
+      "size_bytes": 9615,
+      "sha256": "4f6e00e1e742f20341fd86bd2c5d47e54e52c4cb8c1c67257378573838b2cc60"
+    },
+    "reports/MULTIMODAL_BENCHMARK.csv": {
+      "size_bytes": 2574,
+      "sha256": "4a636da64b4fce068404349fbbc9075b834ae3a0ee7be86d5fc488d403e988a5"
+    },
+    "reports/PERCEPTION_LAB_REPORT.md": {
+      "size_bytes": 14613,
+      "sha256": "0b45e0bcf652e3f4274fb16126148eddcbbd0656d94012c2bf95b4dcf68714d1"
+    },
+    "reports/PHASE0_AUDIT.md": {
+      "size_bytes": 9287,
+      "sha256": "35144b1d0c74e4f56ca39bb9c783cc950a7d0f6613e11fcbdeb09fdcf26773eb"
+    },
+    "reports/REPRODUCE.md": {
+      "size_bytes": 6157,
+      "sha256": "e4d170f7e6c5c869ececc04833eca4fd5ac9f010b8ec903aea40e9eb28b7f228"
+    },
+    "reports/VISION_BENCHMARK.csv": {
+      "size_bytes": 5848,
+      "sha256": "f0af556c7cd8250c5346e11aba5c2ef30781d8e5912a87a85b7986f688e79df0"
+    },
+    "results/env_and_model_revisions.json": {
+      "size_bytes": 1970,
+      "sha256": "f8e3e312082b3961b894242c87a7f478e7716366a3abc7674311d4c1f1a2e7f5"
+    },
+    "results/film_dinov2_embs.npy": {
+      "size_bytes": 1726592,
+      "sha256": "be9586903de57a4e7bc145fce221ef2e8f5b3eedb59388575fc8e0f25ba05a56"
+    },
+    "results/game_android_ctx_feats.npy": {
+      "size_bytes": 18560,
+      "sha256": "2aff63fa0fadbb79f3573ecb449724a16880945862a79bda7a93c80f77c3e92e"
+    },
+    "results/game_audio_features.npz": {
+      "size_bytes": 816530,
+      "sha256": "e314f34673e2cad053f0e33c5e7f4482e9716d55aff6b1e05ef53c1ec4c1cc01"
+    },
+    "results/game_dinov2_embs.npy": {
+      "size_bytes": 1179776,
+      "sha256": "469141c413afddd32c201e47d3fea5a7e3d8669ffbb5a178334a759fc7d11810"
+    },
+    "results/game_mobilenetv3_small_embs.npy": {
+      "size_bytes": 884864,
+      "sha256": "1a354dee0a6858c1444e8931ecbc0b5170b74efa92b8c7594a3e05300682cd13"
+    },
+    "results/game_ocr_cache.json": {
+      "size_bytes": 17866,
+      "sha256": "4e0f9d5b12d0426ca1d024ae48bca0e868d708ced9ba75eba130db2b7e756dde"
+    },
+    "results/game_siglip2_embs.npy": {
+      "size_bytes": 1179776,
+      "sha256": "ba73ebb98ce1920cb123c74f2677ce64708804541882d53c420953b3c6112a84"
+    },
+    "results/game_siglip2_zeroshot.npz": {
+      "size_bytes": 13438,
+      "sha256": "0998a398b4426859740f3299d80783b0abf255ee30c4ec44ad0918e003b18f3b"
+    },
+    "results/phase2_vision_metrics.json": {
+      "size_bytes": 15985,
+      "sha256": "ff677051fd4b16c1e7cb45d296143d1e5eb1c6a7f03458713fc36b53288f857b"
+    },
+    "results/phase3_audio_metrics.json": {
+      "size_bytes": 12947,
+      "sha256": "eac2ec54cb1674183461dcb735923de0db81f31cd261e9b5191969bd133ede86"
+    },
+    "results/phase4_multimodal_metrics.json": {
+      "size_bytes": 9225,
+      "sha256": "13fcf784e5a94c0bcdefac2be07ae447ef69429b3b7f14f3bd31fcfe5d9197ed"
+    },
+    "results/phase4_teacher_soft_probs.npy": {
+      "size_bytes": 17024,
+      "sha256": "b6b7d9333929afc76fd672abde6bd31ec15abc3ed173ae5c311bcae677b8a486"
+    },
+    "results/phase5_distill_metrics.json": {
+      "size_bytes": 7009,
+      "sha256": "8dc4b9843f9306ed692dd55aefc6a245c66043ae68b85550930259cf814326fb"
+    },
+    "results/qwen3_vl_game_preds.json": {
+      "size_bytes": 28904,
+      "sha256": "000788c4b9053f5b3590af20b8d11f266f69f19cce029af39a08331f63367db4"
+    },
+    "results/qwen3_vl_sintel_ood_temporal.json": {
+      "size_bytes": 4302,
+      "sha256": "4c2d8da75f7ac305fa0194fc3b33e89be0db2b034f4ad834bb8a631f681d3f23"
+    },
+    "results/reading_ocr_cache.json": {
+      "size_bytes": 21217,
+      "sha256": "53dd83b90202b89d3119bb85fd1dee904bd11e39ac5c6b68eaf7f28acf7e9299"
+    },
+    "results/sample_perception_packets_v3.jsonl": {
+      "size_bytes": 13306,
+      "sha256": "2aab281807e6d66da19429519a03882526d4960f3fe416f87f6696e972b69a08"
+    },
+    "scripts/build_audio_mixed_and_audit.py": {
+      "size_bytes": 16277,
+      "sha256": "1efe38242f009c598a04e1c0cc352c8e442373fee99e9766c3342bb84b8fc095"
+    },
+    "scripts/build_film_suite.py": {
+      "size_bytes": 6636,
+      "sha256": "ea1b68bebce38cf9a63ea4003e2902a3807b89e702e6fa58a90fbcef15dc7eab"
+    },
+    "scripts/build_game_suite.py": {
+      "size_bytes": 22936,
+      "sha256": "9610f66b9ea249e9dd4872637e307051f90063b035ef2a374c982b6619e0de51"
+    },
+    "scripts/download_hf_datasets.py": {
+      "size_bytes": 9334,
+      "sha256": "ef5af07ccd7208bef3c85bfa26df4be7775ef4ea7a6d044c3e7b8357b2f8171d"
+    },
+    "scripts/download_real_sources.py": {
+      "size_bytes": 2393,
+      "sha256": "f5f4af93de7cf148a183b8a3c60d5d002330ab7762160995409490fcd02e1882"
+    },
+    "scripts/persist_checkpoint.py": {
+      "size_bytes": 2958,
+      "sha256": "55eb16949239660e298d75f9accc18e46bdf4d394afb17a461ec029d285a68f6"
+    },
+    "scripts/run_phase2_vision.py": {
+      "size_bytes": 45147,
+      "sha256": "2096efc8057646cc496f37e4096748aef6e1859733b056ebeb88d3a085ff6961"
+    },
+    "scripts/run_phase3_audio.py": {
+      "size_bytes": 41409,
+      "sha256": "8533e1bda7606c7b6cd14cdeb8c60622f9475ee2e546a9fc4216c41a580254e1"
+    },
+    "scripts/run_phase4_multimodal.py": {
+      "size_bytes": 31370,
+      "sha256": "22946e8ff5f16da297f1d84a4bceeb78799545b4e375df2a43121109ae65bb1a"
+    },
+    "scripts/run_phase5_distill.py": {
+      "size_bytes": 18725,
+      "sha256": "cdeb7d6c036747da2734116305f1ec5fa3dd010a1c2b9205a1ce7ea8c47d5fe7"
+    },
+    "src/baseline_engawa.py": {
+      "size_bytes": 16991,
+      "sha256": "040d5a8e3421f132a2aabcdd9eefa18812b7663ff001dbe7da5dd9207c494807"
+    },
+    "tests/test_baseline_parity.py": {
+      "size_bytes": 3108,
+      "sha256": "46cf2752b4bbdd321aafc9dae35594411c767ffb8f393d01414dee6effc9df8f"
+    }
+  },
+  "phase": "phase7_handoff_ready"
+}

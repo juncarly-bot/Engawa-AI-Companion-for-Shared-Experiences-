@@ -1,0 +1,482 @@
+{
+  "NeonPulse_s00_t00": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The screen displays a title screen with 'NEON PULSE ARENA' and '[PLAY]' and '[OPTIONS]' options, indicating a game menu state.\"}"
+  },
+  "NeonPulse_s00_t01": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a loading screen with the text 'SYNCING MATCH...' and a progress bar, indicating the game is preparing for a match.\"}"
+  },
+  "NeonPulse_s00_t02": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows the in-game playfield with a green circle, an orange square, a green vertical bar on the left, and a score display 'PTS 100' in the top-right corner, indicating active gameplay.\"}"
+  },
+  "NeonPulse_s00_t03": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Gameplay frame showing a green circle, an orange square, a green vertical bar, and 'PTS 100' text, indicating an active game state.\"}"
+  },
+  "NeonPulse_s00_t04": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in active play with score increasing from 100 to 101 and FPS/PING metrics displayed.\"}"
+  },
+  "NeonPulse_s00_t05": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is actively running with score increasing, FPS and PING metrics displayed, and no defeat or victory indicators.\"}"
+  },
+  "NeonPulse_s00_t06": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with score (PTS 102) and performance metrics (PING 30 FPS 60) displayed, and game objects (green bar, circle, square) are visible on grid.\"}"
+  },
+  "NeonPulse_s00_t07": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow-bordered brown popup box with 'COMBO x12!' text appears in the top-right corner, overlaying the 'PTS 102' score.\"}"
+  },
+  "NeonPulse_s00_t08": {
+    "pred_event": "transient_popup",
+    "confidence": 0.98,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":0.98,\"observed_fact\":\"A yellow combo notification box appears and disappears over the score in frame t-1, but is absent in frame t.\"}"
+  },
+  "NeonPulse_s00_t09": {
+    "pred_event": "transient_popup",
+    "confidence": 0.98,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":0.98,\"observed_fact\":\"A yellow-bordered brown box with text 'COMBO x12!' is visible in the top-right corner, indicating a temporary game notification.\"}"
+  },
+  "NeonPulse_s00_t10": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active gameplay with a player-controlled circle, an orange square obstacle, and a green vertical bar on the left, all on a grid background with a score of PTS 102.\"}"
+  },
+  "NeonPulse_s00_t11": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a score of PTS 102 displayed, and the player's green circle is moving through a field of colorful circles, indicating ongoing gameplay.\"}"
+  },
+  "NeonPulse_s00_t12": {
+    "pred_event": "boss_or_entity_enter",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"boss_or_entity_enter\",\"confidence\":1.0,\"observed_fact\":\"A large red boss with yellow eyes and a 'WARNING: BOSS' text and health bar appears on screen.\"}"
+  },
+  "NeonPulse_s00_t13": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows the game state after a boss has appeared and disappeared, with the score still at PTS 102 and no other UI elements present.\"}"
+  },
+  "NeonPulse_s00_t14": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays the text 'LOW HP!' in red, indicating low health, and the player's health bar is visibly low.\"}"
+  },
+  "NeonPulse_s00_t15": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays the text 'LOW HP!' in red, indicating low health, which is a classic HUD warning for critical health status.\"}"
+  },
+  "NeonPulse_s00_t16": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The text 'LOW HP!' is displayed in red, indicating low health, and the health bar on the left is mostly depleted.\"}"
+  },
+  "NeonPulse_s00_t17": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The text 'LOW HP!' is displayed in red, indicating a critical health state.\"}"
+  },
+  "NeonPulse_s00_t18": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Gameplay frame showing score (PTS 102) and static game objects (green circle, orange square, green bar) with no visual indication of victory, defeat, or special events.\"}"
+  },
+  "NeonPulse_s00_t19": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'K.O. WINNER' banner with a crown, indicating a victory state.\"}"
+  },
+  "NeonPulse_s00_t20": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'K.O. WINNER' banner with a crown, indicating a victory state.\"}"
+  },
+  "NeonPulse_s00_t21": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'K.O. WINNER' message with a crown icon, indicating a victory state.\"}"
+  },
+  "NeonPulse_s00_t22": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'K.O. WINNER' message with a crown icon, indicating a victory state.\"}"
+  },
+  "NeonPulse_s00_t23": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A 'K.O. WINNER' banner with a crown is displayed, indicating a victory.\"}"
+  },
+  "NeonPulse_s01_t00": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The screen displays a title screen with 'NEON PULSE ARENA' and '[PLAY]' and '[OPTIONS]' options, indicating a game menu state.\"}"
+  },
+  "NeonPulse_s01_t01": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a loading screen with the text 'SYNCING MATCH...' and a progress bar, indicating the game is preparing for a match.\"}"
+  },
+  "NeonPulse_s01_t02": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows the in-game arena with a green circle, an orange square, and a score display 'PTS 150', indicating active gameplay.\"}"
+  },
+  "NeonPulse_s01_t03": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Gameplay frame showing a green circle, an orange square, and a green paddle with score PTS 150 visible.\"}"
+  },
+  "NeonPulse_s01_t04": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with score increasing (PTS 150 -> 151) and FPS/PING metrics displayed.\"}"
+  },
+  "NeonPulse_s01_t05": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is running with visible score, ping, and FPS stats, and no defeat or victory indicators.\"}"
+  },
+  "NeonPulse_s01_t06": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with score (PTS 152) and performance metrics (PING 30 FPS 60) displayed, and game objects (green bar, circle, square) are visible on grid.\"}"
+  },
+  "NeonPulse_s01_t07": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow-bordered brown popup box with 'COMBO x12!' text appears in the top-right, overlaying the 'PTS 152' display.\"}"
+  },
+  "NeonPulse_s01_t08": {
+    "pred_event": "transient_popup",
+    "confidence": 0.98,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":0.98,\"observed_fact\":\"A yellow combo notification box appears briefly in the top-right corner of the screen.\"}"
+  },
+  "NeonPulse_s01_t09": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow-bordered brown popup with text 'COMBO x12!' is visible in the top-right corner, indicating a temporary game notification.\"}"
+  },
+  "NeonPulse_s01_t10": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is actively running with a score of PTS 152, and the player's green circle is moving among many colorful particles, indicating ongoing gameplay.\"}"
+  },
+  "NeonPulse_s01_t11": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a score of PTS 152, showing a player-controlled circle and an orange square interacting with many colored circles on a grid.\"}"
+  },
+  "NeonPulse_s01_t12": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a green circle (player) and an orange square (enemy) on a grid, with a red boss-like entity appearing in the next frame, indicating ongoing gameplay.\"}"
+  },
+  "NeonPulse_s01_t13": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a green ball, an orange block, and a score of PTS 152 visible, with no signs of defeat, victory, or special UI overlays.\"}"
+  },
+  "NeonPulse_s01_t14": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a green ball, an orange square, and a red circular entity on screen, and the score is 152.\"}"
+  },
+  "NeonPulse_s01_t15": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with score displayed (PTS 152) and no defeat or victory indicators.\"}"
+  },
+  "NeonPulse_s01_t16": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with score displayed (PTS 152) and player objects (green circle, orange square) on grid.\"}"
+  },
+  "NeonPulse_s01_t17": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Game is in progress with a score of PTS 152, showing a green ball, an orange block, and a vertical bar with a red segment at the bottom.\"}"
+  },
+  "NeonPulse_s01_t18": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"Gameplay frame showing score (PTS 152) and three static game objects on a grid background.\"}"
+  },
+  "NeonPulse_s01_t19": {
+    "pred_event": "defeat_or_ko",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"defeat_or_ko\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a skull icon, which is a common visual indicator of defeat or game over in games.\"}"
+  },
+  "NeonPulse_s01_t20": {
+    "pred_event": "defeat_or_ko",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"defeat_or_ko\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a skull icon in the center, which is a common visual indicator of defeat or game over in games.\"}"
+  },
+  "NeonPulse_s01_t21": {
+    "pred_event": "defeat_or_ko",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"defeat_or_ko\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a skull icon, which is a common visual indicator of defeat or game over in video games.\"}"
+  },
+  "NeonPulse_s01_t22": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'K.O. WINNER' banner with a crown, indicating a victory state.\"}"
+  },
+  "NeonPulse_s01_t23": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A 'K.O. WINNER' banner with a crown is displayed, indicating a victory.\"}"
+  },
+  "CavernQuest_s00_t00": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The screen displays a title menu with 'CAVERN QUEST' and options '[ PLAY ]' and '[ OPTIONS ]', indicating the game is in its main menu state.\"}"
+  },
+  "CavernQuest_s00_t01": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a loading screen with the text 'DESCENDING FLOOR 7...' and a progress bar, indicating the game is transitioning to a new level.\"}"
+  },
+  "CavernQuest_s00_t02": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows the in-game play area with a player character, collectible gems, and a health bar, indicating active gameplay.\"}"
+  },
+  "CavernQuest_s00_t03": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a game level with a player character (blue circle), collectible gems (orange circles), a red square obstacle, and a HUD displaying 'GEMS 100' and four red dots, indicating active gameplay.\"}"
+  },
+  "CavernQuest_s00_t04": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is actively running, showing a score increase to 101 gems and a clock/rate display, indicating ongoing gameplay.\"}"
+  },
+  "CavernQuest_s00_t05": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a score counter (GEMS 102), a clock (02:05), and a rate (60) displayed, indicating ongoing gameplay.\"}"
+  },
+  "CavernQuest_s00_t06": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, orange gems, and a red square on a brick background, and the HUD shows GEMS 102, CLOCK 02:04, and RATE 59.\"}"
+  },
+  "CavernQuest_s00_t07": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow notification box with the text 'SECRET KEY FOUND' appears in the top-right corner of the screen.\"}"
+  },
+  "CavernQuest_s00_t08": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow notification box with the text 'SECRET KEY FOUND' is visible in the top-right corner of the current frame.\"}"
+  },
+  "CavernQuest_s00_t09": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow-bordered notification box with the text 'SECRET KEY FOUND' is visible in the top-right corner of the frame.\"}"
+  },
+  "CavernQuest_s00_t10": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is actively progressing with a player-controlled blue circle surrounded by many colorful gems, indicating ongoing gameplay.\"}"
+  },
+  "CavernQuest_s00_t11": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active gameplay with a score of 102 gems and a clear, non-critical HUD state.\"}"
+  },
+  "CavernQuest_s00_t12": {
+    "pred_event": "boss_or_entity_enter",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"boss_or_entity_enter\",\"confidence\":1.0,\"observed_fact\":\"A large red boss enemy with yellow eyes appears, accompanied by a 'WARNING: BOSS' text and a health bar.\"}"
+  },
+  "CavernQuest_s00_t13": {
+    "pred_event": "boss_or_entity_enter",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"boss_or_entity_enter\",\"confidence\":1.0,\"observed_fact\":\"A large red boss enemy with a health bar and 'WARNING: BOSS' text appears in the frame.\"}"
+  },
+  "CavernQuest_s00_t14": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a red border and the text 'LOW HP!' indicating low health status.\"}"
+  },
+  "CavernQuest_s00_t15": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a red border and the text 'LOW HP!' indicating low health status.\"}"
+  },
+  "CavernQuest_s00_t16": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The text 'LOW HP!' is displayed in red, indicating low health.\"}"
+  },
+  "CavernQuest_s00_t17": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":1.0,\"observed_fact\":\"The text 'LOW HP!' is visible in red, indicating low health.\"}"
+  },
+  "CavernQuest_s00_t18": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a player-controlled blue circle, collectible gems, and a red square obstacle on a brick background, with a score of 102 gems displayed.\"}"
+  },
+  "CavernQuest_s00_t19": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A large green banner with a crown icon and the text 'CROWN CLAIMED' is displayed in the center of the screen.\"}"
+  },
+  "CavernQuest_s00_t20": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A 'CROWN CLAIMED' banner is displayed over the game scene, indicating a victory or achievement.\"}"
+  },
+  "CavernQuest_s00_t21": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'CROWN CLAIMED' message with a crown icon, which is a standard victory or win banner in games.\"}"
+  },
+  "CavernQuest_s00_t22": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A large green popup with a crown icon and the text 'CROWN CLAIMED' is displayed, indicating a victory or achievement.\"}"
+  },
+  "CavernQuest_s00_t23": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A 'CROWN CLAIMED' banner with a crown icon is displayed in the center of the screen, indicating a victory or achievement.\"}"
+  },
+  "CavernQuest_s01_t00": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The screen displays a title menu with 'CAVERN QUEST' and options '[ PLAY ]' and '[ OPTIONS ]', indicating the game is in its main menu state.\"}"
+  },
+  "CavernQuest_s01_t01": {
+    "pred_event": "menu_or_loading",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"menu_or_loading\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a loading screen with the text 'DESCENDING FLOOR 7...' and a progress bar, indicating the game is transitioning to a new level.\"}"
+  },
+  "CavernQuest_s01_t02": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows the in-game play area with a player character, collectible gems, and a health bar, indicating active gameplay.\"}"
+  },
+  "CavernQuest_s01_t03": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a game scene with a blue ball, orange circles, and a red square on a brick wall, with a 'GEMS 150' HUD element, indicating normal gameplay.\"}"
+  },
+  "CavernQuest_s01_t04": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is actively running, showing a score increase (GEMS 151), a timer (CLOCK 02:04), and a rate (RATE 59), indicating ongoing gameplay.\"}"
+  },
+  "CavernQuest_s01_t05": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, orange targets, and a red square on a brick background, showing a gem count and clock rate.\"}"
+  },
+  "CavernQuest_s01_t06": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, orange gems, and a red square on a brick background, and the HUD shows GEMS 152, CLOCK 02:04, and RATE 59.\"}"
+  },
+  "CavernQuest_s01_t07": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow notification box with the text 'SECRET KEY FOUND' appears in the top-right corner of the screen.\"}"
+  },
+  "CavernQuest_s01_t08": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow notification box with the text 'SECRET KEY FOUND' is visible in the top-right corner of the current frame.\"}"
+  },
+  "CavernQuest_s01_t09": {
+    "pred_event": "transient_popup",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"transient_popup\",\"confidence\":1.0,\"observed_fact\":\"A yellow notification box with the text 'SECRET KEY FOUND' is visible in the top-right corner of the frame.\"}"
+  },
+  "CavernQuest_s01_t10": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is actively progressing with many colorful gems scattered across the screen, indicating ongoing gameplay.\"}"
+  },
+  "CavernQuest_s01_t11": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active gameplay with many colorful gems scattered across the screen and a red square obstacle, consistent with the previous frames.\"}"
+  },
+  "CavernQuest_s01_t12": {
+    "pred_event": "boss_or_entity_enter",
+    "confidence": 0.95,
+    "raw": "{\"event\":\"boss_or_entity_enter\",\"confidence\":0.95,\"observed_fact\":\"A large red circular boss with yellow eyes and a red health bar appears in the current frame, indicating a boss fight has begun.\"}"
+  },
+  "CavernQuest_s01_t13": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, orange gems, and a red square on a brick background, and the HUD shows 'GEMS 152'.\"}"
+  },
+  "CavernQuest_s01_t14": {
+    "pred_event": "hud_hp_critical",
+    "confidence": 0.9,
+    "raw": "{\"event\":\"hud_hp_critical\",\"confidence\":0.9,\"observed_fact\":\"The top-left health indicator shows only one red dot remaining, indicating low health.\"}"
+  },
+  "CavernQuest_s01_t15": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, orange gems, and a red square on a brick background, and the HUD shows 'GEMS 152'.\"}"
+  },
+  "CavernQuest_s01_t16": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, two orange gems, and a red square on a brick background, and the player has 152 gems and 2 lives remaining.\"}"
+  },
+  "CavernQuest_s01_t17": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a blue ball, two orange balls, and a red square on a brick background, and the HUD shows 'GEMS 152' and three lives, with the first life indicator red.\"}"
+  },
+  "CavernQuest_s01_t18": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The game is in active play with a player-controlled blue circle, two orange gems, a red square obstacle, and a HUD showing 'GEMS 152' and three red health indicators.\"}"
+  },
+  "CavernQuest_s01_t19": {
+    "pred_event": "defeat_or_ko",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"defeat_or_ko\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a skull in the center, indicating a defeat state.\"}"
+  },
+  "CavernQuest_s01_t20": {
+    "pred_event": "defeat_or_ko",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"defeat_or_ko\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a skull in the center, which is a common visual indicator of defeat in games.\"}"
+  },
+  "CavernQuest_s01_t21": {
+    "pred_event": "active_gameplay",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"active_gameplay\",\"confidence\":1.0,\"observed_fact\":\"The current frame shows a game in progress with a skull entity, colored gems, and a score counter, indicating active gameplay.\"}"
+  },
+  "CavernQuest_s01_t22": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"The current frame displays a 'CROWN CLAIMED' banner with a crown icon, indicating a victory or clear event.\"}"
+  },
+  "CavernQuest_s01_t23": {
+    "pred_event": "victory_or_clear",
+    "confidence": 1.0,
+    "raw": "{\"event\":\"victory_or_clear\",\"confidence\":1.0,\"observed_fact\":\"A 'CROWN CLAIMED' banner with a crown icon is displayed in the center of the screen, indicating a victory or achievement.\"}"
+  }
+}

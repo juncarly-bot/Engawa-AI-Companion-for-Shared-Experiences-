@@ -1,0 +1,74 @@
+[
+  {
+    "t_sec": 2,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 0,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"The scene shows a dark, misty mountain landscape with snow-covered peaks, gradually brightening from black to a dim grey.\"\n}",
+    "latency_ms": 3530.3
+  },
+  {
+    "t_sec": 6,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 1,\n  \"mood\": \"tense\",\n  \"observed_fact\": \"A lone, masked figure holding a staff stands on a snowy mountain ridge, with the background fading from a misty, indistinct landscape to a clearer view of jagged peaks.\"\n}",
+    "latency_ms": 4144.6
+  },
+  {
+    "t_sec": 10,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": true,\n  \"characters_visible\": 1,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"The first frame shows a female character with a weapon in a snowy, misty environment. The subsequent two frames are black screens with text crediting 'THE BLENDER FOUNDATION presents'.\"\n}",
+    "latency_ms": 4226.3
+  },
+  {
+    "t_sec": 14,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 2,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"The frames show a close-up of an older, bearded man with facial piercings, followed by a close-up of a young woman with red hair, both appearing in a dimly lit, ornately decorated interior.\"\n}",
+    "latency_ms": 4606.0
+  },
+  {
+    "t_sec": 18,
+    "gt_scene_cut": true,
+    "qwen_output": "{\n  \"scene_cut\": true,\n  \"characters_visible\": 2,\n  \"mood\": \"tense\",\n  \"observed_fact\": \"A bald man with a beard is in a snowy, rocky environment, facing another person with red hair, suggesting a confrontation.\"\n}",
+    "latency_ms": 3492.8
+  },
+  {
+    "t_sec": 22,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": true,\n  \"characters_visible\": 1,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"The scene transitions from a wide shot of a character in a ruined alley to a dark, obscured view, then to a close-up of a red-haired female character looking up in a debris-filled environment.\"\n}",
+    "latency_ms": 4371.3
+  },
+  {
+    "t_sec": 26,
+    "gt_scene_cut": true,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 2,\n  \"mood\": \"action\",\n  \"observed_fact\": \"A small human-like figure is clinging to the edge of a ruined stone structure while a large, winged creature flies nearby, suggesting a chase or escape sequence.\"\n}",
+    "latency_ms": 3826.8
+  },
+  {
+    "t_sec": 30,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 2,\n  \"mood\": \"tense\",\n  \"observed_fact\": \"A character with red hair is shown from behind, watching a small flying creature. The creature then swoops down and grabs the character with its clawed foot.\"\n}",
+    "latency_ms": 3909.7
+  },
+  {
+    "t_sec": 34,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 2,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"A small, white-haired dragon is flying upside down, with a human hand reaching up towards it against a warm-toned sky.\"\n}",
+    "latency_ms": 3679.0
+  },
+  {
+    "t_sec": 38,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 1,\n  \"mood\": \"calm\",\n  \"observed_fact\": \"A lone figure is seen walking across vast, rolling sand dunes in a desert landscape.\"\n}",
+    "latency_ms": 3065.7
+  },
+  {
+    "t_sec": 42,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 1,\n  \"mood\": \"dramatic\",\n  \"observed_fact\": \"A lone figure is walking across a vast desert, leaving a trail of footprints, while the title 'SINTEL' and a tree logo fade in over the scene.\"\n}",
+    "latency_ms": 4112.1
+  },
+  {
+    "t_sec": 46,
+    "gt_scene_cut": false,
+    "qwen_output": "{\n  \"scene_cut\": false,\n  \"characters_visible\": 0,\n  \"mood\": \"calm\",\n  \"observed_fact\": \"The logo for 'Sintel' is displayed on a black background, with the logo fading from white to grey over the three frames.\"\n}",
+    "latency_ms": 3592.9
+  }
+]
