@@ -30,17 +30,22 @@ final class Cognition {
     private static final Pattern SCORE=Pattern.compile("(?i)(?:score|スコア|得点|分数)\\s*[:：]?\\s*([0-9]{1,9})");
     private static final Pattern RESULT=Pattern.compile("(?i)勝利|敗北|胜利|失败|\\b(?:victory|defeat|game over)\\b");
     private String scope="",caption="",score="",result="";
-    private long session,id,burst,cooldown,lastSpeech=-10000,lastHighlight=-10000,lastFrame=-1;
-    private int stable,textHash;
+    private long session,id,burst,cooldown,lastSpeech=-10000,lastHighlight=-10000,lastFrame=-1,lastSalientAt=-10000;
+    private int stable,textHash,unchanged,lastCutBits;
     private long hash;
+    private boolean lastCut;
+    private VisualStats.Stats stats=VisualStats.Stats.EMPTY;
     private String state="待機";
+    /** Research Phase 2: a hard scene cut needs dHash >= 20 (F1 0.636 vs 0.225 precision at >= 8). */
+    static final int HARD_CUT=20, SOFT_CUT=8;
     void bind(String app,String title){
         String key=app+"\n"+title;
         if(!key.equals(scope)){clear();scope=key;}
     }
     void clear(){
         queue.clear();scope=caption=score=result="";
-        lastFrame=-1;lastSpeech=lastHighlight=-10000;stable=0;burst=cooldown=0;
+        lastFrame=-1;lastSpeech=lastHighlight=lastSalientAt=-10000;stable=0;burst=cooldown=0;
+        unchanged=0;lastCutBits=0;lastCut=false;stats=VisualStats.Stats.EMPTY;
         Arrays.fill(changes.slots,0);changes.tick=-1;changes.total=0;session++;state="待機";
     }
     private Event record(String source,long at,String kind,float value,long parent){
@@ -64,6 +69,7 @@ final class Cognition {
                 case "歓声","拍手","警報音","爆発音","笑い声","泣き声" -> salient=true;
             }
         }
+        if(salient)lastSalientAt=at;
         return salient && request(at);
     }
     void speech(long at){lastSpeech=Math.max(lastSpeech,at);record("SenseVoice",at,"会話候補",-1,0);}
@@ -72,9 +78,22 @@ final class Cognition {
         return normal==0?0:at<burst?Math.min(normal,3000):stable>=3?20000:normal;
     }
     void screen(long at,String text,String lower,long pixels){
+        screen(at,text,lower,pixels,VisualStats.Stats.EMPTY);
+    }
+    /**
+     * Screen update with the pure-Java visual statistics of the frame. A hard cut needs dHash >= 20; a 8-19 bit
+     * delta only counts as a cut with corroboration (border red / recent salient audio), which removes most false
+     * scene-cut triggers caused by camera motion (research Phase 2: dHash >= 8 precision 0.225 -> >= 20 0.486).
+     */
+    void screen(long at,String text,String lower,long pixels,VisualStats.Stats visual){
         if(at<=lastFrame)return;
-        boolean cut=lastFrame>=0 && Long.bitCount(pixels^hash)>=8;
+        stats=visual==null?VisualStats.Stats.EMPTY:visual;
+        int bits=lastFrame>=0?Long.bitCount(pixels^hash):0;
+        boolean corroborated=stats.borderRedRatio()>=.06 || at-lastSalientAt<=3500;
+        boolean cut=lastFrame>=0 && (bits>=HARD_CUT || bits>=SOFT_CUT && corroborated);
+        lastCutBits=bits;lastCut=cut;
         int fingerprint=Rules.sceneTextHash(text);
+        unchanged=lastFrame>=0 && bits<SOFT_CUT && textHash==fingerprint?unchanged+1:0;
         stable=lastFrame>=0&&!cut&&textHash==fingerprint?stable+1:0;
         lastFrame=at;textHash=fingerprint;hash=pixels;
         String kind=cut?"画面転換":stable>0?"静止":"画面";
@@ -103,6 +122,11 @@ final class Cognition {
         record("画面",at,kind,-1,parent);
         state=kind+(parent==0?"":"・歓声/拍手候補と近接");
     }
+    VisualStats.Stats stats(){return stats;}
+    int unchangedFrames(){return unchanged;}
+    int lastCutBits(){return lastCutBits;}
+    boolean lastCut(){return lastCut;}
+    boolean salientRecently(long now){return now-lastSalientAt<=3000;}
     boolean highlighted(long now){return now-lastHighlight<15000;}
     String debug(){return state+" / 直近 "+queue.size()+" 件";}
 }

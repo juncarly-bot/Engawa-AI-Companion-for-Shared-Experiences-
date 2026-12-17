@@ -23,10 +23,24 @@ import java.util.function.Consumer;
 
 public final class ScreenAccess extends AccessibilityService {
     record Target(int id, String app) {}
-    record Frame(String app, String text, long hash, String image, long capturedAt,String lower) {
-        Frame(String app,String text,long hash,String image,long capturedAt){
-            this(app,text,hash,image,capturedAt,null);
+    /**
+     * One captured frame. Beyond the dHash and text, pure-Java visual statistics (research Tier 1C) are carried:
+     * border red ratio, centre gold ratio, Laplacian motion variance, brightness and the composed motionScore that
+     * feeds AutonomyTypes.Frame instead of the hardcoded 0.0. Older constructors keep zeroed stats.
+     */
+    record Frame(String app, String text, long hash, String image, long capturedAt, String lower,
+                 VisualStats.Stats stats) {
+        Frame(String app, String text, long hash, String image, long capturedAt, String lower) {
+            this(app, text, hash, image, capturedAt, lower, VisualStats.Stats.EMPTY);
         }
+        Frame(String app, String text, long hash, String image, long capturedAt) {
+            this(app, text, hash, image, capturedAt, null, VisualStats.Stats.EMPTY);
+        }
+        double motionScore() { return stats.motionScore(); }
+        double borderRedRatio() { return stats.borderRedRatio(); }
+        double centerGoldRatio() { return stats.centerGoldRatio(); }
+        double laplacianMotionVar() { return stats.laplacianMotionVar(); }
+        double brightness() { return stats.brightness(); }
     }
     static ScreenAccess active;
     private static boolean mlKitReady;
@@ -218,12 +232,14 @@ public final class ScreenAccess extends AccessibilityService {
                         Math.max(1, pixels.getHeight() * 1280 / edge), true);
                 if (pixels != scaled) pixels.recycle();
                 long hash = differenceHash(scaled);
+                // ~1 ms, 0 MB extra model: border red / centre gold / Laplacian motion / brightness (research Tier 1C).
+                VisualStats.Stats stats = visualStats(scaled);
                 int height=scaled.getHeight();
                 String image = includeImage ? jpeg(scaled) : "";
                 // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
                 main.removeCallbacks(timeout);
                 Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", null, hash, image,
-                        success, failure);
+                        stats, success, failure);
                 main.postDelayed(textFallback, 5500);
                 try {
                     ensureOcr(ScreenAccess.this);
@@ -247,12 +263,12 @@ public final class ScreenAccess extends AccessibilityService {
                                     lines.add(line.getText().replaceAll("\\s+",""));
                             }
                         completeFrame(started, timeout, target, structure, recognized,
-                                result.isSuccessful()?String.join(" ",lines):null, hash, image, success, failure);
+                                result.isSuccessful()?String.join(" ",lines):null, hash, image, stats, success, failure);
                     });
                 } catch (RuntimeException error) {
                     main.removeCallbacks(textFallback);
                     scaled.recycle();
-                    completeFrame(started, timeout, target, structure, "", null, hash, image, success, failure);
+                    completeFrame(started, timeout, target, structure, "", null, hash, image, stats, success, failure);
                 }
             }
         }); } catch (SecurityException | IllegalStateException error) {
@@ -261,9 +277,25 @@ public final class ScreenAccess extends AccessibilityService {
         }
     }
 
+    /** Pure-Java statistics on a small copy of the already-captured frame; any failure keeps zeroed stats. */
+    private static VisualStats.Stats visualStats(Bitmap bitmap) {
+        try {
+            int w = Math.max(4, Math.min(64, bitmap.getWidth()));
+            int h = Math.max(4, Math.min(36, Math.max(4, bitmap.getHeight() * w / Math.max(1, bitmap.getWidth()))));
+            Bitmap small = bitmap.getWidth() == w && bitmap.getHeight() == h ? bitmap
+                    : Bitmap.createScaledBitmap(bitmap, w, h, true);
+            int[] pixels = new int[w * h];
+            small.getPixels(pixels, 0, w, 0, 0, w, h);
+            if (small != bitmap) small.recycle();
+            return VisualStats.analyze(pixels, w, h);
+        } catch (RuntimeException | OutOfMemoryError unavailable) {
+            return VisualStats.Stats.EMPTY;
+        }
+    }
+
     private void completeFrame(long started, Runnable timeout, Target target, String structure,
-                               String recognized, String lower, long hash, String image, Consumer<Frame> success,
-                               Consumer<String> failure) {
+                               String recognized, String lower, long hash, String image, VisualStats.Stats stats,
+                               Consumer<Frame> success, Consumer<String> failure) {
         if (!pending(started)) return;
         finish(timeout);
         if (!target.equals(target()) || treeText(target.id()) == null) {
@@ -272,7 +304,7 @@ public final class ScreenAccess extends AccessibilityService {
         }
         String text = structure + "\n" + recognized;
         if (Rules.confidential(text)) { failure.accept("機密情報を検出したため観察を休止"); return; }
-        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower));
+        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower, stats));
     }
 
     private boolean pending(long started) { return captureInFlight && started == lastCapture; }

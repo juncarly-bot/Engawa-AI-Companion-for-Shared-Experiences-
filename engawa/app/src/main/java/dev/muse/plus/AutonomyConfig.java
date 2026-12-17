@@ -49,6 +49,10 @@ final class AutonomyConfig {
     // Model
     String model_fast = "deepseek-flash", model_deep = "deepseek-v4-pro"; boolean use_deep_for_reflection = false;
     String pricing_tier = "off_peak";
+    // Perception hygiene (feature/perception-integration): extended outcome rules, dHash >= 20 hard cuts with
+    // corroborated soft cuts and visual/audio conflict abstention. Off by default so the 1,676-tick parity fixture
+    // stays bit-identical; AutonomyHost enables it for the Android app after loading v3_optimized_config.json.
+    boolean perception_hygiene = false;
     // v2 parameters
     int novelty_window_ticks = 6; double predictive_surprise_weight = 0.22, hud_oscillation_damp = 0.16;
     boolean enable_injection_defense = true; double incubation_boost = 0.14, local_llm_salience_min = 0.42;

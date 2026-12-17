@@ -155,7 +155,11 @@ final class AutonomyPerception {
         String frameHash = tick.frame() == null ? "" : tick.frame().hash();
         double motion = tick.frame() == null ? 0 : tick.frame().motionScore();
         String rawScene = tick.frame() == null ? "" : tick.frame().sceneDescription();
-        boolean sceneCut = !frameHash.isEmpty() && !lastFrameHash.isEmpty() && hamming(frameHash, lastFrameHash) >= 6;
+        int frameBits = !frameHash.isEmpty() && !lastFrameHash.isEmpty() ? hamming(frameHash, lastFrameHash) : 0;
+        // Research parity keeps >= 6; Android hygiene uses >= 20 hard cuts and corroborated 8-19 bit soft cuts.
+        boolean sceneCut = c.perception_hygiene
+                ? frameBits >= 20 || frameBits >= 8 && (motion >= .35 || salientAudio)
+                : frameBits >= 6;
         if (!frameHash.isEmpty()) lastFrameHash = frameHash;
 
         boolean injection = false;
@@ -212,6 +216,14 @@ final class AutonomyPerception {
             }
         }
         boolean win = WIN.matcher(obs).find(), loss = LOSS.matcher(obs).find();
+        boolean conflict = false;
+        if (c.perception_hygiene) {
+            // Extended tolerant outcome rules (K.O. WINNER / LOW HP! / WARNING:BOSS / STAGE CLEAR) and conflict gate.
+            var extended = PerceptionRules.outcome(obs);
+            win = win || extended == PerceptionRules.Outcome.WIN;
+            loss = loss || extended == PerceptionRules.Outcome.LOSS;
+            if (PerceptionRules.audioConflict(obs, new ArrayList<>(audio))) { conflict = true; win = false; loss = false; }
+        }
         boolean outcome = win || loss;
         if (outcome || !evidence.isEmpty() || !tick.openQuestion().isEmpty() || !tick.resolvedQuestion().isEmpty()) hud = false;
 
@@ -232,6 +244,12 @@ final class AutonomyPerception {
         }
 
         String cue = cue(obs, audio, tick.activity(), tense);
+        if (c.perception_hygiene) {
+            // Extended markers ("K.O. WINNER", "STAGE CLEAR") must reach the cue too; conflicting cues stay neutral.
+            if (conflict) cue = "tense";
+            else if (win && !"moved".equals(cue)) cue = "win";
+            else if (loss) cue = "loss";
+        }
         boolean audioVisual = (sceneCut || outcome || novelty >= .45) && salientAudio;
 
         boolean burst = false;

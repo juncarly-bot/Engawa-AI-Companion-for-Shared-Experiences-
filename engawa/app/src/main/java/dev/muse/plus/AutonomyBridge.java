@@ -19,13 +19,14 @@ final class AutonomyBridge {
     record Observation(long wallMs, int hour, String app, String work, String activity, String screenText, String subtitle,
                        long frameHash, List<AutonomyTypes.AudioEvent> audio, String userText, boolean userSpeaking,
                        boolean mediaDialogue, boolean tense, boolean permitted, List<String> entities, String openQuestion,
-                       int storyPos, String resolvedQuestion, List<AutonomyTypes.Evidence> evidence) {
+                       int storyPos, String resolvedQuestion, List<AutonomyTypes.Evidence> evidence,
+                       PerceptionPacket.Packet packet) {
         /** Without the story memory (Phase 8 Stage 1 inputs only). */
         Observation(long wallMs, int hour, String app, String work, String activity, String screenText, String subtitle,
                     long frameHash, List<AutonomyTypes.AudioEvent> audio, String userText, boolean userSpeaking,
                     boolean mediaDialogue, boolean tense, boolean permitted, List<String> entities, String openQuestion) {
             this(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking, mediaDialogue,
-                    tense, permitted, entities, openQuestion, -1, "", List.of());
+                    tense, permitted, entities, openQuestion, -1, "", List.of(), null);
         }
 
         /** The same moment with what NarrativeLink derived from the story memory (position, questions, evidence). */
@@ -35,7 +36,14 @@ final class AutonomyBridge {
             for (String p : f.people()) if (!names.contains(p)) names.add(p);
             return new Observation(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking,
                     mediaDialogue, tense, permitted, distinct(names, 4), f.openQuestion().isEmpty() ? openQuestion : f.openQuestion(),
-                    f.storyPos(), f.resolvedQuestion(), f.evidence());
+                    f.storyPos(), f.resolvedQuestion(), f.evidence(), packet);
+        }
+
+        /** The same moment with its PerceptionPacket v1 (observed facts vs uncertain hypotheses, conflict abstention). */
+        Observation withPacket(PerceptionPacket.Packet p) {
+            if (p == null) return this;
+            return new Observation(wallMs, hour, app, work, activity, screenText, subtitle, frameHash, audio, userText, userSpeaking,
+                    mediaDialogue, tense, permitted, entities, openQuestion, storyPos, resolvedQuestion, evidence, p);
         }
     }
 
@@ -65,7 +73,10 @@ final class AutonomyBridge {
     }
 
     static AutonomyTypes.Tick tick(Observation o, String session, double tSec, int seq) {
-        var frame = o.frameHash() == 0 ? null : new AutonomyTypes.Frame(hex(o.frameHash()), "", .5, 0.0);
+        // PerceptionPacket v1 feeds the frame's motionScore (Phase 8 hardcoded 0.0); no packet keeps the old values.
+        var packet = o.packet();
+        double motion = packet == null ? 0.0 : packet.visual().laplacianMotionVar();
+        var frame = o.frameHash() == 0 ? null : new AutonomyTypes.Frame(hex(o.frameHash()), "", .5, motion);
         return new AutonomyTypes.Tick("dev_" + seq, session, (int) Math.floorDiv(o.wallMs(), 86_400_000L), tSec, o.hour(),
                 o.app(), activity(o.activity()), o.work(), o.storyPos(), withoutPlayerClock(o.subtitle()), withoutPlayerClock(o.screenText()),
                 frame, o.audio(), o.userText(),
