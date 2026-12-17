@@ -3,7 +3,7 @@
 **日本語** | [Read in English](README.en.md)
 **AI Companion for Shared Experiences**
 
-ゲームも、映画も、勉強も。スマートフォンの中で日常を一緒に過ごす AI コンパニオン。
+ゲームも、映画も、YouTubeも、読書も、ネットサーフィンも、勉強も。スマートフォンの中で日常を一緒に過ごす AI コンパニオン。
 
 An independent Android AI companion designed to share everyday experiences, respond through expressive animation, and remember moments together.
 
@@ -12,7 +12,7 @@ An independent Android AI companion designed to share everyday experiences, resp
 
 ## Engawa が目指すもの：一緒に見る、考える、感じる、覚えている
 
-**会話の相手であるだけでなく、同じ体験に参加する存在。** Engawa は、ユーザーが許可したスマートフォンの画面・音響を手がかりに、ゲームやアニメ、読書、勉強を一緒に楽しむことに特化した AI コンパニオンです。操作代行や汎用アシスタント機能の網羅よりも、共同体験の豊かさを優先します。
+**会話の相手であるだけでなく、同じ体験に参加する存在。** Engawa は、ユーザーが許可したスマートフォンの画面・音響を手がかりに、ゲームやアニメ、動画視聴、読書、ネットサーフィン、勉強を一緒に楽しむことに特化した AI コンパニオンです。操作代行や汎用アシスタント機能の網羅よりも、共同体験の豊かさを優先します。
 
 ### 4つの設計上の強み
 
@@ -27,9 +27,51 @@ An independent Android AI companion designed to share everyday experiences, resp
 
 ゲームで勝った瞬間に一緒に喜ぶ。物語の伏線を予想し、後で答え合わせをする。読書中は静かにお茶を飲み、以前一緒に見た作品の話を思い出す。Engawa が目指すのは、そんな何気ない時間の積み重ねです。
 
+## 最新ニュース：目と耳の研究から、体験を継続的に理解するAIへ（2026-12-18 JST）
+
+**YouTube、ネットサーフィン、電子書籍、ゲーム、勉強を、アプリをまたいでも一緒に楽しめること**を次の研究目標とします。瞬間的な画像認識や字幕の読み上げにとどまらず、人物・話題・出来事を追い、以前の場面を踏まえて自発的に反応できるコンパニオンを目指します。
+
+| 進捗 | 状態 |
+| --- | --- |
+| 自律人格・共同記憶（Phase 8） | 開発ブランチで実装・試験済み、main 未マージ |
+| Perception Lab：視覚・聴覚・時系列統合 | GPU研究完了、公開可能な成果36ファイルをGitHubに保存済み |
+| Androidへの認識技術の移植 | 次の実装作業、実機性能は未確認 |
+| Continuous Understanding Lab：長時間の状況理解 | 次のGPU研究計画、未実施 |
+| 縁側・初回設定・会話操作・身体演技の刷新 | 採用済み設計、既存実装を確認して段階的に統合 |
+
+## Perception Lab：画面と音から出来事を捉える（GPU研究完了）
+
+A100 80GB上で、1,911件の評価サンプルを事前固定し、視覚・聴覚・時系列統合・蒸留を比較。作品や話者などの単位で学習・評価を分離しました。有料APIの新規使用は $0（GPU利用料を除く）。公開成果は [research/perception-lab](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/perception-lab) に保存しています。
+
+| 評価項目 | 比較結果 | 解釈 |
+| --- | --- | --- |
+| 模擬ゲームの短時間イベント見逃し率 | 10秒固定 86.0% → 適応型Turbo 13.3% | 観察間隔の比較。実機の反応時間ではない |
+| BGM中の発話区切り検出 | 20% → Silero VAD v5 100% | 15例の混合音声評価。端末内導入候補 |
+| 非発話音の誤処理 | SenseVoiceの誤認識46.7%、Sileroゲートの誤通過6.7% | 指標は厳密には異なる。実機でASRと接続して検証する |
+| 未知の模擬ゲームの認識 Macro-F1 | 音のみ0.358、視覚のみ0.469、両方0.536、時系列Cross-Attention 0.655 | 視聴覚と時間の統合が有効 |
+| 軽量蒸留モデル | OOD 0.662 ± 0.028、15.6KB INT8候補 | 別レイアウトで0.336 ± 0.167。汎用性不足・非商用データ由来のため研究専用 |
+| 画像だけの重要イベント認識 | Qwen3-VL-8B F1 0.947 | GPU教師の模擬ゲーム評価。Androidの達成値ではない |
+| 効果音・感情の分類 | CLAP OOD F1 0.946、Qwen2-Audio OOD F1 0.864 | GPU教師の個別ベンチマーク。端末への直接搭載はしない |
+
+Androidへの優先導入候補は Silero VAD、SenseVoice多言語自動認識、画面差分・OCRルールの改善、適応型Turbo（通常3秒、重要場面1.1〜1.5秒、静止時10〜20秒）、音声処理の並列化、視聴覚の矛盾時の保留、必要時のみDeepSeek Visionへの問い合わせです。感情推定を事実として扱わず、画像送信は同意と予算に従います。
+
+**研究成果と製品性能は別です。** 商用ゲーム・YouTubeの長時間共同視聴、ブラウジングの継続理解、電池・発熱・遅延・API実費は実機で未検証。蒸留済みチェックポイントと制限素材は公開ブランチに含めていません。
+
+[研究報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/PERCEPTION_LAB_REPORT.md) · [Android統合仕様](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/ANDROID_PERCEPTION_HANDOFF.md) · [ライセンス監査](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/LICENSE_AUDIT.md) · [再現手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/REPRODUCE.md)
+
+## 次の研究：Continuous Understanding Lab（計画）
+
+30〜60分の共同体験を評価単位にし、直近の観測、出来事・話題の中期記憶、過去の共同体験をつなぐ認知基盤を研究します。YouTubeの説明と無言の演技、読書のページ間関係、ウェブ記事間の比較、人物・物体の追跡を、特定アプリ専用のルールに頼らず扱うことが目標です。
+
+GPU上の教師・設計参考候補は StreamForest（階層的映像記憶）、VideoChat3（映像理解）、V-JEPA 2（非言語的な状態変化）、OmniParser（画面構造）、Qwen3-Omni（視聴覚統合）、StreamAPD・Dispider（逐次観察と反応判断）。採用済みモデルではありません。モデル・データ・教師出力の利用条件と実行可能性を確認してから比較します。
+
+学習対象は汎用LLMそのものではなく、出来事の分割・重要度、人物/話題の追跡、記憶の圧縮・検索、矛盾の保留、発言/静観とクラウド問い合わせの判断。独立した作品・セッションで、未来情報を使わず、現行ルール・教師・軽量版を比較し、理解品質・重大誤認・記憶保持・遅延・API負担を測ります。深い意味理解と会話は引き続きDeepSeekを活用します。
+
+開発の分担は、GPU（Colab）で継続理解・蒸留を研究し、Android側（Astra等）で目と耳の統合、人格・記憶、UI、身体演技、実機最適化を進める方針です。研究ブランチを直接mainにマージせず、小さな実装単位で検証します。
+
 ## 高頻度の共同鑑賞を、少ないクラウド問い合わせで
 
-**適応型 Turbo（研究・統合前）** は、通常1.2〜3.5秒間隔の観察を候補とし、端末内で重要な変化を選別します。身体反応・静観・クラウド思考を分けることで、観察回数とAPI回数を直結させず、必要な場面に計算資源を使う設計です。検出後1秒以内の身体反応は初期目標であり、観察待ちを含む実際の反応時間は未測定です。
+**適応型 Turbo（研究・統合前）** は、初期研究では通常1.2〜3.5秒間隔の観察を候補とし、端末内で重要な変化を選別します。身体反応・静観・クラウド思考を分けることで、観察回数とAPI回数を直結させず、必要な場面に計算資源を使う設計です。検出後1秒以内の身体反応は初期目標であり、観察待ちを含む実際の反応時間は未測定です。
 
 | 初回の129.4分・69イベントの模擬比較 | 従来10秒 | 単純な高速観察 | 蒸留ゲート付きTurbo |
 | --- | ---: | ---: | ---: |
@@ -90,11 +132,13 @@ An independent Android AI companion designed to share everyday experiences, resp
 | 16:00〜19:00 | 蜂蜜と木漏れ日 | `#F5EADC` / `#B48D58` |
 | 19:00〜翌06:00 | 月夜と藤色 | `#222532` / `#AD9FCB` |
 
+ホームは同じ縁側・庭に固定し、朝昼夕夜・四季・風・雨・雲を軽量レイヤーで表現します。思い出は居間、設定は書斎をモチーフとします。キャラクターのタップで入力、長押しで観察モード切替、感情に応じた吹き出し、初回6段階の案内を採用方針としています（未統合）。背景の演出にAPIを使用しません。
+
 昼は空色・桜色を日ごとに等確率で選び、同じ日には再起動しても維持。時間帯の境界は緩やかに切り替え、操作の配置は変えません。設定は「一緒に見る」「おしゃべりの頻度」「考える深さ」を中心に整理し、技術的な項目は詳細設定・APIタブに集約します。安全状態と即時停止は隠しません。
 
 [正式UI設計 Issue #5 §8](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5) に詳細を記録しています。
 
-## 開発状況（2026-12-17）
+## 開発状況（2026-12-18 JST）
 
 **main は旧基盤・案内文書、公開試験版は v0.5.1-preview、最新開発系列は Phase 8（PR #16 → #17 → #19、未マージ）です。** 以下の成果は公開 APK にすべて含まれるわけではありません。
 
@@ -153,6 +197,7 @@ flowchart TD
 | 資料 | 内容 |
 | --- | --- |
 | [正式UI設計 #5](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5) | 時間帯テーマ・設定・観察同意 |
+| [Perception Lab](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/perception-lab) | 視覚・聴覚・時系列認識の研究結果とAndroid移植仕様 |
 | [GPU研究計画 #18](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/18) | Turbo・アニメーション・蒸留 |
 | [現在の開発状況・ブランチ索引](engawa/DEVELOPMENT_STATUS.md) | 最新状況・PR・リリース・整理方針 |
 | [動画アニメーション引き継ぎ](engawa/VIDEO_ANIMATION_HANDOFF.md) | 次の素材変換・再生統合 |
