@@ -120,3 +120,43 @@ PR #9 の 00bfac1 を、この接続と突き合わせた。呼び出しの名�
 | `LifeHost.owns` | PR #9 が追加。こちらでは追加していない（マージ時の重複を避けるため） |
 | 予想の一覧の作品指定 | `predictions(context, g.title, …)` は作品キー（`StoryGraph.normalize(title)`）で照合しており、PR #9 の呼び方で正しく絞り込める |
 
+## 知覚・観察・反応の状態（Phase 5：Perception Lab 統合）
+
+常駐が知覚（画面・再生音・音声区間）と自律人格 v3 を回しているときの、UI が読むだけの状態。画面の文字列・認識テキスト・API キーは含まない。常駐が動いていなければ最後のスナップショット（未起動なら `停止`）を返す。メインスレッドから呼んでよい。
+
+| 呼び出し | 戻り値 |
+|---|---|
+| `CompanionData.perception(context)` | `PerceptionFeed.View`（下表）。呼ぶたびに最新スナップショットを更新する |
+| `CompanionData.perceptionEvents(context, sinceSeq)` | `seq` が `sinceSeq` より新しい `PerceptionFeed.Event` の一覧（古い順、直近 32 件を保持）。`sinceSeq=0` で保持分すべて |
+
+`PerceptionFeed.View` の項目：
+
+| 項目 | 値 |
+|---|---|
+| recognition | `観測中`（画面と音声）・`音声のみ`・`画面のみ`・`保留`（視覚と聴覚が矛盾して断定を保留）・`停止` |
+| observationMode | `通常観察`（3秒）・`重要場面`（1.1〜1.5秒のバースト）・`静止`（10〜20秒）・`減速`（省電力・低電池・発熱・処理滞留） |
+| emotion | 気分のラベル（`Mood.label()`。例 happy, neutral, sad） |
+| emotionIntensity | 気分の強さ 0〜1（`Mood.energy()`） |
+| emotionConfidence | 知覚パケットの感情推定の確からしさ 0〜0.3。**推定であり事実ではない**（`is_uncertain_hypothesis=true`） |
+| bodyRequest | 直近に要求された身体反応のクリップID（`AutonomyPersona.ALL_ANIMATIONS` のいずれか、無ければ `""`）。例 `curious_lean`, `victory`, `nod` |
+| speechState | `発話中`（バブル表示または読み上げ中）／`待機` |
+| thoughtState | `思考中`（モデル呼び出し中または応答待ち）／`待機` |
+| silenceState | `沈黙`（発話も思考もしていない）／`非沈黙` |
+| apiState | `CallBudget.summary` の要約（直近1時間の呼び出し回数・上限・失敗・バックオフ。画面文やキーは含まない） |
+| memoryUpdate | 直近5分の共同体験の記憶更新の短い説明（例 `共同体験を記録（作品名 / 位置 123）`）。無ければ `""` |
+| abstaining | 視覚と聴覚の矛盾で発話・予想確定・記憶追記を保留しているか |
+| eventType | 最新の知覚イベント種別（`configs/PERCEPTION_PACKET_SCHEMA.json` の `event_type`。例 `victory_or_clear`, `av_contradiction`, `scene_cut`, `dialogue_turn`）。無ければ `""` |
+| confidence | 最新の知覚パケットの総合確信度 0〜1 |
+| updated | スナップショットの時刻（`System.currentTimeMillis()`） |
+| seq | 最後に発行したイベントの連番（`perceptionEvents` の `sinceSeq` に渡す） |
+
+`PerceptionFeed.Event` の項目：`seq`（連番）、`at`（`SystemClock.uptimeMillis()`）、`type`（`packet`・`decision`・`memory`）、`detail`（短い説明。画面文・認識テキストは含まない）。
+
+### 実装上の約束
+
+- 観察頻度（Adaptive Turbo）、内部思考の頻度、発話の頻度、身体反応の頻度は独立している。観察は3秒でも、モデル呼び出しは既存の `CallBudget` とエンジンの閾値（`AutonomyHost`）、発話は会話の間合いと `speakThreshold`、身体反応は `Mood`／ジェスチャーのクールダウンが決める。**毎回の観察で DeepSeek API を呼ぶことはない。**
+- 視覚と聴覚が矛盾したフレーム（勝利表示＋泣き声など）は `abstaining=true` となり、発話も予想の確定も記憶の追記も行わず、中立の身体反応（`curious_lean`）だけを返す。
+- 感情推定は常に不確実な仮説として扱い、`PredictionView` や記憶の事実には使わない。
+- 状態の取得は端末内の読み取りのみ。AI もネットワークも呼ばない。
+
+

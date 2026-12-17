@@ -164,4 +164,20 @@ final class CompanionData {
         if (overlay != null && overlay.wellbeing() != null) return overlay.wellbeing();
         return LifeSupport.fromJson(store.text("wellbeing", ""), ZoneId.systemDefault());
     }
+
+    // ------------------------------------------------------------------ perception (Phase 5, Astra)
+
+    /**
+     * Recognition state, observation mode, mood and its intensity, body reaction request, speech/thought/silence
+     * state, API usage summary and the last shared-memory update. Never contains screen text or transcript.
+     */
+    static PerceptionFeed.View perception(Context context) {
+        MuseOverlay overlay = MuseOverlay.active;
+        return overlay != null ? overlay.perceptionView() : PerceptionFeed.latest();
+    }
+
+    /** Perception events (packet summaries, decisions, memory updates) after {@code sinceSeq}; no text content. */
+    static List<PerceptionFeed.Event> perceptionEvents(Context context, long sinceSeq) {
+        return PerceptionFeed.since(sinceSeq);
+    }
 }
