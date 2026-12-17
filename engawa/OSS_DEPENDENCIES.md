@@ -47,3 +47,10 @@ Gradle はダウンロード済み AAR も毎回検証する。YAMNet は SoundM
 ## 物語記憶（feature/narrative-memory）
 
 新しいライブラリ、モデル、サーバー、ベクトル DB、グラフ DB は追加していない。mem0、Graphiti、Letta、RAPTOR、A-MEM、N.E.K.O.、Generative Agents の処理を Java と既存の SQLite に移植した。固定コミット、ライセンス、移植箇所、比較結果と採否は [MEMORY_RESEARCH.md](MEMORY_RESEARCH.md)、APK 内の表示は assets/notices/Memory-algorithms-SOURCES.txt。FTS5 は Android 標準で保証されないため使わず、FTS4 は 100,000 件の順位付けが遅いため使わない（同資料の比較表）。
+
+## 知覚統合（feature/perception-integration）
+
+- [Silero VAD v5](https://github.com/snakers4/silero-vad) は MIT（Copyright (c) 2020-present Silero Team）。モデル `silero_vad.onnx` は sherpa-onnx の asr-models リリース（https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx ）から SoundModel が任意取得し、サイズ 643,854 bytes・SHA-256 `9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6` を検証する。APK・Git には同梱しない。推論は既存の sherpa-onnx 1.12.14 AAR（ONNX Runtime 1.17.1 同梱）の `Vad` / `SileroVadModelConfig` をそのまま使う。ライセンス表示は `app/src/main/assets/notices/Silero-VAD-MIT.txt`。
+- ライセンス監査: `research/perception-lab/reports/LICENSE_AUDIT.md`。Phase 5 の蒸留 TFLite / PyTorch チェックポイントと読書 OCR キャッシュ（CC-BY-NC-3.0 ESC-50 由来）は Git から除外され、アプリにも組み込まない。YOLO11（AGPL-3.0）、Demucs、端末内汎用 LLM は追加しない。
+- 追加の実行時依存（新しい AAR / ネイティブライブラリ）はない。Adaptive Turbo、PerceptionPacket v1、可視化統計、音声ファンアウト、Astra 状態フィードは既存の Java / Android API のみで実装した。
+
