@@ -72,7 +72,11 @@ final class AutonomyHost {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[4096];
             for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            return AutonomyConfig.v3(out.toString(StandardCharsets.UTF_8.name()));
+            AutonomyConfig config = AutonomyConfig.v3(out.toString(StandardCharsets.UTF_8.name()));
+            // Android-only perception hygiene (Phase 2): keeps v3_optimized_config.json byte-identical to the research
+            // file and the 1,676-tick parity fixture untouched (its config leaves the flag at the default false).
+            config.perception_hygiene = Store.get(context).prefs.getBoolean("perceptionHygiene", true);
+            return config;
         } catch (Exception missing) {
             throw new IllegalStateException("v3 configuration asset is missing", missing);
         }
@@ -166,6 +170,9 @@ final class AutonomyHost {
         });
     }
 
+    /** True while one observation step is still running (used as Turbo frame backpressure). */
+    boolean busy() { return busy.get(); }
+
     void close() {
         closed = true;
         worker.execute(this::save);
@@ -176,11 +183,20 @@ final class AutonomyHost {
         if (engine == null) return;
         double now = Math.max(engine.lastT, o.wallMs() / 1000.0);
         String session = sessions.at(o.app(), o.work(), o.wallMs());
+        PerceptionPacket.Packet packet = o.packet();
         AutonomyTypes.Decision decision;
-        try {
-            decision = engine.step(AutonomyBridge.tick(o, session, now, ++seq), List.of(), List.of()).decision();
-        } catch (RuntimeException broken) {
-            return;
+        if (PerceptionIntegration.abstains(packet)) {
+            // Visual/audio contradiction: no engine step, no memory node, no model call, no prediction settlement.
+            // Only a neutral attentive look reaches the overlay (curious_lean); the caller already skipped storyLink.
+            var state = engine.emotion.state;
+            decision = PerceptionIntegration.abstainDecision(new PerceptionIntegration.PacketContext("abstain_" + (++seq), now,
+                    session, engine.conversation.s.momentum, state.moodValence, state.moodArousal, engine.conversation.s.arc), packet);
+        } else {
+            try {
+                decision = engine.step(AutonomyBridge.tick(o, session, now, ++seq), List.of(), List.of()).decision();
+            } catch (RuntimeException broken) {
+                return;
+            }
         }
         main.post(() -> { if (!closed) stage.perform(decision, o); });
         long wall = System.currentTimeMillis();

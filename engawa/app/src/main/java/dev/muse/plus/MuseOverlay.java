@@ -1213,6 +1213,7 @@ public final class MuseOverlay extends Service {
     void clearAudio(){
         rounds.reset();
         cognition.clear();
+        turbo.reset();
         musicUntil=0;lastDb=-90;
         if(autoVoice)voice.stop();
         if(badge!=null){badge.clearAnimation();shownFrame="";}
@@ -1228,6 +1229,88 @@ public final class MuseOverlay extends Service {
     }
     private long musicUntil;
     private double lastDb=-90;
+    // Silero VAD v5 (research Tier 1A). Unavailable keeps the -49 dB energy gate; never a fact about emotion.
+    private volatile SileroVadGate.State vadState=SileroVadGate.State.unavailable();
+    void vad(String app,long at,SileroVadGate.State state){ if(state!=null)vadState=state; }
+    SileroVadGate.State vadState(){ return vadState; }
+    // Last on-device ASR transcript (VAD-gated utterance) and the previous frame hash for PerceptionPacket v1.
+    private volatile String lastSpeechText="";
+    private volatile long lastSpeechAt=0;
+    private long perceptionPrevHash;
+    /** Adaptive Turbo (Phase 3): observation cadence only; thought/speech/body keep their own independent gates. */
+    private final AdaptiveTurbo turbo=new AdaptiveTurbo();
+    /** Not implemented on the device; a future GPU understanding engine can hook here without touching the host. */
+    private final PerceptionBackend perceptionBackend=PerceptionBackend.NOT_IMPLEMENTED;
+    private volatile String adaptiveMode="通常観察";
+    private volatile long adaptiveInterval=AdaptiveTurbo.BASE_MS;
+    private boolean turboEnabled(){ return store.prefs.getBoolean("adaptiveTurbo",true); }
+    String adaptiveMode(){ return adaptiveMode; }
+    long adaptiveInterval(){ return adaptiveInterval; }
+    /** Next observation delay under Adaptive Turbo, with power/thermal/backpressure automatic slow-down. */
+    private long turboDelay(long configured,long at){
+        PowerManager power=getSystemService(PowerManager.class);
+        android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
+        int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        boolean batteryLow=charge>=0 && charge<=20;
+        boolean conserve=power.isPowerSaveMode() || batteryLow;
+        boolean thermal=power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_MODERATE;
+        boolean backpressure=observationJob!=null || (autonomy!=null && autonomy.busy());
+        boolean audio=cognition.salientRecently(at) || salientAudio || (vadState.available() && vadState.speech());
+        boolean visual=cognition.lastCut() && at-lastScreenSample<2500;
+        boolean important=cognition.highlighted(at);
+        boolean unchanged=cognition.unchangedFrames()>=1;
+        var signals=new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
+        long next=turbo.next(configured,signals,at);
+        adaptiveMode=AdaptiveTurbo.mode(signals,next);
+        adaptiveInterval=next;
+        return next;
+    }
+    /** PerceptionPacket v1 for one frame: facts, uncertain emotion hypothesis and the conflict abstention flag. */
+    private PerceptionPacket.Packet packetFor(ScreenAccess.Frame frame,AutonomyBridge.Observation obs,java.util.Set<String> cats,
+                                               NarrativeMemory.WorkRef work){
+        String cue=AutonomyPerception.cue(obs.screenText()+" "+obs.subtitle(),cats,obs.activity(),obs.tense());
+        long nowElapsed=SystemClock.uptimeMillis();
+        String speech=lastSpeechAt>0 && nowElapsed-lastSpeechAt<=10000?lastSpeechText:"";
+        String session=frame.app()+"|"+(work==null?"":work.title());
+        var packet=PerceptionPacket.build(obs.wallMs(),session,obs.activity(),frame.text(),frame.lower(),frame.hash(),
+                perceptionPrevHash,frame.stats(),obs.audio(),vadState,speech,obs.entities(),cue,lastDb,
+                cognition.unchangedFrames()>=1);
+        // Hook for the next GPU research's continuous understanding engine; NOT_IMPLEMENTED keeps the local packet.
+        var refined=perceptionBackend.refine(packet);
+        if(refined!=null)packet=refined;
+        perceptionPrevHash=frame.hash();
+        lastPacket=packet;
+        lastEmotionConfidence=packet.emotionEstimate().confidence();
+        PerceptionFeed.publish(nowElapsed,"packet",packet.eventType()+" / "+packet.observedFacts().size()+"事実"+(packet.abstainDueToConflict()?" / 保留":""));
+        return packet;
+    }
+    // Astra (Phase 5): latest perception facts for the UI; no screen text or transcript ever enters this view.
+    private volatile PerceptionPacket.Packet lastPacket;
+    private volatile double lastEmotionConfidence;
+    private volatile String lastBodyRequest="";
+    private volatile boolean thinking;
+    private volatile long lastMemoryEventAt;
+    private volatile String lastMemoryUpdate="";
+    /** Snapshot for {@link CompanionData#perception}. Safe on the main thread; reads fields only. */
+    PerceptionFeed.View perceptionView(){
+        long nowElapsed=SystemClock.uptimeMillis();
+        boolean screenRecent=lastScreenSample>0 && SystemClock.elapsedRealtime()-lastScreenSample<Math.max(5000,adaptiveInterval*2);
+        boolean speechNow=vadState.available() && vadState.speech();
+        var packet=lastPacket;
+        boolean abstain=packet!=null && packet.abstainDueToConflict();
+        String recognition=!store.flag("observe")?"停止":abstain?"保留":speechNow&&screenRecent?"観測中":speechNow?"音声のみ":screenRecent?"画面のみ":"停止";
+        String speech=bubble!=null && !bubble.isEmpty() || speaking?"発話中":"待機";
+        String thought=thinking?"思考中":"待機";
+        String silence="発話中".equals(speech)||"思考中".equals(thought)?"非沈黙":"沈黙";
+        double intensity=mood==null?0:Math.rint(mood.energy()*100)/100.0;
+        String api=callBudget.summary(nowElapsed);
+        String memory=nowElapsed-lastMemoryEventAt<=300000?lastMemoryUpdate:"";
+        var view=new PerceptionFeed.View(recognition,adaptiveMode,mood==null?"neutral":mood.label(),intensity,
+                lastEmotionConfidence,lastBodyRequest,speech,thought,silence,api,memory,abstain,
+                packet==null?"":packet.eventType(),packet==null?0:packet.confidence(),System.currentTimeMillis(),PerceptionFeed.sequence());
+        PerceptionFeed.update(view);
+        return view;
+    }
     void sound(String app,long at,SoundWindow.Cue cue){
         if(at<musicUntil && cue.busy() && cue.db()-lastDb>4 && !awareness.mediaDialogue(at))
             gesture("music",true,(float)Math.min(1,(cue.db()-lastDb)/10));
@@ -1258,7 +1341,7 @@ public final class MuseOverlay extends Service {
         if("音楽".equals(result.event()) && !awareness.mediaDialogue(SystemClock.uptimeMillis()))
             gesture("music",true,.55f);
         if(!store.flag("audioContext"))return;
-        if(!result.text().isBlank()){bindEvidence(app);cognition.speech(at);}
+        if(!result.text().isBlank()){bindEvidence(app);cognition.speech(at);lastSpeechText=result.text();lastSpeechAt=at;}
         if(!result.text().isBlank() || !result.event().isBlank() && !result.event().equals("音楽")){
             salientAudio=true;
             if(!main.hasCallbacks(observe) || lastContentDecision>0 &&
@@ -1425,9 +1508,12 @@ public final class MuseOverlay extends Service {
         // The rolling budget is independent. Evaluate fresh cues in time for a natural gap.
         if(lively() && store.number("frequency",45)>=65)configured=Math.min(configured,30000);
         long minimum = conserve ? Math.max(90000, configured) : configured;
+        final long configuredMs = configured;
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
-        long normalSample = cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
+        // Adaptive Turbo (Phase 3): 3 s base / 1.1-1.5 s burst / 10-20 s static / forced slow; degrades to the old cadence.
+        long normalSample = turboEnabled() ? turboDelay(configuredMs,SystemClock.uptimeMillis())
+                : cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
         // A real accessibility change can end static-screen backoff. Never advance the AI budget.
         long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
                 && Rules.remainingInterval(now, lastEvaluation, minimum) == 0)
@@ -1463,7 +1549,8 @@ public final class MuseOverlay extends Service {
                 state("観察待機中");
             }
             if(attempt==generation && sampleInterval>0 && !main.hasCallbacks(observe))
-                main.postDelayed(observe,cognition.interval(10000,SystemClock.uptimeMillis()));
+                main.postDelayed(observe,turboEnabled()?turboDelay(configuredMs,SystemClock.uptimeMillis())
+                        :cognition.interval(10000,SystemClock.uptimeMillis()));
         }, failure -> {
             if (attempt != generation) return;
             if (store.flag("logs")) store.add("log", "画面取得 / " + failure, "observation", 1);
@@ -1481,20 +1568,31 @@ public final class MuseOverlay extends Service {
         bindEvidence(frame.app());
         var work = workRef();
         if (work != null) narrative.bind(work, frame.app(), viewingStatus(), frame.text(), System.currentTimeMillis());
-        cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash());
+        cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash(),frame.stats());
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
         if(autonomous() && eligible()){
             // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
-            if(narrative!=null){
+            var cats=new java.util.TreeSet<String>();
+            for(var a:obs.audio())if(a.score()>=.4)cats.add(a.category());
+            // PerceptionPacket v1 conflict gate: a win screen with crying audio (or loss with cheering) settles nothing.
+            boolean conflict=PerceptionRules.audioConflict(frame.text(),new java.util.ArrayList<>(cats));
+            if(narrative!=null && !conflict){
                 String heardText=store.flag("audioContext")?recentScenes.sounds(SystemClock.uptimeMillis(),frame.capturedAt()):"";
                 var story=storyLink.frame(narrative,frame.app(),frame.text(),heardText,System.currentTimeMillis());
                 reactToPredictions(frame.app(),true,story.settled());
                 if(!story.settled().isEmpty())scheduleNarrativeSave();
                 obs=obs.withStory(story);
+                long nowElapsed=SystemClock.uptimeMillis();
+                if(nowElapsed-lastMemoryEventAt>30000 && (story.storyPos()>=0 || !story.people().isEmpty())){
+                    lastMemoryEventAt=nowElapsed;
+                    lastMemoryUpdate="共同体験を記録（"+(work==null?"":work.title())+" / 位置 "+story.storyPos()+"）";
+                    PerceptionFeed.publish(nowElapsed,"memory",lastMemoryUpdate);
+                }
             }
-            autonomy.observe(obs,frame.image(),narrative==null?"":NarrativeLink.prompt(narrative,frame.app()));
+            var packet=packetFor(frame,obs,cats,work);
+            autonomy.observe(obs.withPacket(packet),frame.image(),narrative==null||conflict?"":NarrativeLink.prompt(narrative,frame.app()));
         }
         if(atHome && store.number("lifeFrequency",45)>0){
             long now=SystemClock.elapsedRealtime();
@@ -1546,7 +1644,8 @@ public final class MuseOverlay extends Service {
     private void scheduleReplay(String activity, long fallback) {
         if (main.hasCallbacks(observe)) return;
         long replay = samplePeriod(activity,conserveObservationPower(),20000);
-        main.postDelayed(observe, replay > 0 ? cognition.interval(replay,SystemClock.uptimeMillis()) : fallback);
+        main.postDelayed(observe, replay > 0 ? (turboEnabled()?turboDelay(0,SystemClock.uptimeMillis())
+                :cognition.interval(replay,SystemClock.uptimeMillis())) : fallback);
     }
     /** Long quiet stretches in a game or study build shared concentration instead of chatter. */
     private void shareFocus(String activity) {
@@ -1613,9 +1712,11 @@ public final class MuseOverlay extends Service {
         @Override public void callStarted() {
             callBudget.started(SystemClock.uptimeMillis(), "");
             awareness.consulted(SystemClock.uptimeMillis());
+            thinking=true;
             state("発言を検討中");
         }
         @Override public void callFinished(boolean ok) {
+            thinking=false;
             if (ok) callBudget.finished(SystemClock.uptimeMillis(), ""); else callBudget.failed(SystemClock.uptimeMillis(), "思考の呼び出し失敗");
             if (active == MuseOverlay.this) state("観察待機中");
         }
@@ -1644,6 +1745,8 @@ public final class MuseOverlay extends Service {
                 mood.label(), "自律人格 v3 " + d.reasonCode(), d.intent() + (d.text().isEmpty() ? "" : " / 発言案 " + d.text().length() + "文字"),
                 d.action() + " " + d.animation() + (d.delegated() ? "（AI に相談）" : "（端末内）"), String.join(", ", d.usedMemoryIds()),
                 0, 0, "", 1));
+        if (!d.animation().isEmpty()) lastBodyRequest = d.animation();
+        PerceptionFeed.publish(SystemClock.uptimeMillis(), "decision", d.action() + " " + d.animation() + " " + d.reasonCode());
         if (surface == null || expanded || badge == null) return;
         boolean userTurn = !o.userText().isBlank();
         String event = AutonomyBridge.moodEvent(d.emotion());
