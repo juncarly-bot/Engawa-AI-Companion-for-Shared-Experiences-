@@ -82,9 +82,15 @@ public final class PlaybackService extends Service {
         }
         main.postDelayed(this::poll,750);
     }
+    /** One 250 ms PCM block for a consumer channel (read-only after the capture thread publishes it). */
+    private record Block(short[] pcm,long at,boolean active){}
+    /** One VAD-gated utterance for SenseVoice. */
+    private record Phrase(short[] pcm,long at,boolean priority){}
+
     @android.annotation.SuppressLint("MissingPermission")
     private void capture(int token,AudioPlaybackCaptureConfiguration bound){
         AudioRecord record=null;
+        SileroVadGate gate=null;
         try{
             record=new AudioRecord.Builder().setAudioPlaybackCaptureConfig(bound)
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000)
@@ -92,46 +98,93 @@ public final class PlaybackService extends Service {
                     .setBufferSizeInBytes(64000).build();
             record.startRecording();
             var sound=new SoundWindow();
-            short[] block=new short[4000];
             boolean installed=SoundModel.yam(this).isFile(), asr=SoundModel.ready(this);
+            // Silero VAD v5 through the bundled sherpa-onnx AAR; missing model or failure keeps the -49 dB energy gate.
+            gate=SileroVadGate.of(SileroVad.open(this));
+            final SileroVadGate vadGate=gate;
             boolean priority=false;
-            var slots=new java.util.concurrent.Semaphore(5);
             PhraseBuffer phrases=new PhraseBuffer();
+            // Bounded per-consumer queues (Tier 1E): a slow decode can never stall capture or VAD.
+            var yamFan=new AudioFanout<Block>();
+            var yamQueue=yamFan.channel("yamnet",8);          // 2 s of 250 ms blocks
+            var asrFan=new AudioFanout<Phrase>();
+            var asrQueue=asrFan.channel("asr",2);             // AudioBacklog also caps at 4 / 8.5 s
+            var yamBusy=new java.util.concurrent.atomic.AtomicBoolean();
+            var asrBusy=new java.util.concurrent.atomic.AtomicBoolean();
+            var uiPending=new java.util.concurrent.atomic.AtomicInteger();
             while(token==generation){
+                short[] block=new short[4000];
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
                 var cue=sound.analyze(block);
-                priority|=cue.salient();
-                short[] sample=phrases.push(block,cue.busy(),loaded);
+                var vad=vadGate.accept(block);
+                boolean active=vad.available()?vad.active():cue.busy();
+                priority|=cue.salient()||vad.onset();
+                short[] sample=phrases.push(block,active,loaded);
                 boolean important=priority;
                 if(sample!=null)priority=false;
-                if(!slots.tryAcquire()){phrases=new PhraseBuffer();continue;}
                 long at=SystemClock.uptimeMillis();
-                short[] slice=installed && Store.get(this).flag("yamnet")?block.clone():null;
-                main.post(()->{
-                    slots.release();
-                    if(token!=generation)return;
-                    if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
-                    MuseOverlay.active.sound(app,at,cue);
-                    if(slice!=null && !MuseOverlay.active.conserveObservationPower()){
-                        if(yam==null)yam=new YamNet(SoundModel.yam(this));
-                        yam.push(slice,at,cue.busy(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
-                            if(token==generation && allowed())MuseOverlay.active.acoustic(app,at,hits);
-                        });
-                    }
-                    if(asr && sample!=null && !MuseOverlay.active.conserveObservationPower() && Store.get(this).flag("playbackWords")
-                            && !getSystemService(PowerManager.class).isPowerSaveMode()){
-
-                        if(words==null)words=new PlaybackWords();
-                        loaded=words.loaded();
-                        words.start(this,sample,at,important,text->{
-                            if(token==generation && allowed())MuseOverlay.active.words(app,at,text);
-                        });
-                    }
-                });
+                if(installed && Store.get(this).flag("yamnet"))AudioFanout.offer(yamQueue,new Block(block,at,active),at);
+                if(asr && sample!=null)AudioFanout.offer(asrQueue,new Phrase(sample,at,important),at);
+                if(uiPending.get()<8){
+                    uiPending.incrementAndGet();
+                    main.post(()->{
+                        uiPending.decrementAndGet();
+                        if(token!=generation || MuseOverlay.active==null)return;
+                        if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
+                        MuseOverlay.active.sound(app,at,cue);
+                        MuseOverlay.active.vad(app,at,vad);
+                    });
+                }
+                if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy);
+                if(asr && asrQueue.depth()>0 && asrBusy.compareAndSet(false,true))drainAsr(token,asrQueue,asrBusy);
             }
         }catch(Exception e){main.post(()->{if(token==generation)failed();});}
-        finally{if(record!=null)record.release();}
+        finally{if(gate!=null)gate.close();if(record!=null)record.release();}
+    }
+    /** Pushes bounded blocks to YamNet on the main thread; inference stays on YamNet's single worker. */
+    private void drainYam(int token,AudioFanout.Channel<Block> queue,java.util.concurrent.atomic.AtomicBoolean busy){
+        main.post(()->{
+            try{
+                Block item;
+                while(token==generation && (item=queue.poll())!=null){
+                    if(!allowed())break;
+                    if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
+                    if(SystemClock.uptimeMillis()-item.at()>2000)continue;
+                    if(yam==null)yam=new YamNet(SoundModel.yam(this));
+                    final Block block=item;
+                    yam.push(block.pcm(),block.at(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
+                        if(token==generation && allowed())MuseOverlay.active.acoustic(app,block.at(),hits);
+                    });
+                }
+            }finally{
+                busy.set(false);
+                if(token==generation && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy);
+            }
+        });
+    }
+    /** Offers VAD-gated utterances to PlaybackWords; SenseVoice decodes on its own worker thread. */
+    private void drainAsr(int token,AudioFanout.Channel<Phrase> queue,java.util.concurrent.atomic.AtomicBoolean busy){
+        main.post(()->{
+            try{
+                Phrase item;
+                while(token==generation && (item=queue.poll())!=null){
+                    if(!allowed())break;
+                    if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower()
+                            || !Store.get(this).flag("playbackWords") || getSystemService(PowerManager.class).isPowerSaveMode())continue;
+                    if(SystemClock.uptimeMillis()-item.at()>8500)continue;
+                    if(words==null)words=new PlaybackWords();
+                    loaded=words.loaded();
+                    final Phrase phrase=item;
+                    words.start(this,phrase.pcm(),phrase.at(),phrase.priority(),text->{
+                        if(token==generation && allowed())MuseOverlay.active.words(app,phrase.at(),text);
+                    });
+                }
+            }finally{
+                busy.set(false);
+                if(token==generation && queue.depth()>0 && busy.compareAndSet(false,true))drainAsr(token,queue,busy);
+            }
+        });
     }
     private void shutdown(){
         if(closed)return;

@@ -13,6 +13,19 @@ import java.util.function.Consumer;
 /** No microphone or recognition service. Decode only UID-filtered PCM supplied by PlaybackService. */
 final class PlaybackWords {
     private static final java.util.concurrent.ExecutorService worker=Executors.newSingleThreadExecutor();
+    /**
+     * SenseVoice language. Research Phase 3 (FLEURS): "auto" keeps Japanese CER unchanged (0.103 -> 0.104) while
+     * English and Chinese are recognised without a setting; the value is validated so a stale setting cannot crash.
+     */
+    static final String DEFAULT_LANGUAGE="auto";
+    private static final java.util.Set<String> LANGUAGES=java.util.Set.of("auto","ja","en","zh","ko","yue");
+    static String language(android.content.Context context){
+        return validLanguage(Store.get(context).text("asrLanguage",DEFAULT_LANGUAGE));
+    }
+    /** Unknown or stale settings fall back to auto instead of failing recogniser creation. */
+    static String validLanguage(String value){
+        return value!=null && LANGUAGES.contains(value)?value:DEFAULT_LANGUAGE;
+    }
     private final AtomicBoolean busy=new AtomicBoolean();
     private final Handler main=new Handler(Looper.getMainLooper());
     private OfflineRecognizer engine;
@@ -47,7 +60,8 @@ final class PlaybackWords {
                     model.setTokens(new File(folder,"tokens.txt").getPath());
                     model.setNumThreads(2);
                     model.getSenseVoice().setModel(new File(folder,"model.int8.onnx").getPath());
-                    model.getSenseVoice().setLanguage("ja");
+                    // Multilingual auto (research: JA CER unchanged, EN/ZH work on mixed-language media).
+                    model.getSenseVoice().setLanguage(language(context));
                     engine=new OfflineRecognizer(null,config);
                 }
                 if(closed)return;
@@ -59,6 +73,8 @@ final class PlaybackWords {
                     engine.decode(stream);
                     var out=engine.getResult(stream);
                     String text=out.getText().strip();
+                    // out.getEmotion(): never used. Research RAVDESS actor-disjoint OOD Macro-F1 = 0.078; the tag is
+                    // not a fact and must not reach the engine, memories or Astra's state.
                     decodeMs=android.os.SystemClock.uptimeMillis()-now;
                     String novel=AudioBacklog.join(previous,text,previousEnd-clip.start());
                     previous=text;previousEnd=clip.end();
