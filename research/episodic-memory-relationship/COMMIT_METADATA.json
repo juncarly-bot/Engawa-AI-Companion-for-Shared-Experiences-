@@ -1,0 +1,50 @@
+{
+  "theme": "Engawa Episodic Memory & Relationship Intelligence",
+  "branch": "research/episodic-memory-relationship",
+  "base_commit": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
+  "base_ref": "feature/phase9-cognition",
+  "content_commit": "9aea6431568cc08ca0243a45dcdfdeb751607cb9",
+  "previous_commits": [
+    "f688580",
+    "1304b80",
+    "f13a1cd"
+  ],
+  "metadata_note": "This file and SHA256SUMS.txt are committed together in the final metadata commit. Its commit hash is reported in the handoff and can be verified with git log -1 / git ls-remote origin research/episodic-memory-relationship. SHA256SUMS.txt covers every deliverable under this directory including COMMIT_METADATA.json (but excluding SHA256SUMS.txt itself).",
+  "artifacts": {
+    "library_classes": 23,
+    "tests": 24,
+    "synthetic_runs": 33,
+    "synthetic_events_per_100k_seed": 100024,
+    "public_datasets": [
+      "xiaowu0162/longmemeval-cleaned (MIT, revision 98d7416c24c778c2fee6e6f3006e7a073259d48f): S cleaned 500 questions, oracle 500 questions",
+      "Aozora Bunko public-domain books (Botchan, Kokoro; 1230 chunks, 98 generated queries)"
+    ],
+    "dependencies_downloaded_to_temp_only": [
+      "sqlite-jdbc-3.46.1.3.jar",
+      "slf4j-api-2.0.16.jar",
+      "slf4j-nop-2.0.16.jar"
+    ]
+  },
+  "verification": {
+    "test_suite": "24 passed / 0 failed",
+    "synthetic_targets": {
+      "important_recall@10": "1.000 across 60 conditions (5 seeds x 2 sizes x 6 horizons)",
+      "false_memory_rate": "0.000 across 60 conditions",
+      "stale_adoption_rate": "0.000 across 60 conditions",
+      "deleted_reappearance_count": 0,
+      "p95_ms_10k_d730_mean": 3.6,
+      "p95_ms_100k_d730_mean": 10.9,
+      "p95_ms_max_over_60_conditions": 17.04
+    },
+    "public_real_data_zero_shot": {
+      "longmemeval_s_cleaned_answerable_session_hit@10": 0.9319,
+      "longmemeval_s_cleaned_baseline_session_hit@10": 0.9596,
+      "longmemeval_s_cleaned_abstention_on_abstention_questions": 0.0,
+      "aozora_recall@10": 1.0
+    },
+    "android_device_verified": false,
+    "merge_or_release": false,
+    "paid_api_calls": 0
+  },
+  "repeat": "python scripts/update_checksums.py --check && python scripts/run_benchmarks.py --only tests"
+}
