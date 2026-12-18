@@ -2,7 +2,7 @@
 
 - **ブランチ:** `feature/phase9-cognition`（基準 `feature/perception-integration` の `6a40059` から作成）
 - **研究参照:** `research/continuous-cognition-stage3`（`4d00f9d`）、`research/real-world-cognition-stage4`（`c40e1ae`）、`research/integrated-real-world-stage5`（`6246f84`）、`research/perception-stage6`（`4ce1af3`、Stage 6 成果物の確認のみ）。研究ブランチ・`research/` 配下は**一切変更していない**。`main`・過去開発ブランチも未変更。
-- **制約:** 大型端末内 LLM は採用しない。既存キャラクター素材・アニメーションを維持し、VOICEVOX は統合しない。有料 API 実験は行わず **0 回・$0**。Stage 5 の蒸留モデル（500 件由来）と実映像統合人物追跡は本番判断に採用しない。Stage 6 は別ブランチで進行中であり、Android 側は接続口とガイドだけを用意した。
+- **制約:** 大型端末内 LLM は採用しない。既存キャラクター素材・アニメーションを維持し、VOICEVOX は統合しない。有料 API 実験は行わず **0 回・$0**。Stage 5 の蒸留モデル（500 件由来）と実映像統合人物追跡は本番判断に採用しない。Stage 6 は別ブランチ `research/perception-stage6`（最終 `4ce1af3`）で完了しており、Android 側は接続口とガイドだけを用意した（Stage 6 のモデルは未採用）。
 - **環境:** Windows ローカル（JDK 17、Gradle オフライン）、GitHub Actions `ubuntu-latest` / Android 15 (API 35) x86_64 エミュレーター。実機 Motorola edge 40 は未接続。
 
 ## 1. Phase 0：既存コード監査（分類）
@@ -66,10 +66,15 @@
 
 ### 4.3 30 分以上の共同鑑賞 trial（実時間、Android 15 エミュレーター）
 
-- **run 50347904255（commit `974aa9366c07e7158b34fdf9f970287b6d7f6e19`、workflow `engawa-phase9-soak.yml`、run 作成 2026-12-18T17:18:53Z、job 17:19:01Z〜17:53:01Z、success）**: `CoViewingProductDeviceTest.thirtyMinuteCoViewingTrial` が **1 test passed / 0 failed / 0 skipped**（1860.062 s、`BUILD SUCCESSFUL in 31m 19s`）。
+- **初回 run 50347904255（commit `974aa9366c07e7158b34fdf9f970287b6d7f6e19`、cadence 修正前、workflow `engawa-phase9-soak.yml`、run 作成 2026-12-18T17:18:53Z、job 17:19:01Z〜17:53:01Z、success）**: `CoViewingProductDeviceTest.thirtyMinuteCoViewingTrial` が **1 test passed / 0 failed / 0 skipped**（1860.062 s、`BUILD SUCCESSFUL in 31m 19s`）。
   - `coving_final`: `minutes=31 elapsedMs=1860000 frames=620 engineSteps=620 decisions=620 spoken=1 speechCandidates=1 bodyOnly=0 repeatSuppressed=0 interruptGuards=0 quietBody=0 memoryBackedKept=1 modelRequests=50 actualApiCalls=0 actualCostUsd=0.0 engineMeanMs=1.1184 engineMaxMs=9.350 engineBytes=45294 warmPssKb=35264 finalPssKb=37285 warmJavaKb=4052 finalJavaKb=4772 warmNativeKb=7573 finalNativeKb=7852`。
   - 成果物: artifact `Engawa-phase9-soak-results`（id 17251702786、29,026 bytes）に `coving_progress-*.txt` **30 個**（minute 1〜30、30 分時点で frames=601・spoken=1・modelRequests=49）と `coving_final-1911641.txt`、Android test XML を収録。31 分目の完了値は `coving_final` に記録される。オフライン計数モデルのため **API 0 回・費用 $0**。
-  - 対象 commit は cadence 修正前の `974aa93`。`CoViewingProductDeviceTest` は `MuseOverlay`/`AdaptiveTurbo` を通らないため、修正 `bb00ac9` の検証は §4.1 の run 50350908007 が担う。修正を含む最終コミットでの 31 分 trial 再実行結果を以下に追記する。
+  - 対象 commit は cadence 修正前の `974aa93`。`CoViewingProductDeviceTest` は `MuseOverlay`/`AdaptiveTurbo` を通らないため、修正 `bb00ac9` の検証は §4.1 の run 50350908007 が担う。
+- **修正後 再実行 run 50355671134（commit `fcdd2f5c5ee8c37a7d07a6a17a95bf2f69d8ea7e` = アプリコード `bb00ac9` + ドキュメント/検証記録 + soak workflow の concurrency、run 作成 2026-12-18T18:00:47Z、job 18:00:53Z〜18:34:18Z、success）**: `CoViewingProductDeviceTest.thirtyMinuteCoViewingTrial` が **1 test passed / 0 failed / 0 skipped**（XML 1860.553 s、case 1860.066 s、`Finished 1 tests` 18:34:14Z、`BUILD SUCCESSFUL in 31m 14s`）。
+  - `coving_final`: `minutes=31 elapsedMs=1860000 frames=620 engineSteps=620 decisions=620 spoken=1 speechCandidates=1 bodyOnly=0 repeatSuppressed=0 interruptGuards=0 quietBody=0 memoryBackedKept=1 modelRequests=44 actualApiCalls=0 actualCostUsd=0.0 engineMeanMs=0.7119 engineMaxMs=5.572 engineBytes=43729 warmPssKb=35264 finalPssKb=36989 warmJavaKb=4084 finalJavaKb=4588 warmNativeKb=7565 finalNativeKb=7681`。
+  - PSS は warmup（minute 2）後 **+1,725 KB（+4.9%）**、Java heap +504 KB、native +116 KB。620 フレーム、spoken 1、memoryBackedKept 1、モデル要求 44・**API 0 回・$0**、エンジン平均 0.712 ms / 最大 5.572 ms、エンジン状態 43,729 bytes。オフライン計数モデル。
+  - 成果物: artifact `Engawa-phase9-soak-results`（id 17256670192、28,903 bytes、18:34:16Z 作成）に `coving_progress-*.txt` **30 個**（minute 1〜30、30 分時点で frames=601・spoken=1・modelRequests=43）、`coving_final-1897085.txt`、Android test XML・logcat を収録。
+  - 同じ commit `fcdd2f5` の Engawa APK CI（run 50355671315、18:00:47Z〜18:06:56Z、success）も確認: debug-apk / upgrade-from-051 / android-tests（49 tests・0 failed・6 skipped、`AdaptiveTurboDeviceTest` 55.64 s、`Phase9DeviceTest` 0.303 s）/ release-signed-apk。アプリコードは `bb00ac9` から変更していない。
 
 ## 5. 検証済み APK（run 50350908007、commit `bb00ac9`）
 
@@ -92,7 +97,7 @@
 
 ## 7. 成果物・ブランチ
 
-- ブランチ: `feature/phase9-cognition`（基準 `6a40059`）。実装・テスト commit **`974aa93`**、cadence 修正 commit **`bb00ac9`**。ドキュメント・検証は後続コミット（`main` へのマージなし、公開リリースなし）。アプリコードは `bb00ac9` から変更していない。
+- ブランチ: `feature/phase9-cognition`（基準 `6a40059`）。実装・テスト commit **`974aa93`**、cadence 修正 commit **`bb00ac9`**、検証記録・soak workflow 更新 commit **`fcdd2f5`**（アプリコードは `bb00ac9` から不変）、結果追記は後続のドキュメント commit（`main` へのマージなし、公開リリースなし）。
 - 必須ドキュメント: `PHASE9_ANDROID_REPORT.md`（本ファイル）、`COGNITION_INTEGRATION.md`、`MEMORY_BENCHMARK.md`、`AUDIO_ECHO_TEST.md`、`EMOTION_AND_ANIMATION_REPORT.md`、`API_COST_REPORT.md`、`DEVICE_TEST_REPORT.md`、`STAGE6_MODEL_INTEGRATION_GUIDE.md`、`PROGRESS.md`。
 - 研究ブランチ・`research/` は未変更。`main`・過去開発ブランチも未変更。
 
