@@ -476,3 +476,17 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 2. 実機評価の結果を受ける（チェックリストは PHASE8_REPORT.md §10）。
 3. 残課題：前の字幕の主語、噂の言い回し、変化の無いゲーム画面での「休憩」の頻度、発言の書き出しの繰り返し。
 4. DeepSeek で再評価する場合：`[deepseek-phase8]` を含むコミットを push する（1回 約 $0.02、上限 $0.40/回）。
+
+
+## Phase 8 Android：知覚・身体・共同鑑賞の改善（feature/perception-integration）
+
+基準は Phase 7 最終 `3887832`。詳細・数値・未検証項目は [PHASE8_ANDROID_REPORT.md](PHASE8_ANDROID_REPORT.md)、研究連携は [RESEARCH_INTEGRATION.md](RESEARCH_INTEGRATION.md)。
+
+- [x] Phase 7 最終検証：61 分 soak（run 50241406802）は成功。14,641 tick、ドロップ 0、PSS 62,014→62,867 KB（+1.4%、鋸歯状）、VAD 平均 1.019 ms、エンジン平均 0.810 ms、エンジン状態 129 KB。finalize の自動転記（`3887832`）を監査し、説明文の重複を修正、監査結果を追記。検証済み APK（`bea2a69`）とコードの整合を確認。
+- [x] 音声処理：ASR 遅延・欠落の原因（容量 2 の fan + 容量 4 の backlog、終了時刻スタンプ）を整理。`AudioPipelineStats` で実デコード（SenseVoice）と擬似負荷（合成 sleep）を分離、`AudioVideoClock` と `PlaybackWords.Result` の区間 `[start,end]` で音声・映像の時刻管理を改善。停止ゲート・同意は不変。実モデル `AsrRealDecodeDeviceTest` を追加。
+- [x] 身体演技：53 エントリ（52 一意）の動作と素材を確認。`BodyReflex` で意味理解前の即時反応を分離し、画面・音響・感情へ接続。`ViewingPosture.peek` と `WebpMascot.setFacing` で覗き込み・斜め向き・振り向きを改善。`MascotTrack` の最小滞在と `WebpMascot` の 140 ms クロスフェードで不自然な遷移を抑制。
+- [x] 自発的な共同鑑賞：`CoViewingDirector` を `AutonomyHost.step` の後に配置し、読書・勉強の身体優先、短い反応の身体化、反復書き出し/本文の抑制、配信遅延時の割り込みガード、共有記憶に基づく発言の通過を実装。研究版 v3 とパリティは不変。
+- [x] 製品性能：`CoViewingProductDeviceTest`（31 分、オフライン計数モデル）と `engawa-coving-soak.yml` を追加。API 0 回・費用 $0、遅延・PSS・判断内訳・抑制件数を記録。実機手順は `RESEARCH_INTEGRATION.md` に用意。
+- [x] GPU 研究連携：`PerceptionBackend` の検証・出所メタデータと `PerceptionBackends` の fail-closed ゲートを追加（未検証モデルを自動採用しない）。研究側の Colab 作業と重複しない契約を文書化。
+- [x] 検証：JVM 364 件成功（`CoViewingScenarioBenchTest` を含む。検証済み APK 実行時は 363 件）、Android 15 push 回帰 run 50283304553 は 42 passed / 0 failed / 6 skipped、モデル付き workflow_dispatch run 50283897445 は 45 passed / 0 failed / 3 skipped、31 分共同鑑賞 trial run 50283304848 は成功（620 フレーム、spoken 1、memoryBackedKept 1、エンジン平均 0.867 ms、PSS 32,708〜37,213 KB、API 0 回・$0）。検証済み APK は `Engawa-0.6.0-dev-11863f2-debug.apk`（SHA-256 `320710f9…e890a`）。継続署名の鍵は未登録のまま。
+- [ ] 実機（Motorola edge 40）での実測・実 DeepSeek API の費用/品質・GPU 研究モデルの実機適合は未検証。
