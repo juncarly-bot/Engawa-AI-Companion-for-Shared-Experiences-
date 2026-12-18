@@ -1,0 +1,100 @@
+﻿system_or_model,family,dataset,metric,value,std,unit,status,notes
+B0_pos,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.7406,0.0228,rate,measured,"n_answerable~464/seed, strict top10"
+B0_pos,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.3888,0.0336,rate,measured,
+B0_pos,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+B0_pos,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.2833,0.0386,rate,measured,
+B0_pos,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,1.0,0.0,rate,measured,
+B0_pos_recorded,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.7406,0.0228,rate,measured,"n_answerable~464/seed, strict top10"
+B0_pos_recorded,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.3484,0.0601,rate,measured,
+B0_pos_recorded,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+B0_pos_recorded,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.2833,0.0386,rate,measured,
+B0_pos_recorded,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+B0_recorded,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.7406,0.0228,rate,measured,"n_answerable~464/seed, strict top10"
+B0_recorded,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.3484,0.0601,rate,measured,
+B0_recorded,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+B0_recorded,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.2833,0.0386,rate,measured,
+B0_recorded,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+B0_work_pos_recorded,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8577,0.0274,rate,measured,"n_answerable~464/seed, strict top10"
+B0_work_pos_recorded,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.3484,0.0601,rate,measured,
+B0_work_pos_recorded,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+B0_work_pos_recorded,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.3933,0.0246,rate,measured,
+B0_work_pos_recorded,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+Java_b88d60d_FULL,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8641,0.0186,rate,measured,"n_answerable~464/seed, strict top10"
+Java_b88d60d_FULL,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+Java_b88d60d_FULL,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.5,0.0,rate,measured,
+Java_b88d60d_FULL,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.4267,0.026,rate,measured,
+Java_b88d60d_FULL,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+M_v1_causal_1hop,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8858,0.0288,rate,measured,"n_answerable~464/seed, strict top10"
+M_v1_causal_1hop,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+M_v1_causal_1hop,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+M_v1_causal_1hop,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+M_v1_causal_1hop,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+M_v1_dense,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.9677,0.0036,rate,measured,"n_answerable~464/seed, strict top10"
+M_v1_dense,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+M_v1_dense,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+M_v1_dense,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+M_v1_dense,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+M_v1_lex,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8858,0.0288,rate,measured,"n_answerable~464/seed, strict top10"
+M_v1_lex,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+M_v1_lex,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+M_v1_lex,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+M_v1_lex,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+M_v1_no_time_diag,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8858,0.0288,rate,measured,"n_answerable~464/seed, strict top10"
+M_v1_no_time_diag,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.7358,0.08,rate,measured,
+M_v1_no_time_diag,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+M_v1_no_time_diag,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+M_v1_no_time_diag,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,1.0,0.0,rate,measured,
+M_v1_no_type,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8858,0.0288,rate,measured,"n_answerable~464/seed, strict top10"
+M_v1_no_type,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+M_v1_no_type,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+M_v1_no_type,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+M_v1_no_type,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+OldB0,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.7376,0.0242,rate,measured,"n_answerable~464/seed, strict top10"
+OldB0,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.6986,0.1005,rate,measured,
+OldB0,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.3333,0.0,rate,measured,
+OldB0,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.2833,0.0386,rate,measured,
+OldB0,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,1.0,0.0,rate,measured,
+P1_v2_no_decay_dense,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.9802,0.0064,rate,measured,"n_answerable~464/seed, strict top10"
+P1_v2_no_decay_dense,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+P1_v2_no_decay_dense,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+P1_v2_no_decay_dense,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+P1_v2_no_decay_dense,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+P1_v2_no_decay_lex,memory_search_cpu,controlled_v2_5seed,all_query_accuracy,0.8586,0.0242,rate,measured,"n_answerable~464/seed, strict top10"
+P1_v2_no_decay_lex,memory_search_cpu,controlled_v2_5seed,stale_state_error_rate,0.0,0.0,rate,measured,
+P1_v2_no_decay_lex,memory_search_cpu,controlled_v2_5seed,prediction_fact_confusion_rate,0.0,0.0,rate,measured,
+P1_v2_no_decay_lex,memory_search_cpu,controlled_v2_5seed,order_top1_accuracy,0.8883,0.0326,rate,measured,
+P1_v2_no_decay_lex,memory_search_cpu,controlled_v2_5seed,future_info_wrong_top10_rate,0.0,0.0,rate,measured,
+OldB0,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.5692,,rate,measured_exploratory_pilot,all=0.5515 answer_rate=1.0000
+Java_b88d60d_FULL,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.6081,,rate,measured_exploratory_pilot,all=0.5919 answer_rate=1.0000
+B0_work_pos_recorded,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.5722,,rate,measured_exploratory_pilot,all=0.5551 answer_rate=1.0000
+M_v1_lex,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.853,,rate,measured_exploratory_pilot,all=0.8456 answer_rate=0.9632
+M_v1_no_type,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.7995,,rate,measured_exploratory_pilot,all=0.7904 answer_rate=0.9632
+M_v1_causal_1hop,memory_search_cpu,independent_v2_pilot_6works,work_equal_success_strict_budget6_2400B,0.8138,,rate,measured_exploratory_pilot,all=0.8051 answer_rate=0.9632
+M_v1_lex+text_only,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.64,,rate,measured_exploratory_pilot,av_only=0.0000
+M_v1_lex+text_visual,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.6758,,rate,measured_exploratory_pilot,av_only=0.3913
+M_v1_lex+text_audio,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.8213,,rate,measured_exploratory_pilot,av_only=0.1739
+M_v1_lex+all_oracle,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.853,,rate,measured_exploratory_pilot,av_only=0.5652
+Java_vs_M_v1_lex,memory_search_cpu,independent_v2_pilot_6works,paired_delta_mean,0.2449,"CI95[0.1375,0.3210]",rate,measured_exploratory_pilot,min_genre_delta=0.0000 pass=True
+Java_vs_OldB0,memory_search_cpu,independent_v2_pilot_6works,paired_delta_mean,-0.0389,"CI95[-0.0822,0.0093]",rate,measured_exploratory_pilot,min_genre_delta=-0.1132 pass=False
+Java_vs_B0_work_pos_recorded,memory_search_cpu,independent_v2_pilot_6works,paired_delta_mean,-0.0359,"CI95[-0.0814,0.0188]",rate,measured_exploratory_pilot,min_genre_delta=-0.1111 pass=False
+non_destructive:no_compression,memory_compression_cpu,controlled_v2_5seed,important_detail_hit@10,0.8853,,rate,measured,active_ratio=1.0 number_span=1.0 recoverable=0.0
+non_destructive:nondestructive_30d,memory_compression_cpu,controlled_v2_5seed,important_detail_hit@10,0.9157,,rate,measured,active_ratio=0.9074 number_span=0.71 recoverable=1.0
+non_destructive:nondestructive_90d,memory_compression_cpu,controlled_v2_5seed,important_detail_hit@10,0.9339,,rate,measured,active_ratio=0.88 number_span=0.63 recoverable=1.0
+autonomy:on_time:always_silent,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.0,,rate,proxy_measured,interruption=None overreaction=0.0 repetition=0.0
+autonomy:on_time:always_nod,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.833,,rate,proxy_measured,interruption=None overreaction=0.0 repetition=0.0
+autonomy:on_time:immediate_speech_rule,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.269,,rate,proxy_measured,interruption=1.0 overreaction=0.0 repetition=4.0
+autonomy:on_time:two_stage_online,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.833,,rate,proxy_measured,interruption=0.0 overreaction=0.0 repetition=0.0
+autonomy:delayed_drop_15pct:always_silent,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.0,,rate,proxy_measured,interruption=None overreaction=0.0 repetition=0.0
+autonomy:delayed_drop_15pct:always_nod,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.833,,rate,proxy_measured,interruption=None overreaction=0.0 repetition=0.0
+autonomy:delayed_drop_15pct:immediate_speech_rule,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.286,,rate,proxy_measured,interruption=0.769 overreaction=0.0 repetition=3.667
+autonomy:delayed_drop_15pct:two_stage_online,autonomy_proxy_cpu,independent_v2_6works,important_coverage,0.833,,rate,proxy_measured,interruption=0.417 overreaction=0.0 repetition=0.0
+Qwen3-VL-8B-Instruct,visual_teacher_L4,independent_v2_30_balanced_QA,qa_accuracy,1.0,,rate,measured_teacher,n=30 all-A bias removed
+M_v1_lex:oracle_visual,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.853,,rate,measured_exploratory_pilot,av_visual=0.6000
+M_v1_lex:teacher_visual,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.8348,,rate,measured_exploratory_pilot,av_visual=0.2667
+M_v1_lex:oracle_audio_text_no_visual,memory_search_cpu,independent_v2_pilot_6works,work_equal_success,0.8213,,rate,measured_exploratory_pilot,av_visual=0.0000
+Rule_baseline,distilled_gate,stage2_distill_pool_unique_text,macro_f1,0.4495,0.0,f1,measured_research_prototype,size_bytes=0 int8_drop=None
+LogisticRegression,distilled_gate,stage2_distill_pool_unique_text,macro_f1,0.7331,0.0522,f1,measured_research_prototype,size_bytes=3003 int8_drop=0.0
+DecisionTree,distilled_gate,stage2_distill_pool_unique_text,macro_f1,0.6622,0.0631,f1,measured_research_prototype,size_bytes=5383 int8_drop=None
+GBDT,distilled_gate,stage2_distill_pool_unique_text,macro_f1,0.7417,0.0536,f1,measured_research_prototype,size_bytes=271470 int8_drop=None
+MLP,distilled_gate,stage2_distill_pool_unique_text,macro_f1,0.7841,0.0396,f1,measured_research_prototype,size_bytes=320422 int8_drop=None
+Qwen3-VL-8B-Instruct (L4 trial),visual_teacher_L4,independent_v2_100_intervals_trial,caption_latency_mean_s,4.98,,s,measured,70 extra captions; gpu_util_mean=77.7; vram_peak_mb=16920.8

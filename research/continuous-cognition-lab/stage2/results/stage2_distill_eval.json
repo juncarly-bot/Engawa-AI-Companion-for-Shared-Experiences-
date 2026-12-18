@@ -1,0 +1,119 @@
+{
+  "n_labels": 314,
+  "meta": {
+    "raw": 390,
+    "unique_text": 314,
+    "dropped_duplicates": 76
+  },
+  "label_distribution": {
+    "short_comment": 199,
+    "question": 9,
+    "silent": 94,
+    "recall": 10,
+    "gesture": 2
+  },
+  "positive_non_silent": 220,
+  "negative_silent": 94,
+  "importance_mean": 59.80891719745223,
+  "remember_true_rate": 0.9299363057324841,
+  "sources": {
+    "stage1_tos": 134,
+    "stage2_controlled_seed42": 60,
+    "stage2_controlled_seed101": 60,
+    "stage2_controlled_seed202": 60
+  },
+  "models": {
+    "Rule_baseline": {
+      "macro_f1_mean": 0.44948424777618823,
+      "macro_f1_std": 0.0,
+      "accuracy_mean": 0.48089171974522293,
+      "size_bytes": 0,
+      "latency_us": 0.5,
+      "kind": "rule"
+    },
+    "LogisticRegression": {
+      "macro_f1_mean": 0.733121489545129,
+      "macro_f1_std": 0.052221661948088804,
+      "accuracy_mean": 0.8020071684587813,
+      "roc_auc_mean": 0.8489659755449229,
+      "latency_us_per_sample": 7.57,
+      "size_bytes": 3003,
+      "folds": 25,
+      "kind": "learned",
+      "int8_macro_f1_mean": 0.733121489545129,
+      "int8_f1_drop": 0.0
+    },
+    "DecisionTree": {
+      "macro_f1_mean": 0.6622323599617416,
+      "macro_f1_std": 0.06312797431922781,
+      "accuracy_mean": 0.7214746543778803,
+      "roc_auc_mean": 0.6956113769271662,
+      "latency_us_per_sample": 13.23,
+      "size_bytes": 5383,
+      "folds": 25,
+      "kind": "learned"
+    },
+    "GBDT": {
+      "macro_f1_mean": 0.7416991909655755,
+      "macro_f1_std": 0.05360113141127288,
+      "accuracy_mean": 0.8039016897081414,
+      "roc_auc_mean": 0.8548431685273792,
+      "latency_us_per_sample": 13.41,
+      "size_bytes": 271470,
+      "folds": 25,
+      "kind": "learned"
+    },
+    "MLP": {
+      "macro_f1_mean": 0.7840871633947374,
+      "macro_f1_std": 0.039579323286044014,
+      "accuracy_mean": 0.8198463901689708,
+      "roc_auc_mean": 0.865441254651781,
+      "latency_us_per_sample": 7.92,
+      "size_bytes": 320422,
+      "folds": 25,
+      "kind": "learned"
+    }
+  },
+  "leave_one_source_out": {
+    "LogisticRegression": {
+      "stage1_tos": {
+        "n": 134,
+        "macro_f1": 0.23454301075268819
+      },
+      "stage2_controlled_seed101": {
+        "n": 60,
+        "macro_f1": 0.45454545454545453
+      },
+      "stage2_controlled_seed202": {
+        "n": 60,
+        "macro_f1": 0.4392523364485981
+      },
+      "stage2_controlled_seed42": {
+        "n": 60,
+        "macro_f1": 0.4339622641509434
+      }
+    },
+    "GBDT": {
+      "stage1_tos": {
+        "n": 134,
+        "macro_f1": 0.3797582037996546
+      },
+      "stage2_controlled_seed101": {
+        "n": 60,
+        "macro_f1": 0.6117900790797988
+      },
+      "stage2_controlled_seed202": {
+        "n": 60,
+        "macro_f1": 0.5935383011985409
+      },
+      "stage2_controlled_seed42": {
+        "n": 60,
+        "macro_f1": 0.542483660130719
+      }
+    }
+  },
+  "scale_target_5000_15000": {
+    "target_5000_15000_reached": false,
+    "note": "5000-15000 labels were NOT reached in this session; see CU_USAGE/distillation report for measured per-label cost and extrapolation."
+  }
+}

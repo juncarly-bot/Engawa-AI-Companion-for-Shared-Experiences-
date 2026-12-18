@@ -1,0 +1,2013 @@
+{
+  "n_records": 297,
+  "n_queries": 272,
+  "exact_text_duplicates": {
+    "ユウキとの約束は次のレースで果たす": [
+      "skyline/yuki_cross",
+      "mist/yuki_cross",
+      "kitchen/yuki_cross",
+      "cafe/yuki_cross",
+      "math/yuki_cross"
+    ]
+  },
+  "normalized_duplicates": {},
+  "near_duplicate_pairs_jaccard>=0.8": [
+    {
+      "a": "skyline/yuki_cross",
+      "b": "mist/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "skyline/yuki_cross",
+      "b": "kitchen/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "skyline/yuki_cross",
+      "b": "cafe/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "skyline/yuki_cross",
+      "b": "math/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "mist/yuki_cross",
+      "b": "kitchen/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "mist/yuki_cross",
+      "b": "cafe/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "mist/yuki_cross",
+      "b": "math/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "kitchen/yuki_cross",
+      "b": "cafe/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "kitchen/yuki_cross",
+      "b": "math/yuki_cross",
+      "jaccard": 1.0
+    },
+    {
+      "a": "cafe/yuki_cross",
+      "b": "math/yuki_cross",
+      "jaccard": 1.0
+    }
+  ],
+  "exact_duplicate_questions": {
+    "今の目標は": [
+      "skyline/q_goal_now",
+      "mist/q_goal3",
+      "kitchen/q_goal3",
+      "cafe/q_goal2",
+      "math/q_goal3"
+    ],
+    "ハヤトが赤いコアを拾ったとハヤトがユウキを追い抜き1位になったでは先に起きたのはどちら": [
+      "skyline/ord_00_orig",
+      "skyline/ord_00_punct"
+    ],
+    "ユウキが赤いコアを奪おうとしたがハヤトがかわしたとユウキを追い抜くためブーストタンクを使ったでは先に起きたのはどちら": [
+      "skyline/ord_01_orig",
+      "skyline/ord_01_punct"
+    ],
+    "空が暗くなり雷が鳴ったとハヤトが1位でゴールしたでは先に起きたのはどちら": [
+      "skyline/ord_02_orig",
+      "skyline/ord_02_punct"
+    ],
+    "落雷でユウキのマシンが一時停止したと前方の爆発を避けるためハヤトは減速したでは先に起きたのはどちら": [
+      "skyline/ord_03_orig",
+      "skyline/ord_03_punct"
+    ],
+    "カウントダウンが終わりレースが始まったと実況ハヤト異名は疾風では先に起きたのはどちら": [
+      "skyline/ord_04_orig",
+      "skyline/ord_04_punct"
+    ],
+    "ソラが銀の鍵を手に入れたと夕暮れに塔の扉が開いたでは先に起きたのはどちら": [
+      "mist/ord_00_orig",
+      "mist/ord_00_punct"
+    ],
+    "ソラが太陽の像を手に入れたと謎の旅人の正体は老師カイだったでは先に起きたのはどちら": [
+      "mist/ord_01_orig",
+      "mist/ord_01_punct"
+    ],
+    "ソラが霧の遺跡の入口に立ったと謎の旅人が現れ地下室ではなく塔へ行けと言ったでは先に起きたのはどちら": [
+      "mist/ord_02_orig",
+      "mist/ord_02_punct"
+    ],
+    "塔の扉の先でカイが待っていたと古い手紙に塔の扉は夕暮れに開くと書かれていたでは先に起きたのはどちら": [
+      "mist/ord_03_orig",
+      "mist/ord_03_punct"
+    ],
+    "注文オムライス2人前を受け付けたと料理を提供し評価は90点だったでは先に起きたのはどちら": [
+      "kitchen/ord_00_orig",
+      "kitchen/ord_00_punct"
+    ],
+    "赤いソースを小皿に取り分けたと卵を割ったが殻が少し入ったでは先に起きたのはどちら": [
+      "kitchen/ord_01_orig",
+      "kitchen/ord_01_punct"
+    ],
+    "フライパンを加熱し始めたとオムライスを盛り付けたでは先に起きたのはどちら": [
+      "kitchen/ord_02_orig",
+      "kitchen/ord_02_punct"
+    ],
+    "リコまた来るねと笑ったとリコ辛いのが苦手なので赤いソースは別添えででは先に起きたのはどちら": [
+      "kitchen/ord_03_orig",
+      "kitchen/ord_03_punct"
+    ],
+    "ミナ昨日赤い傘を忘れちゃってとユウキがロッカーから赤い傘を出してミナに渡したでは先に起きたのはどちら": [
+      "cafe/ord_00_orig",
+      "cafe/ord_00_punct"
+    ],
+    "ユウキ赤い傘なら昨日預かって僕のロッカーにありますとユウキ昨日からバイトを始めましたユウキですでは先に起きたのはどちら": [
+      "cafe/ord_01_orig",
+      "cafe/ord_01_punct"
+    ],
+    "アキラ店長のマスターが預かってるよとミナ来週また三人で来ようねでは先に起きたのはどちら": [
+      "cafe/ord_02_orig",
+      "cafe/ord_02_punct"
+    ],
+    "窓の外に雨が降り始めたとアキラ今夜は雨が降るよでは先に起きたのはどちら": [
+      "cafe/ord_03_orig",
+      "cafe/ord_03_punct"
+    ],
+    "今日の目標は平方完成を理解すると解の公式はx=b±√b^24ac/2aでは先に起きたのはどちら": [
+      "math/ord_00_orig",
+      "math/ord_00_punct"
+    ],
+    "判別式d=b^24acが解の個数を決めると平方完成の手順x^2+6x+5=0→x+3^2=4では先に起きたのはどちら": [
+      "math/ord_01_orig",
+      "math/ord_01_punct"
+    ],
+    "一次関数y=ax+bの傾きaは変化の割合とまとめ解の公式と判別式を確認では先に起きたのはどちら": [
+      "math/ord_02_orig",
+      "math/ord_02_punct"
+    ],
+    "正の解はx=6負の解x=9は不適と例題y=2x+3でx=1のときy=5では先に起きたのはどちら": [
+      "math/ord_03_orig",
+      "math/ord_03_punct"
+    ]
+  },
+  "n_frames": 100,
+  "image_pairs_dhash<=6": [
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media/cafe/frame_045000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media/cafe/frame_105000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media/cafe/frame_140000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media/cafe/frame_160000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media/cafe/frame_185000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_013600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_010000.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media/cafe/frame_105000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media/cafe/frame_140000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media/cafe/frame_160000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media/cafe/frame_185000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_013600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_045000.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media/cafe/frame_140000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media/cafe/frame_160000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media/cafe/frame_185000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_013600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_105000.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media/cafe/frame_160000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media/cafe/frame_185000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_013600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_140000.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media/cafe/frame_185000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_013600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_160000.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/cafe/frame_185000.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/kitchen/frame_005000.jpg",
+      "b": "media/kitchen/frame_070000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/kitchen/frame_005000.jpg",
+      "b": "media/kitchen/frame_090000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_005000.jpg",
+      "b": "media_extra/kitchen/frame_012400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_005000.jpg",
+      "b": "media_extra/kitchen/frame_126400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_005000.jpg",
+      "b": "media_extra/kitchen/frame_240400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_030000.jpg",
+      "b": "media_extra/kitchen/frame_031400.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/kitchen/frame_030000.jpg",
+      "b": "media_extra/kitchen/frame_145400.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/kitchen/frame_030000.jpg",
+      "b": "media_extra/kitchen/frame_259400.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/kitchen/frame_050000.jpg",
+      "b": "media_extra/kitchen/frame_050400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_050000.jpg",
+      "b": "media_extra/kitchen/frame_164400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/kitchen/frame_070000.jpg",
+      "b": "media_extra/kitchen/frame_069400.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/kitchen/frame_070000.jpg",
+      "b": "media_extra/kitchen/frame_183400.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/kitchen/frame_090000.jpg",
+      "b": "media_extra/kitchen/frame_088400.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/kitchen/frame_090000.jpg",
+      "b": "media_extra/kitchen/frame_202400.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/kitchen/frame_110000.jpg",
+      "b": "media_extra/kitchen/frame_107400.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/kitchen/frame_110000.jpg",
+      "b": "media_extra/kitchen/frame_221400.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/math/frame_030000.jpg",
+      "b": "media_extra/math/frame_014800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_030000.jpg",
+      "b": "media_extra/math/frame_128800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_030000.jpg",
+      "b": "media_extra/math/frame_242800.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/math/frame_140000.jpg",
+      "b": "media_extra/math/frame_033800.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/math/frame_140000.jpg",
+      "b": "media_extra/math/frame_147800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_140000.jpg",
+      "b": "media_extra/math/frame_261800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_160000.jpg",
+      "b": "media_extra/math/frame_052800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_160000.jpg",
+      "b": "media_extra/math/frame_166800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_180000.jpg",
+      "b": "media_extra/math/frame_071800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_180000.jpg",
+      "b": "media_extra/math/frame_185800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_205000.jpg",
+      "b": "media_extra/math/frame_090800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_205000.jpg",
+      "b": "media_extra/math/frame_204800.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/math/frame_245000.jpg",
+      "b": "media_extra/math/frame_109800.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/math/frame_245000.jpg",
+      "b": "media_extra/math/frame_223800.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media/mist/frame_110000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media/mist/frame_130000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media/mist/frame_150000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_011200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_068200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_087200.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_025000.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media/mist/frame_085000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media_extra/mist/frame_030200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media_extra/mist/frame_049200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media_extra/mist/frame_144200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media_extra/mist/frame_163200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_045000.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_085000.jpg",
+      "b": "media_extra/mist/frame_030200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_085000.jpg",
+      "b": "media_extra/mist/frame_049200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_085000.jpg",
+      "b": "media_extra/mist/frame_144200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_085000.jpg",
+      "b": "media_extra/mist/frame_163200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_085000.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media/mist/frame_150000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_011200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_068200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_106200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/mist/frame_110000.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_130000.jpg",
+      "b": "media_extra/mist/frame_011200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_130000.jpg",
+      "b": "media_extra/mist/frame_087200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_130000.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_130000.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/mist/frame_130000.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_011200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_068200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_106200.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/mist/frame_150000.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media/skyline/frame_150000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media_extra/skyline/frame_010000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media_extra/skyline/frame_086000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media_extra/skyline/frame_124000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media_extra/skyline/frame_200000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_020000.jpg",
+      "b": "media_extra/skyline/frame_238000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media/skyline/frame_070000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media/skyline/frame_165000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media_extra/skyline/frame_029000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media_extra/skyline/frame_105000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media_extra/skyline/frame_143000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media/skyline/frame_040000.jpg",
+      "b": "media_extra/skyline/frame_257000.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media/skyline/frame_070000.jpg",
+      "b": "media/skyline/frame_150000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/skyline/frame_070000.jpg",
+      "b": "media_extra/skyline/frame_048000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media/skyline/frame_070000.jpg",
+      "b": "media_extra/skyline/frame_162000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_085000.jpg",
+      "b": "media/skyline/frame_165000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_085000.jpg",
+      "b": "media_extra/skyline/frame_067000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/skyline/frame_085000.jpg",
+      "b": "media_extra/skyline/frame_105000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_085000.jpg",
+      "b": "media_extra/skyline/frame_181000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/skyline/frame_085000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_150000.jpg",
+      "b": "media_extra/skyline/frame_086000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/skyline/frame_150000.jpg",
+      "b": "media_extra/skyline/frame_200000.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media/skyline/frame_165000.jpg",
+      "b": "media_extra/skyline/frame_067000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_165000.jpg",
+      "b": "media_extra/skyline/frame_105000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media/skyline/frame_165000.jpg",
+      "b": "media_extra/skyline/frame_181000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media/skyline/frame_165000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_032600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_013600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_051600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_032600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_070600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_051600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_089600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_070600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_108600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_089600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_127600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_108600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_146600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_127600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_165600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_146600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_165600.jpg",
+      "b": "media_extra/cafe/frame_184600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_165600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_165600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_165600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_165600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/cafe/frame_184600.jpg",
+      "b": "media_extra/cafe/frame_203600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_184600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_184600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 2
+    },
+    {
+      "a": "media_extra/cafe/frame_184600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/cafe/frame_203600.jpg",
+      "b": "media_extra/cafe/frame_222600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_203600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_203600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_222600.jpg",
+      "b": "media_extra/cafe/frame_241600.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/cafe/frame_222600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/cafe/frame_241600.jpg",
+      "b": "media_extra/cafe/frame_260600.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/kitchen/frame_012400.jpg",
+      "b": "media_extra/kitchen/frame_088400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/kitchen/frame_012400.jpg",
+      "b": "media_extra/kitchen/frame_126400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_012400.jpg",
+      "b": "media_extra/kitchen/frame_202400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/kitchen/frame_012400.jpg",
+      "b": "media_extra/kitchen/frame_240400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_031400.jpg",
+      "b": "media_extra/kitchen/frame_145400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_031400.jpg",
+      "b": "media_extra/kitchen/frame_259400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_050400.jpg",
+      "b": "media_extra/kitchen/frame_164400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_069400.jpg",
+      "b": "media_extra/kitchen/frame_183400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_088400.jpg",
+      "b": "media_extra/kitchen/frame_126400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/kitchen/frame_088400.jpg",
+      "b": "media_extra/kitchen/frame_202400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_088400.jpg",
+      "b": "media_extra/kitchen/frame_240400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/kitchen/frame_107400.jpg",
+      "b": "media_extra/kitchen/frame_221400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_126400.jpg",
+      "b": "media_extra/kitchen/frame_202400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/kitchen/frame_126400.jpg",
+      "b": "media_extra/kitchen/frame_240400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_145400.jpg",
+      "b": "media_extra/kitchen/frame_259400.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/kitchen/frame_202400.jpg",
+      "b": "media_extra/kitchen/frame_240400.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/math/frame_014800.jpg",
+      "b": "media_extra/math/frame_128800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/math/frame_014800.jpg",
+      "b": "media_extra/math/frame_242800.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/math/frame_033800.jpg",
+      "b": "media_extra/math/frame_147800.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/math/frame_033800.jpg",
+      "b": "media_extra/math/frame_261800.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/math/frame_052800.jpg",
+      "b": "media_extra/math/frame_166800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/math/frame_071800.jpg",
+      "b": "media_extra/math/frame_185800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/math/frame_090800.jpg",
+      "b": "media_extra/math/frame_204800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/math/frame_109800.jpg",
+      "b": "media_extra/math/frame_223800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/math/frame_128800.jpg",
+      "b": "media_extra/math/frame_242800.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/math/frame_147800.jpg",
+      "b": "media_extra/math/frame_261800.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_068200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_087200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_106200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_011200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_030200.jpg",
+      "b": "media_extra/mist/frame_049200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_030200.jpg",
+      "b": "media_extra/mist/frame_144200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_030200.jpg",
+      "b": "media_extra/mist/frame_163200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_030200.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_049200.jpg",
+      "b": "media_extra/mist/frame_144200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_049200.jpg",
+      "b": "media_extra/mist/frame_163200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_049200.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_087200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_106200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_068200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_087200.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_087200.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_087200.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_087200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_087200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_106200.jpg",
+      "b": "media_extra/mist/frame_125200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_106200.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/mist/frame_106200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/mist/frame_106200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_125200.jpg",
+      "b": "media_extra/mist/frame_182200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_125200.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_125200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_125200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_144200.jpg",
+      "b": "media_extra/mist/frame_163200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_144200.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_163200.jpg",
+      "b": "media_extra/mist/frame_258200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_182200.jpg",
+      "b": "media_extra/mist/frame_201200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_182200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/mist/frame_182200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/mist/frame_201200.jpg",
+      "b": "media_extra/mist/frame_220200.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/mist/frame_201200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 3
+    },
+    {
+      "a": "media_extra/mist/frame_220200.jpg",
+      "b": "media_extra/mist/frame_239200.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_010000.jpg",
+      "b": "media_extra/skyline/frame_086000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_010000.jpg",
+      "b": "media_extra/skyline/frame_124000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_010000.jpg",
+      "b": "media_extra/skyline/frame_200000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_010000.jpg",
+      "b": "media_extra/skyline/frame_238000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_029000.jpg",
+      "b": "media_extra/skyline/frame_048000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/skyline/frame_029000.jpg",
+      "b": "media_extra/skyline/frame_143000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_029000.jpg",
+      "b": "media_extra/skyline/frame_257000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_048000.jpg",
+      "b": "media_extra/skyline/frame_143000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/skyline/frame_048000.jpg",
+      "b": "media_extra/skyline/frame_162000.jpg",
+      "phash_hamming": 1
+    },
+    {
+      "a": "media_extra/skyline/frame_048000.jpg",
+      "b": "media_extra/skyline/frame_257000.jpg",
+      "phash_hamming": 6
+    },
+    {
+      "a": "media_extra/skyline/frame_067000.jpg",
+      "b": "media_extra/skyline/frame_105000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/skyline/frame_067000.jpg",
+      "b": "media_extra/skyline/frame_181000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_067000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/skyline/frame_086000.jpg",
+      "b": "media_extra/skyline/frame_124000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_086000.jpg",
+      "b": "media_extra/skyline/frame_200000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_086000.jpg",
+      "b": "media_extra/skyline/frame_238000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_105000.jpg",
+      "b": "media_extra/skyline/frame_181000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/skyline/frame_105000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_124000.jpg",
+      "b": "media_extra/skyline/frame_200000.jpg",
+      "phash_hamming": 5
+    },
+    {
+      "a": "media_extra/skyline/frame_124000.jpg",
+      "b": "media_extra/skyline/frame_238000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_143000.jpg",
+      "b": "media_extra/skyline/frame_257000.jpg",
+      "phash_hamming": 0
+    },
+    {
+      "a": "media_extra/skyline/frame_181000.jpg",
+      "b": "media_extra/skyline/frame_219000.jpg",
+      "phash_hamming": 4
+    },
+    {
+      "a": "media_extra/skyline/frame_200000.jpg",
+      "b": "media_extra/skyline/frame_238000.jpg",
+      "phash_hamming": 5
+    }
+  ],
+  "notes": "Authored suite is self-generated; similar template strings across works are candidates for review, not training duplication. Image pairs require manual review (near-identical neutral frames can legitimately occur)."
+}

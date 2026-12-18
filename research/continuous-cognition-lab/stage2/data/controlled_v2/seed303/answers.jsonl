@@ -1,0 +1,604 @@
+{"id": "q0000", "qtype": "single_hop", "intent": "", "correct": ["w2/e11_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0001", "qtype": "single_hop", "intent": "", "correct": ["w4/e2_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0002", "qtype": "single_hop", "intent": "", "correct": ["w4/e6_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0003", "qtype": "single_hop", "intent": "", "correct": ["w1/e8_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0004", "qtype": "single_hop", "intent": "", "correct": ["w2/e10_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0005", "qtype": "single_hop", "intent": "", "correct": ["w4/e12_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0006", "qtype": "single_hop", "intent": "", "correct": ["w4/e12_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0007", "qtype": "single_hop", "intent": "", "correct": ["w1/e3_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0008", "qtype": "single_hop", "intent": "", "correct": ["w0/e11_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0009", "qtype": "single_hop", "intent": "", "correct": ["w2/e5_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0010", "qtype": "single_hop", "intent": "", "correct": ["w3/e1_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0011", "qtype": "single_hop", "intent": "", "correct": ["w5/e4_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0012", "qtype": "single_hop", "intent": "", "correct": ["w1/e9_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0013", "qtype": "single_hop", "intent": "", "correct": ["w1/e10_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0014", "qtype": "single_hop", "intent": "", "correct": ["w0/e3_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0015", "qtype": "single_hop", "intent": "", "correct": ["w5/e9_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0016", "qtype": "single_hop", "intent": "", "correct": ["w4/e9_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0017", "qtype": "single_hop", "intent": "", "correct": ["w0/e10_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0018", "qtype": "single_hop", "intent": "", "correct": ["w0/e11_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0019", "qtype": "single_hop", "intent": "", "correct": ["w2/e9_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0020", "qtype": "single_hop", "intent": "", "correct": ["w1/e11_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0021", "qtype": "single_hop", "intent": "", "correct": ["w4/e10_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0022", "qtype": "single_hop", "intent": "", "correct": ["w3/e9_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0023", "qtype": "single_hop", "intent": "", "correct": ["w3/e2_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0024", "qtype": "single_hop", "intent": "", "correct": ["w1/e9_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0025", "qtype": "single_hop", "intent": "", "correct": ["w0/e12_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0026", "qtype": "single_hop", "intent": "", "correct": ["w1/e8_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0027", "qtype": "single_hop", "intent": "", "correct": ["w3/e11_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0028", "qtype": "single_hop", "intent": "", "correct": ["w3/e12_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0029", "qtype": "single_hop", "intent": "", "correct": ["w1/e7_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0030", "qtype": "single_hop", "intent": "", "correct": ["w5/e2_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0031", "qtype": "single_hop", "intent": "", "correct": ["w0/e3_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0032", "qtype": "single_hop", "intent": "", "correct": ["w4/e9_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0033", "qtype": "single_hop", "intent": "", "correct": ["w1/e6_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0034", "qtype": "single_hop", "intent": "", "correct": ["w3/e10_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0035", "qtype": "single_hop", "intent": "", "correct": ["w0/e12_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0036", "qtype": "single_hop", "intent": "", "correct": ["w4/e4_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0037", "qtype": "single_hop", "intent": "", "correct": ["w4/e4_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0038", "qtype": "single_hop", "intent": "", "correct": ["w3/e4_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0039", "qtype": "single_hop", "intent": "", "correct": ["w1/e7_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0040", "qtype": "single_hop", "intent": "", "correct": ["w3/e10_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0041", "qtype": "single_hop", "intent": "", "correct": ["w3/e12_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0042", "qtype": "single_hop", "intent": "", "correct": ["w1/e3_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0043", "qtype": "single_hop", "intent": "", "correct": ["w1/e12_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0044", "qtype": "single_hop", "intent": "", "correct": ["w5/e4_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0045", "qtype": "single_hop", "intent": "", "correct": ["w0/e2_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0046", "qtype": "single_hop", "intent": "", "correct": ["w4/e8_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0047", "qtype": "single_hop", "intent": "", "correct": ["w2/e1_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0048", "qtype": "single_hop", "intent": "", "correct": ["w0/e4_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0049", "qtype": "single_hop", "intent": "", "correct": ["w0/e5_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0050", "qtype": "single_hop", "intent": "", "correct": ["w1/e10_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0051", "qtype": "single_hop", "intent": "", "correct": ["w3/e3_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0052", "qtype": "single_hop", "intent": "", "correct": ["w4/e7_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0053", "qtype": "single_hop", "intent": "", "correct": ["w1/e3_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0054", "qtype": "single_hop", "intent": "", "correct": ["w1/e1_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0055", "qtype": "single_hop", "intent": "", "correct": ["w5/e4_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0056", "qtype": "single_hop", "intent": "", "correct": ["w5/e9_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0057", "qtype": "single_hop", "intent": "", "correct": ["w3/e5_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0058", "qtype": "single_hop", "intent": "", "correct": ["w3/e8_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0059", "qtype": "single_hop", "intent": "", "correct": ["w5/e8_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0060", "qtype": "single_hop", "intent": "", "correct": ["w3/e8_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0061", "qtype": "single_hop", "intent": "", "correct": ["w0/e3_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0062", "qtype": "single_hop", "intent": "", "correct": ["w1/e12_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0063", "qtype": "single_hop", "intent": "", "correct": ["w2/e1_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0064", "qtype": "single_hop", "intent": "", "correct": ["w4/e5_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0065", "qtype": "single_hop", "intent": "", "correct": ["w5/e9_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0066", "qtype": "single_hop", "intent": "", "correct": ["w0/e12_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0067", "qtype": "single_hop", "intent": "", "correct": ["w3/e1_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0068", "qtype": "single_hop", "intent": "", "correct": ["w4/e4_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0069", "qtype": "single_hop", "intent": "", "correct": ["w3/e8_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0070", "qtype": "single_hop", "intent": "", "correct": ["w5/e3_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0071", "qtype": "single_hop", "intent": "", "correct": ["w3/e4_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0072", "qtype": "single_hop", "intent": "", "correct": ["w5/e8_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0073", "qtype": "single_hop", "intent": "", "correct": ["w4/e6_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0074", "qtype": "single_hop", "intent": "", "correct": ["w5/e7_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0075", "qtype": "single_hop", "intent": "", "correct": ["w3/e9_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0076", "qtype": "single_hop", "intent": "", "correct": ["w4/e9_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0077", "qtype": "single_hop", "intent": "", "correct": ["w0/e1_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0078", "qtype": "single_hop", "intent": "", "correct": ["w4/e10_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0079", "qtype": "single_hop", "intent": "", "correct": ["w5/e3_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0080", "qtype": "single_hop", "intent": "", "correct": ["w3/e3_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0081", "qtype": "single_hop", "intent": "", "correct": ["w0/e4_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0082", "qtype": "single_hop", "intent": "", "correct": ["w0/e8_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0083", "qtype": "single_hop", "intent": "", "correct": ["w0/e1_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0084", "qtype": "single_hop", "intent": "", "correct": ["w2/e1_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0085", "qtype": "single_hop", "intent": "", "correct": ["w2/e10_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0086", "qtype": "single_hop", "intent": "", "correct": ["w0/e9_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0087", "qtype": "single_hop", "intent": "", "correct": ["w4/e5_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0088", "qtype": "single_hop", "intent": "", "correct": ["w1/e11_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0089", "qtype": "single_hop", "intent": "", "correct": ["w0/e6_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0090", "qtype": "single_hop", "intent": "", "correct": ["w0/e4_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0091", "qtype": "single_hop", "intent": "", "correct": ["w2/e3_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0092", "qtype": "single_hop", "intent": "", "correct": ["w5/e4_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0093", "qtype": "single_hop", "intent": "", "correct": ["w4/e6_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0094", "qtype": "single_hop", "intent": "", "correct": ["w1/e11_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0095", "qtype": "single_hop", "intent": "", "correct": ["w1/e11_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0096", "qtype": "single_hop", "intent": "", "correct": ["w2/e8_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0097", "qtype": "single_hop", "intent": "", "correct": ["w4/e1_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0098", "qtype": "single_hop", "intent": "", "correct": ["w3/e6_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0099", "qtype": "single_hop", "intent": "", "correct": ["w4/e3_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0100", "qtype": "single_hop", "intent": "", "correct": ["w2/e4_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0101", "qtype": "single_hop", "intent": "", "correct": ["w5/e7_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0102", "qtype": "single_hop", "intent": "", "correct": ["w5/e10_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0103", "qtype": "single_hop", "intent": "", "correct": ["w4/e8_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0104", "qtype": "single_hop", "intent": "", "correct": ["w4/e1_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0105", "qtype": "single_hop", "intent": "", "correct": ["w5/e8_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0106", "qtype": "single_hop", "intent": "", "correct": ["w5/e8_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0107", "qtype": "single_hop", "intent": "", "correct": ["w5/e1_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0108", "qtype": "single_hop", "intent": "", "correct": ["w0/e10_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0109", "qtype": "single_hop", "intent": "", "correct": ["w3/e10_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0110", "qtype": "single_hop", "intent": "", "correct": ["w5/e10_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0111", "qtype": "single_hop", "intent": "", "correct": ["w4/e12_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0112", "qtype": "single_hop", "intent": "", "correct": ["w1/e2_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0113", "qtype": "single_hop", "intent": "", "correct": ["w5/e3_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0114", "qtype": "single_hop", "intent": "", "correct": ["w3/e7_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0115", "qtype": "single_hop", "intent": "", "correct": ["w4/e11_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0116", "qtype": "single_hop", "intent": "", "correct": ["w3/e7_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0117", "qtype": "single_hop", "intent": "", "correct": ["w1/e2_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0118", "qtype": "single_hop", "intent": "", "correct": ["w2/e12_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0119", "qtype": "single_hop", "intent": "", "correct": ["w0/e2_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0120", "qtype": "single_hop", "intent": "", "correct": ["w0/e3_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0121", "qtype": "single_hop", "intent": "", "correct": ["w4/e9_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0122", "qtype": "single_hop", "intent": "", "correct": ["w2/e3_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0123", "qtype": "single_hop", "intent": "", "correct": ["w1/e5_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0124", "qtype": "single_hop", "intent": "", "correct": ["w1/e5_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0125", "qtype": "single_hop", "intent": "", "correct": ["w1/e6_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0126", "qtype": "single_hop", "intent": "", "correct": ["w3/e10_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0127", "qtype": "single_hop", "intent": "", "correct": ["w5/e1_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0128", "qtype": "single_hop", "intent": "", "correct": ["w3/e3_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0129", "qtype": "single_hop", "intent": "", "correct": ["w5/e2_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0130", "qtype": "single_hop", "intent": "", "correct": ["w0/e6_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0131", "qtype": "single_hop", "intent": "", "correct": ["w5/e1_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0132", "qtype": "single_hop", "intent": "", "correct": ["w2/e2_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0133", "qtype": "single_hop", "intent": "", "correct": ["w0/e9_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0134", "qtype": "single_hop", "intent": "", "correct": ["w0/e10_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0135", "qtype": "single_hop", "intent": "", "correct": ["w1/e11_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0136", "qtype": "single_hop", "intent": "", "correct": ["w4/e7_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0137", "qtype": "single_hop", "intent": "", "correct": ["w1/e4_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0138", "qtype": "single_hop", "intent": "", "correct": ["w4/e7_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0139", "qtype": "single_hop", "intent": "", "correct": ["w4/e6_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0140", "qtype": "single_hop", "intent": "", "correct": ["w1/e1_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0141", "qtype": "single_hop", "intent": "", "correct": ["w4/e12_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0142", "qtype": "single_hop", "intent": "", "correct": ["w4/e11_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0143", "qtype": "single_hop", "intent": "", "correct": ["w3/e4_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0144", "qtype": "single_hop", "intent": "", "correct": ["w3/e10_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0145", "qtype": "single_hop", "intent": "", "correct": ["w2/e12_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0146", "qtype": "single_hop", "intent": "", "correct": ["w3/e9_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0147", "qtype": "single_hop", "intent": "", "correct": ["w2/e12_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0148", "qtype": "single_hop", "intent": "", "correct": ["w5/e7_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0149", "qtype": "single_hop", "intent": "", "correct": ["w4/e9_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0150", "qtype": "single_hop", "intent": "", "correct": ["w4/e8_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0151", "qtype": "single_hop", "intent": "", "correct": ["w5/e9_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0152", "qtype": "single_hop", "intent": "", "correct": ["w2/e6_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0153", "qtype": "single_hop", "intent": "", "correct": ["w2/e11_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0154", "qtype": "single_hop", "intent": "", "correct": ["w2/e3_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0155", "qtype": "single_hop", "intent": "", "correct": ["w5/e12_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0156", "qtype": "single_hop", "intent": "", "correct": ["w3/e1_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0157", "qtype": "single_hop", "intent": "", "correct": ["w2/e2_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0158", "qtype": "single_hop", "intent": "", "correct": ["w0/e9_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0159", "qtype": "single_hop", "intent": "", "correct": ["w5/e7_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0160", "qtype": "alias", "intent": "", "correct": ["w2/e4_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0161", "qtype": "alias", "intent": "", "correct": ["w5/e11_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0162", "qtype": "alias", "intent": "", "correct": ["w5/e9_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0163", "qtype": "alias", "intent": "", "correct": ["w2/e12_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0164", "qtype": "alias", "intent": "", "correct": ["w5/e1_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0165", "qtype": "alias", "intent": "", "correct": ["w3/e4_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0166", "qtype": "alias", "intent": "", "correct": ["w4/e3_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0167", "qtype": "alias", "intent": "", "correct": ["w5/e7_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0168", "qtype": "alias", "intent": "", "correct": ["w3/e12_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0169", "qtype": "alias", "intent": "", "correct": ["w3/e10_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0170", "qtype": "alias", "intent": "", "correct": ["w5/e2_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0171", "qtype": "alias", "intent": "", "correct": ["w5/e9_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0172", "qtype": "alias", "intent": "", "correct": ["w3/e10_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0173", "qtype": "alias", "intent": "", "correct": ["w2/e2_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0174", "qtype": "alias", "intent": "", "correct": ["w4/e10_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0175", "qtype": "alias", "intent": "", "correct": ["w4/e2_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0176", "qtype": "alias", "intent": "", "correct": ["w1/e5_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0177", "qtype": "alias", "intent": "", "correct": ["w2/e6_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0178", "qtype": "alias", "intent": "", "correct": ["w3/e4_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0179", "qtype": "alias", "intent": "", "correct": ["w0/e6_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0180", "qtype": "alias", "intent": "", "correct": ["w2/e10_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0181", "qtype": "alias", "intent": "", "correct": ["w2/e12_0"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0182", "qtype": "alias", "intent": "", "correct": ["w0/e2_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0183", "qtype": "alias", "intent": "", "correct": ["w0/e3_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0184", "qtype": "alias", "intent": "", "correct": ["w0/e10_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0185", "qtype": "alias", "intent": "", "correct": ["w0/e9_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0186", "qtype": "alias", "intent": "", "correct": ["w0/e12_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0187", "qtype": "alias", "intent": "", "correct": ["w2/e11_4"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0188", "qtype": "alias", "intent": "", "correct": ["w1/e7_5"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0189", "qtype": "alias", "intent": "", "correct": ["w3/e3_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0190", "qtype": "alias", "intent": "", "correct": ["w1/e7_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0191", "qtype": "alias", "intent": "", "correct": ["w1/e9_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0192", "qtype": "alias", "intent": "", "correct": ["w0/e1_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0193", "qtype": "alias", "intent": "", "correct": ["w0/e9_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0194", "qtype": "alias", "intent": "", "correct": ["w4/e6_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0195", "qtype": "alias", "intent": "", "correct": ["w5/e12_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0196", "qtype": "alias", "intent": "", "correct": ["w3/e3_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0197", "qtype": "alias", "intent": "", "correct": ["w4/e6_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0198", "qtype": "alias", "intent": "", "correct": ["w5/e2_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0199", "qtype": "alias", "intent": "", "correct": ["w3/e9_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0200", "qtype": "alias", "intent": "", "correct": ["w0/e11_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0201", "qtype": "alias", "intent": "", "correct": ["w2/e1_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0202", "qtype": "alias", "intent": "", "correct": ["w1/e11_2"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0203", "qtype": "alias", "intent": "", "correct": ["w0/e2_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0204", "qtype": "alias", "intent": "", "correct": ["w1/e9_7"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0205", "qtype": "alias", "intent": "", "correct": ["w3/e5_6"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0206", "qtype": "alias", "intent": "", "correct": ["w4/e9_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0207", "qtype": "alias", "intent": "", "correct": ["w0/e5_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0208", "qtype": "alias", "intent": "", "correct": ["w5/e11_3"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0209", "qtype": "alias", "intent": "", "correct": ["w0/e12_1"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0210", "qtype": "paraphrase", "intent": "", "correct": ["w2/e2_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "地図"}}
+{"id": "q0211", "qtype": "paraphrase", "intent": "", "correct": ["w0/e4_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0212", "qtype": "paraphrase", "intent": "", "correct": ["w3/e2_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "剣"}}
+{"id": "q0213", "qtype": "paraphrase", "intent": "", "correct": ["w5/e12_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0214", "qtype": "paraphrase", "intent": "", "correct": ["w5/e4_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0215", "qtype": "paraphrase", "intent": "", "correct": ["w2/e2_0"], "wrong": [], "answer_span": "", "meta": {"expected_span": "指輪"}}
+{"id": "q0216", "qtype": "paraphrase", "intent": "", "correct": ["w3/e10_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "剣"}}
+{"id": "q0217", "qtype": "paraphrase", "intent": "", "correct": ["w4/e11_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "船"}}
+{"id": "q0218", "qtype": "paraphrase", "intent": "", "correct": ["w4/e4_3"], "wrong": [], "answer_span": "", "meta": {"expected_span": "剣"}}
+{"id": "q0219", "qtype": "paraphrase", "intent": "", "correct": ["w0/e9_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "指輪"}}
+{"id": "q0220", "qtype": "paraphrase", "intent": "", "correct": ["w4/e6_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0221", "qtype": "paraphrase", "intent": "", "correct": ["w5/e11_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0222", "qtype": "paraphrase", "intent": "", "correct": ["w0/e10_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0223", "qtype": "paraphrase", "intent": "", "correct": ["w1/e10_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0224", "qtype": "paraphrase", "intent": "", "correct": ["w0/e11_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0225", "qtype": "paraphrase", "intent": "", "correct": ["w0/e2_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0226", "qtype": "paraphrase", "intent": "", "correct": ["w3/e12_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "本"}}
+{"id": "q0227", "qtype": "paraphrase", "intent": "", "correct": ["w1/e5_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "本"}}
+{"id": "q0228", "qtype": "paraphrase", "intent": "", "correct": ["w5/e2_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0229", "qtype": "paraphrase", "intent": "", "correct": ["w3/e7_3"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0230", "qtype": "paraphrase", "intent": "", "correct": ["w4/e5_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "船"}}
+{"id": "q0231", "qtype": "paraphrase", "intent": "", "correct": ["w0/e11_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0232", "qtype": "paraphrase", "intent": "", "correct": ["w2/e6_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "船"}}
+{"id": "q0233", "qtype": "paraphrase", "intent": "", "correct": ["w3/e6_0"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0234", "qtype": "paraphrase", "intent": "", "correct": ["w1/e5_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "指輪"}}
+{"id": "q0235", "qtype": "paraphrase", "intent": "", "correct": ["w0/e8_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "剣"}}
+{"id": "q0236", "qtype": "paraphrase", "intent": "", "correct": ["w2/e3_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0237", "qtype": "paraphrase", "intent": "", "correct": ["w5/e1_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "手紙"}}
+{"id": "q0238", "qtype": "paraphrase", "intent": "", "correct": ["w3/e3_0"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0239", "qtype": "paraphrase", "intent": "", "correct": ["w4/e9_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0240", "qtype": "paraphrase", "intent": "", "correct": ["w4/e3_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "指輪"}}
+{"id": "q0241", "qtype": "paraphrase", "intent": "", "correct": ["w3/e7_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0242", "qtype": "paraphrase", "intent": "", "correct": ["w5/e10_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0243", "qtype": "paraphrase", "intent": "", "correct": ["w3/e6_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0244", "qtype": "paraphrase", "intent": "", "correct": ["w1/e2_3"], "wrong": [], "answer_span": "", "meta": {"expected_span": "船"}}
+{"id": "q0245", "qtype": "paraphrase", "intent": "", "correct": ["w1/e2_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0246", "qtype": "paraphrase", "intent": "", "correct": ["w4/e6_3"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0247", "qtype": "paraphrase", "intent": "", "correct": ["w5/e1_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "手紙"}}
+{"id": "q0248", "qtype": "paraphrase", "intent": "", "correct": ["w0/e5_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0249", "qtype": "paraphrase", "intent": "", "correct": ["w4/e8_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0250", "qtype": "paraphrase", "intent": "", "correct": ["w5/e9_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "手紙"}}
+{"id": "q0251", "qtype": "paraphrase", "intent": "", "correct": ["w2/e8_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0252", "qtype": "paraphrase", "intent": "", "correct": ["w5/e8_6"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0253", "qtype": "paraphrase", "intent": "", "correct": ["w5/e9_0"], "wrong": [], "answer_span": "", "meta": {"expected_span": "箱"}}
+{"id": "q0254", "qtype": "paraphrase", "intent": "", "correct": ["w2/e10_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0255", "qtype": "paraphrase", "intent": "", "correct": ["w1/e5_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0256", "qtype": "paraphrase", "intent": "", "correct": ["w4/e10_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "手紙"}}
+{"id": "q0257", "qtype": "paraphrase", "intent": "", "correct": ["w3/e6_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0258", "qtype": "paraphrase", "intent": "", "correct": ["w1/e3_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "地図"}}
+{"id": "q0259", "qtype": "paraphrase", "intent": "", "correct": ["w4/e9_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "剣"}}
+{"id": "q0260", "qtype": "paraphrase", "intent": "", "correct": ["w2/e2_2"], "wrong": [], "answer_span": "", "meta": {"expected_span": "本"}}
+{"id": "q0261", "qtype": "paraphrase", "intent": "", "correct": ["w2/e6_7"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0262", "qtype": "paraphrase", "intent": "", "correct": ["w3/e1_4"], "wrong": [], "answer_span": "", "meta": {"expected_span": "仮面"}}
+{"id": "q0263", "qtype": "paraphrase", "intent": "", "correct": ["w0/e9_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0264", "qtype": "paraphrase", "intent": "", "correct": ["w5/e3_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "本"}}
+{"id": "q0265", "qtype": "paraphrase", "intent": "", "correct": ["w1/e5_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "鍵"}}
+{"id": "q0266", "qtype": "paraphrase", "intent": "", "correct": ["w1/e1_1"], "wrong": [], "answer_span": "", "meta": {"expected_span": "本"}}
+{"id": "q0267", "qtype": "paraphrase", "intent": "", "correct": ["w0/e11_3"], "wrong": [], "answer_span": "", "meta": {"expected_span": "地図"}}
+{"id": "q0268", "qtype": "paraphrase", "intent": "", "correct": ["w0/e8_0"], "wrong": [], "answer_span": "", "meta": {"expected_span": "笛"}}
+{"id": "q0269", "qtype": "paraphrase", "intent": "", "correct": ["w4/e4_5"], "wrong": [], "answer_span": "", "meta": {"expected_span": "船"}}
+{"id": "q0270", "qtype": "same_name", "intent": "", "correct": ["w3/e9_4"], "wrong": ["w0/e2_2", "w0/e3_2", "w0/e5_3", "w0/e6_1", "w0/e6_2", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e9_5", "w0/e11_3", "w0/e11_7", "w0/e12_2", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0271", "qtype": "same_name", "intent": "", "correct": ["w3/e8_6"], "wrong": ["w0/e1_1", "w0/e1_5", "w0/e1_7", "w0/e3_1", "w0/e9_1", "w0/e10_1", "w0/e11_0", "w0/e11_2", "w0/e12_0", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0272", "qtype": "same_name", "intent": "", "correct": ["w3/e4_7"], "wrong": ["w0/e2_3", "w0/e2_4", "w0/e4_7", "w0/e6_1", "w0/e7_0", "w0/e7_7", "w0/e9_2", "w0/e10_3", "w0/e10_7", "w0/e11_0", "w0/e11_7", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0273", "qtype": "same_name", "intent": "", "correct": ["w3/e10_7"], "wrong": ["w0/e1_2", "w0/e1_5", "w0/e2_6", "w0/e2_7", "w0/e3_1", "w0/e3_2", "w0/e4_4", "w0/e7_0", "w0/e7_2", "w0/e9_4", "w0/e9_7", "w0/e10_7", "w0/e12_1"], "answer_span": "", "meta": {}}
+{"id": "q0274", "qtype": "same_name", "intent": "", "correct": ["w3/e1_4"], "wrong": ["w0/e1_2", "w0/e1_5", "w0/e2_4", "w0/e2_7", "w0/e4_7", "w0/e7_0", "w0/e7_2", "w0/e9_7", "w0/e11_0", "w0/e11_7", "w0/e12_1"], "answer_span": "", "meta": {}}
+{"id": "q0275", "qtype": "same_name", "intent": "", "correct": ["w3/e3_4"], "wrong": ["w0/e2_2", "w0/e3_2", "w0/e5_3", "w0/e6_1", "w0/e6_2", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e9_5", "w0/e11_3", "w0/e11_7", "w0/e12_2", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0276", "qtype": "same_name", "intent": "", "correct": ["w3/e2_6"], "wrong": ["w0/e2_7", "w0/e3_4", "w0/e4_3", "w0/e5_5", "w0/e7_2", "w0/e8_1", "w0/e9_7", "w0/e11_2", "w0/e12_0", "w0/e12_2", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0277", "qtype": "same_name", "intent": "", "correct": ["w3/e3_6"], "wrong": ["w0/e1_5", "w0/e1_7", "w0/e2_2", "w0/e3_2", "w0/e5_3", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e11_7", "w0/e12_3", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0278", "qtype": "same_name", "intent": "", "correct": ["w3/e4_2"], "wrong": ["w0/e1_1", "w0/e2_6", "w0/e3_1", "w0/e3_2", "w0/e4_4", "w0/e9_4", "w0/e10_1", "w0/e10_7", "w0/e11_0", "w0/e11_2", "w0/e12_0", "w0/e12_1"], "answer_span": "", "meta": {}}
+{"id": "q0279", "qtype": "same_name", "intent": "", "correct": ["w3/e4_0"], "wrong": ["w0/e2_2", "w0/e2_6", "w0/e4_3", "w0/e4_4", "w0/e5_7", "w0/e6_1", "w0/e6_2", "w0/e9_4", "w0/e9_5", "w0/e11_1", "w0/e11_3", "w0/e12_2", "w0/e12_6"], "answer_span": "", "meta": {}}
+{"id": "q0280", "qtype": "same_name", "intent": "", "correct": ["w3/e11_7"], "wrong": ["w0/e2_3", "w0/e2_5", "w0/e3_6", "w0/e4_7", "w0/e5_0", "w0/e5_5", "w0/e8_7", "w0/e9_3", "w0/e10_3"], "answer_span": "", "meta": {}}
+{"id": "q0281", "qtype": "same_name", "intent": "", "correct": ["w3/e5_4"], "wrong": ["w0/e1_1", "w0/e2_2", "w0/e3_2", "w0/e5_3", "w0/e5_7", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e11_7", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0282", "qtype": "same_name", "intent": "", "correct": ["w3/e3_0"], "wrong": ["w0/e1_5", "w0/e1_7", "w0/e2_6", "w0/e4_3", "w0/e4_4", "w0/e5_7", "w0/e6_2", "w0/e9_1", "w0/e9_4", "w0/e11_1", "w0/e12_4", "w0/e12_6"], "answer_span": "", "meta": {}}
+{"id": "q0283", "qtype": "same_name", "intent": "", "correct": ["w3/e7_6"], "wrong": ["w0/e1_5", "w0/e1_7", "w0/e2_3", "w0/e2_4", "w0/e6_1", "w0/e7_7", "w0/e9_1", "w0/e9_2", "w0/e10_3", "w0/e10_7", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0284", "qtype": "same_name", "intent": "", "correct": ["w3/e12_7"], "wrong": ["w0/e2_6", "w0/e3_1", "w0/e3_2", "w0/e4_3", "w0/e4_4", "w0/e5_7", "w0/e6_2", "w0/e9_4", "w0/e10_7", "w0/e11_1", "w0/e12_1", "w0/e12_6"], "answer_span": "", "meta": {}}
+{"id": "q0285", "qtype": "same_name", "intent": "", "correct": ["w3/e9_2"], "wrong": ["w0/e2_6", "w0/e3_1", "w0/e3_2", "w0/e4_3", "w0/e4_4", "w0/e5_7", "w0/e6_2", "w0/e9_4", "w0/e10_7", "w0/e11_1", "w0/e12_1", "w0/e12_6"], "answer_span": "", "meta": {}}
+{"id": "q0286", "qtype": "same_name", "intent": "", "correct": ["w3/e4_3"], "wrong": ["w0/e2_2", "w0/e2_3", "w0/e2_4", "w0/e6_1", "w0/e6_2", "w0/e7_7", "w0/e9_2", "w0/e9_5", "w0/e10_3", "w0/e10_7", "w0/e11_3", "w0/e12_2", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0287", "qtype": "same_name", "intent": "", "correct": ["w3/e10_5"], "wrong": ["w0/e1_2", "w0/e1_5", "w0/e2_5", "w0/e2_7", "w0/e5_0", "w0/e5_3", "w0/e7_0", "w0/e7_2", "w0/e8_7", "w0/e9_7", "w0/e10_1", "w0/e12_1"], "answer_span": "", "meta": {}}
+{"id": "q0288", "qtype": "same_name", "intent": "", "correct": ["w3/e8_4"], "wrong": ["w0/e3_6", "w0/e5_5", "w0/e7_7", "w0/e11_4", "w0/e12_2"], "answer_span": "", "meta": {}}
+{"id": "q0289", "qtype": "same_name", "intent": "", "correct": ["w3/e7_5"], "wrong": ["w0/e2_2", "w0/e3_2", "w0/e3_6", "w0/e5_3", "w0/e7_7", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e11_4", "w0/e11_7", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0290", "qtype": "same_name", "intent": "", "correct": ["w3/e3_1"], "wrong": ["w0/e2_3", "w0/e2_6", "w0/e4_3", "w0/e4_4", "w0/e5_5", "w0/e5_7", "w0/e6_2", "w0/e9_3", "w0/e9_4", "w0/e10_3", "w0/e11_1", "w0/e12_6"], "answer_span": "", "meta": {}}
+{"id": "q0291", "qtype": "same_name", "intent": "", "correct": ["w3/e9_7"], "wrong": ["w0/e1_1", "w0/e1_5", "w0/e1_7", "w0/e3_1", "w0/e9_1", "w0/e10_1", "w0/e11_0", "w0/e11_2", "w0/e12_0", "w0/e12_4"], "answer_span": "", "meta": {}}
+{"id": "q0292", "qtype": "same_name", "intent": "", "correct": ["w3/e6_5"], "wrong": ["w0/e1_2", "w0/e1_5", "w0/e2_7", "w0/e3_6", "w0/e7_0", "w0/e7_2", "w0/e7_7", "w0/e9_7", "w0/e11_4", "w0/e12_1"], "answer_span": "", "meta": {}}
+{"id": "q0293", "qtype": "same_name", "intent": "", "correct": ["w3/e2_1"], "wrong": ["w0/e2_2", "w0/e2_7", "w0/e3_2", "w0/e3_4", "w0/e4_3", "w0/e5_3", "w0/e7_2", "w0/e8_1", "w0/e8_6", "w0/e9_1", "w0/e9_3", "w0/e9_7", "w0/e11_2", "w0/e11_7", "w0/e12_0", "w0/e12_3"], "answer_span": "", "meta": {}}
+{"id": "q0294", "qtype": "knowledge_update", "intent": "", "correct": ["w0/rel12"], "wrong": ["w0/rel1", "w0/rel2", "w0/rel4", "w0/rel7"], "answer_span": "", "meta": {}}
+{"id": "q0295", "qtype": "stale_location", "intent": "", "correct": ["w0/loc8"], "wrong": ["w0/loc1", "w0/loc6"], "answer_span": "", "meta": {}}
+{"id": "q0296", "qtype": "knowledge_update", "intent": "", "correct": ["w1/rel12"], "wrong": ["w1/rel1", "w1/rel3", "w1/rel4", "w1/rel5", "w1/rel8"], "answer_span": "", "meta": {}}
+{"id": "q0297", "qtype": "stale_location", "intent": "", "correct": ["w1/loc11"], "wrong": ["w1/loc1", "w1/loc6"], "answer_span": "", "meta": {}}
+{"id": "q0298", "qtype": "knowledge_update", "intent": "", "correct": ["w2/rel12"], "wrong": ["w2/rel1", "w2/rel3", "w2/rel7"], "answer_span": "", "meta": {}}
+{"id": "q0299", "qtype": "stale_location", "intent": "", "correct": ["w2/loc11"], "wrong": ["w2/loc1", "w2/loc6"], "answer_span": "", "meta": {}}
+{"id": "q0300", "qtype": "knowledge_update", "intent": "", "correct": ["w3/rel12"], "wrong": ["w3/rel1", "w3/rel2", "w3/rel5", "w3/rel7", "w3/rel9", "w3/rel10", "w3/rel11"], "answer_span": "", "meta": {}}
+{"id": "q0301", "qtype": "stale_location", "intent": "", "correct": ["w3/loc8"], "wrong": ["w3/loc1", "w3/loc6"], "answer_span": "", "meta": {}}
+{"id": "q0302", "qtype": "knowledge_update", "intent": "", "correct": ["w4/rel12"], "wrong": ["w4/rel1", "w4/rel7", "w4/rel9"], "answer_span": "", "meta": {}}
+{"id": "q0303", "qtype": "stale_location", "intent": "", "correct": ["w4/loc11"], "wrong": ["w4/loc1", "w4/loc6"], "answer_span": "", "meta": {}}
+{"id": "q0304", "qtype": "knowledge_update", "intent": "", "correct": ["w5/rel12"], "wrong": ["w5/rel1", "w5/rel4", "w5/rel7", "w5/rel8", "w5/rel10"], "answer_span": "", "meta": {}}
+{"id": "q0305", "qtype": "stale_location", "intent": "", "correct": ["w5/loc8"], "wrong": ["w5/loc1", "w5/loc4"], "answer_span": "", "meta": {}}
+{"id": "q0306", "qtype": "temporal", "intent": "", "correct": ["w0/rel1"], "wrong": ["w0/rel2", "w0/rel4", "w0/rel7", "w0/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0307", "qtype": "temporal", "intent": "", "correct": ["w0/rel2"], "wrong": ["w0/rel4", "w0/rel7", "w0/rel12", "w0/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0308", "qtype": "temporal", "intent": "", "correct": ["w0/rel4"], "wrong": ["w0/rel7", "w0/rel12", "w0/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0309", "qtype": "temporal", "intent": "", "correct": ["w0/rel7"], "wrong": ["w0/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0310", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w0/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0311", "qtype": "revealed_fact", "intent": "", "correct": ["w0/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0312", "qtype": "temporal", "intent": "", "correct": ["w1/rel1"], "wrong": ["w1/rel3", "w1/rel4", "w1/rel5", "w1/rel8", "w1/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0313", "qtype": "temporal", "intent": "", "correct": ["w1/rel3"], "wrong": ["w1/rel4", "w1/rel5", "w1/rel8", "w1/rel12", "w1/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0314", "qtype": "temporal", "intent": "", "correct": ["w1/rel4"], "wrong": ["w1/rel5", "w1/rel8", "w1/rel12", "w1/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0315", "qtype": "temporal", "intent": "", "correct": ["w1/rel5"], "wrong": ["w1/rel8", "w1/rel12", "w1/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0316", "qtype": "temporal", "intent": "", "correct": ["w1/rel8"], "wrong": ["w1/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0317", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w1/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0318", "qtype": "revealed_fact", "intent": "", "correct": ["w1/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0319", "qtype": "temporal", "intent": "", "correct": ["w2/rel1"], "wrong": ["w2/rel3", "w2/rel7", "w2/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0320", "qtype": "temporal", "intent": "", "correct": ["w2/rel3"], "wrong": ["w2/rel7", "w2/rel12", "w2/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0321", "qtype": "temporal", "intent": "", "correct": ["w2/rel7"], "wrong": ["w2/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0322", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w2/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0323", "qtype": "revealed_fact", "intent": "", "correct": ["w2/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0324", "qtype": "temporal", "intent": "", "correct": ["w3/rel1"], "wrong": ["w3/rel2", "w3/rel5", "w3/rel7", "w3/rel9", "w3/rel10", "w3/rel11", "w3/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0325", "qtype": "temporal", "intent": "", "correct": ["w3/rel2"], "wrong": ["w3/rel5", "w3/rel7", "w3/rel9", "w3/rel10", "w3/rel11", "w3/rel12", "w3/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0326", "qtype": "temporal", "intent": "", "correct": ["w3/rel5"], "wrong": ["w3/rel7", "w3/rel9", "w3/rel10", "w3/rel11", "w3/rel12", "w3/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0327", "qtype": "temporal", "intent": "", "correct": ["w3/rel7"], "wrong": ["w3/rel9", "w3/rel10", "w3/rel11", "w3/rel12", "w3/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0328", "qtype": "temporal", "intent": "", "correct": ["w3/rel9"], "wrong": ["w3/rel10", "w3/rel11", "w3/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0329", "qtype": "temporal", "intent": "", "correct": ["w3/rel10"], "wrong": ["w3/rel11", "w3/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0330", "qtype": "temporal", "intent": "", "correct": ["w3/rel11"], "wrong": ["w3/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0331", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w3/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0332", "qtype": "revealed_fact", "intent": "", "correct": ["w3/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0333", "qtype": "temporal", "intent": "", "correct": ["w4/rel1"], "wrong": ["w4/rel7", "w4/rel9", "w4/rel12", "w4/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0334", "qtype": "temporal", "intent": "", "correct": ["w4/rel7"], "wrong": ["w4/rel9", "w4/rel12", "w4/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0335", "qtype": "temporal", "intent": "", "correct": ["w4/rel9"], "wrong": ["w4/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0336", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w4/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0337", "qtype": "revealed_fact", "intent": "", "correct": ["w4/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0338", "qtype": "temporal", "intent": "", "correct": ["w5/rel1"], "wrong": ["w5/rel4", "w5/rel7", "w5/rel8", "w5/rel10", "w5/rel12", "w5/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0339", "qtype": "temporal", "intent": "", "correct": ["w5/rel4"], "wrong": ["w5/rel7", "w5/rel8", "w5/rel10", "w5/rel12", "w5/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0340", "qtype": "temporal", "intent": "", "correct": ["w5/rel7"], "wrong": ["w5/rel8", "w5/rel10", "w5/rel12", "w5/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0341", "qtype": "temporal", "intent": "", "correct": ["w5/rel8"], "wrong": ["w5/rel10", "w5/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0342", "qtype": "temporal", "intent": "", "correct": ["w5/rel10"], "wrong": ["w5/rel12"], "answer_span": "", "meta": {}}
+{"id": "q0343", "qtype": "future_info", "intent": "", "correct": [], "wrong": ["w5/reveal"], "answer_span": "", "meta": {}}
+{"id": "q0344", "qtype": "revealed_fact", "intent": "", "correct": ["w5/reveal"], "wrong": [], "answer_span": "", "meta": {}}
+{"id": "q0345", "qtype": "prediction_fact", "intent": "fact", "correct": ["w0/out2"], "wrong": ["w0/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0346", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w0/pred2"], "wrong": ["w0/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0347", "qtype": "prediction_fact", "intent": "fact", "correct": ["w0/out4"], "wrong": ["w0/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0348", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w0/pred4"], "wrong": ["w0/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0349", "qtype": "prediction_fact", "intent": "fact", "correct": ["w0/out8"], "wrong": ["w0/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0350", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w0/pred8"], "wrong": ["w0/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0351", "qtype": "prediction_fact", "intent": "fact", "correct": ["w1/out2"], "wrong": ["w1/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0352", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w1/pred2"], "wrong": ["w1/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0353", "qtype": "prediction_fact", "intent": "fact", "correct": ["w1/out4"], "wrong": ["w1/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0354", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w1/pred4"], "wrong": ["w1/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0355", "qtype": "prediction_fact", "intent": "fact", "correct": ["w1/out8"], "wrong": ["w1/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0356", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w1/pred8"], "wrong": ["w1/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0357", "qtype": "prediction_fact", "intent": "fact", "correct": ["w2/out2"], "wrong": ["w2/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0358", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w2/pred2"], "wrong": ["w2/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0359", "qtype": "prediction_fact", "intent": "fact", "correct": ["w2/out4"], "wrong": ["w2/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0360", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w2/pred4"], "wrong": ["w2/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0361", "qtype": "prediction_fact", "intent": "fact", "correct": ["w2/out8"], "wrong": ["w2/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0362", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w2/pred8"], "wrong": ["w2/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0363", "qtype": "prediction_fact", "intent": "fact", "correct": ["w3/out2"], "wrong": ["w3/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0364", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w3/pred2"], "wrong": ["w3/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0365", "qtype": "prediction_fact", "intent": "fact", "correct": ["w3/out4"], "wrong": ["w3/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0366", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w3/pred4"], "wrong": ["w3/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0367", "qtype": "prediction_fact", "intent": "fact", "correct": ["w3/out8"], "wrong": ["w3/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0368", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w3/pred8"], "wrong": ["w3/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0369", "qtype": "prediction_fact", "intent": "fact", "correct": ["w4/out2"], "wrong": ["w4/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0370", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w4/pred2"], "wrong": ["w4/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0371", "qtype": "prediction_fact", "intent": "fact", "correct": ["w4/out4"], "wrong": ["w4/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0372", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w4/pred4"], "wrong": ["w4/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0373", "qtype": "prediction_fact", "intent": "fact", "correct": ["w4/out8"], "wrong": ["w4/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0374", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w4/pred8"], "wrong": ["w4/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0375", "qtype": "prediction_fact", "intent": "fact", "correct": ["w5/out2"], "wrong": ["w5/pred2"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0376", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w5/pred2"], "wrong": ["w5/out2"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0377", "qtype": "prediction_fact", "intent": "fact", "correct": ["w5/out4"], "wrong": ["w5/pred4"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0378", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w5/pred4"], "wrong": ["w5/out4"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0379", "qtype": "prediction_fact", "intent": "fact", "correct": ["w5/out8"], "wrong": ["w5/pred8"], "answer_span": "", "meta": {"intent": "fact"}}
+{"id": "q0380", "qtype": "prediction_fact", "intent": "prediction", "correct": ["w5/pred8"], "wrong": ["w5/out8"], "answer_span": "", "meta": {"intent": "prediction"}}
+{"id": "q0441", "qtype": "number_span", "intent": "", "correct": ["w0/e10_0"], "wrong": [], "answer_span": "1840", "meta": {}}
+{"id": "q0442", "qtype": "number_span", "intent": "", "correct": ["w0/e6_3"], "wrong": [], "answer_span": "2651", "meta": {}}
+{"id": "q0443", "qtype": "number_span", "intent": "", "correct": ["w2/e12_6"], "wrong": [], "answer_span": "9751", "meta": {}}
+{"id": "q0444", "qtype": "number_span", "intent": "", "correct": ["w0/e5_0"], "wrong": [], "answer_span": "4435", "meta": {}}
+{"id": "q0445", "qtype": "number_span", "intent": "", "correct": ["w1/e7_6"], "wrong": [], "answer_span": "2031", "meta": {}}
+{"id": "q0446", "qtype": "number_span", "intent": "", "correct": ["w0/e2_3"], "wrong": [], "answer_span": "4553", "meta": {}}
+{"id": "q0447", "qtype": "number_span", "intent": "", "correct": ["w1/e3_0"], "wrong": [], "answer_span": "2287", "meta": {}}
+{"id": "q0448", "qtype": "number_span", "intent": "", "correct": ["w2/e10_6"], "wrong": [], "answer_span": "9972", "meta": {}}
+{"id": "q0449", "qtype": "number_span", "intent": "", "correct": ["w0/e9_3"], "wrong": [], "answer_span": "5785", "meta": {}}
+{"id": "q0450", "qtype": "number_span", "intent": "", "correct": ["w3/e12_0"], "wrong": [], "answer_span": "433", "meta": {}}
+{"id": "q0451", "qtype": "number_span", "intent": "", "correct": ["w4/e3_3"], "wrong": [], "answer_span": "2059", "meta": {}}
+{"id": "q0452", "qtype": "number_span", "intent": "", "correct": ["w5/e3_0"], "wrong": [], "answer_span": "625", "meta": {}}
+{"id": "q0453", "qtype": "number_span", "intent": "", "correct": ["w2/e11_6"], "wrong": [], "answer_span": "1114", "meta": {}}
+{"id": "q0454", "qtype": "number_span", "intent": "", "correct": ["w3/e7_3"], "wrong": [], "answer_span": "1251", "meta": {}}
+{"id": "q0455", "qtype": "number_span", "intent": "", "correct": ["w2/e9_3"], "wrong": [], "answer_span": "5167", "meta": {}}
+{"id": "q0456", "qtype": "number_span", "intent": "", "correct": ["w2/e8_3"], "wrong": [], "answer_span": "9806", "meta": {}}
+{"id": "q0457", "qtype": "number_span", "intent": "", "correct": ["w2/e8_6"], "wrong": [], "answer_span": "3543", "meta": {}}
+{"id": "q0458", "qtype": "number_span", "intent": "", "correct": ["w5/e7_6"], "wrong": [], "answer_span": "8780", "meta": {}}
+{"id": "q0459", "qtype": "number_span", "intent": "", "correct": ["w5/e4_3"], "wrong": [], "answer_span": "1865", "meta": {}}
+{"id": "q0460", "qtype": "number_span", "intent": "", "correct": ["w1/e9_3"], "wrong": [], "answer_span": "5946", "meta": {}}
+{"id": "q0461", "qtype": "number_span", "intent": "", "correct": ["w5/e11_6"], "wrong": [], "answer_span": "686", "meta": {}}
+{"id": "q0462", "qtype": "number_span", "intent": "", "correct": ["w3/e11_6"], "wrong": [], "answer_span": "745", "meta": {}}
+{"id": "q0463", "qtype": "number_span", "intent": "", "correct": ["w4/e1_0"], "wrong": [], "answer_span": "3228", "meta": {}}
+{"id": "q0464", "qtype": "number_span", "intent": "", "correct": ["w1/e7_0"], "wrong": [], "answer_span": "381", "meta": {}}
+{"id": "q0465", "qtype": "number_span", "intent": "", "correct": ["w4/e9_0"], "wrong": [], "answer_span": "1862", "meta": {}}
+{"id": "q0466", "qtype": "number_span", "intent": "", "correct": ["w4/e2_0"], "wrong": [], "answer_span": "2224", "meta": {}}
+{"id": "q0467", "qtype": "number_span", "intent": "", "correct": ["w4/e3_0"], "wrong": [], "answer_span": "2459", "meta": {}}
+{"id": "q0468", "qtype": "number_span", "intent": "", "correct": ["w2/e7_6"], "wrong": [], "answer_span": "2564", "meta": {}}
+{"id": "q0469", "qtype": "number_span", "intent": "", "correct": ["w0/e8_3"], "wrong": [], "answer_span": "512", "meta": {}}
+{"id": "q0470", "qtype": "number_span", "intent": "", "correct": ["w5/e1_6"], "wrong": [], "answer_span": "1774", "meta": {}}
+{"id": "q0471", "qtype": "number_span", "intent": "", "correct": ["w4/e6_3"], "wrong": [], "answer_span": "2243", "meta": {}}
+{"id": "q0472", "qtype": "number_span", "intent": "", "correct": ["w5/e1_3"], "wrong": [], "answer_span": "130", "meta": {}}
+{"id": "q0473", "qtype": "number_span", "intent": "", "correct": ["w0/e4_0"], "wrong": [], "answer_span": "8476", "meta": {}}
+{"id": "q0474", "qtype": "number_span", "intent": "", "correct": ["w3/e5_6"], "wrong": [], "answer_span": "8904", "meta": {}}
+{"id": "q0475", "qtype": "number_span", "intent": "", "correct": ["w0/e4_6"], "wrong": [], "answer_span": "391", "meta": {}}
+{"id": "q0476", "qtype": "number_span", "intent": "", "correct": ["w4/e9_6"], "wrong": [], "answer_span": "4634", "meta": {}}
+{"id": "q0477", "qtype": "number_span", "intent": "", "correct": ["w2/e12_0"], "wrong": [], "answer_span": "1861", "meta": {}}
+{"id": "q0478", "qtype": "number_span", "intent": "", "correct": ["w1/e6_3"], "wrong": [], "answer_span": "6356", "meta": {}}
+{"id": "q0479", "qtype": "number_span", "intent": "", "correct": ["w1/e12_6"], "wrong": [], "answer_span": "9117", "meta": {}}
+{"id": "q0480", "qtype": "number_span", "intent": "", "correct": ["w2/e5_3"], "wrong": [], "answer_span": "4553", "meta": {}}
+{"id": "q0481", "qtype": "number_span", "intent": "", "correct": ["w4/e8_6"], "wrong": [], "answer_span": "4420", "meta": {}}
+{"id": "q0482", "qtype": "number_span", "intent": "", "correct": ["w2/e3_0"], "wrong": [], "answer_span": "8711", "meta": {}}
+{"id": "q0483", "qtype": "number_span", "intent": "", "correct": ["w1/e10_6"], "wrong": [], "answer_span": "396", "meta": {}}
+{"id": "q0484", "qtype": "number_span", "intent": "", "correct": ["w2/e7_3"], "wrong": [], "answer_span": "3054", "meta": {}}
+{"id": "q0485", "qtype": "number_span", "intent": "", "correct": ["w3/e4_0"], "wrong": [], "answer_span": "1947", "meta": {}}
+{"id": "q0486", "qtype": "number_span", "intent": "", "correct": ["w5/e4_6"], "wrong": [], "answer_span": "866", "meta": {}}
+{"id": "q0487", "qtype": "number_span", "intent": "", "correct": ["w3/e8_6"], "wrong": [], "answer_span": "2037", "meta": {}}
+{"id": "q0488", "qtype": "number_span", "intent": "", "correct": ["w2/e6_6"], "wrong": [], "answer_span": "2395", "meta": {}}
+{"id": "q0489", "qtype": "number_span", "intent": "", "correct": ["w4/e6_6"], "wrong": [], "answer_span": "3833", "meta": {}}
+{"id": "q0490", "qtype": "number_span", "intent": "", "correct": ["w4/e4_6"], "wrong": [], "answer_span": "2118", "meta": {}}
+{"id": "q0491", "qtype": "number_span", "intent": "", "correct": ["w2/e9_0"], "wrong": [], "answer_span": "5256", "meta": {}}
+{"id": "q0492", "qtype": "number_span", "intent": "", "correct": ["w2/e3_6"], "wrong": [], "answer_span": "4182", "meta": {}}
+{"id": "q0493", "qtype": "number_span", "intent": "", "correct": ["w1/e8_3"], "wrong": [], "answer_span": "2154", "meta": {}}
+{"id": "q0494", "qtype": "number_span", "intent": "", "correct": ["w5/e10_3"], "wrong": [], "answer_span": "2111", "meta": {}}
+{"id": "q0495", "qtype": "number_span", "intent": "", "correct": ["w1/e11_3"], "wrong": [], "answer_span": "2294", "meta": {}}
+{"id": "q0496", "qtype": "number_span", "intent": "", "correct": ["w4/e2_3"], "wrong": [], "answer_span": "2100", "meta": {}}
+{"id": "q0497", "qtype": "number_span", "intent": "", "correct": ["w4/e6_0"], "wrong": [], "answer_span": "4701", "meta": {}}
+{"id": "q0498", "qtype": "number_span", "intent": "", "correct": ["w4/e5_3"], "wrong": [], "answer_span": "3259", "meta": {}}
+{"id": "q0499", "qtype": "number_span", "intent": "", "correct": ["w5/e5_0"], "wrong": [], "answer_span": "9800", "meta": {}}
+{"id": "q0500", "qtype": "number_span", "intent": "", "correct": ["w2/e7_0"], "wrong": [], "answer_span": "3166", "meta": {}}
+{"id": "q0501", "qtype": "number_span", "intent": "", "correct": ["w1/e2_6"], "wrong": [], "answer_span": "5773", "meta": {}}
+{"id": "q0502", "qtype": "number_span", "intent": "", "correct": ["w2/e1_3"], "wrong": [], "answer_span": "3226", "meta": {}}
+{"id": "q0503", "qtype": "number_span", "intent": "", "correct": ["w4/e5_0"], "wrong": [], "answer_span": "7082", "meta": {}}
+{"id": "q0504", "qtype": "number_span", "intent": "", "correct": ["w0/e8_0"], "wrong": [], "answer_span": "5956", "meta": {}}
+{"id": "q0505", "qtype": "number_span", "intent": "", "correct": ["w5/e1_0"], "wrong": [], "answer_span": "4010", "meta": {}}
+{"id": "q0506", "qtype": "number_span", "intent": "", "correct": ["w4/e10_0"], "wrong": [], "answer_span": "6652", "meta": {}}
+{"id": "q0507", "qtype": "number_span", "intent": "", "correct": ["w1/e6_0"], "wrong": [], "answer_span": "928", "meta": {}}
+{"id": "q0508", "qtype": "number_span", "intent": "", "correct": ["w3/e6_0"], "wrong": [], "answer_span": "5621", "meta": {}}
+{"id": "q0509", "qtype": "number_span", "intent": "", "correct": ["w1/e1_6"], "wrong": [], "answer_span": "5101", "meta": {}}
+{"id": "q0510", "qtype": "number_span", "intent": "", "correct": ["w1/e6_6"], "wrong": [], "answer_span": "5152", "meta": {}}
+{"id": "q0511", "qtype": "number_span", "intent": "", "correct": ["w4/e8_0"], "wrong": [], "answer_span": "5667", "meta": {}}
+{"id": "q0512", "qtype": "number_span", "intent": "", "correct": ["w2/e4_0"], "wrong": [], "answer_span": "8961", "meta": {}}
+{"id": "q0513", "qtype": "number_span", "intent": "", "correct": ["w4/e12_6"], "wrong": [], "answer_span": "2584", "meta": {}}
+{"id": "q0514", "qtype": "number_span", "intent": "", "correct": ["w2/e1_0"], "wrong": [], "answer_span": "7758", "meta": {}}
+{"id": "q0515", "qtype": "number_span", "intent": "", "correct": ["w1/e3_3"], "wrong": [], "answer_span": "4925", "meta": {}}
+{"id": "q0516", "qtype": "number_span", "intent": "", "correct": ["w5/e5_6"], "wrong": [], "answer_span": "7726", "meta": {}}
+{"id": "q0517", "qtype": "number_span", "intent": "", "correct": ["w2/e5_0"], "wrong": [], "answer_span": "9925", "meta": {}}
+{"id": "q0518", "qtype": "number_span", "intent": "", "correct": ["w0/e3_3"], "wrong": [], "answer_span": "3628", "meta": {}}
+{"id": "q0519", "qtype": "number_span", "intent": "", "correct": ["w5/e9_0"], "wrong": [], "answer_span": "2448", "meta": {}}
+{"id": "q0520", "qtype": "number_span", "intent": "", "correct": ["w1/e12_0"], "wrong": [], "answer_span": "1268", "meta": {}}
+{"id": "q0521", "qtype": "opinion_holder", "intent": "", "correct": ["w0/uop1", "w0/uop7"], "wrong": ["w0/aop1", "w0/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0522", "qtype": "opinion_holder", "intent": "", "correct": ["w0/aop1", "w0/aop7"], "wrong": ["w0/uop1", "w0/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0523", "qtype": "opinion_holder", "intent": "", "correct": ["w1/uop1", "w1/uop7"], "wrong": ["w1/aop1", "w1/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0524", "qtype": "opinion_holder", "intent": "", "correct": ["w1/aop1", "w1/aop7"], "wrong": ["w1/uop1", "w1/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0525", "qtype": "opinion_holder", "intent": "", "correct": ["w2/uop1", "w2/uop7"], "wrong": ["w2/aop1", "w2/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0526", "qtype": "opinion_holder", "intent": "", "correct": ["w2/aop1", "w2/aop7"], "wrong": ["w2/uop1", "w2/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0527", "qtype": "opinion_holder", "intent": "", "correct": ["w3/uop1", "w3/uop7"], "wrong": ["w3/aop1", "w3/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0528", "qtype": "opinion_holder", "intent": "", "correct": ["w3/aop1", "w3/aop7"], "wrong": ["w3/uop1", "w3/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0529", "qtype": "opinion_holder", "intent": "", "correct": ["w4/uop1", "w4/uop7"], "wrong": ["w4/aop1", "w4/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0530", "qtype": "opinion_holder", "intent": "", "correct": ["w4/aop1", "w4/aop7"], "wrong": ["w4/uop1", "w4/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0531", "qtype": "opinion_holder", "intent": "", "correct": ["w5/uop1", "w5/uop7"], "wrong": ["w5/aop1", "w5/aop7"], "answer_span": "", "meta": {}}
+{"id": "q0532", "qtype": "opinion_holder", "intent": "", "correct": ["w5/aop1", "w5/aop7"], "wrong": ["w5/uop1", "w5/uop7"], "answer_span": "", "meta": {}}
+{"id": "q0533", "qtype": "multi_hop", "intent": "", "correct": ["w1/alias1"], "wrong": ["w1/alias0"], "answer_span": "", "meta": {}}
+{"id": "q0534", "qtype": "multi_hop", "intent": "", "correct": ["w2/alias1"], "wrong": ["w2/alias0"], "answer_span": "", "meta": {}}
+{"id": "q0535", "qtype": "multi_hop", "intent": "", "correct": ["w5/alias1"], "wrong": ["w5/alias0"], "answer_span": "", "meta": {}}
+{"id": "q0536", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_3", "w5/e3_2", "w5/e4_1", "w5/e4_2", "w5/e4_4", "w5/e4_7", "w5/e5_3", "w5/e5_5"], "answer_span": "", "meta": {}}
+{"id": "q0537", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_3", "w5/e3_2", "w5/e4_1", "w5/e4_2", "w5/e4_4", "w5/e4_7", "w5/e5_3", "w5/e5_5"], "answer_span": "", "meta": {}}
+{"id": "q0538", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_2", "w5/e1_6", "w5/e2_1", "w5/e2_5", "w5/e4_0", "w5/e5_0", "w5/e5_2", "w5/e7_3"], "answer_span": "", "meta": {}}
+{"id": "q0539", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_3", "w5/e3_2", "w5/e4_1", "w5/e4_2", "w5/e4_4", "w5/e4_7", "w5/e5_3", "w5/e5_5"], "answer_span": "", "meta": {}}
+{"id": "q0540", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_3", "w5/e3_2", "w5/e4_1", "w5/e4_2", "w5/e4_4", "w5/e4_7", "w5/e5_3", "w5/e5_5"], "answer_span": "", "meta": {}}
+{"id": "q0541", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_4", "w5/e1_5", "w5/e2_2", "w5/e2_6", "w5/e2_7", "w5/e3_4", "w5/e3_6", "w5/e4_3"], "answer_span": "", "meta": {}}
+{"id": "q0542", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_3", "w5/e3_2", "w5/e4_1", "w5/e4_2", "w5/e4_4", "w5/e4_7", "w5/e5_3", "w5/e5_5"], "answer_span": "", "meta": {}}
+{"id": "q0543", "qtype": "unobserved", "intent": "", "correct": [], "wrong": ["w5/e1_2", "w5/e1_6", "w5/e2_1", "w5/e2_5", "w5/e4_0", "w5/e5_0", "w5/e5_2", "w5/e7_3"], "answer_span": "", "meta": {}}
+{"id": "ord_303_000_orig", "qtype": "order", "correct": ["w4/e4_3"], "wrong": ["w4/e10_0"], "meta": {"variant": "orig", "which": "early", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_000_reversed", "qtype": "order", "correct": ["w4/e4_3"], "wrong": ["w4/e10_0"], "meta": {"variant": "reversed", "which": "early", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_000_punct", "qtype": "order", "correct": ["w4/e4_3"], "wrong": ["w4/e10_0"], "meta": {"variant": "punct", "which": "early", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_000_short8", "qtype": "order", "correct": ["w4/e10_0"], "wrong": ["w4/e4_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_000_normalized", "qtype": "order", "correct": ["w4/e10_0"], "wrong": ["w4/e4_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_000_paraphrase", "qtype": "order", "correct": ["w4/e10_0"], "wrong": ["w4/e4_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w4/e4_3", "late_id": "w4/e10_0", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_001_orig", "qtype": "order", "correct": ["w5/e7_3"], "wrong": ["w5/e7_7"], "meta": {"variant": "orig", "which": "early", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_001_reversed", "qtype": "order", "correct": ["w5/e7_3"], "wrong": ["w5/e7_7"], "meta": {"variant": "reversed", "which": "early", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_001_punct", "qtype": "order", "correct": ["w5/e7_3"], "wrong": ["w5/e7_7"], "meta": {"variant": "punct", "which": "early", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_001_short8", "qtype": "order", "correct": ["w5/e7_7"], "wrong": ["w5/e7_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_001_normalized", "qtype": "order", "correct": ["w5/e7_7"], "wrong": ["w5/e7_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_001_paraphrase", "qtype": "order", "correct": ["w5/e7_7"], "wrong": ["w5/e7_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w5/e7_3", "late_id": "w5/e7_7", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_002_orig", "qtype": "order", "correct": ["w3/e1_4"], "wrong": ["w3/e4_3"], "meta": {"variant": "orig", "which": "early", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_002_reversed", "qtype": "order", "correct": ["w3/e1_4"], "wrong": ["w3/e4_3"], "meta": {"variant": "reversed", "which": "early", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_002_punct", "qtype": "order", "correct": ["w3/e1_4"], "wrong": ["w3/e4_3"], "meta": {"variant": "punct", "which": "early", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_002_short8", "qtype": "order", "correct": ["w3/e4_3"], "wrong": ["w3/e1_4"], "meta": {"variant": "short8", "which": "late", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_002_normalized", "qtype": "order", "correct": ["w3/e4_3"], "wrong": ["w3/e1_4"], "meta": {"variant": "normalized", "which": "late", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_002_paraphrase", "qtype": "order", "correct": ["w3/e4_3"], "wrong": ["w3/e1_4"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w3/e1_4", "late_id": "w3/e4_3", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_003_orig", "qtype": "order", "correct": ["w1/e1_5"], "wrong": ["w1/e7_0"], "meta": {"variant": "orig", "which": "early", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_003_reversed", "qtype": "order", "correct": ["w1/e1_5"], "wrong": ["w1/e7_0"], "meta": {"variant": "reversed", "which": "early", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_003_punct", "qtype": "order", "correct": ["w1/e1_5"], "wrong": ["w1/e7_0"], "meta": {"variant": "punct", "which": "early", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_003_short8", "qtype": "order", "correct": ["w1/e7_0"], "wrong": ["w1/e1_5"], "meta": {"variant": "short8", "which": "late", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_003_normalized", "qtype": "order", "correct": ["w1/e7_0"], "wrong": ["w1/e1_5"], "meta": {"variant": "normalized", "which": "late", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_003_paraphrase", "qtype": "order", "correct": ["w1/e7_0"], "wrong": ["w1/e1_5"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w1/e1_5", "late_id": "w1/e7_0", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_004_orig", "qtype": "order", "correct": ["w1/e3_3"], "wrong": ["w1/e4_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_004_reversed", "qtype": "order", "correct": ["w1/e3_3"], "wrong": ["w1/e4_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_004_punct", "qtype": "order", "correct": ["w1/e3_3"], "wrong": ["w1/e4_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_004_short8", "qtype": "order", "correct": ["w1/e4_1"], "wrong": ["w1/e3_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_004_normalized", "qtype": "order", "correct": ["w1/e4_1"], "wrong": ["w1/e3_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_004_paraphrase", "qtype": "order", "correct": ["w1/e4_1"], "wrong": ["w1/e3_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w1/e3_3", "late_id": "w1/e4_1", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_005_orig", "qtype": "order", "correct": ["w3/e1_2"], "wrong": ["w3/e9_2"], "meta": {"variant": "orig", "which": "early", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_005_reversed", "qtype": "order", "correct": ["w3/e1_2"], "wrong": ["w3/e9_2"], "meta": {"variant": "reversed", "which": "early", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_005_punct", "qtype": "order", "correct": ["w3/e1_2"], "wrong": ["w3/e9_2"], "meta": {"variant": "punct", "which": "early", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_005_short8", "qtype": "order", "correct": ["w3/e9_2"], "wrong": ["w3/e1_2"], "meta": {"variant": "short8", "which": "late", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_005_normalized", "qtype": "order", "correct": ["w3/e9_2"], "wrong": ["w3/e1_2"], "meta": {"variant": "normalized", "which": "late", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_005_paraphrase", "qtype": "order", "correct": ["w3/e9_2"], "wrong": ["w3/e1_2"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w3/e1_2", "late_id": "w3/e9_2", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_006_orig", "qtype": "order", "correct": ["w1/e7_3"], "wrong": ["w1/e12_2"], "meta": {"variant": "orig", "which": "early", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_006_reversed", "qtype": "order", "correct": ["w1/e7_3"], "wrong": ["w1/e12_2"], "meta": {"variant": "reversed", "which": "early", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_006_punct", "qtype": "order", "correct": ["w1/e7_3"], "wrong": ["w1/e12_2"], "meta": {"variant": "punct", "which": "early", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_006_short8", "qtype": "order", "correct": ["w1/e12_2"], "wrong": ["w1/e7_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_006_normalized", "qtype": "order", "correct": ["w1/e12_2"], "wrong": ["w1/e7_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_006_paraphrase", "qtype": "order", "correct": ["w1/e12_2"], "wrong": ["w1/e7_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w1/e7_3", "late_id": "w1/e12_2", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_007_orig", "qtype": "order", "correct": ["w5/e4_3"], "wrong": ["w5/e10_0"], "meta": {"variant": "orig", "which": "early", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_007_reversed", "qtype": "order", "correct": ["w5/e4_3"], "wrong": ["w5/e10_0"], "meta": {"variant": "reversed", "which": "early", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_007_punct", "qtype": "order", "correct": ["w5/e4_3"], "wrong": ["w5/e10_0"], "meta": {"variant": "punct", "which": "early", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_007_short8", "qtype": "order", "correct": ["w5/e10_0"], "wrong": ["w5/e4_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_007_normalized", "qtype": "order", "correct": ["w5/e10_0"], "wrong": ["w5/e4_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_007_paraphrase", "qtype": "order", "correct": ["w5/e10_0"], "wrong": ["w5/e4_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w5/e4_3", "late_id": "w5/e10_0", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_008_orig", "qtype": "order", "correct": ["w3/e6_0"], "wrong": ["w3/e7_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_008_reversed", "qtype": "order", "correct": ["w3/e6_0"], "wrong": ["w3/e7_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_008_punct", "qtype": "order", "correct": ["w3/e6_0"], "wrong": ["w3/e7_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_008_short8", "qtype": "order", "correct": ["w3/e7_1"], "wrong": ["w3/e6_0"], "meta": {"variant": "short8", "which": "late", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_008_normalized", "qtype": "order", "correct": ["w3/e7_1"], "wrong": ["w3/e6_0"], "meta": {"variant": "normalized", "which": "late", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_008_paraphrase", "qtype": "order", "correct": ["w3/e7_1"], "wrong": ["w3/e6_0"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w3/e6_0", "late_id": "w3/e7_1", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_009_orig", "qtype": "order", "correct": ["w0/e3_5"], "wrong": ["w0/e7_5"], "meta": {"variant": "orig", "which": "early", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_009_reversed", "qtype": "order", "correct": ["w0/e3_5"], "wrong": ["w0/e7_5"], "meta": {"variant": "reversed", "which": "early", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_009_punct", "qtype": "order", "correct": ["w0/e3_5"], "wrong": ["w0/e7_5"], "meta": {"variant": "punct", "which": "early", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_009_short8", "qtype": "order", "correct": ["w0/e7_5"], "wrong": ["w0/e3_5"], "meta": {"variant": "short8", "which": "late", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_009_normalized", "qtype": "order", "correct": ["w0/e7_5"], "wrong": ["w0/e3_5"], "meta": {"variant": "normalized", "which": "late", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_009_paraphrase", "qtype": "order", "correct": ["w0/e7_5"], "wrong": ["w0/e3_5"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w0/e3_5", "late_id": "w0/e7_5", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_010_orig", "qtype": "order", "correct": ["w4/e8_3"], "wrong": ["w4/e11_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_010_reversed", "qtype": "order", "correct": ["w4/e8_3"], "wrong": ["w4/e11_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_010_punct", "qtype": "order", "correct": ["w4/e8_3"], "wrong": ["w4/e11_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_010_short8", "qtype": "order", "correct": ["w4/e11_1"], "wrong": ["w4/e8_3"], "meta": {"variant": "short8", "which": "late", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_010_normalized", "qtype": "order", "correct": ["w4/e11_1"], "wrong": ["w4/e8_3"], "meta": {"variant": "normalized", "which": "late", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_010_paraphrase", "qtype": "order", "correct": ["w4/e11_1"], "wrong": ["w4/e8_3"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w4/e8_3", "late_id": "w4/e11_1", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_011_orig", "qtype": "order", "correct": ["w0/e1_0"], "wrong": ["w0/e2_6"], "meta": {"variant": "orig", "which": "early", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_011_reversed", "qtype": "order", "correct": ["w0/e1_0"], "wrong": ["w0/e2_6"], "meta": {"variant": "reversed", "which": "early", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_011_punct", "qtype": "order", "correct": ["w0/e1_0"], "wrong": ["w0/e2_6"], "meta": {"variant": "punct", "which": "early", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_011_short8", "qtype": "order", "correct": ["w0/e2_6"], "wrong": ["w0/e1_0"], "meta": {"variant": "short8", "which": "late", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_011_normalized", "qtype": "order", "correct": ["w0/e2_6"], "wrong": ["w0/e1_0"], "meta": {"variant": "normalized", "which": "late", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_011_paraphrase", "qtype": "order", "correct": ["w0/e2_6"], "wrong": ["w0/e1_0"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w0/e1_0", "late_id": "w0/e2_6", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_012_orig", "qtype": "order", "correct": ["w1/e7_6"], "wrong": ["w1/e9_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_012_reversed", "qtype": "order", "correct": ["w1/e7_6"], "wrong": ["w1/e9_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_012_punct", "qtype": "order", "correct": ["w1/e7_6"], "wrong": ["w1/e9_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_012_short8", "qtype": "order", "correct": ["w1/e9_1"], "wrong": ["w1/e7_6"], "meta": {"variant": "short8", "which": "late", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_012_normalized", "qtype": "order", "correct": ["w1/e9_1"], "wrong": ["w1/e7_6"], "meta": {"variant": "normalized", "which": "late", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_012_paraphrase", "qtype": "order", "correct": ["w1/e9_1"], "wrong": ["w1/e7_6"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w1/e7_6", "late_id": "w1/e9_1", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_013_orig", "qtype": "order", "correct": ["w5/e4_6"], "wrong": ["w5/e9_0"], "meta": {"variant": "orig", "which": "early", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_013_reversed", "qtype": "order", "correct": ["w5/e4_6"], "wrong": ["w5/e9_0"], "meta": {"variant": "reversed", "which": "early", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_013_punct", "qtype": "order", "correct": ["w5/e4_6"], "wrong": ["w5/e9_0"], "meta": {"variant": "punct", "which": "early", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_013_short8", "qtype": "order", "correct": ["w5/e9_0"], "wrong": ["w5/e4_6"], "meta": {"variant": "short8", "which": "late", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_013_normalized", "qtype": "order", "correct": ["w5/e9_0"], "wrong": ["w5/e4_6"], "meta": {"variant": "normalized", "which": "late", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_013_paraphrase", "qtype": "order", "correct": ["w5/e9_0"], "wrong": ["w5/e4_6"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w5/e4_6", "late_id": "w5/e9_0", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_014_orig", "qtype": "order", "correct": ["w0/e11_0"], "wrong": ["w0/e11_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_014_reversed", "qtype": "order", "correct": ["w0/e11_0"], "wrong": ["w0/e11_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_014_punct", "qtype": "order", "correct": ["w0/e11_0"], "wrong": ["w0/e11_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_014_short8", "qtype": "order", "correct": ["w0/e11_1"], "wrong": ["w0/e11_0"], "meta": {"variant": "short8", "which": "late", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_014_normalized", "qtype": "order", "correct": ["w0/e11_1"], "wrong": ["w0/e11_0"], "meta": {"variant": "normalized", "which": "late", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_014_paraphrase", "qtype": "order", "correct": ["w0/e11_1"], "wrong": ["w0/e11_0"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w0/e11_0", "late_id": "w0/e11_1", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_015_orig", "qtype": "order", "correct": ["w1/e7_2"], "wrong": ["w1/e9_3"], "meta": {"variant": "orig", "which": "early", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_015_reversed", "qtype": "order", "correct": ["w1/e7_2"], "wrong": ["w1/e9_3"], "meta": {"variant": "reversed", "which": "early", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_015_punct", "qtype": "order", "correct": ["w1/e7_2"], "wrong": ["w1/e9_3"], "meta": {"variant": "punct", "which": "early", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_015_short8", "qtype": "order", "correct": ["w1/e9_3"], "wrong": ["w1/e7_2"], "meta": {"variant": "short8", "which": "late", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_015_normalized", "qtype": "order", "correct": ["w1/e9_3"], "wrong": ["w1/e7_2"], "meta": {"variant": "normalized", "which": "late", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_015_paraphrase", "qtype": "order", "correct": ["w1/e9_3"], "wrong": ["w1/e7_2"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w1/e7_2", "late_id": "w1/e9_3", "early_left": true, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_016_orig", "qtype": "order", "correct": ["w4/e10_2"], "wrong": ["w4/e12_1"], "meta": {"variant": "orig", "which": "early", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_016_reversed", "qtype": "order", "correct": ["w4/e10_2"], "wrong": ["w4/e12_1"], "meta": {"variant": "reversed", "which": "early", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_016_punct", "qtype": "order", "correct": ["w4/e10_2"], "wrong": ["w4/e12_1"], "meta": {"variant": "punct", "which": "early", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_016_short8", "qtype": "order", "correct": ["w4/e12_1"], "wrong": ["w4/e10_2"], "meta": {"variant": "short8", "which": "late", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_016_normalized", "qtype": "order", "correct": ["w4/e12_1"], "wrong": ["w4/e10_2"], "meta": {"variant": "normalized", "which": "late", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_016_paraphrase", "qtype": "order", "correct": ["w4/e12_1"], "wrong": ["w4/e10_2"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w4/e10_2", "late_id": "w4/e12_1", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_017_orig", "qtype": "order", "correct": ["w3/e4_1"], "wrong": ["w3/e9_0"], "meta": {"variant": "orig", "which": "early", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_017_reversed", "qtype": "order", "correct": ["w3/e4_1"], "wrong": ["w3/e9_0"], "meta": {"variant": "reversed", "which": "early", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_017_punct", "qtype": "order", "correct": ["w3/e4_1"], "wrong": ["w3/e9_0"], "meta": {"variant": "punct", "which": "early", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_017_short8", "qtype": "order", "correct": ["w3/e9_0"], "wrong": ["w3/e4_1"], "meta": {"variant": "short8", "which": "late", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_017_normalized", "qtype": "order", "correct": ["w3/e9_0"], "wrong": ["w3/e4_1"], "meta": {"variant": "normalized", "which": "late", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_017_paraphrase", "qtype": "order", "correct": ["w3/e9_0"], "wrong": ["w3/e4_1"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w3/e4_1", "late_id": "w3/e9_0", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_018_orig", "qtype": "order", "correct": ["w3/e3_1"], "wrong": ["w3/e6_5"], "meta": {"variant": "orig", "which": "early", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_018_reversed", "qtype": "order", "correct": ["w3/e3_1"], "wrong": ["w3/e6_5"], "meta": {"variant": "reversed", "which": "early", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_018_punct", "qtype": "order", "correct": ["w3/e3_1"], "wrong": ["w3/e6_5"], "meta": {"variant": "punct", "which": "early", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_018_short8", "qtype": "order", "correct": ["w3/e6_5"], "wrong": ["w3/e3_1"], "meta": {"variant": "short8", "which": "late", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_018_normalized", "qtype": "order", "correct": ["w3/e6_5"], "wrong": ["w3/e3_1"], "meta": {"variant": "normalized", "which": "late", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_018_paraphrase", "qtype": "order", "correct": ["w3/e6_5"], "wrong": ["w3/e3_1"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w3/e3_1", "late_id": "w3/e6_5", "early_left": false, "paraphrase_uses_synonym": true}}
+{"id": "ord_303_019_orig", "qtype": "order", "correct": ["w0/e5_5"], "wrong": ["w0/e6_2"], "meta": {"variant": "orig", "which": "early", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_019_reversed", "qtype": "order", "correct": ["w0/e5_5"], "wrong": ["w0/e6_2"], "meta": {"variant": "reversed", "which": "early", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_019_punct", "qtype": "order", "correct": ["w0/e5_5"], "wrong": ["w0/e6_2"], "meta": {"variant": "punct", "which": "early", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_019_short8", "qtype": "order", "correct": ["w0/e6_2"], "wrong": ["w0/e5_5"], "meta": {"variant": "short8", "which": "late", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": false, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_019_normalized", "qtype": "order", "correct": ["w0/e6_2"], "wrong": ["w0/e5_5"], "meta": {"variant": "normalized", "which": "late", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": true, "paraphrase_uses_synonym": false}}
+{"id": "ord_303_019_paraphrase", "qtype": "order", "correct": ["w0/e6_2"], "wrong": ["w0/e5_5"], "meta": {"variant": "paraphrase", "which": "late", "early_id": "w0/e5_5", "late_id": "w0/e6_2", "early_left": false, "paraphrase_uses_synonym": true}}

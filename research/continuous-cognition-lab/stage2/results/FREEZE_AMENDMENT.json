@@ -1,0 +1,25 @@
+{
+  "note": "Post-freeze amendments, recorded transparently. Visual QA questions/frames and teacher-output targets were not tuned from teacher outputs.",
+  "amendments": [
+    {
+      "what": "FLEURS dev duplicate transcripts removed after duplicate audit",
+      "when_stage": "after PRE_GPU_FREEZE_v1, before teacher outputs used for any evaluation",
+      "teacher_outputs_affected": false,
+      "teacher_outputs_target": "visual QA frames (30) + 70 extra caption frames only; FLEURS text was never sent to teacher",
+      "v1_files_retained": ["results/PRE_GPU_FREEZE_v1.json", "data/independent_v2/MANIFEST_v1.json"],
+      "new_manifest_sha256": "03b6cc5f426afa32a27d5e3d3128ad1a4f53e308ff714a8bfc556fc929ad29e4",
+      "visual_qa_sha256_unchanged": "ebacfe9c76885565673531bf0fa6d673a56cda46cc49075b6e53df235dc6ab67"
+    },
+    {
+      "what": "Balanced option-position replacement for the 30 authored visual QA items (v1 had all correct answers at label A)",
+      "why": "v1 teacher answers were all A and got 30/30 by position artifact; invalid as accuracy",
+      "new_file": "data/independent_v2/teacher_visual_qa_balanced.jsonl",
+      "new_sha256": "2901c9754865844d28524d4d64553ee2d2cf49fb10cd4d5d76b94e50f35d4573",
+      "label_distribution": {"A": 8, "B": 8, "C": 7, "D": 7},
+      "results_file": "gpu/outputs/qa_results_balanced.jsonl",
+      "v1_invalid_results_retained": "gpu/outputs/qa_results_v1_allA.jsonl",
+      "question_text_changed": false,
+      "note": "Only option ordering was deterministically rotated to balance label positions; no teacher output was consulted to choose the permutation."
+    }
+  ]
+}

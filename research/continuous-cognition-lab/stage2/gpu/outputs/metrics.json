@@ -1,0 +1,48 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "gpu_name": "NVIDIA L4",
+  "load_s": 76.7,
+  "qa_n": 30,
+  "qa_accuracy": 0.0,
+  "qa_by_work": {
+    "蒼穹レース Skyline Sprint": {
+      "n": 6,
+      "acc": 0.0
+    },
+    "霧の遺跡 Mist Relic": {
+      "n": 6,
+      "acc": 0.0
+    },
+    "ピクセルキッチン Pixel Kitchen": {
+      "n": 6,
+      "acc": 0.0
+    },
+    "放課後のカフェ After-School Cafe": {
+      "n": 6,
+      "acc": 0.0
+    },
+    "一次関数と二次方程式の10分レッスン": {
+      "n": 6,
+      "acc": 0.0
+    }
+  },
+  "qa_latency_mean_s": 0,
+  "qa_latency_p95_s": 0,
+  "qa_tokens_per_s": 0,
+  "caption_intervals": 100,
+  "caption_done": 70,
+  "caption_latency_mean_s": 4.98,
+  "caption_latency_p95_s": 4.97,
+  "caption_tokens_per_s": 14.05,
+  "peak_allocated_mb": 16920.8,
+  "peak_reserved_mb": 16992.0,
+  "gpu_samples": {
+    "n": 416,
+    "util_mean": 77.7,
+    "util_p95": 98.0,
+    "mem_mib_max": 17236.0,
+    "power_w_mean": 60.5
+  },
+  "total_wall_s": 438.5,
+  "teacher_outputs_after_freeze": true
+}

@@ -1,0 +1,272 @@
+{"id": "skyline/q_core", "text": "ハヤトが拾った赤いコアはどうなった？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_alias", "text": "疾風は誰のこと？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_goal_early", "text": "第1コーナー時点の目標は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 90000, "now_ms": 1799913690000, "top_k": 10}
+{"id": "skyline/q_goal_mid", "text": "第2コーナー時点の目標は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 110000, "now_ms": 1799913710000, "top_k": 10}
+{"id": "skyline/q_goal_now", "text": "今の目標は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_over_then", "text": "100秒時点の目標は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 115000, "now_ms": 1799913715000, "top_k": 10}
+{"id": "skyline/q_why_boost", "text": "ハヤトがブーストタンクを使った目的は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_why_slow", "text": "ハヤトが減速した理由は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_why_thunder", "text": "ユウキのマシンが止まった原因は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_pred_out", "text": "ハヤトは実際に何位でゴールした？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_pred_what", "text": "ハヤトの順位についてAIは何を予想した？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_pred_boost_fact", "text": "ハヤトは実際にブーストで逆転した？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_pred_boost_pred", "text": "ブーストについてAIは何を予想した？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_opinion_u", "text": "ユーザーはハヤトの何が好き？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_opinion_a", "text": "Engawaはユウキにどんな印象？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_foreshadow", "text": "雷の伏線はどう回収された？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_score", "text": "最終スコアは何点だった？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_time", "text": "ハヤトのタイムは？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_av_visual1", "text": "オレンジ色の爆発が写っている場面は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_av_visual2", "text": "画面に「FINISH 1位」と紙吹雪が表示される場面は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_av_visual3", "text": "紫の稲妻がマシンに落ちて画面が白くフラッシュする場面は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_av_audio1", "text": "勝利のファンファーレが鳴る音声は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/q_av_audio2", "text": "爆発音とタイヤの悲鳴が聞こえる音声は？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_orig", "text": "「ハヤトが赤いコアを拾った」と「ハヤトがユウキを追い抜き1位になった」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_reversed", "text": "「ハヤトがユウキを追い抜き1位になった」と「ハヤトが赤いコアを拾った」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_punct", "text": "「ハ、ヤトが赤いコアを拾った」と「ハ、ヤトがユウキを追い抜き1位になった」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_short8", "text": "「ハヤトが赤いコア」と「ハヤトがユウキを」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_normalized", "text": "「ハヤトがユウキを追い抜き1位になった」と「ハヤトが赤いコアを拾った」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_00_paraphrase", "text": "「ハヤトが赤いアイテムを入手した」と「ハヤトが逆転してトップに立った」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_orig", "text": "「ユウキが赤いコアを奪おうとしたがハヤトがかわした」と「ユウキを追い抜くためブーストタンクを使った」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_reversed", "text": "「ユウキを追い抜くためブーストタンクを使った」と「ユウキが赤いコアを奪おうとしたがハヤトがかわした」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_punct", "text": "「ユ、ウキが赤いコアを奪おうとしたがハヤトがかわした」と「ユ、ウキを追い抜くためブーストタンクを使った」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_short8", "text": "「ユウキが赤いコア」と「ユウキを追い抜く」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_normalized", "text": "「ユウキを追い抜くためブーストタンクを使った」と「ユウキが赤いコアを奪おうとしたがハヤトがかわした」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_01_paraphrase", "text": "「ライバルがアイテムを奪おうとするのを回避した」と「追い抜きのために加速装置を発動した」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_orig", "text": "「空が暗くなり雷が鳴った」と「ハヤトが1位でゴールした」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_reversed", "text": "「ハヤトが1位でゴールした」と「空が暗くなり雷が鳴った」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_punct", "text": "「空、が暗くなり雷が鳴った」と「ハ、ヤトが1位でゴールした」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_short8", "text": "「空が暗くなり雷が」と「ハヤトが1位でゴ」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_normalized", "text": "「ハヤトが1位でゴールした」と「空が暗くなり雷が鳴った」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_02_paraphrase", "text": "「不穏な雷雲が出てきた」と「ハヤトが首位のまま完走した」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_orig", "text": "「落雷でユウキのマシンが一時停止した」と「前方の爆発を避けるためハヤトは減速した」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_reversed", "text": "「前方の爆発を避けるためハヤトは減速した」と「落雷でユウキのマシンが一時停止した」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_punct", "text": "「落、雷でユウキのマシンが一時停止した」と「前、方の爆発を避けるためハヤトは減速した」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_short8", "text": "「落雷でユウキのマ」と「前方の爆発を避け」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_normalized", "text": "「前方の爆発を避けるためハヤトは減速した」と「落雷でユウキのマシンが一時停止した」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_03_paraphrase", "text": "「雷の直撃でライバルの車が止まった」と「障害物の爆炎を避けて速度を落とした」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_orig", "text": "「カウントダウンが終わりレースが始まった」と「実況「ハヤト、異名は疾風！」」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_reversed", "text": "「実況「ハヤト、異名は疾風！」」と「カウントダウンが終わりレースが始まった」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_punct", "text": "「カ、ウントダウンが終わりレースが始まった」と「実、況「ハヤト、異名は疾風！」」では、先に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_short8", "text": "「カウントダウンが」と「実況「ハヤト、異」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_normalized", "text": "「実況「ハヤト、異名は疾風!」」と「カウントダウンが終わりレースが始まった」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "skyline/ord_04_paraphrase", "text": "「レース序盤、スタートの合図が鳴った」と「ハヤトの異名が紹介された」では、後に起きたのはどちら？", "work": "蒼穹レース Skyline Sprint", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_key", "text": "ソラが手に入れた銀の鍵はどこで使うつもりだった？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_alias", "text": "謎の旅人の正体は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_alias2", "text": "老師カイはどんな姿で現れた？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_goal1", "text": "銀の鍵を手に入れた直後の目標は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 60000, "now_ms": 1799827260000, "top_k": 10}
+{"id": "mist/q_goal2", "text": "旅人に会った直後の目標は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 100000, "now_ms": 1799827300000, "top_k": 10}
+{"id": "mist/q_goal3", "text": "今の目標は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_why_statue", "text": "ソラが太陽の像を探した目的は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_why_tower", "text": "ソラが塔へ向かった理由は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_door_cause", "text": "塔の扉が開いたきっかけは？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_pred_enemy_fact", "text": "謎の旅人は実際には敵だった？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_pred_enemy_pred", "text": "旅人についてAIは何を予想した？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_pred_door_fact", "text": "塔の扉は実際にいつ開いた？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_pred_door_pred", "text": "塔の扉についてAIは何を予想した？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_foreshadow", "text": "古い手紙の予告はどうなった？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_letter", "text": "古い手紙には何と書かれていた？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_opinion_u", "text": "ユーザーは遺跡の何が好き？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_opinion_a", "text": "Engawaはカイの正体についてどう思っている？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_av_visual1", "text": "黄金に輝く太陽の像がインベントリに入る場面は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_av_visual2", "text": "フードを外してカイの顔が表示される場面は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_av_visual3", "text": "夕暮れのオレンジ色の空と開く塔の扉が写る場面は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_av_audio1", "text": "重い石扉が開く音が聞こえる音声は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/q_av_audio2", "text": "地下の水音が聞こえる音声は？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_orig", "text": "「ソラが銀の鍵を手に入れた」と「夕暮れに塔の扉が開いた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_reversed", "text": "「夕暮れに塔の扉が開いた」と「ソラが銀の鍵を手に入れた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_punct", "text": "「ソ、ラが銀の鍵を手に入れた」と「夕、暮れに塔の扉が開いた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_short8", "text": "「ソラが銀の鍵を手」と「夕暮れに塔の扉が」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_normalized", "text": "「夕暮れに塔の扉が開いた」と「ソラが銀の鍵を手に入れた」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_00_paraphrase", "text": "「探索者が銀色の鍵を拾得した」と「日没とともに塔への入り口が解放された」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_orig", "text": "「ソラが太陽の像を手に入れた」と「謎の旅人の正体は老師カイだった」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_reversed", "text": "「謎の旅人の正体は老師カイだった」と「ソラが太陽の像を手に入れた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_punct", "text": "「ソ、ラが太陽の像を手に入れた」と「謎、の旅人の正体は老師カイだった」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_short8", "text": "「ソラが太陽の像を」と「謎の旅人の正体は」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_normalized", "text": "「謎の旅人の正体は老師カイだった」と「ソラが太陽の像を手に入れた」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_01_paraphrase", "text": "「探索者が黄金の太陽像を獲得した」と「旅人の素顔が師匠カイだと分かった」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_orig", "text": "「ソラが霧の遺跡の入口に立った」と「謎の旅人が現れ「地下室ではなく塔へ行け」と言った」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_reversed", "text": "「謎の旅人が現れ「地下室ではなく塔へ行け」と言った」と「ソラが霧の遺跡の入口に立った」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_punct", "text": "「ソ、ラが霧の遺跡の入口に立った」と「謎、の旅人が現れ「地下室ではなく塔へ行け」と言った」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_short8", "text": "「ソラが霧の遺跡の」と「謎の旅人が現れ「」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_normalized", "text": "「謎の旅人が現れ「地下室ではなく塔へ行け」と言った」と「ソラが霧の遺跡の入口に立った」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_02_paraphrase", "text": "「探索者が霧に包まれた遺跡に到着した」と「正体不明の人物が塔へ向かうよう助言した」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_orig", "text": "「塔の扉の先でカイが待っていた」と「古い手紙に「塔の扉は夕暮れに開く」と書かれていた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_reversed", "text": "「古い手紙に「塔の扉は夕暮れに開く」と書かれていた」と「塔の扉の先でカイが待っていた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_punct", "text": "「塔、の扉の先でカイが待っていた」と「古、い手紙に「塔の扉は夕暮れに開く」と書かれていた」では、先に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_short8", "text": "「塔の扉の先でカイ」と「古い手紙に「塔の」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_normalized", "text": "「古い手紙に「塔の扉は夕暮れに開く」と書かれていた」と「塔の扉の先でカイが待っていた」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "mist/ord_03_paraphrase", "text": "「師匠が塔の中で探索者を待ち受けていた」と「古びた文書に塔の扉の手がかりが記されていた」では、後に起きたのはどちら？", "work": "霧の遺跡 Mist Relic", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_order", "text": "最初に受けた注文は何？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_alias", "text": "マスターは誰のこと？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_goal1", "text": "注文直後の目標は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 45000, "now_ms": 1799740845000, "top_k": 10}
+{"id": "kitchen/q_goal2", "text": "注文変更の直後の目標は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 85000, "now_ms": 1799740885000, "top_k": 10}
+{"id": "kitchen/q_goal3", "text": "今の目標は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_change", "text": "リコは何を別添えにしてほしいと頼んだ？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_why_sauce", "text": "赤いソースを小皿に取り分けた目的は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_why_serve", "text": "オムライスを盛り付けたのは何のため？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_pred_fact", "text": "オムライスは実際にどうなった？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_pred_pred", "text": "オムライスの出来についてAIは何を予想した？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_pred_sauce_fact", "text": "リコは実際に赤いソースをどうした？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_pred_sauce_pred", "text": "赤いソースについてAIは何を予想した？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_eval", "text": "提供時の評価は何点だった？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_timer", "text": "タイマーの残り時間は何秒だった？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_opinion_u", "text": "ユーザーはオムライスの何が好き？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_opinion_a", "text": "Engawaはリコの注文変更をどう見ている？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_av_visual1", "text": "ボウルの中に白い卵と小さな殻の破片が写る場面は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_av_visual2", "text": "赤いソースの入った小皿がカウンターに置かれる場面は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_av_visual3", "text": "画面に「SERVE! 90点」とリコの笑顔が表示される場面は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_av_audio1", "text": "ジュージューという加熱音が聞こえる音声は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/q_av_audio2", "text": "提供完了のチャイムが鳴る音声は？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_orig", "text": "「注文「オムライス2人前」を受け付けた」と「料理を提供し、評価は90点だった」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_reversed", "text": "「料理を提供し、評価は90点だった」と「注文「オムライス2人前」を受け付けた」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_punct", "text": "「注、文「オムライス2人前」を受け付けた」と「料、理を提供し、評価は90点だった」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_short8", "text": "「注文「オムライス」と「料理を提供し、評」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_normalized", "text": "「料理を提供し、評価は90点だった」と「注文「オムライス2人前」を受け付けた」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_00_paraphrase", "text": "「オムライス二人分の注文が入った」と「客に出して高評価を得た」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_orig", "text": "「赤いソースを小皿に取り分けた」と「卵を割ったが殻が少し入った」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_reversed", "text": "「卵を割ったが殻が少し入った」と「赤いソースを小皿に取り分けた」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_punct", "text": "「赤、いソースを小皿に取り分けた」と「卵、を割ったが殻が少し入った」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_short8", "text": "「赤いソースを小皿」と「卵を割ったが殻が」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_normalized", "text": "「卵を割ったが殻が少し入った」と「赤いソースを小皿に取り分けた」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_01_paraphrase", "text": "「ソースを別の器に移した」と「卵の殻が混入する小さなミスをした」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_orig", "text": "「フライパンを加熱し始めた」と「オムライスを盛り付けた」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_reversed", "text": "「オムライスを盛り付けた」と「フライパンを加熱し始めた」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_punct", "text": "「フ、ライパンを加熱し始めた」と「オ、ムライスを盛り付けた」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_short8", "text": "「フライパンを加熱」と「オムライスを盛り」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_normalized", "text": "「オムライスを盛り付けた」と「フライパンを加熱し始めた」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_02_paraphrase", "text": "「フライパンに火を入れた」と「完成した料理を皿にのせた」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_orig", "text": "「リコ「また来るね」と笑った」と「リコ「辛いのが苦手なので赤いソースは別添えで」」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_reversed", "text": "「リコ「辛いのが苦手なので赤いソースは別添えで」」と「リコ「また来るね」と笑った」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_punct", "text": "「リ、コ「また来るね」と笑った」と「リ、コ「辛いのが苦手なので赤いソースは別添えで」」では、先に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_short8", "text": "「リコ「また来るね」と「リコ「辛いのが苦」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_normalized", "text": "「リコ「辛いのが苦手なので赤いソースは別添えで」」と「リコ「また来るね」と笑った」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "kitchen/ord_03_paraphrase", "text": "「客がまた来店すると告げた」と「客がソースを別皿にしてほしいと頼んだ」では、後に起きたのはどちら？", "work": "ピクセルキッチン Pixel Kitchen", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_umbrella", "text": "ミナが忘れた赤い傘は誰が預かっていた？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_alias", "text": "マスターの本名は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_yuki_who", "text": "バイトを始めたユウキは何と自己紹介した？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_goal1", "text": "ミナが最初に立てた目標は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 110000, "now_ms": 1799654510000, "top_k": 10}
+{"id": "cafe/q_goal2", "text": "今の目標は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_why_contact", "text": "ミナがリコに連絡した目的は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_why_yuki_locker", "text": "ユウキがロッカーの鍵を取り出したのはなぜ？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_why_rico_apology", "text": "リコはなぜ店に来た？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_pred_rain_fact", "text": "夜は実際に雨が降った？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_pred_rain_pred", "text": "天気についてアキラは何を予想した？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_pred_yuki_fact", "text": "ユウキは実際に赤い傘を知っていた？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_pred_yuki_pred", "text": "ユウキについてAIは何を予想した？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_opinion_u", "text": "ユーザーは放課後のカフェの何が好き？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_opinion_a", "text": "Engawaはユウキをどう思っている？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_foreshadow", "text": "赤い傘の伏線はどう回収された？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_time", "text": "閉店まで残り何分だった？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_av_visual1", "text": "ミナが赤い傘を差してドアを開ける場面は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_av_visual2", "text": "ユウキがロッカーから赤い傘を出して差し出す場面は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_av_visual3", "text": "リコが店のドアを開けて入ってくる場面は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_av_audio1", "text": "雨音とドアベルが聞こえる音声は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/q_av_audio2", "text": "強まる雨音が聞こえる音声は？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_orig", "text": "「ミナ「昨日、赤い傘を忘れちゃって」」と「ユウキがロッカーから赤い傘を出してミナに渡した」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_reversed", "text": "「ユウキがロッカーから赤い傘を出してミナに渡した」と「ミナ「昨日、赤い傘を忘れちゃって」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_punct", "text": "「ミ、ナ「昨日、赤い傘を忘れちゃって」」と「ユ、ウキがロッカーから赤い傘を出してミナに渡した」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_short8", "text": "「ミナ「昨日、赤い」と「ユウキがロッカー」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_normalized", "text": "「ユウキがロッカーから赤い傘を出してミナに渡した」と「ミナ「昨日、赤い傘を忘れちゃって」」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_00_paraphrase", "text": "「ミナが赤い傘の忘れ物について話し始めた」と「預かっていた赤い傘が持ち主のもとへ戻った」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_orig", "text": "「ユウキ「赤い傘なら、昨日預かって僕のロッカーにあります」」と「ユウキ「昨日からバイトを始めました、ユウキです」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_reversed", "text": "「ユウキ「昨日からバイトを始めました、ユウキです」」と「ユウキ「赤い傘なら、昨日預かって僕のロッカーにあります」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_punct", "text": "「ユ、ウキ「赤い傘なら、昨日預かって僕のロッカーにあります」」と「ユ、ウキ「昨日からバイトを始めました、ユウキです」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_short8", "text": "「ユウキ「赤い傘な」と「ユウキ「昨日から」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_normalized", "text": "「ユウキ「昨日からバイトを始めました、ユウキです」」と「ユウキ「赤い傘なら、昨日預かって僕のロッカーにあります」」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_01_paraphrase", "text": "「ユウキが赤い傘を預かっていたと明かした」と「新しいアルバイトのユウキが自己紹介した」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_orig", "text": "「アキラ「店長のマスターが預かってるよ」」と「ミナ「来週また三人で来ようね」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_reversed", "text": "「ミナ「来週また三人で来ようね」」と「アキラ「店長のマスターが預かってるよ」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_punct", "text": "「ア、キラ「店長のマスターが預かってるよ」」と「ミ、ナ「来週また三人で来ようね」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_short8", "text": "「アキラ「店長のマ」と「ミナ「来週また三」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_normalized", "text": "「ミナ「来週また三人で来ようね」」と「アキラ「店長のマスターが預かってるよ」」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_02_paraphrase", "text": "「店長が忘れ物を預かっていると答えた」と「三人がまた来週会う約束をした」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_orig", "text": "「窓の外に雨が降り始めた」と「アキラ「今夜は雨が降るよ」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_reversed", "text": "「アキラ「今夜は雨が降るよ」」と「窓の外に雨が降り始めた」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_punct", "text": "「窓、の外に雨が降り始めた」と「ア、キラ「今夜は雨が降るよ」」では、先に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_short8", "text": "「窓の外に雨が降り」と「アキラ「今夜は雨」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_normalized", "text": "「アキラ「今夜は雨が降るよ」」と「窓の外に雨が降り始めた」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "cafe/ord_03_paraphrase", "text": "「予想どおり夜の雨が降ってきた」と「店長が夜の天気を予想した」では、後に起きたのはどちら？", "work": "放課後のカフェ After-School Cafe", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_formula", "text": "解の公式は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_disc", "text": "判別式Dが正のとき実数解は何個？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_roots", "text": "x^2-5x+6=0 の解は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_example", "text": "y=2x+3 で x=1 のとき y は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_complete", "text": "x^2+6x+5=0 を平方完成すると？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_caution", "text": "解の公式の分母で注意すべきことは？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_word_eq", "text": "縦x、横x+3、面積54のときの方程式は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_word_ans", "text": "面積の問題で正の解は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_goal1", "text": "授業開始時の目標は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 100000, "now_ms": 1799568100000, "top_k": 10}
+{"id": "math/q_goal2", "text": "110秒時点の目標は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 150000, "now_ms": 1799568150000, "top_k": 10}
+{"id": "math/q_goal3", "text": "今の目標は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_why_sqrt", "text": "x=-1,-5 を求めるために何をした？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_why_disc", "text": "判別式を導入した目的は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_why_caution", "text": "分母を2aと強調した理由は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_pred_one_fact", "text": "例題の解は実際にいくつあった？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_pred_one_pred", "text": "例題の解についてAIは何を予想した？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_pred_disc_fact", "text": "判別式が正のとき実際の解の個数は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_pred_disc_pred", "text": "判別式についてAIは何を予想した？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_opinion_u", "text": "ユーザーは数学の何が好き？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_opinion_a", "text": "Engawaは何に興味を持っている？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_av_visual1", "text": "スライドに「x = (-b ± √(b² - 4ac)) / (2a)」が表示される場面は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_av_visual2", "text": "スライドに「分母は 2a（2ではない）！」と赤文字で表示される場面は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/q_av_visual3", "text": "スライドに「x²+3x-54=0」と表示される場面は？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_orig", "text": "「今日の目標は「平方完成を理解する」」と「解の公式は x=(-b±√(b^2-4ac))/(2a)」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_reversed", "text": "「解の公式は x=(-b±√(b^2-4ac))/(2a)」と「今日の目標は「平方完成を理解する」」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_punct", "text": "「今、日の目標は「平方完成を理解する」」と「解、の公式は x=(-b±√(b^2-4ac))/(2a)」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_short8", "text": "「今日の目標は「平」と「解の公式は x=」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_normalized", "text": "「解の公式はx=(-b±√(b^2-4ac))/(2a)」と「今日の目標は「平方完成を理解する」」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_00_paraphrase", "text": "「授業の最初の目標が提示された」と「二次方程式の解を求める公式を示した」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_orig", "text": "「判別式 D=b^2-4ac が解の個数を決める」と「平方完成の手順 x^2+6x+5=0 → (x+3)^2=4」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_reversed", "text": "「平方完成の手順 x^2+6x+5=0 → (x+3)^2=4」と「判別式 D=b^2-4ac が解の個数を決める」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_punct", "text": "「判、別式 D=b^2-4ac が解の個数を決める」と「平、方完成の手順 x^2+6x+5=0 → (x+3)^2=4」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_short8", "text": "「判別式 D=b^」と「平方完成の手順 」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_normalized", "text": "「平方完成の手順x^2+6x+5=0→(x+3)^2=4」と「判別式D=b^2-4acが解の個数を決める」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_01_paraphrase", "text": "「判別式の符号で実数解の個数が決まると説明した」と「式変形で平方の形を作った」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_orig", "text": "「一次関数 y=ax+b の傾きaは変化の割合」と「まとめ: 解の公式と判別式を確認」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_reversed", "text": "「まとめ: 解の公式と判別式を確認」と「一次関数 y=ax+b の傾きaは変化の割合」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_punct", "text": "「一、次関数 y=ax+b の傾きaは変化の割合」と「ま、とめ: 解の公式と判別式を確認」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_short8", "text": "「一次関数 y=a」と「まとめ: 解の公」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_normalized", "text": "「まとめ:解の公式と判別式を確認」と「一次関数y=ax+bの傾きaは変化の割合」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_02_paraphrase", "text": "「一次関数の傾きの意味を説明した」と「授業のまとめを確認した」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_orig", "text": "「正の解は x=6、負の解 x=-9 は不適」と「例題 y=2x+3 で x=1 のとき y=5」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_reversed", "text": "「例題 y=2x+3 で x=1 のとき y=5」と「正の解は x=6、負の解 x=-9 は不適」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_punct", "text": "「正、の解は x=6、負の解 x=-9 は不適」と「例、題 y=2x+3 で x=1 のとき y=5」では、先に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_short8", "text": "「正の解は x=6」と「例題 y=2x+」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_normalized", "text": "「例題y=2x+3でx=1のときy=5」と「正の解はx=6、負の解x=-9は不適」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "math/ord_03_paraphrase", "text": "「文章題の条件に合う解を選んだ」と「一次関数に値を代入して計算した」では、後に起きたのはどちら？", "work": "一次関数と二次方程式の10分レッスン", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num00", "text": "日本には約何の島々があり、その最大は本州列島で、世界で7番目に大きい島とされています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num01", "text": "マルテリーにとっては何間で5度目のCEPです。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num02", "text": "今シーズン最初の発病例が報告されたのは何月下旬でした。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num03", "text": "オークランドは何つの港に恵まれ、ビーチがたくさんあります。人気のあるビーチは3つのエリアに分かれています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num04", "text": "今年最大の大会は何月にラスカニタスのポロ競技場で開催されます。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num05", "text": "興味をそそられる村を何分ほど散策するのは価値があります。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num06", "text": "その後何時間のうちに、さらに3つの爆弾が官庁施設の付近で爆発しました。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num07", "text": "NSAとしてカーターを補佐し、何のキャンプ・デイビッド合意、1970年代後半の米中関係の正常化、1979年のイラン人質事件につながったイラン革命、1979年のソビエトのアフガニスタン侵攻など、世界問題を外交的に処理した。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num08", "text": "公園の面積は何 km2にわたり、14の生態圏に分かれており、各圏に異なる野生生物が生息しています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num09", "text": "しかし、こちらの商品の何は中米諸国で関税をかけられていました。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num10", "text": "一部の報告では公式の死者数は何とされ、公式の報告では最大30人が負傷したことが確認されていますが、最終的な人数はまだわかっていません。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num11", "text": "何枚のチャッパン・ボーグ（ヒンドゥー教では、お菓子、果物、ナッツ、料理など、神に供える56種類の食用品）がババ・シャムに供えられました。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num12", "text": "イスラエルは、この協定が結ばれれば何間にわたる峡谷での駐留継続を要求するとしていますが、その一方でパレスチナ自治政府が同意している駐在期間は5年間のみです。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/num13", "text": "ロビン・ウタッパは、何本のフォーと2本のシックスを打って、わずか41球でイニング最高得点となる70ランを記録した。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop00", "text": "何千何も離れた場所にいる相手に電話をかけると自動的に衛星を経由した通話になります。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop01", "text": "何にとっては4年間で5度目のCEPです。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop02", "text": "何の街路には法執行官がいなかったため、一晩中略奪が続いたと伝えられています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop03", "text": "何法の採用、絶対主義から共和主義への移行、愛国心、そして国は単独支配者ではなく国民のものであるという信念など、多くの社会的政治的影響がありました。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop04", "text": "NPWSと何のスポーツ射撃協会（NSW）の提携により、スポーツ射撃協会の狩猟プログラムで有資格ボランティアが募集されました。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop05", "text": "警告の内容は、現時点で何でどのような行動をとっても、宗派間抗争や暴力の拡大、あるいは混沌への滑落を阻止しうると保証できる者はいないというものでした。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop06", "text": "今何最初の発病例が報告されたのは7月下旬でした。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop07", "text": "何では航空事故は珍しくありません。軍民ともに老朽化した整備不足の艦隊を抱え、事故が多発しています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop08", "text": "内陸の水路に沿った散策は休日を過ごすうえで面白い何になるでしょう。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop09", "text": "雪道や凍った道は摩擦が少なく、何道路を走るような運転はできません。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop10", "text": "何は2つの港に恵まれ、ビーチがたくさんあります。人気のあるビーチは3つのエリアに分かれています。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/prop11", "text": "何は、世界最高のポロチームとポロ競技選手を擁することで有名です。", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw00", "text": "「メートル」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw01", "text": "「メキシコ」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw02", "text": "「エーレンストラール」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw03", "text": "「ハラスメント」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw04", "text": "「スッキリ」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw05", "text": "「チャッパン」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw06", "text": "「スタンレー」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw07", "text": "「クルーガー」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw08", "text": "「アスファルト」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}
+{"id": "fleurs_dev/kw09", "text": "「ナイジェリア」について話していた内容は？", "work": "FLEURS dev 日本語講義ストリーム", "cap_pos": 1000000000000000, "now_ms": 1800000000000, "top_k": 10}

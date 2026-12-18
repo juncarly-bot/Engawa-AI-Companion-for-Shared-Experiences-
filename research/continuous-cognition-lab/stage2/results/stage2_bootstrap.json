@@ -1,0 +1,237 @@
+{
+  "works": {
+    "FLEURS dev 日本語講義ストリーム": {
+      "B0_work_pos_recorded": {
+        "n": 36,
+        "success": 0.9444444444444444
+      },
+      "Java_b88d60d_FULL": {
+        "n": 36,
+        "success": 1.0
+      },
+      "M_v1_causal_1hop": {
+        "n": 36,
+        "success": 1.0
+      },
+      "M_v1_lex": {
+        "n": 36,
+        "success": 1.0
+      },
+      "M_v1_no_type": {
+        "n": 36,
+        "success": 1.0
+      },
+      "OldB0": {
+        "n": 36,
+        "success": 0.9444444444444444
+      }
+    },
+    "ピクセルキッチン Pixel Kitchen": {
+      "B0_work_pos_recorded": {
+        "n": 45,
+        "success": 0.6222222222222222
+      },
+      "Java_b88d60d_FULL": {
+        "n": 45,
+        "success": 0.5333333333333333
+      },
+      "M_v1_causal_1hop": {
+        "n": 45,
+        "success": 0.8444444444444444
+      },
+      "M_v1_lex": {
+        "n": 45,
+        "success": 0.8888888888888888
+      },
+      "M_v1_no_type": {
+        "n": 45,
+        "success": 0.8222222222222222
+      },
+      "OldB0": {
+        "n": 45,
+        "success": 0.6
+      }
+    },
+    "一次関数と二次方程式の10分レッスン": {
+      "B0_work_pos_recorded": {
+        "n": 47,
+        "success": 0.48936170212765956
+      },
+      "Java_b88d60d_FULL": {
+        "n": 47,
+        "success": 0.5106382978723404
+      },
+      "M_v1_causal_1hop": {
+        "n": 47,
+        "success": 0.8085106382978723
+      },
+      "M_v1_lex": {
+        "n": 47,
+        "success": 0.851063829787234
+      },
+      "M_v1_no_type": {
+        "n": 47,
+        "success": 0.7659574468085106
+      },
+      "OldB0": {
+        "n": 47,
+        "success": 0.46808510638297873
+      }
+    },
+    "放課後のカフェ After-School Cafe": {
+      "B0_work_pos_recorded": {
+        "n": 45,
+        "success": 0.4
+      },
+      "Java_b88d60d_FULL": {
+        "n": 45,
+        "success": 0.5111111111111111
+      },
+      "M_v1_causal_1hop": {
+        "n": 45,
+        "success": 0.7333333333333333
+      },
+      "M_v1_lex": {
+        "n": 45,
+        "success": 0.8
+      },
+      "M_v1_no_type": {
+        "n": 45,
+        "success": 0.7555555555555555
+      },
+      "OldB0": {
+        "n": 45,
+        "success": 0.4222222222222222
+      }
+    },
+    "蒼穹レース Skyline Sprint": {
+      "B0_work_pos_recorded": {
+        "n": 53,
+        "success": 0.4339622641509434
+      },
+      "Java_b88d60d_FULL": {
+        "n": 53,
+        "success": 0.5283018867924528
+      },
+      "M_v1_causal_1hop": {
+        "n": 53,
+        "success": 0.7358490566037735
+      },
+      "M_v1_lex": {
+        "n": 53,
+        "success": 0.7735849056603774
+      },
+      "M_v1_no_type": {
+        "n": 53,
+        "success": 0.7358490566037735
+      },
+      "OldB0": {
+        "n": 53,
+        "success": 0.41509433962264153
+      }
+    },
+    "霧の遺跡 Mist Relic": {
+      "B0_work_pos_recorded": {
+        "n": 46,
+        "success": 0.5434782608695652
+      },
+      "Java_b88d60d_FULL": {
+        "n": 46,
+        "success": 0.5652173913043478
+      },
+      "M_v1_causal_1hop": {
+        "n": 46,
+        "success": 0.7608695652173914
+      },
+      "M_v1_lex": {
+        "n": 46,
+        "success": 0.8043478260869565
+      },
+      "M_v1_no_type": {
+        "n": 46,
+        "success": 0.717391304347826
+      },
+      "OldB0": {
+        "n": 46,
+        "success": 0.5652173913043478
+      }
+    }
+  },
+  "comparisons": {
+    "Java_vs_M_v1_lex": {
+      "mean_delta": 0.24488057166831192,
+      "genre_deltas": {
+        "FLEURS dev 日本語講義ストリーム": 0.0,
+        "ピクセルキッチン Pixel Kitchen": 0.3555555555555555,
+        "一次関数と二次方程式の10分レッスン": 0.34042553191489366,
+        "放課後のカフェ After-School Cafe": 0.288888888888889,
+        "蒼穹レース Skyline Sprint": 0.24528301886792458,
+        "霧の遺跡 Mist Relic": 0.23913043478260876
+      },
+      "bootstrap_ci95": [
+        0.1374731642609045,
+        0.32102234711628536
+      ],
+      "leave_one_work_out": {
+        "FLEURS dev 日本語講義ストリーム": 0.2938566860019743,
+        "ピクセルキッチン Pixel Kitchen": 0.2227455748908632,
+        "一次関数と二次方程式の10分レッスン": 0.22577157961899558,
+        "放課後のカフェ After-School Cafe": 0.2360789082241965,
+        "蒼穹レース Skyline Sprint": 0.2448000822283894,
+        "霧の遺跡 Mist Relic": 0.24603059904545255
+      },
+      "passes_primary_gate_5pt": true,
+      "note": "6 works/6 genres exploratory pilot; bootstrap over works/genres is unstable and not a 32-work confirmatory CI"
+    },
+    "Java_vs_OldB0": {
+      "mean_delta": -0.038923086072825124,
+      "genre_deltas": {
+        "FLEURS dev 日本語講義ストリーム": -0.05555555555555558,
+        "ピクセルキッチン Pixel Kitchen": 0.06666666666666665,
+        "一次関数と二次方程式の10分レッスン": -0.04255319148936165,
+        "放課後のカフェ After-School Cafe": -0.08888888888888885,
+        "蒼穹レース Skyline Sprint": -0.1132075471698113,
+        "霧の遺跡 Mist Relic": 0.0
+      },
+      "bootstrap_ci95": [
+        -0.08221449068498445,
+        0.009259259259259254
+      ],
+      "leave_one_work_out": {
+        "FLEURS dev 日本語講義ストリーム": -0.03559659217627903,
+        "ピクセルキッチン Pixel Kitchen": -0.06004103662072348,
+        "一次関数と二次方程式の10分レッスン": -0.03819706498951782,
+        "放課後のカフェ After-School Cafe": -0.028929925509612375,
+        "蒼穹レース Skyline Sprint": -0.024066193853427887,
+        "霧の遺跡 Mist Relic": -0.04670770328739014
+      },
+      "passes_primary_gate_5pt": false,
+      "note": "6 works/6 genres exploratory pilot; bootstrap over works/genres is unstable and not a 32-work confirmatory CI"
+    },
+    "Java_vs_B0_work_pos_recorded": {
+      "mean_delta": -0.03585552109979176,
+      "genre_deltas": {
+        "FLEURS dev 日本語講義ストリーム": -0.05555555555555558,
+        "ピクセルキッチン Pixel Kitchen": 0.0888888888888889,
+        "一次関数と二次方程式の10分レッスン": -0.021276595744680826,
+        "放課後のカフェ After-School Cafe": -0.11111111111111105,
+        "蒼穹レース Skyline Sprint": -0.09433962264150941,
+        "霧の遺跡 Mist Relic": -0.021739130434782594
+      },
+      "bootstrap_ci95": [
+        -0.08136602558259652,
+        0.01883372734436567
+      ],
+      "leave_one_work_out": {
+        "FLEURS dev 日本語講義ストリーム": -0.031915514208638994,
+        "ピクセルキッチン Pixel Kitchen": -0.060804403097527895,
+        "一次関数と二次方程式の10分レッスン": -0.038771306170813945,
+        "放課後のカフェ After-School Cafe": -0.0208044030975279,
+        "蒼穹レース Skyline Sprint": -0.024158700791448228,
+        "霧の遺跡 Mist Relic": -0.03867879923279359
+      },
+      "passes_primary_gate_5pt": false,
+      "note": "6 works/6 genres exploratory pilot; bootstrap over works/genres is unstable and not a 32-work confirmatory CI"
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "suite": "Engawa Stage 2 continuous-cognition-stage2",
+  "target_spec_v1": {
+    "works": 64,
+    "genres": 16,
+    "sealed_works": 32,
+    "questions_per_work": 40,
+    "sealed_questions": 1280
+  },
+  "target_met": false,
+  "target_gap_reason": "This session built a 6-work/6-genre exploratory pilot (272 questions, 5 authored visual works + FLEURS dev real-speech split; heterogeneous hard-negative human annotation/adjudication and 64-work collection were not feasible without human annotators; no fabricated works were added to claim completion).",
+  "independent_suite": {
+    "manifest_sha256": "03b6cc5f426afa32a27d5e3d3128ad1a4f53e308ff714a8bfc556fc929ad29e4",
+    "records_sha256": "5db65ab0f256e29cb863007b9faaa92fdb34b3ec061da84366b3dae4d25b2b8c",
+    "queries_sha256": "0921efad34fb669af3224d80cc5c81f65512b4e452addc675eada23d59580514",
+    "answers_sha256": "85d8d5ad6dacfb0c3c39e62cea170cb3834158d6c4a451ca88c09dc859e36e7e",
+    "teacher_visual_qa_sha256": "ebacfe9c76885565673531bf0fa6d673a56cda46cc49075b6e53df235dc6ab67",
+    "pre_gpu_freeze": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-research-stage2\\research\\continuous-cognition-lab\\stage2\\results\\PRE_GPU_FREEZE_v1.json",
+    "post_freeze_amendment": "FLEURS dev duplicate transcripts removed after duplicate audit; visual QA/frames unchanged; teacher outputs only visual QA frames; see LEAKAGE_AUDIT.md",
+    "works": 6,
+    "genres": 6,
+    "questions": 272,
+    "answerable": 272,
+    "rejection_or_unknown": 0,
+    "human_independent_annotation": "not performed (single-author ground truth from authored scripts; no second/third annotators or Cohen kappa)",
+    "freshness": "no pre-training contamination guarantee; newly authored structured materials; FLEURS dev is official public split but cannot guarantee foundation-model non-memorization"
+  },
+  "manifest_rows": [
+    {
+      "split": "sealed_pilot",
+      "genre": "unseen_game_racing",
+      "work": "蒼穹レース Skyline Sprint",
+      "work_key": "skyline",
+      "series": "skyline_series",
+      "people": "ハヤト|ブーストタンク|ミナ|ユウキ|赤いコア",
+      "layouts": "skyline_layout_v1",
+      "hashes": "a01c802bf8a9dfc96d8d7abbd88d7ed22c46bafdf4f7a92088ae86629b38aa40",
+      "n_records": 48,
+      "n_questions": 53,
+      "source": "self_authored",
+      "license": "CC0-like self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "approx_10",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "sealed_pilot",
+      "genre": "unseen_game_puzzle",
+      "work": "霧の遺跡 Mist Relic",
+      "work_key": "mist",
+      "series": "mist_series",
+      "people": "カイ|ソラ|ユウキ|古い手紙|太陽の像|謎の旅人|銀の鍵",
+      "layouts": "mist_layout_v1",
+      "hashes": "a59c2b4bdf80f8b46f8ce1d6b39d6af556b1076147bb44534f6b4b2d05760b05",
+      "n_records": 39,
+      "n_questions": 46,
+      "source": "self_authored",
+      "license": "CC0-like self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "approx_10",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "sealed_pilot",
+      "genre": "unseen_game_cooking",
+      "work": "ピクセルキッチン Pixel Kitchen",
+      "work_key": "kitchen",
+      "series": "kitchen_series",
+      "people": "アキラ|ユウキ|リコ",
+      "layouts": "kitchen_layout_v1",
+      "hashes": "b841d55ef50aea6188552daae29d80a5270d9b0d686c01b1d9a847d58072c061",
+      "n_records": 38,
+      "n_questions": 45,
+      "source": "self_authored",
+      "license": "CC0-like self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "approx_10",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "sealed_pilot",
+      "genre": "conversation_video",
+      "work": "放課後のカフェ After-School Cafe",
+      "work_key": "cafe",
+      "series": "cafe_series",
+      "people": "アキラ|ミナ|ユウキ|リコ|赤い傘",
+      "layouts": "cafe_layout_v1",
+      "hashes": "3ed1895c53503886d130a06c001decf8221a632370d8b4167648541404046eef",
+      "n_records": 44,
+      "n_questions": 45,
+      "source": "self_authored",
+      "license": "CC0-like self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "approx_10",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "sealed_pilot",
+      "genre": "educational_slides",
+      "work": "一次関数と二次方程式の10分レッスン",
+      "work_key": "math",
+      "series": "math_series",
+      "people": "ユウキ|先生",
+      "layouts": "math_layout_v1",
+      "hashes": "a694bd53ca9f39840c768ded1a6113fa8bb899f9fce0f1cacab544aeaba35eca",
+      "n_records": 38,
+      "n_questions": 47,
+      "source": "self_authored",
+      "license": "CC0-like self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "approx_10",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "sealed_pilot",
+      "genre": "real_japanese_speech",
+      "work": "FLEURS dev 日本語講義ストリーム",
+      "work_key": "fleurs_dev",
+      "series": "fleurs_dev_series",
+      "people": "anonymous_speakers",
+      "layouts": "fleurs_dev_layout_v1",
+      "hashes": "e0401ef4d0f1320603c02ac555647768c9187ad8035cf57a11ddadb50f475466",
+      "n_records": 90,
+      "n_questions": 36,
+      "source": "google/fleurs ja_jp dev.tsv",
+      "license": "CC-BY-4.0",
+      "sessions": 1,
+      "duration_minutes": "approx_15_audio",
+      "status": "exploratory_pilot_not_64work_target"
+    },
+    {
+      "split": "train_dev_regression",
+      "genre": "controlled_synthetic",
+      "work": "controlled_v2_seeds_42_101_202_303_404",
+      "work_key": "controlled_v2",
+      "series": "controlled_generator",
+      "people": "synthetic",
+      "layouts": "synthetic_text",
+      "hashes": "310c3cb1098ffd830e8d2ee9a6df476b6e27f6d447b6e44520c2b6e4965fcdf3",
+      "n_records": "5 seeds x ~835",
+      "n_questions": "5 seeds x ~598",
+      "source": "self-authored generator",
+      "license": "self-authored research material",
+      "sessions": 1,
+      "duration_minutes": "synthetic_12_episodes",
+      "status": "regression_and_dev_only"
+    },
+    {
+      "split": "train_dev_distill_pool",
+      "genre": "mixed_controlled_and_tos_regression",
+      "work": "distill_train_pool_254",
+      "work_key": "distill_train_pool",
+      "series": "regression_only",
+      "people": "synthetic+tos_characters",
+      "layouts": "text_only",
+      "hashes": "7c0398c56f0e843c8b5d1b1d508617baaf4e7a8fe541f7fc8de318a07f079cc3",
+      "n_records": 254,
+      "n_questions": 0,
+      "source": "controlled_v2 seeds 42/101/202 + Tears of Steel Japanese subtitles (CC-BY 3.0 Blender Foundation)",
+      "license": "self-authored + CC-BY 3.0 (Tears of Steel subtitles)",
+      "sessions": 1,
+      "duration_minutes": "text_pool",
+      "status": "distillation_train_pool_NOT_sealed_test"
+    }
+  ],
+  "sources_ledger": [
+    {
+      "source": "Tears of Steel (Blender Foundation)",
+      "license": "CC-BY 3.0",
+      "use": "stage-1 regression / ToS dev; not in independent_v2"
+    },
+    {
+      "source": "google/fleurs ja_jp dev.tsv",
+      "license": "CC-BY 4.0",
+      "use": "90 unique real Japanese speech transcripts in independent_v2 (no raw audio stored in git)"
+    },
+    {
+      "source": "Aozora Bunko こころ/坊っちゃん",
+      "license": "public domain",
+      "use": "stage-1 only; not in independent_v2"
+    },
+    {
+      "source": "self-authored games/conversation/math frames and scripts",
+      "license": "self-authored research material",
+      "use": "independent_v2 exploratory sealed pilot"
+    },
+    {
+      "source": "Qwen/Qwen3-VL-8B-Instruct",
+      "license": "Apache-2.0",
+      "use": "teacher labels/captions (outputs stored, weights not stored)"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "suite": "independent_v2",
+  "frozen_before_teacher_outputs": true,
+  "works": {
+    "skyline": {
+      "title": "蒼穹レース Skyline Sprint",
+      "category": "unseen_game_racing",
+      "records": 48,
+      "questions": 53,
+      "teacher_qa": 6
+    },
+    "mist": {
+      "title": "霧の遺跡 Mist Relic",
+      "category": "unseen_game_puzzle",
+      "records": 39,
+      "questions": 46,
+      "teacher_qa": 6
+    },
+    "kitchen": {
+      "title": "ピクセルキッチン Pixel Kitchen",
+      "category": "unseen_game_cooking",
+      "records": 38,
+      "questions": 45,
+      "teacher_qa": 6
+    },
+    "cafe": {
+      "title": "放課後のカフェ After-School Cafe",
+      "category": "conversation_video",
+      "records": 44,
+      "questions": 45,
+      "teacher_qa": 6
+    },
+    "math": {
+      "title": "一次関数と二次方程式の10分レッスン",
+      "category": "educational_slides",
+      "records": 38,
+      "questions": 47,
+      "teacher_qa": 6
+    },
+    "fleurs_dev": {
+      "title": "FLEURS dev 日本語講義ストリーム",
+      "category": "real_japanese_speech",
+      "records": 90,
+      "questions": 36,
+      "teacher_qa": 0
+    }
+  },
+  "n_records": 297,
+  "n_queries": 272,
+  "n_teacher_visual_qa_authored": 30,
+  "rendered_frames": 30,
+  "files": {
+    "records.jsonl": "fa648e2684e0d3a92d9fe3d5e4eeedf80efb1831b894ccab963373ded0e638fc",
+    "queries.jsonl": "9918de1d1031d5e96655b06cef879f1df54b1842498bfab56d4198e83dff46b6",
+    "answers.jsonl": "dc125ecc7278f70413393ebc4df3979d9147ddd404c68874b7689258abd64bde",
+    "teacher_visual_qa.jsonl": "ebacfe9c76885565673531bf0fa6d673a56cda46cc49075b6e53df235dc6ab67"
+  }
+}

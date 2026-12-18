@@ -1,0 +1,5 @@
+# regenerated SQLite test stores (not needed in git)
+results/*.sqlite
+# python cache (parent .gitignore also covers)
+__pycache__/
+*.pyc

@@ -1,0 +1,15 @@
+{
+  "frozen_at_utc": "2026-12-18T10:57:12.656642+00:00",
+  "teacher_outputs_existed_at_freeze": false,
+  "n_authored_visual_qa": 30,
+  "n_caption_intervals": 70,
+  "manifest_sha256": "8e91b29f3cda71799341a57b2ccec91a74206f300880f5075ac3b89e44ee7da4",
+  "files": {
+    "records.jsonl": "fa648e2684e0d3a92d9fe3d5e4eeedf80efb1831b894ccab963373ded0e638fc",
+    "queries.jsonl": "9918de1d1031d5e96655b06cef879f1df54b1842498bfab56d4198e83dff46b6",
+    "answers.jsonl": "dc125ecc7278f70413393ebc4df3979d9147ddd404c68874b7689258abd64bde",
+    "teacher_visual_qa.jsonl": "ebacfe9c76885565673531bf0fa6d673a56cda46cc49075b6e53df235dc6ab67",
+    "extra_intervals.jsonl": "eafe17f14a619f4e094a5a6f18c7a1ee487117589739e8b2b7c09212d8cc722c",
+    "MANIFEST.json": "8e91b29f3cda71799341a57b2ccec91a74206f300880f5075ac3b89e44ee7da4"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "load_s": 3.5,
+  "qa_n": 30,
+  "qa_accuracy": 1.0,
+  "qa_by_work": {
+    "蒼穹レース Skyline Sprint": {
+      "n": 6,
+      "acc": 1.0
+    },
+    "霧の遺跡 Mist Relic": {
+      "n": 6,
+      "acc": 1.0
+    },
+    "ピクセルキッチン Pixel Kitchen": {
+      "n": 6,
+      "acc": 1.0
+    },
+    "放課後のカフェ After-School Cafe": {
+      "n": 6,
+      "acc": 1.0
+    },
+    "一次関数と二次方程式の10分レッスン": {
+      "n": 6,
+      "acc": 1.0
+    }
+  },
+  "label_distribution": {
+    "A": 8,
+    "B": 8,
+    "C": 7,
+    "D": 7
+  },
+  "pred_distribution": {
+    "A": 8,
+    "B": 8,
+    "C": 7,
+    "D": 7
+  },
+  "qa_latency_mean_s": 6.54,
+  "qa_latency_p95_s": 6.47,
+  "qa_tokens_per_s": 0.31,
+  "peak_allocated_mb": 5077.1,
+  "peak_reserved_mb": 20504.0
+}

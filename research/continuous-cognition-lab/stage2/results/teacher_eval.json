@@ -1,0 +1,148 @@
+{
+  "teacher_qa": {
+    "n_valid": 30,
+    "accuracy": 1.0,
+    "by_work": {
+      "蒼穹レース Skyline Sprint": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "霧の遺跡 Mist Relic": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "ピクセルキッチン Pixel Kitchen": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "放課後のカフェ After-School Cafe": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "一次関数と二次方程式の10分レッスン": {
+        "n": 6,
+        "acc": 1.0
+      }
+    },
+    "error_entries": 0,
+    "qa_metrics": {
+      "model": "Qwen/Qwen3-VL-8B-Instruct",
+      "load_s": 3.5,
+      "qa_n": 30,
+      "qa_accuracy": 1.0,
+      "qa_by_work": {
+        "蒼穹レース Skyline Sprint": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "霧の遺跡 Mist Relic": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "ピクセルキッチン Pixel Kitchen": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "放課後のカフェ After-School Cafe": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "一次関数と二次方程式の10分レッスン": {
+          "n": 6,
+          "acc": 1.0
+        }
+      },
+      "label_distribution": {
+        "A": 8,
+        "B": 8,
+        "C": 7,
+        "D": 7
+      },
+      "pred_distribution": {
+        "A": 8,
+        "B": 8,
+        "C": 7,
+        "D": 7
+      },
+      "qa_latency_mean_s": 6.54,
+      "qa_latency_p95_s": 6.47,
+      "qa_tokens_per_s": 0.31,
+      "peak_allocated_mb": 5077.1,
+      "peak_reserved_mb": 20504.0
+    }
+  },
+  "teacher_observations": {
+    "n_captions": 71,
+    "by_work": {
+      "skyline": 15,
+      "mist": 14,
+      "kitchen": 14,
+      "cafe": 14,
+      "math": 14
+    },
+    "caption_latency_mean_s": 7.934366197183097
+  },
+  "retrieval": {
+    "oracle_visual": {
+      "work_equal_success": 0.8529809084039095,
+      "micro_all_query_success": 0.8455882352941176,
+      "av_visual_n": 15,
+      "av_visual_work_equal_success": 0.6,
+      "av_visual_micro_success": 0.6,
+      "av_visual_by_qtype": {
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        }
+      }
+    },
+    "teacher_visual": {
+      "work_equal_success": 0.8347844510770175,
+      "micro_all_query_success": 0.8272058823529411,
+      "av_visual_n": 15,
+      "av_visual_work_equal_success": 0.26666666666666666,
+      "av_visual_micro_success": 0.26666666666666666,
+      "av_visual_by_qtype": {
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.26666666666666666,
+          "all_query_success": 0.26666666666666666,
+          "success_top5": 0.3333333333333333,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.13333333333333333
+        }
+      }
+    },
+    "oracle_audio_text_no_visual": {
+      "work_equal_success": 0.8213190028385601,
+      "micro_all_query_success": 0.8125,
+      "av_visual_n": 15,
+      "av_visual_work_equal_success": 0.0,
+      "av_visual_micro_success": 0.0,
+      "av_visual_by_qtype": {
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.0,
+          "all_query_success": 0.0,
+          "success_top5": 0.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      }
+    }
+  },
+  "mapped_visual_evidence": {
+    "oracle_visual": null,
+    "teacher_visual": 56,
+    "oracle_audio_text_no_visual": null
+  },
+  "caption_char_overlap_with_oracle_nearby": 0.17841353063214388,
+  "caption_overlap_n_pairs": 16
+}

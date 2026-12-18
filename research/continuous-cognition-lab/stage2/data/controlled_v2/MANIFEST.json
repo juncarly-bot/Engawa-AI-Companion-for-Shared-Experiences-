@@ -1,0 +1,67 @@
+{
+  "suite": "controlled_v2",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "files": {
+    "42": {
+      "seed": 42,
+      "records": 836,
+      "queries": 598,
+      "order_queries": 120,
+      "hashes": {
+        "records.jsonl": "d276d632b92da96c45ed2b972540b9574a56cadb1fe1aed8e3c89b8f345e3a2f",
+        "queries.jsonl": "bddbbf5a5e3ac0142f562930815fc833b95cbfc541ba71fae1d1168640716731",
+        "answers.jsonl": "7d400199ed1a92db33b23f578b9a68bad6bf757fe635ab198b4b25ed9b67a944"
+      }
+    },
+    "101": {
+      "seed": 101,
+      "records": 833,
+      "queries": 595,
+      "order_queries": 120,
+      "hashes": {
+        "records.jsonl": "bd5b2ac2da5d3f874fafac78097c4504a043402fb17d6bcb45d4f01bfa147016",
+        "queries.jsonl": "e7af44ed46ec286cce69f23e19b50584034997cb294218d418c4587072cbf225",
+        "answers.jsonl": "c0bfc2cc6f497b3d289ddd9295be8f0ee5c067ed6cca8d77cbfa9a751833ea02"
+      }
+    },
+    "202": {
+      "seed": 202,
+      "records": 827,
+      "queries": 590,
+      "order_queries": 120,
+      "hashes": {
+        "records.jsonl": "01ea4251f57a3e412d7ce95324b7f01b3d98898e38750f77cc93dba1ade693d2",
+        "queries.jsonl": "743ede75fa5877233dbf4f2db9f2c8b1b1482f7a0e97851e55c446c8e6709743",
+        "answers.jsonl": "6aa9b0a214046dbee19ae2870acceffe4726f87dda7fbb7ffacc371e9b56f342"
+      }
+    },
+    "303": {
+      "seed": 303,
+      "records": 839,
+      "queries": 604,
+      "order_queries": 120,
+      "hashes": {
+        "records.jsonl": "04419b6b11f2410a03f67fd4d5b0a35b0e29c4ec9dd9f4ebbdfd6360a2eaaa36",
+        "queries.jsonl": "4bf532ea0fd72e78507a84d87be8415300485bef42ccc2f2de61810b338aa1a5",
+        "answers.jsonl": "c307286655b98960c4479bbeac5151b1f16da5af38bc61bccd1f8d456c3ace0e"
+      }
+    },
+    "404": {
+      "seed": 404,
+      "records": 841,
+      "queries": 606,
+      "order_queries": 120,
+      "hashes": {
+        "records.jsonl": "5f23e44f156fd5f7098fa9ae3ed6e72ee914d0f51cde659d8056db89f20e9680",
+        "queries.jsonl": "b7f94b8c4df172e16dd2e89791b26eee31b4cfe78e291e65f515b6f73ba3ed30",
+        "answers.jsonl": "c3437c4b1b3c89ea1f6495e0714c6ee7297054721adbabc25e6b874908e3d37f"
+      }
+    }
+  }
+}
