@@ -4,7 +4,8 @@
   "branch": "research/continuous-cognition-stage3",
   "base_branch": "research/continuous-cognition-stage2",
   "base_commit": "33580f3",
-  "stage3_commit_note": "This file is part of the final Stage-3 commit; the commit hash is reported in the final response and git log.",
+  "main_artifacts_commit": "2cc42f51a4e41782f6f4ca8e5109319dcaeb3c3d",
+  "stage3_commit_note": "Main artifacts are in 2cc42f5; this metadata update and results/SHA256SUMS.txt regeneration are in the subsequent commit whose hash is reported in the final response and git log.",
   "status": "completed_with_explicit_gaps",
   "budget": {
     "cu_start": 125.25,

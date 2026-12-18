@@ -2,7 +2,7 @@
 
 - ブランチ: `research/continuous-cognition-stage3`（起点 `origin/research/continuous-cognition-stage2`、第二次コミット `33580f3`）
 - 作業ディレクトリ: `research/continuous-cognition-lab/stage3/`
-- 成果物コミット: **主要成果物コミットは本ファイルを含むコミット（`git log -1` 参照）。本文書のコミットハッシュ確定後に別コミットで本行を更新し、最終回答で確定ハッシュを報告する。**
+- 成果物コミット: **主要成果物コミット `2cc42f51a4e41782f6f4ca8e5109319dcaeb3c3d`（`2cc42f5`）**。本ファイルのコミットハッシュ追記と `results/SHA256SUMS.txt` 再生成のみを後続コミットで行い、その確定ハッシュ（`git log -1`）を最終回答で報告する。
 - 注記: 本報告は**合成データの結果と実データの結果を分離**し、未実施・未検証・推定を明記する。Astra 封印評価・人手評価・Android 実機評価は**未実施**。合成結果を実作品性能として扱わない。
 
 ---
@@ -135,4 +135,4 @@
   - `MODEL_COMPARISON.csv`, `ABLATION_RESULTS.csv`, `FAILURE_ANALYSIS.md`
   - `ANDROID_INTEGRATION_HANDOFF.md`, `INDEPENDENT_EVALUATION_HANDOFF.md`, `REPRODUCE.md`, `CU_USAGE.md`, `RESEARCH_STATE.json`
 - 追加成果物: `results/`（全実験 JSON/CSV/ログ、蒸留線形重み 2 件、`SHA256SUMS.txt`）、`scripts/`（再現スクリプト）、`gpu/`（L4 スクリプト、ログ、`outputs/` の教師 v2 500 件・音声キャプション 10 件・指標）、`data/dev_worlds/`（合成コーパス）、`data/teacher_quality_items.jsonl`、`data/audio_clips.json`、`astra_handoff/`（公開 handoff・interface）、`independent_submission/`。
-- コミット: 本ブランチ最新コミット（`git log -1`）。起点は `33580f3`。研究ブランチのみ push し、Android 本体・第一次研究・監査ブランチは変更していない。確定コミットハッシュは最終回答で報告する。
+- コミット: 主要成果物コミット **`2cc42f51a4e41782f6f4ca8e5109319dcaeb3c3d`（`2cc42f5`）**、その後に本ハッシュ追記・`SHA256SUMS.txt` 再生成のみのメタコミット（`git log -1`、最終回答で報告）。起点は `33580f3`。研究ブランチのみ push し、Android 本体・第一次研究・監査ブランチは変更していない。
