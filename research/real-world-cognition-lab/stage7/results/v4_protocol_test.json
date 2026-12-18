@@ -1,0 +1,21 @@
+{
+  "protocol": "run.py JSONL stdin/stdout one independent query per line; outputs {qid, answer|null, ids<=6}",
+  "test_requests": 2,
+  "outputs": [
+    {
+      "qid": "proto_1",
+      "answer": "HPは50",
+      "ids": [
+        "e2"
+      ]
+    },
+    {
+      "qid": "proto_2",
+      "answer": null,
+      "ids": []
+    }
+  ],
+  "returncode": 0,
+  "elapsed_s": 1.25,
+  "schema_ok": true
+}

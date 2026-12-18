@@ -1,0 +1,457 @@
+{
+  "detectors": {
+    "public_frcnn": {
+      "chosen_threshold_devF1": 0.45,
+      "source": "MOT17 public FRCNN det.txt (Stage6 baseline)",
+      "license": "MOT17 research",
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.8453,
+          "recall": 0.5849,
+          "f1": 0.6914,
+          "tp": 7510,
+          "fp": 1374,
+          "fn": 5329,
+          "detA": 0.5284,
+          "threshold": 0.45,
+          "ap50": 0.5616
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.8923,
+          "recall": 0.5677,
+          "f1": 0.6939,
+          "tp": 6609,
+          "fp": 798,
+          "fn": 5033,
+          "detA": 0.5313,
+          "threshold": 0.45,
+          "ap50": 0.5824
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.9758,
+          "recall": 0.5894,
+          "f1": 0.7349,
+          "tp": 5562,
+          "fp": 138,
+          "fn": 3874,
+          "detA": 0.5809,
+          "threshold": 0.45,
+          "ap50": 0.6059
+        }
+      },
+      "ap50_dev": {
+        "MOT17-10-FRCNN": 0.5616,
+        "MOT17-13-FRCNN": 0.5824
+      },
+      "ap50_test": {
+        "MOT17-11-FRCNN": 0.6059
+      },
+      "detector_ms_per_frame_mean": null,
+      "n_dets_raw": {
+        "MOT17-10-FRCNN": 9701,
+        "MOT17-13-FRCNN": 8442,
+        "MOT17-11-FRCNN": 6007
+      }
+    },
+    "ssdlite320": {
+      "error": "missing detections"
+    },
+    "fasterrcnn_mv3": {
+      "error": "missing detections"
+    },
+    "yolo11s": {
+      "chosen_threshold_devF1": 0.15,
+      "source": "yolo11s.pt",
+      "license": "ultralytics AGPL-3.0 / model weights research use; RT-DETR Apache-2.0 origin",
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.6709,
+          "recall": 0.6455,
+          "f1": 0.658,
+          "tp": 8288,
+          "fp": 4066,
+          "fn": 4551,
+          "detA": 0.4903,
+          "threshold": 0.15,
+          "ap50": 0.6427
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.7577,
+          "recall": 0.531,
+          "f1": 0.6244,
+          "tp": 6182,
+          "fp": 1977,
+          "fn": 5460,
+          "detA": 0.4539,
+          "threshold": 0.15,
+          "ap50": 0.5938
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.6046,
+          "recall": 0.678,
+          "f1": 0.6392,
+          "tp": 6398,
+          "fp": 4184,
+          "fn": 3038,
+          "detA": 0.4698,
+          "threshold": 0.15,
+          "ap50": 0.6589
+        }
+      },
+      "ap50_dev": {
+        "MOT17-10-FRCNN": 0.6427,
+        "MOT17-13-FRCNN": 0.5938
+      },
+      "ap50_test": {
+        "MOT17-11-FRCNN": 0.6589
+      },
+      "detector_ms_per_frame_mean": 16.15,
+      "n_dets_raw": {
+        "MOT17-10-FRCNN": 34259,
+        "MOT17-13-FRCNN": 26838,
+        "MOT17-11-FRCNN": 31240
+      }
+    },
+    "rtdetr_l": {
+      "chosen_threshold_devF1": 0.3,
+      "source": "rtdetr-l.pt",
+      "license": "ultralytics AGPL-3.0 / model weights research use; RT-DETR Apache-2.0 origin",
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.7238,
+          "recall": 0.5969,
+          "f1": 0.6542,
+          "tp": 7663,
+          "fp": 2924,
+          "fn": 5176,
+          "detA": 0.4861,
+          "threshold": 0.3,
+          "ap50": 0.6436
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.7285,
+          "recall": 0.5234,
+          "f1": 0.6091,
+          "tp": 6093,
+          "fp": 2271,
+          "fn": 5549,
+          "detA": 0.4379,
+          "threshold": 0.3,
+          "ap50": 0.6018
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.5881,
+          "recall": 0.6859,
+          "f1": 0.6333,
+          "tp": 6472,
+          "fp": 4532,
+          "fn": 2964,
+          "detA": 0.4633,
+          "threshold": 0.3,
+          "ap50": 0.6744
+        }
+      },
+      "ap50_dev": {
+        "MOT17-10-FRCNN": 0.6436,
+        "MOT17-13-FRCNN": 0.6018
+      },
+      "ap50_test": {
+        "MOT17-11-FRCNN": 0.6744
+      },
+      "detector_ms_per_frame_mean": 44.04,
+      "n_dets_raw": {
+        "MOT17-10-FRCNN": 61540,
+        "MOT17-13-FRCNN": 73111,
+        "MOT17-11-FRCNN": 91082
+      }
+    }
+  },
+  "thresholds_grid": {
+    "public_frcnn": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.6844,
+        "dev_precision": 0.8045,
+        "dev_recall": 0.5955,
+        "dev_detA": 0.5202
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.6868,
+        "dev_precision": 0.8202,
+        "dev_recall": 0.591,
+        "dev_detA": 0.5231
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.6884,
+        "dev_precision": 0.8314,
+        "dev_recall": 0.5875,
+        "dev_detA": 0.5248
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.6893,
+        "dev_precision": 0.8389,
+        "dev_recall": 0.5853,
+        "dev_detA": 0.5258
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.69,
+        "dev_precision": 0.8462,
+        "dev_recall": 0.5827,
+        "dev_detA": 0.5267
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.6906,
+        "dev_precision": 0.8521,
+        "dev_recall": 0.581,
+        "dev_detA": 0.5274
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.6912,
+        "dev_precision": 0.858,
+        "dev_recall": 0.5791,
+        "dev_detA": 0.5281
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.6921,
+        "dev_precision": 0.8637,
+        "dev_recall": 0.5778,
+        "dev_detA": 0.5292
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.6926,
+        "dev_precision": 0.8688,
+        "dev_recall": 0.5763,
+        "dev_detA": 0.5298
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.6926,
+        "dev_precision": 0.8731,
+        "dev_recall": 0.5745,
+        "dev_detA": 0.5298
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.6921,
+        "dev_precision": 0.8815,
+        "dev_recall": 0.5703,
+        "dev_detA": 0.5292
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.6917,
+        "dev_precision": 0.8919,
+        "dev_recall": 0.5655,
+        "dev_detA": 0.5287
+      },
+      {
+        "thr": 0.8,
+        "dev_f1": 0.689,
+        "dev_precision": 0.9046,
+        "dev_recall": 0.5573,
+        "dev_detA": 0.5256
+      }
+    ],
+    "yolo11s": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.5603,
+        "dev_precision": 0.4695,
+        "dev_recall": 0.6992,
+        "dev_detA": 0.3892
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.6281,
+        "dev_precision": 0.6265,
+        "dev_recall": 0.6359,
+        "dev_detA": 0.4578
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.6412,
+        "dev_precision": 0.7143,
+        "dev_recall": 0.5882,
+        "dev_detA": 0.4721
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.6379,
+        "dev_precision": 0.7718,
+        "dev_recall": 0.5504,
+        "dev_detA": 0.4689
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.628,
+        "dev_precision": 0.8125,
+        "dev_recall": 0.519,
+        "dev_detA": 0.459
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.6137,
+        "dev_precision": 0.8408,
+        "dev_recall": 0.4906,
+        "dev_detA": 0.4444
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.5971,
+        "dev_precision": 0.8623,
+        "dev_recall": 0.4641,
+        "dev_detA": 0.4278
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.5762,
+        "dev_precision": 0.8764,
+        "dev_recall": 0.4368,
+        "dev_detA": 0.4075
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.5543,
+        "dev_precision": 0.8906,
+        "dev_recall": 0.4103,
+        "dev_detA": 0.387
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.5284,
+        "dev_precision": 0.9009,
+        "dev_recall": 0.3822,
+        "dev_detA": 0.3633
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.4667,
+        "dev_precision": 0.9205,
+        "dev_recall": 0.3211,
+        "dev_detA": 0.3099
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.3712,
+        "dev_precision": 0.9432,
+        "dev_recall": 0.2384,
+        "dev_detA": 0.2339
+      },
+      {
+        "thr": 0.8,
+        "dev_f1": 0.1961,
+        "dev_precision": 0.9605,
+        "dev_recall": 0.1119,
+        "dev_detA": 0.1113
+      }
+    ],
+    "rtdetr_l": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.2514,
+        "dev_precision": 0.1493,
+        "dev_recall": 0.8048,
+        "dev_detA": 0.144
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.369,
+        "dev_precision": 0.2435,
+        "dev_recall": 0.7721,
+        "dev_detA": 0.2268
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.5029,
+        "dev_precision": 0.3905,
+        "dev_recall": 0.7108,
+        "dev_detA": 0.3367
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.5837,
+        "dev_precision": 0.528,
+        "dev_recall": 0.6535,
+        "dev_detA": 0.4128
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.6189,
+        "dev_precision": 0.6377,
+        "dev_recall": 0.6014,
+        "dev_detA": 0.4486
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.6317,
+        "dev_precision": 0.7262,
+        "dev_recall": 0.5601,
+        "dev_detA": 0.462
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.6278,
+        "dev_precision": 0.7885,
+        "dev_recall": 0.5239,
+        "dev_detA": 0.4582
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.6123,
+        "dev_precision": 0.8298,
+        "dev_recall": 0.489,
+        "dev_detA": 0.4421
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.5941,
+        "dev_precision": 0.8579,
+        "dev_recall": 0.4589,
+        "dev_detA": 0.424
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.5754,
+        "dev_precision": 0.8793,
+        "dev_recall": 0.4326,
+        "dev_detA": 0.4058
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.5354,
+        "dev_precision": 0.9148,
+        "dev_recall": 0.3837,
+        "dev_detA": 0.3682
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.4722,
+        "dev_precision": 0.9441,
+        "dev_recall": 0.3216,
+        "dev_detA": 0.3137
+      },
+      {
+        "thr": 0.8,
+        "dev_f1": 0.3429,
+        "dev_precision": 0.9735,
+        "dev_recall": 0.2151,
+        "dev_detA": 0.213
+      }
+    ]
+  },
+  "note": "MOT17 human GT boxes (class 1, IoU .5). Dev=10/13 (used for threshold selection), NEW independent test=11. Detector ms on T4/Colab GPU per frame, excluding JPEG decode (torchvision) / including ultralytics pre+post."
+}

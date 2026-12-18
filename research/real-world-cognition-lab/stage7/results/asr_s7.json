@@ -1,0 +1,1003 @@
+{
+  "dataset": "FLEURS test split (new independent; Stage6 used dev). 16 evenly-spaced clips/language; BBB film audio BGM artificial mixtures SNR10/5/0, deterministic offsets.",
+  "selection": "16 evenly spaced row indices in test.tsv (rows sorted as released); no cherry-pick",
+  "n_clips_per_lang": 16,
+  "conditions": [
+    "clean",
+    "snr10",
+    "snr5",
+    "snr0"
+  ],
+  "data": {
+    "ja_jp": {
+      "n": 16,
+      "total_dur_s": 206.8,
+      "mean_dur_s": 12.92,
+      "selected_row_indices": [
+        0,
+        43,
+        87,
+        130,
+        173,
+        216,
+        260,
+        303,
+        346,
+        389,
+        433,
+        476,
+        519,
+        562,
+        606,
+        649
+      ],
+      "n_rows": 650,
+      "license": "CC-BY-4.0 (FLEURS)",
+      "example_ref": "技術決定論のほとんどの解釈は、2つの一般論を共有しています。1つは技術の発展自体が文化的・政治的な影響を大きく超えた道を"
+    },
+    "en_us": {
+      "n": 16,
+      "total_dur_s": 162.1,
+      "mean_dur_s": 10.13,
+      "selected_row_indices": [
+        0,
+        43,
+        86,
+        129,
+        172,
+        215,
+        258,
+        301,
+        345,
+        388,
+        431,
+        474,
+        517,
+        560,
+        603,
+        646
+      ],
+      "n_rows": 647,
+      "license": "CC-BY-4.0 (FLEURS)",
+      "example_ref": "Unfortunately, studying traffic flow is difficult because dr"
+    },
+    "cmn_hans_cn": {
+      "n": 16,
+      "total_dur_s": 194.8,
+      "mean_dur_s": 12.18,
+      "selected_row_indices": [
+        0,
+        63,
+        126,
+        189,
+        252,
+        315,
+        378,
+        441,
+        503,
+        566,
+        629,
+        692,
+        755,
+        818,
+        881,
+        944
+      ],
+      "n_rows": 945,
+      "license": "CC-BY-4.0 (FLEURS)",
+      "example_ref": "特朗普与土耳其总统雷杰普·塔伊普·埃尔多安（Recep Tayyip Erdoğan）通话后发表了声明。"
+    }
+  },
+  "methods": {
+    "whisper_small_hf": {
+      "ja_jp": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0898,
+          "per_clip_cer": [
+            0.0721,
+            0.1765,
+            0.0476,
+            0.0455,
+            0.1852,
+            0.1429,
+            0.0385,
+            0.1579,
+            0.0,
+            0.0667,
+            0.1316,
+            0.0189,
+            0.0909,
+            0.0638,
+            0.1212,
+            0.1111
+          ],
+          "mean_clip_cer": 0.0919,
+          "metric": "cer",
+          "latency_mean_s": 0.837,
+          "hyp_example": "技術決定路のほとんどの解釈は、二つの一般路を共有しています。一つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう一つは技術が社会的"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.0998,
+          "per_clip_cer": [
+            0.045,
+            0.2353,
+            0.0476,
+            0.0909,
+            0.1296,
+            0.2286,
+            0.0385,
+            0.1053,
+            0.0,
+            0.0889,
+            0.1316,
+            0.0189,
+            0.1455,
+            0.0638,
+            0.2121,
+            0.0833
+          ],
+          "mean_clip_cer": 0.1041,
+          "metric": "cer",
+          "latency_mean_s": 0.81,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.0948,
+          "per_clip_cer": [
+            0.045,
+            0.2353,
+            0.0476,
+            0.0909,
+            0.1481,
+            0.1857,
+            0.0,
+            0.1579,
+            0.0,
+            0.0667,
+            0.1316,
+            0.0189,
+            0.1091,
+            0.0638,
+            0.1818,
+            0.1389
+          ],
+          "mean_clip_cer": 0.1013,
+          "metric": "cer",
+          "latency_mean_s": 0.823,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.1272,
+          "per_clip_cer": [
+            0.0541,
+            0.0882,
+            0.0476,
+            0.2727,
+            0.1481,
+            0.2,
+            0.0,
+            0.1053,
+            0.1379,
+            0.1111,
+            0.2368,
+            0.0189,
+            0.2545,
+            0.0638,
+            0.2727,
+            0.1944
+          ],
+          "mean_clip_cer": 0.1379,
+          "metric": "cer",
+          "latency_mean_s": 0.817,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般論を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的"
+        }
+      },
+      "en_us": {
+        "clean": {
+          "n": 16,
+          "wer": 0.0862,
+          "per_clip_wer": [
+            0.2353,
+            0.0857,
+            0.0,
+            0.0833,
+            0.25,
+            0.0,
+            0.2083,
+            0.1739,
+            0.0,
+            0.0455,
+            0.0385,
+            0.0833,
+            0.0625,
+            0.0303,
+            0.0476,
+            0.1071
+          ],
+          "mean_clip_wer": 0.0907,
+          "metric": "wer",
+          "latency_mean_s": 0.504,
+          "hyp_example": "Unfortunately, stunning traffic flow is difficult because driver behavior cannot"
+        },
+        "snr10": {
+          "n": 16,
+          "wer": 0.0948,
+          "per_clip_wer": [
+            0.2353,
+            0.0857,
+            0.0,
+            0.0833,
+            0.25,
+            0.0,
+            0.2083,
+            0.087,
+            0.0,
+            0.0455,
+            0.0385,
+            0.0833,
+            0.0625,
+            0.0303,
+            0.0,
+            0.3214
+          ],
+          "mean_clip_wer": 0.0957,
+          "metric": "wer",
+          "latency_mean_s": 0.531,
+          "hyp_example": "Unfortunately, stunning traffic flow is difficult because driver behavior cannot"
+        },
+        "snr5": {
+          "n": 16,
+          "wer": 0.1034,
+          "per_clip_wer": [
+            0.2353,
+            0.0571,
+            0.25,
+            0.0833,
+            0.25,
+            0.0526,
+            0.2083,
+            0.0,
+            0.0,
+            0.0455,
+            0.1154,
+            0.0833,
+            0.0625,
+            0.0606,
+            0.0476,
+            0.25
+          ],
+          "mean_clip_wer": 0.1126,
+          "metric": "wer",
+          "latency_mean_s": 0.514,
+          "hyp_example": "Unfortunately, stunning traffic flow is difficult because driver behavior cannot"
+        },
+        "snr0": {
+          "n": 16,
+          "wer": 0.1466,
+          "per_clip_wer": [
+            0.2353,
+            0.1143,
+            0.1667,
+            0.1667,
+            0.25,
+            0.2105,
+            0.2917,
+            0.087,
+            0.0417,
+            0.0455,
+            0.3462,
+            0.0833,
+            0.1875,
+            0.0303,
+            0.0476,
+            0.1786
+          ],
+          "mean_clip_wer": 0.1552,
+          "metric": "wer",
+          "latency_mean_s": 0.506,
+          "hyp_example": "Unfortunately, stunning traffic flow is difficult because driver behavior cannot"
+        }
+      },
+      "cmn_hans_cn": {
+        "clean": {
+          "n": 16,
+          "cer": 0.2323,
+          "per_clip_cer": [
+            0.6667,
+            0.3103,
+            0.3529,
+            0.1136,
+            0.3824,
+            0.3488,
+            0.1538,
+            0.0426,
+            0.2188,
+            0.1458,
+            0.1053,
+            0.0635,
+            0.4118,
+            0.371,
+            0.119,
+            0.087
+          ],
+          "mean_clip_cer": 0.2433,
+          "metric": "cer",
+          "latency_mean_s": 0.769,
+          "hyp_example": "特朗普與土耳其總統雷介普塔伊普艾爾端通話後發表了聲明"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.2646,
+          "per_clip_cer": [
+            0.6222,
+            0.3103,
+            0.3824,
+            0.1364,
+            0.4118,
+            0.3488,
+            0.1538,
+            0.0851,
+            0.5938,
+            0.3958,
+            0.1053,
+            0.0317,
+            0.4118,
+            0.1613,
+            0.3333,
+            0.087
+          ],
+          "mean_clip_cer": 0.2857,
+          "metric": "cer",
+          "latency_mean_s": 0.748,
+          "hyp_example": "特朗普與土耳其總統雷傑普塔伊普安爾多安通話後發表了聲明"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.3,
+          "per_clip_cer": [
+            0.6222,
+            0.069,
+            0.4412,
+            0.2273,
+            0.3824,
+            0.3488,
+            0.1538,
+            0.2128,
+            0.8438,
+            0.4375,
+            0.0,
+            0.0635,
+            0.4118,
+            0.371,
+            0.1429,
+            0.2174
+          ],
+          "mean_clip_cer": 0.3091,
+          "metric": "cer",
+          "latency_mean_s": 0.76,
+          "hyp_example": "特朗普與土耳其總統雷傑普塔伊普安爾多安通話後發表了聲明"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.3308,
+          "per_clip_cer": [
+            0.6889,
+            0.4483,
+            0.3824,
+            0.1136,
+            0.4118,
+            0.6512,
+            0.2692,
+            0.0638,
+            0.375,
+            0.3958,
+            0.1053,
+            0.0635,
+            0.5882,
+            0.371,
+            0.1667,
+            0.4783
+          ],
+          "mean_clip_cer": 0.3483,
+          "metric": "cer",
+          "latency_mean_s": 0.754,
+          "hyp_example": "特朗普與土耳其總統雷傑普塔伊普南爾多安通話號碼發掘了生命"
+        }
+      }
+    },
+    "whisper_small_hf+spectral_sub": {
+      "ja_jp": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0873,
+          "per_clip_cer": [
+            0.0541,
+            0.1765,
+            0.0476,
+            0.0455,
+            0.1852,
+            0.1429,
+            0.0385,
+            0.1579,
+            0.0,
+            0.0667,
+            0.1316,
+            0.0189,
+            0.0909,
+            0.0638,
+            0.1212,
+            0.1111
+          ],
+          "mean_clip_cer": 0.0908,
+          "metric": "cer",
+          "latency_mean_s": 0.829,
+          "hyp_example": "技術決定論のほとんどの解釈は、二つの一般論を共有しています。一つは、技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう一つは、技術が社"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.0985,
+          "per_clip_cer": [
+            0.045,
+            0.1765,
+            0.0476,
+            0.2045,
+            0.1667,
+            0.1714,
+            0.0,
+            0.1842,
+            0.0,
+            0.0667,
+            0.1316,
+            0.0189,
+            0.1273,
+            0.0638,
+            0.2121,
+            0.0556
+          ],
+          "mean_clip_cer": 0.1045,
+          "metric": "cer",
+          "latency_mean_s": 0.83,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.0935,
+          "per_clip_cer": [
+            0.0541,
+            0.2941,
+            0.0476,
+            0.0227,
+            0.1481,
+            0.2,
+            0.0,
+            0.1579,
+            0.0,
+            0.0444,
+            0.1316,
+            0.0189,
+            0.0909,
+            0.0638,
+            0.1818,
+            0.1389
+          ],
+          "mean_clip_cer": 0.0997,
+          "metric": "cer",
+          "latency_mean_s": 0.827,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道を立っていること、もう1つは技術が社会的に"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.1347,
+          "per_clip_cer": [
+            0.0811,
+            0.1176,
+            0.0476,
+            0.2955,
+            0.1481,
+            0.2143,
+            0.0,
+            0.1579,
+            0.1034,
+            0.1111,
+            0.2368,
+            0.0189,
+            0.2909,
+            0.0638,
+            0.1818,
+            0.1944
+          ],
+          "mean_clip_cer": 0.1415,
+          "metric": "cer",
+          "latency_mean_s": 0.824,
+          "hyp_example": "技術決定論のほとんどの対策は、2つの一般論を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道を立たせていること、もう1つは技術が社会的"
+        }
+      }
+    },
+    "sensevoice_small_funasr": {
+      "ja_jp": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0536,
+          "per_clip_cer": [
+            0.0631,
+            0.1471,
+            0.0635,
+            0.0,
+            0.1852,
+            0.0429,
+            0.0,
+            0.0526,
+            0.0,
+            0.0,
+            0.1053,
+            0.0566,
+            0.0545,
+            0.0,
+            0.0303,
+            0.0278
+          ],
+          "mean_clip_cer": 0.0518,
+          "metric": "cer",
+          "latency_mean_s": 0.111,
+          "hyp_example": "技術決定論のほとんどの解釈は二つの一般論を共有しています一つは技術の発展自体が文化的政治的な影響を大きく超えた道を語っていることもう一つは技術が社会的に条件付け"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.0611,
+          "per_clip_cer": [
+            0.0541,
+            0.2059,
+            0.0635,
+            0.0455,
+            0.1852,
+            0.0571,
+            0.0,
+            0.0526,
+            0.0,
+            0.0222,
+            0.1053,
+            0.0377,
+            0.0545,
+            0.0213,
+            0.0606,
+            0.0278
+          ],
+          "mean_clip_cer": 0.0621,
+          "metric": "cer",
+          "latency_mean_s": 0.126,
+          "hyp_example": "技術決定論のほとんどの解釈は二つの一般論を共有しています一つは技術の発展自体が文化的政治的な影響を大きく超えた道をたっていることもう一つは技術が社会的に条件付け"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.0686,
+          "per_clip_cer": [
+            0.0631,
+            0.1471,
+            0.0794,
+            0.0,
+            0.2037,
+            0.0571,
+            0.0192,
+            0.0789,
+            0.0,
+            0.0222,
+            0.1316,
+            0.0566,
+            0.0727,
+            0.0213,
+            0.0606,
+            0.0833
+          ],
+          "mean_clip_cer": 0.0685,
+          "metric": "cer",
+          "latency_mean_s": 0.094,
+          "hyp_example": "技術決定論のほとんどな解釈は二つの一般論を共有しています一つは技術の発展自体が文化的政治的な影響を大きく超えた道をたっていることもう一つは技術が社会的に条件付け"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.0786,
+          "per_clip_cer": [
+            0.0721,
+            0.2353,
+            0.0476,
+            0.0,
+            0.2037,
+            0.0571,
+            0.0,
+            0.0526,
+            0.0,
+            0.0222,
+            0.1316,
+            0.0377,
+            0.2182,
+            0.0213,
+            0.1818,
+            0.0
+          ],
+          "mean_clip_cer": 0.0801,
+          "metric": "cer",
+          "latency_mean_s": 0.095,
+          "hyp_example": "🎼技術決定論のほとんどな解釈は二つの一般論を共有しています一つは技術の発展自体が文化的政治的な影響を大きく超えた道をたっていることもう一つは技術が社会的に上件付"
+        }
+      },
+      "en_us": {
+        "clean": {
+          "n": 16,
+          "wer": 0.1207,
+          "per_clip_wer": [
+            0.0588,
+            0.1143,
+            0.1667,
+            0.0833,
+            0.5,
+            0.0526,
+            0.1667,
+            0.1739,
+            0.2917,
+            0.0455,
+            0.0385,
+            0.1667,
+            0.0625,
+            0.0606,
+            0.0476,
+            0.0714
+          ],
+          "mean_clip_wer": 0.1313,
+          "metric": "wer",
+          "latency_mean_s": 0.092,
+          "hyp_example": "unfortunately stunning traffic flow is difficult because driver behavior cannot "
+        },
+        "snr10": {
+          "n": 16,
+          "wer": 0.1351,
+          "per_clip_wer": [
+            0.0588,
+            0.1429,
+            0.1667,
+            0.0833,
+            0.5,
+            0.0,
+            0.2083,
+            0.2174,
+            0.3333,
+            0.0455,
+            0.0769,
+            0.1667,
+            0.0625,
+            0.0303,
+            0.0476,
+            0.1429
+          ],
+          "mean_clip_wer": 0.1427,
+          "metric": "wer",
+          "latency_mean_s": 0.091,
+          "hyp_example": "🎼unfortunately stunning traffic flow is difficult because driver behavior cannot"
+        },
+        "snr5": {
+          "n": 16,
+          "wer": 0.1466,
+          "per_clip_wer": [
+            0.1176,
+            0.1429,
+            0.25,
+            0.0833,
+            0.4167,
+            0.1053,
+            0.1667,
+            0.087,
+            0.3333,
+            0.0455,
+            0.2308,
+            0.1667,
+            0.0625,
+            0.0606,
+            0.0476,
+            0.1429
+          ],
+          "mean_clip_wer": 0.1537,
+          "metric": "wer",
+          "latency_mean_s": 0.092,
+          "hyp_example": "🎼unfortunately stunning traffic flow is difficult because driver behavior cannot"
+        },
+        "snr0": {
+          "n": 16,
+          "wer": 0.1782,
+          "per_clip_wer": [
+            0.1176,
+            0.2,
+            0.1667,
+            0.0833,
+            0.5,
+            0.2105,
+            0.125,
+            0.2174,
+            0.4167,
+            0.0455,
+            0.3462,
+            0.1667,
+            0.0625,
+            0.0606,
+            0.0952,
+            0.1071
+          ],
+          "mean_clip_wer": 0.1826,
+          "metric": "wer",
+          "latency_mean_s": 0.092,
+          "hyp_example": "🎼unfortunately stunning traffic flow is difficult because driver behavior cannot"
+        }
+      },
+      "cmn_hans_cn": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0769,
+          "per_clip_cer": [
+            0.4,
+            0.0345,
+            0.1471,
+            0.1136,
+            0.0,
+            0.0,
+            0.1154,
+            0.0426,
+            0.0938,
+            0.0833,
+            0.0,
+            0.0159,
+            0.0,
+            0.0484,
+            0.0476,
+            0.0652
+          ],
+          "mean_clip_cer": 0.0755,
+          "metric": "cer",
+          "latency_mean_s": 0.11,
+          "hyp_example": "特朗普与土耳其总统雷杰普塔伊普埃尔多安通话后发表了声明"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.0815,
+          "per_clip_cer": [
+            0.4,
+            0.0,
+            0.1471,
+            0.1136,
+            0.0,
+            0.0,
+            0.1538,
+            0.0426,
+            0.1875,
+            0.0833,
+            0.0,
+            0.0159,
+            0.0,
+            0.0484,
+            0.0476,
+            0.0652
+          ],
+          "mean_clip_cer": 0.0816,
+          "metric": "cer",
+          "latency_mean_s": 0.128,
+          "hyp_example": "🎼特朗普与土耳其总统雷杰普塔伊普埃尔多安通话后发表了声明"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.0892,
+          "per_clip_cer": [
+            0.4,
+            0.0345,
+            0.1471,
+            0.1364,
+            0.0,
+            0.0,
+            0.1538,
+            0.0638,
+            0.25,
+            0.0833,
+            0.0,
+            0.0159,
+            0.0,
+            0.0484,
+            0.0476,
+            0.0652
+          ],
+          "mean_clip_cer": 0.0904,
+          "metric": "cer",
+          "latency_mean_s": 0.095,
+          "hyp_example": "🎼特朗普与土耳其总统雷杰普塔伊普埃尔多安通话后发表了声明"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.0954,
+          "per_clip_cer": [
+            0.4889,
+            0.0345,
+            0.1471,
+            0.1136,
+            0.0,
+            0.0698,
+            0.1923,
+            0.0213,
+            0.1875,
+            0.0833,
+            0.0,
+            0.0159,
+            0.0588,
+            0.0484,
+            0.0476,
+            0.0652
+          ],
+          "mean_clip_cer": 0.0984,
+          "metric": "cer",
+          "latency_mean_s": 0.096,
+          "hyp_example": "🎼特朗普与土耳其总统雷杰普塔伊普埃尔多安通话后拉倒了生利"
+        }
+      }
+    },
+    "faster_whisper_small_cpu_int8": {
+      "ja_jp": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0823,
+          "mean_clip": 0.0837,
+          "metric": "cer",
+          "latency_mean_s": 5.926,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。一つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう一つは技術が社会的",
+          "note": "CPU int8 (device cpu, 4 threads) because CTranslate2 CUDA failed: libcublas.so.12 not found on this Colab image"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.096,
+          "mean_clip": 0.1004,
+          "metric": "cer",
+          "latency_mean_s": 5.656,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的",
+          "note": "CPU int8 (device cpu, 4 threads) because CTranslate2 CUDA failed: libcublas.so.12 not found on this Colab image; compared on ja_jp only (time constraint)"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.0948,
+          "mean_clip": 0.098,
+          "metric": "cer",
+          "latency_mean_s": 5.689,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。一つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう一つは技術が社会的",
+          "note": "CPU int8 (device cpu, 4 threads) because CTranslate2 CUDA failed: libcublas.so.12 not found on this Colab image; compared on ja_jp only (time constraint)"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.1347,
+          "mean_clip": 0.1496,
+          "metric": "cer",
+          "latency_mean_s": 5.719,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう1つは技術が社会的",
+          "note": "CPU int8 (device cpu, 4 threads) because CTranslate2 CUDA failed: libcublas.so.12 not found on this Colab image; compared on ja_jp only (time constraint)"
+        }
+      }
+    },
+    "whisper_small_hf+demucs_vocals": {
+      "ja_jp": {
+        "clean": {
+          "n": 16,
+          "cer": 0.0985,
+          "mean_clip": 0.1023,
+          "metric": "cer",
+          "latency_mean_s": 0.803,
+          "hyp_example": "技術決定論のほとんどの解釈は、二つの一般論を共有しています。一つは、技術の発展自体が文化的、政治的な影響を大きく超えた道をたたっていること、もう一つは、技術が社",
+          "note": "htdemucs vocals stem (stereo input replicated) as speech pre-processing; ja_jp only; enhancement pass excluded from latency"
+        },
+        "snr10": {
+          "n": 16,
+          "cer": 0.1097,
+          "mean_clip": 0.1155,
+          "metric": "cer",
+          "latency_mean_s": 0.778,
+          "hyp_example": "技術決定論のほとんどの解釈は、二つの一般論を共有しています。一つは、技術の発展自体が文化的、政治的な影響を大きく超えた道を辿っていること、もう一つは、技術が社会",
+          "note": "htdemucs vocals stem (stereo input replicated) as speech pre-processing; ja_jp only; enhancement pass excluded from latency"
+        },
+        "snr5": {
+          "n": 16,
+          "cer": 0.116,
+          "mean_clip": 0.1195,
+          "metric": "cer",
+          "latency_mean_s": 0.797,
+          "hyp_example": "技術決定論のほとんどの解釈は、二つの一般論を共有しています。一つは、技術の発展自体が文化的、政治的な影響を大きく超えた道を辿っていること、もう一つは、技術が社会",
+          "note": "htdemucs vocals stem (stereo input replicated) as speech pre-processing; ja_jp only; enhancement pass excluded from latency"
+        },
+        "snr0": {
+          "n": 16,
+          "cer": 0.1796,
+          "mean_clip": 0.2026,
+          "metric": "cer",
+          "latency_mean_s": 0.801,
+          "hyp_example": "技術決定路のほとんどの解釈は、2つの一般路を共有しています。1つは、技術の発展自体が文化的、政治的な影響を大きく超えた道を辿っていること。もう1つは、技術が社会",
+          "note": "htdemucs vocals stem (stereo input replicated) as speech pre-processing; ja_jp only; enhancement pass excluded from latency"
+        }
+      }
+    }
+  },
+  "errors": {
+    "faster_whisper_small": "RuntimeError('Library libcublas.so.12 is not found or cannot be loaded')",
+    "deepfilternet": "ModuleNotFoundError(\"No module named 'df'\")",
+    "demucs_vocals:ja_jp:clean": "RuntimeError('Given groups=1, weight of size [48, 2, 8], expected input[1, 1, 343980] to have 2 channels, but got 1 channels instead')",
+    "deepfilternet_addon": "ModuleNotFoundError(\"No module named 'df'\")"
+  },
+  "env_path": {
+    "environmental_recognition_uses_original_audio": true,
+    "note": "enhancement applied ONLY to ASR path; environmental audio path keeps original audio -> no retention loss by construction"
+  },
+  "model_load_s": {
+    "whisper_small_hf": 198.4,
+    "demucs": 2.0,
+    "sensevoice": 344.6
+  },
+  "demucs_sr": 44100,
+  "summary_metric_by_method_lang_cond": {
+    "whisper_small_hf": {
+      "ja_jp": {
+        "clean": 0.0898,
+        "snr10": 0.0998,
+        "snr5": 0.0948,
+        "snr0": 0.1272
+      },
+      "en_us": {
+        "clean": 0.0862,
+        "snr10": 0.0948,
+        "snr5": 0.1034,
+        "snr0": 0.1466
+      },
+      "cmn_hans_cn": {
+        "clean": 0.2323,
+        "snr10": 0.2646,
+        "snr5": 0.3,
+        "snr0": 0.3308
+      }
+    },
+    "whisper_small_hf+spectral_sub": {
+      "ja_jp": {
+        "clean": 0.0873,
+        "snr10": 0.0985,
+        "snr5": 0.0935,
+        "snr0": 0.1347
+      }
+    },
+    "sensevoice_small_funasr": {
+      "ja_jp": {
+        "clean": 0.0536,
+        "snr10": 0.0611,
+        "snr5": 0.0686,
+        "snr0": 0.0786
+      },
+      "en_us": {
+        "clean": 0.1207,
+        "snr10": 0.1351,
+        "snr5": 0.1466,
+        "snr0": 0.1782
+      },
+      "cmn_hans_cn": {
+        "clean": 0.0769,
+        "snr10": 0.0815,
+        "snr5": 0.0892,
+        "snr0": 0.0954
+      }
+    },
+    "faster_whisper_small_cpu_int8": {
+      "ja_jp": {
+        "clean": 0.0823,
+        "snr10": 0.096,
+        "snr5": 0.0948,
+        "snr0": 0.1347
+      }
+    },
+    "whisper_small_hf+demucs_vocals": {
+      "ja_jp": {
+        "clean": 0.0985,
+        "snr10": 0.1097,
+        "snr5": 0.116,
+        "snr0": 0.1796
+      }
+    }
+  }
+}

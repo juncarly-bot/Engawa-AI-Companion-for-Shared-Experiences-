@@ -1,0 +1,384 @@
+{
+  "note": "Templated structured temporal-narrative benchmark (synthetic semantic facts; QA labels from generator ground truth, never from model answers); dev and test have separate seeds/entity pools. NOT human-annotated real-film facts. All solvers see only events with available_ms<=now_ms and media_ms<=cap_ms.",
+  "n_scenarios_per_split": {
+    "dev": 30,
+    "test": 12
+  },
+  "dev": {
+    "n_events_mean": 27.0,
+    "n_qas": 600,
+    "qtypes": [
+      "causal",
+      "emotion_current",
+      "foreshadow_outcome",
+      "issue_open_before",
+      "issue_resolved",
+      "location_current_A",
+      "location_current_B",
+      "location_delayed_after",
+      "location_delayed_before",
+      "location_initial_A",
+      "order_earlier",
+      "order_later",
+      "possession_initial",
+      "possession_object_current_C",
+      "possession_owner_current",
+      "prediction_initial_220",
+      "prediction_initial_after",
+      "prediction_latest_after",
+      "trust_confirmation",
+      "trust_retracted"
+    ],
+    "perception_solvers": {
+      "bm25_flat": {
+        "accuracy": 0.5967,
+        "n": 600,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 0.5333,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 0.6,
+          "issue_resolved": 1.0,
+          "location_current_A": 0.3,
+          "location_current_B": 0.0667,
+          "location_delayed_after": 0.0,
+          "location_delayed_before": 0.9333,
+          "location_initial_A": 0.4,
+          "order_earlier": 0.0,
+          "order_later": 0.0,
+          "possession_initial": 0.7667,
+          "possession_object_current_C": 1.0,
+          "possession_owner_current": 0.9,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 0.9,
+          "trust_retracted": 0.5333
+        }
+      },
+      "semantic_embedding": {
+        "accuracy": 0.67,
+        "n": 600,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 0.5667,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 1.0,
+          "issue_resolved": 1.0,
+          "location_current_A": 0.5667,
+          "location_current_B": 0.6333,
+          "location_delayed_after": 0.5,
+          "location_delayed_before": 0.5,
+          "location_initial_A": 0.1667,
+          "order_earlier": 0.0,
+          "order_later": 0.9,
+          "possession_initial": 0.7,
+          "possession_object_current_C": 0.6667,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 0.4667,
+          "trust_retracted": 0.7333
+        }
+      },
+      "temporal_retrieval": {
+        "accuracy": 0.7217,
+        "n": 600,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 1.0,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 0.6,
+          "issue_resolved": 1.0,
+          "location_current_A": 0.8,
+          "location_current_B": 0.5,
+          "location_delayed_after": 0.6333,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 0.4667,
+          "order_earlier": 0.0,
+          "order_later": 0.0,
+          "possession_initial": 0.6,
+          "possession_object_current_C": 0.8333,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 1.0
+        }
+      },
+      "structured_state_rules": {
+        "accuracy": 1.0,
+        "n": 600,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 1.0,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 1.0,
+          "issue_resolved": 1.0,
+          "location_current_A": 1.0,
+          "location_current_B": 1.0,
+          "location_delayed_after": 1.0,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 1.0,
+          "order_earlier": 1.0,
+          "order_later": 1.0,
+          "possession_initial": 1.0,
+          "possession_object_current_C": 1.0,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 1.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 1.0
+        }
+      }
+    }
+  },
+  "test": {
+    "n_events_mean": 27.0,
+    "n_qas": 240,
+    "qtypes": [
+      "causal",
+      "emotion_current",
+      "foreshadow_outcome",
+      "issue_open_before",
+      "issue_resolved",
+      "location_current_A",
+      "location_current_B",
+      "location_delayed_after",
+      "location_delayed_before",
+      "location_initial_A",
+      "order_earlier",
+      "order_later",
+      "possession_initial",
+      "possession_object_current_C",
+      "possession_owner_current",
+      "prediction_initial_220",
+      "prediction_initial_after",
+      "prediction_latest_after",
+      "trust_confirmation",
+      "trust_retracted"
+    ],
+    "perception_solvers": {
+      "bm25_flat": {
+        "accuracy": 0.6292,
+        "n": 240,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 0.6667,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 0.5833,
+          "issue_resolved": 1.0,
+          "location_current_A": 0.3333,
+          "location_current_B": 0.0,
+          "location_delayed_after": 0.0,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 0.6667,
+          "order_earlier": 0.0,
+          "order_later": 0.0,
+          "possession_initial": 0.5833,
+          "possession_object_current_C": 1.0,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 0.75
+        }
+      },
+      "semantic_embedding": {
+        "accuracy": 0.725,
+        "n": 240,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 0.5833,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 1.0,
+          "issue_resolved": 0.9167,
+          "location_current_A": 0.4167,
+          "location_current_B": 0.5,
+          "location_delayed_after": 0.3333,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 0.6667,
+          "order_earlier": 0.4167,
+          "order_later": 0.5833,
+          "possession_initial": 0.5833,
+          "possession_object_current_C": 0.75,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 0.75
+        }
+      },
+      "temporal_retrieval": {
+        "accuracy": 0.725,
+        "n": 240,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 1.0,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 0.5,
+          "issue_resolved": 1.0,
+          "location_current_A": 0.75,
+          "location_current_B": 0.5,
+          "location_delayed_after": 0.9167,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 0.5833,
+          "order_earlier": 0.0,
+          "order_later": 0.0,
+          "possession_initial": 0.4167,
+          "possession_object_current_C": 0.8333,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 0.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 1.0
+        }
+      },
+      "structured_state_rules": {
+        "accuracy": 1.0,
+        "n": 240,
+        "by_qtype": {
+          "causal": 1.0,
+          "emotion_current": 1.0,
+          "foreshadow_outcome": 1.0,
+          "issue_open_before": 1.0,
+          "issue_resolved": 1.0,
+          "location_current_A": 1.0,
+          "location_current_B": 1.0,
+          "location_delayed_after": 1.0,
+          "location_delayed_before": 1.0,
+          "location_initial_A": 1.0,
+          "order_earlier": 1.0,
+          "order_later": 1.0,
+          "possession_initial": 1.0,
+          "possession_object_current_C": 1.0,
+          "possession_owner_current": 1.0,
+          "prediction_initial_220": 1.0,
+          "prediction_initial_after": 1.0,
+          "prediction_latest_after": 1.0,
+          "trust_confirmation": 1.0,
+          "trust_retracted": 1.0
+        }
+      }
+    },
+    "gru": {
+      "accuracy": 0.4792,
+      "n": 240,
+      "by_qtype": {
+        "causal": 0.3333,
+        "emotion_current": 0.1667,
+        "foreshadow_outcome": 0.4167,
+        "issue_open_before": 0.3333,
+        "issue_resolved": 0.3333,
+        "location_current_A": 0.4167,
+        "location_current_B": 0.6667,
+        "location_delayed_after": 0.5,
+        "location_delayed_before": 0.3333,
+        "location_initial_A": 0.3333,
+        "order_earlier": 0.8333,
+        "order_later": 0.9167,
+        "possession_initial": 0.4167,
+        "possession_object_current_C": 0.1667,
+        "possession_owner_current": 0.25,
+        "prediction_initial_220": 0.6667,
+        "prediction_initial_after": 0.6667,
+        "prediction_latest_after": 0.9167,
+        "trust_confirmation": 0.5833,
+        "trust_retracted": 0.3333
+      },
+      "train_seconds": 26.2,
+      "params": 50305,
+      "curve_tail": [
+        {
+          "epoch": 68,
+          "loss": 0.0418,
+          "train_acc": 0.9786
+        },
+        {
+          "epoch": 69,
+          "loss": 0.0368,
+          "train_acc": 0.9852
+        },
+        {
+          "epoch": 70,
+          "loss": 0.0336,
+          "train_acc": 0.9836
+        }
+      ]
+    },
+    "temporal_transformer": {
+      "accuracy": 0.5167,
+      "n": 240,
+      "by_qtype": {
+        "causal": 0.3333,
+        "emotion_current": 0.25,
+        "foreshadow_outcome": 0.25,
+        "issue_open_before": 0.1667,
+        "issue_resolved": 0.25,
+        "location_current_A": 0.5833,
+        "location_current_B": 0.8333,
+        "location_delayed_after": 0.4167,
+        "location_delayed_before": 0.5833,
+        "location_initial_A": 0.4167,
+        "order_earlier": 1.0,
+        "order_later": 0.75,
+        "possession_initial": 0.5,
+        "possession_object_current_C": 0.25,
+        "possession_owner_current": 0.5,
+        "prediction_initial_220": 0.5,
+        "prediction_initial_after": 0.6667,
+        "prediction_latest_after": 0.9167,
+        "trust_confirmation": 0.75,
+        "trust_retracted": 0.4167
+      },
+      "train_seconds": 44.1,
+      "params": 96385,
+      "curve_tail": [
+        {
+          "epoch": 68,
+          "loss": 0.0001,
+          "train_acc": 1.0
+        },
+        {
+          "epoch": 69,
+          "loss": 0.0003,
+          "train_acc": 1.0
+        },
+        {
+          "epoch": 70,
+          "loss": 0.0001,
+          "train_acc": 1.0
+        }
+      ]
+    }
+  },
+  "future_leak_check": {
+    "qas": 840,
+    "visible_events_violating_time_constraint": 0,
+    "solvers_use_visible_only": true
+  },
+  "model_specs": {
+    "gru": "event hashing 96 + 8 meta -> Linear 64 -> GRU(64); question+option hashing 96 -> 64; MLP scorer",
+    "temporal_transformer": "Linear 64 + learned positional embedding(64) -> 2-layer TransformerEncoder (d=64, 4 heads, ffn 128) -> mean pool + q/opt -> MLP"
+  },
+  "summary_test": {
+    "bm25_flat": 0.6292,
+    "semantic_embedding": 0.725,
+    "temporal_retrieval": 0.725,
+    "structured_state_rules": 1.0,
+    "gru": 0.4792,
+    "temporal_transformer": 0.5167
+  },
+  "summary_dev": {
+    "bm25_flat": 0.5967,
+    "semantic_embedding": 0.67,
+    "temporal_retrieval": 0.7217,
+    "structured_state_rules": 1.0
+  }
+}

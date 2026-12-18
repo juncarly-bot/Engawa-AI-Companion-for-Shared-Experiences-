@@ -1,0 +1,1130 @@
+{
+  "note": "Sizes are artifact file sizes; latencies measured on Colab VM CPU via ONNX Runtime (or PyTorch for QAT/pruned MLP) -> NOT Android device measurements. FP16 ORT CPU support may fail (recorded). Static INT8 calibrated with random/real calibration samples; quantized accuracy on random inputs only (except frame MLP evaluated on held-out distill rows).",
+  "models": {
+    "reid_mobilenetv3_s7": {
+      "onnx_fp32_bytes": 4449664,
+      "params": 1201419,
+      "latency_ms_b1_colab_cpu": 0.744,
+      "onnx_fp32_vs_torch_max_abs_diff": 1.9e-07,
+      "fp32_bytes": 4449664,
+      "int8_dynamic_bytes": 1303992,
+      "int8_static_bytes": 1265075,
+      "fp16_bytes": 2256958,
+      "int8_dynamic_latency_ms_b1": 8.135,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.265579,
+      "int8_static_latency_ms_b1": 1.059,
+      "int8_static_max_abs_diff_vs_fp32": 0.237275,
+      "fp16_latency_ms_b1": 0.774
+    },
+    "audio_conformer_s7": {
+      "onnx_fp32_bytes": 2306459,
+      "params": 571906,
+      "latency_ms_b1_colab_cpu": 7.387,
+      "onnx_fp32_vs_torch_max_abs_diff": 5.72e-06,
+      "fp32_bytes": 2306459,
+      "int8_dynamic_bytes": 686254,
+      "int8_static_bytes": 640598,
+      "fp16_bytes": 1174068,
+      "int8_dynamic_latency_ms_b1": 94.546,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.131552,
+      "int8_static_latency_ms_b1": 11.178,
+      "int8_static_max_abs_diff_vs_fp32": 0.238464,
+      "fp16_inference_error": "Fail('[ONNXRuntimeError] : 1 : FAIL : Load model from /content/s7_outputs/android/audio_conformer_s7_fp16.onnx failed:Ty"
+    },
+    "game_gru5": {
+      "onnx_fp32_bytes": 251238,
+      "params": 62145,
+      "latency_ms_b1_colab_cpu": 0.089,
+      "onnx_fp32_vs_torch_max_abs_diff": 1.91e-06,
+      "fp32_bytes": 251238,
+      "int8_dynamic_bytes": 142614,
+      "int8_static_bytes": 142530,
+      "fp16_bytes": 128098,
+      "int8_dynamic_latency_ms_b1": 0.085,
+      "int8_dynamic_max_abs_diff_vs_fp32": 1.551825,
+      "int8_static_latency_ms_b1": 0.094,
+      "int8_static_max_abs_diff_vs_fp32": 1.357121,
+      "fp16_latency_ms_b1": 0.089
+    },
+    "game_gru30": {
+      "onnx_fp32_bytes": 251238,
+      "params": 62145,
+      "latency_ms_b1_colab_cpu": 0.197,
+      "onnx_fp32_vs_torch_max_abs_diff": 2.86e-06,
+      "fp32_bytes": 251238,
+      "int8_dynamic_bytes": 142614,
+      "int8_static_bytes": 142528,
+      "fp16_bytes": 128098,
+      "int8_dynamic_latency_ms_b1": 0.207,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.284576,
+      "int8_static_latency_ms_b1": 0.174,
+      "int8_static_max_abs_diff_vs_fp32": 0.371768,
+      "fp16_latency_ms_b1": 0.188
+    },
+    "game_gru120": {
+      "onnx_fp32_bytes": 251238,
+      "params": 62145,
+      "latency_ms_b1_colab_cpu": 0.339,
+      "onnx_fp32_vs_torch_max_abs_diff": 0.0,
+      "fp32_bytes": 251238,
+      "int8_dynamic_bytes": 142614,
+      "int8_static_bytes": 142527,
+      "fp16_bytes": 128098,
+      "int8_dynamic_latency_ms_b1": 0.353,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.502795,
+      "int8_static_latency_ms_b1": 0.34,
+      "int8_static_max_abs_diff_vs_fp32": 0.622155,
+      "fp16_latency_ms_b1": 0.355
+    },
+    "game_transformer30": {
+      "onnx_fp32_bytes": 450249,
+      "params": 111809,
+      "latency_ms_b1_colab_cpu": 0.275,
+      "onnx_fp32_vs_torch_max_abs_diff": 1.43e-06,
+      "fp32_bytes": 450249,
+      "int8_dynamic_bytes": 163033,
+      "int8_static_bytes": 166820,
+      "fp16_bytes": 248017,
+      "int8_dynamic_latency_ms_b1": 0.263,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.071568,
+      "int8_static_latency_ms_b1": 0.338,
+      "int8_static_max_abs_diff_vs_fp32": 0.603183,
+      "fp16_inference_error": "Fail('[ONNXRuntimeError] : 1 : FAIL : Load model from /content/s7_outputs/android/game_transformer30_fp16.onnx failed:Ty"
+    },
+    "game_transformer120": {
+      "onnx_fp32_bytes": 473291,
+      "params": 111809,
+      "latency_ms_b1_colab_cpu": 1.155,
+      "onnx_fp32_vs_torch_max_abs_diff": 1.43e-06,
+      "fp32_bytes": 473291,
+      "int8_dynamic_bytes": 186075,
+      "int8_static_bytes": 172588,
+      "fp16_bytes": 259537,
+      "int8_dynamic_latency_ms_b1": 1.313,
+      "int8_dynamic_max_abs_diff_vs_fp32": 0.002682,
+      "int8_static_latency_ms_b1": 1.528,
+      "int8_static_max_abs_diff_vs_fp32": 0.009659,
+      "fp16_inference_error": "Fail('[ONNXRuntimeError] : 1 : FAIL : Load model from /content/s7_outputs/android/game_transformer120_fp16.onnx failed:T"
+    }
+  },
+  "frame_mlp_eval": {
+    "onnx_fp32": {
+      "bytes": 30284,
+      "latency_ms_b1": 0.062,
+      "val_f1": 0.8136,
+      "val_precision": 0.9057,
+      "val_recall": 0.7385,
+      "threshold": 0.38,
+      "max_abs_diff_vs_torch": 1.2e-07
+    },
+    "n_val_rows": 1121,
+    "int8_dynamic": {
+      "bytes": 12278,
+      "latency_ms_b1": 0.067,
+      "val_f1": 0.7748,
+      "val_precision": 0.9348,
+      "val_recall": 0.6615,
+      "max_abs_diff_vs_fp32": 0.849742
+    },
+    "int8_static": {
+      "bytes": 10568,
+      "latency_ms_b1": 0.05,
+      "val_f1": 0.0,
+      "val_precision": 0.0,
+      "val_recall": 0.0,
+      "max_abs_diff_vs_fp32": 0.942252
+    },
+    "fp16": {
+      "bytes": 16298
+    },
+    "pruned50_structured": {
+      "params": 3137,
+      "onnx_fp32_bytes": 13340,
+      "onnx_int8_dynamic_bytes": 7207,
+      "latency_ms_b1": 0.033,
+      "val_f1": 0.7517,
+      "val_precision": 0.6667,
+      "val_recall": 0.8615,
+      "max_abs_diff_vs_torch": 1.2e-07,
+      "onnx_output": "sigmoid probability (wrapper)",
+      "note": "hidden 64->32 and 32->16 pruned by weight-norm importance (50% units per hidden layer), then fine-tuned 20 epochs (distillation soft labels + hard BCE)"
+    },
+    "tflite": {
+      "fp32_bytes": 31176,
+      "dynamic_int8_bytes": 10904,
+      "full_int8_bytes": 12192,
+      "fp32_cpu_interpreter_ms_b1": 0.0069,
+      "tflite_vs_onnx_max_abs_diff": 0.0
+    }
+  },
+  "bundles": {
+    "note": "artifact bundle sizes (not APK); v4 text submission adds ~0 MB; packs greedily include priority models while <= target MB",
+    "5MB": {
+      "total_bytes": 4896152,
+      "total_mb": 4.669,
+      "within_budget": true,
+      "items": [
+        {
+          "name": "frame_mlp80_int8_dynamic",
+          "bytes": 12278,
+          "desc": "frame change HGB distilled MLP (int8)"
+        },
+        {
+          "name": "game_gru30_int8_dynamic",
+          "bytes": 142614,
+          "desc": "game temporal GRU (30s window) (dynamic int8)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_int8_dynamic",
+          "bytes": 1303992,
+          "desc": "ReID MobileNetV3-small (dynamic int8)"
+        },
+        {
+          "name": "audio_conformer_s7_int8_dynamic",
+          "bytes": 686254,
+          "desc": "audio event Conformer (dynamic int8)"
+        },
+        {
+          "name": "game_transformer30_int8_dynamic",
+          "bytes": 163033,
+          "desc": "game temporal Transformer (30s) (dynamic int8)"
+        },
+        {
+          "name": "frame_mlp80_fp32",
+          "bytes": 30284,
+          "desc": "frame change MLP (fp32)"
+        },
+        {
+          "name": "game_gru30_fp32",
+          "bytes": 251238,
+          "desc": "game temporal GRU (30s window) (fp32)"
+        },
+        {
+          "name": "audio_conformer_s7_fp32",
+          "bytes": 2306459,
+          "desc": "audio event Conformer (fp32)"
+        }
+      ]
+    },
+    "10MB": {
+      "total_bytes": 9796065,
+      "total_mb": 9.342,
+      "within_budget": true,
+      "items": [
+        {
+          "name": "frame_mlp80_int8_dynamic",
+          "bytes": 12278,
+          "desc": "frame change HGB distilled MLP (int8)"
+        },
+        {
+          "name": "game_gru30_int8_dynamic",
+          "bytes": 142614,
+          "desc": "game temporal GRU (30s window) (dynamic int8)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_int8_dynamic",
+          "bytes": 1303992,
+          "desc": "ReID MobileNetV3-small (dynamic int8)"
+        },
+        {
+          "name": "audio_conformer_s7_int8_dynamic",
+          "bytes": 686254,
+          "desc": "audio event Conformer (dynamic int8)"
+        },
+        {
+          "name": "game_transformer30_int8_dynamic",
+          "bytes": 163033,
+          "desc": "game temporal Transformer (30s) (dynamic int8)"
+        },
+        {
+          "name": "frame_mlp80_fp32",
+          "bytes": 30284,
+          "desc": "frame change MLP (fp32)"
+        },
+        {
+          "name": "game_gru30_fp32",
+          "bytes": 251238,
+          "desc": "game temporal GRU (30s window) (fp32)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_fp32",
+          "bytes": 4449664,
+          "desc": "ReID MobileNetV3-small (fp32)"
+        },
+        {
+          "name": "audio_conformer_s7_fp32",
+          "bytes": 2306459,
+          "desc": "audio event Conformer (fp32)"
+        },
+        {
+          "name": "game_transformer30_fp32",
+          "bytes": 450249,
+          "desc": "game temporal Transformer (30s) (fp32)"
+        }
+      ]
+    },
+    "25MB": {
+      "total_bytes": 9796065,
+      "total_mb": 9.342,
+      "within_budget": true,
+      "items": [
+        {
+          "name": "frame_mlp80_int8_dynamic",
+          "bytes": 12278,
+          "desc": "frame change HGB distilled MLP (int8)"
+        },
+        {
+          "name": "game_gru30_int8_dynamic",
+          "bytes": 142614,
+          "desc": "game temporal GRU (30s window) (dynamic int8)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_int8_dynamic",
+          "bytes": 1303992,
+          "desc": "ReID MobileNetV3-small (dynamic int8)"
+        },
+        {
+          "name": "audio_conformer_s7_int8_dynamic",
+          "bytes": 686254,
+          "desc": "audio event Conformer (dynamic int8)"
+        },
+        {
+          "name": "game_transformer30_int8_dynamic",
+          "bytes": 163033,
+          "desc": "game temporal Transformer (30s) (dynamic int8)"
+        },
+        {
+          "name": "frame_mlp80_fp32",
+          "bytes": 30284,
+          "desc": "frame change MLP (fp32)"
+        },
+        {
+          "name": "game_gru30_fp32",
+          "bytes": 251238,
+          "desc": "game temporal GRU (30s window) (fp32)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_fp32",
+          "bytes": 4449664,
+          "desc": "ReID MobileNetV3-small (fp32)"
+        },
+        {
+          "name": "audio_conformer_s7_fp32",
+          "bytes": 2306459,
+          "desc": "audio event Conformer (fp32)"
+        },
+        {
+          "name": "game_transformer30_fp32",
+          "bytes": 450249,
+          "desc": "game temporal Transformer (30s) (fp32)"
+        }
+      ]
+    },
+    "50MB": {
+      "total_bytes": 9796065,
+      "total_mb": 9.342,
+      "within_budget": true,
+      "items": [
+        {
+          "name": "frame_mlp80_int8_dynamic",
+          "bytes": 12278,
+          "desc": "frame change HGB distilled MLP (int8)"
+        },
+        {
+          "name": "game_gru30_int8_dynamic",
+          "bytes": 142614,
+          "desc": "game temporal GRU (30s window) (dynamic int8)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_int8_dynamic",
+          "bytes": 1303992,
+          "desc": "ReID MobileNetV3-small (dynamic int8)"
+        },
+        {
+          "name": "audio_conformer_s7_int8_dynamic",
+          "bytes": 686254,
+          "desc": "audio event Conformer (dynamic int8)"
+        },
+        {
+          "name": "game_transformer30_int8_dynamic",
+          "bytes": 163033,
+          "desc": "game temporal Transformer (30s) (dynamic int8)"
+        },
+        {
+          "name": "frame_mlp80_fp32",
+          "bytes": 30284,
+          "desc": "frame change MLP (fp32)"
+        },
+        {
+          "name": "game_gru30_fp32",
+          "bytes": 251238,
+          "desc": "game temporal GRU (30s window) (fp32)"
+        },
+        {
+          "name": "reid_mobilenetv3_s7_fp32",
+          "bytes": 4449664,
+          "desc": "ReID MobileNetV3-small (fp32)"
+        },
+        {
+          "name": "audio_conformer_s7_fp32",
+          "bytes": 2306459,
+          "desc": "audio event Conformer (fp32)"
+        },
+        {
+          "name": "game_transformer30_fp32",
+          "bytes": 450249,
+          "desc": "game temporal Transformer (30s) (fp32)"
+        }
+      ]
+    },
+    "available_artifacts": {
+      "v4_text_submission": {
+        "bytes": 0,
+        "note": "pure Python stdlib rules; no weights"
+      },
+      "artifact_sizes": {
+        "frame_mlp80_int8_dynamic": 12278,
+        "frame_mlp80_fp32": 30284,
+        "game_gru30_int8_dynamic": 142614,
+        "game_gru30_fp32": 251238,
+        "game_transformer30_int8_dynamic": 163033,
+        "game_transformer30_fp32": 450249,
+        "reid_mobilenetv3_s7_int8_dynamic": 1303992,
+        "reid_mobilenetv3_s7_fp32": 4449664,
+        "audio_conformer_s7_int8_dynamic": 686254,
+        "audio_conformer_s7_fp32": 2306459
+      },
+      "priority_order_used": [
+        "frame_mlp80_int8_dynamic",
+        "game_gru30_int8_dynamic",
+        "reid_mobilenetv3_s7_int8_dynamic",
+        "audio_conformer_s7_int8_dynamic",
+        "game_transformer30_int8_dynamic",
+        "frame_mlp80_fp32",
+        "game_gru30_fp32",
+        "reid_mobilenetv3_s7_fp32",
+        "audio_conformer_s7_fp32",
+        "game_transformer30_fp32"
+      ]
+    }
+  },
+  "errors": {
+    "qat:frame_mlp80": "NotImplementedError(\"Could not run 'quantized::linear' with arguments from the 'CPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, paten/src/ATen/functorch/DynamicLayer.cpp:475 [backend fallback]\nPreDispatch: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:204 [backend fallback]\nPythonDispatcher: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:196 [backend fallback]\n\n"
+  },
+  "fixtures": {
+    "frame_mlp80": {
+      "input_shape": [
+        1,
+        80
+      ],
+      "input_names": [
+        "features"
+      ],
+      "output_names": [
+        "prob"
+      ],
+      "threshold": 0.38,
+      "normalization": "raw 80 features (Stage7 feature spec; no extra norm)",
+      "inputs": [
+        [
+          0.02174854651093483,
+          0.0230762530118227,
+          0.02739161252975464,
+          -0.0013277065008878708,
+          0.13720737397670746,
+          0.13720737397670746,
+          0.13720737397670746,
+          0.024646475911140442,
+          0.10250923782587051,
+          0.10250923782587051,
+          0.10250923782587051,
+          0.010073885321617126,
+          0.28509804606437683,
+          0.28509804606437683,
+          0.29328975081443787,
+          0.008000016212463379,
+          0.02174854651093483,
+          0.0230762530118227,
+          0.02739161252975464,
+          -0.0013277065008878708,
+          5.0,
+          5.0,
+          5.0,
+          1.0,
+          0.16562536358833313,
+          0.19220195710659027,
+          0.23331619799137115,
+          -0.02657659351825714,
+          0.8752754330635071,
+          0.9703183174133301,
+          1.639732003211975,
+          -0.095042884349823,
+          4.056539058685303,
+          4.056539058685303,
+          4.756519794464111,
+          0.1698014736175537,
+          0.6259127855300903,
+          0.7462542057037354,
+          1.5113455057144165,
+          -0.12034142017364502,
+          0.410787969827652,
+          0.410787969827652,
+          0.410787969827652,
+          0.001983135938644409,
+          0.039097219705581665,
+          0.045138899236917496,
+          0.0667361244559288,
+          -0.006041679531335831,
+          0.030625000596046448,
+          0.040763888508081436,
+          0.06430555880069733,
+          -0.010138887912034988,
+          0.10442376136779785,
+          0.10442376136779785,
+          0.10442376136779785,
+          0.036597609519958496,
+          0.04374999925494194,
+          0.05520833283662796,
+          -0.01145833358168602,
+          0.02937202900648117,
+          0.02937202900648117,
+          0.0022552702575922012,
+          0.00449346425011754,
+          0.00449346425011754,
+          7.352931424975395e-05,
+          0.05511363595724106,
+          0.07443182170391083,
+          -0.01931818574666977,
+          0.0,
+          0.0,
+          0.0,
+          0.042788051068782806,
+          0.042788051068782806,
+          0.01676253043115139,
+          0.9999539852142334,
+          0.9999566674232483,
+          -2.682209014892578e-06,
+          0.6447113752365112,
+          0.6447113752365112,
+          0.2466372847557068
+        ],
+        [
+          0.07025272399187088,
+          0.08957162499427795,
+          0.12738853693008423,
+          -0.019318901002407074,
+          0.3578594923019409,
+          0.40779563784599304,
+          0.4201306998729706,
+          -0.049936145544052124,
+          0.1913299262523651,
+          0.2184818834066391,
+          0.25068777799606323,
+          -0.027151957154273987,
+          0.5237908363342285,
+          0.7196078300476074,
+          0.7291764616966248,
+          -0.1958169937133789,
+          0.06845810264348984,
+          0.08957162499427795,
+          0.12738853693008423,
+          -0.021113522350788116,
+          9.0,
+          9.0,
+          19.0,
+          1.0,
+          0.37601327896118164,
+          0.4416852295398712,
+          0.5770177841186523,
+          -0.06567195057868958,
+          1.3760550022125244,
+          1.6206419467926025,
+          1.893406629562378,
+          -0.24458694458007812,
+          3.8602523803710938,
+          3.8602523803710938,
+          4.908416748046875,
+          0.22507381439208984,
+          0.7496017813682556,
+          1.0432288646697998,
+          1.419704556465149,
+          -0.2936270833015442,
+          0.937885582447052,
+          0.9737696647644043,
+          0.9890297055244446,
+          -0.035884082317352295,
+          0.045277781784534454,
+          0.04590278118848801,
+          0.11326389014720917,
+          -0.0006249994039535522,
+          0.18562500178813934,
+          0.18840277194976807,
+          0.19729167222976685,
+          -0.002777770161628723,
+          0.22552227973937988,
+          0.2759121060371399,
+          0.2759121060371399,
+          -0.05038982629776001,
+          0.22166666388511658,
+          0.23805555701255798,
+          -0.016388893127441406,
+          0.031993091106414795,
+          0.0372738391160965,
+          -0.005280748009681702,
+          0.11027592420578003,
+          0.11027592420578003,
+          0.027632571756839752,
+          0.11420454829931259,
+          0.11562500149011612,
+          -0.0014204531908035278,
+          0.2133522778749466,
+          0.2133522778749466,
+          0.015056818723678589,
+          0.053873639553785324,
+          0.0653134137392044,
+          -0.011439774185419083,
+          0.9744409322738647,
+          0.999988853931427,
+          -0.025547921657562256,
+          0.6552459597587585,
+          0.6552459597587585,
+          0.22376948595046997
+        ],
+        [
+          0.03787200525403023,
+          0.14103750884532928,
+          0.14103750884532928,
+          -0.10316550731658936,
+          0.264135479927063,
+          0.5287309885025024,
+          0.5287309885025024,
+          -0.26459550857543945,
+          0.17346107959747314,
+          0.27847543358802795,
+          0.27847543358802795,
+          -0.10501435399055481,
+          0.4274509847164154,
+          0.615686297416687,
+          0.615686297416687,
+          -0.1882353127002716,
+          0.03787200525403023,
+          0.140417218208313,
+          0.140417218208313,
+          -0.10254521667957306,
+          8.0,
+          32.0,
+          32.0,
+          -24.0,
+          0.2330603450536728,
+          0.6945133805274963,
+          0.6945133805274963,
+          -0.46145302057266235,
+          1.3439494371414185,
+          3.2060441970825195,
+          3.2060441970825195,
+          -1.862094759941101,
+          4.123058795928955,
+          7.751491546630859,
+          7.751491546630859,
+          -3.6284327507019043,
+          1.1686607599258423,
+          2.0557613372802734,
+          2.0557613372802734,
+          -0.8871005773544312,
+          0.46174195408821106,
+          2.077794075012207,
+          2.077794075012207,
+          -1.6160521507263184,
+          0.05590277910232544,
+          0.47777777910232544,
+          0.47777777910232544,
+          -0.421875,
+          0.06430555880069733,
+          0.1059027761220932,
+          0.1059027761220932,
+          -0.041597217321395874,
+          0.11719220876693726,
+          0.43036383390426636,
+          0.43036383390426636,
+          -0.3131716251373291,
+          0.12111110985279083,
+          0.5140972137451172,
+          -0.39298611879348755,
+          0.0024725194089114666,
+          0.08370692282915115,
+          -0.0812344029545784,
+          0.061961155384778976,
+          0.24349859356880188,
+          -0.1815374344587326,
+          0.0025568180717527866,
+          0.04772727191448212,
+          -0.04517045244574547,
+          0.10625000298023224,
+          0.1306818127632141,
+          -0.024431809782981873,
+          0.004044817760586739,
+          0.06551136076450348,
+          -0.06146654486656189,
+          0.9999736547470093,
+          0.9999736547470093,
+          0.0043787360191345215,
+          0.6599705815315247,
+          0.6599705815315247,
+          0.4268767237663269
+        ],
+        [
+          0.03818736597895622,
+          0.04098901525139809,
+          0.04348837956786156,
+          -0.002801649272441864,
+          0.0947771966457367,
+          0.10043969750404358,
+          0.11524660140275955,
+          -0.005662500858306885,
+          0.06876101344823837,
+          0.07467177510261536,
+          0.08197783678770065,
+          -0.005910761654376984,
+          0.19563400745391846,
+          0.19563400745391846,
+          0.20265795290470123,
+          0.016104593873023987,
+          0.038187362253665924,
+          0.04098901525139809,
+          0.04348837956786156,
+          -0.0028016529977321625,
+          6.0,
+          6.0,
+          9.0,
+          4.0,
+          0.382743239402771,
+          0.4108421802520752,
+          0.43260011076927185,
+          -0.0280989408493042,
+          1.1526256799697876,
+          1.3879245519638062,
+          1.6013312339782715,
+          -0.23529887199401855,
+          1.398051381111145,
+          1.6128122806549072,
+          1.8198678493499756,
+          -0.2147608995437622,
+          0.1136341318488121,
+          0.12737709283828735,
+          0.13743409514427185,
+          -0.01374296098947525,
+          1.1441056728363037,
+          1.3785332441329956,
+          1.5926727056503296,
+          -0.2344275712966919,
+          0.03388889506459236,
+          0.03388889506459236,
+          0.03388889506459236,
+          0.007708333432674408,
+          0.21222221851348877,
+          0.2234722226858139,
+          0.22722221910953522,
+          -0.011250004172325134,
+          0.04006803035736084,
+          0.0467984676361084,
+          0.0467984676361084,
+          -0.006730437278747559,
+          0.12687499821186066,
+          0.1458333283662796,
+          -0.018958330154418945,
+          0.04423388093709946,
+          0.047725044190883636,
+          -0.0034911632537841797,
+          0.020939914509654045,
+          0.02212641015648842,
+          -0.0011864956468343735,
+          0.21619318425655365,
+          0.23778408765792847,
+          -0.021590903401374817,
+          0.10823863744735718,
+          0.10823863744735718,
+          0.0028409138321876526,
+          0.04202614352107048,
+          0.044420789927244186,
+          -0.002394646406173706,
+          0.9999737739562988,
+          0.9999756217002869,
+          -1.8477439880371094e-06,
+          0.9942809343338013,
+          0.9944599270820618,
+          -0.00017899274826049805
+        ]
+      ],
+      "expected_prob_fp32": [
+        2.5451183319091797e-05,
+        2.4259090423583984e-05,
+        4.798173904418945e-06,
+        0.0006709098815917969
+      ]
+    },
+    "reid_mobilenetv3_s7": {
+      "input_shape": [
+        1,
+        3,
+        128,
+        64
+      ],
+      "input_names": [
+        "image"
+      ],
+      "output_names": [
+        "embedding"
+      ],
+      "input_seed": 3,
+      "inputs": [
+        1.7886300086975098,
+        0.43650999665260315,
+        0.09650000184774399,
+        -1.8634899854660034,
+        -0.2773900032043457,
+        -0.35475999116897583,
+        -0.08274000138044357,
+        -0.6269999742507935,
+        -0.04382000118494034,
+        -0.47721999883651733,
+        -1.3138600587844849,
+        0.8846200108528137,
+        0.8813199996948242,
+        1.709570050239563,
+        0.050030000507831573,
+        -0.4046800136566162,
+        -0.5453600287437439,
+        -1.5464799404144287,
+        0.9823700189590454,
+        -1.1010700464248657,
+        -1.1850500106811523,
+        -0.20565000176429749,
+        1.4861500263214111,
+        0.2367199957370758
+      ],
+      "expected_output_shape": [
+        1,
+        128
+      ],
+      "expected_output_head": [
+        -0.00506999995559454,
+        -0.0011899999808520079,
+        -0.03731999918818474,
+        0.1382399946451187,
+        -0.0015300000086426735,
+        -0.11784999817609787,
+        -0.05894999951124191,
+        -0.06322000175714493,
+        -0.18693000078201294,
+        0.053860001266002655,
+        0.03215999901294708,
+        0.049800001084804535,
+        -0.1833599954843521,
+        -0.08524999767541885,
+        -0.07968000322580338,
+        0.11299999803304672
+      ],
+      "notes": "input RGB 64(W)x128(H) normalized ImageNet mean/std, [0,1]; output 128-d L2-normalized embedding; Stage7 trained on MOT17 train GT crops (non-commercial research only)"
+    },
+    "audio_conformer_s7": {
+      "input_shape": [
+        1,
+        1,
+        64,
+        501
+      ],
+      "input_names": [
+        "mel"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 5,
+      "inputs": [
+        0.44122999906539917,
+        -0.33087000250816345,
+        2.430769920349121,
+        -0.2520900070667267,
+        0.10960999876260757,
+        1.5824799537658691,
+        -0.9092299938201904,
+        -0.5916399955749512,
+        0.1876000016927719,
+        -0.32986998558044434,
+        -1.1927599906921387,
+        -0.2048799991607666,
+        -0.3588300049304962,
+        0.6034700274467468,
+        -1.6647900342941284,
+        -0.7001799941062927,
+        1.1513899564743042,
+        1.8573299646377563,
+        -1.51118004322052,
+        0.6448500156402588,
+        -0.9806100130081177,
+        -0.8568500280380249,
+        -0.8718799948692322,
+        -0.4225099980831146
+      ],
+      "expected_output_shape": [
+        1,
+        125,
+        50
+      ],
+      "expected_output_head": [
+        -3.897830009460449,
+        -9.60569953918457,
+        -8.166729927062988,
+        -8.27904987335205,
+        -2.693769931793213,
+        -3.6864500045776367,
+        -7.9812397956848145,
+        -8.562560081481934,
+        -0.6179900169372559,
+        -4.941180229187012,
+        -7.846499919891357,
+        -6.0559401512146,
+        -9.443989753723145,
+        -3.0577099323272705,
+        -5.967870235443115,
+        -4.695340156555176
+      ],
+      "notes": "input log-mel [B,1,64,501] 16kHz fft512 hop160 64 mels, log, per-sample mean/std norm; output [B,125,50] class logits (sigmoid); ESC-50 CC BY-NC 4.0 research only"
+    },
+    "game_gru5": {
+      "input_shape": [
+        1,
+        5,
+        579
+      ],
+      "input_names": [
+        "window_features"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 9,
+      "inputs": [
+        0.0011099999537691474,
+        -0.28953999280929565,
+        -1.116070032119751,
+        -0.012880000285804272,
+        -0.37836000323295593,
+        -0.48113998770713806,
+        -1.5173300504684448,
+        -0.49086999893188477,
+        -0.24067999422550201,
+        -0.6479499936103821,
+        0.635890007019043,
+        1.7401200532913208,
+        0.2966800034046173,
+        0.7074999809265137,
+        1.8228199481964111,
+        0.43077000975608826,
+        1.5427299737930298,
+        -0.9007200002670288,
+        -0.137130007147789,
+        1.2975800037384033,
+        0.6752700209617615,
+        0.03195999935269356,
+        0.918150007724762,
+        0.38051000237464905
+      ],
+      "expected_output_shape": [
+        1
+      ],
+      "expected_output_head": [
+        12.694330215454102
+      ],
+      "notes": "input sequence of 5 steps x 579 features (MobileNetV3-small 576 + 3 frame-diff), 1fps samples; output per-step logits hud_numeric_change proxy; threshold 0.3949497103691101; trained on 3 real open-source dev titles"
+    },
+    "game_gru30": {
+      "input_shape": [
+        1,
+        30,
+        579
+      ],
+      "input_names": [
+        "window_features"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 9,
+      "inputs": [
+        0.0011099999537691474,
+        -0.28953999280929565,
+        -1.116070032119751,
+        -0.012880000285804272,
+        -0.37836000323295593,
+        -0.48113998770713806,
+        -1.5173300504684448,
+        -0.49086999893188477,
+        -0.24067999422550201,
+        -0.6479499936103821,
+        0.635890007019043,
+        1.7401200532913208,
+        0.2966800034046173,
+        0.7074999809265137,
+        1.8228199481964111,
+        0.43077000975608826,
+        1.5427299737930298,
+        -0.9007200002670288,
+        -0.137130007147789,
+        1.2975800037384033,
+        0.6752700209617615,
+        0.03195999935269356,
+        0.918150007724762,
+        0.38051000237464905
+      ],
+      "expected_output_shape": [
+        1
+      ],
+      "expected_output_head": [
+        -3.7343599796295166
+      ],
+      "notes": "input sequence of 30 steps x 579 features (MobileNetV3-small 576 + 3 frame-diff), 1fps samples; output per-step logits hud_numeric_change proxy; threshold 0.42952510714530856; trained on 3 real open-source dev titles"
+    },
+    "game_gru120": {
+      "input_shape": [
+        1,
+        120,
+        579
+      ],
+      "input_names": [
+        "window_features"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 9,
+      "inputs": [
+        0.0011099999537691474,
+        -0.28953999280929565,
+        -1.116070032119751,
+        -0.012880000285804272,
+        -0.37836000323295593,
+        -0.48113998770713806,
+        -1.5173300504684448,
+        -0.49086999893188477,
+        -0.24067999422550201,
+        -0.6479499936103821,
+        0.635890007019043,
+        1.7401200532913208,
+        0.2966800034046173,
+        0.7074999809265137,
+        1.8228199481964111,
+        0.43077000975608826,
+        1.5427299737930298,
+        -0.9007200002670288,
+        -0.137130007147789,
+        1.2975800037384033,
+        0.6752700209617615,
+        0.03195999935269356,
+        0.918150007724762,
+        0.38051000237464905
+      ],
+      "expected_output_shape": [
+        1
+      ],
+      "expected_output_head": [
+        -6.723239898681641
+      ],
+      "notes": "input sequence of 120 steps x 579 features (MobileNetV3-small 576 + 3 frame-diff), 1fps samples; output per-step logits hud_numeric_change proxy; threshold 0.3827291071414945; trained on 3 real open-source dev titles"
+    },
+    "game_transformer30": {
+      "input_shape": [
+        1,
+        30,
+        579
+      ],
+      "input_names": [
+        "window_features"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 9,
+      "inputs": [
+        0.0011099999537691474,
+        -0.28953999280929565,
+        -1.116070032119751,
+        -0.012880000285804272,
+        -0.37836000323295593,
+        -0.48113998770713806,
+        -1.5173300504684448,
+        -0.49086999893188477,
+        -0.24067999422550201,
+        -0.6479499936103821,
+        0.635890007019043,
+        1.7401200532913208,
+        0.2966800034046173,
+        0.7074999809265137,
+        1.8228199481964111,
+        0.43077000975608826,
+        1.5427299737930298,
+        -0.9007200002670288,
+        -0.137130007147789,
+        1.2975800037384033,
+        0.6752700209617615,
+        0.03195999935269356,
+        0.918150007724762,
+        0.38051000237464905
+      ],
+      "expected_output_shape": [
+        1
+      ],
+      "expected_output_head": [
+        -2.2195498943328857
+      ],
+      "notes": "input sequence of 30 steps x 579 features (MobileNetV3-small 576 + 3 frame-diff), 1fps samples; output per-step logits hud_numeric_change proxy; threshold 0.5787365198135375; trained on 3 real open-source dev titles"
+    },
+    "game_transformer120": {
+      "input_shape": [
+        1,
+        120,
+        579
+      ],
+      "input_names": [
+        "window_features"
+      ],
+      "output_names": [
+        "logits"
+      ],
+      "input_seed": 9,
+      "inputs": [
+        0.0011099999537691474,
+        -0.28953999280929565,
+        -1.116070032119751,
+        -0.012880000285804272,
+        -0.37836000323295593,
+        -0.48113998770713806,
+        -1.5173300504684448,
+        -0.49086999893188477,
+        -0.24067999422550201,
+        -0.6479499936103821,
+        0.635890007019043,
+        1.7401200532913208,
+        0.2966800034046173,
+        0.7074999809265137,
+        1.8228199481964111,
+        0.43077000975608826,
+        1.5427299737930298,
+        -0.9007200002670288,
+        -0.137130007147789,
+        1.2975800037384033,
+        0.6752700209617615,
+        0.03195999935269356,
+        0.918150007724762,
+        0.38051000237464905
+      ],
+      "expected_output_shape": [
+        1
+      ],
+      "expected_output_head": [
+        -5.261380195617676
+      ],
+      "notes": "input sequence of 120 steps x 579 features (MobileNetV3-small 576 + 3 frame-diff), 1fps samples; output per-step logits hud_numeric_change proxy; threshold 0.3964859008789062; trained on 3 real open-source dev titles"
+    }
+  }
+}

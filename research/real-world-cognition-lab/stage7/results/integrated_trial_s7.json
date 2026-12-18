@@ -1,0 +1,656 @@
+{
+  "note": "CONTINUOUS INTEGRATED TRIAL on 7 CC-BY film timeline (78.3 min). realtime_15min = wall-clock paced replay from local pre-extracted buffers (simulated live capture). offline_15/30/60min = unpaced fast replay of distinct real prefixes (60 min uses distinct films, no loop). Per-action pipeline: 2fps frames -> 80 features -> Stage7 HGB JSON; 1Hz audio 5s windows -> Stage7 Conformer audio event; sync -> state store -> BM25-lite memory retrieval -> cooldown reaction candidates.",
+  "timeline": {
+    "total_s": 4697.1,
+    "films": [
+      {
+        "key": "bbb",
+        "title": "Big Buck Bunny",
+        "license": "CC-BY-3.0",
+        "duration_s": 596.42
+      },
+      {
+        "key": "tos",
+        "title": "Tears of Steel",
+        "license": "CC-BY-3.0",
+        "duration_s": 734.17
+      },
+      {
+        "key": "ed",
+        "title": "Elephants Dream",
+        "license": "CC-BY-2.5",
+        "duration_s": 653.79
+      },
+      {
+        "key": "sintel",
+        "title": "Sintel",
+        "license": "CC-BY-3.0",
+        "duration_s": 888.09
+      },
+      {
+        "key": "spring",
+        "title": "Spring",
+        "license": "CC-BY-4.0",
+        "duration_s": 464.17
+      },
+      {
+        "key": "cosmos",
+        "title": "Cosmos Laundromat: First Cycle",
+        "license": "CC-BY-4.0",
+        "duration_s": 730.55
+      },
+      {
+        "key": "spritefright",
+        "title": "Sprite Fright",
+        "license": "CC-BY-4.0",
+        "duration_s": 629.88
+      }
+    ],
+    "segments_for_15min": [
+      "bbb",
+      "tos(part)"
+    ],
+    "segments_for_30min": [
+      "bbb",
+      "tos",
+      "ed(part)"
+    ],
+    "segments_for_60min": [
+      "bbb",
+      "tos",
+      "ed",
+      "sintel",
+      "spring",
+      "cosmos(part)"
+    ]
+  },
+  "frame_threshold": 0.28,
+  "audio_threshold": 0.6,
+  "hgb_fixture_parity_max_abs_diff": 4.828588321294502e-07,
+  "trials": {
+    "offline_15min": {
+      "mode": "offline",
+      "duration_s": 900,
+      "wall_total_s": 34.0,
+      "processing_rtf_wall": 0.0378,
+      "compute_busy_s": 33.81,
+      "compute_busy_fraction_of_media": 0.0376,
+      "stage_latency_ms": {
+        "frame_feature_and_hgb": {
+          "n": 1800,
+          "mean": 16.878,
+          "p95": 24.23
+        },
+        "state_update": {
+          "n": 958,
+          "mean": 0.005,
+          "p95": 0.006
+        },
+        "memory_retrieval": {
+          "n": 288,
+          "mean": 0.136,
+          "p95": 0.237
+        },
+        "audio_inference": {
+          "n": 900,
+          "mean": 3.757,
+          "p95": 5.209
+        }
+      },
+      "events": {
+        "total": 958,
+        "scene_change": 212,
+        "audio_event": 746
+      },
+      "state_updates": {
+        "scene_transitions": 212,
+        "supersedes": 211,
+        "contradictions_detected": 0
+      },
+      "reactions": {
+        "total": 288,
+        "suppressed_duplicates": 670,
+        "duplicate_reaction_rate": 0.6994,
+        "per_min": 19.2,
+        "sample": [
+          {
+            "type": "scene_comment",
+            "media_ms": 750,
+            "text": "場面が切り替わった（シーン1）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.014
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 1000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.013
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 5000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.018
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 9000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.017
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 11750,
+            "text": "場面が切り替わった（シーン3）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.021
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 13000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.02
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 18000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.022
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 22750,
+            "text": "場面が切り替わった（シーン5）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.069
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 23000,
+            "text": "「cow」の音が聞こえた",
+            "retrieved_media_ms": 23000,
+            "retrieval_ms": 0.042
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 24000,
+            "text": "「pouring_water」の音が聞こえた",
+            "retrieved_media_ms": 24000,
+            "retrieval_ms": 0.034
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 28000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.05
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 36000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.055
+          }
+        ]
+      },
+      "queue": {
+        "model": "synchronous single worker (no parallel backlog)",
+        "max_backlog_s": 0.0,
+        "mean_backlog_s": 0.0,
+        "dropped_items": 0,
+        "items_processed": 2700
+      },
+      "memory_events": 958,
+      "rss_peak_mb": 4228.5
+    },
+    "offline_30min": {
+      "mode": "offline",
+      "duration_s": 1800,
+      "wall_total_s": 67.22,
+      "processing_rtf_wall": 0.0373,
+      "compute_busy_s": 66.87,
+      "compute_busy_fraction_of_media": 0.0371,
+      "stage_latency_ms": {
+        "frame_feature_and_hgb": {
+          "n": 3600,
+          "mean": 16.694,
+          "p95": 24.252
+        },
+        "state_update": {
+          "n": 1768,
+          "mean": 0.005,
+          "p95": 0.006
+        },
+        "memory_retrieval": {
+          "n": 537,
+          "mean": 0.141,
+          "p95": 0.235
+        },
+        "audio_inference": {
+          "n": 1800,
+          "mean": 3.713,
+          "p95": 5.129
+        }
+      },
+      "events": {
+        "total": 1768,
+        "scene_change": 355,
+        "audio_event": 1413
+      },
+      "state_updates": {
+        "scene_transitions": 355,
+        "supersedes": 354,
+        "contradictions_detected": 0
+      },
+      "reactions": {
+        "total": 537,
+        "suppressed_duplicates": 1231,
+        "duplicate_reaction_rate": 0.6963,
+        "per_min": 17.9,
+        "sample": [
+          {
+            "type": "scene_comment",
+            "media_ms": 750,
+            "text": "場面が切り替わった（シーン1）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.014
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 1000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.012
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 5000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.016
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 9000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.018
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 11750,
+            "text": "場面が切り替わった（シーン3）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.018
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 13000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.024
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 18000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.028
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 22750,
+            "text": "場面が切り替わった（シーン5）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.03
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 23000,
+            "text": "「cow」の音が聞こえた",
+            "retrieved_media_ms": 23000,
+            "retrieval_ms": 0.027
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 24000,
+            "text": "「pouring_water」の音が聞こえた",
+            "retrieved_media_ms": 24000,
+            "retrieval_ms": 0.028
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 28000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.033
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 36000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.034
+          }
+        ]
+      },
+      "queue": {
+        "model": "synchronous single worker (no parallel backlog)",
+        "max_backlog_s": 0.0,
+        "mean_backlog_s": 0.0,
+        "dropped_items": 0,
+        "items_processed": 5400
+      },
+      "memory_events": 1768,
+      "rss_peak_mb": 4346.8
+    },
+    "offline_60min": {
+      "mode": "offline",
+      "duration_s": 3600,
+      "wall_total_s": 134.59,
+      "processing_rtf_wall": 0.0374,
+      "compute_busy_s": 133.88,
+      "compute_busy_fraction_of_media": 0.0372,
+      "stage_latency_ms": {
+        "frame_feature_and_hgb": {
+          "n": 7200,
+          "mean": 16.718,
+          "p95": 24.335
+        },
+        "state_update": {
+          "n": 3346,
+          "mean": 0.004,
+          "p95": 0.006
+        },
+        "memory_retrieval": {
+          "n": 994,
+          "mean": 0.139,
+          "p95": 0.23
+        },
+        "audio_inference": {
+          "n": 3600,
+          "mean": 3.709,
+          "p95": 5.1
+        }
+      },
+      "events": {
+        "total": 3346,
+        "scene_change": 523,
+        "audio_event": 2823
+      },
+      "state_updates": {
+        "scene_transitions": 523,
+        "supersedes": 522,
+        "contradictions_detected": 0
+      },
+      "reactions": {
+        "total": 994,
+        "suppressed_duplicates": 2352,
+        "duplicate_reaction_rate": 0.7029,
+        "per_min": 16.57,
+        "sample": [
+          {
+            "type": "scene_comment",
+            "media_ms": 750,
+            "text": "場面が切り替わった（シーン1）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.012
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 1000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.011
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 5000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.016
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 9000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.017
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 11750,
+            "text": "場面が切り替わった（シーン3）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.018
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 13000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.019
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 18000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.024
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 22750,
+            "text": "場面が切り替わった（シーン5）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.024
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 23000,
+            "text": "「cow」の音が聞こえた",
+            "retrieved_media_ms": 23000,
+            "retrieval_ms": 0.035
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 24000,
+            "text": "「pouring_water」の音が聞こえた",
+            "retrieved_media_ms": 24000,
+            "retrieval_ms": 0.027
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 28000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.099
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 36000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.06
+          }
+        ]
+      },
+      "queue": {
+        "model": "synchronous single worker (no parallel backlog)",
+        "max_backlog_s": 0.0,
+        "mean_backlog_s": 0.0,
+        "dropped_items": 0,
+        "items_processed": 10800
+      },
+      "memory_events": 3346,
+      "rss_peak_mb": 4622.6
+    },
+    "realtime_15min": {
+      "mode": "realtime",
+      "duration_s": 900,
+      "wall_total_s": 900.0,
+      "processing_rtf_wall": 1.0,
+      "compute_busy_s": 48.44,
+      "compute_busy_fraction_of_media": 0.0538,
+      "stage_latency_ms": {
+        "frame_feature_and_hgb": {
+          "n": 1800,
+          "mean": 23.918,
+          "p95": 46.926
+        },
+        "state_update": {
+          "n": 958,
+          "mean": 0.007,
+          "p95": 0.01
+        },
+        "memory_retrieval": {
+          "n": 288,
+          "mean": 0.224,
+          "p95": 0.292
+        },
+        "audio_inference": {
+          "n": 900,
+          "mean": 5.905,
+          "p95": 10.059
+        }
+      },
+      "events": {
+        "total": 958,
+        "scene_change": 212,
+        "audio_event": 746
+      },
+      "state_updates": {
+        "scene_transitions": 212,
+        "supersedes": 211,
+        "contradictions_detected": 0
+      },
+      "reactions": {
+        "total": 288,
+        "suppressed_duplicates": 670,
+        "duplicate_reaction_rate": 0.6994,
+        "per_min": 19.2,
+        "sample": [
+          {
+            "type": "scene_comment",
+            "media_ms": 750,
+            "text": "場面が切り替わった（シーン1）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.017
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 1000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.021
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 5000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.02
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 9000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.031
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 11750,
+            "text": "場面が切り替わった（シーン3）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.024
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 13000,
+            "text": "「church_bells」の音が聞こえた",
+            "retrieved_media_ms": 5000,
+            "retrieval_ms": 0.072
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 18000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.033
+          },
+          {
+            "type": "scene_comment",
+            "media_ms": 22750,
+            "text": "場面が切り替わった（シーン5）",
+            "retrieved_media_ms": 750,
+            "retrieval_ms": 0.035
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 23000,
+            "text": "「cow」の音が聞こえた",
+            "retrieved_media_ms": 23000,
+            "retrieval_ms": 0.036
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 24000,
+            "text": "「pouring_water」の音が聞こえた",
+            "retrieved_media_ms": 24000,
+            "retrieval_ms": 0.039
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 28000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.039
+          },
+          {
+            "type": "audio_comment",
+            "media_ms": 36000,
+            "text": "「siren」の音が聞こえた",
+            "retrieved_media_ms": 1000,
+            "retrieval_ms": 0.048
+          }
+        ]
+      },
+      "queue": {
+        "model": "synchronous single worker (no parallel backlog)",
+        "max_backlog_s": 0.0123,
+        "mean_backlog_s": 0.0002,
+        "dropped_items": 0,
+        "items_processed": 2700
+      },
+      "memory_events": 958,
+      "rss_peak_mb": 1523.1
+    }
+  },
+  "realtime_vs_offline_15min": {
+    "events_offline": {
+      "total": 958,
+      "scene_change": 212,
+      "audio_event": 746
+    },
+    "events_realtime": {
+      "total": 958,
+      "scene_change": 212,
+      "audio_event": 746
+    },
+    "event_counts_identical": true,
+    "reactions_offline": 288,
+    "reactions_realtime": 288,
+    "reaction_counts_identical": true,
+    "rt_compute_busy_fraction": 0.0538,
+    "rt_max_backlog_s": 0.0123,
+    "rt_dropped": 0,
+    "note": "synchronous deterministic loop; real-time pacing should not change event decisions (verified by identical counts)"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "train_sequences": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-05-FRCNN",
+      "MOT17-09-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "excluded_heldout_test": "MOT17-11-FRCNN",
+    "every_nth_frame": 2,
+    "n_train_images": 2162,
+    "n_val_images": 47,
+    "n_train_boxes": 50701,
+    "val_source": "MOT17-13 every 16th odd frame (monitoring only)"
+  },
+  "config": {
+    "model": "yolo11s.pt (COCO pretrained)",
+    "epochs": 6,
+    "imgsz": 896,
+    "batch": 8,
+    "optimizer": "AdamW lr0 0.001 cosine",
+    "aug": "mosaic 0.8, hsv, translate .1, scale .4, fliplr .5, erasing .2",
+    "seed": 707
+  },
+  "train_seconds": 495.9,
+  "best_ckpt_bytes": 19179162,
+  "results_dict": {
+    "metrics/precision(B)": 0.8697172830211101,
+    "metrics/recall(B)": 0.7923312125222084,
+    "metrics/mAP50(B)": 0.8902066574610221,
+    "metrics/mAP50-95(B)": 0.5286321332906614,
+    "fitness": 0.5286321332906614
+  },
+  "license": "Ultralytics AGPL-3.0; MOT17 research data -> research use"
+}

@@ -1,0 +1,116 @@
+{
+  "MOT17-10-FRCNN": {
+    "mobilenet_raw": {
+      "rank1": 0.4544,
+      "mAP": 0.1911,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "osnet_msmt17": {
+      "rank1": 0.3404,
+      "mAP": 0.1617,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "s7_mobilenet": {
+      "rank1": 0.8143,
+      "mAP": 0.7589,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "s6_triplet": {
+      "rank1": 0.2951,
+      "mAP": 0.1195,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "s6_supcon": {
+      "rank1": 0.2338,
+      "mAP": 0.101,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "s6_ce": {
+      "rank1": 0.3232,
+      "mAP": 0.1583,
+      "n_query": 1745,
+      "gallery": 7722
+    }
+  },
+  "MOT17-13-FRCNN": {
+    "mobilenet_raw": {
+      "rank1": 0.4435,
+      "mAP": 0.1981,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "osnet_msmt17": {
+      "rank1": 0.3706,
+      "mAP": 0.1807,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "s7_mobilenet": {
+      "rank1": 0.8474,
+      "mAP": 0.7854,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "s6_triplet": {
+      "rank1": 0.3078,
+      "mAP": 0.1164,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "s6_supcon": {
+      "rank1": 0.2601,
+      "mAP": 0.1024,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "s6_ce": {
+      "rank1": 0.3568,
+      "mAP": 0.1453,
+      "n_query": 1592,
+      "gallery": 7011
+    }
+  },
+  "MOT17-11-FRCNN": {
+    "mobilenet_raw": {
+      "rank1": 0.6568,
+      "mAP": 0.4017,
+      "n_query": 1285,
+      "gallery": 5682
+    },
+    "osnet_msmt17": {
+      "rank1": 0.4887,
+      "mAP": 0.329,
+      "n_query": 1285,
+      "gallery": 5682
+    },
+    "s7_mobilenet": {
+      "rank1": 0.7494,
+      "mAP": 0.5905,
+      "n_query": 1285,
+      "gallery": 5682
+    },
+    "s6_triplet": {
+      "rank1": 0.5066,
+      "mAP": 0.2612,
+      "n_query": 1285,
+      "gallery": 5682
+    },
+    "s6_supcon": {
+      "rank1": 0.4623,
+      "mAP": 0.2137,
+      "n_query": 1285,
+      "gallery": 5682
+    },
+    "s6_ce": {
+      "rank1": 0.565,
+      "mAP": 0.312,
+      "n_query": 1285,
+      "gallery": 5682
+    }
+  }
+}

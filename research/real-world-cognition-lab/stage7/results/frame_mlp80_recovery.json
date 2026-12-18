@@ -1,0 +1,54 @@
+{
+  "recovered": true,
+  "reason": "original frame run export exception occurred before torch.save; a stale pre-existing frame_mlp80.pt (near-constant, val F1 0.035) had been shipped",
+  "source_dataset": "results/frame_distill_data.npz (n=7479, pos=459, features=80)",
+  "code_reference": "gpu/s7_frame.py lines 396-407 (same architecture/loss/optimizer/seed/epochs/batch)",
+  "hyperparameters": {
+    "seed": 11,
+    "epochs": 60,
+    "batch": 256,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "threshold": 0.38,
+    "device": "cpu"
+  },
+  "train_seconds": 2.58,
+  "loss_first": 0.58,
+  "loss_last": 0.1316,
+  "n_params": 7297,
+  "heldout_distill_val": {
+    "n": 1121,
+    "n_pos": 65,
+    "split": "RandomState(3).permutation(7479), first 15% = 1121 rows (held out from MLP training; same split as Android evaluation)",
+    "f1": 0.8136,
+    "precision": 0.9057,
+    "recall": 0.7385,
+    "prob_mean": 0.0477,
+    "prob_pos_rate_ge_thr": 0.0473
+  },
+  "train_split_distill": {
+    "n": 6358,
+    "f1": 0.8123,
+    "precision": 0.9062,
+    "recall": 0.736
+  },
+  "weights_file": "weights/s7_frame_mlp80.pt",
+  "weights_bytes": 31957,
+  "weights_sha256": "c49dd7e2ff3233affc0d31d25c28ada5900000d447f635c0b9806820a5eb079b",
+  "mlp_fixture_recovered": {
+    "feature_names_external": "results/frame_distill_data.npz ['feature_names'] (Stage7 80 features)",
+    "inputs_source": "results/frame_distill_data.npz X[:8]",
+    "expected_prob": [
+      0.003218,
+      0.846124,
+      0.000108,
+      0.007454,
+      0.000163,
+      9.2e-05,
+      0.006379,
+      0.004361
+    ],
+    "note": "fresh probabilities from recovered weights on X[:8] (rounded to 6 decimals like frame_s7.json mlp_fixture)"
+  },
+  "note_original_metrics": "frame_s7.json models.distilled_mlp_80 NEW-film metrics (mean_new_f1 0.8057 etc.) are the original frame-run in-memory model's measured values; new-film features were not saved, so they are NOT recomputed here. Held-out distill-val F1 above confirms the recovered weights reproduce the original model's behavior."
+}

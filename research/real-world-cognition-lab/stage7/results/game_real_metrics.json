@@ -1,0 +1,535 @@
+{
+  "dataset": {
+    "titles": {
+      "supertux": {
+        "game": "SuperTux",
+        "split": "dev",
+        "genre": "2D platformer",
+        "license": "GPL (gameplay video on Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Gameplay_of_SuperTux_(8_Minutes).webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Gameplay_of_SuperTux_%288_Minutes%29.webm/Gameplay_of_SuperTux_%288_Minutes%29.webm.360p.mpeg4.mov",
+        "duration": 475.4,
+        "n_frames_1fps": 475,
+        "duration_s": 475,
+        "ocr_frames_with_numeric_token_rate": 0.2358,
+        "n_hud_numeric_changes": 188,
+        "hud_changes_per_min": 23.75,
+        "positive_rate": 0.3958,
+        "avg_tokens_per_frame": 3.15,
+        "avg_numeric_tokens_per_frame": 0.31,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/supertux",
+        "videos": {
+          "downloaded_bytes": 97369329
+        }
+      },
+      "hedgewars": {
+        "game": "Hedgewars",
+        "split": "dev",
+        "genre": "turn-based artillery",
+        "license": "GPLv2 (gameplay video on Wikimedia Commons)",
+        "page": "https://commons.wikimedia.org/wiki/File:Hedgewars_gameplay.webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Hedgewars_gameplay.webm",
+        "duration": 244.9,
+        "n_frames_1fps": 245,
+        "duration_s": 245,
+        "ocr_frames_with_numeric_token_rate": 0.3796,
+        "n_hud_numeric_changes": 134,
+        "hud_changes_per_min": 32.82,
+        "positive_rate": 0.5469,
+        "avg_tokens_per_frame": 7.61,
+        "avg_numeric_tokens_per_frame": 0.49,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/hedgewars",
+        "videos": {
+          "downloaded_bytes": 29955556
+        }
+      },
+      "minetest": {
+        "game": "Minetest/Luanti",
+        "split": "dev",
+        "genre": "3D voxel sandbox",
+        "license": "CC BY-SA 4.0 (video; Luanti LGPL)",
+        "page": "https://commons.wikimedia.org/wiki/File:Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+        "duration": 41.4,
+        "n_frames_1fps": 41,
+        "duration_s": 41,
+        "ocr_frames_with_numeric_token_rate": 0.2195,
+        "n_hud_numeric_changes": 11,
+        "hud_changes_per_min": 16.1,
+        "positive_rate": 0.2683,
+        "avg_tokens_per_frame": 3.68,
+        "avg_numeric_tokens_per_frame": 0.61,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/minetest",
+        "videos": {
+          "downloaded_bytes": 21458278
+        }
+      },
+      "0ad_test": {
+        "game": "0 A.D. (Gameplay-Test 15052019)",
+        "split": "test_unseen",
+        "genre": "3D RTS",
+        "license": "CC BY-SA 4.0 (video; 0 A.D. GPL)",
+        "page": "https://commons.wikimedia.org/wiki/File:0_A.D._-_Gameplay-Test_15052019_Full-HD.webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm.1080p.vp9.webm",
+        "duration": 144.8,
+        "n_frames_1fps": 145,
+        "duration_s": 145,
+        "ocr_frames_with_numeric_token_rate": 0.9655,
+        "n_hud_numeric_changes": 142,
+        "hud_changes_per_min": 58.76,
+        "positive_rate": 0.9793,
+        "avg_tokens_per_frame": 28.01,
+        "avg_numeric_tokens_per_frame": 3.19,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/0ad_test",
+        "videos": {
+          "downloaded_bytes": 92308332
+        }
+      },
+      "0ad_alpha12": {
+        "game": "0 A.D. (Alpha 12 Loucetios)",
+        "split": "test_unseen",
+        "genre": "3D RTS",
+        "license": "CC BY-SA 3.0 (video; 0 A.D. GPL)",
+        "page": "https://commons.wikimedia.org/wiki/File:0_A.D._Alpha_12_Loucetios.webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/0_A.D._Alpha_12_Loucetios.webm",
+        "duration": 188.2,
+        "n_frames_1fps": 188,
+        "duration_s": 188,
+        "ocr_frames_with_numeric_token_rate": 0.8989,
+        "n_hud_numeric_changes": 171,
+        "hud_changes_per_min": 54.57,
+        "positive_rate": 0.9096,
+        "avg_tokens_per_frame": 29.05,
+        "avg_numeric_tokens_per_frame": 2.62,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/0ad_alpha12",
+        "videos": {
+          "downloaded_bytes": 42631186
+        }
+      },
+      "stk": {
+        "game": "SuperTuxKart (benchmark)",
+        "split": "test_unseen",
+        "genre": "3D kart racing",
+        "license": "CC BY-SA 4.0 (video; SuperTuxKart GPL)",
+        "page": "https://commons.wikimedia.org/wiki/File:Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm.480p.vp9.webm",
+        "duration": 70.8,
+        "n_frames_1fps": 71,
+        "duration_s": 71,
+        "ocr_frames_with_numeric_token_rate": 0.7183,
+        "n_hud_numeric_changes": 55,
+        "hud_changes_per_min": 46.48,
+        "positive_rate": 0.7746,
+        "avg_tokens_per_frame": 15.97,
+        "avg_numeric_tokens_per_frame": 2.1,
+        "ocr_seconds": null,
+        "frame_dir": "/content/s7_work/games/frames/stk",
+        "videos": {
+          "downloaded_bytes": 13722610
+        }
+      }
+    },
+    "dev_titles": [
+      "supertux",
+      "hedgewars",
+      "minetest"
+    ],
+    "unseen_test_titles": [
+      "0ad_test",
+      "0ad_alpha12",
+      "stk"
+    ],
+    "label_definition": "AUTOMATIC OCR-PROXY: hud_numeric_change(t)=1 if set of Tesseract numeric tokens (conf>=45, whole-frame, psm11) differs from t-1 and at least one has numeric tokens. NOT human GT, noisy.",
+    "total_video_seconds": 1165,
+    "ocr_lang": "eng+jpn"
+  },
+  "models": {
+    "frame_diff_threshold": {
+      "feature": "diff_mean",
+      "metrics_unseen": {
+        "precision": 0.9282,
+        "recall": 0.9837,
+        "f1": 0.9551,
+        "accuracy": 0.9158,
+        "auroc": 0.639,
+        "threshold": 0.0009,
+        "pred_positive_rate": 0.9653
+      },
+      "dev_threshold": 0.00092
+    },
+    "single_frame_mlp": {
+      "model": "single_frame_mlp (MobileNetV3-small frozen emb + frame diff)",
+      "params": 74369,
+      "train_seconds": 0.4,
+      "metrics_unseen": {
+        "precision": 0.9181,
+        "recall": 0.731,
+        "f1": 0.8139,
+        "accuracy": 0.6955,
+        "auroc": 0.477,
+        "threshold": 0.4362,
+        "pred_positive_rate": 0.7252
+      },
+      "thr": 0.43616056442260737,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 1.0,
+          "recall": 0.7958,
+          "f1": 0.8863,
+          "accuracy": 0.8,
+          "auroc": 0.8662,
+          "threshold": 0.4362,
+          "pred_positive_rate": 0.7793
+        },
+        "0ad_alpha12": {
+          "precision": 0.8955,
+          "recall": 0.7018,
+          "f1": 0.7869,
+          "accuracy": 0.6543,
+          "auroc": 0.3997,
+          "threshold": 0.4362,
+          "pred_positive_rate": 0.7128
+        },
+        "stk": {
+          "precision": 0.7826,
+          "recall": 0.6545,
+          "f1": 0.7129,
+          "accuracy": 0.5915,
+          "auroc": 0.5636,
+          "threshold": 0.4362,
+          "pred_positive_rate": 0.6479
+        },
+        "pooled": {
+          "precision": 0.9181,
+          "recall": 0.731,
+          "f1": 0.8139,
+          "accuracy": 0.6955,
+          "auroc": 0.477,
+          "threshold": 0.4362,
+          "pred_positive_rate": 0.7252
+        }
+      }
+    },
+    "gru5": {
+      "window_s": 5,
+      "model": "gru",
+      "params": 62145,
+      "train_seconds": 1.1,
+      "loss_tail": [
+        0.3471,
+        0.3468,
+        0.3048
+      ],
+      "dev_best_f1": 0.3949,
+      "metrics_unseen": {
+        "precision": 0.9388,
+        "recall": 0.75,
+        "f1": 0.8338,
+        "accuracy": 0.7277,
+        "auroc": 0.6256,
+        "threshold": 0.3949,
+        "pred_positive_rate": 0.7277
+      },
+      "thr": 0.3949497103691101,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 0.9907,
+          "recall": 0.7535,
+          "f1": 0.856,
+          "accuracy": 0.7517,
+          "auroc": 0.6925,
+          "threshold": 0.3949,
+          "pred_positive_rate": 0.7448
+        },
+        "0ad_alpha12": {
+          "precision": 0.9348,
+          "recall": 0.7544,
+          "f1": 0.835,
+          "accuracy": 0.7287,
+          "auroc": 0.6192,
+          "threshold": 0.3949,
+          "pred_positive_rate": 0.734
+        },
+        "stk": {
+          "precision": 0.8333,
+          "recall": 0.7273,
+          "f1": 0.7767,
+          "accuracy": 0.6761,
+          "auroc": 0.65,
+          "threshold": 0.3949,
+          "pred_positive_rate": 0.6761
+        },
+        "pooled": {
+          "precision": 0.9388,
+          "recall": 0.75,
+          "f1": 0.8338,
+          "accuracy": 0.7277,
+          "auroc": 0.6256,
+          "threshold": 0.3949,
+          "pred_positive_rate": 0.7277
+        }
+      },
+      "total_seconds": 1.2
+    },
+    "gru30": {
+      "window_s": 30,
+      "model": "gru",
+      "params": 62145,
+      "train_seconds": 2.1,
+      "loss_tail": [
+        0.3653,
+        0.3799,
+        0.3539
+      ],
+      "dev_best_f1": 0.4295,
+      "metrics_unseen": {
+        "precision": 0.9038,
+        "recall": 0.5109,
+        "f1": 0.6528,
+        "accuracy": 0.505,
+        "auroc": 0.4845,
+        "threshold": 0.4295,
+        "pred_positive_rate": 0.5149
+      },
+      "thr": 0.42952510714530856,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 0.9821,
+          "recall": 0.3873,
+          "f1": 0.5556,
+          "accuracy": 0.3931,
+          "auroc": 0.4648,
+          "threshold": 0.4295,
+          "pred_positive_rate": 0.3862
+        },
+        "0ad_alpha12": {
+          "precision": 0.8929,
+          "recall": 0.5848,
+          "f1": 0.7067,
+          "accuracy": 0.5585,
+          "auroc": 0.4723,
+          "threshold": 0.4295,
+          "pred_positive_rate": 0.5957
+        },
+        "stk": {
+          "precision": 0.825,
+          "recall": 0.6,
+          "f1": 0.6947,
+          "accuracy": 0.5915,
+          "auroc": 0.5659,
+          "threshold": 0.4295,
+          "pred_positive_rate": 0.5634
+        },
+        "pooled": {
+          "precision": 0.9038,
+          "recall": 0.5109,
+          "f1": 0.6528,
+          "accuracy": 0.505,
+          "auroc": 0.4845,
+          "threshold": 0.4295,
+          "pred_positive_rate": 0.5149
+        }
+      },
+      "total_seconds": 2.1
+    },
+    "gru120": {
+      "window_s": 120,
+      "model": "gru",
+      "params": 62145,
+      "train_seconds": 4.0,
+      "loss_tail": [
+        0.3631,
+        0.3884,
+        0.3522
+      ],
+      "dev_best_f1": 0.3827,
+      "metrics_unseen": {
+        "precision": 0.907,
+        "recall": 0.5299,
+        "f1": 0.669,
+        "accuracy": 0.5223,
+        "auroc": 0.4895,
+        "threshold": 0.3827,
+        "pred_positive_rate": 0.5322
+      },
+      "thr": 0.3827291071414945,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 0.9818,
+          "recall": 0.3803,
+          "f1": 0.5482,
+          "accuracy": 0.3862,
+          "auroc": 0.4601,
+          "threshold": 0.3827,
+          "pred_positive_rate": 0.3793
+        },
+        "0ad_alpha12": {
+          "precision": 0.9008,
+          "recall": 0.6374,
+          "f1": 0.7466,
+          "accuracy": 0.6064,
+          "auroc": 0.4837,
+          "threshold": 0.3827,
+          "pred_positive_rate": 0.6436
+        },
+        "stk": {
+          "precision": 0.8205,
+          "recall": 0.5818,
+          "f1": 0.6809,
+          "accuracy": 0.5775,
+          "auroc": 0.5727,
+          "threshold": 0.3827,
+          "pred_positive_rate": 0.5493
+        },
+        "pooled": {
+          "precision": 0.907,
+          "recall": 0.5299,
+          "f1": 0.669,
+          "accuracy": 0.5223,
+          "auroc": 0.4895,
+          "threshold": 0.3827,
+          "pred_positive_rate": 0.5322
+        }
+      },
+      "total_seconds": 4.4
+    },
+    "transformer30": {
+      "window_s": 30,
+      "model": "tf",
+      "params": 111809,
+      "train_seconds": 3.1,
+      "loss_tail": [
+        0.3381,
+        0.2309,
+        0.2702
+      ],
+      "dev_best_f1": 0.5787,
+      "metrics_unseen": {
+        "precision": 0.8874,
+        "recall": 0.5353,
+        "f1": 0.6678,
+        "accuracy": 0.5149,
+        "auroc": 0.3962,
+        "threshold": 0.5787,
+        "pred_positive_rate": 0.5495
+      },
+      "thr": 0.5787365198135375,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 0.9726,
+          "recall": 0.5,
+          "f1": 0.6605,
+          "accuracy": 0.4966,
+          "auroc": 0.3944,
+          "threshold": 0.5787,
+          "pred_positive_rate": 0.5034
+        },
+        "0ad_alpha12": {
+          "precision": 0.8738,
+          "recall": 0.5263,
+          "f1": 0.6569,
+          "accuracy": 0.5,
+          "auroc": 0.3357,
+          "threshold": 0.5787,
+          "pred_positive_rate": 0.5479
+        },
+        "stk": {
+          "precision": 0.7826,
+          "recall": 0.6545,
+          "f1": 0.7129,
+          "accuracy": 0.5915,
+          "auroc": 0.4727,
+          "threshold": 0.5787,
+          "pred_positive_rate": 0.6479
+        },
+        "pooled": {
+          "precision": 0.8874,
+          "recall": 0.5353,
+          "f1": 0.6678,
+          "accuracy": 0.5149,
+          "auroc": 0.3962,
+          "threshold": 0.5787,
+          "pred_positive_rate": 0.5495
+        }
+      },
+      "total_seconds": 3.2
+    },
+    "transformer120": {
+      "window_s": 120,
+      "model": "tf",
+      "params": 111809,
+      "train_seconds": 6.2,
+      "loss_tail": [
+        0.3054,
+        0.3029,
+        0.2336
+      ],
+      "dev_best_f1": 0.3965,
+      "metrics_unseen": {
+        "precision": 0.9306,
+        "recall": 0.3641,
+        "f1": 0.5234,
+        "accuracy": 0.396,
+        "auroc": 0.5462,
+        "threshold": 0.3965,
+        "pred_positive_rate": 0.3564
+      },
+      "thr": 0.3964859008789062,
+      "per_title_unseen": {
+        "0ad_test": {
+          "precision": 1.0,
+          "recall": 0.4014,
+          "f1": 0.5729,
+          "accuracy": 0.4138,
+          "auroc": 0.6948,
+          "threshold": 0.3965,
+          "pred_positive_rate": 0.3931
+        },
+        "0ad_alpha12": {
+          "precision": 0.9,
+          "recall": 0.3158,
+          "f1": 0.4675,
+          "accuracy": 0.3457,
+          "auroc": 0.5638,
+          "threshold": 0.3965,
+          "pred_positive_rate": 0.3191
+        },
+        "stk": {
+          "precision": 0.8519,
+          "recall": 0.4182,
+          "f1": 0.561,
+          "accuracy": 0.493,
+          "auroc": 0.5443,
+          "threshold": 0.3965,
+          "pred_positive_rate": 0.3803
+        },
+        "pooled": {
+          "precision": 0.9306,
+          "recall": 0.3641,
+          "f1": 0.5234,
+          "accuracy": 0.396,
+          "auroc": 0.5462,
+          "threshold": 0.3965,
+          "pred_positive_rate": 0.3564
+        }
+      },
+      "total_seconds": 6.4
+    }
+  },
+  "train_curves": {},
+  "summary_unseen_f1": {
+    "frame_diff_threshold": 0.9551,
+    "single_frame_mlp": 0.8139,
+    "gru5": 0.8338,
+    "gru30": 0.6528,
+    "gru120": 0.669,
+    "transformer30": 0.6678,
+    "transformer120": 0.5234
+  },
+  "note": "All models trained on dev titles only; evaluated on unseen titles using automatic OCR-proxy HUD-number-change labels (no human GT). OCR rule (numeric set diff) defines the proxy labels, so it is not scored as a classifier against itself. OCR numeric extraction statistics are reported per title."
+}

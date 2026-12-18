@@ -1,0 +1,856 @@
+{
+  "suite": "Engawa Stage 7 Real-World Multimodal Intelligence & Generalization",
+  "base_commit": "4ce1af3736bcb82070041771b3093e065d343c3a",
+  "branch": "research/multimodal-stage7",
+  "datasets": {
+    "mot17_tracking": {
+      "source": "HuggingFace Lekim89/MOT17 (MOTChallenge mirror); train FRCNN 7 sequences 02,04,05,09,10,11,13",
+      "license": "MOTChallenge research/non-commercial terms (research only); HF license listed as other",
+      "raw_media_committed": false,
+      "human_gt": true,
+      "train_seqs_reid": [
+        "MOT17-02-FRCNN",
+        "MOT17-04-FRCNN",
+        "MOT17-05-FRCNN",
+        "MOT17-09-FRCNN",
+        "MOT17-10-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "new_independent_test_seq": "MOT17-11-FRCNN",
+      "reid_dataset": {
+        "n_crops": 22257,
+        "n_ids": 427,
+        "train_sequences": [
+          "MOT17-02-FRCNN",
+          "MOT17-04-FRCNN",
+          "MOT17-05-FRCNN",
+          "MOT17-09-FRCNN",
+          "MOT17-10-FRCNN",
+          "MOT17-13-FRCNN"
+        ],
+        "max_per_id": 70,
+        "per_sequence": {
+          "MOT17-02-FRCNN": {
+            "gt_boxes_total": 18581,
+            "ids_total": 52,
+            "ids_used": 50,
+            "crops": 3216
+          },
+          "MOT17-04-FRCNN": {
+            "gt_boxes_total": 47557,
+            "ids_total": 79,
+            "ids_used": 79,
+            "crops": 5118
+          },
+          "MOT17-05-FRCNN": {
+            "gt_boxes_total": 6917,
+            "ids_total": 122,
+            "ids_used": 112,
+            "crops": 3159
+          },
+          "MOT17-09-FRCNN": {
+            "gt_boxes_total": 5325,
+            "ids_total": 26,
+            "ids_used": 25,
+            "crops": 1535
+          },
+          "MOT17-10-FRCNN": {
+            "gt_boxes_total": 12839,
+            "ids_total": 57,
+            "ids_used": 57,
+            "crops": 3565
+          },
+          "MOT17-13-FRCNN": {
+            "gt_boxes_total": 11642,
+            "ids_total": 107,
+            "ids_used": 104,
+            "crops": 5664
+          }
+        },
+        "filters": "GT class=1, vis>=0.3, w>=12, h>=24, 1.2<=h/w<=5.5, >=4 crops per id; resized 64x128",
+        "built_seconds": 51.2,
+        "test_sequence_held_out": "MOT17-11-FRCNN",
+        "test_gt_boxes": 9436,
+        "test_ids": 75
+      },
+      "reid_split": {
+        "train_crops": 19005,
+        "train_ids": 363,
+        "val_crops": 3252,
+        "val_ids": 64,
+        "test_seq_ids": 75,
+        "test_gt_boxes": 9436,
+        "total_ids": 502
+      },
+      "yolo_ft_train": {
+        "train_sequences": [
+          "MOT17-02-FRCNN",
+          "MOT17-04-FRCNN",
+          "MOT17-05-FRCNN",
+          "MOT17-09-FRCNN",
+          "MOT17-10-FRCNN",
+          "MOT17-13-FRCNN"
+        ],
+        "excluded_heldout_test": "MOT17-11-FRCNN",
+        "every_nth_frame": 2,
+        "n_train_images": 2162,
+        "n_val_images": 47,
+        "n_train_boxes": 50701,
+        "val_source": "MOT17-13 every 16th odd frame (monitoring only)"
+      },
+      "total_frames_all_seqs_2fps_note": "not applicable",
+      "derived_weights_note": "MOT17-derived weights and fine-tuned YOLO11s are non-commercial research only; YOLO11s weights are AGPL-3.0 (Ultralytics)"
+    },
+    "esc50_audio_events": {
+      "source": "github.com/karoldvl/ESC-50 (master zip, ephemeral)",
+      "license": "CC BY-NC 4.0 (non-commercial)",
+      "raw_audio_committed": false,
+      "n_clips": 2000,
+      "n_classes": 50,
+      "train_folds": [
+        1,
+        2
+      ],
+      "val_fold": 3,
+      "test_folds": [
+        4,
+        5
+      ],
+      "train_clip_counts": {
+        "real_train_clips": 800,
+        "real_val_clips": 400,
+        "real_test_clips": 800,
+        "artificial_train_mixtures": 2000,
+        "artificial_val_mixtures": 300,
+        "artificial_test_mixtures": 285,
+        "note": "real recorded clips vs artificial mixtures counted separately; no external FSD50K/DESED used in Stage7 audio training"
+      },
+      "test_mixtures": {
+        "n": 285,
+        "two_source_snrs_db": [
+          -10,
+          -5,
+          0,
+          5,
+          10,
+          20
+        ],
+        "three_source": 60,
+        "type": "ARTIFICIAL mixtures of fold4-5 real clips, deterministic seed 607 identical to Stage6"
+      },
+      "external_audio_added": "none (FSD50K/DESED/AudioSet/MUSAN/LibriMix not used in Stage7 training)"
+    },
+    "fleurs_test_asr": {
+      "source": "HuggingFace google/fleurs data/{ja_jp,en_us,cmn_hans_cn}/audio/test.tar.gz + test.tsv",
+      "license": "CC-BY-4.0",
+      "raw_audio_committed": false,
+      "languages": [
+        "ja_jp",
+        "en_us",
+        "cmn_hans_cn"
+      ],
+      "clips_per_language": 16,
+      "split": "test (new independent; Stage6 used dev)",
+      "selection": "16 evenly spaced rows of test.tsv",
+      "data_stats": {
+        "ja_jp": {
+          "n": 16,
+          "total_dur_s": 206.8,
+          "mean_dur_s": 12.92
+        },
+        "en_us": {
+          "n": 16,
+          "total_dur_s": 162.1,
+          "mean_dur_s": 10.13
+        },
+        "cmn_hans_cn": {
+          "n": 16,
+          "total_dur_s": 194.8,
+          "mean_dur_s": 12.18
+        }
+      },
+      "bgm": "Big Buck Bunny film audio (CC-BY-3.0) artificial mixtures SNR 10/5/0 dB, deterministic offsets"
+    },
+    "films_frame_selection": {
+      "train_old_films": {
+        "bbb": {
+          "license": "CC-BY-3.0",
+          "title": "Big Buck Bunny"
+        },
+        "tos": {
+          "license": "CC-BY-3.0",
+          "title": "Tears of Steel"
+        },
+        "ed": {
+          "license": "CC-BY-2.5",
+          "title": "Elephants Dream"
+        }
+      },
+      "new_independent_films": {
+        "sintel": {
+          "license": "CC-BY-3.0",
+          "title": "Sintel"
+        },
+        "spring": {
+          "license": "CC-BY-4.0",
+          "title": "Spring"
+        },
+        "cosmos": {
+          "license": "CC-BY-4.0",
+          "title": "Cosmos Laundromat: First Cycle"
+        },
+        "spritefright": {
+          "license": "CC-BY-4.0",
+          "title": "Sprite Fright"
+        },
+        "agent327": {
+          "license": "CC-BY-4.0",
+          "title": "Agent 327: Operation Barbershop"
+        }
+      },
+      "raw_media_committed": false,
+      "reference": "ffmpeg scene>0.25 MACHINE-ASSISTED proxy (not human cut GT)",
+      "old_duration_min": 33.07,
+      "new_independent_duration_min": 49.07,
+      "new_films_note": "Charge (old NEW list) was replaced by Agent 327 after slow download; the 5 NEW films are sintel/spring/cosmos/spritefright/agent327 (49.07 min, 5,888 frames at 2fps)",
+      "controlled_events": "synthetic programmatic overlays/motions on film clips (notification/subtitle/hud_change important; pan/zoom/scroll benign) with exact onset labels"
+    },
+    "self_authored_world_model_and_rejection_benchmarks": {
+      "world_model": {
+        "n_scenarios_dev": 30,
+        "n_scenarios_test": 12,
+        "n_qa_dev": 600,
+        "n_qa_test": 240,
+        "type": "templated structured temporal-narrative QA generated from hidden generator state; NOT real-film human QA"
+      },
+      "rejection_v4": {
+        "dev_answerable": 54,
+        "dev_reject": 141,
+        "test_answerable": 54,
+        "test_reject": 141,
+        "type": "constructed schema-aware scenarios; separate dev/test seeds & pools; NOT sealed/human gold"
+      },
+      "rejection_legacy_pilot": "Stage2 public independent pilot 272 (public, used as regression)"
+    },
+    "real_games": {
+      "source": "Wikimedia Commons gameplay videos (6 videos, 5 distinct open-source titles; see game_real_metrics.json dataset.titles for URL/page/license)",
+      "raw_media_committed": false,
+      "videos_committed": false,
+      "contact_sheet_committed": "results/game_real_contact.png (6 thumbnails, attribution in manifest/report)",
+      "dev_titles": [
+        "supertux",
+        "hedgewars",
+        "minetest"
+      ],
+      "unseen_test_titles": [
+        "0ad_test",
+        "0ad_alpha12",
+        "stk"
+      ],
+      "total_video_seconds": 1165,
+      "labels": "AUTOMATIC OCR-proxy HUD numeric-change labels from whole-frame Tesseract (conf>=45, psm11); NOT human GT",
+      "titles": {
+        "supertux": {
+          "game": "SuperTux",
+          "split": "dev",
+          "genre": "2D platformer",
+          "license": "GPL (gameplay video on Wikimedia Commons)",
+          "page": "https://commons.wikimedia.org/wiki/File:Gameplay_of_SuperTux_(8_Minutes).webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Gameplay_of_SuperTux_%288_Minutes%29.webm/Gameplay_of_SuperTux_%288_Minutes%29.webm.360p.mpeg4.mov",
+          "duration": 475.4,
+          "n_frames_1fps": 475,
+          "duration_s": 475,
+          "ocr_frames_with_numeric_token_rate": 0.2358,
+          "n_hud_numeric_changes": 188,
+          "hud_changes_per_min": 23.75,
+          "positive_rate": 0.3958,
+          "avg_tokens_per_frame": 3.15,
+          "avg_numeric_tokens_per_frame": 0.31,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/supertux",
+          "videos": {
+            "downloaded_bytes": 97369329
+          }
+        },
+        "hedgewars": {
+          "game": "Hedgewars",
+          "split": "dev",
+          "genre": "turn-based artillery",
+          "license": "GPLv2 (gameplay video on Wikimedia Commons)",
+          "page": "https://commons.wikimedia.org/wiki/File:Hedgewars_gameplay.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Hedgewars_gameplay.webm",
+          "duration": 244.9,
+          "n_frames_1fps": 245,
+          "duration_s": 245,
+          "ocr_frames_with_numeric_token_rate": 0.3796,
+          "n_hud_numeric_changes": 134,
+          "hud_changes_per_min": 32.82,
+          "positive_rate": 0.5469,
+          "avg_tokens_per_frame": 7.61,
+          "avg_numeric_tokens_per_frame": 0.49,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/hedgewars",
+          "videos": {
+            "downloaded_bytes": 29955556
+          }
+        },
+        "minetest": {
+          "game": "Minetest/Luanti",
+          "split": "dev",
+          "genre": "3D voxel sandbox",
+          "license": "CC BY-SA 4.0 (video; Luanti LGPL)",
+          "page": "https://commons.wikimedia.org/wiki/File:Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+          "duration": 41.4,
+          "n_frames_1fps": 41,
+          "duration_s": 41,
+          "ocr_frames_with_numeric_token_rate": 0.2195,
+          "n_hud_numeric_changes": 11,
+          "hud_changes_per_min": 16.1,
+          "positive_rate": 0.2683,
+          "avg_tokens_per_frame": 3.68,
+          "avg_numeric_tokens_per_frame": 0.61,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/minetest",
+          "videos": {
+            "downloaded_bytes": 21458278
+          }
+        },
+        "0ad_test": {
+          "game": "0 A.D. (Gameplay-Test 15052019)",
+          "split": "test_unseen",
+          "genre": "3D RTS",
+          "license": "CC BY-SA 4.0 (video; 0 A.D. GPL)",
+          "page": "https://commons.wikimedia.org/wiki/File:0_A.D._-_Gameplay-Test_15052019_Full-HD.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm.1080p.vp9.webm",
+          "duration": 144.8,
+          "n_frames_1fps": 145,
+          "duration_s": 145,
+          "ocr_frames_with_numeric_token_rate": 0.9655,
+          "n_hud_numeric_changes": 142,
+          "hud_changes_per_min": 58.76,
+          "positive_rate": 0.9793,
+          "avg_tokens_per_frame": 28.01,
+          "avg_numeric_tokens_per_frame": 3.19,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/0ad_test",
+          "videos": {
+            "downloaded_bytes": 92308332
+          }
+        },
+        "0ad_alpha12": {
+          "game": "0 A.D. (Alpha 12 Loucetios)",
+          "split": "test_unseen",
+          "genre": "3D RTS",
+          "license": "CC BY-SA 3.0 (video; 0 A.D. GPL)",
+          "page": "https://commons.wikimedia.org/wiki/File:0_A.D._Alpha_12_Loucetios.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/0_A.D._Alpha_12_Loucetios.webm",
+          "duration": 188.2,
+          "n_frames_1fps": 188,
+          "duration_s": 188,
+          "ocr_frames_with_numeric_token_rate": 0.8989,
+          "n_hud_numeric_changes": 171,
+          "hud_changes_per_min": 54.57,
+          "positive_rate": 0.9096,
+          "avg_tokens_per_frame": 29.05,
+          "avg_numeric_tokens_per_frame": 2.62,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/0ad_alpha12",
+          "videos": {
+            "downloaded_bytes": 42631186
+          }
+        },
+        "stk": {
+          "game": "SuperTuxKart (benchmark)",
+          "split": "test_unseen",
+          "genre": "3D kart racing",
+          "license": "CC BY-SA 4.0 (video; SuperTuxKart GPL)",
+          "page": "https://commons.wikimedia.org/wiki/File:Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm.480p.vp9.webm",
+          "duration": 70.8,
+          "n_frames_1fps": 71,
+          "duration_s": 71,
+          "ocr_frames_with_numeric_token_rate": 0.7183,
+          "n_hud_numeric_changes": 55,
+          "hud_changes_per_min": 46.48,
+          "positive_rate": 0.7746,
+          "avg_tokens_per_frame": 15.97,
+          "avg_numeric_tokens_per_frame": 2.1,
+          "ocr_seconds": null,
+          "frame_dir": "/content/s7_work/games/frames/stk",
+          "videos": {
+            "downloaded_bytes": 13722610
+          }
+        }
+      }
+    },
+    "stage6_reference_only": {
+      "used_as_reference_or_dev": [
+        "Stage6 independent_submission_v3 (copied as base for v4)",
+        "Stage2 public pilot (regression)",
+        "Stage5/6 film metadata",
+        "Stage6 scripts/EVENT_SCHEMA"
+      ],
+      "sealed_astra_accessed": false,
+      "frozen_reaction_remember_used": false
+    },
+    "integrated_timeline": {
+      "films": [
+        {
+          "key": "bbb",
+          "title": "Big Buck Bunny",
+          "license": "CC-BY-3.0",
+          "duration_s": 596.42
+        },
+        {
+          "key": "tos",
+          "title": "Tears of Steel",
+          "license": "CC-BY-3.0",
+          "duration_s": 734.17
+        },
+        {
+          "key": "ed",
+          "title": "Elephants Dream",
+          "license": "CC-BY-2.5",
+          "duration_s": 653.79
+        },
+        {
+          "key": "sintel",
+          "title": "Sintel",
+          "license": "CC-BY-3.0",
+          "duration_s": 888.09
+        },
+        {
+          "key": "spring",
+          "title": "Spring",
+          "license": "CC-BY-4.0",
+          "duration_s": 464.17
+        },
+        {
+          "key": "cosmos",
+          "title": "Cosmos Laundromat: First Cycle",
+          "license": "CC-BY-4.0",
+          "duration_s": 730.55
+        },
+        {
+          "key": "spritefright",
+          "title": "Sprite Fright",
+          "license": "CC-BY-4.0",
+          "duration_s": 629.88
+        }
+      ],
+      "total_s": 4697.1,
+      "raw_media_committed": false
+    },
+    "frame_distilled_mlp_weights_recovery": {
+      "file": "weights/s7_frame_mlp80.pt",
+      "sha256": "c49dd7e2ff3233affc0d31d25c28ada5900000d447f635c0b9806820a5eb079b",
+      "bytes": 31957,
+      "reason": "original frame run export exception occurred before torch.save; a stale pre-existing frame_mlp80.pt (near-constant, val F1 0.035) had been shipped",
+      "procedure": "gpu/s7_frame.py lines 396-407 (same architecture/loss/optimizer/seed/epochs/batch)",
+      "hyperparameters": {
+        "seed": 11,
+        "epochs": 60,
+        "batch": 256,
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "threshold": 0.38,
+        "device": "cpu"
+      },
+      "train_seconds": 2.58,
+      "heldout_distill_val": {
+        "n": 1121,
+        "n_pos": 65,
+        "split": "RandomState(3).permutation(7479), first 15% = 1121 rows (held out from MLP training; same split as Android evaluation)",
+        "f1": 0.8136,
+        "precision": 0.9057,
+        "recall": 0.7385,
+        "prob_mean": 0.0477,
+        "prob_pos_rate_ge_thr": 0.0473
+      },
+      "note": "frame_s7.json models.distilled_mlp_80 NEW-film metrics (mean_new_f1 0.8057 etc.) are the original frame-run in-memory model's measured values; new-film features were not saved, so they are NOT recomputed here. Held-out distill-val F1 above confirms the recovered weights reproduce the original model's behavior."
+    }
+  },
+  "derived_files": {
+    "weights/android/audio_conformer_s7.onnx": {
+      "sha256": "05fc311721b4c8c7c44e3de2086a66e8fae6ae4649138cb7c1ee0613b826aead",
+      "bytes": 2306459
+    },
+    "weights/android/audio_conformer_s7_fp16.onnx": {
+      "sha256": "b9a074816dd7d8fdb11da625c4d5c9d988c658956405ed950e0816b5528c8b19",
+      "bytes": 1174068
+    },
+    "weights/android/audio_conformer_s7_int8_dynamic.onnx": {
+      "sha256": "073d54a262ff4725a75d0c1351345ed03ed6dda613ee56ac26723d2c9bf85020",
+      "bytes": 686254
+    },
+    "weights/android/audio_conformer_s7_int8_static.onnx": {
+      "sha256": "bc4e4d2681b7527af6bca96c59fc04cbe1300994f1e7ef0b84f5281839bf1a9a",
+      "bytes": 640598
+    },
+    "weights/android/fixture_audio_conformer_s7.npz": {
+      "sha256": "537648ed30a4515b048f8bcf6da8799545461f209c4afb13d2f136d27905d519",
+      "bytes": 141344
+    },
+    "weights/android/fixture_frame_mlp80.npz": {
+      "sha256": "dd95ae3f1ce2d28fa1b8f2b6fa6f668d6be80fcc1a9f4698f36698db5f74ea8d",
+      "bytes": 1530
+    },
+    "weights/android/fixture_game_gru120.npz": {
+      "sha256": "3ad7361c12ac90d7a6f16cad396c716653f50386c788d6e943cd180acfda2b51",
+      "bytes": 257852
+    },
+    "weights/android/fixture_game_gru30.npz": {
+      "sha256": "72d88f15dee10e4e1132354ac28c05cfad3eb0d1e61393ac1893b5d581567779",
+      "bytes": 64826
+    },
+    "weights/android/fixture_game_gru5.npz": {
+      "sha256": "31c08d36800db5a2346fe61b8f917401eea86b11dcc8f7f0d901839775e60383",
+      "bytes": 11154
+    },
+    "weights/android/fixture_game_transformer120.npz": {
+      "sha256": "3d4696b8c3b7888533e91ef91f5d65f3432e5db7dc9f82a21cbeea64de7a947a",
+      "bytes": 257851
+    },
+    "weights/android/fixture_game_transformer30.npz": {
+      "sha256": "c1d419e3063c76dba5e288c23da0b7892a25bf18b71541b048a341ae0381425f",
+      "bytes": 64825
+    },
+    "weights/android/fixture_reid_mobilenetv3_s7.npz": {
+      "sha256": "7850a3fc1a59a0593b2419c410f7c05e5affa3fac3fc43e76fd84bbb3320763c",
+      "bytes": 91975
+    },
+    "weights/android/frame_mlp80_dynamic_int8.tflite": {
+      "sha256": "e72954725ab35292a85a28cb5d61fca309301f95cce623a21c481c97c93a319a",
+      "bytes": 10904
+    },
+    "weights/android/frame_mlp80_fp16.onnx": {
+      "sha256": "80073cec803a55aa40345a29d4be5dc907a6bd204553788157cd92821dbfc753",
+      "bytes": 16298
+    },
+    "weights/android/frame_mlp80_fp32.tflite": {
+      "sha256": "410e3e3ca7baf613ab78c6cb86d187d7f23e36c44def73c941e48dabad0dd42e",
+      "bytes": 31176
+    },
+    "weights/android/frame_mlp80_full_int8.tflite": {
+      "sha256": "c8a17fb9ea895076fca5fad377c1c840d73a2e86f9ba8365bea906116fb6b7df",
+      "bytes": 12192
+    },
+    "weights/android/frame_mlp80_int8_static.onnx": {
+      "sha256": "089c20f8461f83eb459f1d93818b23c3c6e22b7e338ce54396b8381df27b8a82",
+      "bytes": 10568
+    },
+    "weights/android/frame_mlp80_pruned50.onnx": {
+      "sha256": "2add50407b3bbe726a91ea5466402060d137f6e6208c943911b1fa4fe0de1407",
+      "bytes": 13340
+    },
+    "weights/android/frame_mlp80_pruned50_int8.onnx": {
+      "sha256": "a5e7b6ca2f940d3037550951f3764baee99c872beb81562a68f2386bcf745665",
+      "bytes": 7207
+    },
+    "weights/android/game_gru120.onnx": {
+      "sha256": "cc2ba6be97d0c0e25425e32bc0ac376605c74286317ef299b8369404386c82d4",
+      "bytes": 251238
+    },
+    "weights/android/game_gru120_fp16.onnx": {
+      "sha256": "a847051ad6a9749d83d850d8b814db4da44c56ae215e980980310cdb056fe837",
+      "bytes": 128098
+    },
+    "weights/android/game_gru120_int8_dynamic.onnx": {
+      "sha256": "d12edf9068278862181daa0c402c58711756ece9c4ec3684bea62a93f2806343",
+      "bytes": 142614
+    },
+    "weights/android/game_gru120_int8_static.onnx": {
+      "sha256": "a075e616239eb6cfb146cade6985c63af02a1192aef37ade90d31749c9b867de",
+      "bytes": 142527
+    },
+    "weights/android/game_gru30.onnx": {
+      "sha256": "86a2555eda73a1ef3bedbda26c9420cf678fb3dc91c9afc37c0c0c174f828d83",
+      "bytes": 251238
+    },
+    "weights/android/game_gru30_fp16.onnx": {
+      "sha256": "7b229d37c9859ee14abdbb5670d7fc2ef1e4d769f182eaa271e20767ba6fb4d7",
+      "bytes": 128098
+    },
+    "weights/android/game_gru30_int8_dynamic.onnx": {
+      "sha256": "3dfbf614f75db615a6d0462df9d80bed35d80714b0fb8c7cb5411eaa489f65dc",
+      "bytes": 142614
+    },
+    "weights/android/game_gru30_int8_static.onnx": {
+      "sha256": "c26993083862ec01969abfd31a2e7d66afb56e20392a930679d9570ef007909f",
+      "bytes": 142528
+    },
+    "weights/android/game_gru5.onnx": {
+      "sha256": "0c17b161e9a2df5340a0601a47acc4b1688df3c34198ccd528518fcbc515418e",
+      "bytes": 251238
+    },
+    "weights/android/game_gru5_fp16.onnx": {
+      "sha256": "992056f758039052860c3b005d8ad22470500bee607270136e833a6963ae45d7",
+      "bytes": 128098
+    },
+    "weights/android/game_gru5_int8_dynamic.onnx": {
+      "sha256": "578b51c1d431e0030af6f87ae4c26d451c0a47eeda0595f27feb238b2f1c7bbc",
+      "bytes": 142614
+    },
+    "weights/android/game_gru5_int8_static.onnx": {
+      "sha256": "0c00377dd2e8a3a2838a9528a4e288018040f71c827aec429b665ed91804f59d",
+      "bytes": 142530
+    },
+    "weights/android/game_transformer120.onnx": {
+      "sha256": "686c2827102d91990bdb4f99b4c034438ede174b114a9e70672f8f87fde9524e",
+      "bytes": 473291
+    },
+    "weights/android/game_transformer120_fp16.onnx": {
+      "sha256": "824611baa5fe668bb7fb785b19381f0e0943f69fac67f7c6d8524125bead1095",
+      "bytes": 259537
+    },
+    "weights/android/game_transformer120_int8_dynamic.onnx": {
+      "sha256": "b5088780f2448ff28448df9cc8fe673b81566b9c4534d079cfd7ce93d4da5565",
+      "bytes": 186075
+    },
+    "weights/android/game_transformer120_int8_static.onnx": {
+      "sha256": "03b06c9b27f8eafb4b8e3558313797b57d050624480ac46812bb5918238e992e",
+      "bytes": 172588
+    },
+    "weights/android/game_transformer30.onnx": {
+      "sha256": "65f472adefec3bdeb858361d135359989ad749737c561ec07a39087dc1562ab2",
+      "bytes": 450249
+    },
+    "weights/android/game_transformer30_fp16.onnx": {
+      "sha256": "080208f9382a0a5a365cdfda3cb405d7c16fe8d71dea723f39cc74def1b5fb66",
+      "bytes": 248017
+    },
+    "weights/android/game_transformer30_int8_dynamic.onnx": {
+      "sha256": "50e0c9dcf3256368f5a1a5bf0e79bef927e37be0f5a704e593401e7abcd7ce40",
+      "bytes": 163033
+    },
+    "weights/android/game_transformer30_int8_static.onnx": {
+      "sha256": "5322e1296a23000f8a9ea8a703882c57acfb62ee3091857045ea4f4db9833cf4",
+      "bytes": 166820
+    },
+    "weights/android/reid_mobilenetv3_s7.onnx": {
+      "sha256": "5209142da8bf79015275e9ba23a93516849f4d29281204aaf6ea50a8058b9735",
+      "bytes": 4449664
+    },
+    "weights/android/reid_mobilenetv3_s7_fp16.onnx": {
+      "sha256": "926cc26c6a5e1548d360893a81e3f524d35e850cd21a2cd114227e0b04e4f187",
+      "bytes": 2256958
+    },
+    "weights/android/reid_mobilenetv3_s7_int8_dynamic.onnx": {
+      "sha256": "2b82ce240dba5ecb8f4a31b1fa02b169fdb1dfba567459cafa796a303f707fb9",
+      "bytes": 1303992
+    },
+    "weights/android/reid_mobilenetv3_s7_int8_static.onnx": {
+      "sha256": "1f71c00196f38e661f0bff7299891653e6d0a1da29cc327e16a0fccddd94183e",
+      "bytes": 1265075
+    },
+    "weights/s7_audio_ast_head.pt": {
+      "sha256": "ce2d9a8d8abcb8b93d52d6555ba6aa061e4203c2ddad9c59eb0693856396998c",
+      "bytes": 841601
+    },
+    "weights/s7_audio_clap_head.pt": {
+      "sha256": "5360a016aa0d20c7ff13100917acb39efdf85a15e839a8dca82ed0e283047ab1",
+      "bytes": 579467
+    },
+    "weights/s7_audio_conformer.pt": {
+      "sha256": "27e0aa41ac82332cd480c301ea1a016f9c7be6aad9f1608cf38a549b6241e425",
+      "bytes": 2321229
+    },
+    "weights/s7_audio_conformer_last.pt": {
+      "sha256": "1e1c9ded6112464f22c7efa781bc248830473220b827cdecb5edae55f227e9b6",
+      "bytes": 2321748
+    },
+    "weights/s7_frame_mlp80.onnx": {
+      "sha256": "83c6d3af4872a4c7bff205b1e2f295b15b0c22c3ae0b1a9f6d06e2ba6e842cd5",
+      "bytes": 30284
+    },
+    "weights/s7_frame_mlp80.pt": {
+      "sha256": "c49dd7e2ff3233affc0d31d25c28ada5900000d447f635c0b9806820a5eb079b",
+      "bytes": 31957
+    },
+    "weights/s7_frame_mlp80_int8.onnx": {
+      "sha256": "7dc369371dce623ddb3c9711759ae9d700d04e97f9bd5da0e953fc91aa16763a",
+      "bytes": 12278
+    },
+    "weights/s7_frame_mlp80_pruned50.pt": {
+      "sha256": "73ca1c320a1045ad0688aeb691593d3a2821b62cc7c10583c6e35406674c3b04",
+      "bytes": 15729
+    },
+    "weights/s7_game_gru120.pt": {
+      "sha256": "ef012bcbd40e2a9fe78ad57cac16c38850ac5f9b86bc0e740ea505abc49ba88b",
+      "bytes": 251814
+    },
+    "weights/s7_game_gru30.pt": {
+      "sha256": "151dcb1e63a58826580ee05890a51f49d63719f8d00fec6733ef44de4366521a",
+      "bytes": 251803
+    },
+    "weights/s7_game_gru5.pt": {
+      "sha256": "68bef30ab7a56f6d366147e71ca971b7c42b6efa066a55d7bd7b01eabb83dac4",
+      "bytes": 251792
+    },
+    "weights/s7_game_transformer120.pt": {
+      "sha256": "35c5c08f7a209b2ee20d6da1bb0328354229616af69b6790d04ccc77f9acb9e6",
+      "bytes": 458585
+    },
+    "weights/s7_game_transformer30.pt": {
+      "sha256": "68070ab92d113d0f90dcd187c822d42953eeb96f4008a4af2bc186d9ac5c5e01",
+      "bytes": 458486
+    },
+    "weights/s7_reid_mobilenet.pt": {
+      "sha256": "cc8c1477362082846198c768ed0e260eed70afaf60af3b34b77aac0a310df287",
+      "bytes": 4947219
+    },
+    "weights/s7_reid_mobilenet_last.pt": {
+      "sha256": "19e4c0d8acec1562d71cb388d72db613ed3355225cc4f9ffff713e9413f7271f",
+      "bytes": 4948504
+    },
+    "weights/s7_world_gru.pt": {
+      "sha256": "3aaeff86cdc47a554fba2a7412731ece041b1b50e172b542a4be98e866108262",
+      "bytes": 205311
+    },
+    "weights/s7_world_temporal_transformer.pt": {
+      "sha256": "6df4d3960811ee152f8afbea1a95f37d311224a1b58597334acdd0d867abf3d1",
+      "bytes": 396544
+    },
+    "weights/s7_yolo11s_mot17_best.pt": {
+      "sha256": "c12cff3427e7bc4608d781358fc0be5fb61ca0ef53250c1b1570d9a13078bb02",
+      "bytes": 19179162
+    },
+    "results/android_lightweight_s7.json": {
+      "sha256": "17575e5e046a410f9968188b909d0841afd5f4fd968c6d2e9a18cc977243a144",
+      "bytes": 34066
+    },
+    "results/asr_s7.json": {
+      "sha256": "3584518cd4761ea52cab73be2362c2c17109843d475189ed7007fb17f69846df",
+      "bytes": 28882
+    },
+    "results/audio_s7.json": {
+      "sha256": "df2b61454846c50ffcf3f8f650fd9dfd38a3f89d89908e02e110188ee2784a5d",
+      "bytes": 18245
+    },
+    "results/detector_eval_s7.json": {
+      "sha256": "cc26d219ca89eeb86bfd01f554ed7241bbc4b24cfcdebe17205e2dbdc085548e",
+      "bytes": 20632
+    },
+    "results/detector_eval_s7_partial.json": {
+      "sha256": "1ae91904f898db7d2f6c9ca0809a0ee1305bc11650eb0c2a1851a4753e85e063",
+      "bytes": 10525
+    },
+    "results/frame_distill_data.npz": {
+      "sha256": "ecda3d9e1825dd46e4945bb25c1edeed92470a5c589ef2ba0b79ac1bf42f4dd0",
+      "bytes": 1233681
+    },
+    "results/frame_fixture.json": {
+      "sha256": "481e3334fdee872f53859084ae94144c31e738cfb1508461a6b231161ead38e9",
+      "bytes": 114414
+    },
+    "results/frame_hgb_stage6_features_56.json": {
+      "sha256": "b5a6157a1511c0c55ab421b34b3bb3c54cea7127982b791e27a432392541c6a9",
+      "bytes": 649172
+    },
+    "results/frame_hgb_stage7_features_80.json": {
+      "sha256": "d10b387e036896e731f74444f8f0243b39aa1586e665c08b508cdd5778153f87",
+      "bytes": 1246802
+    },
+    "results/frame_mlp80_recovery.json": {
+      "sha256": "3affd6ca7d937ac57f116437d3829921e0461d4073f01760c919dafb058deae2",
+      "bytes": 2046
+    },
+    "results/frame_s7.json": {
+      "sha256": "fca1804a3d926805f6e017f4ab4070291313090acedfd1f1f48bdd628796aab8",
+      "bytes": 43675
+    },
+    "results/game_real_contact.png": {
+      "sha256": "e6277c664fe27285aef286f21d2a313ef5fd55d3cde136cf568a6ac5229b4fca",
+      "bytes": 424145
+    },
+    "results/game_real_metrics.json": {
+      "sha256": "64bca86b552ae01cb4a5b912dfc52da6b377fcc237b4a4378f42410a4ffd3974",
+      "bytes": 16019
+    },
+    "results/game_real_ocr_samples.json": {
+      "sha256": "9187da96446d2bb6c0350b190f396c615f89b5756b7957a49763b0f1387ede0b",
+      "bytes": 5293
+    },
+    "results/integrated_media_meta.json": {
+      "sha256": "21363905d791ed1073e777eebe701527039d385d3276f5945e25414f402a1d2c",
+      "bytes": 2078
+    },
+    "results/integrated_trial_s7.json": {
+      "sha256": "15f9a5d3626e1286400cb016822367a357a5978ebb0bbd9bdc5805664e5c347f",
+      "bytes": 19006
+    },
+    "results/integrated_trial_s7_events_sample.jsonl": {
+      "sha256": "2ec32ac3193cdffe594199919676a7b451de952afe65783620ca023fc7623182",
+      "bytes": 123967
+    },
+    "results/reid_eval_s7.json": {
+      "sha256": "1e3a4d601acb7aaea0eb91f91e121d77b4106ba830d3274a6672521a1d5637d6",
+      "bytes": 2167
+    },
+    "results/reid_stageA_metrics.json": {
+      "sha256": "15ad037797fe2b0b35202020d919df98ce2633e2300e482a6bb559c9bdb2e67f",
+      "bytes": 7226
+    },
+    "results/rejection_v4_eval.json": {
+      "sha256": "22dcfa1dc95e7174d65544d05f735fd26cbadc19ea8ac0cc9c2c0859cc73cdcb",
+      "bytes": 29625
+    },
+    "results/stage6_audit.json": {
+      "sha256": "766c287555faeee017c52718e44229215019298877cf5e65aaccde60ba3f22e1",
+      "bytes": 6309
+    },
+    "results/tracking_s7.json": {
+      "sha256": "f6cd3d2d9aaccb342338f818fd51ec36416e2a5cffef4c8943b1b80df14ed55a",
+      "bytes": 191826
+    },
+    "results/v4_protocol_test.json": {
+      "sha256": "2fb4647809dcf57564c7be5a75c0295300e6050d5516bc4bc5dbf83c72e73183",
+      "bytes": 389
+    },
+    "results/world_model_s7.json": {
+      "sha256": "36d49ee47d65be2bd4eb5e1198168d0b7079517b6d7d64a9653bbf8c0b6c9567",
+      "bytes": 11932
+    },
+    "results/world_model_s7_qa.jsonl": {
+      "sha256": "41ed02b545c73797b94a71abef3b47e903206e7967b499a461d307d0f8f3ab2b",
+      "bytes": 321618
+    },
+    "results/world_model_s7_scenarios.json": {
+      "sha256": "b308d2b374fb2c9c937beb6091ae8afea0ef1f5ce257d34bc1654a711b383563",
+      "bytes": 695944
+    },
+    "results/yolo_ft_train_metrics.json": {
+      "sha256": "dff528c9a0cf0a18cd39a31bccbde8146e606dc65d54f68c890f0e42e0073449",
+      "bytes": 1043
+    }
+  },
+  "leakage_audit": {
+    "tracking_new_independent_test": "MOT17-11 (never used in training/threshold selection)",
+    "yolo_ft_excludes_seq11": true,
+    "esc50_official_fold_split": true,
+    "fleurs_uses_new_test_split": true,
+    "frame_train_old_films_only_3_new_films_5_untouched": true,
+    "game_dev_test_titles_disjoint": true,
+    "world_model_dev_test_separate": true,
+    "rejection_v4_dev_test_separate": true,
+    "sealed_astra_accessed": false,
+    "raw_media_committed": false,
+    "human_gold_available": {
+      "mot17": true,
+      "esc50": true,
+      "fleurs": true,
+      "film_cut_ref": false,
+      "film_controlled_events": false,
+      "real_games": false,
+      "world_model": false,
+      "rejection_v4": false
+    }
+  },
+  "notes": [
+    "MOT17/ESC-50-derived weights are non-commercial research only; YOLO11s-FT is AGPL-3.0 + MOT17 research only.",
+    "Real-game labels are OCR-derived automatic proxy labels, not human GT; game videos are GPL/CC BY-SA licensed with attribution.",
+    "Film cut reference is ffmpeg machine proxy, not human GT; controlled events are synthetic.",
+    "World-model and rejection v4 benchmarks are constructed/templated sets, not human or sealed evaluation."
+  ]
+}

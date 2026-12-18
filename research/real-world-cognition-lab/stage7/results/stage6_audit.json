@@ -1,0 +1,262 @@
+{
+  "source_stage6_dir": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-research-stage7\\research\\real-world-cognition-lab\\stage6",
+  "checks": [
+    {
+      "name": "HGB F1",
+      "value": 0.9139,
+      "expected_stage6": 0.9139,
+      "match": true,
+      "note": "leave-one-film-out mean, ffmpeg scene proxy"
+    },
+    {
+      "name": "HGB false triggers/min non-ref",
+      "value": 0.8387,
+      "expected_stage6": 0.8387,
+      "match": true,
+      "note": "machine proxy"
+    },
+    {
+      "name": "HGB precision/recall/selected_fraction",
+      "value": [
+        0.9099,
+        0.9185,
+        0.0833
+      ],
+      "expected_stage6": [
+        0.9099,
+        0.9185,
+        0.0833
+      ],
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "baseline global MAE F1",
+      "value": 0.7195,
+      "expected_stage6": 0.7195,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "MOT17-10 ByteTrack-like IDF1",
+      "value": 0.4283,
+      "expected_stage6": 0.4283,
+      "match": true,
+      "note": "public FRCNN dets, GT seq10"
+    },
+    {
+      "name": "MOT17-13 ByteTrack-like IDF1",
+      "value": 0.4621,
+      "expected_stage6": 0.4621,
+      "match": true,
+      "note": "public FRCNN dets, GT seq13"
+    },
+    {
+      "name": "MOT17-10 ByteTrack IDSW",
+      "value": 426,
+      "expected_stage6": 426,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "MOT17-13 ByteTrack IDSW",
+      "value": 618,
+      "expected_stage6": 618,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "GT det upper MOT17-10 IDF1",
+      "value": 0.93,
+      "expected_stage6": 0.93,
+      "match": true,
+      "note": "diagnostic GT-box upper bound"
+    },
+    {
+      "name": "GT det upper MOT17-13 IDF1",
+      "value": 0.895,
+      "expected_stage6": 0.895,
+      "match": true,
+      "note": "diagnostic"
+    },
+    {
+      "name": "MOT17-10 detA (public dets, ByteTrack-like)",
+      "value": 0.5276,
+      "expected_stage6": 0.5276,
+      "match": true,
+      "note": "detection recall bound; Stage6 FINAL_REPORT rounded as detA .52"
+    },
+    {
+      "name": "MOT17-13 detA (public dets, ByteTrack-like)",
+      "value": 0.5309,
+      "expected_stage6": 0.5309,
+      "match": true,
+      "note": "detection recall bound"
+    },
+    {
+      "name": "CLAP+MLP mixture macro-F1",
+      "value": 0.5848,
+      "expected_stage6": 0.5848,
+      "match": true,
+      "note": "ESC-50 fold4-5 artificial mixtures n=285"
+    },
+    {
+      "name": "CLAP+MLP mixture mAP",
+      "value": 0.6898,
+      "expected_stage6": 0.6898,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "CRNN v2 event precision",
+      "value": 0.1856,
+      "expected_stage6": 0.1856,
+      "match": true,
+      "note": "threshold 0.4, min_len 2, IoU>=0.1"
+    },
+    {
+      "name": "CRNN v2 event recall",
+      "value": 0.5429,
+      "expected_stage6": 0.5429,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "CRNN v2 event recall recomputed",
+      "value": 0.5429,
+      "expected_stage6": 0.5429,
+      "match": true,
+      "note": "recomputed hits/total_gt_events from counts"
+    },
+    {
+      "name": "CRNN v2 event precision recomputed",
+      "value": 0.1856,
+      "expected_stage6": 0.1856,
+      "match": true,
+      "note": "recomputed hits/pred_events from counts"
+    },
+    {
+      "name": "CLAP zero-shot mixture macro-F1",
+      "value": 0.0904,
+      "expected_stage6": 0.0904,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "Whisper-small SNR0 noisy CER",
+      "value": 0.205,
+      "expected_stage6": 0.205,
+      "match": true,
+      "note": "16 held-out FLEURS clips + BBB BGM"
+    },
+    {
+      "name": "Whisper-small SNR0 U-Net CER",
+      "value": 0.218,
+      "expected_stage6": 0.218,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "Whisper-small clean CER",
+      "value": 0.1126,
+      "expected_stage6": 0.1126,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "Env event retention U-Net",
+      "value": 0.73,
+      "expected_stage6": 0.73,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "HUD CNN synthetic event macro-F1",
+      "value": 0.874,
+      "expected_stage6": 0.874,
+      "match": true,
+      "note": "unseen synthetic titles (simulation, platformer); NOT real games"
+    },
+    {
+      "name": "HUD CNN event accuracy",
+      "value": 0.9869,
+      "expected_stage6": 0.9869,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "HUD CNN combat_end F1",
+      "value": 0.0,
+      "expected_stage6": 0.0,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "HUD CNN HP MAE",
+      "value": 15.498,
+      "expected_stage6": 15.498,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v3 answerable answered rate",
+      "value": 0.9375,
+      "expected_stage6": 0.9375,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v3 answerable id-hit@6",
+      "value": 0.875,
+      "expected_stage6": 0.875,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v3 future reject abstain",
+      "value": 0.2333,
+      "expected_stage6": 0.2333,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v3 evidence-hidden reject abstain",
+      "value": 0.2333,
+      "expected_stage6": 0.2333,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v3 contradiction reject abstain",
+      "value": 0.3,
+      "expected_stage6": 0.3,
+      "match": true,
+      "note": ""
+    },
+    {
+      "name": "v2 contradiction reject abstain",
+      "value": 0.1333,
+      "expected_stage6": 0.1333,
+      "match": true,
+      "note": ""
+    }
+  ],
+  "derived": {
+    "v3_constructed_reject_macro_recall": 0.4416,
+    "v3_constructed_reject_micro_recall": 0.4053,
+    "v3_overall_reject_micro_recall_note": "constructed reject sets only (190 queries), public non-sealed",
+    "reusable_stage6_artifacts": {
+      "v3_submission_dir": true,
+      "event_schema": true,
+      "frame_hgb_script": true,
+      "audio_script": true,
+      "enhance_script": true,
+      "tracking_script": true,
+      "tracking_metrics": true,
+      "weights_count": 22,
+      "eval_rejection_v3_py": true
+    }
+  },
+  "all_checks_match": true,
+  "n_checks": 33
+}

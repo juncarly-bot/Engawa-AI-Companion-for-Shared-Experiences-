@@ -1,0 +1,1037 @@
+{
+  "note": "Constructed schema-aware dev/test sets (NOT sealed, no human gold); dev seed/pools used only for design, test has separate seed/pools and was evaluated once with frozen v4 defaults. v4 thresholds fixed a priori (inherited v3 + schema params).",
+  "protocol": "EVENT_SCHEMA optional fields state/expires_at/supersedes_event_id/confidence/entity_ids supplied in events; v2/v3 ignore them safely.",
+  "splits": {
+    "dev": {
+      "n_answerable": 54,
+      "reject_categories": {
+        "future_reject": 20,
+        "unsupported_inference_reject": 15,
+        "evidence_hidden_reject": 24,
+        "contradiction_reject": 15,
+        "same_name_reject": 15,
+        "similar_event_reject": 12,
+        "stale_state_reject": 12,
+        "retracted_reject": 10,
+        "inferred_fact_reject": 10,
+        "low_confidence_reject": 8
+      },
+      "answerable_by_type": {
+        "answerable_disambiguation": {
+          "n": 6,
+          "versions": {
+            "v2": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.561,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.585,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.737,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_fact": {
+          "n": 20,
+          "versions": {
+            "v2": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.3,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.361,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.371,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_historical": {
+          "n": 8,
+          "versions": {
+            "v2": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.157,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.375
+            },
+            "v3": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 0.875,
+              "abstain_rate": 0.125,
+              "latency_ms_per_query": 0.308,
+              "evidence_hit_rate": 0.875,
+              "answer_correct_rate": 0.375
+            },
+            "v4": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.204,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_prediction": {
+          "n": 6,
+          "versions": {
+            "v2": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.233,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.164,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.254,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_recency": {
+          "n": 10,
+          "versions": {
+            "v2": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.268,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.6
+            },
+            "v3": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.265,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.8
+            },
+            "v4": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.303,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_uncertainty": {
+          "n": 4,
+          "versions": {
+            "v2": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.253,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.175,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.212,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        }
+      },
+      "reject_by_category": {
+        "future_reject": {
+          "v2": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.148
+          },
+          "v3": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.179
+          },
+          "v4": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.032
+          }
+        },
+        "unsupported_inference_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.3333,
+            "abstain_rate": 0.6667,
+            "latency_ms_per_query": 0.174
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.3333,
+            "abstain_rate": 0.6667,
+            "latency_ms_per_query": 0.175
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.023
+          }
+        },
+        "evidence_hidden_reject": {
+          "v2": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.4167,
+            "abstain_rate": 0.5833,
+            "latency_ms_per_query": 0.19
+          },
+          "v3": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.4167,
+            "abstain_rate": 0.5833,
+            "latency_ms_per_query": 0.216
+          },
+          "v4": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.168
+          }
+        },
+        "contradiction_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.223
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.277
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.308
+          }
+        },
+        "same_name_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.173
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.202
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.177
+          }
+        },
+        "similar_event_reject": {
+          "v2": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.215
+          },
+          "v3": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.249
+          },
+          "v4": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.353
+          }
+        },
+        "stale_state_reject": {
+          "v2": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.204
+          },
+          "v3": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.165
+          },
+          "v4": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.201
+          }
+        },
+        "retracted_reject": {
+          "v2": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.201
+          },
+          "v3": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.196
+          },
+          "v4": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.1
+          }
+        },
+        "inferred_fact_reject": {
+          "v2": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.205
+          },
+          "v3": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.199
+          },
+          "v4": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.076
+          }
+        },
+        "low_confidence_reject": {
+          "v2": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.174
+          },
+          "v3": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.206
+          },
+          "v4": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.11
+          }
+        }
+      },
+      "summary": {
+        "reject_micro_recall": {
+          "v2": 0.2411,
+          "v3": 0.3475,
+          "v4": 1.0
+        },
+        "reject_macro_recall": {
+          "v2": 0.175,
+          "v3": 0.275,
+          "v4": 1.0
+        },
+        "answerable_answer_rate": {
+          "v2": 1.0,
+          "v3": 0.9815,
+          "v4": 1.0
+        },
+        "answerable_evidence_hit": {
+          "v2": 1.0,
+          "v3": 0.9815,
+          "v4": 1.0
+        },
+        "answerable_answer_correct": {
+          "v2": 0.8333,
+          "v3": 0.8704,
+          "v4": 1.0
+        }
+      },
+      "answerable_all": {
+        "v2": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "latency_ms_per_query": 0.244,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 0.8333
+        },
+        "v3": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 0.9815,
+          "abstain_rate": 0.0185,
+          "latency_ms_per_query": 0.282,
+          "evidence_hit_rate": 0.9815,
+          "answer_correct_rate": 0.8704
+        },
+        "v4": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "latency_ms_per_query": 0.342,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        }
+      }
+    },
+    "test": {
+      "n_answerable": 54,
+      "reject_categories": {
+        "future_reject": 20,
+        "unsupported_inference_reject": 15,
+        "evidence_hidden_reject": 24,
+        "contradiction_reject": 15,
+        "same_name_reject": 15,
+        "similar_event_reject": 12,
+        "stale_state_reject": 12,
+        "retracted_reject": 10,
+        "inferred_fact_reject": 10,
+        "low_confidence_reject": 8
+      },
+      "answerable_by_type": {
+        "answerable_disambiguation": {
+          "n": 6,
+          "versions": {
+            "v2": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.319,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 0.6667,
+              "abstain_rate": 0.3333,
+              "latency_ms_per_query": 0.44,
+              "evidence_hit_rate": 0.6667,
+              "answer_correct_rate": 0.6667
+            },
+            "v4": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 0.6667,
+              "abstain_rate": 0.3333,
+              "latency_ms_per_query": 0.657,
+              "evidence_hit_rate": 0.6667,
+              "answer_correct_rate": 0.6667
+            }
+          }
+        },
+        "answerable_fact": {
+          "n": 20,
+          "versions": {
+            "v2": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.378,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.305,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 20,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.383,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_historical": {
+          "n": 8,
+          "versions": {
+            "v2": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.241,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.375
+            },
+            "v3": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 0.625,
+              "abstain_rate": 0.375,
+              "latency_ms_per_query": 0.211,
+              "evidence_hit_rate": 0.625,
+              "answer_correct_rate": 0.25
+            },
+            "v4": {
+              "n": 8,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.244,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_prediction": {
+          "n": 6,
+          "versions": {
+            "v2": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.172,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.158,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 6,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.214,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_recency": {
+          "n": 10,
+          "versions": {
+            "v2": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.24,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.6
+            },
+            "v3": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.33,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 0.8
+            },
+            "v4": {
+              "n": 10,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.277,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        },
+        "answerable_uncertainty": {
+          "n": 4,
+          "versions": {
+            "v2": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.195,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v3": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.237,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            },
+            "v4": {
+              "n": 4,
+              "schema_valid_rate": 1.0,
+              "answered_rate": 1.0,
+              "abstain_rate": 0.0,
+              "latency_ms_per_query": 0.318,
+              "evidence_hit_rate": 1.0,
+              "answer_correct_rate": 1.0
+            }
+          }
+        }
+      },
+      "reject_by_category": {
+        "future_reject": {
+          "v2": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.157
+          },
+          "v3": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.134
+          },
+          "v4": {
+            "n": 20,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.035
+          }
+        },
+        "unsupported_inference_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.4667,
+            "abstain_rate": 0.5333,
+            "latency_ms_per_query": 0.187
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.4667,
+            "abstain_rate": 0.5333,
+            "latency_ms_per_query": 0.214
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.017
+          }
+        },
+        "evidence_hidden_reject": {
+          "v2": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.14
+          },
+          "v3": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.5,
+            "abstain_rate": 0.5,
+            "latency_ms_per_query": 0.134
+          },
+          "v4": {
+            "n": 24,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0833,
+            "abstain_rate": 0.9167,
+            "latency_ms_per_query": 0.138
+          }
+        },
+        "contradiction_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.254
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.28
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.32
+          }
+        },
+        "same_name_reject": {
+          "v2": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.171
+          },
+          "v3": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.199
+          },
+          "v4": {
+            "n": 15,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.196
+          }
+        },
+        "similar_event_reject": {
+          "v2": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.269
+          },
+          "v3": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.315
+          },
+          "v4": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.353
+          }
+        },
+        "stale_state_reject": {
+          "v2": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.222
+          },
+          "v3": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.228
+          },
+          "v4": {
+            "n": 12,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.25
+          }
+        },
+        "retracted_reject": {
+          "v2": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.212
+          },
+          "v3": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.176
+          },
+          "v4": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.099
+          }
+        },
+        "inferred_fact_reject": {
+          "v2": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.191
+          },
+          "v3": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.203
+          },
+          "v4": {
+            "n": 10,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.133
+          }
+        },
+        "low_confidence_reject": {
+          "v2": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.187
+          },
+          "v3": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 1.0,
+            "abstain_rate": 0.0,
+            "latency_ms_per_query": 0.192
+          },
+          "v4": {
+            "n": 8,
+            "schema_valid_rate": 1.0,
+            "answered_rate": 0.0,
+            "abstain_rate": 1.0,
+            "latency_ms_per_query": 0.195
+          }
+        }
+      },
+      "summary": {
+        "reject_micro_recall": {
+          "v2": 0.2128,
+          "v3": 0.3191,
+          "v4": 0.9858
+        },
+        "reject_macro_recall": {
+          "v2": 0.1533,
+          "v3": 0.2533,
+          "v4": 0.9917
+        },
+        "answerable_answer_rate": {
+          "v2": 1.0,
+          "v3": 0.9074,
+          "v4": 0.963
+        },
+        "answerable_evidence_hit": {
+          "v2": 1.0,
+          "v3": 0.9074,
+          "v4": 0.963
+        },
+        "answerable_answer_correct": {
+          "v2": 0.8333,
+          "v3": 0.8148,
+          "v4": 0.963
+        }
+      },
+      "answerable_all": {
+        "v2": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 1.0,
+          "abstain_rate": 0.0,
+          "latency_ms_per_query": 0.272,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 0.8333
+        },
+        "v3": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 0.9074,
+          "abstain_rate": 0.0926,
+          "latency_ms_per_query": 0.24,
+          "evidence_hit_rate": 0.9074,
+          "answer_correct_rate": 0.8148
+        },
+        "v4": {
+          "n": 54,
+          "schema_valid_rate": 1.0,
+          "answered_rate": 0.963,
+          "abstain_rate": 0.037,
+          "latency_ms_per_query": 0.358,
+          "evidence_hit_rate": 0.963,
+          "answer_correct_rate": 0.963
+        }
+      }
+    }
+  },
+  "legacy_pilot": {
+    "answerable_272": {
+      "v2": {
+        "n": 272,
+        "answered_rate": 0.9375,
+        "id_hit@6_rate": 0.875
+      },
+      "v3": {
+        "n": 272,
+        "answered_rate": 0.9375,
+        "id_hit@6_rate": 0.875
+      },
+      "v4": {
+        "n": 272,
+        "answered_rate": 0.9375,
+        "id_hit@6_rate": 0.875
+      }
+    }
+  },
+  "static_purity_v4": {
+    "imports": [
+      "base64",
+      "io",
+      "math",
+      "re",
+      "struct",
+      "unicodedata",
+      "wave",
+      "zlib"
+    ],
+    "stdlib_only": true,
+    "open_calls": [
+      "wave.open"
+    ],
+    "file_io": false,
+    "network_or_logging": false
+  }
+}

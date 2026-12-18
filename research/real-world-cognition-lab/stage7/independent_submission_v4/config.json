@@ -1,0 +1,16 @@
+{
+  "submission": "engawa-stage7-lightweight-v4",
+  "protocol": "Astra public interface v1 (JSONL stdin/stdout, one independent query per line, visible filter available_ms<=now_ms && media_ms<=cap_ms, output {qid,answer|null,ids<=6}); optional EVENT_SCHEMA fields (state, expires_at, source, event_type, confidence, supersedes_event_id, entity_ids) are consumed when present and ignored safely when absent (v3-compatible)",
+  "runtime": "Python 3.12+ standard library only (base64, io, math, re, struct, unicodedata, wave, zlib); no network, no file reads, no logging of inputs, no state across queries",
+  "changes_from_stage6_v3": [
+    "schema-aware evidence states: retracted excluded always; inferred/uncertain excluded from plain facts but allowed for explicit prediction/uncertainty queries; observed low confidence (<0.35) treated as uncertain",
+    "expires_at & supersedes_event_id: expired/superseded events excluded for current-state queries; historical queries (以前/変更前/元の etc.) may use them; strict historical queries prefer old expired/superseded events",
+    "future-question gate: future questions require explicit prediction evidence; otherwise abstain",
+    "unsupported speculation requests (根拠なく/想像して etc. without quoted observation) abstain",
+    "same-name entity ambiguity: disjoint entity_ids with no distinguishing term in the query -> abstain",
+    "similar-event ambiguity: near-duplicate top candidates differing in numbers/entities without a distinguishing query token -> abstain",
+    "v3 core retrieval, BM25, salient support, contradiction handling, modality checks and frozen thresholds (cov_thr 0.20, margin 0, salient_required, max_b64_len 3,000,000) retained unchanged"
+  ],
+  "frozen_params": {"cov_thr": 0.2, "margin_thr": 0.0, "salient_required": true, "max_b64_len": 3000000, "require_modality_evidence": true, "detect_contradiction": true, "use_schema": true, "schema_min_confidence": 0.35, "reject_speculative_requests": true, "detect_entity_ambiguity": true, "detect_similar_event_ambiguity": true},
+  "limits": "PNG/WAV derived cues only (no semantic vision); schema fields improve rejection only when supplied by the caller/event pipeline; constructed evaluation sets are not sealed human gold."
+}

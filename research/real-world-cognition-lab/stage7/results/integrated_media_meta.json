@@ -1,0 +1,68 @@
+{
+  "total_s": 4697.07,
+  "films": [
+    {
+      "key": "bbb",
+      "title": "Big Buck Bunny",
+      "license": "CC-BY-3.0",
+      "duration_s": 596.42,
+      "n_frames_2fps": 1193,
+      "audio_samples": 9543680,
+      "url": "https://media.w3.org/2010/05/bunny/movie.mp4"
+    },
+    {
+      "key": "tos",
+      "title": "Tears of Steel",
+      "license": "CC-BY-3.0",
+      "duration_s": 734.17,
+      "n_frames_2fps": 1468,
+      "audio_samples": 11745489,
+      "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov"
+    },
+    {
+      "key": "ed",
+      "title": "Elephants Dream",
+      "license": "CC-BY-2.5",
+      "duration_s": 653.79,
+      "n_frames_2fps": 1308,
+      "audio_samples": 10459136,
+      "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4"
+    },
+    {
+      "key": "sintel",
+      "title": "Sintel",
+      "license": "CC-BY-3.0",
+      "duration_s": 888.09,
+      "n_frames_2fps": 1776,
+      "audio_samples": 14209024,
+      "url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+    },
+    {
+      "key": "spring",
+      "title": "Spring",
+      "license": "CC-BY-4.0",
+      "duration_s": 464.17,
+      "n_frames_2fps": 928,
+      "audio_samples": 7426299,
+      "url": "https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4"
+    },
+    {
+      "key": "cosmos",
+      "title": "Cosmos Laundromat: First Cycle",
+      "license": "CC-BY-4.0",
+      "duration_s": 730.55,
+      "n_frames_2fps": 1461,
+      "audio_samples": 11689854,
+      "url": "https://archive.org/download/cosmos-laundromat-first-cycle.-official-blender-foundation-release./Cosmos%20Laundromat%20-%20First%20Cycle.%20Official%20Blender%20Foundation%20release..mp4"
+    },
+    {
+      "key": "spritefright",
+      "title": "Sprite Fright",
+      "license": "CC-BY-4.0",
+      "duration_s": 629.88,
+      "n_frames_2fps": 1260,
+      "audio_samples": 10077637,
+      "url": "https://archive.org/download/sprite-fright-2021/Sprite%20Fright%20%282021%29.mp4"
+    }
+  ]
+}
