@@ -36,14 +36,32 @@
     "python": "3.15.2",
     "node": "26.13.0",
     "real_device_connected": false,
-    "verification_tools": ["git apply", "javac (android-35 android.jar + cached AAR/JAR + R/BuildConfig stub)", "JUnitCore (selected pure-JVM tests)", "python unittest", "bash -n"]
+    "verification_tools": [
+      "git apply",
+      "javac (android-35 android.jar + cached AAR/JAR + R/BuildConfig stub)",
+      "JUnitCore (selected pure-JVM tests)",
+      "python unittest",
+      "bash -n"
+    ]
   },
   "evidence_classes": {
-    "simulated": ["results/replay_results.json", "results/replay_results.csv", "results/summary_table.md"],
-    "jvm_proxy": ["results/jvm_proxy_bench.txt", "prototype-java/"],
-    "static": ["reports/01_STATIC_ANALYSIS.md"],
+    "simulated": [
+      "results/replay_results.json",
+      "results/replay_results.csv",
+      "results/summary_table.md"
+    ],
+    "jvm_proxy": [
+      "results/jvm_proxy_bench.txt",
+      "prototype-java/"
+    ],
+    "static": [
+      "reports/01_STATIC_ANALYSIS.md"
+    ],
     "emulator_reference": "quoted only from Phase 7/8/9 reports",
-    "patch_check": ["results/patches_apply_check.txt", "results/patch_verification.txt"],
+    "patch_check": [
+      "results/patches_apply_check.txt",
+      "results/patch_verification.txt"
+    ],
     "device_measured": "NONE (Motorola edge 40 not connected)"
   },
   "findings": {
@@ -62,14 +80,60 @@
   },
   "simulation_summary": {
     "proxy_index_note": "relative weighted counters, NOT energy/mJ/battery",
-    "game_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 86.3, "detection_baseline": "21/40", "detection_ALL": "40/40", "captures_baseline": 679, "captures_ALL": 1192},
-    "video_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 63.2, "detection_baseline": "13/20", "detection_ALL": "20/20"},
-    "study_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 33.7, "ocr_baseline": 334, "ocr_ALL": 114},
-    "idle_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 23.4, "draws_baseline": 25349, "draws_ALL": 13856},
-    "mixed_8h": {"baseline_proxy": 4667131, "ALL_proxy": 2662059, "ALL_proxy_pct": 57.0, "detection_baseline": "105/213", "detection_ALL": "193/213", "engine_loads_baseline": 19, "engine_loads_ALL": 9, "asr_drops_thermal": 329},
-    "thermal_ramp_60m": {"ALL_proxy_pct": 57.5, "draws_pct_change": -55.2, "yamnet_pct_change": -49.2, "asr_pct_change": -55.8, "asr_drops_thermal": 134, "detection_baseline": "23/80", "detection_ALL": "48/80"},
+    "game_30m": {
+      "baseline_proxy_pct": 100.0,
+      "ALL_proxy_pct": 86.3,
+      "detection_baseline": "21/40",
+      "detection_ALL": "40/40",
+      "captures_baseline": 679,
+      "captures_ALL": 1192
+    },
+    "video_30m": {
+      "baseline_proxy_pct": 100.0,
+      "ALL_proxy_pct": 63.2,
+      "detection_baseline": "13/20",
+      "detection_ALL": "20/20"
+    },
+    "study_30m": {
+      "baseline_proxy_pct": 100.0,
+      "ALL_proxy_pct": 33.7,
+      "ocr_baseline": 334,
+      "ocr_ALL": 114
+    },
+    "idle_30m": {
+      "baseline_proxy_pct": 100.0,
+      "ALL_proxy_pct": 23.4,
+      "draws_baseline": 25349,
+      "draws_ALL": 13856
+    },
+    "mixed_8h": {
+      "baseline_proxy": 4667131,
+      "ALL_proxy": 2662059,
+      "ALL_proxy_pct": 57.0,
+      "detection_baseline": "105/213",
+      "detection_ALL": "193/213",
+      "engine_loads_baseline": 19,
+      "engine_loads_ALL": 9,
+      "asr_drops_thermal": 329
+    },
+    "thermal_ramp_60m": {
+      "ALL_proxy_pct": 57.5,
+      "draws_pct_change": -55.2,
+      "yamnet_pct_change": -49.2,
+      "asr_pct_change": -55.8,
+      "asr_drops_thermal": 134,
+      "detection_baseline": "23/80",
+      "detection_ALL": "48/80"
+    },
     "A_alone_proxy_pct_game_30m": 131.0,
-    "seed_sensitivity_5_seeds": {"game_baseline_detect_mean_pct": 46.0, "game_ALL_detect_mean_pct": 100.0, "video_baseline_detect_mean_pct": 65.0, "video_ALL_detect_mean_pct": 100.0, "thermal_baseline_detect_mean_pct": 38.5, "thermal_ALL_detect_mean_pct": 87.0}
+    "seed_sensitivity_5_seeds": {
+      "game_baseline_detect_mean_pct": 46.0,
+      "game_ALL_detect_mean_pct": 100.0,
+      "video_baseline_detect_mean_pct": 65.0,
+      "video_ALL_detect_mean_pct": 100.0,
+      "thermal_baseline_detect_mean_pct": 38.5,
+      "thermal_ALL_detect_mean_pct": 87.0
+    }
   },
   "jvm_proxy_summary": {
     "runtime_budget_ns_per_step": 19.0,
@@ -84,11 +148,61 @@
     "engine_retention": "19 sessions -> 10 loads, 9 reuses"
   },
   "patch_series": [
-    {"id": "01", "file": "patches/01_a11y_coalescing_and_turbo_purity.patch", "files": ["ScreenAccess.java", "AdaptiveTurbo.java", "MuseOverlay.java"], "bundle": "A_a11y_turbo"},
-    {"id": "02", "file": "patches/02_render_cadence_dirty_and_notifications.patch", "files": ["WebpMascot.java", "MuseOverlay.java"], "bundle": "B_render"},
-    {"id": "03", "file": "patches/03_runtime_budget_thermal_and_ocr_reuse.patch", "files": ["RuntimeBudget.java(new)", "WebpMascot.java", "MuseOverlay.java", "ScreenAccess.java", "PlaybackService.java", "YamNet.java"], "bundle": "C_thermal_ocr"},
-    {"id": "04", "file": "patches/04_screen_buffer_reuse.patch", "files": ["ScreenAccess.java"], "bundle": "included in ALL bitmap model"},
-    {"id": "05", "file": "patches/05_audio_lifecycle_and_polling.patch", "files": ["AudioBlockPool.java(new)", "VadSilenceGate.java(new)", "PlaybackService.java", "YamNet.java", "PlaybackWords.java", "SileroVadGate.java", "ScreenAccess.java", "MuseOverlay.java"], "bundle": "D_audio_lifecycle"}
+    {
+      "id": "01",
+      "file": "patches/01_a11y_coalescing_and_turbo_purity.patch",
+      "files": [
+        "ScreenAccess.java",
+        "AdaptiveTurbo.java",
+        "MuseOverlay.java"
+      ],
+      "bundle": "A_a11y_turbo"
+    },
+    {
+      "id": "02",
+      "file": "patches/02_render_cadence_dirty_and_notifications.patch",
+      "files": [
+        "WebpMascot.java",
+        "MuseOverlay.java"
+      ],
+      "bundle": "B_render"
+    },
+    {
+      "id": "03",
+      "file": "patches/03_runtime_budget_thermal_and_ocr_reuse.patch",
+      "files": [
+        "RuntimeBudget.java(new)",
+        "WebpMascot.java",
+        "MuseOverlay.java",
+        "ScreenAccess.java",
+        "PlaybackService.java",
+        "YamNet.java"
+      ],
+      "bundle": "C_thermal_ocr"
+    },
+    {
+      "id": "04",
+      "file": "patches/04_screen_buffer_reuse.patch",
+      "files": [
+        "ScreenAccess.java"
+      ],
+      "bundle": "included in ALL bitmap model"
+    },
+    {
+      "id": "05",
+      "file": "patches/05_audio_lifecycle_and_polling.patch",
+      "files": [
+        "AudioBlockPool.java(new)",
+        "VadSilenceGate.java(new)",
+        "PlaybackService.java",
+        "YamNet.java",
+        "PlaybackWords.java",
+        "SileroVadGate.java",
+        "ScreenAccess.java",
+        "MuseOverlay.java"
+      ],
+      "bundle": "D_audio_lifecycle"
+    }
   ],
   "verification": {
     "patches_apply_cleanly_on_19bef46_in_order": true,
@@ -136,7 +250,7 @@
   ],
   "status": {
     "phase": "complete_for_this_session",
-    "artifacts_commit": "PENDING_AFTER_COMMIT",
-    "final_branch_head": "PENDING_AFTER_COMMIT"
+    "artifacts_commit": "6771217c5a9dc082c07648916e459946937f1b5d",
+    "final_branch_head": "this state-update commit (branch research/android-runtime-efficiency)"
   }
 }
