@@ -17,8 +17,25 @@
 - 作業ブランチ `research/episodic-memory-relationship` と worktree `Engawa-episodic-memory` を作成。`RESEARCH_PLAN.md`・`RESEARCH_STATE.json` を保存。
 
 ### 次の作業
-1. Java ライブラリ本体 `dev.engawa.episodic` の実装（Tokens / Json / Store / JdbcSqliteStore / InMemoryStore / EpisodicMemoryEngine / MentionControl / RelationshipProfile）。
-2. テストスイート実行。
+1. ~~Java ライブラリ本体 `dev.engawa.episodic` の実装~~（完了）
+2. ~~テストスイート実行~~（完了）
 3. 合成ベンチマーク（5 seeds × 10k/100k × 1/7/30/90/365/730 日）と B0 比較・アブレーション。
 4. 公開実データ評価（LongMemEval / 青空文庫）。
 5. レポート・Android 統合仕様・SHA256SUMS 作成、commit & push、リモート一致確認。
+
+## 2026-12-19 05:10 P1: Java ライブラリ実装・テスト
+
+- `java/src/dev/engawa/episodic/` に独立ライブラリを実装（JDK 標準ライブラリのみ、実行時依存なし）。
+  - `Json`（依存なし JSON コーデック）、`Tokens`（CJK bigram・欧文語・漢数字/助数詞/カタカナ/エンティティ salient、英語助数詞、現在/過去/更新/否定 cue）
+  - `MemoryRecord`（9 階層のうち永続 7 層、provenance、slot、予測/未解決の outcome、variants、感情・重要度・確信度）
+  - `SqliteSchema` / `MemoryStore` / `JdbcSqliteStore`（hot テーブル・cold_meta・gzip cold_chunks・整数辞書つき cold postings・slots・tombstones・links・mentions・meta）
+  - `InMemoryStore`（同じ gzip チャンク・postings 経路をシミュレート）
+  - `EpisodicMemoryEngine`（短期/作業メモリ、remember/統合/ slot 更新/訂正/削除連鎖/予測答え合わせ/約束、hot/cold tier 維持、再水和ランキング、自発的想起、話題候補と言及制御、関係性プロファイル、gzip スナップショット、完全消去）
+- テスト `TestSuite`（24 件、メモリ/SQLite 両方で 22 件＋SQLite 専用 2 件）: **24 passed / 0 failed**。主な検証: 階層の非永続性、千/零/助数詞、統合ガード（数値・否定・スコープ・AI 推測）、slot 更新と履歴、AI 推測による上書き拒否、訂正後の旧情報排除、予測・約束の答え合わせと派生削除、話題候補のクールダウン/セッション上限、自発的想起のスコープ分離・棄権・provenance 表示、hot/cold 削除と再起動、gzip スナップショット復元、eraseAll。
+- 1,500 件 SQLite スモーク: hot=128 / cold=1,372 / DB 1.82 MB / p95 11.9 ms（40/40 ヒット）。小規模・合成の参考値。
+
+### 次の作業
+1. 合成ベンチマーク本体（generator / baseline B0 / ablations / horizons）を実装し、dev seed で調整。
+2. 5 seeds × 10k/100k の本計測。
+3. 公開実データ（LongMemEval-cleaned S/oracle、青空文庫）評価。
+4. レポート・Android 統合仕様・SHA256SUMS・最終 commit/push。
