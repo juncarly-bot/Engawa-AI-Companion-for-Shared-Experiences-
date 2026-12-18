@@ -70,8 +70,23 @@ public final class Tokens {
                 || s == Character.UnicodeScript.KATAKANA || s == Character.UnicodeScript.HANGUL || cp == 'ー';
     }
 
-    /** Lexical tokens with repetitions: CJK character bigrams and Latin/digit words. */
+    private static final String PARTICLES = "のがはをにでともへや";
+
+    /**
+     * Lexical tokens with repetitions: CJK character bigrams, particle-skipped content pairs ({@code s:猫好} from
+     * 猫が好き / 猫の好み) and lower-cased Latin/digit words. The particle-skipped tokens fix the common Japanese
+     * mismatch where a query attaches の to a topic while the stored memory uses が/は.
+     */
     public static List<String> lexical(String raw) {
+        return lexicalInternal(raw, true);
+    }
+
+    /** Phase 9 tokenizer (adjacent bigrams only), used by the faithful B0 baseline. */
+    public static List<String> lexicalPhase9(String raw) {
+        return lexicalInternal(raw, false);
+    }
+
+    private static List<String> lexicalInternal(String raw, boolean particleSkipped) {
         List<String> out = new ArrayList<>();
         if (raw == null || raw.isEmpty()) return out;
         String text = normalize(raw);
@@ -84,15 +99,15 @@ public final class Tokens {
                 flushLatin(latin, out);
                 cjk.appendCodePoint(cp);
             } else if (Character.isLetterOrDigit(cp)) {
-                flushCjk(cjk, out);
+                flushCjk(cjk, out, particleSkipped);
                 latin.appendCodePoint(cp);
             } else {
                 flushLatin(latin, out);
-                flushCjk(cjk, out);
+                flushCjk(cjk, out, particleSkipped);
             }
         }
         flushLatin(latin, out);
-        flushCjk(cjk, out);
+        flushCjk(cjk, out, particleSkipped);
         return out;
     }
 
@@ -103,18 +118,31 @@ public final class Tokens {
         if (w.length() >= 1) out.add(w);
     }
 
-    private static void flushCjk(StringBuilder cjk, List<String> out) {
+    private static void flushCjk(StringBuilder cjk, List<String> out, boolean particleSkipped) {
         if (cjk.length() == 0) return;
         String run = cjk.toString();
         int[] cps = run.codePoints().toArray();
         if (cps.length == 1) { out.add(run); cjk.setLength(0); return; }
         for (int i = 0; i + 1 < cps.length; i++) out.add(new String(cps, i, 2));
+        if (particleSkipped) {
+            for (int i = 1; i + 1 < cps.length; i++) {
+                if (PARTICLES.indexOf(cps[i]) >= 0 && PARTICLES.indexOf(cps[i - 1]) < 0 && PARTICLES.indexOf(cps[i + 1]) < 0) {
+                    out.add("s:" + new String(cps, i - 1, 1) + new String(cps, i + 1, 1));
+                }
+            }
+        }
         cjk.setLength(0);
     }
 
     public static Map<String, Integer> lexicalCounts(String raw) {
         LinkedHashMap<String, Integer> counts = new LinkedHashMap<>();
         for (String t : lexical(raw)) counts.merge(t, 1, Integer::sum);
+        return counts;
+    }
+
+    public static Map<String, Integer> lexicalCountsPhase9(String raw) {
+        LinkedHashMap<String, Integer> counts = new LinkedHashMap<>();
+        for (String t : lexicalPhase9(raw)) counts.merge(t, 1, Integer::sum);
         return counts;
     }
 

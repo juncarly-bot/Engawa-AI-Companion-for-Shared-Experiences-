@@ -71,6 +71,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     private long searches, spontaneousCalls, topicCalls, abstentions, merges, confirmations, supersedes,
             conflictRejections, corrections, deletes, cascadedDeletes, coldRehydrations, chunkCacheHits, chunkCacheMisses;
     private long lastSearchNanos, maxSearchNanos;
+    private long coldTokenNanos, coldSqlNanos, coldHydrateNanos, hotPoolNanos, scoreNanos, coldLookups;
 
     public EpisodicMemoryEngine(MemoryStore store, EngineConfig config) {
         if (store == null) throw new IllegalArgumentException("store required");
@@ -148,6 +149,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         if (!r.work.isBlank()) doc.append(' ').append(r.work);
         if (!r.person.isBlank()) doc.append(' ').append(r.person);
         if (!r.slotValue.isBlank()) doc.append(' ').append(r.slotValue);
+        if (r.slotKey.startsWith("pref:")) doc.append(" の好み");
         if (!r.tags.isEmpty()) doc.append(' ').append(String.join(" ", r.tags));
         String text = doc.toString();
         List<String> entities = new ArrayList<>(2);
@@ -1093,41 +1095,31 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         return p.includeHistory;
     }
 
-    private List<String> coldTokensFor(QueryPlan p) {
+    private List<Integer> coldTokensFor(QueryPlan p) {
         if (p.query.isEmpty()) return List.of();
         long coldN = store.countCold();
         if (coldN <= 0) return List.of();
         long maxDf = Math.max(cfg.coldMaxDfFloor, Math.min(cfg.coldMaxDfCap, (long) (cfg.coldMaxDfRatio * coldN)));
-        LinkedHashMap<String, Double> candidates = new LinkedHashMap<>();
+        LinkedHashSet<String> candidates = new LinkedHashSet<>();
         if (cfg.enableSalient) {
             for (Map.Entry<String, Double> e : p.qSalient.entrySet()) {
                 String k = e.getKey();
-                if (k.startsWith("lex:") || k.startsWith("raw:")) continue;
-                candidates.put(k, e.getValue() + 100.0);
+                if (k.startsWith("lex:") || k.startsWith("raw:") || k.startsWith("entity:")) continue;
+                candidates.add(k);
             }
         }
         for (String t : p.qLex.keySet()) {
             if (Tokens.isStopword(t)) continue;
-            candidates.putIfAbsent(t, 1.0);
+            candidates.add(t);
         }
-        List<Map.Entry<String, Double>> scored = new ArrayList<>();
-        List<Map.Entry<String, Double>> overflow = new ArrayList<>();
-        for (Map.Entry<String, Double> e : candidates.entrySet()) {
-            long df = store.tokenDf(e.getKey());
-            if (df <= 0) continue;
-            Map.Entry<String, Double> x = Map.entry(e.getKey(), (double) df);
-            if (df <= maxDf) scored.add(x); else overflow.add(x);
-        }
-        if (scored.isEmpty()) {
-            overflow.sort(Comparator.comparingDouble(Map.Entry::getValue));
-            for (int i = 0; i < Math.min(6, overflow.size()); i++) scored.add(overflow.get(i));
-        } else {
-            // smaller document frequency first: selective tokens keep the SQLite posting lookup small
-            scored.sort(Comparator.comparingDouble((Map.Entry<String, Double> e) -> e.getValue())
-                    .thenComparingDouble(e -> -candidates.getOrDefault(e.getKey(), 0.0)));
-        }
-        List<String> out = new ArrayList<>();
-        for (Map.Entry<String, Double> e : scored) { out.add(e.getKey()); if (out.size() >= cfg.coldQueryTokenLimit) break; }
+        if (candidates.isEmpty()) return List.of();
+        Map<String, TokenStat> stats = store.tokenStats(candidates);
+        List<TokenStat> within = new ArrayList<>();
+        for (TokenStat st : stats.values()) if (st.df > 0 && st.df <= maxDf) within.add(st);
+        if (within.isEmpty()) return List.of(); // all tokens are too common/low-value: do not scan huge posting lists
+        within.sort(Comparator.comparingLong((TokenStat s) -> s.df).thenComparingInt(s -> s.id));
+        List<Integer> out = new ArrayList<>();
+        for (TokenStat st : within) { out.add(st.id); if (out.size() >= cfg.coldQueryTokenLimit) break; }
         return out;
     }
 
@@ -1156,6 +1148,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         }
 
         // ---- pool: hot tier
+        long hp0 = System.nanoTime();
         LinkedHashMap<Long, PoolDoc> pool = new LinkedHashMap<>();
         for (MemoryRecord r : hot.values()) {
             if (tombstones.contains(r.id)) continue;
@@ -1167,12 +1160,14 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             PoolDoc d = new PoolDoc(); d.rec = r; d.prof = prof; d.rehydrated = false;
             pool.put(r.id, d);
         }
-        int hotPool = pool.size();
+        hotPoolNanos += System.nanoTime() - hp0;
 
-        // ---- pool: cold tier candidates via SQLite postings
+        // ---- pool: cold tier candidates via SQLite postings (id + chunk + prefilter score in one query)
         int coldCandidates = 0;
         if (cfg.enableRehydration && !browse && store.countCold() > 0) {
-            List<String> tokens = coldTokensFor(p);
+            long ct0 = System.nanoTime();
+            List<Integer> tokens = coldTokensFor(p);
+            coldTokenNanos += System.nanoTime() - ct0;
             if (!tokens.isEmpty()) {
                 ColdQueryFilter f = new ColdQueryFilter();
                 f.work = cfg.enableScopeGuard ? p.coldWork : "";
@@ -1181,21 +1176,31 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
                 f.allowGlobalPerson = true;
                 f.includeHistory = p.includeHistory;
                 f.now = now;
-                List<Long> ids = store.searchColdPostings(tokens, f, cfg.coldCandidateLimit);
-                coldCandidates = ids.size();
-                for (Long id : ids) {
-                    if (pool.containsKey(id) || tombstones.contains(id)) continue;
-                    ColdMeta m = store.getColdMeta(id);
-                    if (m == null) continue;
-                    MemoryRecord r = loadChunk(m.chunkId).get(id);
-                    if (r == null) continue;
-                    if (!p.layers.contains(r.layer)) continue;
-                    if (!recordStatusAllowed(r, p)) continue;
-                    if (!recordScopeAllowed(r, p)) continue;
-                    DocProfile prof = buildProfile(r);
-                    PoolDoc d = new PoolDoc(); d.rec = r; d.prof = prof; d.rehydrated = true;
-                    pool.put(id, d);
+                long cs0 = System.nanoTime();
+                List<ColdHit> coldHits = store.searchColdPostings(tokens, f, cfg.coldCandidateLimit);
+                coldSqlNanos += System.nanoTime() - cs0;
+                coldLookups += coldHits.size();
+                coldCandidates = coldHits.size();
+                long ch0 = System.nanoTime();
+                Map<Integer, List<Long>> byChunk = new LinkedHashMap<>();
+                for (ColdHit ch : coldHits) {
+                    if (pool.containsKey(ch.id) || tombstones.contains(ch.id)) continue;
+                    byChunk.computeIfAbsent(ch.chunkId, k -> new ArrayList<>()).add(ch.id);
                 }
+                for (Map.Entry<Integer, List<Long>> ce : byChunk.entrySet()) {
+                    Map<Long, MemoryRecord> chunk = loadChunk(ce.getKey());
+                    for (Long id : ce.getValue()) {
+                        MemoryRecord r = chunk.get(id);
+                        if (r == null) continue;
+                        if (!p.layers.contains(r.layer)) continue;
+                        if (!recordStatusAllowed(r, p)) continue;
+                        if (!recordScopeAllowed(r, p)) continue;
+                        DocProfile prof = buildProfile(r);
+                        PoolDoc d = new PoolDoc(); d.rec = r; d.prof = prof; d.rehydrated = true;
+                        pool.put(id, d);
+                    }
+                }
+                coldHydrateNanos += System.nanoTime() - ch0;
             }
         }
         result.coldCandidates = coldCandidates;
@@ -1213,6 +1218,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         }
 
         // ---- BM25 over the pool
+        long sc0 = System.nanoTime();
         List<PoolDoc> docs = new ArrayList<>(pool.values());
         int n = docs.size();
         double avgdl = 0; long sumLen = 0;
@@ -1254,22 +1260,26 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             double salRaw = 0;
             if (cfg.enableSalient) {
                 for (Map.Entry<String, Double> e : p.qSalient.entrySet()) {
-                    if (e.getKey().startsWith("raw:")) continue;
-                    if (prof.salient.containsKey(e.getKey()) || prof.content.contains(e.getKey())) salRaw += e.getValue();
+                    String key = e.getKey();
+                    if (key.startsWith("raw:") || key.startsWith("entity:") || key.startsWith("lex:")) continue;
+                    if (prof.salient.containsKey(key) || prof.content.contains(key)) salRaw += e.getValue();
                 }
             }
             double sal = Math.min(1.0, salRaw / 4.0);
             if (lex == 0 && sal == 0) continue;
 
             double coverage = 1.0;
-            boolean covGate = cfg.enableAbstention && p.qCoverage.size() >= cfg.minCoverageQueryTokens;
             if (!p.qCoverage.isEmpty()) {
                 int matched = 0;
                 for (String t : p.qCoverage) {
                     if (prof.content.contains(t) || prof.salient.containsKey(t)) matched++;
                 }
                 coverage = (double) matched / p.qCoverage.size();
-                if (covGate && matched == 0) continue;
+                if (cfg.enableAbstention) {
+                    int need = p.qCoverage.size() >= 4
+                            ? Math.max(2, (int) Math.ceil(p.qCoverage.size() * cfg.minCoverageGate)) : 1;
+                    if (matched < need) continue;
+                }
             }
             d.coverage = coverage; d.salRaw = salRaw; d.lexNorm = lex;
             boolean entityMatch = false;
@@ -1297,15 +1307,17 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             if (p.currentCue) score += cfg.currentCueBoost * Math.pow(0.5, ageDays / 180.0);
             else score += 0.10 * Math.pow(0.5, ageDays / Math.max(1.0, cfg.recencyHalfLifeDays));
             if (prof.updateCue) score += 0.035;
+            if (p.currentCue && r.status == MemoryRecord.Status.ACTIVE && !r.slotKey.isEmpty()) score += 0.12;
             if (p.includeHistory && r.status == MemoryRecord.Status.SUPERSEDED && p.pastCue) score += 0.08;
             score += 0.04 * r.emotion / 100.0;
             if (r.repeatCount > 1) score += 0.03 * Math.min(1.0, Math.log1p(r.repeatCount - 1) / Math.log1p(8));
             if (p.normalizedQuery.length() >= 3 && p.normalizedQuery.length() <= 60
                     && Tokens.normalize(r.text).contains(p.normalizedQuery)) score += 0.15;
-            if (covGate && coverage < cfg.minCoverage && p.qCoverage.size() >= 3) score -= 0.08;
+            if (cfg.enableAbstention && coverage < cfg.minCoverage && p.qCoverage.size() >= 3) score -= 0.08;
             d.score = score;
             scored.add(d);
         }
+        scoreNanos += System.nanoTime() - sc0;
         scored.sort(Comparator.comparingDouble((PoolDoc d) -> -d.score)
                 .thenComparingLong(d -> -(d.rec.eventAt > 0 ? d.rec.eventAt : d.rec.createdAt))
                 .thenComparingLong(d -> -d.rec.id));
@@ -1368,6 +1380,12 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     private void recordMention(String key, long now) {
         long[] m = store.getMention(key);
         store.putMention(key, now, m == null ? 1 : (int) m[1] + 1);
+    }
+
+    /** Clears persisted mention cooldowns and session budgets (admin/test helper; does not touch memories). */
+    public synchronized void resetMentionLedger() {
+        store.clearMentions();
+        spontaneousInSession = 0; topicInSession = 0; lastSpontaneousAt = Long.MIN_VALUE;
     }
 
     public synchronized RecallResult spontaneous(ContextSignal ctx, int limit) {
@@ -1554,10 +1572,12 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
 
         boolean hasSignal = ctx.hasText() || ctx.hasScope();
         String ctxText = ctx.combinedText();
-        Set<String> ctxTokens = ctxText.isBlank() ? Set.of() : Tokens.contentTokens(ctxText + " " + ctx.work + " " + ctx.person, null);
-        List<String> ctxEntities = new ArrayList<>();
-        if (!ctx.work.isBlank()) ctxEntities.add(ctx.work);
-        if (!ctx.person.isBlank()) ctxEntities.add(ctx.person);
+        // Exclude scope entity names from relevance tokens: scope is handled explicitly by scopeMatch so that a work
+        // title or character name alone cannot make every memory in that work look topically relevant.
+        String ctxCov = Tokens.normalize(ctxText);
+        if (!ctx.work.isBlank()) ctxCov = ctxCov.replace(Tokens.normalize(ctx.work), " ");
+        if (!ctx.person.isBlank()) ctxCov = ctxCov.replace(Tokens.normalize(ctx.person), " ");
+        Set<String> ctxTokens = ctxText.isBlank() ? Set.of() : Tokens.contentTokens(ctxCov, null);
 
         List<TopicCandidate> cands = new ArrayList<>();
         Set<Long> added = new HashSet<>();
@@ -1579,9 +1599,10 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
                 if (prof == null) prof = buildProfile(r);
                 int matched = 0;
                 for (String t : ctxTokens) if (prof.content.contains(t) || prof.salient.containsKey(t)) matched++;
-                rel = Math.min(1.0, matched / (double) Math.max(1, Math.min(4, ctxTokens.size())));
+                rel = Math.min(1.0, matched / (double) Math.max(1, ctxTokens.size()));
             }
-            if (hasSignal && rel == 0 && !scopeMatch) continue;
+            // Out-of-scope items need real topical overlap; scope-matched items (same work/person) only need to exist.
+            if (hasSignal && !scopeMatch && rel < 0.30) continue;
 
             TopicCandidate c = null;
             if (r.layer == MemoryRecord.Layer.UNRESOLVED && "OPEN".equals(r.outcome)) {
@@ -1767,6 +1788,9 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         s.corrections = corrections; s.deletes = deletes; s.cascadedDeletes = cascadedDeletes;
         s.coldRehydrations = coldRehydrations; s.chunkCacheHits = chunkCacheHits; s.chunkCacheMisses = chunkCacheMisses;
         s.lastSearchNanos = lastSearchNanos; s.maxSearchNanos = maxSearchNanos;
+        s.coldTokenMs = coldTokenNanos / 1e6; s.coldSqlMs = coldSqlNanos / 1e6;
+        s.coldHydrateMs = coldHydrateNanos / 1e6; s.hotPoolMs = hotPoolNanos / 1e6; s.scoreMs = scoreNanos / 1e6;
+        s.coldLookups = coldLookups;
         Runtime rt = Runtime.getRuntime();
         s.heapUsedBytes = rt.totalMemory() - rt.freeMemory();
         return s;

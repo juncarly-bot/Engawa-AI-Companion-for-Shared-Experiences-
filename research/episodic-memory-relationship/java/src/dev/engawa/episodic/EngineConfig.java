@@ -5,23 +5,24 @@ public final class EngineConfig {
     /** Maximum durable records kept in the in-memory hot tier. */
     public int hotLimit = 768;
     /** Number of cold candidates rehydrated from SQLite gzip chunks per query. */
-    public int coldCandidateLimit = 48;
+    public int coldCandidateLimit = 24;
     /** Records per compressed cold chunk. */
     public int chunkSize = 128;
     /** Number of decompressed chunks kept in the LRU cache. */
-    public int chunkCacheLimit = 24;
+    public int chunkCacheLimit = 48;
     public int defaultRecallLimit = 10;
 
     // cold candidate token selection
-    public double coldMaxDfRatio = 0.25;
-    public int coldMaxDfFloor = 64;
-    public int coldMaxDfCap = 25000;
-    public int coldQueryTokenLimit = 24;
+    public double coldMaxDfRatio = 0.02;
+    public int coldMaxDfFloor = 24;
+    public int coldMaxDfCap = 1200;
+    public int coldQueryTokenLimit = 8;
 
     // recall thresholds (tuned on synthetic dev seed only)
     public double minRecallScore = 0.28;
     public double minSpontaneousScore = 0.32;
-    public double minCoverage = 0.34;
+    public double minCoverage = 0.34;       // soft penalty threshold
+    public double minCoverageGate = 0.22;   // hard coverage gate for queries with >= 4 content tokens
     public int minCoverageQueryTokens = 2;
     public double currentCueBoost = 0.22;
     public double recencyHalfLifeDays = 30.0;
@@ -55,7 +56,7 @@ public final class EngineConfig {
         c.chunkCacheLimit = chunkCacheLimit; c.defaultRecallLimit = defaultRecallLimit;
         c.coldMaxDfRatio = coldMaxDfRatio; c.coldMaxDfFloor = coldMaxDfFloor; c.coldMaxDfCap = coldMaxDfCap;
         c.coldQueryTokenLimit = coldQueryTokenLimit; c.minRecallScore = minRecallScore;
-        c.minSpontaneousScore = minSpontaneousScore; c.minCoverage = minCoverage;
+        c.minSpontaneousScore = minSpontaneousScore; c.minCoverage = minCoverage; c.minCoverageGate = minCoverageGate;
         c.minCoverageQueryTokens = minCoverageQueryTokens; c.currentCueBoost = currentCueBoost;
         c.recencyHalfLifeDays = recencyHalfLifeDays; c.mergeJaccard = mergeJaccard;
         c.mergeNearWindowMs = mergeNearWindowMs; c.mergeExactWindowMs = mergeExactWindowMs;

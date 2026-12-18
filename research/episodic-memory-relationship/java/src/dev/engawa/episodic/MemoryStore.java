@@ -48,7 +48,8 @@ public interface MemoryStore extends AutoCloseable {
     void putPostings(long memoryId, Map<String, Double> weightedTokens);
     void putPostingsBatch(Map<Long, Map<String, Double>> batch);
     void removePostings(long memoryId);
-    List<Long> searchColdPostings(List<String> tokens, ColdQueryFilter filter, int limit);
+    List<ColdHit> searchColdPostings(List<Integer> tokenIds, ColdQueryFilter filter, int limit);
+    Map<String, TokenStat> tokenStats(Collection<String> tokens);
     long tokenDf(String token);
     long coldTokenRows();
 
@@ -71,6 +72,7 @@ public interface MemoryStore extends AutoCloseable {
     // mention ledger (persisted cooldown)
     void putMention(String key, long lastAt, int count);
     long[] getMention(String key);
+    void clearMentions();
 
     // meta
     String getMeta(String key);

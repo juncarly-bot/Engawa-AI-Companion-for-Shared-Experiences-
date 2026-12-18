@@ -22,6 +22,8 @@ public final class InMemoryStore implements MemoryStore {
     private final Map<String, Map<Long, Double>> postings = new LinkedHashMap<>();
     private final Map<Long, Map<String, Double>> docTokens = new LinkedHashMap<>();
     private final Map<String, Long> df = new HashMap<>();
+    private final Map<String, Integer> tokenIds = new LinkedHashMap<>();
+    private final Map<Integer, String> tokenById = new HashMap<>();
     private final Map<String, Long> slots = new LinkedHashMap<>();
     private final Map<Long, Long> tombstones = new LinkedHashMap<>();
     private final Map<Long, String> tombReason = new HashMap<>();
@@ -130,11 +132,12 @@ public final class InMemoryStore implements MemoryStore {
             if (d <= 0) df.remove(t); else df.put(t, d);
         }
     }
-    @Override public List<Long> searchColdPostings(List<String> tokens, ColdQueryFilter f, int limit) {
-        if (tokens == null || tokens.isEmpty() || limit <= 0) return List.of();
+    @Override public List<ColdHit> searchColdPostings(List<Integer> tokenIds, ColdQueryFilter f, int limit) {
+        if (tokenIds == null || tokenIds.isEmpty() || limit <= 0) return List.of();
         Map<Long, Double> scores = new HashMap<>();
-        for (String token : tokens) {
-            Map<Long, Double> docs = postings.get(token);
+        for (int tid : tokenIds) {
+            String token = tokenById.get(tid);
+            Map<Long, Double> docs = token == null ? null : postings.get(token);
             if (docs == null) continue;
             for (Map.Entry<Long, Double> e : docs.entrySet()) scores.merge(e.getKey(), e.getValue(), Double::sum);
         }
@@ -153,8 +156,22 @@ public final class InMemoryStore implements MemoryStore {
             ranked.add(e);
         }
         ranked.sort(Comparator.<Map.Entry<Long, Double>>comparingDouble(e -> -e.getValue()).thenComparingLong(e -> -e.getKey()));
-        List<Long> out = new ArrayList<>();
-        for (Map.Entry<Long, Double> e : ranked) { if (out.size() >= limit) break; out.add(e.getKey()); }
+        List<ColdHit> out = new ArrayList<>();
+        for (Map.Entry<Long, Double> e : ranked) {
+            if (out.size() >= limit) break;
+            ColdMeta m = coldMeta.get(e.getKey());
+            out.add(new ColdHit(e.getKey(), m == null ? 0 : m.chunkId, e.getValue()));
+        }
+        return out;
+    }
+    @Override public Map<String, TokenStat> tokenStats(java.util.Collection<String> tokens) {
+        Map<String, TokenStat> out = new HashMap<>();
+        if (tokens != null) for (String t : tokens) {
+            Long d = df.get(t);
+            if (d == null || d <= 0) continue;
+            int tid = tokenIds.computeIfAbsent(t, k -> { int id = tokenIds.size() + 1; tokenById.put(id, k); return id; });
+            out.put(t, new TokenStat(tid, d));
+        }
         return out;
     }
     @Override public long tokenDf(String token) { return df.getOrDefault(token, 0L); }
@@ -188,6 +205,7 @@ public final class InMemoryStore implements MemoryStore {
 
     @Override public void putMention(String key, long lastAt, int count) { mentions.put(key, new long[]{lastAt, count}); }
     @Override public long[] getMention(String key) { long[] v = mentions.get(key); return v == null ? null : new long[]{v[0], v[1]}; }
+    @Override public void clearMentions() { mentions.clear(); }
     @Override public String getMeta(String key) { return meta.get(key); }
     @Override public void putMeta(String key, String value) { meta.put(key, value == null ? "" : value); }
 
@@ -195,6 +213,7 @@ public final class InMemoryStore implements MemoryStore {
     @Override public void vacuum() {}
     @Override public void eraseAll() {
         hot.clear(); coldMeta.clear(); chunks.clear(); chunkRaw.clear(); postings.clear(); docTokens.clear(); df.clear();
+        tokenIds.clear(); tokenById.clear();
         slots.clear(); tombstones.clear(); tombReason.clear(); links.clear(); linkRelation.clear(); mentions.clear(); meta.clear();
     }
     @Override public long storageBytes() { return chunkBlobBytes() + coldTokenRows() * 18L; }

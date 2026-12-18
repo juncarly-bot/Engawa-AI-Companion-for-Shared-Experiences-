@@ -32,6 +32,12 @@ public final class EngineStats {
     public long chunkCacheMisses;
     public long lastSearchNanos;
     public long maxSearchNanos;
+    public double coldTokenMs;
+    public double coldSqlMs;
+    public double coldHydrateMs;
+    public double hotPoolMs;
+    public double scoreMs;
+    public long coldLookups;
     public long heapUsedBytes;
     public long rssKb;
 
@@ -49,6 +55,9 @@ public final class EngineStats {
         m.put("chunk_cache_misses", chunkCacheMisses);
         m.put("last_search_ms", RecallHit.round(lastSearchNanos / 1e6, 4));
         m.put("max_search_ms", RecallHit.round(maxSearchNanos / 1e6, 4));
+        m.put("cold_token_ms", RecallHit.round(coldTokenMs, 2)); m.put("cold_sql_ms", RecallHit.round(coldSqlMs, 2));
+        m.put("cold_hydrate_ms", RecallHit.round(coldHydrateMs, 2)); m.put("hot_pool_ms", RecallHit.round(hotPoolMs, 2));
+        m.put("score_ms", RecallHit.round(scoreMs, 2)); m.put("cold_lookups", coldLookups);
         m.put("heap_used_bytes", heapUsedBytes); m.put("rss_kb", rssKb);
         return m;
     }

@@ -410,13 +410,16 @@ public final class JdbcSqliteStore implements MemoryStore {
         }
     }
 
-    @Override public List<Long> searchColdPostings(List<String> tokens, ColdQueryFilter f, int limit) {
-        if (tokens == null || tokens.isEmpty() || limit <= 0) return List.of();
-        StringBuilder sql = new StringBuilder("SELECT p.memory_id, SUM(p.weight) AS s FROM tokens t JOIN postings p ON p.token_id = t.token_id "
-                + "JOIN cold_meta c ON c.id = p.memory_id WHERE t.df > 0 AND t.token IN (");
-        for (int i = 0; i < tokens.size(); i++) { if (i > 0) sql.append(','); sql.append('?'); }
+    @Override public List<ColdHit> searchColdPostings(List<Integer> tokenIds, ColdQueryFilter f, int limit) {
+        if (tokenIds == null || tokenIds.isEmpty() || limit <= 0) return List.of();
+        // CROSS JOIN fixes the join order: drive from the selective posting ranges (token_id, memory_id) and only then
+        // probe cold_meta by primary key. Without it SQLite can start from cold_meta (scope OR-global filter) and scan
+        // millions of postings via idx_postings_memory.
+        StringBuilder sql = new StringBuilder("SELECT p.memory_id, c.chunk_id, SUM(p.weight) AS s FROM postings p "
+                + "CROSS JOIN cold_meta c ON c.id = p.memory_id WHERE p.token_id IN (");
+        for (int i = 0; i < tokenIds.size(); i++) { if (i > 0) sql.append(','); sql.append('?'); }
         sql.append(')');
-        List<Object> args = new ArrayList<>(tokens);
+        List<Object> args = new ArrayList<>(tokenIds);
         if (f != null) {
             if (!f.work.isEmpty()) {
                 sql.append(f.allowGlobalWork ? " AND (c.work = ? OR c.work = '')" : " AND c.work = ?");
@@ -435,14 +438,36 @@ public final class JdbcSqliteStore implements MemoryStore {
         }
         sql.append(" GROUP BY p.memory_id ORDER BY s DESC, p.memory_id DESC LIMIT ?");
         args.add(limit);
-        List<Long> out = new ArrayList<>();
+        List<ColdHit> out = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
             for (int i = 0; i < args.size(); i++) {
                 Object a = args.get(i);
                 if (a instanceof Long l) ps.setLong(i + 1, l);
+                else if (a instanceof Integer n) ps.setInt(i + 1, n);
                 else ps.setString(i + 1, String.valueOf(a));
             }
-            try (ResultSet rs = ps.executeQuery()) { while (rs.next()) out.add(rs.getLong(1)); }
+            try (ResultSet rs = ps.executeQuery()) { while (rs.next()) out.add(new ColdHit(rs.getLong(1), rs.getInt(2), rs.getDouble(3))); }
+        } catch (SQLException e) { throw wrap(e); }
+        return out;
+    }
+
+    @Override public Map<String, TokenStat> tokenStats(java.util.Collection<String> tokens) {
+        Map<String, TokenStat> out = new HashMap<>();
+        if (tokens == null || tokens.isEmpty()) return out;
+        StringBuilder sql = new StringBuilder("SELECT token, token_id, df FROM tokens WHERE token IN (");
+        int i = 0;
+        for (String ignored : tokens) { if (i++ > 0) sql.append(','); sql.append('?'); }
+        sql.append(')');
+        try (PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            int k = 1;
+            for (String t : tokens) ps.setString(k++, t);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String tok = rs.getString(1); int tid = rs.getInt(2);
+                    tokenIds.put(tok, tid);
+                    out.put(tok, new TokenStat(tid, rs.getLong(3)));
+                }
+            }
         } catch (SQLException e) { throw wrap(e); }
         return out;
     }
@@ -545,6 +570,10 @@ public final class JdbcSqliteStore implements MemoryStore {
             ps.setString(1, key);
             try (ResultSet rs = ps.executeQuery()) { return rs.next() ? new long[]{rs.getLong(1), rs.getLong(2)} : null; }
         } catch (SQLException e) { throw wrap(e); }
+    }
+    @Override public void clearMentions() {
+        try (Statement st = conn.createStatement()) { st.executeUpdate("DELETE FROM mentions"); }
+        catch (SQLException e) { throw wrap(e); }
     }
     @Override public String getMeta(String key) {
         try (PreparedStatement ps = conn.prepareStatement("SELECT value FROM meta WHERE key=?")) {

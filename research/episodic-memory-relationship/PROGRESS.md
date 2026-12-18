@@ -35,7 +35,25 @@
 - 1,500 件 SQLite スモーク: hot=128 / cold=1,372 / DB 1.82 MB / p95 11.9 ms（40/40 ヒット）。小規模・合成の参考値。
 
 ### 次の作業
-1. 合成ベンチマーク本体（generator / baseline B0 / ablations / horizons）を実装し、dev seed で調整。
+1. ~~合成ベンチマーク本体（generator / baseline B0 / ablations / horizons）を実装し、dev seed で調整~~（完了）
 2. 5 seeds × 10k/100k の本計測。
 3. 公開実データ（LongMemEval-cleaned S/oracle、青空文庫）評価。
 4. レポート・Android 統合仕様・SHA256SUMS・最終 commit/push。
+
+## 2026-12-19 06:20 P2: 合成ベンチマーク実装と dev seed 調整
+
+- `SyntheticGenerator`（730 日、作品6・同姓同名キャラ、重要記憶、共同体験/感情、人物事実、助数詞/数値近傍誤り、順序ペア、好み/事実 slot 更新、明示訂正、予測、約束/目標、削除、統合ペア、自発的想起、話題候補、10万件 filler）と `SyntheticBenchmark`（horizon 別、B0 `BaselineFlatArchive`、アブレーション、再起動検査、失敗サンプル・遅延サンプル）を実装。
+- dev seed 42 で発見・修正した問題:
+  1. JSON parser の数値昇格（Long→Double）バグ。
+  2. 工程トークンが content から落ちていたバグ（`lex:` 除去）→ 保持に修正。
+  3. 助詞違いの日本語検索失敗（例: 記憶「猫が好き」/クエリ「猫の好み」）→ particle-skipped bigram（`s:猫好`）と prefs slot の仮想トークン「の好み」を追加。B0 は Phase 9 と同じ bigram のまま。
+  4. 実体（作品名/人物名）一致だけで無関係クエリが通る誤記憶 → entity を salient スコアから除外し、content coverage による hard gate（`minCoverageGate`）を追加。誤記憶率 13.1%→0.0%（dev）。
+  5. 旧 slot 更新の RAG 取りこぼし（「今の紅茶の好みは？」等）→ 上記の助詞スキップ＋仮想トークンで解消、`update_current` top10 1.00。
+  6. 10万件で cold SQL が 340ms p95 → 原因は `cold_meta` 起点の join による postings 全走査。token_id 直接参照・1 クエリでの token 統計取得・`CROSS JOIN` による join 順固定・過剰共通トークン時の cold 検索スキップで **p95 9.9ms（100k, dev, d730）** に短縮。
+  7. 話題候補の関連度が汎用語で飽和し、古い無関係 shared 記憶が上位に来る問題 → スコープ実体を関連度トークンから除外し、分母を全コンテキストトークンに変更、スコープ外は relevance≥0.30 を要求。話題評価はクエリ間の mention ledger を分離（`resetMentionLedger`）。
+- dev seed 42 結果（full, SQLite, 20 分未満の調整時点）: 10k/100k とも 1/7/30/90/365/730 日で重要記憶 Recall@10 1.000、誤記憶率 0.000、旧情報誤採用率 0.000、削除再出現 0、話題 hit@3 1.00、自発関連 hit@3 1.00 / 無関係誤発火 0.00、p95 は 10k 4.0ms・100k 9.9ms（d730）。テスト 24/24 合格。
+
+### 次の作業
+1. full を 5 seeds × {10k, 100k} で本計測、B0 とアブレーション（seed 42 + 必要なら全 seed）を計測。
+2. 公開実データ（LongMemEval-cleaned S/oracle、青空文庫）評価。
+3. レポート・Android 統合仕様・SHA256SUMS・最終 commit/push。
