@@ -1,14 +1,48 @@
 # Engawa
 
 **日本語** | [Read in English](README.en.md)
-**AI Companion for Shared Experiences**
 
-ゲームも、映画も、YouTubeも、読書も、ネットサーフィンも、勉強も。スマートフォンの中で日常を一緒に過ごす AI コンパニオン。
+ゲームで逆転した瞬間に、画面の片隅で一緒に喜ぶ。物語が進むと、前に立てた予想を思い出す。**Engawa は、スマートフォンでゲームや動画、読書、勉強を一緒に楽しむ Android 向け AI コンパニオンです。**
 
-An independent Android AI companion designed to share everyday experiences, respond through expressive animation, and remember moments together.
+**開発中・Android 14 以降対応**  
+一般向けの安定版はまだありません。以下は 2026 年 12 月 18 日時点の Phase 8 開発版を中心に紹介しています。
 
-> **開発中 / Development preview**  
-> 安定版としての一般配布はまだ行っていません。以下では main の基盤と実験ブランチの成果を区別しています。
+## 一緒に見ているとき、どう動く？
+
+- **ゲーム中**　画面に変化があると、キャラクターが身を乗り出したり、言葉より先に表情や動きで反応したりします。
+- **動画の会話中**　登場人物が話している間はコメントを待ち、同じ反応の繰り返しを抑えます。
+- **物語の続きで**　以前の予想と実際に見た出来事を分けて記録し、新しい手がかりが出ると答え合わせをします。
+
+## 試してみる
+
+| 目的 | 入手先 | 確認しておくこと |
+| --- | --- | --- |
+| 公開版を試す | [v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) | 旧デザイン・旧推論構成の試験版です。 |
+| Phase 8 の動作を試す | [検証済みデバッグ APK の取得先](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283897445) | **Artifacts** 欄の `Engawa-0.6.0-dev-11863f2-debug` を選びます。ログインが必要な場合や保存期限があります。 |
+| ソースから開発する | [Phase 8 開発ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/perception-integration) | [main の Android README](engawa/README.md) は旧構成向けです。 |
+
+**インストール前に**　署名が違う APK は上書きできません。記憶や設定を退避できない場合は、現在のアプリをアンインストールしないでください。[署名手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
+
+**初めて使うときは**　共有してよい動画で、画面・再生音声の取得範囲とクラウド送信の設定を確認してください。銀行、パスワード管理、私的なメッセージは観察対象から外してください。DeepSeek API の利用には料金がかかる場合があります。
+
+## Phase 8 で確認できたこと
+
+Android 15 エミュレーターで **31 分間**の共同鑑賞試験を完走しました。620 回の判断のうち発言は 1 回で、過去の記憶が判断の根拠になりました。JVM テストは 364 件すべて合格しています。
+
+この試験では **有料 API の呼び出しは 0 回**です。日常利用での発言頻度や API 料金、スマートフォンでの発熱・電池消費は、実機での確認が残っています。
+
+[Android 検証報告](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/6a40059/engawa/PHASE8_ANDROID_REPORT.md) · [31 分試験](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283304848) · [最終 CI](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50288876004)
+
+## 研究で分かったこと
+
+「前に観た場面を正しく思い出せるか」を 6 作品・272 問で試しました。作品ごとに同じ重みで平均した成功率は、既存の Java 検索で **60.8%**、研究版の検索で **85.3%** でした。
+
+作問者は 1 人で、未知の作品でも同じ結果が出るかは未確認です。Phase 8 の APK では研究モデルを有効にしていません。次の課題は、人物の再登場を追うこと、出来事の原因や伏線を理解すること、音声認識が遅れても会話を遮らないことです。
+
+[第二次研究の結果と失敗例](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/33580f3/research/continuous-cognition-lab/stage2/STAGE2_FINAL_REPORT_JA.md) · [第一次研究の独立監査](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/cfbade1/INDEPENDENT_RESEARCH_AUDIT.md)
+
+<details>
+<summary>キャラクターの表現・UI 設計・これまでの研究</summary>
 
 ## Engawa が目指すもの：一緒に見る、考える、感じる、覚えている
 
@@ -26,18 +60,6 @@ An independent Android AI companion designed to share everyday experiences, resp
 ### もうひとりと過ごす日常
 
 ゲームで勝った瞬間に一緒に喜ぶ。物語の伏線を予想し、後で答え合わせをする。読書中は静かにお茶を飲み、以前一緒に見た作品の話を思い出す。Engawa が目指すのは、そんな何気ない時間の積み重ねです。
-
-## 最新ニュース：目と耳の研究から、体験を継続的に理解するAIへ（2026-12-18 JST）
-
-**YouTube、ネットサーフィン、電子書籍、ゲーム、勉強を、アプリをまたいでも一緒に楽しめること**を次の研究目標とします。瞬間的な画像認識や字幕の読み上げにとどまらず、人物・話題・出来事を追い、以前の場面を踏まえて自発的に反応できるコンパニオンを目指します。
-
-| 進捗 | 状態 |
-| --- | --- |
-| 自律人格・共同記憶（Phase 8） | 開発ブランチで実装・試験済み、main 未マージ |
-| Perception Lab：視覚・聴覚・時系列統合 | GPU研究完了、公開可能な成果36ファイルをGitHubに保存済み |
-| Androidへの認識技術の移植 | 次の実装作業、実機性能は未確認 |
-| Continuous Understanding Lab：長時間の状況理解 | 次のGPU研究計画、未実施 |
-| 縁側・初回設定・会話操作・身体演技の刷新 | 採用済み設計、既存実装を確認して段階的に統合 |
 
 ## Perception Lab：画面と音から出来事を捉える（GPU研究完了）
 
@@ -58,16 +80,6 @@ Androidへの優先導入候補は Silero VAD、SenseVoice多言語自動認識�
 **研究成果と製品性能は別です。** 商用ゲーム・YouTubeの長時間共同視聴、ブラウジングの継続理解、電池・発熱・遅延・API実費は実機で未検証。蒸留済みチェックポイントと制限素材は公開ブランチに含めていません。
 
 [研究報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/PERCEPTION_LAB_REPORT.md) · [Android統合仕様](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/ANDROID_PERCEPTION_HANDOFF.md) · [ライセンス監査](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/LICENSE_AUDIT.md) · [再現手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/REPRODUCE.md)
-
-## 次の研究：Continuous Understanding Lab（計画）
-
-30〜60分の共同体験を評価単位にし、直近の観測、出来事・話題の中期記憶、過去の共同体験をつなぐ認知基盤を研究します。YouTubeの説明と無言の演技、読書のページ間関係、ウェブ記事間の比較、人物・物体の追跡を、特定アプリ専用のルールに頼らず扱うことが目標です。
-
-GPU上の教師・設計参考候補は StreamForest（階層的映像記憶）、VideoChat3（映像理解）、V-JEPA 2（非言語的な状態変化）、OmniParser（画面構造）、Qwen3-Omni（視聴覚統合）、StreamAPD・Dispider（逐次観察と反応判断）。採用済みモデルではありません。モデル・データ・教師出力の利用条件と実行可能性を確認してから比較します。
-
-学習対象は汎用LLMそのものではなく、出来事の分割・重要度、人物/話題の追跡、記憶の圧縮・検索、矛盾の保留、発言/静観とクラウド問い合わせの判断。独立した作品・セッションで、未来情報を使わず、現行ルール・教師・軽量版を比較し、理解品質・重大誤認・記憶保持・遅延・API負担を測ります。深い意味理解と会話は引き続きDeepSeekを活用します。
-
-開発の分担は、GPU（Colab）で継続理解・蒸留を研究し、Android側（Astra等）で目と耳の統合、人格・記憶、UI、身体演技、実機最適化を進める方針です。研究ブランチを直接mainにマージせず、小さな実装単位で検証します。
 
 ## 高頻度の共同鑑賞を、少ないクラウド問い合わせで
 
@@ -138,43 +150,10 @@ GPU上の教師・設計参考候補は StreamForest（階層的映像記憶）�
 
 [正式UI設計 Issue #5 §8](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5) に詳細を記録しています。
 
-## 開発状況（2026-12-18 JST）
+</details>
 
-**main は旧基盤・案内文書、公開試験版は v0.5.1-preview、最新開発系列は Phase 8（PR #16 → #17 → #19、未マージ）です。** 以下の成果は公開 APK にすべて含まれるわけではありません。
-
-| 領域 | 最新の開発状況 |
-| --- | --- |
-| 共同鑑賞・会話 | DeepSeek Flash Vision、画面・音響観察、自発発話、同意付き画像送信（#15） |
-| 自律人格 | v3 の M1〜M10 を Java に移植。53 動作選択、記憶・内省、感情・意見・関心を接続（#16） |
-| 予想と共同記憶 | 端末内の答え合わせと v3 の接続（#17）、記憶の根拠付け・想起順位の修正、未決の予想に関する断定抑制（#19） |
-| 推論 | 内蔵 Qwen / llama.cpp を廃止し、軽量な端末内人格エンジン＋同意付き DeepSeek API に移行。端末内のみでは生成 LLM・オフライン画像理解は使わず OCR 等で動作 |
-| UI | 縁側・思い出・人物・API・設定の5タブ。API使用量・推定費用を記録（#16） |
-| 身体表現 | 旧 WebP 159点・53動作の試験版あり。10本加工・9本採用候補、目視確認とAndroid統合は未完了（#18） |
-| 配布 | 開発 APK は Actions Artifact 経由。継続署名の鍵登録と実機検証は未完了 |
-
-### 測定済みの成果
-
-| 指標 | 結果と測定条件 |
-| --- | --- |
-| 人格エンジン移植 | 研究版との1,676ティックの判断一致（同一入力・応答・設定、JVM / Android 15、#16） |
-| 記憶想起 | 独立評価 phase8n で端末のみ・他作品の気づきあり・実 DeepSeek の各条件3/3（小規模な模擬評価、#19） |
-| 実 DeepSeek | 3回の試験で合計費用上限推定 $0.067、平均応答時間1.7〜2.0秒、キャッシュヒット率55〜63%（#19） |
-| 静観と答え合わせ | 静かにすべき43段での発言0、修正後の答え合わせとの食い違い0（試験シナリオ内、#19） |
-| 回帰試験 | JVM 275件・Android 15 の40件で失敗0（#19報告。Android のスキップを含む総数は成功数と同義ではない） |
-
-実機での連続共同鑑賞、自然さ、発熱・消費電力、Turboの遅延目標、新スプライトの品質は未検証です。小規模な評価を一般的な性能保証とはみなしません。
-
-- [自律人格・API管理 PR #16](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/16) · [予想・記憶統合 PR #17](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/17) · [記憶改善・実 API 評価 PR #19](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/19)
-- [GPU研究・正式方針 Issue #18](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/18) · [研究ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/autonomous-engine) · [開発状況・PR・ブランチ索引](engawa/DEVELOPMENT_STATUS.md)
-
-## 試す・開発する
-
-対象は Android 14 以降、主要検証環境は Android 15 エミュレーターです。
-
-- 公開試験版：[v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview)（旧デザイン、旧推論構成）。リリースの素材条件・署名・バックアップ注意を必ず確認してください。安定版ではありません。
-- 最新開発版：[Phase 8 の Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49783025270)。開発用 Artifact はログイン・権限が必要な場合があります。素材を含むビルドの公開配布は権利確認を優先してください。
-- Phase 8 の継続署名鍵は登録待ちです。署名が異なる APK は上書きできません。記憶・設定を先に保全し、失ってはいけないデータがある場合はアンインストールしないでください。[署名手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
-- [Android README](engawa/README.md) は main の旧基盤向けです。Phase 8 の仕様は [報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/feature/phase8-memory/engawa/PHASE8_REPORT.md) を優先してください。
+<details>
+<summary>技術構成と開発資料</summary>
 
 ## 技術構成
 
@@ -211,6 +190,8 @@ flowchart TD
 | [OSS 採用一覧](engawa/OSS_DEPENDENCIES.md) / [調査記録](engawa/OSS_RESEARCH.md) | 既存技術の採用・出典 |
 | [第三者ライセンス](engawa/THIRD_PARTY_NOTICES.md) | OSS の表示・帰属 |
 | [権利と配布](RIGHTS_AND_DISTRIBUTION.md) | 名称・素材・配布前の確認事項 |
+
+</details>
 
 ## プライバシーと権利
 
