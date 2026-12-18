@@ -4,7 +4,8 @@
   "branch": "research/real-world-cognition-stage4",
   "base_branch": "research/continuous-cognition-stage3",
   "base_commit": "4d00f9d1a2c5de7ef3b4d8bbfa7a356363af548a",
-  "stage4_commit_note": "Main artifacts commit hash is reported in the final response and written in FINAL_REPORT.md via a follow-up metadata commit; RESEARCH_STATE.json is committed with the main artifacts.",
+  "main_artifacts_commit": "fc616df3d704b5a096a0f0306a96235ff073d2fd",
+  "stage4_commit_note": "Main artifacts are in fc616df; this metadata update and results/SHA256SUMS.txt refresh are in the subsequent commit whose hash is reported in the final response and git log.",
   "status": "completed_with_major_explicit_gaps",
   "budget": {
     "cu_start": 124.03, "cu_final": 122.45, "cu_consumed": 1.58, "cu_limit_new": 90, "cu_min_reserve": 28,

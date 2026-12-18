@@ -2,7 +2,7 @@
 
 - ブランチ: `research/real-world-cognition-stage4`（起点 `4d00f9d1a2c5de7ef3b4d8bbfa7a356363af548a`）
 - 作業ディレクトリ: `research/real-world-cognition-lab/stage4/`
-- コミット: 主要成果物コミットは **（コミット後に確定、最終回答および後続メタコミットで明記）**。
+- コミット: 主要成果物コミット **`fc616df3d704b5a096a0f0306a96235ff073d2fd`（`fc616df`）**。本ハッシュ追記と `results/SHA256SUMS.txt` 再生成のみのメタコミットが後続し、その最終ハッシュは最終回答で報告する。
 - 表記: **実測**（実際に走らせた計測）、**研究試作**（実装したが限定的）、**代理評価**（proxy/自動ラベル）、**推計**（仮定に基づく）、**未検証**、**未実施**を区別する。合成は合成と明記し、実作品性能として扱わない。
 
 ---
@@ -157,7 +157,7 @@
 - 保存先: `Engawa-research-stage4/research/real-world-cognition-lab/stage4/`（ブランチ `research/real-world-cognition-stage4`）。
 - 必須31成果物: `RESEARCH_PLAN.md`, `PROGRESS.md`, `BASELINE_AUDIT.md`, `DATASET_MANIFEST.json`, `LICENSE_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `REAL_WORLD_VISUAL_REPORT.md`, `OBJECT_TRACKING_REPORT.md`, `GAME_UNDERSTANDING_REPORT.md`, `AUDIO_RECOGNITION_REPORT.md`, `AUDIOVISUAL_FUSION_REPORT.md`, `WORLD_MODEL_REPORT.md`, `CAUSAL_REASONING_REPORT.md`, `FORESHADOWING_REPORT.md`, `PREDICTION_REPORT.md`, `LONG_TERM_MEMORY_REPORT.md`, `SPONTANEOUS_BEHAVIOR_REPORT.md`, `TEACHER_QUALITY_REPORT.md`, `DISTILLATION_REPORT.md`, `OOD_EVALUATION_REPORT.md`, `ANDROID_FEASIBILITY_REPORT.md`, `API_COST_REPORT.md`, `MODEL_COMPARISON.csv`, `ABLATION_RESULTS.csv`, `FAILURE_ANALYSIS.md`, `ANDROID_INTEGRATION_HANDOFF.md`, `INDEPENDENT_EVALUATION_HANDOFF.md`, `REPRODUCE.md`, `CU_USAGE.md`, `RESEARCH_STATE.json`, `FINAL_REPORT.md`。
 - 追加: `scripts/`（再現スクリプト・seed固定）、`gpu/`（GPUスクリプト・ログ）、`data/`（FLEURS選択・ESC-50メタ）、`data_raw/`（公共ドメイン小説等）、`results/`（JSON/CSV/埋め込みnpz/線形重み/ログ/SHA256SUMS.txt）。
-- コミット: 主要成果物コミットは本ファイルを含むコミット（ハッシュは確定後にメタコミットで追記、最終回答で報告）。起点 `4d00f9d`。研究ブランチのみ push し、Android本体・main・過去研究ブランチは未変更。
+- コミット: 主要成果物コミット **`fc616df3d704b5a096a0f0306a96235ff073d2fd`（`fc616df`）**、その後に本ハッシュ追記・SHA256SUMS再生成のみのメタコミット（`git log -1`、最終回答で報告）。起点 `4d00f9d`。研究ブランチのみ push し、Android本体・main・過去研究ブランチは未変更。
 - ハッシュ整合性: `results/SHA256SUMS.txt` に全成果物の SHA-256 を記録。`.gitattributes * -text` により改行変換なし。
 
 ## 19. 次回研究で取り組むべき課題
