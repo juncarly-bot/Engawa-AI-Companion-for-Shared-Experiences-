@@ -2,12 +2,37 @@
 
 [日本語](README.md) | **English**
 
-**AI Companion for Shared Experiences**
+Engawa is an Android companion that watches a game or video with you. With your permission, it follows changes on screen and in playback audio. It can react with a gesture, wait for a pause to comment, or bring up a moment you shared earlier.
 
-Games, movies, YouTube, reading, browsing, studying, and the little moments in between. Engawa is an independent Android AI companion designed to share everyday experiences, respond through expressive animation, and remember moments together.
+**Development preview · Android 14 or later**  
+The public preview uses an older design. The features below describe the Phase 8 development branch as of December 18, 2026.
 
-> **Development preview**  
-> Engawa is not yet available as a stable public release. The following sections distinguish the foundation on the main branch from work on experimental development branches.
+## What watching together looks like
+
+- **During a game**, the character can lean in or react to a sudden change before saying anything.
+- **During a conversation on screen**, Engawa can hold a comment while someone is speaking and suppress repeated reactions.
+- **As a story unfolds**, Engawa can keep a prediction separate from what it has seen and revisit it when new evidence appears.
+
+## Try Engawa
+
+1. Choose the [public preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) for the older build or the [Phase 8 debug APK](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283897445) for development testing. Look under **Artifacts** for `Engawa-0.6.0-dev-11863f2-debug`. GitHub may require sign-in and artifacts can expire.
+2. Back up memories and settings first. Different signing keys can prevent an in-place update. Keep the existing installation if you cannot back up its data.
+3. Start with a video you have permission to share. Check screen capture, playback audio and cloud permissions separately. Exclude banking, password managers and private messages. DeepSeek API usage may incur charges.
+
+## What has been tested
+
+[Phase 8 Android report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/6a40059/engawa/PHASE8_ANDROID_REPORT.md) · [CI run](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50288876004)
+
+The Android 15 emulator completed a 31-minute session with 620 decisions and one speaking event. The test made **zero paid API calls**. It measures stability. It cannot establish typical conversation frequency, monthly cost or battery life on a phone.
+
+## Research and open questions
+
+In a [six-work pilot](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/33580f3/research/continuous-cognition-lab/stage2/STAGE2_FINAL_REPORT_JA.md), the experimental memory search scored **85.3%** versus **60.8%** for the Java baseline, weighting each work equally. The pilot used 272 questions from a single author. Performance on unfamiliar works remains open, and the research models are not enabled in the Phase 8 build.
+
+Next tests cover tracking characters across scenes, understanding cause and effect, and avoiding interruptions when audio recognition lags.
+
+<details>
+<summary>Design, animation and research history</summary>
 
 ## The idea: watch together, think together, feel together, remember together
 
@@ -25,18 +50,6 @@ Games, movies, YouTube, reading, browsing, studying, and the little moments in b
 ### Everyday moments, shared
 
 Celebrate a hard-earned victory together. Make a prediction about a story and revisit it later. Read quietly while your companion drinks tea, then recall a story you watched together days ago. Engawa is designed around these small, accumulating experiences.
-
-## Latest update: from perception to continuous shared understanding (December 18, 2026 JST)
-
-**The next research goal is to share YouTube videos, web browsing, ebooks, games, and study sessions, even as the user moves between apps.** Engawa aims to follow people, topics, and events over time and react proactively in context, rather than merely reading subtitles or recognizing isolated screenshots.
-
-| Milestone | Status |
-| --- | --- |
-| Autonomous personality and shared memory (Phase 8) | Implemented and tested on development branches; not merged into main |
-| Perception Lab: vision, audio, and temporal fusion | GPU research complete; 36 publishable files saved to GitHub |
-| Android perception integration | Next implementation step; physical-device performance unverified |
-| Continuous Understanding Lab | Planned GPU research, not yet conducted |
-| Veranda, onboarding, conversation controls, and animation | Approved design; incremental integration after reviewing existing implementation |
 
 ## Perception Lab: recognizing events from screen and audio (GPU research complete)
 
@@ -57,16 +70,6 @@ Priority Android candidates include Silero VAD, automatic multilingual SenseVoic
 **Research results are not product performance.** Long co-viewing sessions with commercial games or YouTube, continuous browsing understanding, battery, thermal behavior, latency, and live API cost remain unverified on physical devices. Restricted assets and distilled checkpoints are not included in the public branch.
 
 [Research report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/PERCEPTION_LAB_REPORT.md) · [Android handoff](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/ANDROID_PERCEPTION_HANDOFF.md) · [License audit](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/LICENSE_AUDIT.md) · [Reproduction guide](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3058970f3a764b2241fa2d54d23fd1db3a3c220d/research/perception-lab/reports/REPRODUCE.md)
-
-## Next research: Continuous Understanding Lab (planned)
-
-Evaluate complete 30–60 minute shared sessions and connect recent observations, medium-term event/topic memory, and past shared experiences. The goal is to understand video explanations and silent acting, relationships across book pages, comparisons between web articles, and persistent people or objects without relying on app-specific rules.
-
-GPU teacher or architecture candidates include StreamForest (hierarchical video memory), VideoChat3 (video understanding), V-JEPA 2 (nonverbal state changes), OmniParser (screen structure), Qwen3-Omni (audio-visual fusion), and StreamAPD/Dispider (streaming observation and reaction policies). These are not adopted models. Verify the model, dataset, teacher-output terms and runtime feasibility before experimentation.
-
-Distillation targets specific decisions rather than an entire general-purpose LLM: event segmentation and salience, entity/topic tracking, memory compression and retrieval, conflict abstention, speaking versus watching quietly, and cloud escalation. Compare the baseline, teachers, and lightweight students on held-out works and sessions without future-frame leakage; evaluate understanding, critical errors, retention, latency and API load. DeepSeek remains the backend for deeper semantic reasoning and conversation.
-
-The intended division of work is GPU research on Colab for continuous understanding and distillation, and Android engineering (Astra or similar tools) for perception integration, personality and memory, UI, animation, and device optimization. Research branches will not be merged directly into main; implementation should be validated in small increments.
 
 ## Frequent observation, selective cloud inference
 
@@ -137,43 +140,10 @@ The two daytime themes are chosen with equal probability each day and remain con
 
 See [approved UI design, Issue #5 §8](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/5).
 
-## Development status (December 18, 2026 JST)
+</details>
 
-**The main branch contains the earlier foundation and documentation; v0.5.1-preview is the latest published APK; the latest development series is Phase 8 (PRs #16 → #17 → #19, not merged).** Not all of the following features are included in the published APK.
-
-| Area | Latest development status |
-| --- | --- |
-| Co-viewing and conversation | DeepSeek Flash Vision, screen/audio observation, proactive speech, opt-in image sharing (#15) |
-| Autonomous personality | Java port of v3 modules M1–M10, connecting 53 action choices, memory/reflection, emotion, opinions, and interests (#16) |
-| Predictions and shared memory | Local prediction checking linked to v3 (#17); grounded memory retrieval and suppression of unsupported claims about unresolved predictions (#19) |
-| Inference | Embedded Qwen/llama.cpp removed in favor of a lightweight local personality engine and consent-based DeepSeek API. Device-only mode has no generative LLM or offline image understanding; OCR remains |
-| UI | Five tabs: Veranda, Memories, Character, API, and Settings; API usage and estimated cost tracking (#16) |
-| Physical expression | Earlier preview uses 159 WebP assets and 53 actions. 10 clips processed, nine candidates; human review and Android integration pending (#18) |
-| Distribution | Development APKs are available through Actions artifacts. Persistent signing key registration and physical-device validation remain pending |
-
-### Measured results
-
-| Metric | Result and evaluation conditions |
-| --- | --- |
-| Personality engine parity | 1,676 ticks with matching research and Java decisions under identical inputs, responses, and configuration (JVM / Android 15, #16) |
-| Memory retrieval | 3/3 in each of device-only, cross-story reflection, and live DeepSeek conditions on the independent phase8n set (small simulated evaluation, #19) |
-| Live DeepSeek | Three runs, $0.067 estimated upper-bound total cost, 1.7–2.0 s mean response time, 55–63% cache hit rate (#19) |
-| Quiet observation and prediction resolution | Zero speech on 43 designated quiet steps, zero disagreements with prediction resolution after correction (within the test scenarios, #19) |
-| Regression testing | Zero failures across 275 JVM tests and 40 Android 15 cases (#19 report; total Android cases may include skipped tests) |
-
-Continuous real-device co-viewing, perceived naturalness, battery/thermal behavior, Turbo latency targets, and new sprite quality are not yet validated. Small evaluation sets do not establish general performance guarantees.
-
-- [Autonomous engine and API tracking PR #16](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/16) · [Prediction and memory integration PR #17](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/17) · [Memory improvements and live API evaluation PR #19](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/19)
-- [GPU research and approved direction Issue #18](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/issues/18) · [Research branch](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/research/autonomous-engine) · [Development and branch index](engawa/DEVELOPMENT_STATUS.md)
-
-## Try it or build it
-
-Android 14 and newer are targeted; Android 15 emulator is the primary test environment.
-
-- Published preview: [v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) uses the earlier character and inference architecture. Read its asset terms, signing and backup warnings. It is not a stable release.
-- Latest development build: [Phase 8 Actions](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/49783025270). Artifacts may require sign-in and access. Do not publicly distribute builds containing assets without confirming rights.
-- Persistent signing key registration is pending. APKs signed with different keys cannot be installed over each other. Back up memories/settings and do not uninstall if irreplaceable data remains. [Signing guide](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
-- The [Android README (Japanese)](engawa/README.md) describes the older main foundation; consult the [Phase 8 report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/feature/phase8-memory/engawa/PHASE8_REPORT.md) for the latest branch.
+<details>
+<summary>Architecture and developer resources</summary>
 
 ## Technical architecture
 
@@ -212,6 +182,8 @@ Most detailed technical documents are currently in Japanese.
 | [OSS dependencies](engawa/OSS_DEPENDENCIES.md) / [Research notes](engawa/OSS_RESEARCH.md) | Adopted technologies and sources |
 | [Third-party notices](engawa/THIRD_PARTY_NOTICES.md) | OSS attribution and notices |
 | [Rights and distribution](RIGHTS_AND_DISTRIBUTION.md) | Naming, assets, and pre-distribution checks |
+
+</details>
 
 ## Privacy and rights
 
