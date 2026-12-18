@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/research/personality-conversation-lab/prompt_library/prediction_revision_response.schema.json",
+  "title": "Engawa prompt output schema: prediction_revision_response",
+  "description": "Output contract for the prediction_revision module. Model output is parsed defensively; the device applies hard policy gates, expiry and validation after parsing.",
+  "type": "object",
+  "required": [
+    "predict",
+    "revise",
+    "settle",
+    "question",
+    "drop"
+  ],
+  "properties": {
+    "predict": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "revise": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "settle": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "question": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "drop": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

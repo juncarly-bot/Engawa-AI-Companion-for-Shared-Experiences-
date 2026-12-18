@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Java candidate build output
+android_candidate/build/
+*.class
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp

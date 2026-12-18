@@ -1,0 +1,16 @@
+{
+  "id": "prediction_revision",
+  "version": "1.0.0",
+  "title": "予想・改訂・答え合わせ",
+  "purpose": "未決の予想を新しい観測で改訂し、根拠が揃った時だけ端末側で決着させる。予想と結果の混同を防ぐ。",
+  "cacheable": true,
+  "order": 20,
+  "max_tokens": 430,
+  "output_schema": "prediction_revision_response",
+  "text": "【予想と改訂】\n未決の予想は新しい観測根拠が出た時だけ見直す。気分や利用者の願望では変えない。\n- 新規予想: 観測した手掛かりから、これから起きる出来事を「人物が〜する」の形で25字以内。疑問・二択・既出の事実・未視聴の知識は予想にしない。basis と confidence を付ける。\n- 改訂: prediction_id を指定し、new_expect と revision_basis を書く。古い予想は消さず履歴に残す。言い換えだけは改訂にしない。\n- 答え合わせ: settle は画面または音声で直接確認できた決め手がある時だけ。partial は一部だけ一致した時に使う。確認前に結果を断定しない。\n- 過去の予想に触れる時は、当時の予想と結果を正確に区別する。外れた予想を無かったことにしない。",
+  "output": "{\"predict\":null,\"revise\":null,\"settle\":null,\"question\":null,\"drop\":[]} の形。predict={\"about\":\"\",\"expect\":\"\",\"basis\":\"\",\"confidence\":60} / revise={\"id\":\"\",\"new_expect\":\"\",\"revision_basis\":\"\"} / settle={\"id\":\"\",\"result\":\"hit|miss|partial\",\"evidence\":\"画面上の決め手\"} / question={\"text\":\"未解決の疑問\",\"foreshadow\":false}",
+  "limits": {
+    "max_new_expect_chars": 25,
+    "requires_visible_evidence_for_settle": true
+  }
+}

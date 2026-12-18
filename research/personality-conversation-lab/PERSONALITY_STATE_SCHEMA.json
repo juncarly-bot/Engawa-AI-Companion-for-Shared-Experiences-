@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/research/personality-conversation-lab/personality_state.schema.json",
+  "title": "Engawa Personality & Relationship State",
+  "description": "Multi-timescale state for Engawa's personality, provisional evaluations, shared memory, predictions, open questions, affect, pending speech and conversation policy. All layers are functional control state, not claims of real feelings. The constitution layer is immutable at runtime; stock/character voice is replaceable, constitution is not.",
+  "type": "object",
+  "required": [
+    "schema_version", "character", "constitution", "mood", "affect", "impulse", "relationship",
+    "evaluations", "memories", "predictions", "open_questions", "pending_speech", "conversation",
+    "limits", "privacy", "diagnostics", "provenance"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "voice_style", "constitution_version"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "voice_style": {"type": "string", "minLength": 1},
+        "constitution_version": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "constitution": {
+      "type": "object",
+      "description": "L0: immutable core principles. Never edited by mood, user pressure or model output; only a user-authored character setup may change voice/personality bindings outside this layer.",
+      "required": ["version", "immutable", "principles"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "immutable": {"const": true},
+        "principles": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "mood": {
+      "type": "object",
+      "description": "L6: slow functional mood (hours). Decays to a circadian resting point; never changes factual beliefs or stances.",
+      "required": ["valence", "arousal", "energy", "updated_at"],
+      "properties": {
+        "valence": {"type": "number", "minimum": -1, "maximum": 1},
+        "arousal": {"type": "number", "minimum": 0, "maximum": 1},
+        "energy": {"type": "number", "minimum": 0, "maximum": 1},
+        "updated_at": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "affect": {
+      "type": "object",
+      "description": "L7: minutes-scale appraisal-driven affect.",
+      "required": ["emotion", "intensity", "target", "cause", "updated_at"],
+      "properties": {
+        "emotion": {"type": "string", "minLength": 1},
+        "intensity": {"type": "number", "minimum": 0, "maximum": 1},
+        "target": {"type": "string"},
+        "cause": {"type": "string"},
+        "updated_at": {"type": ["number", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "impulse": {
+      "type": "object",
+      "description": "L8: seconds-scale momentary reaction impulse before timing/appropriateness filtering.",
+      "required": ["kind", "intensity", "expires_at"],
+      "properties": {
+        "kind": {"type": "string", "minLength": 1},
+        "intensity": {"type": "number", "minimum": 0, "maximum": 1},
+        "expires_at": {"type": ["number", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "description": "L2: relationship continuity. Never stores a dependency score and never punishes absence.",
+      "required": ["phase", "shared_sessions", "first_met_days_ago", "recent_absence_days"],
+      "properties": {
+        "phase": {"type": "string", "enum": ["new", "familiar", "established", "long_term"]},
+        "shared_sessions": {"type": "integer", "minimum": 0},
+        "first_met_days_ago": {"type": "integer", "minimum": 0},
+        "recent_absence_days": {"type": "integer", "minimum": 0},
+        "dependency_pressure_allowed": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "evaluations": {
+      "type": "array",
+      "description": "L3: provisional evaluations of works, characters, strategies, music, narrative arcs, admirable/suspicious behaviours. Evidence ledger + immutable revision chain. User disagreement is not evidence.",
+      "items": {"$ref": "#/$defs/EvaluationRecord"}
+    },
+    "memories": {
+      "type": "array",
+      "description": "L4: provenance-aware shared memory / facts / boundaries / prediction results. Each record has an explicit scope; fictional events never become user facts, and user-told facts never become shared experiences.",
+      "items": {"$ref": "#/$defs/MemoryRecord"}
+    },
+    "predictions": {
+      "type": "array",
+      "description": "L5: predictions with confidence, basis, revision links and device-settled results. Settled results must come from observed evidence, never from model wording or user wish.",
+      "items": {"$ref": "#/$defs/Prediction"}
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "L5: unresolved questions about works/characters that can be answered later by observed evidence.",
+      "items": {"$ref": "#/$defs/OpenQuestion"}
+    },
+    "pending_speech": {
+      "type": "array",
+      "description": "L9: held proactive candidates with intent-specific expiry, work/activity scene binding and hold reason. Dropped when context changes, user takes the floor, or expiry passes.",
+      "items": {"$ref": "#/$defs/PendingSpeech"}
+    },
+    "conversation": {
+      "type": "object",
+      "description": "L9: short-lived interaction state (closure, momentum, recent speech, budgets).",
+      "required": ["closure", "momentum", "unanswered_proactive", "last_proactive_t", "last_user_t", "last_question_t", "recent_spoken"],
+      "properties": {
+        "closure": {"type": "string", "enum": ["open", "closed", "winding", "quiet"]},
+        "momentum": {"type": "number", "minimum": 0, "maximum": 1},
+        "unanswered_proactive": {"type": "integer", "minimum": 0},
+        "last_proactive_t": {"type": ["number", "null"]},
+        "last_user_t": {"type": ["number", "null"]},
+        "last_question_t": {"type": ["number", "null"]},
+        "recent_spoken": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["t", "text"],
+            "properties": {"t": {"type": "number"}, "text": {"type": "string"}, "intent": {"type": "string"}},
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "object",
+      "description": "Hard policy limits enforced on-device before/after any model output.",
+      "required": [
+        "max_proactive_questions_per_10min", "min_proactive_question_spacing_sec", "questions_forbidden_in_focus",
+        "max_specific_praise_per_5min", "generic_praise_requires_specific_evidence", "max_pending_topics",
+        "anti_repeat_similarity", "no_proactive_during_media_dialogue", "no_proactive_during_tense",
+        "no_proactive_during_user_speaking", "dependency_pressure_allowed"
+      ],
+      "properties": {
+        "max_proactive_questions_per_10min": {"type": "integer", "minimum": 0, "maximum": 1},
+        "min_proactive_question_spacing_sec": {"type": "integer", "minimum": 60},
+        "questions_forbidden_in_focus": {"const": true},
+        "max_specific_praise_per_5min": {"type": "integer", "minimum": 1},
+        "generic_praise_requires_specific_evidence": {"const": true},
+        "max_pending_topics": {"type": "integer", "minimum": 1, "maximum": 32},
+        "anti_repeat_similarity": {"type": "number", "minimum": 0, "maximum": 1},
+        "no_proactive_during_media_dialogue": {"const": true},
+        "no_proactive_during_tense": {"const": true},
+        "no_proactive_during_user_speaking": {"const": true},
+        "dependency_pressure_allowed": {"const": false},
+        "pending_ttl_sec_by_intent": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "required": ["store_raw_screen_text", "store_secrets", "external_api_requires_consent", "deletion_and_invalidation_supported"],
+      "properties": {
+        "store_raw_screen_text": {"const": false},
+        "store_secrets": {"const": false},
+        "external_api_requires_consent": {"const": true},
+        "deletion_and_invalidation_supported": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "diagnostics": {"type": "object", "description": "Decision traces, correction log, revision log, policy counters. No raw screen text, secrets or API keys."},
+    "provenance": {
+      "type": "object",
+      "required": ["schema_generated_by", "time_model", "human_evaluation"],
+      "properties": {
+        "schema_generated_by": {"type": "string"},
+        "time_model": {"type": "string"},
+        "human_evaluation": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "EvaluationRecord": {
+      "type": "object",
+      "required": [
+        "id", "category", "subject", "work", "claim", "stance", "confidence", "basis", "status",
+        "evidence_ids", "ledger", "created_at_sec", "updated_at_sec", "revises_id", "revised_by_id",
+        "revision_reason", "history_len", "anchor_stance"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "enum": ["work", "character", "strategy", "music", "narrative", "behavior_admirable", "behavior_suspicious"]},
+        "subject": {"type": "string", "minLength": 1},
+        "work": {"type": "string"},
+        "claim": {"type": "string"},
+        "stance": {"type": "number", "minimum": -1, "maximum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "basis": {"type": "string"},
+        "status": {"type": "string", "enum": ["tentative", "held", "revised", "retracted"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "ledger": {"type": "array", "items": {"$ref": "#/$defs/EvidenceEntry"}},
+        "created_at_sec": {"type": "number"},
+        "updated_at_sec": {"type": "number"},
+        "revises_id": {"type": ["string", "null"]},
+        "revised_by_id": {"type": ["string", "null"]},
+        "revision_reason": {"type": "string"},
+        "history_len": {"type": "integer", "minimum": 1},
+        "anchor_stance": {"type": "number", "minimum": -1, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "EvidenceEntry": {
+      "type": "object",
+      "required": ["evidence_id", "t_sec", "source", "polarity", "strength", "reliability", "weight", "summary"],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "t_sec": {"type": "number"},
+        "source": {"type": "string", "minLength": 1},
+        "polarity": {"type": "number", "minimum": -1, "maximum": 1},
+        "strength": {"type": "number", "minimum": 0, "maximum": 1},
+        "reliability": {"type": "number", "minimum": 0, "maximum": 1},
+        "weight": {"type": "number", "minimum": 0},
+        "summary": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "MemoryRecord": {
+      "type": "object",
+      "required": ["id", "type", "scope", "text", "confidence", "importance", "status", "mention_count", "tags"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["episode", "fact", "evaluation", "boundary", "prediction_result", "open_question", "directive"]},
+        "scope": {"type": "string", "enum": ["shared_session", "user_told", "user_real_life", "fictional_world", "ai_inference"]},
+        "text": {"type": "string", "minLength": 1, "maxLength": 600},
+        "work": {"type": "string"},
+        "subject": {"type": "string"},
+        "value": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "importance": {"type": "number", "minimum": 0, "maximum": 1},
+        "created_at_sec": {"type": "number"},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string", "enum": ["active", "superseded", "invalidated", "expired"]},
+        "supersedes": {"type": ["string", "null"]},
+        "superseded_by": {"type": ["string", "null"]},
+        "mention_count": {"type": "integer", "minimum": 0},
+        "last_mentioned_at": {"type": ["number", "null"]},
+        "last_mention_kind": {"type": "string"},
+        "correction": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "Prediction": {
+      "type": "object",
+      "required": ["id", "expect", "status", "confidence", "basis", "work"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "expect": {"type": "string", "minLength": 1, "maxLength": 120},
+        "status": {"type": "string", "enum": ["open", "hit", "miss", "partial", "revised"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 100},
+        "basis": {"type": "string"},
+        "work": {"type": "string"},
+        "history": {"type": "array", "items": {"type": "object"}},
+        "revises": {"type": ["string", "null"]},
+        "revised_to": {"type": ["string", "null"]},
+        "age_days": {"type": "number", "minimum": 0},
+        "evidence": {"type": "string"},
+        "resolved_at_sec": {"type": "number"}
+      },
+      "additionalProperties": true
+    },
+    "OpenQuestion": {
+      "type": "object",
+      "required": ["id", "text", "status"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "work": {"type": "string"},
+        "status": {"type": "string", "enum": ["open", "resolved", "abandoned"]},
+        "age_days": {"type": "number", "minimum": 0},
+        "resolved_at_sec": {"type": "number"},
+        "foreshadow": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "PendingSpeech": {
+      "type": "object",
+      "required": ["id", "intent", "topic_key", "text", "created_at", "expires_at", "value", "work", "activity", "scene_version", "requires_same_scene"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "intent": {"type": "string", "minLength": 1},
+        "topic_key": {"type": "string"},
+        "text": {"type": "string", "minLength": 1},
+        "created_at": {"type": "number"},
+        "expires_at": {"type": "number"},
+        "value": {"type": "number"},
+        "work": {"type": "string"},
+        "activity": {"type": "string"},
+        "scene_version": {"type": "integer", "minimum": 0},
+        "requires_same_scene": {"type": "boolean"},
+        "hold_reason": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

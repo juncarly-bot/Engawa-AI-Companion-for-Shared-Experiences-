@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "errors": [],
+  "module_count": 8,
+  "modes": [
+    "co_viewing",
+    "game",
+    "reading",
+    "study",
+    "chat",
+    "memory_update",
+    "prediction_revision"
+  ],
+  "static_tokens_est": {
+    "co_viewing": 773,
+    "game": 762,
+    "reading": 733,
+    "study": 728,
+    "chat": 685,
+    "memory_update": 832,
+    "prediction_revision": 760
+  },
+  "base_only_tokens_est": 398
+}

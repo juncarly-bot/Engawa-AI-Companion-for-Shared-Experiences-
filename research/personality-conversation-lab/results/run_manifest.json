@@ -1,0 +1,19 @@
+{
+  "scenario_file": "scenarios.jsonl",
+  "scenario_count": 425,
+  "scenario_sha256": "1f05f5670363decc50202eb772cc2f6c2b32d2222569d9de8cc8dafaae34c73f",
+  "agents": [
+    "baseline",
+    "new"
+  ],
+  "rows": 850,
+  "utterance_rows": 3400,
+  "outputs": [
+    "EVALUATION_RESULTS.csv",
+    "results/per_scenario.csv",
+    "results/utterances.csv",
+    "results/summary.json"
+  ],
+  "deterministic": true,
+  "paid_api_calls": 0
+}

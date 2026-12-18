@@ -1,0 +1,68 @@
+{
+  "name": "engawa-personality-prompt-library",
+  "version": "1.0.0",
+  "description": "DeepSeek向けに用途別分離したプロンプトライブラリ。base_persona を全モード共通の静的プレフィックスとし、モード別モジュールを連結する。",
+  "static_prefix_order": ["base_persona"],
+  "modules": [
+    {"id": "base_persona", "file": "modules/base_persona.json", "role": "static_prefix", "required": true},
+    {"id": "co_viewing", "file": "modules/co_viewing.json", "role": "mode", "activities": ["動画", "音楽", "自動", "映画"]},
+    {"id": "game", "file": "modules/game.json", "role": "mode", "activities": ["ゲーム"]},
+    {"id": "reading", "file": "modules/reading.json", "role": "mode", "activities": ["読書"]},
+    {"id": "study", "file": "modules/study.json", "role": "mode", "activities": ["勉強"]},
+    {"id": "chat", "file": "modules/chat.json", "role": "mode", "activities": ["雑談"]},
+    {"id": "memory_update", "file": "modules/memory_update.json", "role": "auxiliary", "tasks": ["memory_update", "reflect"]},
+    {"id": "prediction_revision", "file": "modules/prediction_revision.json", "role": "auxiliary", "tasks": ["prediction_revision"]}
+  ],
+  "mode_to_activity": {
+    "co_viewing": ["動画", "音楽", "自動", "映画"],
+    "game": ["ゲーム"],
+    "reading": ["読書"],
+    "study": ["勉強"],
+    "chat": ["雑談"]
+  },
+  "mode_max_output_tokens": {
+    "co_viewing": 200,
+    "game": 200,
+    "reading": 180,
+    "study": 160,
+    "chat": 360,
+    "memory_update": 380,
+    "prediction_revision": 200
+  },
+  "static_max_tokens": {
+    "base_persona": 400,
+    "co_viewing": 780,
+    "game": 770,
+    "reading": 740,
+    "study": 735,
+    "chat": 780,
+    "memory_update": 840,
+    "prediction_revision": 770
+  },
+  "context_budget": {
+    "max_input_tokens": 1100,
+    "max_string_chars": 220,
+    "max_memory_items": 3,
+    "max_opinion_items": 3,
+    "max_list_items": 6,
+    "dynamic_context": "user_message_json_compact"
+  },
+  "caching": {
+    "deepseek_prefix_cache": "system message = base_persona + single mode module, byte-identical for every call in that mode; dynamic context is in the user message only.",
+    "volatile_fields_forbidden_in_system": ["time", "observation", "user_text", "memories", "mood", "pending"]
+  },
+  "schemas": {
+    "co_viewing_response": "schemas/co_viewing_response.schema.json",
+    "game_response": "schemas/game_response.schema.json",
+    "reading_response": "schemas/reading_response.schema.json",
+    "study_response": "schemas/study_response.schema.json",
+    "chat_response": "schemas/chat_response.schema.json",
+    "memory_update_response": "schemas/memory_update_response.schema.json",
+    "prediction_revision_response": "schemas/prediction_revision_response.schema.json"
+  },
+  "assembly": {
+    "system_separator": "\n\n",
+    "output_prefix": "\nJSONのみ: ",
+    "json_compact": true
+  }
+}

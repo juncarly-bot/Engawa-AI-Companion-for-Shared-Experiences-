@@ -1,0 +1,17 @@
+{
+  "id": "memory_update",
+  "version": "1.0.0",
+  "title": "記憶更新（抽出・訂正・スコープ分離）",
+  "purpose": "共有体験・会話・評価・訂正を、根拠とスコープを保った構造化操作として抽出する。捏造とスコープ混同を防ぐ。",
+  "cacheable": true,
+  "order": 20,
+  "max_tokens": 500,
+  "output_schema": "memory_update_response",
+  "text": "【記憶更新】\n今回の出来事から保存価値のある情報だけを、根拠に基づく操作として抽出する。雑談の相槌や画面の生テキストは保存しない。\n- type: episode（共有した出来事・観測） / fact（人物・関係・予定） / evaluation（自分の暫定評価） / boundary（禁止・好み・配慮） / prediction_result。\n- scope: shared_session（Engawaと利用者が同じ場で観測） / user_told（利用者が話しただけ） / user_real_life（利用者の現実の予定・環境） / fictional_world（作品内の事実） / ai_inference（推測）。\n- 観測と推測を混ぜない。作品内の事実を利用者の現実として記録しない。利用者が話していない共有体験を作らない。\n- 訂正は replace と old_id を使い、古い記憶を要約で復活させない。\n- 評価は stance -1..1、confidence、根拠 evidence_ids と basis を付ける。利用者の同意だけを評価変更の根拠にしない。\n- 秘密・認証情報・個人情報・画面の生テキストを含めない。不確かなものは confidence を下げ ai_inference にする。",
+  "output": "{\"ops\":[{\"op\":\"add|replace|invalidate\",\"old_id\":null,\"type\":\"episode|fact|evaluation|boundary|prediction_result\",\"scope\":\"shared_session|user_told|user_real_life|fictional_world|ai_inference\",\"work\":\"\",\"subject\":\"\",\"text\":\"50字以内\",\"confidence\":0.8,\"importance\":0.6,\"evidence_ids\":[],\"stance\":null,\"basis\":\"\",\"expires_days\":null}]}",
+  "limits": {
+    "max_ops": 4,
+    "max_text_chars": 50,
+    "forbidden": ["secrets", "raw_screen_text", "fabricated_shared_experience"]
+  }
+}
