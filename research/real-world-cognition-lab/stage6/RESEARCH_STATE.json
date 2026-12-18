@@ -5,7 +5,7 @@
   "base_branch": "research/integrated-real-world-stage5",
   "base_commit": "6246f844a8d4f2cd05b63e2e687956ee94c67e3b",
   "directory": "research/real-world-cognition-lab/stage6",
-  "main_commit": "__MAIN_COMMIT__",
+  "main_commit": "13e6963939f7f547ce7ce276ebe6dbb5dc244532",
   "final_meta_commit": "see git log -1 (SHA256SUMS refresh commit)",
   "completed_at_local": "2026-12-19",
   "verification_labels": ["measured", "proxy", "estimated", "research_prototype", "unverified", "not_performed"],

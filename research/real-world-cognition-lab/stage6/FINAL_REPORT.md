@@ -163,7 +163,7 @@
 
 ## 14. 保存先とコミット
 - 保存先: `research/real-world-cognition-lab/stage6/`（ブランチ `research/perception-stage6`、ベース `6246f844a8d4f2cd05b63e2e687956ee94c67e3b`）。
-- **主要成果物コミット**: `__MAIN_COMMIT__`（本報告・全必須24成果物・コード・重み・結果・ログ・v3提出物・fixturesを格納）。
+- **主要成果物コミット**: `13e6963939f7f547ce7ce276ebe6dbb5dc244532`（`13e6963`。本報告・全必須24成果物・コード・重み・結果・ログ・v3提出物・fixturesを格納）。
 - **SHA256SUMS再生成メタコミット**: 本ファイルと `RESEARCH_STATE.json` に主要コミットを追記し `results/SHA256SUMS.txt` を再生成したコミット（`git log -1` の最終ハッシュは最終回答で報告）。
 - `results/SHA256SUMS.txt`: stage6配下のコミット対象全ファイル（`SHA256SUMS.txt` 自身を除く）のSHA-256を記載し、**全件一致を確認**（`git cat-file` によるコミット後blobとも照合）。
 - リモート: `origin research/perception-stage6` へpush。`main`・Android本体・Stage1〜5ディレクトリは未変更。生メディア（MOT17画像/GT、ESC-50/FLEURS音声、映画、ゲーム生画像）は非コミット（`DATASET_MANIFEST.json`, `LICENSE_AUDIT.md` に出典・ライセンス・商用可否を記録）。
