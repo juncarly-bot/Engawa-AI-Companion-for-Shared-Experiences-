@@ -1,0 +1,200 @@
+{
+  "note": "Self-authored Stage-6 synthetic renderer samples (same grammar as training). Sanity/parity fixtures only; not commercial game footage and not a generalization benchmark.",
+  "source": "research/real-world-cognition-lab/stage6/gpu/s6_game.py renderer grammar",
+  "image_size": [
+    128,
+    128
+  ],
+  "events": [
+    "none",
+    "damage",
+    "heal",
+    "item_get",
+    "victory",
+    "defeat",
+    "combat_start",
+    "combat_end"
+  ],
+  "samples": [
+    {
+      "file": "hud_00_rpg_none.png",
+      "style": "rpg",
+      "frame_index": 0,
+      "label": {
+        "hp": 78,
+        "mp": 64,
+        "resource": 52,
+        "score": 120,
+        "progress": 25.0,
+        "item_count": 0,
+        "danger": 0,
+        "event": "none"
+      }
+    },
+    {
+      "file": "hud_01_rpg_damage.png",
+      "style": "rpg",
+      "frame_index": 1,
+      "label": {
+        "hp": 18,
+        "mp": 41,
+        "resource": 12,
+        "score": 845,
+        "progress": 55.0,
+        "item_count": 2,
+        "danger": 1,
+        "event": "damage"
+      }
+    },
+    {
+      "file": "hud_02_strategy_combat_start.png",
+      "style": "strategy",
+      "frame_index": 2,
+      "label": {
+        "hp": 92,
+        "mp": 55,
+        "resource": 70,
+        "score": 310,
+        "progress": 10.0,
+        "item_count": 1,
+        "danger": 0,
+        "event": "combat_start"
+      }
+    },
+    {
+      "file": "hud_03_strategy_victory.png",
+      "style": "strategy",
+      "frame_index": 3,
+      "label": {
+        "hp": 26,
+        "mp": 80,
+        "resource": 22,
+        "score": 990,
+        "progress": 65.0,
+        "item_count": 3,
+        "danger": 1,
+        "event": "victory"
+      }
+    },
+    {
+      "file": "hud_04_action_combat_end.png",
+      "style": "action",
+      "frame_index": 4,
+      "label": {
+        "hp": 66,
+        "mp": 34,
+        "resource": 88,
+        "score": 455,
+        "progress": 35.0,
+        "item_count": 1,
+        "danger": 1,
+        "event": "combat_end"
+      }
+    },
+    {
+      "file": "hud_05_action_item_get.png",
+      "style": "action",
+      "frame_index": 5,
+      "label": {
+        "hp": 40,
+        "mp": 28,
+        "resource": 64,
+        "score": 1500,
+        "progress": 80.0,
+        "item_count": 4,
+        "danger": 0,
+        "event": "item_get"
+      }
+    },
+    {
+      "file": "hud_06_puzzle_none.png",
+      "style": "puzzle",
+      "frame_index": 6,
+      "label": {
+        "hp": 88,
+        "mp": 90,
+        "resource": 50,
+        "score": 60,
+        "progress": 45.0,
+        "item_count": 0,
+        "danger": 0,
+        "event": "none"
+      }
+    },
+    {
+      "file": "hud_07_puzzle_heal.png",
+      "style": "puzzle",
+      "frame_index": 7,
+      "label": {
+        "hp": 54,
+        "mp": 48,
+        "resource": 76,
+        "score": 720,
+        "progress": 90.0,
+        "item_count": 2,
+        "danger": 0,
+        "event": "heal"
+      }
+    },
+    {
+      "file": "hud_08_simulation_none.png",
+      "style": "simulation",
+      "frame_index": 8,
+      "label": {
+        "hp": 84,
+        "mp": 62,
+        "resource": 36,
+        "score": 220,
+        "progress": 20.0,
+        "item_count": 1,
+        "danger": 0,
+        "event": "none"
+      }
+    },
+    {
+      "file": "hud_09_simulation_defeat.png",
+      "style": "simulation",
+      "frame_index": 9,
+      "label": {
+        "hp": 22,
+        "mp": 74,
+        "resource": 18,
+        "score": 1240,
+        "progress": 72.0,
+        "item_count": 5,
+        "danger": 1,
+        "event": "defeat"
+      }
+    },
+    {
+      "file": "hud_10_platformer_item_get.png",
+      "style": "platformer",
+      "frame_index": 10,
+      "label": {
+        "hp": 72,
+        "mp": 58,
+        "resource": 80,
+        "score": 480,
+        "progress": 30.0,
+        "item_count": 2,
+        "danger": 0,
+        "event": "item_get"
+      }
+    },
+    {
+      "file": "hud_11_platformer_combat_start.png",
+      "style": "platformer",
+      "frame_index": 11,
+      "label": {
+        "hp": 30,
+        "mp": 44,
+        "resource": 40,
+        "score": 1680,
+        "progress": 60.0,
+        "item_count": 3,
+        "danger": 1,
+        "event": "combat_start"
+      }
+    }
+  ]
+}

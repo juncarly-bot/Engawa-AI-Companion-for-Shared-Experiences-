@@ -1,0 +1,29 @@
+{
+  "note": "Host loopback test with a synthetic 440 Hz tone played via Windows SoundPlayer. No Android device.",
+  "capture_state_audio_running": true,
+  "audio_events_generated": 4,
+  "audio_events_received": 4,
+  "audio_event_kinds": {
+    "audio_activity_started": 1,
+    "audio_activity_summary": 2,
+    "audio_activity_ended": 1
+  },
+  "schema_errors": 0,
+  "protocol_errors": 0,
+  "events_total": 14,
+  "state_dir_files": [
+    "paired_clients.json"
+  ],
+  "audio_error": null,
+  "passed": true,
+  "first_audio_event_audio_attributes": {
+    "rms_dbfs": -18.96,
+    "peak_dbfs": -10.87,
+    "threshold_db": -40,
+    "silence_threshold_db": -52,
+    "sample_rate": 48000,
+    "channels": 2,
+    "active_duration_ms": 0,
+    "note": "WASAPI loopback level only. Raw audio is never stored, saved, or transmitted; no speech recognition is performed."
+  }
+}

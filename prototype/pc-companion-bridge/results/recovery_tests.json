@@ -1,0 +1,178 @@
+{
+  "note": "Automated loopback verification against the real Windows bridge process and synthetic target game. No Android device was connected in this environment.",
+  "generated_at": "2026-12-19T04:39:36+0900",
+  "environment": {
+    "host_os": "nt",
+    "python": "3.15.2",
+    "loopback_only": true,
+    "android_device_connected": false
+  },
+  "summary": {
+    "scenarios": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "name": "pair_wrong_secret_then_correct",
+      "passed": true,
+      "seconds": 11.43,
+      "error": null,
+      "details": {
+        "wrong_secret_error": "auth_failed",
+        "invite_still_valid_after_one_failure": true,
+        "events_after_correct_pair": 2,
+        "schema_errors": 0,
+        "capture_states": [
+          "waiting_for_peer",
+          "observing"
+        ]
+      }
+    },
+    {
+      "name": "tampered_and_malformed_connections",
+      "passed": true,
+      "seconds": 16.76,
+      "error": null,
+      "details": {
+        "oversized_header_rejected": true,
+        "tampered_auth_frame_rejected": true,
+        "legit_pair_after_attacks_events": 2,
+        "schema_errors": 0,
+        "protocol_errors": 0
+      }
+    },
+    {
+      "name": "disconnect_reconnect_resume",
+      "passed": true,
+      "seconds": 16.2,
+      "error": null,
+      "details": {
+        "phase1_events": 3,
+        "wrong_token_error": "auth_failed",
+        "phase2_events": 3,
+        "phase2_capture_states": [
+          "waiting_for_peer",
+          "observing"
+        ],
+        "total_frames_captured": 8,
+        "total_observing_seconds": 3.386,
+        "bridge_outbound_bytes": 15138
+      }
+    },
+    {
+      "name": "pause_resume_from_phone",
+      "passed": true,
+      "seconds": 15.22,
+      "error": null,
+      "details": {
+        "events_before_pause": 2,
+        "events_during_pause_window": 0,
+        "events_after_resume": 1,
+        "capture_states": [
+          "waiting_for_peer",
+          "observing",
+          "paused_remote",
+          "observing"
+        ],
+        "frames_captured": 5
+      }
+    },
+    {
+      "name": "unacked_replay_and_dedup",
+      "passed": true,
+      "seconds": 15.27,
+      "error": null,
+      "details": {
+        "unacked_phase1_events": 5,
+        "events_replayed_by_server": 6,
+        "phase2_received": 9,
+        "phase2_duplicates_suppressed": 5,
+        "phase2_unique_new_events": 4,
+        "pending_events_after": 2
+      }
+    },
+    {
+      "name": "traffic_budget_limit_mode_b",
+      "passed": true,
+      "seconds": 10.32,
+      "error": null,
+      "details": {
+        "budget_capacity_bytes": 60000,
+        "budget_spent_bytes_total": 58723,
+        "budget_dropped_media": 2,
+        "budget_dropped_events": 0,
+        "events_received": 4,
+        "images_received": 2,
+        "images_saved_default": 0,
+        "pings_answered_during_budget_pressure": 7,
+        "rtt_avg_ms": 0.857
+      }
+    },
+    {
+      "name": "no_consent_no_capture",
+      "passed": true,
+      "seconds": 6.29,
+      "error": null,
+      "details": {
+        "events_received": 0,
+        "frames_attempted": 0,
+        "frames_captured": 0,
+        "capture_states": [
+          "awaiting_consent"
+        ]
+      }
+    },
+    {
+      "name": "sensitive_window_blocked",
+      "passed": true,
+      "seconds": 6.63,
+      "error": null,
+      "details": {
+        "window_title": "1Password - Vault",
+        "capture_states": [
+          "waiting_for_peer",
+          "blocked"
+        ],
+        "events_received": 0,
+        "frames_attempted": 0
+      }
+    },
+    {
+      "name": "target_window_restart_recovery",
+      "passed": true,
+      "seconds": 19.75,
+      "error": null,
+      "details": {
+        "events_before_close": 1,
+        "events_while_target_gone": 0,
+        "events_after_relaunch": 3,
+        "capture_states": [
+          "waiting_for_peer",
+          "observing",
+          "waiting_for_target",
+          "observing"
+        ],
+        "frames_captured_total": 6
+      }
+    },
+    {
+      "name": "bind_policy_rejects_wildcard_and_public",
+      "passed": true,
+      "seconds": 1.87,
+      "error": null,
+      "details": {
+        "0.0.0.0": {
+          "exit_code": 1,
+          "rejected": true,
+          "log_excerpt": "4:39:35.205] state: waiting_for_peer (authenticated peer required)\n[04:39:35.200] consent granted: screen=yes audio=no\nheadless fatal: ArgumentException: Wildcard bind addresses (0.0.0.0 / ::) are forbidden. Select one loopback or private LAN address. (Parameter 'ip')\nexit reason=fatal_error code=1\n"
+        },
+        "8.8.8.8": {
+          "exit_code": 1,
+          "rejected": true,
+          "log_excerpt": "545] state: waiting_for_peer (authenticated peer required)\n[04:39:36.540] consent granted: screen=yes audio=no\nheadless fatal: ArgumentException: Refusing to bind 8.8.8.8: only loopback, RFC1918 private, link-local or IPv6 ULA addresses are permitted. (Parameter 'ip')\nexit reason=fatal_error code=1\n"
+        }
+      }
+    }
+  ]
+}

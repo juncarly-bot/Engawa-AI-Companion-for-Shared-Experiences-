@@ -1,0 +1,500 @@
+{
+  "note": "Host ONNX Runtime probe of existing Stage-6 research artifacts. HUD accuracy uses 12 self-authored synthetic fixtures from the SAME renderer grammar as training: sanity/parity check only, NOT real-game accuracy or generalization. Audio/ReID entries are zero-tensor latency measurements, not accuracy evaluations.",
+  "generated_at": "2026-12-18T19:39:53.1545146+00:00",
+  "host": {
+    "os": "Microsoft Windows 10.0.26300",
+    "architecture": "X64",
+    "logical_processors": 12,
+    "dotnet": ".NET 10.0.11",
+    "onnxruntime_assembly": "1.23.2.0",
+    "process_architecture": "X64"
+  },
+  "hud_fixtures": {
+    "directory": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-pc-companion-bridge\\prototype\\pc-companion-bridge\\tests\\fixtures\\stage6_synthetic",
+    "count": 12,
+    "provenance": "Self-authored Stage-6 synthetic renderer samples (same grammar as training). Sanity/parity fixtures only; not commercial game footage and not a generalization benchmark.",
+    "warning": "Fixtures use the Stage-6 training renderer grammar; metrics below are not an independent test set."
+  },
+  "models": [
+    {
+      "role": "game_hud_cnn_fp32",
+      "file": "s6_game_hud_cnn.onnx",
+      "exists": true,
+      "file_bytes": 325873,
+      "file_sha256": "9764790d62448417f64f8257a9748a2762b69f493a4642d23790dc4035c37a2d",
+      "load_ms": 130.414,
+      "input_name": "image",
+      "input_shape": [
+        1,
+        3,
+        96,
+        96
+      ],
+      "outputs": [
+        {
+          "name": "reg",
+          "shape": [
+            1,
+            6
+          ]
+        },
+        {
+          "name": "danger",
+          "shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "event",
+          "shape": [
+            1,
+            8
+          ]
+        }
+      ],
+      "latency_ms": {
+        "runs": 100,
+        "avg": 1.09,
+        "p50": 1.038,
+        "p95": 1.315,
+        "min": 0.97,
+        "max": 2.116
+      },
+      "hud_fixture_metrics": {
+        "fixture_count": 12,
+        "mae_hp": 23.768,
+        "mae_mp": 18.32,
+        "mae_resource": 40.963,
+        "mae_score": 3332.95,
+        "mae_progress": 18.58,
+        "mae_item_count": 1.361,
+        "danger_accuracy": 1,
+        "event_top1_accuracy": 0.6667,
+        "note": "Same synthetic renderer grammar as training (sanity check, not generalization).",
+        "predictions": [
+          {
+            "file": "hud_00_rpg_none.png",
+            "style": "rpg",
+            "gt": {
+              "hp": 78,
+              "mp": 64,
+              "resource": 52,
+              "score": 120,
+              "progress": 25,
+              "item_count": 0,
+              "danger": 0,
+              "event": "none"
+            },
+            "pred": {
+              "hp": 44.3,
+              "mp": 67.8,
+              "resource": 84.8,
+              "score": 3374,
+              "progress": 58,
+              "item_count": 2.59,
+              "danger_prob": 0.006,
+              "event": "none",
+              "event_prob": 0.9551
+            }
+          },
+          {
+            "file": "hud_01_rpg_damage.png",
+            "style": "rpg",
+            "gt": {
+              "hp": 18,
+              "mp": 41,
+              "resource": 12,
+              "score": 845,
+              "progress": 55,
+              "item_count": 2,
+              "danger": 1,
+              "event": "damage"
+            },
+            "pred": {
+              "hp": 19.7,
+              "mp": 65.1,
+              "resource": 90.9,
+              "score": 3644,
+              "progress": 68.2,
+              "item_count": 3.2,
+              "danger_prob": 0.9144,
+              "event": "defeat",
+              "event_prob": 0.3163
+            }
+          },
+          {
+            "file": "hud_02_strategy_combat_start.png",
+            "style": "strategy",
+            "gt": {
+              "hp": 92,
+              "mp": 55,
+              "resource": 70,
+              "score": 310,
+              "progress": 10,
+              "item_count": 1,
+              "danger": 0,
+              "event": "combat_start"
+            },
+            "pred": {
+              "hp": 35.6,
+              "mp": 73.4,
+              "resource": 94.1,
+              "score": 3691,
+              "progress": 53.3,
+              "item_count": 2.63,
+              "danger_prob": 0.0672,
+              "event": "combat_start",
+              "event_prob": 0.6128
+            }
+          },
+          {
+            "file": "hud_03_strategy_victory.png",
+            "style": "strategy",
+            "gt": {
+              "hp": 26,
+              "mp": 80,
+              "resource": 22,
+              "score": 990,
+              "progress": 65,
+              "item_count": 3,
+              "danger": 1,
+              "event": "victory"
+            },
+            "pred": {
+              "hp": 20.5,
+              "mp": 71.4,
+              "resource": 96.4,
+              "score": 3956,
+              "progress": 85,
+              "item_count": 3.94,
+              "danger_prob": 0.804,
+              "event": "none",
+              "event_prob": 0.3809
+            }
+          },
+          {
+            "file": "hud_04_action_combat_end.png",
+            "style": "action",
+            "gt": {
+              "hp": 66,
+              "mp": 34,
+              "resource": 88,
+              "score": 455,
+              "progress": 35,
+              "item_count": 1,
+              "danger": 1,
+              "event": "combat_end"
+            },
+            "pred": {
+              "hp": 26.6,
+              "mp": 68.6,
+              "resource": 94.5,
+              "score": 3920,
+              "progress": 76.5,
+              "item_count": 3.01,
+              "danger_prob": 0.6388,
+              "event": "none",
+              "event_prob": 0.6906
+            }
+          },
+          {
+            "file": "hud_05_action_item_get.png",
+            "style": "action",
+            "gt": {
+              "hp": 40,
+              "mp": 28,
+              "resource": 64,
+              "score": 1500,
+              "progress": 80,
+              "item_count": 4,
+              "danger": 0,
+              "event": "item_get"
+            },
+            "pred": {
+              "hp": 34.2,
+              "mp": 60.6,
+              "resource": 94.1,
+              "score": 4981,
+              "progress": 82.3,
+              "item_count": 3.23,
+              "danger_prob": 0.0782,
+              "event": "item_get",
+              "event_prob": 0.3903
+            }
+          },
+          {
+            "file": "hud_06_puzzle_none.png",
+            "style": "puzzle",
+            "gt": {
+              "hp": 88,
+              "mp": 90,
+              "resource": 50,
+              "score": 60,
+              "progress": 45,
+              "item_count": 0,
+              "danger": 0,
+              "event": "none"
+            },
+            "pred": {
+              "hp": 49.7,
+              "mp": 69.1,
+              "resource": 83.3,
+              "score": 3863,
+              "progress": 52.3,
+              "item_count": 2.27,
+              "danger_prob": 0.0083,
+              "event": "none",
+              "event_prob": 0.8933
+            }
+          },
+          {
+            "file": "hud_07_puzzle_heal.png",
+            "style": "puzzle",
+            "gt": {
+              "hp": 54,
+              "mp": 48,
+              "resource": 76,
+              "score": 720,
+              "progress": 90,
+              "item_count": 2,
+              "danger": 0,
+              "event": "heal"
+            },
+            "pred": {
+              "hp": 43,
+              "mp": 65.2,
+              "resource": 90.5,
+              "score": 5040,
+              "progress": 74.3,
+              "item_count": 3.32,
+              "danger_prob": 0.0136,
+              "event": "none",
+              "event_prob": 0.5842
+            }
+          },
+          {
+            "file": "hud_08_simulation_none.png",
+            "style": "simulation",
+            "gt": {
+              "hp": 84,
+              "mp": 62,
+              "resource": 36,
+              "score": 220,
+              "progress": 20,
+              "item_count": 1,
+              "danger": 0,
+              "event": "none"
+            },
+            "pred": {
+              "hp": 45.7,
+              "mp": 65.4,
+              "resource": 83.7,
+              "score": 3558,
+              "progress": 44.5,
+              "item_count": 2.28,
+              "danger_prob": 0.0146,
+              "event": "none",
+              "event_prob": 0.8411
+            }
+          },
+          {
+            "file": "hud_09_simulation_defeat.png",
+            "style": "simulation",
+            "gt": {
+              "hp": 22,
+              "mp": 74,
+              "resource": 18,
+              "score": 1240,
+              "progress": 72,
+              "item_count": 5,
+              "danger": 1,
+              "event": "defeat"
+            },
+            "pred": {
+              "hp": 15.7,
+              "mp": 67.5,
+              "resource": 95.4,
+              "score": 4295,
+              "progress": 73,
+              "item_count": 3.36,
+              "danger_prob": 0.9526,
+              "event": "defeat",
+              "event_prob": 0.9206
+            }
+          },
+          {
+            "file": "hud_10_platformer_item_get.png",
+            "style": "platformer",
+            "gt": {
+              "hp": 72,
+              "mp": 58,
+              "resource": 80,
+              "score": 480,
+              "progress": 30,
+              "item_count": 2,
+              "danger": 0,
+              "event": "item_get"
+            },
+            "pred": {
+              "hp": 32.8,
+              "mp": 75.2,
+              "resource": 94.6,
+              "score": 4194,
+              "progress": 50.3,
+              "item_count": 2.64,
+              "danger_prob": 0.1954,
+              "event": "item_get",
+              "event_prob": 0.3494
+            }
+          },
+          {
+            "file": "hud_11_platformer_combat_start.png",
+            "style": "platformer",
+            "gt": {
+              "hp": 30,
+              "mp": 44,
+              "resource": 40,
+              "score": 1680,
+              "progress": 60,
+              "item_count": 3,
+              "danger": 1,
+              "event": "combat_start"
+            },
+            "pred": {
+              "hp": 20.3,
+              "mp": 76.3,
+              "resource": 97.2,
+              "score": 4100,
+              "progress": 59,
+              "item_count": 2.95,
+              "danger_prob": 0.9707,
+              "event": "combat_start",
+              "event_prob": 0.5995
+            }
+          }
+        ]
+      }
+    },
+    {
+      "role": "game_hud_cnn_int8_dynamic",
+      "file": "s6_game_hud_cnn_int8.onnx",
+      "exists": true,
+      "file_bytes": 96068,
+      "file_sha256": "14466a7e9cadc360183c6394a8635d0cafcef9da7ab6da48358397381b9f0592",
+      "error": "OnnxRuntimeException: [ErrorCode:NotImplemented] Could not find an implementation for ConvInteger(10) node with name '/m/features/features.0/features.0.0/Conv_quant'"
+    },
+    {
+      "role": "audio_crnn_v2_fp32",
+      "file": "s6_audio_crnn_v2.onnx",
+      "exists": true,
+      "file_bytes": 1216332,
+      "file_sha256": "7d2420464d78ff66a0b12f5806ea35293c9d9a62b0da693c1359bbf6d508e2bb",
+      "load_ms": 17.514,
+      "input_name": "mel",
+      "input_shape": [
+        1,
+        1,
+        64,
+        501
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            -1,
+            -1,
+            -1
+          ]
+        }
+      ],
+      "latency_ms": {
+        "runs": 30,
+        "avg": 11.195,
+        "p50": 11.233,
+        "p95": 12.118,
+        "min": 9.994,
+        "max": 12.864
+      },
+      "evaluation": "zero-tensor latency only; accuracy not evaluated"
+    },
+    {
+      "role": "audio_crnn_v2_int8_dynamic",
+      "file": "s6_audio_crnn_v2_int8.onnx",
+      "exists": true,
+      "file_bytes": 706928,
+      "file_sha256": "461592c75357e36e3d312e3a33575247e90067c025ab932c56e8aeba3bf48358",
+      "error": "OnnxRuntimeException: [ErrorCode:NotImplemented] Could not find an implementation for ConvInteger(10) node with name '/m/c1/c1.0/Conv_quant'"
+    },
+    {
+      "role": "audio_student_distilled_fp32",
+      "file": "s6_audio_student_distilled.onnx",
+      "exists": true,
+      "file_bytes": 43364,
+      "file_sha256": "0654f48b8dcb1087cacc2364f5fdcce865d0d2418af3d52f35f1258806161500",
+      "error": "OnnxRuntimeException: [ErrorCode:RuntimeException] Exception during initialization: file_size: �w�肳�ꂽ�t�@�C�������\u0082���܂���B: \"C:\\Users\\junca\\OneDrive\\����\\Default Project\\Engawa-research-stage6\\research\\real-world-cognition-lab\\stage6\\weights\\audio_student_distilled.onnx.data\""
+    },
+    {
+      "role": "audio_student_distilled_int8_dynamic",
+      "file": "s6_audio_student_distilled_int8.onnx",
+      "exists": true,
+      "file_bytes": 237222,
+      "file_sha256": "b59634f0a42b51c5805b80c374e46b2ea29223ac5ff855c45cf62f95efd0210a",
+      "error": "OnnxRuntimeException: [ErrorCode:NotImplemented] Could not find an implementation for ConvInteger(10) node with name 'node_Conv_128_quant'"
+    },
+    {
+      "role": "reid_mobilenetv3_ce_fp32",
+      "file": "s6_reid_mobilenetv3_ce.onnx",
+      "exists": true,
+      "file_bytes": 4449060,
+      "file_sha256": "adc89eaa791d0d3aaeafb170470ac9f077db7494db87610a2dbf0f57e6a4c892",
+      "load_ms": 47.301,
+      "input_name": "image",
+      "input_shape": [
+        1,
+        3,
+        128,
+        64
+      ],
+      "outputs": [
+        {
+          "name": "embedding",
+          "shape": [
+            1,
+            128
+          ]
+        }
+      ],
+      "latency_ms": {
+        "runs": 15,
+        "avg": 1.197,
+        "p50": 1.06,
+        "p95": 1.702,
+        "min": 0.996,
+        "max": 1.702
+      },
+      "evaluation": "zero-tensor latency only; accuracy not evaluated"
+    },
+    {
+      "role": "reid_mobilenetv3_ce_int8_dynamic",
+      "file": "s6_reid_mobilenetv3_ce_int8.onnx",
+      "exists": true,
+      "file_bytes": 1298946,
+      "file_sha256": "0b30651f899733a703c53158299cbd93d86443ff003641ca0a296f8c4e33020c",
+      "error": "OnnxRuntimeException: [ErrorCode:NotImplemented] Could not find an implementation for ConvInteger(10) node with name '/backbone/features/features.0/features.0.0/Conv_quant'"
+    }
+  ],
+  "observed_limitations": [
+    "All dynamic-INT8 ONNX exports available in Stage-6 weights use ConvInteger, which ONNX Runtime 1.23.2 CPU EP on this Windows host does not implement. Only the fp32 exports executed here.",
+    "s6_audio_student_distilled.onnx references external tensor data (s6_audio_student_distilled.onnx.data) that is absent from the Stage-6 weights folder, so it cannot be loaded as-is.",
+    "Audio CRNN and ReID entries were timed on zero tensors only; no audio log-mel front end or accuracy evaluation was performed.",
+    "HUD metrics use 12 fixtures generated from the same synthetic renderer grammar as training and processed with GDI+ resampling; they are a sanity check, not a generalization result."
+  ],
+  "mobile_suitability_notes": {
+    "s6_game_hud_cnn": "Used by Mode C (PC-side structured events, state=uncertain). 0.33 MB fp32 / 0.096 MB int8.",
+    "s6_audio_crnn_v2": "Not integrated: needs 16 kHz log-mel front end; Stage-6 reports low precision (.186) and non-commercial ESC-50 license. Zero-tensor latency measured only.",
+    "s6_audio_student_distilled": "Not integrated: research audio event model, ESC-50 non-commercial license; zero-tensor latency measured only.",
+    "s6_reid_mobilenetv3": "Not integrated: bridge performs no person detection/tracking; MOT17 non-commercial license. Zero-tensor latency measured only.",
+    "clap_heads_and_speech_unet": "No standalone ONNX exported for the bridge; excluded (see docs/MODEL_COMPARISON.md)."
+  }
+}

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Engawa.GpuSampler/Engawa.GpuSampler.csproj" />
+    <Project Path="src/Engawa.PcBridge/Engawa.PcBridge.csproj" />
+    <Project Path="src/Engawa.Stage6Probe/Engawa.Stage6Probe.csproj" />
+    <Project Path="src/Engawa.TargetGame/Engawa.TargetGame.csproj" />
+  </Folder>
+</Solution>

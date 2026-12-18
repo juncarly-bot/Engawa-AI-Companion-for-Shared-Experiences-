@@ -1,0 +1,37 @@
+# Build output
+bin/
+obj/
+dist/
+*.user
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime state: pairing tokens, captured events, opt-in media must never be committed
+runtime/
+*.token
+paired_clients.json
+client_state*.json
+invite*.json
+received*.jsonl
+*.jpg
+*.jpeg
+*.png
+*.wav
+*.bmp
+
+# Keep intentionally committed documentation images / fixtures / results
+!docs/images/*.png
+!tests/fixtures/**/*.png
+!tests/fixtures/**/*.json
+!results/**/*.json
+!results/**/*.csv
+!results/**/*.md
+
+# Per-run scratch directories under benchmark raw (logs, per-run state, event streams)
+results/benchmark/raw/*/
+results/benchmark_smoke/
+

@@ -1,0 +1,15 @@
+{
+  "note": "Frozen synthetic target (--static), Mode A adaptive, ~9.2 s observation. Host loopback measurement.",
+  "target": "Engawa.TargetGame --static",
+  "fps_mode": "adaptive",
+  "observing_seconds": 9.503,
+  "frames_captured": 5,
+  "capture_fps_actual": 0.526,
+  "ocr_runs": 1,
+  "change_score_avg": 0,
+  "change_score_max": 0,
+  "adaptive_burst_entries": 0,
+  "events_unique": 1,
+  "schema_errors": 0,
+  "passed": true
+}

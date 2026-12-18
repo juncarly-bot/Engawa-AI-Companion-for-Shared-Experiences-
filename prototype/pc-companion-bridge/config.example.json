@@ -1,0 +1,36 @@
+{
+  "listen_address": "127.0.0.1",
+  "port": 47653,
+  "server_name": "Engawa PC",
+
+  "mode": "A",
+  "fps_mode": "adaptive",
+  "max_capture_width": 1280,
+  "enable_ocr": true,
+  "preferred_ocr_language": "ja",
+  "onnx_model_directory": "",
+  "onnx_model_file": "s6_game_hud_cnn.onnx",
+
+  "max_bytes_per_minute": 1000000,
+  "max_media_frame_bytes": 220000,
+  "media_min_interval_ms": 1500,
+  "ocr_min_interval_ms": 450,
+  "send_window_title": false,
+
+  "pixel_event_score": 0.04,
+  "significant_score": 0.10,
+  "high_score": 0.14,
+  "adaptive_burst_ms": 1200,
+  "adaptive_active_ms": 4000,
+  "max_events_per_second": 8,
+
+  "audio_activity_threshold_db": -40.0,
+  "audio_silence_threshold_db": -52.0,
+
+  "server_ping_interval_ms": 3000,
+  "pending_event_capacity": 64,
+  "pending_event_ttl_ms": 60000,
+
+  "extra_blocked_processes": [],
+  "extra_blocked_title_keywords": []
+}
