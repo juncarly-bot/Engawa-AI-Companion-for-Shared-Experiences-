@@ -148,6 +148,14 @@ device=Android SDK built for x86_64 sdk=35 minutes=61 realVad=true elapsedMs=366
 soak run conclusion: completed success
 ```
 
+- **監査結果（61 分 soak、Phase 7 最終検証）**:
+  - 実行時間 3,660,003 ms（61 分）・tick 14,641・エンジン実行 1,221 回。YAMNet チャネルは 14,641 件すべてドレイン、ASR は 508 件 offer / 508 件 drain、両チャネルともドロップ 0（キュー深さ最大 1）。
+  - Silero VAD 平均 1.019 ms・最大 7.635 ms、エンジン 1 ステップ平均 0.810 ms・最大 7.302 ms。
+  - PSS はウォームアップ 2 分時点 62,014 KB → 最終 62,867 KB（+853 KB、+1.4%）。推移は 60,217〜64,240 KB の鋸歯状（約 12 分ごとに ART/GC で 60 MB 台へ戻る）で単調増加なし。Java ヒープ 4,828 → 4,328 KB（-500 KB）、Native ヒープ 17,032 → 16,798 KB（-234 KB）。
+  - エンジン保存状態は 129,458 bytes（`Retention(screenText=true, chat=false)`、上限 2,000,000 bytes の試験を通過）。M10 記憶は `maxNodes=1200` で evict、思考は `MAX_PRIVATE=300`・`MAX_INCUBATION=16`、話題バッファは `max_staged_topics=12`、会話は 64 utterances / 32 spoken、反復抑止は 80 件で有界。1 時間で 129 KB は上記上限内の成長であり、PSS の増加は認められない。ただし意見台帳（`AutonomyOpinion.records` / `ledger`）と関心・目標の一部は研究版由来で明示的な件数上限がないため、日単位の長時間運用では継続監視が必要（未検証事項に記載）。
+  - 回帰・不具合: 61 分 soak 中に例外・クラッシュ・チャネル欠落なし。Phase 7 の回帰（Android 15 44 passed / 0 failed / 2 skipped、JVM 344 passed）と一致。レポート上の不具合は finalize の一括置換による説明文の重複のみで、コードへの影響はなく本修正で解消した。
+  - ブランチと APK の整合: リモート `feature/perception-integration` の HEAD は `3887832`（soak 結果自動転記、`[skip ci]`）。`3887832` の変更は `engawa/PHASE7_VERIFICATION_REPORT.md` のみ、その親 `12519f3`/`8224689` も workflow とドキュメントのみで、コードは `bea2a69` から変わっていない。検証済み APK `Engawa-0.6.0-dev-bea2a69-debug`（SHA-256 `441491cd…`）はコード commit `bea2a69` と一致し、最終 HEAD のコードとも同一。
+
 ## 6. Adaptive Turbo の実測観察間隔
 
 - テスト `AdaptiveTurboDeviceTest`（Android 15、`rebindFixtureService=true`、CI フィクスチャ `dev.muse.fixture/.Reader` を使用）: `MuseOverlay` を実起動し、`observe` / `sampleViewing` / `adaptiveTurbo=true` / `sharedMode=動画` で静止画面を 45 秒観察。`MuseOverlay.observationStamps()`（`rememberFrame` で記録した実観察時刻）と `adaptiveCounts()`（通常/重要場面/静止/減速の選択回数）を読み出す。その後、YAMNet の顕著音ヒット経路 `overlay.acoustic("歓声", 1500 ms, 0.9)` を 6 秒窓内に 2 回注入し（`Cognition.request` 発火条件）、音声トリガ後の観察間隔を 9 秒間測定した。
@@ -225,65 +233,4 @@ Phase 2〜6 の `PerceptionRules.audioConflict` は「勝利表示＋泣き声�
   - この run の結果: `debug-apk`（344 JVM tests + `lintDebug` + `assembleDebug`）success、`android-tests` 44 passed / 0 failed / 2 skipped、`upgrade-from-051` success（0.5.1-preview → 0.6 の上書き拒否を確認）。
   - レポート更新コミット（本節・soak 結果の追記）はドキュメントのみの変更であり、検証済み APK のコードは `bea2a69` と同一。
   - 関連 run: Soak run [50241406802](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50241406802)（`engawa-perception-soak.yml`、61 分）、失敗→修正の初回 dispatch run [50241282574](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50241282574)。
-  - soak 完了後にレポートへ数値を転記する finalize workflow（`.github/workflows/engawa-perception-finalize.yml`）は、soak artifact の取得後に `minute=1 realVad=true vadMeanMs=1.075 pssKb=61627 javaKb=4688 nativeKb=16951 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=21
-minute=2 realVad=true vadMeanMs=1.064 pssKb=62014 javaKb=4828 nativeKb=17032 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=41
-minute=3 realVad=true vadMeanMs=1.065 pssKb=62401 javaKb=5200 nativeKb=17098 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=61
-minute=4 realVad=true vadMeanMs=1.061 pssKb=60385 javaKb=3072 nativeKb=16603 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=81
-minute=5 realVad=true vadMeanMs=1.057 pssKb=60217 javaKb=2824 nativeKb=16538 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=101
-minute=6 realVad=true vadMeanMs=1.053 pssKb=60609 javaKb=3220 nativeKb=16603 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=121
-minute=7 realVad=true vadMeanMs=1.053 pssKb=60689 javaKb=3280 nativeKb=16662 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=141
-minute=8 realVad=true vadMeanMs=1.053 pssKb=60829 javaKb=3420 nativeKb=16663 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=161
-minute=9 realVad=true vadMeanMs=1.055 pssKb=60789 javaKb=3396 nativeKb=16663 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=181
-minute=10 realVad=true vadMeanMs=1.055 pssKb=60866 javaKb=3436 nativeKb=16664 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=201
-minute=11 realVad=true vadMeanMs=1.055 pssKb=61054 javaKb=3584 nativeKb=16723 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=221
-minute=12 realVad=true vadMeanMs=1.053 pssKb=61458 javaKb=4004 nativeKb=16789 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=241
-minute=13 realVad=true vadMeanMs=1.051 pssKb=61602 javaKb=4148 nativeKb=16854 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=261
-minute=14 realVad=true vadMeanMs=1.049 pssKb=61810 javaKb=4376 nativeKb=16912 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=281
-minute=15 realVad=true vadMeanMs=1.047 pssKb=62018 javaKb=4568 nativeKb=16913 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=301
-minute=16 realVad=true vadMeanMs=1.046 pssKb=62266 javaKb=4808 nativeKb=16972 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=321
-minute=17 realVad=true vadMeanMs=1.046 pssKb=62426 javaKb=4984 nativeKb=17038 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=341
-minute=18 realVad=true vadMeanMs=1.047 pssKb=62865 javaKb=5392 nativeKb=17103 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=361
-minute=19 realVad=true vadMeanMs=1.047 pssKb=60417 javaKb=2868 nativeKb=16543 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=381
-minute=20 realVad=true vadMeanMs=1.047 pssKb=60585 javaKb=3068 nativeKb=16608 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=401
-minute=21 realVad=true vadMeanMs=1.045 pssKb=60961 javaKb=3432 nativeKb=16666 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=421
-minute=22 realVad=true vadMeanMs=1.043 pssKb=61005 javaKb=3492 nativeKb=16667 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=441
-minute=23 realVad=true vadMeanMs=1.041 pssKb=61189 javaKb=3684 nativeKb=16725 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=461
-minute=24 realVad=true vadMeanMs=1.040 pssKb=61616 javaKb=4108 nativeKb=16791 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=481
-minute=25 realVad=true vadMeanMs=1.039 pssKb=61771 javaKb=4256 nativeKb=16856 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=501
-minute=26 realVad=true vadMeanMs=1.037 pssKb=61995 javaKb=4468 nativeKb=16916 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=521
-minute=27 realVad=true vadMeanMs=1.036 pssKb=62235 javaKb=4704 nativeKb=16916 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=541
-minute=28 realVad=true vadMeanMs=1.035 pssKb=62427 javaKb=4928 nativeKb=16974 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=561
-minute=29 realVad=true vadMeanMs=1.034 pssKb=62611 javaKb=5108 nativeKb=17040 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=581
-minute=30 realVad=true vadMeanMs=1.034 pssKb=62923 javaKb=5440 nativeKb=17104 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=601
-minute=31 realVad=true vadMeanMs=1.033 pssKb=60483 javaKb=2928 nativeKb=16544 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=621
-minute=32 realVad=true vadMeanMs=1.033 pssKb=60703 javaKb=3088 nativeKb=16611 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=641
-minute=33 realVad=true vadMeanMs=1.032 pssKb=61055 javaKb=3440 nativeKb=16670 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=661
-minute=34 realVad=true vadMeanMs=1.032 pssKb=61195 javaKb=3592 nativeKb=16670 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=681
-minute=35 realVad=true vadMeanMs=1.033 pssKb=62229 javaKb=3780 nativeKb=16731 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=701
-minute=36 realVad=true vadMeanMs=1.032 pssKb=62673 javaKb=4200 nativeKb=16795 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=721
-minute=37 realVad=true vadMeanMs=1.031 pssKb=62789 javaKb=4352 nativeKb=16860 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=741
-minute=38 realVad=true vadMeanMs=1.029 pssKb=63197 javaKb=4760 nativeKb=16919 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=761
-minute=39 realVad=true vadMeanMs=1.029 pssKb=63228 javaKb=4800 nativeKb=16921 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=781
-minute=40 realVad=true vadMeanMs=1.028 pssKb=63468 javaKb=5036 nativeKb=16977 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=801
-minute=41 realVad=true vadMeanMs=1.027 pssKb=63868 javaKb=5456 nativeKb=17043 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=821
-minute=42 realVad=true vadMeanMs=1.026 pssKb=64016 javaKb=5584 nativeKb=17108 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=841
-minute=43 realVad=true vadMeanMs=1.025 pssKb=61544 javaKb=3040 nativeKb=16548 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=861
-minute=44 realVad=true vadMeanMs=1.024 pssKb=61868 javaKb=3364 nativeKb=16613 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=881
-minute=45 realVad=true vadMeanMs=1.024 pssKb=62024 javaKb=3512 nativeKb=16672 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=901
-minute=46 realVad=true vadMeanMs=1.023 pssKb=62168 javaKb=3664 nativeKb=16672 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=921
-minute=47 realVad=true vadMeanMs=1.023 pssKb=62508 javaKb=4020 nativeKb=16731 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=941
-minute=48 realVad=true vadMeanMs=1.023 pssKb=62768 javaKb=4268 nativeKb=16796 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=961
-minute=49 realVad=true vadMeanMs=1.022 pssKb=62796 javaKb=4308 nativeKb=16861 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=981
-minute=50 realVad=true vadMeanMs=1.022 pssKb=63272 javaKb=4784 nativeKb=16920 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=1001
-minute=51 realVad=true vadMeanMs=1.021 pssKb=63332 javaKb=4860 nativeKb=16922 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1021
-minute=52 realVad=true vadMeanMs=1.021 pssKb=63600 javaKb=5132 nativeKb=16981 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1041
-minute=53 realVad=true vadMeanMs=1.021 pssKb=64240 javaKb=5764 nativeKb=17109 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=1061
-minute=54 realVad=true vadMeanMs=1.020 pssKb=64096 javaKb=5640 nativeKb=17109 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1081
-minute=55 realVad=true vadMeanMs=1.020 pssKb=61856 javaKb=3316 nativeKb=16614 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1101
-minute=56 realVad=true vadMeanMs=1.020 pssKb=61936 javaKb=3424 nativeKb=16614 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=1121
-minute=57 realVad=true vadMeanMs=1.020 pssKb=62136 javaKb=3632 nativeKb=16673 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1141
-minute=58 realVad=true vadMeanMs=1.019 pssKb=62224 javaKb=3696 nativeKb=16673 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1161
-minute=59 realVad=true vadMeanMs=1.019 pssKb=62608 javaKb=4076 nativeKb=16734 yamDrops=0 asrDrops=0 asrDepth=1 engineSteps=1181
-minute=60 realVad=true vadMeanMs=1.019 pssKb=62867 javaKb=4328 nativeKb=16798 yamDrops=0 asrDrops=0 asrDepth=0 engineSteps=1201
-device=Android SDK built for x86_64 sdk=35 minutes=61 realVad=true elapsedMs=3660003 ticks=14641 engineSteps=1221 vadMeanMs=1.019 vadMaxMs=7.635 engineMeanMs=0.8104 engineMaxMs=7.302 yamDrained=14641 yamDrops=0 asrOffered=508 asrDrained=508 asrDrops=0 engineBytes=129458 warmPssKb=62014 finalPssKb=62867 warmJavaKb=4828 finalJavaKb=4328 warmNativeKb=17032 finalNativeKb=16798
-soak run conclusion: completed success` を実測値へ置換する。
+  - soak 完了後にレポートへ数値を転記する finalize workflow（`.github/workflows/engawa-perception-finalize.yml`）は、soak artifact の取得後に 61 分 soak の計測値を本節へ転記した（上記 61 分ブロックは同 workflow が run 50244008147 で自動転記したもの。プレースホルダ文字列を節本文でも一括置換したため、この説明文の重複を Phase 7 監査で修正した）。
