@@ -33,10 +33,15 @@ jobs:
           from pathlib import Path
           status = sys.argv[1]
           root = Path('soak_out')
+          found = list(root.rglob('soak_progress-*.txt')) + list(root.rglob('soak_final-*.txt'))
+          def order(p):
+              try:
+                  return (0 if p.name.startswith('soak_progress') else 1, int(p.stem.rsplit('-', 1)[1]))
+              except (IndexError, ValueError):
+                  return (2, 0)
           lines = []
-          for name in ('soak_progress-*.txt', 'soak_final-*.txt'):
-              for p in sorted(root.rglob(name)):
-                  lines += [l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
+          for p in sorted(found, key=order):
+              lines += [l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
           if not lines:
               lines = ['soak artifact not found; run 50241406802 status: ' + status]
           lines.append('soak run conclusion: ' + status)
