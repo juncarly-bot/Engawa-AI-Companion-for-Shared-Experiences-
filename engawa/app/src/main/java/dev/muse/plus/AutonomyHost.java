@@ -48,6 +48,8 @@ final class AutonomyHost {
     private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "engawa-autonomy"));
     private final AtomicBoolean busy = new AtomicBoolean();
     private final AutonomyBridge.Sessions sessions = new AutonomyBridge.Sessions();
+    /** Phase 8 item 4: Android-only co-viewing review after the engine decision (never changes v3 parity). */
+    private final CoViewingDirector director = new CoViewingDirector();
     private AutonomyEngine engine;
     private int seq;
     private long lastSave;
@@ -132,6 +134,7 @@ final class AutonomyHost {
         worker.execute(() -> {
             if (engine == null) return;
             engine.conversation.recordEmitted(Math.max(engine.lastT, System.currentTimeMillis() / 1000.0), AutonomyBridge.speakable(text), "chat", false);
+            director.record(System.currentTimeMillis(), AutonomyBridge.speakable(text), "会話");
         });
     }
 
@@ -197,9 +200,25 @@ final class AutonomyHost {
                 return;
             }
         }
-        main.post(() -> { if (!closed) stage.perform(decision, o); });
+        final AutonomyTypes.Decision reviewed = coViewingReview(o, decision);
+        main.post(() -> { if (!closed) stage.perform(reviewed, o); });
         long wall = System.currentTimeMillis();
         if (wall - lastSave >= SAVE_EVERY_MS) save();
+    }
+
+    /** Phase 8 item 4: co-viewing review after the engine decision; user replies are never modified. */
+    private AutonomyTypes.Decision coViewingReview(AutonomyBridge.Observation o, AutonomyTypes.Decision d) {
+        if (d == null) return null;
+        boolean userReply = userTurn || (o.userText() != null && !o.userText().isBlank());
+        if (userReply) return d;
+        boolean outcome = PerceptionRules.outcome((o.screenText() == null ? "" : o.screenText()) + " "
+                + (o.subtitle() == null ? "" : o.subtitle())) != PerceptionRules.Outcome.NONE;
+        var context = new CoViewingDirector.Context(o.activity(), "", outcome, o.mediaDialogue(), o.tense(),
+                o.userSpeaking(), false, false);
+        var review = director.review(o.wallMs(), d, context);
+        if (review.adjusted()) return review.decision();
+        if (d.emitsText()) director.record(o.wallMs(), d.text(), o.activity());
+        return d;
     }
 
     private void save() {

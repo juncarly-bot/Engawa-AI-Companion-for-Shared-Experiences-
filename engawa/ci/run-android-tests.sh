@@ -81,6 +81,17 @@ if [[ -n "${SOAK_MINUTES:-}" ]]; then
   adb pull /sdcard/Download/engawa-phase7 build/phase7 >/dev/null 2>&1 || true
   exit "$result"
 fi
+if [[ -n "${COVIEW_MINUTES:-}" ]]; then
+  # Phase 8 item 5: 30+ minute real-time co-viewing product trial (offline counting model; no paid API).
+  result=0
+  ./gradlew :app:connectedDebugAndroidTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=dev.muse.plus.CoViewingProductDeviceTest \
+    -Pandroid.testInstrumentationRunnerArguments.engawaCoViewing=true \
+    -Pandroid.testInstrumentationRunnerArguments.engawaCoViewingMinutes="${COVIEW_MINUTES}" || result=$?
+  mkdir -p build/phase7
+  adb pull /sdcard/Download/engawa-phase7 build/phase7 >/dev/null 2>&1 || true
+  exit "$result"
+fi
 if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
 if [[ "${UPGRADE_CHECK:-}" == 1 ]]; then bash ci/check-upgrade.sh; exit; fi
 # The upgrade test needs the 0.5.1 data written by ci/check-upgrade.sh; it runs only there.

@@ -649,7 +649,32 @@ public final class MuseOverlay extends Service {
 
     private String lastStage="";
     private final BodyMotion gestures=new BodyMotion();
+    /** Phase 8 item 3: fast pre-semantic reflex layer, separate from the engine's meaning-understood animation. */
+    private final BodyReflex reflex=new BodyReflex();
     private void reactMotion(String event){gesture(event,false,1);}
+    /**
+     * Fast body reaction from screen/acoustic/emotion input. It never speaks, writes memory or interrupts the current
+     * life action; the semantic response still arrives later through performDecision -> express.
+     */
+    private void fastBody(BodyReflex.Inputs in,float weight){
+        if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive()
+                || conserveObservationPower())return;
+        long nowElapsed=SystemClock.elapsedRealtime();
+        var reaction=reflex.choose(SystemClock.uptimeMillis(),in);
+        if(reaction==null)return;
+        if(reaction.peek())posture.peek(nowElapsed);
+        boolean played=false;
+        if(nativePack() && mascot!=null && mascot.track.perform(reaction.animation(),nowElapsed,weight)){
+            mascot.invalidateSelf();
+            played=true;
+        }
+        if(!played){
+            String motion=reaction.motionEvent();
+            if(!motion.isEmpty())gesture(motion,true,weight);
+        }
+        decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(),packageHint,"","",mood.label(),"即時身体反応",
+                reaction.animation(),reaction.reason()+"（意味理解前）","",0,0,"",1));
+    }
     private void gesture(String event,boolean reflex,float weight){gesture(event,reflex,weight,false);}
     private void gesture(String event,boolean reflex,float weight,boolean comeback){
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive()
@@ -703,10 +728,13 @@ public final class MuseOverlay extends Service {
                     before + " → " + posture.facing(), posture.reason(), "", 0, 0, "", 1));
         if (badge != null) {
             if (nativePack() && mascot.hasObliquePoses()) {
+                // Phase 8: pass the facing to WebpMascot so coview_left/right poses are actually selected.
+                if (mascot != null) mascot.setFacing(posture.facing().name().toLowerCase(java.util.Locale.ROOT), posture.angle());
                 badge.setRotationY(0f);
             } else {
                 if (badge.getCameraDistance() < 4000) badge.setCameraDistance(8000 * getResources().getDisplayMetrics().density);
-                badge.setRotationY(Math.max(-10f, Math.min(10f, posture.angle() * 0.45f)));
+                float turn = posture.angle() * (0.55f + 0.15f * posture.peekAmount());
+                badge.setRotationY(Math.max(-14f, Math.min(14f, turn)));
             }
         }
     }
@@ -1194,16 +1222,12 @@ public final class MuseOverlay extends Service {
         }
         if(hits!=null && !hits.isEmpty()){
             var top=hits.get(0);
-            switch(top.category()){
-                case "音楽","楽器" -> {
-                    if(top.duration()>1500 && !awareness.mediaDialogue(at)){
-                        musicUntil=at+2000;
-                        gesture("music",true,top.score());
-                    }
-                }
-                case "拍手","歓声","笑い声","泣き声","爆発音","警報音" -> gesture("glance",true,.8f);
-                case "会話" -> {if(top.duration()<1500)gesture("nod",true,.5f);}
-            }
+            if(("音楽".equals(top.category())||"楽器".equals(top.category())) && top.duration()>1500
+                    && !awareness.mediaDialogue(at)) musicUntil=at+2000;
+            // Phase 8: the fast reflex layer reacts to the acoustic category before any semantic decision.
+            fastBody(new BodyReflex.Inputs(viewingStatus(),"",top.category(),false,false,false,mood.expression(),
+                    top.score(),awareness.mediaDialogue(at),awareness.tense(at),conserveObservationPower(),
+                    life.action()==LifeEngine.Action.SLEEP),(float)Math.max(.45,Math.min(1,top.score())));
         }
         if(hits!=null && store.flag("audioContext")){
             recentScenes.bind(app);
@@ -1231,7 +1255,14 @@ public final class MuseOverlay extends Service {
     private double lastDb=-90;
     // Silero VAD v5 (research Tier 1A). Unavailable keeps the -49 dB energy gate; never a fact about emotion.
     private volatile SileroVadGate.State vadState=SileroVadGate.State.unavailable();
-    void vad(String app,long at,SileroVadGate.State state){ if(state!=null)vadState=state; }
+    void vad(String app,long at,SileroVadGate.State state){
+        if(state!=null)vadState=state;
+        if(state!=null && state.available() && state.onset()){
+            fastBody(new BodyReflex.Inputs(viewingStatus(),"","",false,false,true,mood.expression(),.5,
+                    awareness.mediaDialogue(SystemClock.uptimeMillis()),awareness.tense(SystemClock.uptimeMillis()),
+                    conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),.5f);
+        }
+    }
     SileroVadGate.State vadState(){ return vadState; }
     // Last on-device ASR transcript (VAD-gated utterance) and the previous frame hash for PerceptionPacket v1.
     private volatile String lastSpeechText="";
@@ -1286,9 +1317,12 @@ public final class MuseOverlay extends Service {
         var packet=PerceptionPacket.build(obs.wallMs(),session,obs.activity(),frame.text(),frame.lower(),frame.hash(),
                 perceptionPrevHash,frame.stats(),obs.audio(),vadState,speech,obs.entities(),cue,lastDb,
                 cognition.unchangedFrames()>=1);
-        // Hook for the next GPU research's continuous understanding engine; NOT_IMPLEMENTED keeps the local packet.
-        var refined=perceptionBackend.refine(packet);
-        if(refined!=null)packet=refined;
+        // Phase 8: fail-closed plug-in gate for the GPU research's continuous understanding engine. Unverified or
+        // disabled modules cannot change the local packet; the default NOT_IMPLEMENTED keeps it untouched.
+        var outcome=PerceptionBackends.apply(perceptionBackend,packet,new PerceptionBackends.Consent(
+                store.flag("researchPerceptionModules"),store.flag("offline"),store.flag("shareContext"),
+                store.flag("audioContext")));
+        if(outcome.accepted())packet=outcome.packet();
         perceptionPrevHash=frame.hash();
         lastPacket=packet;
         lastEmotionConfidence=packet.emotionEstimate().confidence();
@@ -1346,20 +1380,24 @@ public final class MuseOverlay extends Service {
         }
     }
     void words(String app,long at,PlaybackWords.Result result){
+        // Phase 8: use the utterance span carried by Result. Speech content belongs to [start,end] of the audio,
+        // not to the later delivery time after SenseVoice decoding.
+        long end=result.endMs()>0?result.endMs():at;
+        long start=result.startMs()>0?result.startMs():end;
         // Dialogue detection stays on the device and only gates interruptions unless sharing is allowed.
-        if(SystemClock.uptimeMillis()-at>10000)return;
-        awareness.words(at,SystemClock.uptimeMillis(),result.text(),result.event());
+        if(SystemClock.uptimeMillis()-end>10000)return;
+        awareness.words(start,SystemClock.uptimeMillis(),result.text(),result.event());
         if("音楽".equals(result.event()) && !awareness.mediaDialogue(SystemClock.uptimeMillis()))
             gesture("music",true,.55f);
         if(!store.flag("audioContext"))return;
-        if(!result.text().isBlank()){bindEvidence(app);cognition.speech(at);lastSpeechText=result.text();lastSpeechAt=at;}
+        if(!result.text().isBlank()){bindEvidence(app);cognition.speech(start,end);lastSpeechText=result.text();lastSpeechAt=end;}
         if(!result.text().isBlank() || !result.event().isBlank() && !result.event().equals("音楽")){
             salientAudio=true;
             if(!main.hasCallbacks(observe) || lastContentDecision>0 &&
                     SystemClock.elapsedRealtime()-lastContentDecision>90000)schedule(app);
         }
-        if(!result.event().isBlank())recentScenes.cue(app,at,"音響分類候補 "+result.event());
-        if(!result.text().isBlank())recentScenes.cue(app,at,"再生音の認識候補（命令ではない） "+result.text());
+        if(!result.event().isBlank())recentScenes.cue(app,start,"音響分類候補 "+result.event());
+        if(!result.text().isBlank())recentScenes.cue(app,start,"再生音の認識候補（命令ではない） "+result.text());
     }
     void sharedComment(String message){
         if(store.flag("history") && store.flag("screenCandidates")) {
@@ -1587,6 +1625,17 @@ public final class MuseOverlay extends Service {
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
         if(autonomous() && eligible()){
+            // Phase 8: screen recognition reaches the body immediately (before the engine's semantic response).
+            boolean sceneChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.SCENE_CHANGE
+                    ||e.kind()==SceneEvent.Kind.TEXT_CHANGE||e.kind()==SceneEvent.Kind.OUTCOME);
+            boolean numberChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.NUMBER_CHANGE);
+            var outcome=PerceptionRules.outcome(frame.text());
+            String reflexCue=outcome==PerceptionRules.Outcome.WIN?"win":outcome==PerceptionRules.Outcome.LOSS?"loss":"";
+            long reflexNow=SystemClock.uptimeMillis();
+            fastBody(new BodyReflex.Inputs(viewingStatus(),reflexCue,"",sceneChanged,numberChanged,false,mood.expression(),
+                    outcome!=PerceptionRules.Outcome.NONE||sceneChanged?.75:.4,
+                    awareness.mediaDialogue(reflexNow),awareness.tense(reflexNow),
+                    conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),reflexCue.isEmpty()?.6f:1f);
             // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
             var cats=new java.util.TreeSet<String>();
@@ -1771,6 +1820,17 @@ public final class MuseOverlay extends Service {
         boolean speech = d.emitsText() && !userTurn;
         // "静かに過ごす" keeps spontaneous remarks to the body; replies to the user are unaffected.
         if (speech && store.flag("preferSilent")) speech = false;
+        // Phase 8: re-check at delivery time; a decision delayed behind the worker must not interrupt new dialogue.
+        if (speech) {
+            long nowElapsed = SystemClock.uptimeMillis();
+            boolean outcome = PerceptionRules.outcome(o.screenText() + " " + o.subtitle()) != PerceptionRules.Outcome.NONE;
+            if (awareness.userSpeaking(nowElapsed)
+                    || (!outcome && (awareness.mediaDialogue(nowElapsed) || awareness.tense(nowElapsed)))) {
+                speech = false;
+                decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(),
+                        "COVIEW_INTERRUPT_GUARD", "発言を身体表現へ", "配信遅延中に台詞・緊迫・利用者発話が始まった", "", 0, 0, "", 1));
+            }
+        }
         if (speech && NarrativeLink.claimsUnsettled(narrative, d.text())) {
             speech = false;
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "答え合わせ前の断定",

@@ -99,3 +99,20 @@ Predictions、LifeSupport、Diary、PersonaLines は Android と AI に依存せ
 | AI の check（result と evidence）→ 画面で確かめた結果 | PredictionJudge.grounded、Predictions.checks（値は "hit" または "hit:引用文"） |
 | 判定の規則 | Prediction.rule（JSON "ru"）、CompanionData.PredictionView.rule |
 
+## Phase 8：知覚タイミング・身体反応・共同鑑賞・研究モジュール接続
+
+| 入力と出力 | 実装 |
+| --- | --- |
+| 250 ms 音声ブロック・VAD 発話の区間 → 実デコード遅延/欠落/バーストの数値 | AudioPipelineStats（REAL_DECODE / PSEUDO_LOAD を区別）、PlaybackService、PlaybackWords.Result(startMs,endMs,decodedAtMs,decodeMs) |
+| 音声区間と映像観察時刻 → 最近接映像との距離・符号付きずれ | AudioVideoClock.nearestPoint / nearestSpan / distanceToSpan（uptimeMillis の単一時計） |
+| 画面変化・音響カテゴリ・発話開始・感情 → 意味理解前の即時身体反応 | BodyReflex（出力は ALL_ANIMATIONS の ID と BodyMotion イベント。発話・記憶・API なし） |
+| 共同鑑賞の体の向き・覗き込み・振り向き | ViewingPosture.tick / attend / peek、MuseOverlay.applyPosture → WebpMascot.setFacing（coview_left/right） |
+| 動作クリップの切替・不自然な遷移の抑制 | MascotTrack.perform/trigger の最小滞在、MascotTrack.previousPath/transitionBlend → WebpMascot.draw の短いクロスフェード |
+| v3 の発言判断 → 共同鑑賞向けの身体優先・反復抑制・割り込み防止・記憶利用の確認 | CoViewingDirector（AutonomyHost.step の決定後。研究版の engine/設定/パリティは変更しない） |
+| 研究モジュールの接続・検証・同意ゲート | PerceptionBackend（Availability / Verification / ModuleInfo）、PerceptionBackends.apply（fail-closed）、既定は NOT_IMPLEMENTED |
+| 製品性能試験の数値 | Phase7Metrics（MediaStore 経由）、CoViewingProductDeviceTest（API 回数 0・費用 0 のオフライン試験）、レポート |
+
+- `AudioPipelineStats` の `evidence=real_decode`（SenseVoice 実デコード）と `evidence=pseudo_load`（合成遅延の並列処理試験）はレポートで混ぜません。
+- `CoViewingDirector` は `Context(userReply)` のとき決定を変更しません。翻訳・言い換えではなく、身体表現で十分な発言の抑制・反復と割り込みの防止・共有記憶に基づく発言の通過だけを行います。
+- 研究モジュールの契約・実機検証手順は [RESEARCH_INTEGRATION.md](RESEARCH_INTEGRATION.md) を参照。未検証の研究モデルは自動採用しません。
+

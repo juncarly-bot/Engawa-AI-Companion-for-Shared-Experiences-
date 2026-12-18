@@ -1,0 +1,55 @@
+name: Engawa co-viewing soak
+# Phase 8 item 5: 30+ minute real-time co-viewing product trial (v3 engine + Android co-viewing director + story
+# memory) on Android 15 with an offline counting model. No paid API is called by this job.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Co-viewing trial minutes (>= 30)'
+        required: true
+        default: '31'
+  # workflow_dispatch cannot start a workflow that is not on the default branch (main). While this branch is unmerged,
+  # changing this file starts the 31-minute trial (minutes fall back to 31 below).
+  push:
+    branches: ['feature/perception-integration']
+    paths: ['.github/workflows/engawa-coving-soak.yml']
+permissions:
+  contents: read
+jobs:
+  coviewing-soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android 15 emulator packages
+        run: bash ci/setup-android.sh 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - name: Build debug APK and test APK
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Run 30+ minute co-viewing trial on Android 15
+        env:
+          COVIEW_MINUTES: ${{ inputs.minutes || '31' }}
+          MUSE_EMULATOR_MEMORY: '3072'
+        run: bash ci/run-android-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Engawa-phase8-coving-results
+          path: |
+            engawa/build/phase7/
+            engawa/app/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Engawa-phase8-coving-diagnostics
+          path: ${{ runner.temp }}/muse-android/
+          if-no-files-found: ignore
