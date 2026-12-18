@@ -1,0 +1,55 @@
+name: Engawa perception finalize
+# Phase 7: after the 61-minute soak finishes, copy its per-minute metrics into the verification report and push
+# the documentation commit ([skip ci]). workflow_dispatch dependencies make the soak run id stable for this branch.
+on:
+  push:
+    branches: ['feature/perception-integration']
+    paths: ['.github/workflows/engawa-perception-finalize.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish-soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the soak run and record its metrics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=in_progress
+          for i in $(seq 1 340); do
+            status=$(gh run view 50241406802 --repo "$GITHUB_REPOSITORY" --json status,conclusion --jq '.status + " " + (.conclusion // "")')
+            echo "$(date -u +%H:%M:%S) soak: $status"
+            if [[ "$status" == completed* ]]; then break; fi
+            sleep 30
+          done
+          rm -rf soak_out && mkdir -p soak_out
+          gh run download 50241406802 --repo "$GITHUB_REPOSITORY" -D soak_out || true
+          python3 - "$status" <<'PY'
+          import sys
+          from pathlib import Path
+          status = sys.argv[1]
+          root = Path('soak_out')
+          lines = []
+          for name in ('soak_progress-*.txt', 'soak_final-*.txt'):
+              for p in sorted(root.rglob(name)):
+                  lines += [l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
+          if not lines:
+              lines = ['soak artifact not found; run 50241406802 status: ' + status]
+          lines.append('soak run conclusion: ' + status)
+          report = Path('engawa/PHASE7_VERIFICATION_REPORT.md')
+          text = report.read_text(encoding='utf-8')
+          if 'SOAK_61MIN_CI' not in text:
+              print('placeholder already replaced; no change')
+              sys.exit(0)
+          report.write_text(text.replace('SOAK_61MIN_CI', '\n'.join(lines)), encoding='utf-8')
+          PY
+          if git diff --quiet -- engawa/PHASE7_VERIFICATION_REPORT.md; then echo 'no report change'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add engawa/PHASE7_VERIFICATION_REPORT.md
+          git commit -m 'Phase 7: record 61-minute Android 15 soak results [skip ci]'
+          git push origin HEAD:feature/perception-integration
