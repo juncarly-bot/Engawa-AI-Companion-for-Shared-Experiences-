@@ -40,12 +40,13 @@ public final class BaselineFlatArchive {
         public long validTo;
         public String slotKey = "";
         public String slotValue = "";
+        public String sourceRef = "";
 
         public Map<String, Object> toJson() {
             return Json.obj("id", id, "kind", kind, "body", body, "source", source, "work", work, "person", person,
                     "person_id", personId, "updated", updated, "event_at", eventAt, "weight", weight,
                     "confidence", confidence, "importance", importance, "emotion", emotion, "deleted", deleted,
-                    "valid_to", validTo, "slot_key", slotKey, "slot_value", slotValue);
+                    "valid_to", validTo, "slot_key", slotKey, "slot_value", slotValue, "source_ref", sourceRef);
         }
         String key() { return kind + "|" + body + "|" + source; }
     }

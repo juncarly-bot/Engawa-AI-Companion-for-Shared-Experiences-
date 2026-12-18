@@ -1,0 +1,8 @@
+== no_merge seed=42 size=100000 store=sqlite ==
+  h=1 events=1903 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=8.8105 hot/cold=768/1131
+  h=7 events=5944 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=6.918 hot/cold=768/5166
+  h=30 events=14469 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=4.811 hot/cold=768/13685
+  h=90 events=29965 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=5.1613 hot/cold=768/29175
+  h=365 events=58924 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=6.1286 hot/cold=768/58128
+  h=730 events=100022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=10.1441 hot/cold=768/99220
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_no_merge_s42_n100000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=10.1441

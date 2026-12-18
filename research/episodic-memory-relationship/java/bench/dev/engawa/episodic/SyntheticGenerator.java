@@ -825,6 +825,8 @@ public final class SyntheticGenerator {
                     default -> text = "週末の記録: " + (person.isEmpty() ? "一人で" : person + "と") + place + "へ行き、" + obj + "を" + n + counter + "用意して" + fact;
                 }
                 if (global) text = "ひとりごと: " + text;
+                // Unique serial keeps all N background memories distinct as rows (Phase 9 B0 dedups identical kind|body|source).
+                text = text + "（記録番号" + i + "）";
                 int r = Math.floorMod(i * 13 + seed, 100);
                 int importance = r < 70 ? 32 + (i % 22) : (r < 90 ? 56 + (i % 14) : (r < 98 ? 71 + (i % 10) : 84 + (i % 6)));
                 MemoryRecord.Layer layer = Math.floorMod(i, 17) == 0 ? MemoryRecord.Layer.EMOTIONAL

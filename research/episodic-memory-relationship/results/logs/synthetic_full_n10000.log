@@ -1,0 +1,40 @@
+== full seed=42 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=1.7088 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=1.9051 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=3.7291 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=4.2761 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=4.236 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=4.3869 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_full_s42_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=4.3869
+== full seed=101 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=0.8527 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=1.119 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=1.9331 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=2.7083 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=3.2586 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=2.8228 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_full_s101_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=2.8228
+== full seed=202 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=0.5408 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=1.023 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=3.2043 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=2.3394 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=2.8713 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=3.2071 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_full_s202_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=3.2071
+== full seed=303 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=0.5583 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=1.1366 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=1.9626 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=2.6008 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=4.1106 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=3.5593 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_full_s303_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=3.5593
+== full seed=404 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=0.3904 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=1.0778 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=2.178 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=3.0376 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=2.83 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=4.0253 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_full_s404_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=4.0253

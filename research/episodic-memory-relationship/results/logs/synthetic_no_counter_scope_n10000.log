@@ -1,0 +1,8 @@
+== no_counter_scope seed=42 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.101 stale=0.0 delRe=0 p95=5.9123 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.1061 stale=0.0 delRe=0 p95=6.9943 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.1047 stale=0.0 delRe=0 p95=8.9895 hot/cold=768/813
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.1023 stale=0.0 delRe=0 p95=7.8903 hot/cold=768/2349
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0926 stale=0.0 delRe=0 p95=7.8244 hot/cold=768/5187
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.081 stale=0.0 delRe=0 p95=10.3756 hot/cold=768/9180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_no_counter_scope_s42_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.081 stale=0.0 deletedReappear=0 p95=10.3756

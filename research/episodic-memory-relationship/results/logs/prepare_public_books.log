@@ -1,0 +1,33 @@
+坊っちゃん: 88850 chars -> 427 chunks
+こころ: 161704 chars -> 803 chunks
+{
+  "dataset": "Aozora Bunko public-domain books (Natsume Soseki: Botchan, Kokoro)",
+  "license_note": "Both works are in the public domain (author died 1916). Aozora Bunko card pages are cited; this is a self-audit, not legal advice.",
+  "seed": 4201,
+  "books": [
+    {
+      "title": "坊っちゃん",
+      "url": "https://www.aozora.gr.jp/cards/000148/files/752_14964.html",
+      "sha256": "b30b6f1cb8c8ab8ec71b4b37488ccc8450402d09090943500d121499b9a1eaa1",
+      "html_bytes": 364145,
+      "body_chars": 88850,
+      "chunks": 427,
+      "license": "public domain (author died 1916); Aozora Bunko card"
+    },
+    {
+      "title": "こころ",
+      "url": "https://www.aozora.gr.jp/cards/000148/files/773_14560.html",
+      "sha256": "2f993b95343af9ca631d6fc8f050371d0d6df3423a4541669dee89430257b871",
+      "html_bytes": 618230,
+      "body_chars": 161704,
+      "chunks": 803,
+      "license": "public domain (author died 1916); Aozora Bunko card"
+    }
+  ],
+  "chunks": 1230,
+  "queries": {
+    "number": 53,
+    "katakana": 45
+  },
+  "queries_total": 98
+}

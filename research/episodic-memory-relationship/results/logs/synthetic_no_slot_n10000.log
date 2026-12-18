@@ -1,0 +1,8 @@
+== no_slot seed=42 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=2.0573 hot/cold=279/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=2.0878 hot/cold=714/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=4.8146 hot/cold=768/815
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0605 stale=0.1111 delRe=0 p95=4.7485 hot/cold=768/2355
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0889 stale=0.4737 delRe=0 p95=3.5872 hot/cold=768/5208
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0841 stale=0.7 delRe=0 p95=3.0403 hot/cold=768/9220
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_no_slot_s42_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0841 stale=0.7 deletedReappear=0 p95=3.0403

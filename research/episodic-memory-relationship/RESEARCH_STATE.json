@@ -4,8 +4,8 @@
   "base_commit": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
   "base_ref": "feature/phase9-cognition",
   "worktree": "Engawa-episodic-memory/research/episodic-memory-relationship",
-  "status": "in_progress",
-  "phase": "P0_audit_and_design_complete",
+  "status": "complete_research_ready_for_handoff",
+  "phase": "P4_finalized",
   "constraints": {
     "android_integration": false,
     "pc_companion_bridge": false,
@@ -13,7 +13,8 @@
     "voicevox": false,
     "paid_api": false,
     "astra_sealed_data": false,
-    "raw_media_committed": false
+    "raw_media_committed": false,
+    "merge_or_release": false
   },
   "references": {
     "phase9": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
@@ -21,30 +22,103 @@
     "stage5": "6246f844a8d4f2cd05b63e2e687956ee94c67e3b",
     "phase10_present": false,
     "stage7_committed_present": false,
-    "stage7_untracked_note": "Engawa-research-stage7 に未コミットの Stage 7 研究ファイルあり。参照のみで未変更",
+    "stage7_untracked_note": "Engawa-research-stage7 に未コミットの Stage 7 研究ファイルあり。参照・変更せず",
     "issue20": "PC Companion Bridge は保留・対象外"
   },
-  "datasets": {
-    "synthetic": "java bench generator (5 seeds)",
-    "public_longmemeval_cleaned": {
-      "revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
-      "license": "MIT",
-      "oracle_sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
-      "s_cleaned_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
-    }
+  "artifacts": {
+    "library": "java/src/dev/engawa/episodic (23 classes, JDK standard library only; JdbcSqliteStore desktop-only)",
+    "tests": "java/test/dev/engawa/episodic/TestSuite.java (24 tests, final: 24 passed / 0 failed)",
+    "benchmarks": "java/bench/dev/engawa/episodic/{SyntheticGenerator,SyntheticBenchmark,BaselineFlatArchive,PublicBenchmark,BenchUtil}.java",
+    "scripts": "scripts/{run_benchmarks,summarize,update_checksums,prepare_longmemeval,prepare_public_books}.py",
+    "results_synthetic": "results/synthetic (full 10, baseline 10, ablations 13 JSON) + synthetic_runs.csv + synthetic_summary_by_variant.csv + BENCHMARK_TABLES.md",
+    "results_public": "results/public/{longmemeval_s_cleaned,longmemeval_oracle,aozora_books}.json",
+    "reports": ["FINAL_REPORT.md", "BENCHMARK_RESULTS.md", "FAILURE_ANALYSIS.md", "ANDROID_INTEGRATION_SPEC.md", "REPRODUCE.md", "LICENSE_AUDIT.md", "DATA_LEAKAGE_AUDIT.md"],
+    "checksums": "SHA256SUMS.txt (verify with scripts/update_checksums.py --check)",
+    "commit_metadata": "COMMIT_METADATA.json"
   },
-  "completed": [
-    "GitHub latest state fetched (origin/feature/phase9-cognition 19bef46); Issue #20/#18/#5 and research branches audited",
-    "Existing memory research reviewed: Phase 8 NarrativeMemory, Phase 9 MemoryArchive/MemorySalientIndex, Stage 1-5 memory reports, autonomous-engine M10",
-    "Independent branch and worktree created from 19bef46",
-    "Public dataset and benchmark dependency availability verified"
+  "synthetic_full_results": {
+    "protocol": "5 seeds [42 dev-tuned, 101/202/303/404 held-out] x sizes [10000, 100000] x horizons [1,7,30,90,365,730] days, SQLite, desktop JVM",
+    "important_recall@10": 1.0,
+    "false_memory_rate": 0.0,
+    "stale_adoption_rate": 0.0,
+    "deleted_reappearance_count": 0,
+    "p95_ms_10k_d730_mean": 3.60,
+    "p95_ms_100k_d730_mean": 10.90,
+    "p95_ms_max_over_60_conditions": 17.04,
+    "single_query_max_ms_100k_d730_mean": 51.98,
+    "store_bytes_100k_d730_mean": 250029307,
+    "heap_mb_100k_d730_mean": 119.9,
+    "rss_mb_100k_d730_mean": 544.3,
+    "ingest_s_100k_mean": 70.38,
+    "reopen_deleted_reappearances": 0,
+    "reopen_important_recall@10": 1.0,
+    "reopen_p95_ms_10k_mean": 3.33,
+    "reopen_p95_ms_100k_mean": 6.53
+  },
+  "baseline_b0_results_d730_100k": {
+    "important_recall@10": 0.926,
+    "false_memory_rate": 0.060,
+    "stale_adoption_rate": 0.0,
+    "history_recall@10": 0.0,
+    "spontaneous_relevant_hit@3": 0.300,
+    "spontaneous_irrelevant_false_trigger_rate": 0.700,
+    "abstention_rate_nonexistent": 0.083,
+    "p95_ms": 23.29,
+    "heap_mb": 507.0,
+    "rss_mb": 1435.3,
+    "blob_bytes": 3648088
+  },
+  "public_results_zero_shot": {
+    "longmemeval_s_cleaned": {
+      "full": {"answerable_session_hit@10": 0.9319, "answerable_evidence_turn_hit@10": 0.8106, "answerable_all_sessions_hit@10": 0.7915, "ku_latest_session_hit@10": 0.9615, "ku_stale_only_rate": 0.0256, "abstention_on_abstention_questions": 0.0, "over_abstention_answerable": 0.0085, "p95_ms": 4.4435},
+      "baseline": {"answerable_session_hit@10": 0.9596, "answerable_evidence_turn_hit@10": 0.8809, "answerable_all_sessions_hit@10": 0.8362, "ku_latest_session_hit@10": 0.9872, "ku_stale_only_rate": 0.0128, "abstention_on_abstention_questions": 0.0, "over_abstention_answerable": 0.0043, "p95_ms": 39.2722}
+    },
+    "longmemeval_oracle": {
+      "full": {"answerable_session_hit@10": 0.9404, "answerable_evidence_turn_hit@10": 0.8106, "answerable_all_sessions_hit@10": 0.8277, "ku_latest_session_hit@10": 0.9615, "abstention_on_abstention_questions": 0.1, "over_abstention_answerable": 0.0596, "p95_ms": 0.7312},
+      "baseline": {"answerable_session_hit@10": 0.9957, "answerable_evidence_turn_hit@10": 0.9638, "answerable_all_sessions_hit@10": 0.966, "ku_latest_session_hit@10": 1.0, "abstention_on_abstention_questions": 0.0, "over_abstention_answerable": 0.0043, "p95_ms": 3.4599}
+    },
+    "aozora_books": {
+      "chunks": 1230,
+      "queries": 98,
+      "full": {"recall@1": 0.9694, "recall@10": 1.0, "mrr@10": 0.9813, "p95_ms": 14.9546},
+      "baseline": {"recall@1": 0.949, "recall@10": 1.0, "mrr@10": 0.9711, "p95_ms": 1.6255}
+    },
+    "note": "Thresholds frozen from synthetic dev seed 42; no tuning on public data. Full engine loses to B0 on LongMemEval retrieval but is ~9-13x faster. Abstention-required questions are not detected. See FAILURE_ANALYSIS.md §4."
+  },
+  "adopted_candidates": [
+    "two-tier hot/cold storage with SQLite gzip chunks and integer-dictionary postings rehydration",
+    "CROSS JOIN posting-driven cold candidate SQL with chunk_id returned in one query",
+    "CJK bigrams + particle-skipped bigrams + salient numbers/counters/katakana/entity + counter constraint",
+    "content coverage hard gate + score threshold abstention separated from entity salience",
+    "slot supersede (history) vs retraction separation, provenance authority and conflict isolation",
+    "guarded consolidation and cascade deletion",
+    "relationship profile, topic candidates, persisted mention cooldown/session budget",
+    "provenance-labelled prompt rendering and abstention message",
+    "separate synthetic dev/held-out and public evaluation harness"
+  ],
+  "rejected_candidates": [
+    "entity-only relevance scoring",
+    "common-token overflow cold scan",
+    "naive full particle removal",
+    "unguarded near-duplicate merging",
+    "AI guess overwriting user-confirmed slots",
+    "physical deletion of old state on update (loses history)",
+    "all-hot in-memory storage / Phase 9 flat archive as production default",
+    "re-tuning thresholds on public data after seeing results"
+  ],
+  "limitations": [
+    "Android device/emulator unverified; AndroidSqliteStore not implemented; no androidTest",
+    "LongMemEval retrieval weaker than B0; English morphology, preference/recommendation queries, missing-premise abstention, multi-session coverage unsolved",
+    "100k DB 250MB; single-query max occasionally >50ms; 100k all-hot not run",
+    "synthetic queries are template-based and lexically overlap gold; thresholds tuned only on dev seed 42",
+    "no dense embeddings, LLM verification/summarization, or synonym expansion attempted"
   ],
   "next": [
-    "Implement standalone Java library (tokens, JSON codec, store interface, SQLite tiered store, engine, relationship, spontaneous recall)",
-    "Write and run unit/integration test suite",
-    "Write synthetic benchmark and baseline/ablations",
-    "Run public real-data evaluation (LongMemEval-cleaned, Aozora books)",
-    "Write reports, Android integration spec, checksums, final commit and push"
+    "AndroidSqliteStore implementation + instrumented migration/device tests (p95, RAM, battery, storage, EXPLAIN QUERY PLAN for CROSS JOIN)",
+    "English morphological normalization + IDF-weighted coverage + session diversity (evaluate on a new held-out public split)",
+    "premise verification for abstention-required questions",
+    "compact postings storage and faster bulk ingestion for migration",
+    "wire volatility-safe integration behind feature flag in a separate approved branch"
   ],
-  "updated_at": "2026-12-19T04:25:00+09:00"
+  "updated_at": "2026-12-19T06:50:00+09:00"
 }

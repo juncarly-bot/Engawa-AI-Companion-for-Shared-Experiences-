@@ -1,0 +1,27 @@
+== Engawa Episodic Memory test suite == (C:\Users\junca\AppData\Local\Temp\opencode\episodic-run\tests\run-1797630008723)
+PASS memory.jsonAndTokens
+PASS memory.hierarchyTransient
+PASS memory.salientNumbersAndCounters
+PASS memory.consolidationGuards
+PASS memory.slotUpdatesAndCorrection
+PASS memory.predictionsAndPromises
+PASS memory.relationshipAndMentionControl
+PASS memory.spontaneousRecallAndGuards
+PASS memory.deleteColdHotAndErasure
+PASS memory.tieringRehydrationAndRestart
+PASS memory.snapshotExportRestore
+PASS sqlite.jsonAndTokens
+PASS sqlite.hierarchyTransient
+PASS sqlite.salientNumbersAndCounters
+PASS sqlite.consolidationGuards
+PASS sqlite.slotUpdatesAndCorrection
+PASS sqlite.predictionsAndPromises
+PASS sqlite.relationshipAndMentionControl
+PASS sqlite.spontaneousRecallAndGuards
+PASS sqlite.deleteColdHotAndErasure
+PASS sqlite.tieringRehydrationAndRestart
+PASS sqlite.snapshotExportRestore
+PASS sqlite.reopenPersistenceAndTombstones
+  [latency smoke] hot=128 cold=1372 chunks=43 dbBytes=1890896 p95=3.27ms hits=40/40
+PASS sqlite.smallScaleLatencySmoke
+== RESULT passed=24 failed=0 ==

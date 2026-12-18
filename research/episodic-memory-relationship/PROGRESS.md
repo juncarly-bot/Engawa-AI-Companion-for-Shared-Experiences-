@@ -57,3 +57,25 @@
 1. full を 5 seeds × {10k, 100k} で本計測、B0 とアブレーション（seed 42 + 必要なら全 seed）を計測。
 2. 公開実データ（LongMemEval-cleaned S/oracle、青空文庫）評価。
 3. レポート・Android 統合仕様・SHA256SUMS・最終 commit/push。
+
+## 2026-12-19 06:20 P3: 公開評価ハーネスとドキュメント整備、本計測開始
+
+- `PublicBenchmark`（LongMemEval-cleaned S cleaned/oracle の streaming 評価、青空文庫チャンク評価、B0 比較）と `scripts/prepare_longmemeval.py`（277MB を 1 問ずつ `raw_decode` で変換）、`scripts/prepare_public_books.py`（青空文庫 HTML 取得→チャンク→一意数値/カタカナクエリ）、`summarize.py`、`update_checksums.py` を実装。
+- B0 比較の公平性のため filler に一意の記録番号を付与（Phase 9 B0 の完全一致 dedup で 100k が 13k に縮んでいたため）。full / baseline を再計測中。
+- `ANDROID_INTEGRATION_SPEC.md`、`LICENSE_AUDIT.md`、`DATA_LEAKAGE_AUDIT.md`、`REPRODUCE.md`、`FAILURE_ANALYSIS.md`（途中）、`BENCHMARK_RESULTS.md`（骨子）、`FINAL_REPORT.md`（骨子）を作成。
+- テスト 24/24 合格（最新コード）。
+
+### 次の作業
+1. ablations（seed 42, 10k/100k）と公開実データ評価を完了。
+2. 集計・最終レポート数値埋め・SHA256SUMS・最終 commit/push・リモート一致確認。
+
+## 2026-12-19 06:45 P4: 全計測・集計・ドキュメント・最終化
+
+- full（5 seeds × 10k/100k）: 全 60 条件で重要記憶 Recall@10 1.000、誤記憶率 0.000、旧情報誤採用率 0.000、削除再出現 0。p95 は 10k d730 平均 3.60ms、100k d730 平均 10.90ms（全条件 p95 最大 17.04ms）。再起動後も削除再出現 0・重要 Recall 1.000・p95 3.33/6.53ms。
+- B0（Phase 9 相当、5 seeds × 10k/100k）: 100k d730 で重要 Recall 0.926、誤記憶率 0.060、履歴想起 0.000、自発関連 0.300、無関係誤発火 0.700、棄権 0.083、p95 23.29ms、heap 507MB / RSS 1,435MB。full が品質・速度・RAM で優位（SQLite 容量 250MB vs blob 3.65MB のトレードオフ）。
+- アブレーション（seed 42、10k/100k）: hot_only 100k d730 重要 Recall 0.251・数値/同姓同名/順序 0.000、no_slot 旧情報誤採用 0.700、no_counter_scope 誤記憶 0.081・p95 21.24ms、no_abstention 誤記憶 0.062・無関係誤発火 0.750、no_merge 品質ほぼ同等、no_salient 合成ではほぼ無影響、all_hot 10k は heap 150MB・RSS 581MB・p95 22.26ms。
+- 公開実データ（zero-shot）:
+  - LongMemEval-cleaned S cleaned: full answerable session hit@10 0.932 / evidence 0.811 / KU 最新 0.962 / 棄権質問棄権率 0.000 / p95 4.44ms（B0: 0.960 / 0.881 / 0.987 / 0.000 / 39.27ms）。oracle: full 0.940 / B0 0.996（full の過剰棄権 5.96%）。公開英語会話では B0 に retrieval で劣る一方 9〜13 倍高速。語形変化・推薦質問・情報不足の棄権・multi-session 被覆が未解決。
+  - 青空文庫 2 冊（1,230 チャンク、98 問）: full Recall@10 1.000 / Recall@1 0.969 / MRR 0.981 / p95 14.95ms（B0: Recall@10 1.000 / Recall@1 0.949 / p95 1.63ms）。
+- テスト 24/24 合格（最新コード、`results/logs/test_suite.log`）。`summarize.py` で `results/BENCHMARK_TABLES.md`・CSV を生成。`FINAL_REPORT.md`・`BENCHMARK_RESULTS.md`・`FAILURE_ANALYSIS.md`・`ANDROID_INTEGRATION_SPEC.md` 等を最終化。
+- 次: 最終 commit & push、SHA256SUMS 検証、リモート一致確認（マージ・リリースなし）。

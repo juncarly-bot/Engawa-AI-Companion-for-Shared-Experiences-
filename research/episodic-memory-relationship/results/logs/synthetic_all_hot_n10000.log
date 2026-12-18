@@ -1,0 +1,8 @@
+== all_hot seed=42 size=10000 store=sqlite ==
+  h=1 events=283 queries=114 important=38/38 falseMem=0.0 stale=0.0 delRe=0 p95=2.4226 hot/cold=278/0
+  h=7 events=724 queries=147 important=57/57 falseMem=0.0 stale=0.0 delRe=0 p95=2.4903 hot/cold=713/0
+  h=30 events=1599 queries=187 important=84/84 falseMem=0.0 stale=0.0 delRe=0 p95=4.1949 hot/cold=1581/0
+  h=90 events=3145 queries=230 important=113/113 falseMem=0.0 stale=0.0 delRe=0 p95=11.5929 hot/cold=3117/0
+  h=365 events=6004 queries=285 important=150/150 falseMem=0.0 stale=0.0 delRe=0 p95=14.7153 hot/cold=5955/0
+  h=730 events=10022 queries=336 important=191/191 falseMem=0.0 stale=0.0 delRe=0 p95=22.256 hot/cold=9948/0
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_all_hot_s42_n10000.json | d730 importantRecall@10=1.0 falseMemory=0.0 stale=0.0 deletedReappear=0 p95=22.256

@@ -1,0 +1,3 @@
+wrote Engawa-episodic-memory\research\episodic-memory-relationship\results\public\aozora_books.json
+{"recall@1":0.9694,"recall@5":1.0,"recall@10":1.0,"mrr@10":0.9813,"by_type":{"number":{"n":53,"recall@1":0.9434,"recall@5":1.0,"recall@10":1.0,"mrr@10":0.9654},"katakana":{"n":45,"recall@1":1.0,"recall@5":1.0,"recall@10":1.0,"mrr@10":1.0}},"latency_ms":{"n":98,"p50_ms":6.8207,"p90_ms":12.4707,"p95_ms":14.9546,"p99_ms":102.7934,"max_ms":102.7934}}
+baseline: {"recall@1":0.949,"recall@10":1.0,"mrr@10":0.9711,"latency_ms":{"n":98,"p50_ms":0.3355,"p90_ms":1.4323,"p95_ms":1.6255,"p99_ms":6.5419,"max_ms":6.5419}}

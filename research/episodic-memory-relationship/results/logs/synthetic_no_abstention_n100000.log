@@ -1,0 +1,8 @@
+== no_abstention seed=42 size=100000 store=sqlite ==
+  h=1 events=1903 queries=114 important=38/38 falseMem=0.1919 stale=0.0 delRe=0 p95=10.6574 hot/cold=768/1130
+  h=7 events=5944 queries=147 important=57/57 falseMem=0.1439 stale=0.0 delRe=0 p95=7.3973 hot/cold=768/5165
+  h=30 events=14469 queries=187 important=84/84 falseMem=0.1105 stale=0.0 delRe=0 p95=3.8657 hot/cold=768/13683
+  h=90 events=29965 queries=230 important=113/113 falseMem=0.093 stale=0.0 delRe=0 p95=4.2002 hot/cold=768/29169
+  h=365 events=58924 queries=285 important=150/150 falseMem=0.0704 stale=0.0 delRe=0 p95=6.6438 hot/cold=768/58107
+  h=730 events=100022 queries=336 important=191/191 falseMem=0.0623 stale=0.0 delRe=0 p95=10.1739 hot/cold=768/99180
+  written Engawa-episodic-memory\research\episodic-memory-relationship\results\synthetic\synthetic_no_abstention_s42_n100000.json | d730 importantRecall@10=1.0 falseMemory=0.0623 stale=0.0 deletedReappear=0 p95=10.1739
