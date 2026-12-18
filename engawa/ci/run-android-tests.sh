@@ -57,6 +57,24 @@ until [[ $(timeout 12 adb shell getprop sys.boot_completed 2>>"$adb_log" | tr -d
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+adb shell rm -rf /sdcard/Download/engawa-phase7
+if [[ -n "${SOAK_MINUTES:-}" ]]; then
+  # Phase 7: 60+ minute continuous soak (single instrumentation class; metrics pulled before the emulator stops).
+  gradle_args=()
+  source ci/pcm-fixture.sh
+  if [[ ${#gradle_args[@]} -eq 0 ]]; then
+    gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaPcm=true -Pandroid.testInstrumentationRunnerArguments.engawaVad=true)
+  fi
+  result=0
+  ./gradlew :app:connectedDebugAndroidTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=dev.muse.plus.ContinuousSoakTest \
+    -Pandroid.testInstrumentationRunnerArguments.engawaSoak=true \
+    -Pandroid.testInstrumentationRunnerArguments.engawaSoakMinutes="${SOAK_MINUTES}" \
+    "${gradle_args[@]}" || result=$?
+  mkdir -p build/phase7
+  adb pull /sdcard/Download/engawa-phase7 build/phase7 >/dev/null 2>&1 || true
+  exit "$result"
+fi
 if [[ "${EXPERIENCE:-}" == 1 ]]; then bash ci/walk.sh; exit; fi
 if [[ "${UPGRADE_CHECK:-}" == 1 ]]; then bash ci/check-upgrade.sh; exit; fi
 # The upgrade test needs the 0.5.1 data written by ci/check-upgrade.sh; it runs only there.
@@ -69,6 +87,8 @@ gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.rebindFixtureService=
 source ci/pcm-fixture.sh
 result=0
 ./gradlew "${gradle_args[@]}" || result=$?
+mkdir -p build/phase7
+adb pull /sdcard/Download/engawa-phase7 build/phase7 >/dev/null 2>&1 || true
 python3 - <<'PYTHON'
 from collections import Counter
 from pathlib import Path

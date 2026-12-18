@@ -12,7 +12,7 @@ public final class PlaybackService extends Service {
     private MediaProjection projection;
     private AudioPlaybackCaptureConfiguration config;
     private String app;
-    private volatile int generation;
+    private final PlaybackGate.Session session=new PlaybackGate.Session();
     private boolean running, closed;
 
     private YamNet yam;
@@ -41,13 +41,15 @@ public final class PlaybackService extends Service {
         Toast.makeText(this,"再生音を取得できません。対象アプリと権限を確認してください",Toast.LENGTH_LONG).show();
         shutdown();stopSelf();
     }
-    private boolean allowed(){
+    private PlaybackGate.Inputs inputs(){
         var overlay=MuseOverlay.active;
-        return !closed && !app.isEmpty() && Store.get(this).flag("audioContext") && overlay!=null && overlay.audioAllowed(app)
-                && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED;
+        return new PlaybackGate.Inputs(closed,app,Store.get(this).flag("audioContext"),overlay!=null,
+                overlay!=null && overlay.audioAllowed(app),
+                checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED);
     }
+    private boolean allowed(){ return PlaybackGate.allowed(inputs()); }
     private void pause(){
-        running=false;generation++;
+        running=false;session.stop();
         if(yam!=null){yam.close();yam=null;}
         if(words!=null){words.close();words=null;}
     }
@@ -76,7 +78,7 @@ public final class PlaybackService extends Service {
         if(!allowed()){if(running)pause();}
         else if(!running){
             running=true;
-            int token=++generation;
+            int token=session.start();
             var bound=config;
             new Thread(()->capture(token,bound),"EngawaPlayback").start();
         }
@@ -112,7 +114,7 @@ public final class PlaybackService extends Service {
             var yamBusy=new java.util.concurrent.atomic.AtomicBoolean();
             var asrBusy=new java.util.concurrent.atomic.AtomicBoolean();
             var uiPending=new java.util.concurrent.atomic.AtomicInteger();
-            while(token==generation){
+            while(session.current(token)){
                 short[] block=new short[4000];
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
@@ -130,7 +132,7 @@ public final class PlaybackService extends Service {
                     uiPending.incrementAndGet();
                     main.post(()->{
                         uiPending.decrementAndGet();
-                        if(token!=generation || MuseOverlay.active==null)return;
+                        if(!session.current(token) || MuseOverlay.active==null)return;
                         if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
                         MuseOverlay.active.sound(app,at,cue);
                         MuseOverlay.active.vad(app,at,vad);
@@ -139,7 +141,7 @@ public final class PlaybackService extends Service {
                 if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy);
                 if(asr && asrQueue.depth()>0 && asrBusy.compareAndSet(false,true))drainAsr(token,asrQueue,asrBusy);
             }
-        }catch(Exception e){main.post(()->{if(token==generation)failed();});}
+        }catch(Exception e){main.post(()->{if(session.current(token))failed();});}
         finally{if(gate!=null)gate.close();if(record!=null)record.release();}
     }
     /** Pushes bounded blocks to YamNet on the main thread; inference stays on YamNet's single worker. */
@@ -147,19 +149,19 @@ public final class PlaybackService extends Service {
         main.post(()->{
             try{
                 Block item;
-                while(token==generation && (item=queue.poll())!=null){
+                while(session.current(token) && (item=queue.poll())!=null){
                     if(!allowed())break;
                     if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
                     if(SystemClock.uptimeMillis()-item.at()>2000)continue;
                     if(yam==null)yam=new YamNet(SoundModel.yam(this));
                     final Block block=item;
                     yam.push(block.pcm(),block.at(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
-                        if(token==generation && allowed())MuseOverlay.active.acoustic(app,block.at(),hits);
+                        if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.at(),hits);
                     });
                 }
             }finally{
                 busy.set(false);
-                if(token==generation && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy);
+                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy);
             }
         });
     }
@@ -168,7 +170,7 @@ public final class PlaybackService extends Service {
         main.post(()->{
             try{
                 Phrase item;
-                while(token==generation && (item=queue.poll())!=null){
+                while(session.current(token) && (item=queue.poll())!=null){
                     if(!allowed())break;
                     if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower()
                             || !Store.get(this).flag("playbackWords") || getSystemService(PowerManager.class).isPowerSaveMode())continue;
@@ -177,12 +179,12 @@ public final class PlaybackService extends Service {
                     loaded=words.loaded();
                     final Phrase phrase=item;
                     words.start(this,phrase.pcm(),phrase.at(),phrase.priority(),text->{
-                        if(token==generation && allowed())MuseOverlay.active.words(app,phrase.at(),text);
+                        if(session.current(token) && allowed())MuseOverlay.active.words(app,phrase.at(),text);
                     });
                 }
             }finally{
                 busy.set(false);
-                if(token==generation && queue.depth()>0 && busy.compareAndSet(false,true))drainAsr(token,queue,busy);
+                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainAsr(token,queue,busy);
             }
         });
     }

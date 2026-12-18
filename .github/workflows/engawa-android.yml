@@ -114,7 +114,9 @@ jobs:
         if: always()
         with:
           name: Engawa-Android-test-results
-          path: engawa/app/build/outputs/androidTest-results/
+          path: |
+            engawa/app/build/outputs/androidTest-results/
+            engawa/build/phase7/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
