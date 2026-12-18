@@ -1,0 +1,162 @@
+{
+  "model": "laion/clap-htsat-unfused",
+  "load_s": 7.4,
+  "single_clip_latency_ms_mean": 116.22,
+  "single_clip_latency_ms_p95": 271.37,
+  "batch16_equivalent_total_ms_over_60": 2713.3,
+  "batch_per_clip_ms_mean": 45.22,
+  "clean_test_subset_top1": 0.9333,
+  "overlap_mixtures": {
+    "0.0": {
+      "n_mixtures": 80,
+      "target_top1_acc": 0.4375,
+      "target_top3_acc": 0.7375
+    },
+    "-6.0": {
+      "n_mixtures": 80,
+      "target_top1_acc": 0.325,
+      "target_top3_acc": 0.625
+    }
+  },
+  "onset_stream": {
+    "n_clips": 60,
+    "detected_rate": 0.0833,
+    "window_s": 2.0,
+    "hop_s": 0.25,
+    "onset_mae_s": 2.899,
+    "onset_bias_s": 2.899,
+    "note": "ESTIMATE = leading edge of first 2s window with 2 consecutive correct class predictions; real ESC-50 clips concatenated with 1s silence; machine-constructed stream, not film GT"
+  },
+  "film_excerpt_tags": {
+    "bbb": {
+      "excerpt_start_s": 180,
+      "duration_s": 60,
+      "n_windows": 55,
+      "single_window_latency_ms_mean": 56.43,
+      "single_window_latency_ms_p95": 64.02,
+      "batch_window_latency_ms_mean": 45.22,
+      "top_tags": [
+        [
+          "chirping_birds",
+          32
+        ],
+        [
+          "church_bells",
+          6
+        ],
+        [
+          "train",
+          5
+        ],
+        [
+          "cow",
+          4
+        ],
+        [
+          "car_horn",
+          3
+        ],
+        [
+          "water_drops",
+          2
+        ],
+        [
+          "clock_tick",
+          1
+        ],
+        [
+          "snoring",
+          1
+        ]
+      ],
+      "note": "zero-shot ESC-50 50-class prompts on film audio; NO film-domain GT -> tag distribution is behavior probe only"
+    },
+    "tos": {
+      "excerpt_start_s": 180,
+      "duration_s": 60,
+      "n_windows": 55,
+      "single_window_latency_ms_mean": 85.98,
+      "single_window_latency_ms_p95": 132.67,
+      "batch_window_latency_ms_mean": 45.22,
+      "top_tags": [
+        [
+          "footsteps",
+          10
+        ],
+        [
+          "glass_breaking",
+          9
+        ],
+        [
+          "cow",
+          6
+        ],
+        [
+          "chirping_birds",
+          5
+        ],
+        [
+          "siren",
+          5
+        ],
+        [
+          "train",
+          4
+        ],
+        [
+          "rooster",
+          4
+        ],
+        [
+          "airplane",
+          4
+        ]
+      ],
+      "note": "zero-shot ESC-50 50-class prompts on film audio; NO film-domain GT -> tag distribution is behavior probe only"
+    },
+    "ed": {
+      "excerpt_start_s": 180,
+      "duration_s": 60,
+      "n_windows": 55,
+      "single_window_latency_ms_mean": 58.88,
+      "single_window_latency_ms_p95": 70.3,
+      "batch_window_latency_ms_mean": 45.22,
+      "top_tags": [
+        [
+          "laughing",
+          11
+        ],
+        [
+          "crying_baby",
+          10
+        ],
+        [
+          "door_wood_creaks",
+          9
+        ],
+        [
+          "water_drops",
+          8
+        ],
+        [
+          "rain",
+          4
+        ],
+        [
+          "chirping_birds",
+          2
+        ],
+        [
+          "crow",
+          2
+        ],
+        [
+          "clock_tick",
+          2
+        ]
+      ],
+      "note": "zero-shot ESC-50 50-class prompts on film audio; NO film-domain GT -> tag distribution is behavior probe only"
+    }
+  },
+  "peak_vram_mb": 1740.3
+}

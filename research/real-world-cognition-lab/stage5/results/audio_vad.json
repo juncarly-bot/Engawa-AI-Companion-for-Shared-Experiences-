@@ -1,0 +1,192 @@
+{
+  "note": "Silero VAD (pip silero-vad) on 16k mono real film audio and FLEURS clips; CPU model; speech fraction used for ASR cost reduction estimate",
+  "films": {
+    "bbb": {
+      "title": "Big Buck Bunny",
+      "duration_s": 596.48,
+      "speech_s": 13.68,
+      "speech_fraction": 0.0229,
+      "non_speech_fraction": 0.9771,
+      "n_speech_segments": 13,
+      "median_speech_segment_s": 0.51,
+      "vad_processing_s": 10.28,
+      "vad_realtime_factor": 0.0172,
+      "speech_segments_first10": [
+        [
+          45.73,
+          46.33
+        ],
+        [
+          46.5,
+          46.88
+        ],
+        [
+          50.27,
+          52.73
+        ],
+        [
+          52.87,
+          53.18
+        ],
+        [
+          57.99,
+          58.72
+        ],
+        [
+          59.75,
+          62.24
+        ],
+        [
+          96.03,
+          97.41
+        ],
+        [
+          104.77,
+          105.12
+        ],
+        [
+          129.03,
+          129.37
+        ],
+        [
+          139.52,
+          139.87
+        ]
+      ]
+    },
+    "tos": {
+      "title": "Tears of Steel",
+      "duration_s": 734.09,
+      "speech_s": 95.89,
+      "speech_fraction": 0.1306,
+      "non_speech_fraction": 0.8694,
+      "n_speech_segments": 83,
+      "median_speech_segment_s": 0.92,
+      "vad_processing_s": 12.16,
+      "vad_realtime_factor": 0.0166,
+      "speech_segments_first10": [
+        [
+          4.71,
+          6.49
+        ],
+        [
+          6.88,
+          8.16
+        ],
+        [
+          8.42,
+          8.93
+        ],
+        [
+          9.31,
+          9.76
+        ],
+        [
+          10.24,
+          11.2
+        ],
+        [
+          23.65,
+          27.13
+        ],
+        [
+          27.3,
+          30.21
+        ],
+        [
+          30.47,
+          32.38
+        ],
+        [
+          32.58,
+          34.46
+        ],
+        [
+          34.59,
+          36.06
+        ]
+      ]
+    },
+    "ed": {
+      "title": "Elephants Dream",
+      "duration_s": 653.7,
+      "speech_s": 162.99,
+      "speech_fraction": 0.2493,
+      "non_speech_fraction": 0.7507,
+      "n_speech_segments": 93,
+      "median_speech_segment_s": 1.12,
+      "vad_processing_s": 10.81,
+      "vad_realtime_factor": 0.0165,
+      "speech_segments_first10": [
+        [
+          14.88,
+          24.93
+        ],
+        [
+          25.03,
+          26.14
+        ],
+        [
+          26.27,
+          31.97
+        ],
+        [
+          46.82,
+          47.68
+        ],
+        [
+          51.14,
+          51.49
+        ],
+        [
+          52.1,
+          53.18
+        ],
+        [
+          53.57,
+          54.14
+        ],
+        [
+          54.31,
+          54.65
+        ],
+        [
+          55.68,
+          60.51
+        ],
+        [
+          60.71,
+          63.04
+        ]
+      ]
+    }
+  },
+  "fleurs_40": {
+    "n_clips": 40,
+    "mean_speech_fraction": 0.6395,
+    "min": 0.3926,
+    "max": 0.8268
+  },
+  "asr_cost_estimate_with_vad": {
+    "assumed_asr_usd_per_min": 0.006,
+    "without_vad_60min_usd": 0.36,
+    "film_mean_speech_fraction": 0.1343,
+    "with_vad_60min_usd": 0.0483,
+    "cost_reduction_pct": 86.6,
+    "per_film_speech_minutes_per_60min_and_cost_usd": {
+      "bbb": {
+        "speech_minutes": 1.37,
+        "asr_cost_usd": 0.0082
+      },
+      "tos": {
+        "speech_minutes": 7.84,
+        "asr_cost_usd": 0.047
+      },
+      "ed": {
+        "speech_minutes": 14.96,
+        "asr_cost_usd": 0.0897
+      }
+    },
+    "note": "HYPOTHETICAL unit price $0.006/min; VAD speech fraction measured on 3 CC films (different speech densities); no paid API used."
+  }
+}

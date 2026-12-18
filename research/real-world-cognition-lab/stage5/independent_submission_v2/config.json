@@ -1,0 +1,12 @@
+{
+  "submission": "engawa-stage5-lightweight-v2",
+  "protocol": "Astra public interface v1 (JSONL stdin/stdout, one independent query per line, visible filter available_ms<=now_ms && media_ms<=cap_ms, output {qid,answer|null,ids<=6})",
+  "runtime": "Python 3.12+ standard library only (base64, io, math, re, struct, unicodedata, wave, zlib); no network, no file reads, no logging of inputs, no state across queries",
+  "changes_from_stage3": [
+    "abstention/reject calibration using top query-term coverage, score margin and salient-token support (constants frozen from local public dev calibration split)",
+    "safe pure-stdlib PNG (IHDR/IDAT zlib + scanline unfilter, luminance/RGB summary) and WAV (PCM wave stats; RIFF fallback metadata) base64 decoding with length limits and explicit failure fallback",
+    "salient-token exact support boost (ASCII/fullwidth/kanji numerals, katakana runs, quoted spans)"
+  ],
+  "frozen_params": {"cov_thr": 0.2, "margin_thr": 0.0, "salient_required": true, "max_b64_len": 3000000},
+  "limits": "PNG supports 8-bit gray/RGB/RGBA/gray-alpha non-interlaced up to 6M pixels; WAV supports PCM 8/16-bit stats and RIFF header fallback for other formats. Does not run neural models; semantic visual/audio-only questions are abstained. Calibration is exploratory on the public Stage-2 pilot plus constructed pseudo-reject queries, NOT sealed evaluation."
+}

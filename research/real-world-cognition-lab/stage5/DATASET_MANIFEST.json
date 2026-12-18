@@ -1,0 +1,124 @@
+{
+  "suite": "Engawa Stage 5 Integrated Real-World Pipeline",
+  "base_commit": "c40e1ae280a907b152b901c23eda1f1d2bd9ccea",
+  "branch": "research/integrated-real-world-stage5",
+  "real_media_mini_gt": {
+    "n_films": 3,
+    "total_duration_s": 1984.4,
+    "films": {
+      "bbb": {
+        "title": "Big Buck Bunny",
+        "url": "https://media.w3.org/2010/05/bunny/movie.mp4",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "type": "3D animation",
+        "duration_s": 596.42,
+        "fps": 24.002,
+        "width": 853,
+        "height": 480,
+        "wav_bytes": 19087438,
+        "sha256": "4deeba5c85bffc43af78857bb7bbfeb8dd09d34d11759e644a0f63815013fac1",
+        "bytes": 249224577,
+        "raw_media_committed": false,
+        "commercial_use": "allowed_with_attribution (CC-BY 2.5/3.0)"
+      },
+      "tos": {
+        "title": "Tears of Steel",
+        "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+        "license": "CC-BY-3.0 (Blender Foundation / Mango)",
+        "type": "live-action sci-fi",
+        "duration_s": 734.17,
+        "fps": 24.0,
+        "width": 1280,
+        "height": 534,
+        "wav_bytes": 23491056,
+        "sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
+        "bytes": 372178639,
+        "raw_media_committed": false,
+        "commercial_use": "allowed_with_attribution (CC-BY 2.5/3.0)"
+      },
+      "ed": {
+        "title": "Elephants Dream",
+        "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+        "license": "CC-BY-2.5 (Orange Open Movie Project)",
+        "type": "3D surreal animation",
+        "duration_s": 653.79,
+        "fps": 24.0,
+        "width": 426,
+        "height": 240,
+        "wav_bytes": 20918526,
+        "sha256": "fd6dc0e9da3a2f63487957325983f197f23c6ff1cd2b29bb71e64db567e0994c",
+        "bytes": 47065346,
+        "raw_media_committed": false,
+        "commercial_use": "allowed_with_attribution (CC-BY 2.5/3.0)"
+      }
+    },
+    "raw_media_committed": false,
+    "human_verified_annotations": 0,
+    "annotation_types": [
+      "ffmpeg scene reference cuts (machine-assisted)",
+      "Silero VAD speech segments/fraction",
+      "CLAP tag summary (no film GT)",
+      "YOLOS/CLIP tracking proxy (machine-assisted pseudo-GT)",
+      "auto-generated answerable+reject QA"
+    ],
+    "qa_counts": {
+      "total": 117,
+      "answer": 87,
+      "reject": 30,
+      "reject_fraction": 0.256,
+      "by_type": {
+        "order": 15,
+        "cut_fact": 60,
+        "meta_fact": 6,
+        "audio_fact": 6,
+        "reject_future": 15,
+        "reject_nonexist": 15
+      }
+    }
+  },
+  "reused_real_datasets_stage4": {
+    "fleurs_ja_dev_audio": {
+      "n_whisper_clips": 40,
+      "source": "google/fleurs ja_jp dev",
+      "license": "CC-BY-4.0",
+      "raw_audio_committed": false,
+      "descriptor_sha256": "23d0b0c6ac1f3a58f3a682c01f63ada4f5ae579e93b9deca421cbb6d194301bc"
+    },
+    "esc50_audio_events": {
+      "n_clips": 2000,
+      "n_classes": 50,
+      "license": "CC BY-NC 4.0 (non-commercial)",
+      "raw_audio_committed": false,
+      "metadata_sha256_stage4": "ca660da60191a97de289983a05821c9382d852a38a2ba8428980816b68cf6246"
+    },
+    "public_domain_books": {
+      "botchan.txt_sha256": "a9ee09b64fcfab0cd2ad858f1fcec74e26e20c236aab518c2b3a6734533a1a6c",
+      "kokoro.txt_sha256": "5ceec20cb2ce1140bdcfc62e327d406c2f4aa716f47758bd2204058f227e7bf5",
+      "license": "public domain",
+      "used_for": "memory update/similar-confusion/rejection + real-book 730d audit"
+    }
+  },
+  "teacher_distillation_data": {
+    "stage3_teacher_v2_labels": {
+      "n": 500,
+      "source": "Stage3 Qwen3-VL-8B generated",
+      "human_gold": false,
+      "sha256": "7bdc9c01a18e02b855d6c2cba645b32f084753633c33cbb8a81b2f1b8393698b"
+    },
+    "expansion": "stopped (not expanded beyond 500)",
+    "lowdim_features": "30 structural features; weights frozen as auxiliary"
+  },
+  "leakage_audit": {
+    "raw_media_committed": false,
+    "sealed_astra_accessed": false,
+    "stage3_independent_submission_modified": false,
+    "human_gold": "none; all mini-GT labels machine-assisted; review template provided",
+    "notes": [
+      "ffmpeg scene cut reference is machine-assisted and derived from same video signal family as tested detectors (not independent human GT).",
+      "Tracking proxy-GT uses high-confidence YOLOS detections + Hungarian(IoU+CLIP): detector-dependent, NOT human tracking GT.",
+      "Mini-GT QA/reject queries are auto-generated from derived cut/VAD/CLAP records; reject fraction 25.6% (30/117).",
+      "Memory update/correction records are constructed templates over real-book tokens.",
+      "FLEURS/ESC-50 audio not committed; films (CC-BY) not committed."
+    ]
+  }
+}

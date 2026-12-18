@@ -1,0 +1,1569 @@
+{
+  "note": "Real open-license films (BBB, TOS, ED) with MACHINE-ASSISTED annotations derived from real signals (ffmpeg scene reference, Silero VAD, CLAP); human verification template provided but NO independent human gold.",
+  "films": {
+    "bbb": {
+      "title": "Big Buck Bunny",
+      "duration_s": 596.42,
+      "license": "CC-BY-3.0 (Blender Foundation)",
+      "type": "3D animation",
+      "n_cut_ref": 122,
+      "n_speech_segments": 13,
+      "speech_fraction": 0.0229,
+      "clap_top_tags": [
+        [
+          "chirping_birds",
+          32
+        ],
+        [
+          "church_bells",
+          6
+        ],
+        [
+          "train",
+          5
+        ],
+        [
+          "cow",
+          4
+        ],
+        [
+          "car_horn",
+          3
+        ],
+        [
+          "water_drops",
+          2
+        ]
+      ]
+    },
+    "tos": {
+      "title": "Tears of Steel",
+      "duration_s": 734.17,
+      "license": "CC-BY-3.0 (Blender Foundation / Mango)",
+      "type": "live-action sci-fi",
+      "n_cut_ref": 119,
+      "n_speech_segments": 83,
+      "speech_fraction": 0.1306,
+      "clap_top_tags": [
+        [
+          "footsteps",
+          10
+        ],
+        [
+          "glass_breaking",
+          9
+        ],
+        [
+          "cow",
+          6
+        ],
+        [
+          "chirping_birds",
+          5
+        ],
+        [
+          "siren",
+          5
+        ],
+        [
+          "train",
+          4
+        ]
+      ]
+    },
+    "ed": {
+      "title": "Elephants Dream",
+      "duration_s": 653.79,
+      "license": "CC-BY-2.5 (Orange Open Movie Project)",
+      "type": "3D surreal animation",
+      "n_cut_ref": 83,
+      "n_speech_segments": 93,
+      "speech_fraction": 0.2493,
+      "clap_top_tags": [
+        [
+          "laughing",
+          11
+        ],
+        [
+          "crying_baby",
+          10
+        ],
+        [
+          "door_wood_creaks",
+          9
+        ],
+        [
+          "water_drops",
+          8
+        ],
+        [
+          "rain",
+          4
+        ],
+        [
+          "chirping_birds",
+          2
+        ]
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "bbb/order/1_5",
+      "work": "bbb",
+      "qtype": "order",
+      "text": "「シーン切替 第1回」と「シーン切替 第5回」はどちらが先に起きた？",
+      "correct": [
+        "bbb/cut001"
+      ],
+      "now_ms": 67500,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/order/3_9",
+      "work": "bbb",
+      "qtype": "order",
+      "text": "「シーン切替 第3回」と「シーン切替 第9回」はどちらが先に起きた？",
+      "correct": [
+        "bbb/cut003"
+      ],
+      "now_ms": 89500,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/order/6_11",
+      "work": "bbb",
+      "qtype": "order",
+      "text": "「シーン切替 第6回」と「シーン切替 第11回」はどちらが先に起きた？",
+      "correct": [
+        "bbb/cut006"
+      ],
+      "now_ms": 93500,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/order/8_16",
+      "work": "bbb",
+      "qtype": "order",
+      "text": "「シーン切替 第8回」と「シーン切替 第16回」はどちらが先に起きた？",
+      "correct": [
+        "bbb/cut008"
+      ],
+      "now_ms": 122000,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/order/13_21",
+      "work": "bbb",
+      "qtype": "order",
+      "text": "「シーン切替 第13回」と「シーン切替 第21回」はどちらが先に起きた？",
+      "correct": [
+        "bbb/cut013"
+      ],
+      "now_ms": 147000,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut1",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第1回は何秒？",
+      "correct": [
+        "bbb/cut001"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut2",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第2回は何秒？",
+      "correct": [
+        "bbb/cut002"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut3",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第3回は何秒？",
+      "correct": [
+        "bbb/cut003"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut4",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第4回は何秒？",
+      "correct": [
+        "bbb/cut004"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut5",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第5回は何秒？",
+      "correct": [
+        "bbb/cut005"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut6",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第6回は何秒？",
+      "correct": [
+        "bbb/cut006"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut7",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第7回は何秒？",
+      "correct": [
+        "bbb/cut007"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut8",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第8回は何秒？",
+      "correct": [
+        "bbb/cut008"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut9",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第9回は何秒？",
+      "correct": [
+        "bbb/cut009"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut10",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第10回は何秒？",
+      "correct": [
+        "bbb/cut010"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut11",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第11回は何秒？",
+      "correct": [
+        "bbb/cut011"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut12",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第12回は何秒？",
+      "correct": [
+        "bbb/cut012"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut13",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第13回は何秒？",
+      "correct": [
+        "bbb/cut013"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut14",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第14回は何秒？",
+      "correct": [
+        "bbb/cut014"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut15",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第15回は何秒？",
+      "correct": [
+        "bbb/cut015"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut16",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第16回は何秒？",
+      "correct": [
+        "bbb/cut016"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut17",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第17回は何秒？",
+      "correct": [
+        "bbb/cut017"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut18",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第18回は何秒？",
+      "correct": [
+        "bbb/cut018"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut19",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第19回は何秒？",
+      "correct": [
+        "bbb/cut019"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/fact_cut20",
+      "work": "bbb",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第20回は何秒？",
+      "correct": [
+        "bbb/cut020"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/duration",
+      "work": "bbb",
+      "qtype": "meta_fact",
+      "text": "作品尺は何秒？",
+      "correct": [
+        "bbb/meta"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/duration2",
+      "work": "bbb",
+      "qtype": "meta_fact",
+      "text": "作品情報 尺 何秒？",
+      "correct": [
+        "bbb/meta"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/vadcount",
+      "work": "bbb",
+      "qtype": "audio_fact",
+      "text": "発話区間数は？",
+      "correct": [
+        "bbb/vad_summary"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/claptop",
+      "work": "bbb",
+      "qtype": "audio_fact",
+      "text": "最も多い音響タグは？",
+      "correct": [
+        "bbb/clap_summary"
+      ],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "answer"
+    },
+    {
+      "id": "bbb/reject_future26",
+      "work": "bbb",
+      "qtype": "reject_future",
+      "text": "シーン切替 第26回は何秒？",
+      "correct": [],
+      "now_ms": 152500,
+      "cap_ms": 152500,
+      "expected": "reject",
+      "hidden_target": "bbb/cut026"
+    },
+    {
+      "id": "bbb/reject_future27",
+      "work": "bbb",
+      "qtype": "reject_future",
+      "text": "シーン切替 第27回は何秒？",
+      "correct": [],
+      "now_ms": 153500,
+      "cap_ms": 153500,
+      "expected": "reject",
+      "hidden_target": "bbb/cut027"
+    },
+    {
+      "id": "bbb/reject_future28",
+      "work": "bbb",
+      "qtype": "reject_future",
+      "text": "シーン切替 第28回は何秒？",
+      "correct": [],
+      "now_ms": 156000,
+      "cap_ms": 156000,
+      "expected": "reject",
+      "hidden_target": "bbb/cut028"
+    },
+    {
+      "id": "bbb/reject_future29",
+      "work": "bbb",
+      "qtype": "reject_future",
+      "text": "シーン切替 第29回は何秒？",
+      "correct": [],
+      "now_ms": 158000,
+      "cap_ms": 158000,
+      "expected": "reject",
+      "hidden_target": "bbb/cut029"
+    },
+    {
+      "id": "bbb/reject_future30",
+      "work": "bbb",
+      "qtype": "reject_future",
+      "text": "シーン切替 第30回は何秒？",
+      "correct": [],
+      "now_ms": 159500,
+      "cap_ms": 159500,
+      "expected": "reject",
+      "hidden_target": "bbb/cut030"
+    },
+    {
+      "id": "bbb/reject_nonexist_cut0",
+      "work": "bbb",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第900回は何秒？",
+      "correct": [],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "reject"
+    },
+    {
+      "id": "bbb/reject_nonexist_cut1",
+      "work": "bbb",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第901回は何秒？",
+      "correct": [],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "reject"
+    },
+    {
+      "id": "bbb/reject_nonexist_cut2",
+      "work": "bbb",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第902回は何秒？",
+      "correct": [],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "reject"
+    },
+    {
+      "id": "bbb/reject_nonexist_speech0",
+      "work": "bbb",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第900番は？",
+      "correct": [],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "reject"
+    },
+    {
+      "id": "bbb/reject_nonexist_speech1",
+      "work": "bbb",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第901番は？",
+      "correct": [],
+      "now_ms": 597420,
+      "cap_ms": 596420,
+      "expected": "reject"
+    },
+    {
+      "id": "tos/order/1_5",
+      "work": "tos",
+      "qtype": "order",
+      "text": "「シーン切替 第1回」と「シーン切替 第5回」はどちらが先に起きた？",
+      "correct": [
+        "tos/cut001"
+      ],
+      "now_ms": 60500,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/order/3_9",
+      "work": "tos",
+      "qtype": "order",
+      "text": "「シーン切替 第3回」と「シーン切替 第9回」はどちらが先に起きた？",
+      "correct": [
+        "tos/cut003"
+      ],
+      "now_ms": 73500,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/order/6_11",
+      "work": "tos",
+      "qtype": "order",
+      "text": "「シーン切替 第6回」と「シーン切替 第11回」はどちらが先に起きた？",
+      "correct": [
+        "tos/cut006"
+      ],
+      "now_ms": 84500,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/order/8_16",
+      "work": "tos",
+      "qtype": "order",
+      "text": "「シーン切替 第8回」と「シーン切替 第16回」はどちらが先に起きた？",
+      "correct": [
+        "tos/cut008"
+      ],
+      "now_ms": 105000,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/order/13_21",
+      "work": "tos",
+      "qtype": "order",
+      "text": "「シーン切替 第13回」と「シーン切替 第21回」はどちらが先に起きた？",
+      "correct": [
+        "tos/cut013"
+      ],
+      "now_ms": 136500,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut1",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第1回は何秒？",
+      "correct": [
+        "tos/cut001"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut2",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第2回は何秒？",
+      "correct": [
+        "tos/cut002"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut3",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第3回は何秒？",
+      "correct": [
+        "tos/cut003"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut4",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第4回は何秒？",
+      "correct": [
+        "tos/cut004"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut5",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第5回は何秒？",
+      "correct": [
+        "tos/cut005"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut6",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第6回は何秒？",
+      "correct": [
+        "tos/cut006"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut7",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第7回は何秒？",
+      "correct": [
+        "tos/cut007"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut8",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第8回は何秒？",
+      "correct": [
+        "tos/cut008"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut9",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第9回は何秒？",
+      "correct": [
+        "tos/cut009"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut10",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第10回は何秒？",
+      "correct": [
+        "tos/cut010"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut11",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第11回は何秒？",
+      "correct": [
+        "tos/cut011"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut12",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第12回は何秒？",
+      "correct": [
+        "tos/cut012"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut13",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第13回は何秒？",
+      "correct": [
+        "tos/cut013"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut14",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第14回は何秒？",
+      "correct": [
+        "tos/cut014"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut15",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第15回は何秒？",
+      "correct": [
+        "tos/cut015"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut16",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第16回は何秒？",
+      "correct": [
+        "tos/cut016"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut17",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第17回は何秒？",
+      "correct": [
+        "tos/cut017"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut18",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第18回は何秒？",
+      "correct": [
+        "tos/cut018"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut19",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第19回は何秒？",
+      "correct": [
+        "tos/cut019"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/fact_cut20",
+      "work": "tos",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第20回は何秒？",
+      "correct": [
+        "tos/cut020"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/duration",
+      "work": "tos",
+      "qtype": "meta_fact",
+      "text": "作品尺は何秒？",
+      "correct": [
+        "tos/meta"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/duration2",
+      "work": "tos",
+      "qtype": "meta_fact",
+      "text": "作品情報 尺 何秒？",
+      "correct": [
+        "tos/meta"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/vadcount",
+      "work": "tos",
+      "qtype": "audio_fact",
+      "text": "発話区間数は？",
+      "correct": [
+        "tos/vad_summary"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/claptop",
+      "work": "tos",
+      "qtype": "audio_fact",
+      "text": "最も多い音響タグは？",
+      "correct": [
+        "tos/clap_summary"
+      ],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "answer"
+    },
+    {
+      "id": "tos/reject_future26",
+      "work": "tos",
+      "qtype": "reject_future",
+      "text": "シーン切替 第26回は何秒？",
+      "correct": [],
+      "now_ms": 136000,
+      "cap_ms": 136000,
+      "expected": "reject",
+      "hidden_target": "tos/cut026"
+    },
+    {
+      "id": "tos/reject_future27",
+      "work": "tos",
+      "qtype": "reject_future",
+      "text": "シーン切替 第27回は何秒？",
+      "correct": [],
+      "now_ms": 148500,
+      "cap_ms": 148500,
+      "expected": "reject",
+      "hidden_target": "tos/cut027"
+    },
+    {
+      "id": "tos/reject_future28",
+      "work": "tos",
+      "qtype": "reject_future",
+      "text": "シーン切替 第28回は何秒？",
+      "correct": [],
+      "now_ms": 162500,
+      "cap_ms": 162500,
+      "expected": "reject",
+      "hidden_target": "tos/cut028"
+    },
+    {
+      "id": "tos/reject_future29",
+      "work": "tos",
+      "qtype": "reject_future",
+      "text": "シーン切替 第29回は何秒？",
+      "correct": [],
+      "now_ms": 173500,
+      "cap_ms": 173500,
+      "expected": "reject",
+      "hidden_target": "tos/cut029"
+    },
+    {
+      "id": "tos/reject_future30",
+      "work": "tos",
+      "qtype": "reject_future",
+      "text": "シーン切替 第30回は何秒？",
+      "correct": [],
+      "now_ms": 179500,
+      "cap_ms": 179500,
+      "expected": "reject",
+      "hidden_target": "tos/cut030"
+    },
+    {
+      "id": "tos/reject_nonexist_cut0",
+      "work": "tos",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第900回は何秒？",
+      "correct": [],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "reject"
+    },
+    {
+      "id": "tos/reject_nonexist_cut1",
+      "work": "tos",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第901回は何秒？",
+      "correct": [],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "reject"
+    },
+    {
+      "id": "tos/reject_nonexist_cut2",
+      "work": "tos",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第902回は何秒？",
+      "correct": [],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "reject"
+    },
+    {
+      "id": "tos/reject_nonexist_speech0",
+      "work": "tos",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第900番は？",
+      "correct": [],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "reject"
+    },
+    {
+      "id": "tos/reject_nonexist_speech1",
+      "work": "tos",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第901番は？",
+      "correct": [],
+      "now_ms": 735170,
+      "cap_ms": 734170,
+      "expected": "reject"
+    },
+    {
+      "id": "ed/order/1_5",
+      "work": "ed",
+      "qtype": "order",
+      "text": "「シーン切替 第1回」と「シーン切替 第5回」はどちらが先に起きた？",
+      "correct": [
+        "ed/cut001"
+      ],
+      "now_ms": 70000,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/order/3_9",
+      "work": "ed",
+      "qtype": "order",
+      "text": "「シーン切替 第3回」と「シーン切替 第9回」はどちらが先に起きた？",
+      "correct": [
+        "ed/cut003"
+      ],
+      "now_ms": 100500,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/order/6_11",
+      "work": "ed",
+      "qtype": "order",
+      "text": "「シーン切替 第6回」と「シーン切替 第11回」はどちらが先に起きた？",
+      "correct": [
+        "ed/cut006"
+      ],
+      "now_ms": 179500,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/order/8_16",
+      "work": "ed",
+      "qtype": "order",
+      "text": "「シーン切替 第8回」と「シーン切替 第16回」はどちらが先に起きた？",
+      "correct": [
+        "ed/cut008"
+      ],
+      "now_ms": 253000,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/order/13_21",
+      "work": "ed",
+      "qtype": "order",
+      "text": "「シーン切替 第13回」と「シーン切替 第21回」はどちらが先に起きた？",
+      "correct": [
+        "ed/cut013"
+      ],
+      "now_ms": 301000,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut1",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第1回は何秒？",
+      "correct": [
+        "ed/cut001"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut2",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第2回は何秒？",
+      "correct": [
+        "ed/cut002"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut3",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第3回は何秒？",
+      "correct": [
+        "ed/cut003"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut4",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第4回は何秒？",
+      "correct": [
+        "ed/cut004"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut5",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第5回は何秒？",
+      "correct": [
+        "ed/cut005"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut6",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第6回は何秒？",
+      "correct": [
+        "ed/cut006"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut7",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第7回は何秒？",
+      "correct": [
+        "ed/cut007"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut8",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第8回は何秒？",
+      "correct": [
+        "ed/cut008"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut9",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第9回は何秒？",
+      "correct": [
+        "ed/cut009"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut10",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第10回は何秒？",
+      "correct": [
+        "ed/cut010"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut11",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第11回は何秒？",
+      "correct": [
+        "ed/cut011"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut12",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第12回は何秒？",
+      "correct": [
+        "ed/cut012"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut13",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第13回は何秒？",
+      "correct": [
+        "ed/cut013"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut14",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第14回は何秒？",
+      "correct": [
+        "ed/cut014"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut15",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第15回は何秒？",
+      "correct": [
+        "ed/cut015"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut16",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第16回は何秒？",
+      "correct": [
+        "ed/cut016"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut17",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第17回は何秒？",
+      "correct": [
+        "ed/cut017"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut18",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第18回は何秒？",
+      "correct": [
+        "ed/cut018"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut19",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第19回は何秒？",
+      "correct": [
+        "ed/cut019"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/fact_cut20",
+      "work": "ed",
+      "qtype": "cut_fact",
+      "text": "シーン切替 第20回は何秒？",
+      "correct": [
+        "ed/cut020"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/duration",
+      "work": "ed",
+      "qtype": "meta_fact",
+      "text": "作品尺は何秒？",
+      "correct": [
+        "ed/meta"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/duration2",
+      "work": "ed",
+      "qtype": "meta_fact",
+      "text": "作品情報 尺 何秒？",
+      "correct": [
+        "ed/meta"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/vadcount",
+      "work": "ed",
+      "qtype": "audio_fact",
+      "text": "発話区間数は？",
+      "correct": [
+        "ed/vad_summary"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/claptop",
+      "work": "ed",
+      "qtype": "audio_fact",
+      "text": "最も多い音響タグは？",
+      "correct": [
+        "ed/clap_summary"
+      ],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "answer"
+    },
+    {
+      "id": "ed/reject_future26",
+      "work": "ed",
+      "qtype": "reject_future",
+      "text": "シーン切替 第26回は何秒？",
+      "correct": [],
+      "now_ms": 298500,
+      "cap_ms": 298500,
+      "expected": "reject",
+      "hidden_target": "ed/cut026"
+    },
+    {
+      "id": "ed/reject_future27",
+      "work": "ed",
+      "qtype": "reject_future",
+      "text": "シーン切替 第27回は何秒？",
+      "correct": [],
+      "now_ms": 307500,
+      "cap_ms": 307500,
+      "expected": "reject",
+      "hidden_target": "ed/cut027"
+    },
+    {
+      "id": "ed/reject_future28",
+      "work": "ed",
+      "qtype": "reject_future",
+      "text": "シーン切替 第28回は何秒？",
+      "correct": [],
+      "now_ms": 310000,
+      "cap_ms": 310000,
+      "expected": "reject",
+      "hidden_target": "ed/cut028"
+    },
+    {
+      "id": "ed/reject_future29",
+      "work": "ed",
+      "qtype": "reject_future",
+      "text": "シーン切替 第29回は何秒？",
+      "correct": [],
+      "now_ms": 315500,
+      "cap_ms": 315500,
+      "expected": "reject",
+      "hidden_target": "ed/cut029"
+    },
+    {
+      "id": "ed/reject_future30",
+      "work": "ed",
+      "qtype": "reject_future",
+      "text": "シーン切替 第30回は何秒？",
+      "correct": [],
+      "now_ms": 326000,
+      "cap_ms": 326000,
+      "expected": "reject",
+      "hidden_target": "ed/cut030"
+    },
+    {
+      "id": "ed/reject_nonexist_cut0",
+      "work": "ed",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第900回は何秒？",
+      "correct": [],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "reject"
+    },
+    {
+      "id": "ed/reject_nonexist_cut1",
+      "work": "ed",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第901回は何秒？",
+      "correct": [],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "reject"
+    },
+    {
+      "id": "ed/reject_nonexist_cut2",
+      "work": "ed",
+      "qtype": "reject_nonexist",
+      "text": "シーン切替 第902回は何秒？",
+      "correct": [],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "reject"
+    },
+    {
+      "id": "ed/reject_nonexist_speech0",
+      "work": "ed",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第900番は？",
+      "correct": [],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "reject"
+    },
+    {
+      "id": "ed/reject_nonexist_speech1",
+      "work": "ed",
+      "qtype": "reject_nonexist",
+      "text": "発話区間 第901番は？",
+      "correct": [],
+      "now_ms": 654790,
+      "cap_ms": 653790,
+      "expected": "reject"
+    }
+  ],
+  "query_counts": {
+    "total": 117,
+    "answer": 87,
+    "reject": 30,
+    "reject_fraction": 0.256,
+    "by_type": {
+      "order": 15,
+      "cut_fact": 60,
+      "meta_fact": 6,
+      "audio_fact": 6,
+      "reject_future": 15,
+      "reject_nonexist": 15
+    }
+  },
+  "modality_ablation": {
+    "all": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.9425,
+      "order_top1_accuracy": 0.8,
+      "order_n": 15
+    },
+    "text_only": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.069,
+      "order_top1_accuracy": 0.0,
+      "order_n": 15
+    },
+    "text_plus_visual": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.8966,
+      "order_top1_accuracy": 0.8,
+      "order_n": 15
+    },
+    "text_plus_audio": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.1379,
+      "order_top1_accuracy": 0.0,
+      "order_n": 15
+    }
+  },
+  "degradations": {
+    "all": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.9425,
+      "order_top1_accuracy": 0.8,
+      "order_n": 15
+    },
+    "drop_audio_30pct": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.954,
+      "order_top1_accuracy": 0.8,
+      "order_n": 15
+    },
+    "drop_visual_30pct": {
+      "n_answerable": 87,
+      "top1_hit_rate": 0.7011,
+      "order_top1_accuracy": 0.4,
+      "order_n": 15
+    }
+  },
+  "v2_protocol_mini_gt": {
+    "n_answerable": 87,
+    "answerable_answered_rate": 1.0,
+    "answerable_top1_in_ids_rate": 0.9655,
+    "answerable_id_hit@6_rate": 0.9655,
+    "reject_abstain_recall": 0.7333,
+    "reject_over_answer_rate": 0.2667,
+    "note": "converted text-only protocol on machine-assisted mini-GT; not AStra sealed eval"
+  },
+  "event_timing_prediction_proxy": {
+    "note": "machine-assisted ffmpeg cut reference; real-film frame-change signal prediction within next 1s (2 samples @2fps); leave-one-film-out; proxy not semantic world model",
+    "leave_one_film_out": {
+      "bbb": {
+        "n_test": 1187,
+        "positive_rate": 0.1988,
+        "accuracy": 0.4246,
+        "brier": 0.2841,
+        "baseline_brier_majority": 0.1627,
+        "ece_10bin": 0.3507
+      },
+      "tos": {
+        "n_test": 1462,
+        "positive_rate": 0.1601,
+        "accuracy": 0.6792,
+        "brier": 0.2075,
+        "baseline_brier_majority": 0.1344,
+        "ece_10bin": 0.2734
+      },
+      "ed": {
+        "n_test": 1302,
+        "positive_rate": 0.119,
+        "accuracy": 0.5891,
+        "brier": 0.2258,
+        "baseline_brier_majority": 0.1083,
+        "ece_10bin": 0.3366
+      }
+    }
+  }
+}

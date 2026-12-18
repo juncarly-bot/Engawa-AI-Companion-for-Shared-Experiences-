@@ -1,0 +1,292 @@
+{
+  "memory_update_note": "Update/correction records are constructed templates over real-book tokens; answerable/reject queries are machine-generated; NOT human gold.",
+  "state_update_correction": {
+    "n_cases": 52,
+    "new_fact_top1_rate": 0.8846,
+    "stale_old_above_new_rate": 0.0577,
+    "new_fact_not_in_top10_rate": 0.0,
+    "note": "constructed update records appended to real book corpus; query asks current state"
+  },
+  "similar_event_confusion": {
+    "n_pairs": 44,
+    "target_top1_rate": 0.8182,
+    "similar_distractor_top1_confusion_rate": 0.0,
+    "note": "queries use two real tokens (shared motif + unique token); real chunks"
+  },
+  "deletion_restart": {
+    "n_deleted_archived": 20,
+    "reemerged_after_gzip_reload": 0,
+    "active_digests_after_cascade": 447,
+    "note": "delete cascade includes summary digests referencing deleted records; gzip archive reloaded"
+  },
+  "rejection_calibration": {
+    "n_answerable": 121,
+    "n_reject_future": 30,
+    "n_reject_nonexist": 30,
+    "total": 181,
+    "reject_fraction": 0.331,
+    "selected_params": {
+      "cov_thr": 0.3,
+      "need_salient": false
+    },
+    "calibration_botchan": {
+      "answerable_answered_rate": 0.6543,
+      "reject_abstain_recall": 0.7556,
+      "reject_over_answer_rate": 0.2444,
+      "abstain_precision": 0.5484,
+      "balanced_accuracy": 0.7049
+    },
+    "test_kokoro": {
+      "answerable_answered_rate": 0.65,
+      "reject_abstain_recall": 1.0,
+      "reject_over_answer_rate": 0.0,
+      "abstain_precision": 0.5172,
+      "balanced_accuracy": 0.825
+    },
+    "all_data": {
+      "n_answer": 121,
+      "n_reject": 60,
+      "reject_fraction": 0.331,
+      "answerable_answered_rate": 0.6529,
+      "reject_abstain_recall": 0.8167,
+      "reject_over_answer_rate": 0.1833,
+      "abstain_precision": 0.5385
+    },
+    "sweep": [
+      {
+        "cov_thr": 0.0,
+        "need_salient": true,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.679,
+          "reject_abstain_recall": 0.6,
+          "reject_over_answer_rate": 0.4,
+          "abstain_precision": 0.5094,
+          "balanced_accuracy": 0.6395
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.6,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.4839,
+          "balanced_accuracy": 0.8
+        }
+      },
+      {
+        "cov_thr": 0.0,
+        "need_salient": false,
+        "cal_botchan": {
+          "answerable_answered_rate": 1.0,
+          "reject_abstain_recall": 0.0,
+          "reject_over_answer_rate": 1.0,
+          "abstain_precision": 0.0,
+          "balanced_accuracy": 0.5
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 1.0,
+          "reject_abstain_recall": 0.0,
+          "reject_over_answer_rate": 1.0,
+          "abstain_precision": 0.0,
+          "balanced_accuracy": 0.5
+        }
+      },
+      {
+        "cov_thr": 0.3,
+        "need_salient": true,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.4938,
+          "reject_abstain_recall": 0.8667,
+          "reject_over_answer_rate": 0.1333,
+          "abstain_precision": 0.4875,
+          "balanced_accuracy": 0.6802
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.35,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.3659,
+          "balanced_accuracy": 0.675
+        }
+      },
+      {
+        "cov_thr": 0.3,
+        "need_salient": false,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.6543,
+          "reject_abstain_recall": 0.7556,
+          "reject_over_answer_rate": 0.2444,
+          "abstain_precision": 0.5484,
+          "balanced_accuracy": 0.7049
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.65,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.5172,
+          "balanced_accuracy": 0.825
+        }
+      },
+      {
+        "cov_thr": 0.5,
+        "need_salient": true,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.2099,
+          "reject_abstain_recall": 0.9111,
+          "reject_over_answer_rate": 0.0889,
+          "abstain_precision": 0.3905,
+          "balanced_accuracy": 0.5605
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.175,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.3125,
+          "balanced_accuracy": 0.5875
+        }
+      },
+      {
+        "cov_thr": 0.5,
+        "need_salient": false,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.2099,
+          "reject_abstain_recall": 0.9111,
+          "reject_over_answer_rate": 0.0889,
+          "abstain_precision": 0.3905,
+          "balanced_accuracy": 0.5605
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.425,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.3947,
+          "balanced_accuracy": 0.7125
+        }
+      },
+      {
+        "cov_thr": 0.7,
+        "need_salient": true,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.1605,
+          "reject_abstain_recall": 0.9778,
+          "reject_over_answer_rate": 0.0222,
+          "abstain_precision": 0.3929,
+          "balanced_accuracy": 0.5691
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.075,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.2885,
+          "balanced_accuracy": 0.5375
+        }
+      },
+      {
+        "cov_thr": 0.7,
+        "need_salient": false,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.1605,
+          "reject_abstain_recall": 0.9778,
+          "reject_over_answer_rate": 0.0222,
+          "abstain_precision": 0.3929,
+          "balanced_accuracy": 0.5691
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.075,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.2885,
+          "balanced_accuracy": 0.5375
+        }
+      },
+      {
+        "cov_thr": 1.0,
+        "need_salient": true,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.1605,
+          "reject_abstain_recall": 0.9778,
+          "reject_over_answer_rate": 0.0222,
+          "abstain_precision": 0.3929,
+          "balanced_accuracy": 0.5691
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.075,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.2885,
+          "balanced_accuracy": 0.5375
+        }
+      },
+      {
+        "cov_thr": 1.0,
+        "need_salient": false,
+        "cal_botchan": {
+          "answerable_answered_rate": 0.1605,
+          "reject_abstain_recall": 0.9778,
+          "reject_over_answer_rate": 0.0222,
+          "abstain_precision": 0.3929,
+          "balanced_accuracy": 0.5691
+        },
+        "test_kokoro": {
+          "answerable_answered_rate": 0.075,
+          "reject_abstain_recall": 1.0,
+          "reject_over_answer_rate": 0.0,
+          "abstain_precision": 0.2885,
+          "balanced_accuracy": 0.5375
+        }
+      }
+    ],
+    "example_reject_reasons": {
+      "future": [
+        {
+          "text": "「三七」を含む場面は？",
+          "salient_ok": true,
+          "coverage": 0.0,
+          "top": [
+            "botchan/c0004"
+          ]
+        },
+        {
+          "text": "「千」を含む場面は？",
+          "salient_ok": true,
+          "coverage": 0.0,
+          "top": [
+            "botchan/c0004"
+          ]
+        },
+        {
+          "text": "「万一」を含む場面は？",
+          "salient_ok": true,
+          "coverage": 0.0,
+          "top": [
+            "botchan/c0004"
+          ]
+        }
+      ],
+      "nonexist": [
+        {
+          "text": "「架空語アカXY0」を含む場面は？",
+          "salient_ok": false,
+          "coverage": 0.0,
+          "top": [
+            "botchan/c0004"
+          ]
+        },
+        {
+          "text": "「架空語ィギXY1」を含む場面は？",
+          "salient_ok": false,
+          "coverage": 0.0,
+          "top": [
+            "kokoro/c0147"
+          ]
+        },
+        {
+          "text": "「架空語イケXY2」を含む場面は？",
+          "salient_ok": false,
+          "coverage": 0.0,
+          "top": [
+            "botchan/c0004"
+          ]
+        }
+      ]
+    }
+  }
+}

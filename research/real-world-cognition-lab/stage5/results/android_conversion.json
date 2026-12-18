@@ -1,0 +1,31 @@
+{
+  "actual_gpu_or_paid_api": false,
+  "notes": [],
+  "versions": {
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  },
+  "tasks": {
+    "reaction_non_silent": {
+      "dim": 289,
+      "fp32_onnx_bytes": 1299,
+      "int8_store_onnx_bytes": 504,
+      "onnxruntime_cpu_ms_per_sample": 0.0085,
+      "note": "desktop VM CPU via onnxruntime; not Android device; int8_store graph casts int8 weights to float before MatMul (storage-only quantization, not integer kernel)",
+      "tflite_fp32_bytes": 2188,
+      "tflite_dynamic_range_int8_bytes": 1808,
+      "tflite_cpu_ms_per_sample": 0.0082
+    },
+    "remember_true": {
+      "dim": 289,
+      "fp32_onnx_bytes": 1293,
+      "int8_store_onnx_bytes": 498,
+      "onnxruntime_cpu_ms_per_sample": 0.0102,
+      "note": "desktop VM CPU via onnxruntime; not Android device; int8_store graph casts int8 weights to float before MatMul (storage-only quantization, not integer kernel)",
+      "tflite_fp32_bytes": 2200,
+      "tflite_dynamic_range_int8_bytes": 1808,
+      "tflite_cpu_ms_per_sample": 0.0091
+    }
+  },
+  "tensorflow_version": "2.21.0"
+}

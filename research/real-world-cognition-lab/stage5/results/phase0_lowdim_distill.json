@@ -1,0 +1,132 @@
+{
+  "n": 500,
+  "feature_dim": 29,
+  "p_over_n": 0.058,
+  "features": "30 structural/temporal features (length, sentence density, punctuation density, char-type ratios, kind/position); no sentiment/lexicon words",
+  "note": "Teacher labels are model-generated; not human gold. Data expansion remains stopped.",
+  "tasks": {
+    "reaction_non_silent": {
+      "models": {
+        "L2_C0.01": {
+          "randomcv_macro_f1": 0.6439,
+          "source_grouped_cv_macro_f1": 0.4347,
+          "source_grouped_std": 0.0336,
+          "old_to_new": 0.5114,
+          "new_to_old": 0.3682,
+          "leave_one_genre_out_mean": 0.4331,
+          "leave_one_genre_out_min": 0.3125
+        },
+        "L2_C0.03": {
+          "randomcv_macro_f1": 0.6539,
+          "source_grouped_cv_macro_f1": 0.4347,
+          "source_grouped_std": 0.0336,
+          "old_to_new": 0.2957,
+          "new_to_old": 0.3682,
+          "leave_one_genre_out_mean": 0.4331,
+          "leave_one_genre_out_min": 0.3125
+        },
+        "L2_C0.1": {
+          "randomcv_macro_f1": 0.6626,
+          "source_grouped_cv_macro_f1": 0.4347,
+          "source_grouped_std": 0.0336,
+          "old_to_new": 0.1507,
+          "new_to_old": 0.3682,
+          "leave_one_genre_out_mean": 0.4331,
+          "leave_one_genre_out_min": 0.3125
+        },
+        "L2_C0.3": {
+          "randomcv_macro_f1": 0.6827,
+          "source_grouped_cv_macro_f1": 0.4306,
+          "source_grouped_std": 0.033,
+          "old_to_new": 0.1507,
+          "new_to_old": 0.3682,
+          "leave_one_genre_out_mean": 0.4293,
+          "leave_one_genre_out_min": 0.3125
+        },
+        "L2_C1.0": {
+          "randomcv_macro_f1": 0.7007,
+          "source_grouped_cv_macro_f1": 0.4728,
+          "source_grouped_std": 0.1006,
+          "old_to_new": 0.1507,
+          "new_to_old": 0.3682,
+          "leave_one_genre_out_mean": 0.4378,
+          "leave_one_genre_out_min": 0.3684
+        }
+      },
+      "best_by_source_grouped": "L2_C1.0",
+      "best_source_grouped_macro_f1": 0.4728,
+      "stage4_578d_linear_reference": {
+        "randomcv_macro_f1": 0.7218,
+        "source_grouped_cv_macro_f1": 0.4782,
+        "old_to_new_macro_f1": 0.1579,
+        "new_to_old_macro_f1": 0.3752
+      },
+      "stage4_best_source_grouped_reference": 0.6006
+    },
+    "remember_true": {
+      "models": {
+        "L2_C0.01": {
+          "randomcv_macro_f1": 0.7051,
+          "source_grouped_cv_macro_f1": 0.4005,
+          "source_grouped_std": 0.039,
+          "old_to_new": 0.2282,
+          "new_to_old": 0.3291,
+          "leave_one_genre_out_mean": 0.4022,
+          "leave_one_genre_out_min": 0.2308
+        },
+        "L2_C0.03": {
+          "randomcv_macro_f1": 0.6971,
+          "source_grouped_cv_macro_f1": 0.3962,
+          "source_grouped_std": 0.0364,
+          "old_to_new": 0.2185,
+          "new_to_old": 0.3291,
+          "leave_one_genre_out_mean": 0.3897,
+          "leave_one_genre_out_min": 0.2308
+        },
+        "L2_C0.1": {
+          "randomcv_macro_f1": 0.6875,
+          "source_grouped_cv_macro_f1": 0.4395,
+          "source_grouped_std": 0.0768,
+          "old_to_new": 0.2185,
+          "new_to_old": 0.3291,
+          "leave_one_genre_out_mean": 0.3915,
+          "leave_one_genre_out_min": 0.2308
+        },
+        "L2_C0.3": {
+          "randomcv_macro_f1": 0.6914,
+          "source_grouped_cv_macro_f1": 0.4456,
+          "source_grouped_std": 0.0744,
+          "old_to_new": 0.2185,
+          "new_to_old": 0.3291,
+          "leave_one_genre_out_mean": 0.4002,
+          "leave_one_genre_out_min": 0.2308
+        },
+        "L2_C1.0": {
+          "randomcv_macro_f1": 0.7007,
+          "source_grouped_cv_macro_f1": 0.4729,
+          "source_grouped_std": 0.0967,
+          "old_to_new": 0.2185,
+          "new_to_old": 0.3233,
+          "leave_one_genre_out_mean": 0.4181,
+          "leave_one_genre_out_min": 0.3143
+        }
+      },
+      "best_by_source_grouped": "L2_C1.0",
+      "best_source_grouped_macro_f1": 0.4729,
+      "stage4_578d_linear_reference": {
+        "randomcv_macro_f1": 0.7621,
+        "source_grouped_cv_macro_f1": 0.4142,
+        "old_to_new_macro_f1": 0.2185,
+        "new_to_old_macro_f1": 0.336
+      },
+      "stage4_best_source_grouped_reference": 0.5802
+    }
+  },
+  "verdict": {
+    "target_independent_source_macro_f1": 0.7,
+    "best_lowdim_source_grouped": 0.4729,
+    "best_lowdim_loro": 0.4378,
+    "target_met": false,
+    "weights_production_freeze": "FROZEN as auxiliary signal only; not used for production decisions / independent submission."
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "cross_domain_yolos": {
+    "bbb": {
+      "n_frames": 24,
+      "mean_detections_per_frame": 3.21,
+      "mean_person_detections_per_frame": 0.29,
+      "person_frames_fraction": 0.167,
+      "top5_label_ids": [
+        16,
+        18,
+        1,
+        53,
+        17
+      ],
+      "mean_confidence": 0.62,
+      "latency_ms_mean": 145.83,
+      "note": "COCO label IDs (1=person); NO film-domain human GT for class correctness"
+    },
+    "tos": {
+      "n_frames": 24,
+      "mean_detections_per_frame": 6.33,
+      "mean_person_detections_per_frame": 2.54,
+      "person_frames_fraction": 0.708,
+      "top5_label_ids": [
+        1,
+        84,
+        60,
+        10,
+        62
+      ],
+      "mean_confidence": 0.636,
+      "latency_ms_mean": 33.09,
+      "note": "COCO label IDs (1=person); NO film-domain human GT for class correctness"
+    },
+    "ed": {
+      "n_frames": 24,
+      "mean_detections_per_frame": 4.0,
+      "mean_person_detections_per_frame": 2.04,
+      "person_frames_fraction": 0.5,
+      "top5_label_ids": [
+        1,
+        85,
+        16,
+        2,
+        32
+      ],
+      "mean_confidence": 0.605,
+      "latency_ms_mean": 20.36,
+      "note": "COCO label IDs (1=person); NO film-domain human GT for class correctness"
+    }
+  },
+  "tracking_segments": {
+    "bbb": {
+      "iou": {
+        "proxy_idf1": 0.2901,
+        "id_switches": 64,
+        "n_ref_tracks": 20,
+        "reentry_events": 21,
+        "reentry_same_id_rate": 0.0476,
+        "tracker_detections": 368,
+        "ref_detections": 225
+      },
+      "kalman_iou": {
+        "proxy_idf1": 0.2829,
+        "id_switches": 64,
+        "n_ref_tracks": 22,
+        "reentry_events": 24,
+        "reentry_same_id_rate": 0.0833,
+        "tracker_detections": 390,
+        "ref_detections": 225
+      },
+      "appearance": {
+        "proxy_idf1": 0.2819,
+        "id_switches": 74,
+        "n_ref_tracks": 23,
+        "reentry_events": 23,
+        "reentry_same_id_rate": 0.1304,
+        "tracker_detections": 456,
+        "ref_detections": 225
+      },
+      "combined": {
+        "proxy_idf1": 0.3042,
+        "id_switches": 61,
+        "n_ref_tracks": 24,
+        "reentry_events": 23,
+        "reentry_same_id_rate": 0.2174,
+        "tracker_detections": 472,
+        "ref_detections": 225
+      },
+      "_timing": {
+        "frames": 180,
+        "detections_per_frame_mean": 2.91,
+        "person_det_per_frame_mean": 0.52,
+        "yolos_ms_mean": 22.47,
+        "yolos_ms_p95": 29.82,
+        "clip_crop_feature_ms_per_frame_mean": 16.61,
+        "clip_crop_feature_ms_per_detection_mean": 5.717,
+        "total_perception_plus_tracker_ms_mean_estimate": 40.58,
+        "note": "appearance feature extraction cost included; tracker update microsecond-scale not separately timed; T4 GPU"
+      },
+      "_reference_note": "proxy metrics vs machine-assisted pseudo-GT (high-confidence YOLOS score>=0.65 linked by Hungarian IoU+CLIP); NOT human-annotated tracking GT; 45s segments at 4fps"
+    },
+    "tos": {
+      "iou": {
+        "proxy_idf1": 0.3561,
+        "id_switches": 128,
+        "n_ref_tracks": 38,
+        "reentry_events": 40,
+        "reentry_same_id_rate": 0.1,
+        "tracker_detections": 1154,
+        "ref_detections": 750
+      },
+      "kalman_iou": {
+        "proxy_idf1": 0.3303,
+        "id_switches": 174,
+        "n_ref_tracks": 39,
+        "reentry_events": 36,
+        "reentry_same_id_rate": 0.1389,
+        "tracker_detections": 1230,
+        "ref_detections": 750
+      },
+      "appearance": {
+        "proxy_idf1": 0.2981,
+        "id_switches": 190,
+        "n_ref_tracks": 41,
+        "reentry_events": 45,
+        "reentry_same_id_rate": 0.0667,
+        "tracker_detections": 1464,
+        "ref_detections": 750
+      },
+      "combined": {
+        "proxy_idf1": 0.3133,
+        "id_switches": 172,
+        "n_ref_tracks": 41,
+        "reentry_events": 43,
+        "reentry_same_id_rate": 0.186,
+        "tracker_detections": 1510,
+        "ref_detections": 750
+      },
+      "_timing": {
+        "frames": 180,
+        "detections_per_frame_mean": 8.82,
+        "person_det_per_frame_mean": 4.07,
+        "yolos_ms_mean": 31.94,
+        "yolos_ms_p95": 39.04,
+        "clip_crop_feature_ms_per_frame_mean": 38.12,
+        "clip_crop_feature_ms_per_detection_mean": 4.324,
+        "total_perception_plus_tracker_ms_mean_estimate": 71.56,
+        "note": "appearance feature extraction cost included; tracker update microsecond-scale not separately timed; T4 GPU"
+      },
+      "_reference_note": "proxy metrics vs machine-assisted pseudo-GT (high-confidence YOLOS score>=0.65 linked by Hungarian IoU+CLIP); NOT human-annotated tracking GT; 45s segments at 4fps"
+    },
+    "ed": {
+      "iou": {
+        "proxy_idf1": 0.2964,
+        "id_switches": 91,
+        "n_ref_tracks": 19,
+        "reentry_events": 20,
+        "reentry_same_id_rate": 0.05,
+        "tracker_detections": 361,
+        "ref_detections": 334
+      },
+      "kalman_iou": {
+        "proxy_idf1": 0.277,
+        "id_switches": 91,
+        "n_ref_tracks": 20,
+        "reentry_events": 23,
+        "reentry_same_id_rate": 0.1304,
+        "tracker_detections": 417,
+        "ref_detections": 334
+      },
+      "appearance": {
+        "proxy_idf1": 0.2286,
+        "id_switches": 138,
+        "n_ref_tracks": 20,
+        "reentry_events": 25,
+        "reentry_same_id_rate": 0.16,
+        "tracker_detections": 637,
+        "ref_detections": 334
+      },
+      "combined": {
+        "proxy_idf1": 0.2388,
+        "id_switches": 127,
+        "n_ref_tracks": 20,
+        "reentry_events": 27,
+        "reentry_same_id_rate": 0.1111,
+        "tracker_detections": 646,
+        "ref_detections": 334
+      },
+      "_timing": {
+        "frames": 180,
+        "detections_per_frame_mean": 3.88,
+        "person_det_per_frame_mean": 2.13,
+        "yolos_ms_mean": 19.43,
+        "yolos_ms_p95": 26.38,
+        "clip_crop_feature_ms_per_frame_mean": 15.536,
+        "clip_crop_feature_ms_per_detection_mean": 4.006,
+        "total_perception_plus_tracker_ms_mean_estimate": 36.46,
+        "note": "appearance feature extraction cost included; tracker update microsecond-scale not separately timed; T4 GPU"
+      },
+      "_reference_note": "proxy metrics vs machine-assisted pseudo-GT (high-confidence YOLOS score>=0.65 linked by Hungarian IoU+CLIP); NOT human-annotated tracking GT; 45s segments at 4fps"
+    }
+  },
+  "model_load_s": 18.0,
+  "media_hashes": {
+    "bbb": {
+      "sha256": "4deeba5c85bffc43af78857bb7bbfeb8dd09d34d11759e644a0f63815013fac1",
+      "bytes": 249224577
+    },
+    "tos": {
+      "sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
+      "bytes": 372178639
+    },
+    "ed": {
+      "sha256": "fd6dc0e9da3a2f63487957325983f197f23c6ff1cd2b29bb71e64db567e0994c",
+      "bytes": 47065346
+    }
+  }
+}

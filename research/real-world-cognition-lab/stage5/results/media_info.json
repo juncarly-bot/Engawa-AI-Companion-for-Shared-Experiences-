@@ -1,0 +1,41 @@
+{
+  "films": {
+    "bbb": {
+      "fps": 24.002,
+      "frames": 14315,
+      "duration_s": 596.42,
+      "width": 853,
+      "height": 480,
+      "title": "Big Buck Bunny",
+      "url": "https://media.w3.org/2010/05/bunny/movie.mp4",
+      "license": "CC-BY-3.0 (Blender Foundation)",
+      "type": "3D animation",
+      "wav_bytes": 19087438
+    },
+    "tos": {
+      "fps": 24.0,
+      "frames": 17620,
+      "duration_s": 734.17,
+      "width": 1280,
+      "height": 534,
+      "title": "Tears of Steel",
+      "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+      "license": "CC-BY-3.0 (Blender Foundation / Mango)",
+      "type": "live-action sci-fi",
+      "wav_bytes": 23491056
+    },
+    "ed": {
+      "fps": 24.0,
+      "frames": 15691,
+      "duration_s": 653.79,
+      "width": 426,
+      "height": 240,
+      "title": "Elephants Dream",
+      "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+      "license": "CC-BY-2.5 (Orange Open Movie Project)",
+      "type": "3D surreal animation",
+      "wav_bytes": 20918526
+    }
+  },
+  "source_note": "raw media ephemeral in /content; only metadata/derived metrics saved; not committed"
+}

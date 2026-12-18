@@ -1,0 +1,86 @@
+{
+  "dataset": "FLEURS ja_jp dev 40 real clips (male24/female16) + real film audio (TOS/BBB) mixed at SNR; constructed mixtures",
+  "note": "CER normalized chars; clean L4 values in Stage4; this is T4 run",
+  "models": {
+    "tiny": {
+      "model_id": "openai/whisper-tiny",
+      "load_s": 4.2,
+      "peak_allocated_mb": 407.2,
+      "conditions": {
+        "clean": {
+          "corpus_cer": 0.4297,
+          "mean_utterance_cer": 0.4038,
+          "latency_mean_s": 0.362,
+          "latency_p95_s": 0.629,
+          "rtf": 0.0277
+        },
+        "snr0": {
+          "corpus_cer": 0.7979,
+          "mean_utterance_cer": 0.8242,
+          "latency_mean_s": 0.352,
+          "latency_p95_s": 0.769,
+          "rtf": 0.027
+        }
+      },
+      "total_wall_s": 34.1
+    },
+    "base": {
+      "model_id": "openai/whisper-base",
+      "load_s": 7.3,
+      "peak_allocated_mb": 483.3,
+      "conditions": {
+        "clean": {
+          "corpus_cer": 0.2626,
+          "mean_utterance_cer": 0.2533,
+          "latency_mean_s": 0.41,
+          "latency_p95_s": 0.615,
+          "rtf": 0.0314
+        },
+        "snr10": {
+          "corpus_cer": 0.2959,
+          "mean_utterance_cer": 0.2821,
+          "latency_mean_s": 0.391,
+          "latency_p95_s": 0.611,
+          "rtf": 0.03
+        },
+        "snr5": {
+          "corpus_cer": 0.3882,
+          "mean_utterance_cer": 0.3622,
+          "latency_mean_s": 0.414,
+          "latency_p95_s": 0.893,
+          "rtf": 0.0317
+        },
+        "snr0": {
+          "corpus_cer": 0.4354,
+          "mean_utterance_cer": 0.4403,
+          "latency_mean_s": 0.407,
+          "latency_p95_s": 0.705,
+          "rtf": 0.0312
+        }
+      },
+      "total_wall_s": 74.8
+    },
+    "small": {
+      "model_id": "openai/whisper-small",
+      "load_s": 9.9,
+      "peak_allocated_mb": 860.1,
+      "conditions": {
+        "clean": {
+          "corpus_cer": 0.1179,
+          "mean_utterance_cer": 0.1151,
+          "latency_mean_s": 0.677,
+          "latency_p95_s": 1.073,
+          "rtf": 0.0519
+        },
+        "snr0": {
+          "corpus_cer": 0.2313,
+          "mean_utterance_cer": 0.2149,
+          "latency_mean_s": 0.642,
+          "latency_p95_s": 1.133,
+          "rtf": 0.0492
+        }
+      },
+      "total_wall_s": 64.0
+    }
+  }
+}

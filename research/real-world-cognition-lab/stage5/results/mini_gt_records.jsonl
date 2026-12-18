@@ -1,0 +1,363 @@
+{"id": "bbb/meta", "work": "bbb", "modality": "text", "kind": "meta", "available_ms": 0, "media_ms": 0, "text": "作品情報 Big Buck Bunny 尺 596.42秒 種別 3D animation ライセンス CC-BY-3.0 (Blender Foundation)"}
+{"id": "bbb/cut001", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 1, "cut_time": 0.5, "available_ms": 500, "media_ms": 500, "text": "シーン切替 第1回 時刻 0.50秒"}
+{"id": "bbb/cut002", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 2, "cut_time": 12.0, "available_ms": 12000, "media_ms": 12000, "text": "シーン切替 第2回 時刻 12.00秒"}
+{"id": "bbb/cut003", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 3, "cut_time": 16.0, "available_ms": 16000, "media_ms": 16000, "text": "シーン切替 第3回 時刻 16.00秒"}
+{"id": "bbb/cut004", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 4, "cut_time": 23.0, "available_ms": 23000, "media_ms": 23000, "text": "シーン切替 第4回 時刻 23.00秒"}
+{"id": "bbb/cut005", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 5, "cut_time": 47.5, "available_ms": 47500, "media_ms": 47500, "text": "シーン切替 第5回 時刻 47.50秒"}
+{"id": "bbb/cut006", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 6, "cut_time": 56.0, "available_ms": 56000, "media_ms": 56000, "text": "シーン切替 第6回 時刻 56.00秒"}
+{"id": "bbb/cut007", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 7, "cut_time": 60.5, "available_ms": 60500, "media_ms": 60500, "text": "シーン切替 第7回 時刻 60.50秒"}
+{"id": "bbb/cut008", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 8, "cut_time": 64.0, "available_ms": 64000, "media_ms": 64000, "text": "シーン切替 第8回 時刻 64.00秒"}
+{"id": "bbb/cut009", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 9, "cut_time": 69.5, "available_ms": 69500, "media_ms": 69500, "text": "シーン切替 第9回 時刻 69.50秒"}
+{"id": "bbb/cut010", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 10, "cut_time": 71.5, "available_ms": 71500, "media_ms": 71500, "text": "シーン切替 第10回 時刻 71.50秒"}
+{"id": "bbb/cut011", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 11, "cut_time": 73.5, "available_ms": 73500, "media_ms": 73500, "text": "シーン切替 第11回 時刻 73.50秒"}
+{"id": "bbb/cut012", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 12, "cut_time": 80.0, "available_ms": 80000, "media_ms": 80000, "text": "シーン切替 第12回 時刻 80.00秒"}
+{"id": "bbb/cut013", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 13, "cut_time": 90.0, "available_ms": 90000, "media_ms": 90000, "text": "シーン切替 第13回 時刻 90.00秒"}
+{"id": "bbb/cut014", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 14, "cut_time": 91.5, "available_ms": 91500, "media_ms": 91500, "text": "シーン切替 第14回 時刻 91.50秒"}
+{"id": "bbb/cut015", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 15, "cut_time": 100.0, "available_ms": 100000, "media_ms": 100000, "text": "シーン切替 第15回 時刻 100.00秒"}
+{"id": "bbb/cut016", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 16, "cut_time": 102.0, "available_ms": 102000, "media_ms": 102000, "text": "シーン切替 第16回 時刻 102.00秒"}
+{"id": "bbb/cut017", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 17, "cut_time": 104.0, "available_ms": 104000, "media_ms": 104000, "text": "シーン切替 第17回 時刻 104.00秒"}
+{"id": "bbb/cut018", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 18, "cut_time": 118.0, "available_ms": 118000, "media_ms": 118000, "text": "シーン切替 第18回 時刻 118.00秒"}
+{"id": "bbb/cut019", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 19, "cut_time": 121.0, "available_ms": 121000, "media_ms": 121000, "text": "シーン切替 第19回 時刻 121.00秒"}
+{"id": "bbb/cut020", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 20, "cut_time": 123.5, "available_ms": 123500, "media_ms": 123500, "text": "シーン切替 第20回 時刻 123.50秒"}
+{"id": "bbb/cut021", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 21, "cut_time": 127.0, "available_ms": 127000, "media_ms": 127000, "text": "シーン切替 第21回 時刻 127.00秒"}
+{"id": "bbb/cut022", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 22, "cut_time": 146.5, "available_ms": 146500, "media_ms": 146500, "text": "シーン切替 第22回 時刻 146.50秒"}
+{"id": "bbb/cut023", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 23, "cut_time": 149.0, "available_ms": 149000, "media_ms": 149000, "text": "シーン切替 第23回 時刻 149.00秒"}
+{"id": "bbb/cut024", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 24, "cut_time": 156.0, "available_ms": 156000, "media_ms": 156000, "text": "シーン切替 第24回 時刻 156.00秒"}
+{"id": "bbb/cut025", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 25, "cut_time": 161.0, "available_ms": 161000, "media_ms": 161000, "text": "シーン切替 第25回 時刻 161.00秒"}
+{"id": "bbb/cut026", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 26, "cut_time": 162.5, "available_ms": 162500, "media_ms": 162500, "text": "シーン切替 第26回 時刻 162.50秒"}
+{"id": "bbb/cut027", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 27, "cut_time": 163.5, "available_ms": 163500, "media_ms": 163500, "text": "シーン切替 第27回 時刻 163.50秒"}
+{"id": "bbb/cut028", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 28, "cut_time": 166.0, "available_ms": 166000, "media_ms": 166000, "text": "シーン切替 第28回 時刻 166.00秒"}
+{"id": "bbb/cut029", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 29, "cut_time": 168.0, "available_ms": 168000, "media_ms": 168000, "text": "シーン切替 第29回 時刻 168.00秒"}
+{"id": "bbb/cut030", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 30, "cut_time": 169.5, "available_ms": 169500, "media_ms": 169500, "text": "シーン切替 第30回 時刻 169.50秒"}
+{"id": "bbb/cut031", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 31, "cut_time": 176.0, "available_ms": 176000, "media_ms": 176000, "text": "シーン切替 第31回 時刻 176.00秒"}
+{"id": "bbb/cut032", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 32, "cut_time": 178.0, "available_ms": 178000, "media_ms": 178000, "text": "シーン切替 第32回 時刻 178.00秒"}
+{"id": "bbb/cut033", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 33, "cut_time": 180.5, "available_ms": 180500, "media_ms": 180500, "text": "シーン切替 第33回 時刻 180.50秒"}
+{"id": "bbb/cut034", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 34, "cut_time": 186.0, "available_ms": 186000, "media_ms": 186000, "text": "シーン切替 第34回 時刻 186.00秒"}
+{"id": "bbb/cut035", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 35, "cut_time": 189.5, "available_ms": 189500, "media_ms": 189500, "text": "シーン切替 第35回 時刻 189.50秒"}
+{"id": "bbb/cut036", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 36, "cut_time": 192.0, "available_ms": 192000, "media_ms": 192000, "text": "シーン切替 第36回 時刻 192.00秒"}
+{"id": "bbb/cut037", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 37, "cut_time": 194.5, "available_ms": 194500, "media_ms": 194500, "text": "シーン切替 第37回 時刻 194.50秒"}
+{"id": "bbb/cut038", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 38, "cut_time": 195.5, "available_ms": 195500, "media_ms": 195500, "text": "シーン切替 第38回 時刻 195.50秒"}
+{"id": "bbb/cut039", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 39, "cut_time": 196.5, "available_ms": 196500, "media_ms": 196500, "text": "シーン切替 第39回 時刻 196.50秒"}
+{"id": "bbb/cut040", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 40, "cut_time": 197.0, "available_ms": 197000, "media_ms": 197000, "text": "シーン切替 第40回 時刻 197.00秒"}
+{"id": "bbb/cut041", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 41, "cut_time": 200.0, "available_ms": 200000, "media_ms": 200000, "text": "シーン切替 第41回 時刻 200.00秒"}
+{"id": "bbb/cut042", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 42, "cut_time": 204.0, "available_ms": 204000, "media_ms": 204000, "text": "シーン切替 第42回 時刻 204.00秒"}
+{"id": "bbb/cut043", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 43, "cut_time": 206.0, "available_ms": 206000, "media_ms": 206000, "text": "シーン切替 第43回 時刻 206.00秒"}
+{"id": "bbb/cut044", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 44, "cut_time": 207.5, "available_ms": 207500, "media_ms": 207500, "text": "シーン切替 第44回 時刻 207.50秒"}
+{"id": "bbb/cut045", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 45, "cut_time": 209.0, "available_ms": 209000, "media_ms": 209000, "text": "シーン切替 第45回 時刻 209.00秒"}
+{"id": "bbb/cut046", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 46, "cut_time": 211.5, "available_ms": 211500, "media_ms": 211500, "text": "シーン切替 第46回 時刻 211.50秒"}
+{"id": "bbb/cut047", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 47, "cut_time": 220.5, "available_ms": 220500, "media_ms": 220500, "text": "シーン切替 第47回 時刻 220.50秒"}
+{"id": "bbb/cut048", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 48, "cut_time": 224.0, "available_ms": 224000, "media_ms": 224000, "text": "シーン切替 第48回 時刻 224.00秒"}
+{"id": "bbb/cut049", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 49, "cut_time": 226.5, "available_ms": 226500, "media_ms": 226500, "text": "シーン切替 第49回 時刻 226.50秒"}
+{"id": "bbb/cut050", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 50, "cut_time": 230.0, "available_ms": 230000, "media_ms": 230000, "text": "シーン切替 第50回 時刻 230.00秒"}
+{"id": "bbb/cut051", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 51, "cut_time": 232.5, "available_ms": 232500, "media_ms": 232500, "text": "シーン切替 第51回 時刻 232.50秒"}
+{"id": "bbb/cut052", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 52, "cut_time": 242.0, "available_ms": 242000, "media_ms": 242000, "text": "シーン切替 第52回 時刻 242.00秒"}
+{"id": "bbb/cut053", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 53, "cut_time": 243.5, "available_ms": 243500, "media_ms": 243500, "text": "シーン切替 第53回 時刻 243.50秒"}
+{"id": "bbb/cut054", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 54, "cut_time": 251.0, "available_ms": 251000, "media_ms": 251000, "text": "シーン切替 第54回 時刻 251.00秒"}
+{"id": "bbb/cut055", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 55, "cut_time": 255.5, "available_ms": 255500, "media_ms": 255500, "text": "シーン切替 第55回 時刻 255.50秒"}
+{"id": "bbb/cut056", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 56, "cut_time": 257.0, "available_ms": 257000, "media_ms": 257000, "text": "シーン切替 第56回 時刻 257.00秒"}
+{"id": "bbb/cut057", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 57, "cut_time": 258.5, "available_ms": 258500, "media_ms": 258500, "text": "シーン切替 第57回 時刻 258.50秒"}
+{"id": "bbb/cut058", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 58, "cut_time": 261.0, "available_ms": 261000, "media_ms": 261000, "text": "シーン切替 第58回 時刻 261.00秒"}
+{"id": "bbb/cut059", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 59, "cut_time": 263.0, "available_ms": 263000, "media_ms": 263000, "text": "シーン切替 第59回 時刻 263.00秒"}
+{"id": "bbb/cut060", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 60, "cut_time": 264.5, "available_ms": 264500, "media_ms": 264500, "text": "シーン切替 第60回 時刻 264.50秒"}
+{"id": "bbb/cut061", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 61, "cut_time": 266.0, "available_ms": 266000, "media_ms": 266000, "text": "シーン切替 第61回 時刻 266.00秒"}
+{"id": "bbb/cut062", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 62, "cut_time": 270.5, "available_ms": 270500, "media_ms": 270500, "text": "シーン切替 第62回 時刻 270.50秒"}
+{"id": "bbb/cut063", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 63, "cut_time": 276.0, "available_ms": 276000, "media_ms": 276000, "text": "シーン切替 第63回 時刻 276.00秒"}
+{"id": "bbb/cut064", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 64, "cut_time": 279.5, "available_ms": 279500, "media_ms": 279500, "text": "シーン切替 第64回 時刻 279.50秒"}
+{"id": "bbb/cut065", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 65, "cut_time": 281.5, "available_ms": 281500, "media_ms": 281500, "text": "シーン切替 第65回 時刻 281.50秒"}
+{"id": "bbb/cut066", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 66, "cut_time": 284.5, "available_ms": 284500, "media_ms": 284500, "text": "シーン切替 第66回 時刻 284.50秒"}
+{"id": "bbb/cut067", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 67, "cut_time": 292.0, "available_ms": 292000, "media_ms": 292000, "text": "シーン切替 第67回 時刻 292.00秒"}
+{"id": "bbb/cut068", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 68, "cut_time": 295.5, "available_ms": 295500, "media_ms": 295500, "text": "シーン切替 第68回 時刻 295.50秒"}
+{"id": "bbb/cut069", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 69, "cut_time": 297.0, "available_ms": 297000, "media_ms": 297000, "text": "シーン切替 第69回 時刻 297.00秒"}
+{"id": "bbb/cut070", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 70, "cut_time": 300.5, "available_ms": 300500, "media_ms": 300500, "text": "シーン切替 第70回 時刻 300.50秒"}
+{"id": "bbb/cut071", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 71, "cut_time": 305.0, "available_ms": 305000, "media_ms": 305000, "text": "シーン切替 第71回 時刻 305.00秒"}
+{"id": "bbb/cut072", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 72, "cut_time": 312.5, "available_ms": 312500, "media_ms": 312500, "text": "シーン切替 第72回 時刻 312.50秒"}
+{"id": "bbb/cut073", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 73, "cut_time": 314.5, "available_ms": 314500, "media_ms": 314500, "text": "シーン切替 第73回 時刻 314.50秒"}
+{"id": "bbb/cut074", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 74, "cut_time": 315.0, "available_ms": 315000, "media_ms": 315000, "text": "シーン切替 第74回 時刻 315.00秒"}
+{"id": "bbb/cut075", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 75, "cut_time": 319.0, "available_ms": 319000, "media_ms": 319000, "text": "シーン切替 第75回 時刻 319.00秒"}
+{"id": "bbb/cut076", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 76, "cut_time": 323.5, "available_ms": 323500, "media_ms": 323500, "text": "シーン切替 第76回 時刻 323.50秒"}
+{"id": "bbb/cut077", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 77, "cut_time": 334.5, "available_ms": 334500, "media_ms": 334500, "text": "シーン切替 第77回 時刻 334.50秒"}
+{"id": "bbb/cut078", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 78, "cut_time": 337.0, "available_ms": 337000, "media_ms": 337000, "text": "シーン切替 第78回 時刻 337.00秒"}
+{"id": "bbb/cut079", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 79, "cut_time": 340.0, "available_ms": 340000, "media_ms": 340000, "text": "シーン切替 第79回 時刻 340.00秒"}
+{"id": "bbb/cut080", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 80, "cut_time": 371.0, "available_ms": 371000, "media_ms": 371000, "text": "シーン切替 第80回 時刻 371.00秒"}
+{"id": "bbb/cut081", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 81, "cut_time": 372.5, "available_ms": 372500, "media_ms": 372500, "text": "シーン切替 第81回 時刻 372.50秒"}
+{"id": "bbb/cut082", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 82, "cut_time": 375.5, "available_ms": 375500, "media_ms": 375500, "text": "シーン切替 第82回 時刻 375.50秒"}
+{"id": "bbb/cut083", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 83, "cut_time": 378.5, "available_ms": 378500, "media_ms": 378500, "text": "シーン切替 第83回 時刻 378.50秒"}
+{"id": "bbb/cut084", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 84, "cut_time": 381.0, "available_ms": 381000, "media_ms": 381000, "text": "シーン切替 第84回 時刻 381.00秒"}
+{"id": "bbb/cut085", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 85, "cut_time": 391.0, "available_ms": 391000, "media_ms": 391000, "text": "シーン切替 第85回 時刻 391.00秒"}
+{"id": "bbb/cut086", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 86, "cut_time": 392.5, "available_ms": 392500, "media_ms": 392500, "text": "シーン切替 第86回 時刻 392.50秒"}
+{"id": "bbb/cut087", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 87, "cut_time": 394.5, "available_ms": 394500, "media_ms": 394500, "text": "シーン切替 第87回 時刻 394.50秒"}
+{"id": "bbb/cut088", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 88, "cut_time": 396.0, "available_ms": 396000, "media_ms": 396000, "text": "シーン切替 第88回 時刻 396.00秒"}
+{"id": "bbb/cut089", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 89, "cut_time": 399.0, "available_ms": 399000, "media_ms": 399000, "text": "シーン切替 第89回 時刻 399.00秒"}
+{"id": "bbb/cut090", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 90, "cut_time": 405.0, "available_ms": 405000, "media_ms": 405000, "text": "シーン切替 第90回 時刻 405.00秒"}
+{"id": "bbb/cut091", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 91, "cut_time": 408.0, "available_ms": 408000, "media_ms": 408000, "text": "シーン切替 第91回 時刻 408.00秒"}
+{"id": "bbb/cut092", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 92, "cut_time": 410.5, "available_ms": 410500, "media_ms": 410500, "text": "シーン切替 第92回 時刻 410.50秒"}
+{"id": "bbb/cut093", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 93, "cut_time": 412.0, "available_ms": 412000, "media_ms": 412000, "text": "シーン切替 第93回 時刻 412.00秒"}
+{"id": "bbb/cut094", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 94, "cut_time": 416.0, "available_ms": 416000, "media_ms": 416000, "text": "シーン切替 第94回 時刻 416.00秒"}
+{"id": "bbb/cut095", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 95, "cut_time": 417.5, "available_ms": 417500, "media_ms": 417500, "text": "シーン切替 第95回 時刻 417.50秒"}
+{"id": "bbb/cut096", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 96, "cut_time": 420.0, "available_ms": 420000, "media_ms": 420000, "text": "シーン切替 第96回 時刻 420.00秒"}
+{"id": "bbb/cut097", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 97, "cut_time": 422.0, "available_ms": 422000, "media_ms": 422000, "text": "シーン切替 第97回 時刻 422.00秒"}
+{"id": "bbb/cut098", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 98, "cut_time": 422.5, "available_ms": 422500, "media_ms": 422500, "text": "シーン切替 第98回 時刻 422.50秒"}
+{"id": "bbb/cut099", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 99, "cut_time": 424.5, "available_ms": 424500, "media_ms": 424500, "text": "シーン切替 第99回 時刻 424.50秒"}
+{"id": "bbb/cut100", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 100, "cut_time": 426.5, "available_ms": 426500, "media_ms": 426500, "text": "シーン切替 第100回 時刻 426.50秒"}
+{"id": "bbb/cut101", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 101, "cut_time": 429.5, "available_ms": 429500, "media_ms": 429500, "text": "シーン切替 第101回 時刻 429.50秒"}
+{"id": "bbb/cut102", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 102, "cut_time": 431.0, "available_ms": 431000, "media_ms": 431000, "text": "シーン切替 第102回 時刻 431.00秒"}
+{"id": "bbb/cut103", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 103, "cut_time": 431.5, "available_ms": 431500, "media_ms": 431500, "text": "シーン切替 第103回 時刻 431.50秒"}
+{"id": "bbb/cut104", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 104, "cut_time": 433.5, "available_ms": 433500, "media_ms": 433500, "text": "シーン切替 第104回 時刻 433.50秒"}
+{"id": "bbb/cut105", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 105, "cut_time": 435.5, "available_ms": 435500, "media_ms": 435500, "text": "シーン切替 第105回 時刻 435.50秒"}
+{"id": "bbb/cut106", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 106, "cut_time": 442.0, "available_ms": 442000, "media_ms": 442000, "text": "シーン切替 第106回 時刻 442.00秒"}
+{"id": "bbb/cut107", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 107, "cut_time": 443.5, "available_ms": 443500, "media_ms": 443500, "text": "シーン切替 第107回 時刻 443.50秒"}
+{"id": "bbb/cut108", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 108, "cut_time": 452.0, "available_ms": 452000, "media_ms": 452000, "text": "シーン切替 第108回 時刻 452.00秒"}
+{"id": "bbb/cut109", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 109, "cut_time": 458.5, "available_ms": 458500, "media_ms": 458500, "text": "シーン切替 第109回 時刻 458.50秒"}
+{"id": "bbb/cut110", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 110, "cut_time": 460.5, "available_ms": 460500, "media_ms": 460500, "text": "シーン切替 第110回 時刻 460.50秒"}
+{"id": "bbb/cut111", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 111, "cut_time": 461.0, "available_ms": 461000, "media_ms": 461000, "text": "シーン切替 第111回 時刻 461.00秒"}
+{"id": "bbb/cut112", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 112, "cut_time": 462.0, "available_ms": 462000, "media_ms": 462000, "text": "シーン切替 第112回 時刻 462.00秒"}
+{"id": "bbb/cut113", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 113, "cut_time": 462.5, "available_ms": 462500, "media_ms": 462500, "text": "シーン切替 第113回 時刻 462.50秒"}
+{"id": "bbb/cut114", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 114, "cut_time": 471.5, "available_ms": 471500, "media_ms": 471500, "text": "シーン切替 第114回 時刻 471.50秒"}
+{"id": "bbb/cut115", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 115, "cut_time": 473.0, "available_ms": 473000, "media_ms": 473000, "text": "シーン切替 第115回 時刻 473.00秒"}
+{"id": "bbb/cut116", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 116, "cut_time": 480.0, "available_ms": 480000, "media_ms": 480000, "text": "シーン切替 第116回 時刻 480.00秒"}
+{"id": "bbb/cut117", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 117, "cut_time": 481.5, "available_ms": 481500, "media_ms": 481500, "text": "シーン切替 第117回 時刻 481.50秒"}
+{"id": "bbb/cut118", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 118, "cut_time": 484.0, "available_ms": 484000, "media_ms": 484000, "text": "シーン切替 第118回 時刻 484.00秒"}
+{"id": "bbb/cut119", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 119, "cut_time": 486.5, "available_ms": 486500, "media_ms": 486500, "text": "シーン切替 第119回 時刻 486.50秒"}
+{"id": "bbb/cut120", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 120, "cut_time": 488.5, "available_ms": 488500, "media_ms": 488500, "text": "シーン切替 第120回 時刻 488.50秒"}
+{"id": "bbb/cut121", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 121, "cut_time": 580.0, "available_ms": 580000, "media_ms": 580000, "text": "シーン切替 第121回 時刻 580.00秒"}
+{"id": "bbb/cut122", "work": "bbb", "modality": "visual", "kind": "cut", "cut_index": 122, "cut_time": 581.0, "available_ms": 581000, "media_ms": 581000, "text": "シーン切替 第122回 時刻 581.00秒"}
+{"id": "bbb/vad_summary", "work": "bbb", "modality": "audio", "kind": "vad_summary", "available_ms": 596420, "media_ms": 596420, "text": "発話区間数 13 発話率 0.0229 音声 Big Buck Bunny"}
+{"id": "bbb/speech01", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 45730, "media_ms": 45730, "text": "発話区間 第1番 開始 45.73秒 終了 46.33秒"}
+{"id": "bbb/speech02", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 46500, "media_ms": 46500, "text": "発話区間 第2番 開始 46.50秒 終了 46.88秒"}
+{"id": "bbb/speech03", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 50270, "media_ms": 50270, "text": "発話区間 第3番 開始 50.27秒 終了 52.73秒"}
+{"id": "bbb/speech04", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 52870, "media_ms": 52870, "text": "発話区間 第4番 開始 52.87秒 終了 53.18秒"}
+{"id": "bbb/speech05", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 57990, "media_ms": 57990, "text": "発話区間 第5番 開始 57.99秒 終了 58.72秒"}
+{"id": "bbb/speech06", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 59750, "media_ms": 59750, "text": "発話区間 第6番 開始 59.75秒 終了 62.24秒"}
+{"id": "bbb/speech07", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 96030, "media_ms": 96030, "text": "発話区間 第7番 開始 96.03秒 終了 97.41秒"}
+{"id": "bbb/speech08", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 104770, "media_ms": 104770, "text": "発話区間 第8番 開始 104.77秒 終了 105.12秒"}
+{"id": "bbb/speech09", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 129030, "media_ms": 129030, "text": "発話区間 第9番 開始 129.03秒 終了 129.37秒"}
+{"id": "bbb/speech10", "work": "bbb", "modality": "audio", "kind": "speech_segment", "available_ms": 139520, "media_ms": 139520, "text": "発話区間 第10番 開始 139.52秒 終了 139.87秒"}
+{"id": "bbb/clap_summary", "work": "bbb", "modality": "audio", "kind": "clap_summary", "available_ms": 240000, "media_ms": 240000, "text": "音響タグ 上位 chirping_birds:32 church_bells:6 train:5 cow:4 car_horn:3 water_drops:2 最多 chirping_birds 音声抜粋 Big Buck Bunny"}
+{"id": "tos/meta", "work": "tos", "modality": "text", "kind": "meta", "available_ms": 0, "media_ms": 0, "text": "作品情報 Tears of Steel 尺 734.17秒 種別 live-action sci-fi ライセンス CC-BY-3.0 (Blender Foundation / Mango)"}
+{"id": "tos/cut001", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 1, "cut_time": 9.0, "available_ms": 9000, "media_ms": 9000, "text": "シーン切替 第1回 時刻 9.00秒"}
+{"id": "tos/cut002", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 2, "cut_time": 13.5, "available_ms": 13500, "media_ms": 13500, "text": "シーン切替 第2回 時刻 13.50秒"}
+{"id": "tos/cut003", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 3, "cut_time": 18.5, "available_ms": 18500, "media_ms": 18500, "text": "シーン切替 第3回 時刻 18.50秒"}
+{"id": "tos/cut004", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 4, "cut_time": 25.0, "available_ms": 25000, "media_ms": 25000, "text": "シーン切替 第4回 時刻 25.00秒"}
+{"id": "tos/cut005", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 5, "cut_time": 40.5, "available_ms": 40500, "media_ms": 40500, "text": "シーン切替 第5回 時刻 40.50秒"}
+{"id": "tos/cut006", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 6, "cut_time": 42.0, "available_ms": 42000, "media_ms": 42000, "text": "シーン切替 第6回 時刻 42.00秒"}
+{"id": "tos/cut007", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 7, "cut_time": 45.5, "available_ms": 45500, "media_ms": 45500, "text": "シーン切替 第7回 時刻 45.50秒"}
+{"id": "tos/cut008", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 8, "cut_time": 50.0, "available_ms": 50000, "media_ms": 50000, "text": "シーン切替 第8回 時刻 50.00秒"}
+{"id": "tos/cut009", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 9, "cut_time": 53.5, "available_ms": 53500, "media_ms": 53500, "text": "シーン切替 第9回 時刻 53.50秒"}
+{"id": "tos/cut010", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 10, "cut_time": 56.5, "available_ms": 56500, "media_ms": 56500, "text": "シーン切替 第10回 時刻 56.50秒"}
+{"id": "tos/cut011", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 11, "cut_time": 64.5, "available_ms": 64500, "media_ms": 64500, "text": "シーン切替 第11回 時刻 64.50秒"}
+{"id": "tos/cut012", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 12, "cut_time": 70.0, "available_ms": 70000, "media_ms": 70000, "text": "シーン切替 第12回 時刻 70.00秒"}
+{"id": "tos/cut013", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 13, "cut_time": 74.0, "available_ms": 74000, "media_ms": 74000, "text": "シーン切替 第13回 時刻 74.00秒"}
+{"id": "tos/cut014", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 14, "cut_time": 79.5, "available_ms": 79500, "media_ms": 79500, "text": "シーン切替 第14回 時刻 79.50秒"}
+{"id": "tos/cut015", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 15, "cut_time": 82.0, "available_ms": 82000, "media_ms": 82000, "text": "シーン切替 第15回 時刻 82.00秒"}
+{"id": "tos/cut016", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 16, "cut_time": 85.0, "available_ms": 85000, "media_ms": 85000, "text": "シーン切替 第16回 時刻 85.00秒"}
+{"id": "tos/cut017", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 17, "cut_time": 92.5, "available_ms": 92500, "media_ms": 92500, "text": "シーン切替 第17回 時刻 92.50秒"}
+{"id": "tos/cut018", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 18, "cut_time": 95.5, "available_ms": 95500, "media_ms": 95500, "text": "シーン切替 第18回 時刻 95.50秒"}
+{"id": "tos/cut019", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 19, "cut_time": 98.0, "available_ms": 98000, "media_ms": 98000, "text": "シーン切替 第19回 時刻 98.00秒"}
+{"id": "tos/cut020", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 20, "cut_time": 102.5, "available_ms": 102500, "media_ms": 102500, "text": "シーン切替 第20回 時刻 102.50秒"}
+{"id": "tos/cut021", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 21, "cut_time": 116.5, "available_ms": 116500, "media_ms": 116500, "text": "シーン切替 第21回 時刻 116.50秒"}
+{"id": "tos/cut022", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 22, "cut_time": 120.0, "available_ms": 120000, "media_ms": 120000, "text": "シーン切替 第22回 時刻 120.00秒"}
+{"id": "tos/cut023", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 23, "cut_time": 135.0, "available_ms": 135000, "media_ms": 135000, "text": "シーン切替 第23回 時刻 135.00秒"}
+{"id": "tos/cut024", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 24, "cut_time": 140.0, "available_ms": 140000, "media_ms": 140000, "text": "シーン切替 第24回 時刻 140.00秒"}
+{"id": "tos/cut025", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 25, "cut_time": 143.5, "available_ms": 143500, "media_ms": 143500, "text": "シーン切替 第25回 時刻 143.50秒"}
+{"id": "tos/cut026", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 26, "cut_time": 146.0, "available_ms": 146000, "media_ms": 146000, "text": "シーン切替 第26回 時刻 146.00秒"}
+{"id": "tos/cut027", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 27, "cut_time": 158.5, "available_ms": 158500, "media_ms": 158500, "text": "シーン切替 第27回 時刻 158.50秒"}
+{"id": "tos/cut028", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 28, "cut_time": 172.5, "available_ms": 172500, "media_ms": 172500, "text": "シーン切替 第28回 時刻 172.50秒"}
+{"id": "tos/cut029", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 29, "cut_time": 183.5, "available_ms": 183500, "media_ms": 183500, "text": "シーン切替 第29回 時刻 183.50秒"}
+{"id": "tos/cut030", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 30, "cut_time": 189.5, "available_ms": 189500, "media_ms": 189500, "text": "シーン切替 第30回 時刻 189.50秒"}
+{"id": "tos/cut031", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 31, "cut_time": 198.5, "available_ms": 198500, "media_ms": 198500, "text": "シーン切替 第31回 時刻 198.50秒"}
+{"id": "tos/cut032", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 32, "cut_time": 201.0, "available_ms": 201000, "media_ms": 201000, "text": "シーン切替 第32回 時刻 201.00秒"}
+{"id": "tos/cut033", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 33, "cut_time": 208.5, "available_ms": 208500, "media_ms": 208500, "text": "シーン切替 第33回 時刻 208.50秒"}
+{"id": "tos/cut034", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 34, "cut_time": 212.5, "available_ms": 212500, "media_ms": 212500, "text": "シーン切替 第34回 時刻 212.50秒"}
+{"id": "tos/cut035", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 35, "cut_time": 214.0, "available_ms": 214000, "media_ms": 214000, "text": "シーン切替 第35回 時刻 214.00秒"}
+{"id": "tos/cut036", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 36, "cut_time": 215.5, "available_ms": 215500, "media_ms": 215500, "text": "シーン切替 第36回 時刻 215.50秒"}
+{"id": "tos/cut037", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 37, "cut_time": 216.0, "available_ms": 216000, "media_ms": 216000, "text": "シーン切替 第37回 時刻 216.00秒"}
+{"id": "tos/cut038", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 38, "cut_time": 225.0, "available_ms": 225000, "media_ms": 225000, "text": "シーン切替 第38回 時刻 225.00秒"}
+{"id": "tos/cut039", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 39, "cut_time": 234.5, "available_ms": 234500, "media_ms": 234500, "text": "シーン切替 第39回 時刻 234.50秒"}
+{"id": "tos/cut040", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 40, "cut_time": 238.5, "available_ms": 238500, "media_ms": 238500, "text": "シーン切替 第40回 時刻 238.50秒"}
+{"id": "tos/cut041", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 41, "cut_time": 253.5, "available_ms": 253500, "media_ms": 253500, "text": "シーン切替 第41回 時刻 253.50秒"}
+{"id": "tos/cut042", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 42, "cut_time": 258.0, "available_ms": 258000, "media_ms": 258000, "text": "シーン切替 第42回 時刻 258.00秒"}
+{"id": "tos/cut043", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 43, "cut_time": 297.5, "available_ms": 297500, "media_ms": 297500, "text": "シーン切替 第43回 時刻 297.50秒"}
+{"id": "tos/cut044", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 44, "cut_time": 299.0, "available_ms": 299000, "media_ms": 299000, "text": "シーン切替 第44回 時刻 299.00秒"}
+{"id": "tos/cut045", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 45, "cut_time": 302.5, "available_ms": 302500, "media_ms": 302500, "text": "シーン切替 第45回 時刻 302.50秒"}
+{"id": "tos/cut046", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 46, "cut_time": 307.5, "available_ms": 307500, "media_ms": 307500, "text": "シーン切替 第46回 時刻 307.50秒"}
+{"id": "tos/cut047", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 47, "cut_time": 310.5, "available_ms": 310500, "media_ms": 310500, "text": "シーン切替 第47回 時刻 310.50秒"}
+{"id": "tos/cut048", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 48, "cut_time": 312.5, "available_ms": 312500, "media_ms": 312500, "text": "シーン切替 第48回 時刻 312.50秒"}
+{"id": "tos/cut049", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 49, "cut_time": 315.5, "available_ms": 315500, "media_ms": 315500, "text": "シーン切替 第49回 時刻 315.50秒"}
+{"id": "tos/cut050", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 50, "cut_time": 320.0, "available_ms": 320000, "media_ms": 320000, "text": "シーン切替 第50回 時刻 320.00秒"}
+{"id": "tos/cut051", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 51, "cut_time": 322.0, "available_ms": 322000, "media_ms": 322000, "text": "シーン切替 第51回 時刻 322.00秒"}
+{"id": "tos/cut052", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 52, "cut_time": 324.0, "available_ms": 324000, "media_ms": 324000, "text": "シーン切替 第52回 時刻 324.00秒"}
+{"id": "tos/cut053", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 53, "cut_time": 328.5, "available_ms": 328500, "media_ms": 328500, "text": "シーン切替 第53回 時刻 328.50秒"}
+{"id": "tos/cut054", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 54, "cut_time": 330.5, "available_ms": 330500, "media_ms": 330500, "text": "シーン切替 第54回 時刻 330.50秒"}
+{"id": "tos/cut055", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 55, "cut_time": 339.0, "available_ms": 339000, "media_ms": 339000, "text": "シーン切替 第55回 時刻 339.00秒"}
+{"id": "tos/cut056", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 56, "cut_time": 341.0, "available_ms": 341000, "media_ms": 341000, "text": "シーン切替 第56回 時刻 341.00秒"}
+{"id": "tos/cut057", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 57, "cut_time": 348.5, "available_ms": 348500, "media_ms": 348500, "text": "シーン切替 第57回 時刻 348.50秒"}
+{"id": "tos/cut058", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 58, "cut_time": 350.0, "available_ms": 350000, "media_ms": 350000, "text": "シーン切替 第58回 時刻 350.00秒"}
+{"id": "tos/cut059", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 59, "cut_time": 352.5, "available_ms": 352500, "media_ms": 352500, "text": "シーン切替 第59回 時刻 352.50秒"}
+{"id": "tos/cut060", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 60, "cut_time": 356.5, "available_ms": 356500, "media_ms": 356500, "text": "シーン切替 第60回 時刻 356.50秒"}
+{"id": "tos/cut061", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 61, "cut_time": 362.0, "available_ms": 362000, "media_ms": 362000, "text": "シーン切替 第61回 時刻 362.00秒"}
+{"id": "tos/cut062", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 62, "cut_time": 364.5, "available_ms": 364500, "media_ms": 364500, "text": "シーン切替 第62回 時刻 364.50秒"}
+{"id": "tos/cut063", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 63, "cut_time": 367.5, "available_ms": 367500, "media_ms": 367500, "text": "シーン切替 第63回 時刻 367.50秒"}
+{"id": "tos/cut064", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 64, "cut_time": 369.0, "available_ms": 369000, "media_ms": 369000, "text": "シーン切替 第64回 時刻 369.00秒"}
+{"id": "tos/cut065", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 65, "cut_time": 371.5, "available_ms": 371500, "media_ms": 371500, "text": "シーン切替 第65回 時刻 371.50秒"}
+{"id": "tos/cut066", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 66, "cut_time": 374.0, "available_ms": 374000, "media_ms": 374000, "text": "シーン切替 第66回 時刻 374.00秒"}
+{"id": "tos/cut067", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 67, "cut_time": 376.0, "available_ms": 376000, "media_ms": 376000, "text": "シーン切替 第67回 時刻 376.00秒"}
+{"id": "tos/cut068", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 68, "cut_time": 378.0, "available_ms": 378000, "media_ms": 378000, "text": "シーン切替 第68回 時刻 378.00秒"}
+{"id": "tos/cut069", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 69, "cut_time": 383.0, "available_ms": 383000, "media_ms": 383000, "text": "シーン切替 第69回 時刻 383.00秒"}
+{"id": "tos/cut070", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 70, "cut_time": 385.5, "available_ms": 385500, "media_ms": 385500, "text": "シーン切替 第70回 時刻 385.50秒"}
+{"id": "tos/cut071", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 71, "cut_time": 387.0, "available_ms": 387000, "media_ms": 387000, "text": "シーン切替 第71回 時刻 387.00秒"}
+{"id": "tos/cut072", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 72, "cut_time": 389.0, "available_ms": 389000, "media_ms": 389000, "text": "シーン切替 第72回 時刻 389.00秒"}
+{"id": "tos/cut073", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 73, "cut_time": 390.0, "available_ms": 390000, "media_ms": 390000, "text": "シーン切替 第73回 時刻 390.00秒"}
+{"id": "tos/cut074", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 74, "cut_time": 392.5, "available_ms": 392500, "media_ms": 392500, "text": "シーン切替 第74回 時刻 392.50秒"}
+{"id": "tos/cut075", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 75, "cut_time": 399.0, "available_ms": 399000, "media_ms": 399000, "text": "シーン切替 第75回 時刻 399.00秒"}
+{"id": "tos/cut076", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 76, "cut_time": 400.5, "available_ms": 400500, "media_ms": 400500, "text": "シーン切替 第76回 時刻 400.50秒"}
+{"id": "tos/cut077", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 77, "cut_time": 404.0, "available_ms": 404000, "media_ms": 404000, "text": "シーン切替 第77回 時刻 404.00秒"}
+{"id": "tos/cut078", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 78, "cut_time": 409.0, "available_ms": 409000, "media_ms": 409000, "text": "シーン切替 第78回 時刻 409.00秒"}
+{"id": "tos/cut079", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 79, "cut_time": 412.0, "available_ms": 412000, "media_ms": 412000, "text": "シーン切替 第79回 時刻 412.00秒"}
+{"id": "tos/cut080", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 80, "cut_time": 415.0, "available_ms": 415000, "media_ms": 415000, "text": "シーン切替 第80回 時刻 415.00秒"}
+{"id": "tos/cut081", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 81, "cut_time": 417.0, "available_ms": 417000, "media_ms": 417000, "text": "シーン切替 第81回 時刻 417.00秒"}
+{"id": "tos/cut082", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 82, "cut_time": 419.0, "available_ms": 419000, "media_ms": 419000, "text": "シーン切替 第82回 時刻 419.00秒"}
+{"id": "tos/cut083", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 83, "cut_time": 425.5, "available_ms": 425500, "media_ms": 425500, "text": "シーン切替 第83回 時刻 425.50秒"}
+{"id": "tos/cut084", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 84, "cut_time": 428.0, "available_ms": 428000, "media_ms": 428000, "text": "シーン切替 第84回 時刻 428.00秒"}
+{"id": "tos/cut085", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 85, "cut_time": 431.5, "available_ms": 431500, "media_ms": 431500, "text": "シーン切替 第85回 時刻 431.50秒"}
+{"id": "tos/cut086", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 86, "cut_time": 434.0, "available_ms": 434000, "media_ms": 434000, "text": "シーン切替 第86回 時刻 434.00秒"}
+{"id": "tos/cut087", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 87, "cut_time": 438.5, "available_ms": 438500, "media_ms": 438500, "text": "シーン切替 第87回 時刻 438.50秒"}
+{"id": "tos/cut088", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 88, "cut_time": 441.0, "available_ms": 441000, "media_ms": 441000, "text": "シーン切替 第88回 時刻 441.00秒"}
+{"id": "tos/cut089", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 89, "cut_time": 445.0, "available_ms": 445000, "media_ms": 445000, "text": "シーン切替 第89回 時刻 445.00秒"}
+{"id": "tos/cut090", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 90, "cut_time": 445.5, "available_ms": 445500, "media_ms": 445500, "text": "シーン切替 第90回 時刻 445.50秒"}
+{"id": "tos/cut091", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 91, "cut_time": 465.0, "available_ms": 465000, "media_ms": 465000, "text": "シーン切替 第91回 時刻 465.00秒"}
+{"id": "tos/cut092", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 92, "cut_time": 480.0, "available_ms": 480000, "media_ms": 480000, "text": "シーン切替 第92回 時刻 480.00秒"}
+{"id": "tos/cut093", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 93, "cut_time": 482.0, "available_ms": 482000, "media_ms": 482000, "text": "シーン切替 第93回 時刻 482.00秒"}
+{"id": "tos/cut094", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 94, "cut_time": 482.5, "available_ms": 482500, "media_ms": 482500, "text": "シーン切替 第94回 時刻 482.50秒"}
+{"id": "tos/cut095", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 95, "cut_time": 483.5, "available_ms": 483500, "media_ms": 483500, "text": "シーン切替 第95回 時刻 483.50秒"}
+{"id": "tos/cut096", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 96, "cut_time": 485.5, "available_ms": 485500, "media_ms": 485500, "text": "シーン切替 第96回 時刻 485.50秒"}
+{"id": "tos/cut097", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 97, "cut_time": 488.0, "available_ms": 488000, "media_ms": 488000, "text": "シーン切替 第97回 時刻 488.00秒"}
+{"id": "tos/cut098", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 98, "cut_time": 488.5, "available_ms": 488500, "media_ms": 488500, "text": "シーン切替 第98回 時刻 488.50秒"}
+{"id": "tos/cut099", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 99, "cut_time": 489.5, "available_ms": 489500, "media_ms": 489500, "text": "シーン切替 第99回 時刻 489.50秒"}
+{"id": "tos/cut100", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 100, "cut_time": 498.0, "available_ms": 498000, "media_ms": 498000, "text": "シーン切替 第100回 時刻 498.00秒"}
+{"id": "tos/cut101", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 101, "cut_time": 502.5, "available_ms": 502500, "media_ms": 502500, "text": "シーン切替 第101回 時刻 502.50秒"}
+{"id": "tos/cut102", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 102, "cut_time": 506.0, "available_ms": 506000, "media_ms": 506000, "text": "シーン切替 第102回 時刻 506.00秒"}
+{"id": "tos/cut103", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 103, "cut_time": 510.0, "available_ms": 510000, "media_ms": 510000, "text": "シーン切替 第103回 時刻 510.00秒"}
+{"id": "tos/cut104", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 104, "cut_time": 518.0, "available_ms": 518000, "media_ms": 518000, "text": "シーン切替 第104回 時刻 518.00秒"}
+{"id": "tos/cut105", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 105, "cut_time": 521.0, "available_ms": 521000, "media_ms": 521000, "text": "シーン切替 第105回 時刻 521.00秒"}
+{"id": "tos/cut106", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 106, "cut_time": 537.5, "available_ms": 537500, "media_ms": 537500, "text": "シーン切替 第106回 時刻 537.50秒"}
+{"id": "tos/cut107", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 107, "cut_time": 539.0, "available_ms": 539000, "media_ms": 539000, "text": "シーン切替 第107回 時刻 539.00秒"}
+{"id": "tos/cut108", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 108, "cut_time": 543.0, "available_ms": 543000, "media_ms": 543000, "text": "シーン切替 第108回 時刻 543.00秒"}
+{"id": "tos/cut109", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 109, "cut_time": 557.0, "available_ms": 557000, "media_ms": 557000, "text": "シーン切替 第109回 時刻 557.00秒"}
+{"id": "tos/cut110", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 110, "cut_time": 564.5, "available_ms": 564500, "media_ms": 564500, "text": "シーン切替 第110回 時刻 564.50秒"}
+{"id": "tos/cut111", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 111, "cut_time": 571.0, "available_ms": 571000, "media_ms": 571000, "text": "シーン切替 第111回 時刻 571.00秒"}
+{"id": "tos/cut112", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 112, "cut_time": 588.0, "available_ms": 588000, "media_ms": 588000, "text": "シーン切替 第112回 時刻 588.00秒"}
+{"id": "tos/cut113", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 113, "cut_time": 594.0, "available_ms": 594000, "media_ms": 594000, "text": "シーン切替 第113回 時刻 594.00秒"}
+{"id": "tos/cut114", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 114, "cut_time": 597.5, "available_ms": 597500, "media_ms": 597500, "text": "シーン切替 第114回 時刻 597.50秒"}
+{"id": "tos/cut115", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 115, "cut_time": 601.0, "available_ms": 601000, "media_ms": 601000, "text": "シーン切替 第115回 時刻 601.00秒"}
+{"id": "tos/cut116", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 116, "cut_time": 602.0, "available_ms": 602000, "media_ms": 602000, "text": "シーン切替 第116回 時刻 602.00秒"}
+{"id": "tos/cut117", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 117, "cut_time": 604.5, "available_ms": 604500, "media_ms": 604500, "text": "シーン切替 第117回 時刻 604.50秒"}
+{"id": "tos/cut118", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 118, "cut_time": 709.5, "available_ms": 709500, "media_ms": 709500, "text": "シーン切替 第118回 時刻 709.50秒"}
+{"id": "tos/cut119", "work": "tos", "modality": "visual", "kind": "cut", "cut_index": 119, "cut_time": 730.5, "available_ms": 730500, "media_ms": 730500, "text": "シーン切替 第119回 時刻 730.50秒"}
+{"id": "tos/vad_summary", "work": "tos", "modality": "audio", "kind": "vad_summary", "available_ms": 734170, "media_ms": 734170, "text": "発話区間数 83 発話率 0.1306 音声 Tears of Steel"}
+{"id": "tos/speech01", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 4710, "media_ms": 4710, "text": "発話区間 第1番 開始 4.71秒 終了 6.49秒"}
+{"id": "tos/speech02", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 6880, "media_ms": 6880, "text": "発話区間 第2番 開始 6.88秒 終了 8.16秒"}
+{"id": "tos/speech03", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 8420, "media_ms": 8420, "text": "発話区間 第3番 開始 8.42秒 終了 8.93秒"}
+{"id": "tos/speech04", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 9310, "media_ms": 9310, "text": "発話区間 第4番 開始 9.31秒 終了 9.76秒"}
+{"id": "tos/speech05", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 10240, "media_ms": 10240, "text": "発話区間 第5番 開始 10.24秒 終了 11.20秒"}
+{"id": "tos/speech06", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 23650, "media_ms": 23650, "text": "発話区間 第6番 開始 23.65秒 終了 27.13秒"}
+{"id": "tos/speech07", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 27300, "media_ms": 27300, "text": "発話区間 第7番 開始 27.30秒 終了 30.21秒"}
+{"id": "tos/speech08", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 30470, "media_ms": 30470, "text": "発話区間 第8番 開始 30.47秒 終了 32.38秒"}
+{"id": "tos/speech09", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 32580, "media_ms": 32580, "text": "発話区間 第9番 開始 32.58秒 終了 34.46秒"}
+{"id": "tos/speech10", "work": "tos", "modality": "audio", "kind": "speech_segment", "available_ms": 34590, "media_ms": 34590, "text": "発話区間 第10番 開始 34.59秒 終了 36.06秒"}
+{"id": "tos/clap_summary", "work": "tos", "modality": "audio", "kind": "clap_summary", "available_ms": 240000, "media_ms": 240000, "text": "音響タグ 上位 footsteps:10 glass_breaking:9 cow:6 chirping_birds:5 siren:5 train:4 最多 footsteps 音声抜粋 Tears of Steel"}
+{"id": "ed/meta", "work": "ed", "modality": "text", "kind": "meta", "available_ms": 0, "media_ms": 0, "text": "作品情報 Elephants Dream 尺 653.79秒 種別 3D surreal animation ライセンス CC-BY-2.5 (Orange Open Movie Project)"}
+{"id": "ed/cut001", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 1, "cut_time": 27.5, "available_ms": 27500, "media_ms": 27500, "text": "シーン切替 第1回 時刻 27.50秒"}
+{"id": "ed/cut002", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 2, "cut_time": 30.0, "available_ms": 30000, "media_ms": 30000, "text": "シーン切替 第2回 時刻 30.00秒"}
+{"id": "ed/cut003", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 3, "cut_time": 30.5, "available_ms": 30500, "media_ms": 30500, "text": "シーン切替 第3回 時刻 30.50秒"}
+{"id": "ed/cut004", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 4, "cut_time": 31.5, "available_ms": 31500, "media_ms": 31500, "text": "シーン切替 第4回 時刻 31.50秒"}
+{"id": "ed/cut005", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 5, "cut_time": 50.0, "available_ms": 50000, "media_ms": 50000, "text": "シーン切替 第5回 時刻 50.00秒"}
+{"id": "ed/cut006", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 6, "cut_time": 55.0, "available_ms": 55000, "media_ms": 55000, "text": "シーン切替 第6回 時刻 55.00秒"}
+{"id": "ed/cut007", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 7, "cut_time": 63.5, "available_ms": 63500, "media_ms": 63500, "text": "シーン切替 第7回 時刻 63.50秒"}
+{"id": "ed/cut008", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 8, "cut_time": 69.5, "available_ms": 69500, "media_ms": 69500, "text": "シーン切替 第8回 時刻 69.50秒"}
+{"id": "ed/cut009", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 9, "cut_time": 80.5, "available_ms": 80500, "media_ms": 80500, "text": "シーン切替 第9回 時刻 80.50秒"}
+{"id": "ed/cut010", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 10, "cut_time": 87.5, "available_ms": 87500, "media_ms": 87500, "text": "シーン切替 第10回 時刻 87.50秒"}
+{"id": "ed/cut011", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 11, "cut_time": 159.5, "available_ms": 159500, "media_ms": 159500, "text": "シーン切替 第11回 時刻 159.50秒"}
+{"id": "ed/cut012", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 12, "cut_time": 161.0, "available_ms": 161000, "media_ms": 161000, "text": "シーン切替 第12回 時刻 161.00秒"}
+{"id": "ed/cut013", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 13, "cut_time": 167.5, "available_ms": 167500, "media_ms": 167500, "text": "シーン切替 第13回 時刻 167.50秒"}
+{"id": "ed/cut014", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 14, "cut_time": 174.5, "available_ms": 174500, "media_ms": 174500, "text": "シーン切替 第14回 時刻 174.50秒"}
+{"id": "ed/cut015", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 15, "cut_time": 213.0, "available_ms": 213000, "media_ms": 213000, "text": "シーン切替 第15回 時刻 213.00秒"}
+{"id": "ed/cut016", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 16, "cut_time": 233.0, "available_ms": 233000, "media_ms": 233000, "text": "シーン切替 第16回 時刻 233.00秒"}
+{"id": "ed/cut017", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 17, "cut_time": 239.0, "available_ms": 239000, "media_ms": 239000, "text": "シーン切替 第17回 時刻 239.00秒"}
+{"id": "ed/cut018", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 18, "cut_time": 243.0, "available_ms": 243000, "media_ms": 243000, "text": "シーン切替 第18回 時刻 243.00秒"}
+{"id": "ed/cut019", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 19, "cut_time": 244.5, "available_ms": 244500, "media_ms": 244500, "text": "シーン切替 第19回 時刻 244.50秒"}
+{"id": "ed/cut020", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 20, "cut_time": 246.5, "available_ms": 246500, "media_ms": 246500, "text": "シーン切替 第20回 時刻 246.50秒"}
+{"id": "ed/cut021", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 21, "cut_time": 281.0, "available_ms": 281000, "media_ms": 281000, "text": "シーン切替 第21回 時刻 281.00秒"}
+{"id": "ed/cut022", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 22, "cut_time": 282.0, "available_ms": 282000, "media_ms": 282000, "text": "シーン切替 第22回 時刻 282.00秒"}
+{"id": "ed/cut023", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 23, "cut_time": 292.5, "available_ms": 292500, "media_ms": 292500, "text": "シーン切替 第23回 時刻 292.50秒"}
+{"id": "ed/cut024", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 24, "cut_time": 306.0, "available_ms": 306000, "media_ms": 306000, "text": "シーン切替 第24回 時刻 306.00秒"}
+{"id": "ed/cut025", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 25, "cut_time": 307.5, "available_ms": 307500, "media_ms": 307500, "text": "シーン切替 第25回 時刻 307.50秒"}
+{"id": "ed/cut026", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 26, "cut_time": 308.5, "available_ms": 308500, "media_ms": 308500, "text": "シーン切替 第26回 時刻 308.50秒"}
+{"id": "ed/cut027", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 27, "cut_time": 317.5, "available_ms": 317500, "media_ms": 317500, "text": "シーン切替 第27回 時刻 317.50秒"}
+{"id": "ed/cut028", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 28, "cut_time": 320.0, "available_ms": 320000, "media_ms": 320000, "text": "シーン切替 第28回 時刻 320.00秒"}
+{"id": "ed/cut029", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 29, "cut_time": 325.5, "available_ms": 325500, "media_ms": 325500, "text": "シーン切替 第29回 時刻 325.50秒"}
+{"id": "ed/cut030", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 30, "cut_time": 336.0, "available_ms": 336000, "media_ms": 336000, "text": "シーン切替 第30回 時刻 336.00秒"}
+{"id": "ed/cut031", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 31, "cut_time": 336.5, "available_ms": 336500, "media_ms": 336500, "text": "シーン切替 第31回 時刻 336.50秒"}
+{"id": "ed/cut032", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 32, "cut_time": 338.0, "available_ms": 338000, "media_ms": 338000, "text": "シーン切替 第32回 時刻 338.00秒"}
+{"id": "ed/cut033", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 33, "cut_time": 341.5, "available_ms": 341500, "media_ms": 341500, "text": "シーン切替 第33回 時刻 341.50秒"}
+{"id": "ed/cut034", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 34, "cut_time": 344.5, "available_ms": 344500, "media_ms": 344500, "text": "シーン切替 第34回 時刻 344.50秒"}
+{"id": "ed/cut035", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 35, "cut_time": 345.5, "available_ms": 345500, "media_ms": 345500, "text": "シーン切替 第35回 時刻 345.50秒"}
+{"id": "ed/cut036", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 36, "cut_time": 346.0, "available_ms": 346000, "media_ms": 346000, "text": "シーン切替 第36回 時刻 346.00秒"}
+{"id": "ed/cut037", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 37, "cut_time": 346.5, "available_ms": 346500, "media_ms": 346500, "text": "シーン切替 第37回 時刻 346.50秒"}
+{"id": "ed/cut038", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 38, "cut_time": 349.5, "available_ms": 349500, "media_ms": 349500, "text": "シーン切替 第38回 時刻 349.50秒"}
+{"id": "ed/cut039", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 39, "cut_time": 352.0, "available_ms": 352000, "media_ms": 352000, "text": "シーン切替 第39回 時刻 352.00秒"}
+{"id": "ed/cut040", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 40, "cut_time": 352.5, "available_ms": 352500, "media_ms": 352500, "text": "シーン切替 第40回 時刻 352.50秒"}
+{"id": "ed/cut041", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 41, "cut_time": 370.0, "available_ms": 370000, "media_ms": 370000, "text": "シーン切替 第41回 時刻 370.00秒"}
+{"id": "ed/cut042", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 42, "cut_time": 377.5, "available_ms": 377500, "media_ms": 377500, "text": "シーン切替 第42回 時刻 377.50秒"}
+{"id": "ed/cut043", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 43, "cut_time": 378.0, "available_ms": 378000, "media_ms": 378000, "text": "シーン切替 第43回 時刻 378.00秒"}
+{"id": "ed/cut044", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 44, "cut_time": 378.5, "available_ms": 378500, "media_ms": 378500, "text": "シーン切替 第44回 時刻 378.50秒"}
+{"id": "ed/cut045", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 45, "cut_time": 379.5, "available_ms": 379500, "media_ms": 379500, "text": "シーン切替 第45回 時刻 379.50秒"}
+{"id": "ed/cut046", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 46, "cut_time": 385.0, "available_ms": 385000, "media_ms": 385000, "text": "シーン切替 第46回 時刻 385.00秒"}
+{"id": "ed/cut047", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 47, "cut_time": 385.5, "available_ms": 385500, "media_ms": 385500, "text": "シーン切替 第47回 時刻 385.50秒"}
+{"id": "ed/cut048", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 48, "cut_time": 396.5, "available_ms": 396500, "media_ms": 396500, "text": "シーン切替 第48回 時刻 396.50秒"}
+{"id": "ed/cut049", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 49, "cut_time": 399.0, "available_ms": 399000, "media_ms": 399000, "text": "シーン切替 第49回 時刻 399.00秒"}
+{"id": "ed/cut050", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 50, "cut_time": 405.0, "available_ms": 405000, "media_ms": 405000, "text": "シーン切替 第50回 時刻 405.00秒"}
+{"id": "ed/cut051", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 51, "cut_time": 408.0, "available_ms": 408000, "media_ms": 408000, "text": "シーン切替 第51回 時刻 408.00秒"}
+{"id": "ed/cut052", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 52, "cut_time": 408.5, "available_ms": 408500, "media_ms": 408500, "text": "シーン切替 第52回 時刻 408.50秒"}
+{"id": "ed/cut053", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 53, "cut_time": 409.5, "available_ms": 409500, "media_ms": 409500, "text": "シーン切替 第53回 時刻 409.50秒"}
+{"id": "ed/cut054", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 54, "cut_time": 415.0, "available_ms": 415000, "media_ms": 415000, "text": "シーン切替 第54回 時刻 415.00秒"}
+{"id": "ed/cut055", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 55, "cut_time": 416.0, "available_ms": 416000, "media_ms": 416000, "text": "シーン切替 第55回 時刻 416.00秒"}
+{"id": "ed/cut056", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 56, "cut_time": 416.5, "available_ms": 416500, "media_ms": 416500, "text": "シーン切替 第56回 時刻 416.50秒"}
+{"id": "ed/cut057", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 57, "cut_time": 419.0, "available_ms": 419000, "media_ms": 419000, "text": "シーン切替 第57回 時刻 419.00秒"}
+{"id": "ed/cut058", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 58, "cut_time": 421.0, "available_ms": 421000, "media_ms": 421000, "text": "シーン切替 第58回 時刻 421.00秒"}
+{"id": "ed/cut059", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 59, "cut_time": 423.5, "available_ms": 423500, "media_ms": 423500, "text": "シーン切替 第59回 時刻 423.50秒"}
+{"id": "ed/cut060", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 60, "cut_time": 426.5, "available_ms": 426500, "media_ms": 426500, "text": "シーン切替 第60回 時刻 426.50秒"}
+{"id": "ed/cut061", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 61, "cut_time": 427.5, "available_ms": 427500, "media_ms": 427500, "text": "シーン切替 第61回 時刻 427.50秒"}
+{"id": "ed/cut062", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 62, "cut_time": 428.0, "available_ms": 428000, "media_ms": 428000, "text": "シーン切替 第62回 時刻 428.00秒"}
+{"id": "ed/cut063", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 63, "cut_time": 440.5, "available_ms": 440500, "media_ms": 440500, "text": "シーン切替 第63回 時刻 440.50秒"}
+{"id": "ed/cut064", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 64, "cut_time": 444.0, "available_ms": 444000, "media_ms": 444000, "text": "シーン切替 第64回 時刻 444.00秒"}
+{"id": "ed/cut065", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 65, "cut_time": 451.0, "available_ms": 451000, "media_ms": 451000, "text": "シーン切替 第65回 時刻 451.00秒"}
+{"id": "ed/cut066", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 66, "cut_time": 456.5, "available_ms": 456500, "media_ms": 456500, "text": "シーン切替 第66回 時刻 456.50秒"}
+{"id": "ed/cut067", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 67, "cut_time": 461.5, "available_ms": 461500, "media_ms": 461500, "text": "シーン切替 第67回 時刻 461.50秒"}
+{"id": "ed/cut068", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 68, "cut_time": 467.0, "available_ms": 467000, "media_ms": 467000, "text": "シーン切替 第68回 時刻 467.00秒"}
+{"id": "ed/cut069", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 69, "cut_time": 469.0, "available_ms": 469000, "media_ms": 469000, "text": "シーン切替 第69回 時刻 469.00秒"}
+{"id": "ed/cut070", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 70, "cut_time": 472.0, "available_ms": 472000, "media_ms": 472000, "text": "シーン切替 第70回 時刻 472.00秒"}
+{"id": "ed/cut071", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 71, "cut_time": 475.0, "available_ms": 475000, "media_ms": 475000, "text": "シーン切替 第71回 時刻 475.00秒"}
+{"id": "ed/cut072", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 72, "cut_time": 477.0, "available_ms": 477000, "media_ms": 477000, "text": "シーン切替 第72回 時刻 477.00秒"}
+{"id": "ed/cut073", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 73, "cut_time": 481.5, "available_ms": 481500, "media_ms": 481500, "text": "シーン切替 第73回 時刻 481.50秒"}
+{"id": "ed/cut074", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 74, "cut_time": 516.0, "available_ms": 516000, "media_ms": 516000, "text": "シーン切替 第74回 時刻 516.00秒"}
+{"id": "ed/cut075", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 75, "cut_time": 519.0, "available_ms": 519000, "media_ms": 519000, "text": "シーン切替 第75回 時刻 519.00秒"}
+{"id": "ed/cut076", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 76, "cut_time": 544.5, "available_ms": 544500, "media_ms": 544500, "text": "シーン切替 第76回 時刻 544.50秒"}
+{"id": "ed/cut077", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 77, "cut_time": 579.5, "available_ms": 579500, "media_ms": 579500, "text": "シーン切替 第77回 時刻 579.50秒"}
+{"id": "ed/cut078", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 78, "cut_time": 642.5, "available_ms": 642500, "media_ms": 642500, "text": "シーン切替 第78回 時刻 642.50秒"}
+{"id": "ed/cut079", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 79, "cut_time": 643.5, "available_ms": 643500, "media_ms": 643500, "text": "シーン切替 第79回 時刻 643.50秒"}
+{"id": "ed/cut080", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 80, "cut_time": 645.0, "available_ms": 645000, "media_ms": 645000, "text": "シーン切替 第80回 時刻 645.00秒"}
+{"id": "ed/cut081", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 81, "cut_time": 648.0, "available_ms": 648000, "media_ms": 648000, "text": "シーン切替 第81回 時刻 648.00秒"}
+{"id": "ed/cut082", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 82, "cut_time": 650.5, "available_ms": 650500, "media_ms": 650500, "text": "シーン切替 第82回 時刻 650.50秒"}
+{"id": "ed/cut083", "work": "ed", "modality": "visual", "kind": "cut", "cut_index": 83, "cut_time": 652.0, "available_ms": 652000, "media_ms": 652000, "text": "シーン切替 第83回 時刻 652.00秒"}
+{"id": "ed/vad_summary", "work": "ed", "modality": "audio", "kind": "vad_summary", "available_ms": 653790, "media_ms": 653790, "text": "発話区間数 93 発話率 0.2493 音声 Elephants Dream"}
+{"id": "ed/speech01", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 14880, "media_ms": 14880, "text": "発話区間 第1番 開始 14.88秒 終了 24.93秒"}
+{"id": "ed/speech02", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 25030, "media_ms": 25030, "text": "発話区間 第2番 開始 25.03秒 終了 26.14秒"}
+{"id": "ed/speech03", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 26270, "media_ms": 26270, "text": "発話区間 第3番 開始 26.27秒 終了 31.97秒"}
+{"id": "ed/speech04", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 46820, "media_ms": 46820, "text": "発話区間 第4番 開始 46.82秒 終了 47.68秒"}
+{"id": "ed/speech05", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 51140, "media_ms": 51140, "text": "発話区間 第5番 開始 51.14秒 終了 51.49秒"}
+{"id": "ed/speech06", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 52100, "media_ms": 52100, "text": "発話区間 第6番 開始 52.10秒 終了 53.18秒"}
+{"id": "ed/speech07", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 53570, "media_ms": 53570, "text": "発話区間 第7番 開始 53.57秒 終了 54.14秒"}
+{"id": "ed/speech08", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 54310, "media_ms": 54310, "text": "発話区間 第8番 開始 54.31秒 終了 54.65秒"}
+{"id": "ed/speech09", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 55680, "media_ms": 55680, "text": "発話区間 第9番 開始 55.68秒 終了 60.51秒"}
+{"id": "ed/speech10", "work": "ed", "modality": "audio", "kind": "speech_segment", "available_ms": 60710, "media_ms": 60710, "text": "発話区間 第10番 開始 60.71秒 終了 63.04秒"}
+{"id": "ed/clap_summary", "work": "ed", "modality": "audio", "kind": "clap_summary", "available_ms": 240000, "media_ms": 240000, "text": "音響タグ 上位 laughing:11 crying_baby:10 door_wood_creaks:9 water_drops:8 rain:4 chirping_birds:2 最多 laughing 音声抜粋 Elephants Dream"}

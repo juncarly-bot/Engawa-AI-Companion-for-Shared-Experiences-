@@ -1,0 +1,168 @@
+{
+  "phase": 0,
+  "cu_audit": {
+    "stage4_reported_total_cu": 1.58,
+    "stage4_start": 124.03,
+    "stage4_final": 122.45,
+    "stage4_documented_buckets_sum": 1.71,
+    "difference": 0.13,
+    "explanation": "0.13 CU was double-counted: 'initial CLI trouble/orphan cleanup ~0.31' already equals 0.18 (124.03->123.85) + 0.13 (122.80->122.67); the same 0.13 was also listed separately as 'L4 reallocation failure/orphan stop 0.13'. Correct unique milestone deltas: 0.18 + 1.05 + 0.13 + 0.22 = 1.58 = 124.03-122.45.",
+    "unique_buckets_corrected": {
+      "early_cli_trouble_124.03_to_123.85": 0.18,
+      "l4_audio_eval_and_loss_123.85_to_122.80": 1.05,
+      "l4_realloc_fail_orphan_stop_122.80_to_122.67": 0.13,
+      "t4_esc_coco_eval_122.67_to_122.45": 0.22,
+      "sum": 1.58
+    }
+  },
+  "number_audit": {
+    "n_number_queries": 28,
+    "full_raw_hits": 25,
+    "full_raw_fails": 3,
+    "failure_details": [
+      {
+        "id": "botchan/num/千",
+        "work": "botchan",
+        "query": "「千」を含む場面は？",
+        "span": "千",
+        "target_id": "botchan/c0351",
+        "target_text": "山嵐は委細構わず、ステッキを持って来て、踏破千山万岳烟と真中へ出て独りで隠し芸を演じている。ところへ野だがすでに紀伊の国を済まして、かっぽれを済まして、棚の達磨さんを済して丸裸の越中褌一つになって、棕梠箒を小脇に抱い込んで、日清談判破裂して……と座敷中練りあるき出した。まるで気違いだ。",
+        "target_rank_full": null,
+        "top10_ids": [
+          "botchan/c0004"
+        ],
+        "top10_texts": [
+          "しまいに苦しがって袖の中から、おれの二の腕へ食い付いた。痛かったから勘太郎を垣根へ押しつけておいて、足搦をかけて向うへ倒"
+        ],
+        "n_substring_containing_in_work": 4,
+        "substring_ids": [
+          "botchan/c0055",
+          "botchan/c0189",
+          "botchan/c0351",
+          "botchan/c0432"
+        ],
+        "terms_of_span": [
+          "千"
+        ],
+        "terms_of_query": [
+          "千",
+          "を含",
+          "含む",
+          "む場",
+          "場面",
+          "面は"
+        ],
+        "n_records_with_span_substring_any": 6,
+        "note": "target rank / competing substring matches explain top-10 push-out"
+      },
+      {
+        "id": "botchan/num/零",
+        "work": "botchan",
+        "query": "「零」を含む場面は？",
+        "span": "零",
+        "target_id": "botchan/c0010",
+        "target_text": "その時はもう仕方がないと観念して先方の云う通り勘当されるつもりでいたら、十年来召し使っている清という下女が、泣きながらおやじに詫まって、ようやくおやじの怒りが解けた。それにもかかわらずあまりおやじを怖いとは思わなかった。かえってこの清と云う下女に気の毒であった。この下女はもと由緒のあるものだったそうだが、瓦解のときに零落して、つい奉公までするようになったのだと聞いている。だから婆さんである。",
+        "target_rank_full": null,
+        "top10_ids": [
+          "botchan/c0004"
+        ],
+        "top10_texts": [
+          "しまいに苦しがって袖の中から、おれの二の腕へ食い付いた。痛かったから勘太郎を垣根へ押しつけておいて、足搦をかけて向うへ倒"
+        ],
+        "n_substring_containing_in_work": 1,
+        "substring_ids": [
+          "botchan/c0010"
+        ],
+        "terms_of_span": [
+          "零"
+        ],
+        "terms_of_query": [
+          "零",
+          "を含",
+          "含む",
+          "む場",
+          "場面",
+          "面は"
+        ],
+        "n_records_with_span_substring_any": 2,
+        "note": "target rank / competing substring matches explain top-10 push-out"
+      },
+      {
+        "id": "kokoro/num/零",
+        "work": "kokoro",
+        "query": "「零」を含む場面は？",
+        "span": "零",
+        "target_id": "kokoro/c0152",
+        "target_text": "そうして漲る心臓の血潮の奥に、活動活動と打ちつづける鼓動を聞いた。不思議にもその鼓動の音が、ある微妙な意識状態から、先生の力で強められているように感じた。私は心のうちで、父と先生とを比較して見た。両方とも世間から見れば、生きているか死んでいるか分らないほど大人しい男であった。他に認められるという点からいえばどっちも零であった。それでいて、この将碁を差したがる父は、単なる娯楽の相手としても私には物足りなかった。",
+        "target_rank_full": null,
+        "top10_ids": [
+          "kokoro/c0147",
+          "kokoro/c0233",
+          "kokoro/c0033",
+          "kokoro/c0532"
+        ],
+        "top10_texts": [
+          "私はその手紙を出す時に決して先生の返事を予期していなかった。出した後で父や母と先生の噂などをしながら、遥かに先生の書斎を",
+          "奥さんは笑い出した。「ついでに地面も下さいよ」「地面は他のものだから仕方がない。その代りおれの持ってるものは皆なお前にや",
+          "この木がすっかり黄葉して、ここいらの地面は金色の落葉で埋まるようになります」といった。先生は月に一度ずつは必ずこの木の下"
+        ],
+        "n_substring_containing_in_work": 1,
+        "substring_ids": [
+          "kokoro/c0152"
+        ],
+        "terms_of_span": [
+          "零"
+        ],
+        "terms_of_query": [
+          "零",
+          "を含",
+          "含む",
+          "む場",
+          "場面",
+          "面は"
+        ],
+        "n_records_with_span_substring_any": 2,
+        "note": "target rank / competing substring matches explain top-10 push-out"
+      }
+    ]
+  },
+  "storage_and_index_breakdown": {
+    "corpus_records": 1252,
+    "active_records": 450,
+    "archived_records": 920,
+    "raw_all_json_bytes": 1299777,
+    "active_json_bytes": 467640,
+    "active_text_bytes": 248965,
+    "archive_raw_json_bytes": 952894,
+    "archive_text_bytes": 547859,
+    "archive_gzip_bytes": 213887,
+    "stage4_reported_total_bytes": 681527,
+    "stage4_reported_storage_ratio_vs_raw": 0.5243,
+    "index_entries_unique_tokens": 67,
+    "index_postings_total": 916,
+    "index_json_bytes": 15013,
+    "index_json_gzip_bytes": 2555,
+    "index_compact_binary_bytes": 4481,
+    "index_pickle_bytes": 11226,
+    "index_python_memory_estimate_bytes": 50843,
+    "index_included_in_stage4_storage_ratio": false,
+    "stage4_note": "Stage4's .524 = (active JSON + archive gzip) / raw_all_json; it excluded index and all metadata outside serialized records? No - active/archive JSON includes metadata; index excluded.",
+    "total_with_index_json_bytes": 696540,
+    "storage_ratio_with_index_json_vs_raw": 0.5359,
+    "storage_ratio_with_index_compact_vs_raw": 0.5278,
+    "extrapolate_10000_chunks": {
+      "scale_factor": 7.987,
+      "raw_all_json_bytes": 10381605,
+      "active_plus_archive_gzip_bytes": 5443506,
+      "index_json_bytes": 119912,
+      "index_compact_bytes": 35790,
+      "total_with_index_compact_bytes": 5479297,
+      "index_python_memory_estimate_bytes": 406094,
+      "index_python_memory_estimate_mb": 0.39,
+      "index_json_gzip_bytes": 20407,
+      "note": "linear extrapolation in record count (1252 -> 10000); duplicates/zipf may change index growth (sub-linear for repeated tokens, linear for unique numbers/names). Measured only at 1252; extrapolation is an estimate."
+    },
+    "active_metadata_overhead_bytes": 218675,
+    "archive_metadata_overhead_bytes": 405035
+  }
+}

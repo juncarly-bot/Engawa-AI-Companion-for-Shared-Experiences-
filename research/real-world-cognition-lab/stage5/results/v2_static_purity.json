@@ -1,0 +1,19 @@
+{
+  "imports": [
+    "base64",
+    "io",
+    "math",
+    "re",
+    "struct",
+    "unicodedata",
+    "wave",
+    "zlib"
+  ],
+  "stdlib_only": true,
+  "open_calls": [
+    "wave.open"
+  ],
+  "file_io": false,
+  "forbidden_hits": [],
+  "note": "wave.open is called on io.BytesIO in-memory only; no filesystem/network/logging/state"
+}

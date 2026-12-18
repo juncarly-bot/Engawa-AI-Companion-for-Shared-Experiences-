@@ -1,0 +1,96 @@
+{
+  "stage": "stage5",
+  "title": "Engawa Stage 5: Integrated Real-World Pipeline Verification & Abstention Calibration",
+  "branch": "research/integrated-real-world-stage5",
+  "base_branch": "research/real-world-cognition-stage4",
+  "base_commit": "c40e1ae280a907b152b901c23eda1f1d2bd9ccea",
+  "main_artifacts_commit_note": "Main artifacts commit hash is reported in the final response and added to FINAL_REPORT.md via a follow-up metadata commit; SHA256SUMS regenerated there.",
+  "status": "completed_with_explicit_gaps",
+  "budget": {
+    "cu_start": 122.45, "cu_final": 122.20, "cu_consumed": 0.25, "cu_limit_new": 25, "cu_min_reserve": 28,
+    "gpu_type_used": "T4", "rate_per_hour_t4": 1.32, "final_sessions": "none", "final_active_assignments": 0,
+    "final_usage_rate_per_hour": 0.0, "paid_api_calls": 0, "paid_api_cost_usd": 0.0, "extra_cu_purchase": false, "extra_gcp_billing": false
+  },
+  "phase0_audit": {
+    "real_book_730d_number_failures": 3,
+    "number_failures_cause": "single kanji numerals 千/零 tokenized inside larger kanji runs (bigrams) have zero lexical overlap with query term; target BM25 score 0, not top-10 push-out",
+    "storage_breakdown_1252_chunks": {
+      "raw_json_bytes": 1299777, "active_json_bytes": 467640, "archive_raw_json_bytes": 952894, "archive_gzip_bytes": 213887,
+      "stage4_ratio_without_index": 0.5243, "index_json_bytes": 15013, "index_compact_binary_bytes": 4481, "index_python_memory_bytes": 50843,
+      "index_unique_tokens": 67, "index_postings": 916, "ratio_with_index_json": 0.5359, "ratio_with_index_compact": 0.5278,
+      "index_included_in_stage4_ratio": false,
+      "extrapolate_10000_chunks_estimate": {"raw_json_bytes": 10381605, "active_plus_archive_gzip_bytes": 5443506, "index_json_bytes": 119912, "index_compact_bytes": 35790, "index_python_memory_bytes": 406094, "total_with_compact_index_bytes": 5479297, "note": "linear estimate from 1252 chunks; not measured at 10k"}
+    },
+    "lowdim_distill": {
+      "feature_dim": 30, "p_over_n": 0.06,
+      "reaction_best_source_grouped_cv": 0.4728, "reaction_best_old_to_new": 0.5114, "reaction_best_loro_mean": 0.4378,
+      "remember_best_source_grouped_cv": 0.4729, "remember_best_old_to_new": 0.2185, "remember_best_loro_mean": 0.4181,
+      "target_independent_source_macro_f1": 0.70, "target_met": false, "weights_status": "FROZEN as auxiliary signal only; not used in production decisions or independent submission; data expansion remains stopped at 500 labels",
+      "human_gold": false
+    },
+    "stage4_cu_diff": {"reported_total": 1.58, "documented_buckets_sum": 1.71, "difference": 0.13, "cause": "double-counted 0.13 (122.80->122.67) inside both initial-cli-trouble 0.31 and realloc-fail 0.13; unique buckets 0.18+1.05+0.13+0.22=1.58"}
+  },
+  "real_media_mini_gt": {
+    "films": {"bbb": {"seconds": 596.42, "license": "CC-BY-3.0", "sha256": "4deeba5c85bffc43af78857bb7bbfeb8dd09d34d11759e644a0f63815013fac1"}, "tos": {"seconds": 734.17, "license": "CC-BY-3.0", "sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f"}, "ed": {"seconds": 653.79, "license": "CC-BY-2.5", "sha256": "fd6dc0e9da3a2f63487957325983f197f23c6ff1cd2b29bb71e64db567e0994c"}},
+    "raw_media_committed": false,
+    "annotation_provenance": "machine-assisted (ffmpeg scene reference, Silero VAD, CLAP tags, YOLOS/CLIP tracking pseudo-GT, auto QA); human_verified_rows=0",
+    "ref_cuts": {"bbb": 122, "tos": 119, "ed": 83},
+    "vad_speech_segments": {"bbb": 13, "tos": 83, "ed": 93},
+    "qa": {"total": 117, "answerable": 87, "reject": 30, "reject_fraction": 0.256, "types": {"order": 15, "cut_fact": 60, "meta_fact": 6, "audio_fact": 6, "reject_future": 15, "reject_nonexist": 15}},
+    "review_template_rows": 360, "human_verified_rows": 0
+  },
+  "real_video_scene_and_tracking": {
+    "scene_f1_bbb_calibrated": {"global_mae": {"bbb": 0.8458, "tos": 0.726, "ed": 0.6557}, "region_max_cell": {"bbb": 0.7126, "tos": 0.6515, "ed": 0.625}, "pan_comp_mae": {"bbb": 0.8473, "tos": 0.6951, "ed": 0.6631}, "dhash20": {"bbb": 0.5882, "tos": 0.3574, "ed": 0.2982}},
+    "adaptive_region_selected_fraction": {"bbb": 0.1048, "tos": 0.0988, "ed": 0.1078},
+    "adaptive_region_event_recall_within_1": {"bbb": 0.7705, "tos": 0.7647, "ed": 0.8916},
+    "adaptive_region_false_triggers_per_min_nonref": {"bbb": 3.722, "tos": 4.823, "ed": 6.514},
+    "yolos_cross_domain": {"bbb": {"det_per_frame": 3.21, "person_det_per_frame": 0.29, "person_frame_fraction": 0.167}, "tos": {"det_per_frame": 6.33, "person_det_per_frame": 2.54, "person_frame_fraction": 0.708}, "ed": {"det_per_frame": 4.0, "person_det_per_frame": 2.04, "person_frame_fraction": 0.5}},
+    "tracking_proxy_segments_45s_4fps": {
+      "bbb": {"iou_idf1": 0.2901, "kalman_iou_idf1": 0.2829, "appearance_idf1": 0.2819, "combined_idf1": 0.3042, "combined_idsw": 61, "combined_reentry_same_id": 0.2174, "yolos_ms": 22.47, "clip_crop_ms_per_frame": 16.61, "total_ms_per_frame": 40.58},
+      "tos": {"iou_idf1": 0.3561, "kalman_iou_idf1": 0.3303, "appearance_idf1": 0.2981, "combined_idf1": 0.3133, "combined_idsw": 172, "combined_reentry_same_id": 0.186, "yolos_ms": 31.94, "clip_crop_ms_per_frame": 38.12, "total_ms_per_frame": 71.56},
+      "ed": {"iou_idf1": 0.2964, "kalman_iou_idf1": 0.277, "appearance_idf1": 0.2286, "combined_idf1": 0.2388, "combined_idsw": 127, "combined_reentry_same_id": 0.1111, "yolos_ms": 19.43, "clip_crop_ms_per_frame": 15.54, "total_ms_per_frame": 36.46},
+      "note": "proxy vs high-confidence YOLOS+Hungarian pseudo-GT, NOT human tracking GT"
+    }
+  },
+  "audio_streaming_vad": {
+    "vad_speech_fraction_films": {"bbb": 0.0229, "tos": 0.1306, "ed": 0.2493, "mean": 0.1343},
+    "vad_fleurs40_mean_speech_fraction": 0.6395, "vad_realtime_factor": 0.0165,
+    "asr_cost_hypothetical": {"without_vad_60min_usd": 0.36, "with_vad_60min_usd": 0.0483, "reduction_pct": 86.6, "actual_paid_usd": 0.0},
+    "whisper_cer": {"tiny_clean": 0.4297, "tiny_snr0": 0.7979, "base_clean": 0.2626, "base_snr10": 0.2959, "base_snr5": 0.3882, "base_snr0": 0.4354, "small_clean": 0.1179, "small_snr0": 0.2313, "small_clean_latency_s": 0.677, "peak_vram_mb": {"tiny": 407.2, "base": 483.3, "small": 860.1}},
+    "clap_stream": {"clean_top1": 0.9333, "overlap_snr0_top1": 0.4375, "overlap_snr0_top3": 0.7375, "overlap_snr_minus6_top1": 0.325, "overlap_snr_minus6_top3": 0.625, "onset_detected_rate": 0.0833, "onset_mae_s": 2.899, "single_clip_latency_ms_mean": 116.22, "single_clip_latency_ms_p95": 271.37, "batch_per_clip_ms_mean": 45.22, "film_single_window_latency_ms_mean": {"bbb": 56.43, "tos": 85.98, "ed": 58.88}, "film_domain_tags_no_gt": "clear errors observed (cow/crying_baby etc.)", "peak_vram_mb": 1740.3}
+  },
+  "mini_gt_results": {
+    "modality_ablation_top1": {"all": 0.9425, "text_only": 0.069, "text_plus_visual": 0.8966, "text_plus_audio": 0.1379},
+    "order_top1_all": 0.8, "order_top1_text_only": 0.0,
+    "degradations_top1": {"all": 0.9425, "drop_audio_30pct": 0.954, "drop_visual_30pct": 0.7011},
+    "v2_protocol": {"answerable_answered": 1.0, "answerable_top1_in_ids": 0.9655, "id_hit@6": 0.9655, "reject_abstain_recall": 0.7333, "reject_over_answer": 0.2667},
+    "event_timing_prediction_proxy": {"bbb": {"brier": 0.2841, "majority_brier": 0.1627, "accuracy": 0.4246, "ece": 0.3507}, "tos": {"brier": 0.2075, "majority_brier": 0.1344, "accuracy": 0.6792, "ece": 0.2734}, "ed": {"brier": 0.2258, "majority_brier": 0.1083, "accuracy": 0.5891, "ece": 0.3366}}
+  },
+  "memory_update_and_rejection": {
+    "state_update_new_fact_top1": 0.8846, "stale_old_above_new_rate": 0.0577, "n_update_cases": 52,
+    "similar_event_target_top1": 0.8182, "similar_distractor_top1_confusion": 0.0, "n_similar_pairs": 44,
+    "deletion_reemerged": 0, "n_deleted": 20,
+    "rejection_calibration_real_books": {"n_answerable": 121, "n_reject_future": 30, "n_reject_nonexist": 30, "reject_fraction": 0.331, "selected": {"cov_thr": 0.3, "need_salient": false}, "calibration_botchan": {"answerable_answered": 0.6543, "reject_recall": 0.7556, "abstain_precision": 0.5484, "balanced": 0.7049}, "test_kokoro": {"answerable_answered": 0.65, "reject_recall": 1.0, "abstain_precision": 0.5172, "balanced": 0.825}, "all": {"answerable_answered": 0.6529, "reject_recall": 0.8167, "over_answer": 0.1833}}
+  },
+  "spontaneous_echo_proxy": {"note": "synthetic autonomy streams, VAD echo injection, not real device/users", "on_time_echo0_vad": {"any_response": 0.833, "speech_response": 0.17, "interruption": 0.0}, "delayed_echo1_tail3000_vad": {"any_response": 0.833, "speech_response": 0.147, "interruption": 0.0, "speech_n": 2.333}, "on_time_echo1_tail3000_vad": {"any_response": 0.833, "speech_response": 0.0, "interruption": null, "speech_n": 0.0}, "delayed_echo1_tail3000_asr_only": {"any_response": 0.833, "speech_response": 0.189, "interruption": 0.183, "speech_n": 3.167}},
+  "distillation_lowdim": {"reaction_source_grouped_cv": 0.4728, "remember_source_grouped_cv": 0.4729, "weights_status": "FROZEN_AUXILIARY", "expansion_stopped_at": 500},
+  "android_conversion": {"onnx": {"reaction_fp32_bytes": 1299, "reaction_int8_store_bytes": 504, "remember_fp32_bytes": 1293, "remember_int8_store_bytes": 498, "onnxruntime_cpu_ms_per_sample": {"reaction": 0.0085, "remember": 0.0102}}, "tflite": {"reaction_fp32_bytes": 2188, "reaction_dynq_int8_bytes": 1808, "remember_fp32_bytes": 2200, "remember_dynq_int8_bytes": 1808, "cpu_ms_per_sample": {"reaction": 0.0082, "remember": 0.0091}}, "android_device_measured": false},
+  "independent_submission_v2_local": {
+    "stage2_pilot_272ans_80pseudoreject": {"all_data": {"answerable_answered": 0.9375, "id_hit@6": 0.875, "reject_recall": 0.275, "reject_over_answer": 0.725, "schema_valid": 1.0}, "heldout_3works": {"answerable_answered": 0.9167, "id_hit@6": 0.8403, "reject_recall": 0.2292}, "latency_ms_per_query": 1.45},
+    "mini_gt": {"answerable_answered": 1.0, "id_hit@6": 0.9655, "reject_recall": 0.7333},
+    "png_wav_corrupt_safe_fallback": "5/5 corrupt cases no exception -> (null,[]); white/black/red PNG brightness and silence/tone WAV basic queries answered/abstained as expected",
+    "static_purity": {"stdlib_only": true, "imports": ["base64", "io", "math", "re", "struct", "unicodedata", "wave", "zlib"], "file_io": false, "network": false, "logging": false},
+    "sealed_evaluation": "not performed"
+  },
+  "not_done": [
+    "independent human annotation of real-media mini-GT (human_verified=0)",
+    "Astra sealed independent evaluation",
+    "real game/2D UI/HUD evaluation and unified 1280-question benchmark",
+    "real semantic causal/foreshadow/prediction/world-model evaluation with human gold",
+    "speaker diarization and real-film onset GT; real-film dialogue CER",
+    "human tracking ID ground truth (tracking uses YOLOS+Hungarian pseudo-GT)",
+    "Android device/emulator, AudioPlaybackCapture/AEC, battery/thermal",
+    "distillation data expansion beyond 500 (stopped; weights frozen)"
+  ],
+  "deliverables_dir": "research/real-world-cognition-lab/stage5/"
+}
