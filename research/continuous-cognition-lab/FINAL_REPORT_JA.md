@@ -157,7 +157,7 @@
 ---
 
 ## 7. 保存済み成果物の場所
-すべて `research/continuous-cognition-lab/` 配下（研究ブランチ `research/continuous-cognition-lab` にコミット・push予定/済み）:
+すべて `research/continuous-cognition-lab/` 配下（研究ブランチ `research/continuous-cognition-lab` にコミット `4f5fa17` で保存し、`origin/research/continuous-cognition-lab` へpush済み）:
 - 必須レポート: `README.md`, `BASELINE_AUDIT.md`, `RESEARCH_PLAN.md`, `DATASET_AUDIT.md`, `MODEL_COMPARISON.md`, `CONTINUOUS_UNDERSTANDING_REPORT.md`, `MEMORY_RESEARCH_REPORT.md`, `AUTONOMY_RESEARCH_REPORT.md`, `DISTILLATION_REPORT.md`, `FAILURE_ANALYSIS.md`, `LICENSE_AUDIT.md`, `ANDROID_INTEGRATION_HANDOFF.md`, `REPRODUCE.md`, `CU_USAGE.md`, `FINAL_REPORT_JA.md`, `RESEARCH_STATE.json`
 - 評価・実験コード: `scripts/`（`engawa_memory.py`, `synth_suite.py`, `real_suites.py`, `run_memory_eval.py`, `run_real_eval.py`, `run_forgetting_eval.py`, `run_scale_bench.py`, `run_autonomy_eval.py`, `run_distill_eval.py`, `merge_gpu_obs.py`, `fetch_sources.py`）
 - 依存関係: `requirements.txt`

@@ -1,6 +1,6 @@
 # Engawa Continuous Cognition & Memory Lab
 
-研究専用ディレクトリ `research/continuous-cognition-lab/`（研究ブランチ `research/continuous-cognition-lab`、起点 `feature/perception-integration` @ `3887832`）。
+研究専用ディレクトリ `research/continuous-cognition-lab/`（研究ブランチ `research/continuous-cognition-lab`、起点 `feature/perception-integration` @ `3887832`、初回保存コミット `4f5fa17`）。
 Engawa の継続的状況理解・長期記憶・忘却・自発的反応・選択的蒸留を、既存実装の監査 → 実データ評価 → GPU教師計測 → CPU軽量化まで一貫して検証するための実験基盤です。
 
 ## 重要な原則
