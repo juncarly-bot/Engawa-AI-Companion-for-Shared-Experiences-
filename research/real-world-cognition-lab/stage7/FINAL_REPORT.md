@@ -2,7 +2,7 @@
 
 - ブランチ: `research/multimodal-stage7`（起点 `research/perception-stage6` 固定コミット `4ce1af3736bcb82070041771b3093e065d343c3a`）
 - 保存先: `research/real-world-cognition-lab/stage7/`
-- 実施日: 2026-12-19 / コミット: **`PENDING_COMMIT_HASH`**（本書等のハッシュ更新コミットが後続）
+- 実施日: 2026-12-19 / メインコミット: **`21087096c5904591d42eaee4fb0062733335a66d`**（本書・PROGRESS・RESEARCH_STATEへのコミットハッシュ記録と`results/SHA256SUMS.txt`更新を行うメタコミットが同一ブランチに後続）
 - 計算資源: Colab T4 1セッション `engawa-stage7-b` のみ。開始残高121.00 CU → 最終残高 **116.30 CU（消費4.70 CU**、上限40・予備28を遵守）。有料外部API・追加課金なし。自セッションは停止済み（外部セッション`engawa-lv1`が最終確認時に残存、`CU_USAGE.md`参照）。
 - 監査: Stage6監査33/33一致（`STAGE6_AUDIT.md`）。全成果物のSHA256は `results/SHA256SUMS.txt`（全件一致・コミット後blob照合を実施）。生メディア（MOT17/ESC-50/FLEURS/映画/ゲーム動画）は非コミット。Astra封印データ・Stage5凍結reaction/rememberは不使用。Android本体・main・Stage1〜6ディレクトリは未変更。
 

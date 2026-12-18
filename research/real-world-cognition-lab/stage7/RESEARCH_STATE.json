@@ -5,7 +5,8 @@
   "repo_branch": "research/multimodal-stage7",
   "base_branch": "research/perception-stage6",
   "base_commit": "4ce1af3736bcb82070041771b3093e065d343c3a",
-  "stage7_commit": "PENDING_COMMIT_HASH",
+  "stage7_commit": "21087096c5904591d42eaee4fb0062733335a66d",
+  "stage7_commit_note": "Main research-content commit (158 files, all under stage7; 0 outside). A directly following meta commit records this hash in FINAL_REPORT/PROGRESS/RESEARCH_STATE and refreshes results/SHA256SUMS.txt on the same branch.",
   "stage7_dir": "research/real-world-cognition-lab/stage7/",
   "status": "completed_research_prototype_with_unmet_targets",
   "deliverables": {

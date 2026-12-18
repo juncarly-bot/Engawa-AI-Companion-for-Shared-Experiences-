@@ -20,7 +20,7 @@
 | 06:51–06:59 | Phase 9 (Android) | `s7_android.py`を反復実行。バグ修正（parity異入力比較、静的INT8入力shape、frame MLP評価の形状、TFLite sigmoid、プルーニング次元・loss squeeze、ONNX再エクスポート）。初回Androidで蒸留MLPの重みが不良（蒸留val F1 .035）と判明 | `gpu/s7_android.py`, 初回`android_lightweight_s7.json` |
 | 06:58 | Phase 4/9 (重み復元) | `scripts/recover_frame_mlp_stage7.py`で蒸留データから同一コード・seed11・60epをCPU再学習し重み復元（2.6s、蒸留val F1 .8136）。復元重みをアップロードしAndroid最終実行（06:59完了）: frame MLP fp32 .8136/動的INT8 .7748/静的INT8 0.0/プルーニング50% .7517、TFLite 3種、QATは環境エラー、全モデル量子化比較・バンドル・fixture完成 | `results/frame_mlp80_recovery.json`, `results/android_lightweight_s7.json`, `weights/android/`（43ファイル19.19MB）, 更新`frame_mlp80.*`, `DISTILLATION_REPORT.md`, `ANDROID_MODEL_HANDOFF.md`, `FAILURE_ANALYSIS.md` |
 | 06:55–07:02 | 最終整備・監査 | `scripts/apply_android_results_stage7.py`で`frame_s7.json`統合、各レポート更新、`build_tables_stage7.py`/`build_manifest_stage7.py`/`verify_deliverables_stage7.py`実行、LF正規化・SHA256SUMS生成、Stage5/6の未追跡`__pycache__`削除、`colab stop`・usage確認 | `MODEL_COMPARISON.csv`, `ABLATION_RESULTS.csv`, `DATASET_MANIFEST.json`, `CU_USAGE.md`, `PROGRESS.md`, `RESEARCH_STATE.json`, `FINAL_REPORT.md`, `results/SHA256SUMS.txt` |
-| 07:02以降 | Phase 11 | git add→commit→push（`research/multimodal-stage7`）、コミット後blob SHA照合、メタコミットでコミットハッシュ記録・SHA更新 | コミット `PENDING_COMMIT_HASH` |
+| 07:02以降 | Phase 11 | git add→commit→push（`research/multimodal-stage7`）、コミット後blob SHA照合、メタコミットでコミットハッシュ記録・SHA更新 | メインコミット `21087096c5904591d42eaee4fb0062733335a66d`（直後にハッシュ記録・SHA更新のメタコミット） |
 
 ## 主な失敗と是正（詳細は FAILURE_ANALYSIS.md）
 - 追跡: 独立MOT17-11でIDF1 .70/再登場.60/IDSW50%減は未達（dev 10/13ではIDSW −79%/−65%）。Stage6等価ベースライン（公開FRCNN）が新規11で最良。
@@ -33,4 +33,4 @@
 ## 現在の状態
 - 全必須成果物（22文書＋`results/SHA256SUMS.txt`＋`DATA_LEAKAGE_AUDIT.md`）、コード（`gpu/`, `scripts/`, `independent_submission_v4/`）、重み（`weights/`, `weights/android/`）、結果JSON、ログを作成済み。
 - Colab自セッション`engawa-stage7-b`は停止済み。残高116.30 CU（消費4.70 CU、上限40・予備28遵守）。外部セッション`engawa-lv1`が残存（`CU_USAGE.md`参照）。
-- コミット・push: `PENDING_COMMIT_HASH`（詳細は`RESEARCH_STATE.json`・`FINAL_REPORT.md`）。
+- コミット・push: メインコミット `21087096c5904591d42eaee4fb0062733335a66d`（158ファイル、Stage7外の変更0、SHA256SUMS 157件のコミット後blob照合一致）、直後にハッシュ記録・SHA更新のメタコミットを同一ブランチ`research/multimodal-stage7`へpush（詳細は`RESEARCH_STATE.json`・`FINAL_REPORT.md`）。
