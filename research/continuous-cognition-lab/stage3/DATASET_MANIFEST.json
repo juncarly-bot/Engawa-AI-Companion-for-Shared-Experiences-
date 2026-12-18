@@ -1,0 +1,165 @@
+{
+  "suite": "Engawa Stage 3 continuous-cognition-stage3",
+  "synthetic_vs_real": {},
+  "datasets": {
+    "stage2_independent_pilot": {
+      "kind": "real_mixed_self_authored_visual_frames+text_events+curated_real_FLEURS_audio_descriptions",
+      "role": "held_out_exploratory_eval_NOT_TRAINING",
+      "license": "self-authored research material (CC0-like) + FLEURS dev CC-BY-4.0 derived descriptions; see DATASET_LICENSE_AUDIT.md",
+      "n_records": 297,
+      "n_queries": 272,
+      "works": 6,
+      "files": {
+        "records.jsonl": {
+          "sha256": "5db65ab0f256e29cb863007b9faaa92fdb34b3ec061da84366b3dae4d25b2b8c",
+          "bytes": 195783
+        },
+        "queries.jsonl": {
+          "sha256": "0921efad34fb669af3224d80cc5c81f65512b4e452addc675eada23d59580514",
+          "bytes": 70516
+        },
+        "answers.jsonl": {
+          "sha256": "85d8d5ad6dacfb0c3c39e62cea170cb3834158d6c4a451ca88c09dc859e36e7e",
+          "bytes": 58122
+        },
+        "MANIFEST.json": {
+          "sha256": "03b6cc5f426afa32a27d5e3d3128ad1a4f53e308ff714a8bfc556fc929ad29e4",
+          "bytes": 1744
+        },
+        "teacher_visual_qa.jsonl": {
+          "sha256": "ebacfe9c76885565673531bf0fa6d673a56cda46cc49075b6e53df235dc6ab67",
+          "bytes": 10034
+        }
+      },
+      "status": "Stage-2 pilot; not the 64-work sealed target; queried for Stage-3 regression and retrieval eval"
+    },
+    "stage2_controlled_v2": {
+      "kind": "synthetic_procedural_authored",
+      "role": "regression_retrieval_memory_autonomy_development",
+      "license": "self-authored synthetic research material",
+      "seeds": {
+        "seed42": {
+          "records_sha256": "d276d632b92da96c45ed2b972540b9574a56cadb1fe1aed8e3c89b8f345e3a2f",
+          "queries_sha256": "bddbbf5a5e3ac0142f562930815fc833b95cbfc541ba71fae1d1168640716731",
+          "answers_sha256": "7d400199ed1a92db33b23f578b9a68bad6bf757fe635ab198b4b25ed9b67a944",
+          "n_records": 836,
+          "n_queries": 598
+        },
+        "seed101": {
+          "records_sha256": "bd5b2ac2da5d3f874fafac78097c4504a043402fb17d6bcb45d4f01bfa147016",
+          "queries_sha256": "e7af44ed46ec286cce69f23e19b50584034997cb294218d418c4587072cbf225",
+          "answers_sha256": "c0bfc2cc6f497b3d289ddd9295be8f0ee5c067ed6cca8d77cbfa9a751833ea02",
+          "n_records": 833,
+          "n_queries": 595
+        },
+        "seed202": {
+          "records_sha256": "01ea4251f57a3e412d7ce95324b7f01b3d98898e38750f77cc93dba1ade693d2",
+          "queries_sha256": "743ede75fa5877233dbf4f2db9f2c8b1b1482f7a0e97851e55c446c8e6709743",
+          "answers_sha256": "6aa9b0a214046dbee19ae2870acceffe4726f87dda7fbb7ffacc371e9b56f342",
+          "n_records": 827,
+          "n_queries": 590
+        },
+        "seed303": {
+          "records_sha256": "04419b6b11f2410a03f67fd4d5b0a35b0e29c4ec9dd9f4ebbdfd6360a2eaaa36",
+          "queries_sha256": "4bf532ea0fd72e78507a84d87be8415300485bef42ccc2f2de61810b338aa1a5",
+          "answers_sha256": "c307286655b98960c4479bbeac5151b1f16da5af38bc61bccd1f8d456c3ace0e",
+          "n_records": 839,
+          "n_queries": 604
+        },
+        "seed404": {
+          "records_sha256": "5f23e44f156fd5f7098fa9ae3ed6e72ee914d0f51cde659d8056db89f20e9680",
+          "queries_sha256": "b7f94b8c4df172e16dd2e89791b26eee31b4cfe78e291e65f515b6f73ba3ed30",
+          "answers_sha256": "c3437c4b1b3c89ea1f6495e0714c6ee7297054721adbabc25e6b874908e3d37f",
+          "n_records": 841,
+          "n_queries": 606
+        }
+      }
+    },
+    "stage3_dev_worlds": {
+      "kind": "synthetic_procedural_oracle_worlds",
+      "role": "development_corpus_for_tracking_world_model_audio_timing_manifest_tests",
+      "license": "self-authored synthetic research material (no real media, no third-party content)",
+      "counts": {
+        "works": 32,
+        "genres": 16,
+        "sessions": 64,
+        "visual_observations": 23040,
+        "audio_observations": 11520,
+        "av_audio_events": 5760,
+        "events": 5760,
+        "session_minutes": 30,
+        "gap_days": 7,
+        "synthetic": true
+      },
+      "files": {
+        "manifest.csv": {
+          "sha256": "7ddf06d30f2213b0db7a997271e08a0badb46be612bcd13143cea2fd96013b3b",
+          "bytes": 9125
+        },
+        "manifest.json": {
+          "sha256": "061884edba97739c39518a8ab08dc65ef8f07049a9a310c3dda918a2c4538d86",
+          "bytes": 613
+        },
+        "worlds.json": {
+          "sha256": "7f9861b6eba5cbabd9da155e44e2e3d9703a82f8984749e942e3da09e311cf73",
+          "bytes": 18554
+        },
+        "records.jsonl.gz": {
+          "sha256": "c50eed52eda02776545cd3aa745fdd13afe69ec1f8aab5099f4a83222ee69386",
+          "bytes": 1629535
+        },
+        "events.jsonl.gz": {
+          "sha256": "a3ccd3e1420fffc76d302e39a0c1f76df87d7618313de3ac53d561e0665f0926",
+          "bytes": 141724
+        }
+      },
+      "record_splits": {
+        "train_dev_synthetic_procedural": 34560
+      },
+      "record_sources": {
+        "synthetic_oracle": 34560
+      },
+      "record_modalities": {
+        "visual_observation": 23040,
+        "audio_observation": 11520
+      },
+      "synthetic_notice": "Procedural synthetic development corpus. Not real media, not sealed evaluation, not mixed with Stage-2 pilot."
+    },
+    "stage3_teacher_quality_pool": {
+      "kind": "mixed_development_teacher_prompts",
+      "role": "teacher_label_quality_audit_and_distillation_development_NOT_SEALED_EVAL",
+      "license": "derived from self-authored Stage-2/Stage-3 research materials and FLEURS-derived descriptions where applicable; no sealed test data",
+      "n_items": 500,
+      "sources": {
+        "stage2_existing_unique": 314,
+        "stage3_dev_synthetic": 186
+      },
+      "sha256": "0f0227a78f7cce77823cf9b74d8b659d6ac5519e6188848ad83e2419e8da4635",
+      "leakage_flags": {
+        "old_items_exact_text_in_stage2_independent_records": 0,
+        "old_items_exact_text_in_stage2_independent_questions": 0,
+        "new_items_exact_text_in_stage2_independent_records": 0
+      }
+    },
+    "fleurs_ja_dev_audio_subset": {
+      "kind": "real_speech_audio_public_benchmark_subset",
+      "source": "google/fleurs ja_jp dev (HuggingFace, CC-BY-4.0)",
+      "role": "audio_model_latency_and_caption_quality_check_only",
+      "n_clips_described": 10,
+      "raw_audio_in_repo": false,
+      "raw_audio_note": "179,387,192-byte official dev tar downloaded on ephemeral Colab VM at evaluation time; not committed",
+      "clip_descriptors_sha256": "49ab028b70fcfcab4f846449cb658a58c8e6119939d9b3830a6f28ae0adf0cf8"
+    }
+  },
+  "leakage_audit": {
+    "dev_worlds_vs_stage2_independent_exact_text_overlap": 0,
+    "teacher_new_vs_dev_worlds_exact_overlap": 186,
+    "teacher_old_in_independent_texts": 0,
+    "notes": [
+      "Stage-3 synthetic procedural dev worlds are fully synthetic and share no media/text files with Stage-2 independent pilot (exact overlap reported above).",
+      "The 314 'old' teacher-label items come from Stage-2 GPU teacher/distill label dumps, which were produced on Stage-2 development/independent-frame captions; exact-text overlap with the Stage-2 independent records is reported above. Any distilled model trained on these items is therefore NOT claimed to be evaluated independently on the Stage-2 pilot.",
+      "No sealed test set, answer keys, or Astra private materials were accessed in Stage 3.",
+      "Qwen3-VL-8B and Qwen2-Audio-7B outputs are model-generated teacher outputs, not human gold labels."
+    ]
+  }
+}

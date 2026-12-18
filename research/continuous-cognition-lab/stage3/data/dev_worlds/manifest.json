@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "works": 32,
+    "genres": 16,
+    "sessions": 64,
+    "visual_observations": 23040,
+    "audio_observations": 11520,
+    "av_audio_events": 5760,
+    "events": 5760,
+    "session_minutes": 30,
+    "gap_days": 7,
+    "synthetic": true
+  },
+  "synthetic_notice": "Procedural synthetic development corpus. Not real media, not sealed evaluation, not mixed with Stage-2 pilot.",
+  "files": {
+    "records.jsonl.gz": "c50eed52eda02776545cd3aa745fdd13afe69ec1f8aab5099f4a83222ee69386",
+    "events.jsonl.gz": "a3ccd3e1420fffc76d302e39a0c1f76df87d7618313de3ac53d561e0665f0926"
+  }
+}

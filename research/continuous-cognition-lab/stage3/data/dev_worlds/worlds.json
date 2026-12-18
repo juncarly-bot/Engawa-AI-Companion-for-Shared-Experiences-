@@ -1,0 +1,752 @@
+{
+  "worlds": [
+    {
+      "work_id": "w00_0",
+      "title": "SkyCircuit [racing]",
+      "genre": "racing",
+      "series": "series_racing_0",
+      "layout": "layout_racing_0_3",
+      "people": [
+        "anon_06",
+        "anon_35",
+        "anon_07",
+        "anon_19"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "スタミナ",
+        "success_threshold": 97,
+        "hazard_interval_s": 24,
+        "goal_switch_s": 1027
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w00_1",
+      "title": "NeonDrift [racing]",
+      "genre": "racing",
+      "series": "series_racing_1",
+      "layout": "layout_racing_1_1",
+      "people": [
+        "anon_40",
+        "anon_39",
+        "anon_02",
+        "anon_22"
+      ],
+      "rules": {
+        "primary_action": "boost",
+        "resource_name": "素材",
+        "success_threshold": 63,
+        "hazard_interval_s": 21,
+        "goal_switch_s": 516
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w01_0",
+      "title": "GlyphBox [puzzle]",
+      "genre": "puzzle",
+      "series": "series_puzzle_0",
+      "layout": "layout_puzzle_0_2",
+      "people": [
+        "anon_29",
+        "anon_04",
+        "anon_24",
+        "anon_31"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "素材",
+        "success_threshold": 105,
+        "hazard_interval_s": 31,
+        "goal_switch_s": 654
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w01_1",
+      "title": "LumenPath [puzzle]",
+      "genre": "puzzle",
+      "series": "series_puzzle_1",
+      "layout": "layout_puzzle_1_2",
+      "people": [
+        "anon_31",
+        "anon_32",
+        "anon_05",
+        "anon_11"
+      ],
+      "rules": {
+        "primary_action": "build",
+        "resource_name": "素材",
+        "success_threshold": 111,
+        "hazard_interval_s": 20,
+        "goal_switch_s": 696
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w02_0",
+      "title": "SpiceLab [cooking]",
+      "genre": "cooking",
+      "series": "series_cooking_0",
+      "layout": "layout_cooking_0_1",
+      "people": [
+        "anon_01",
+        "anon_30",
+        "anon_29",
+        "anon_05"
+      ],
+      "rules": {
+        "primary_action": "shield",
+        "resource_name": "素材",
+        "success_threshold": 104,
+        "hazard_interval_s": 43,
+        "goal_switch_s": 523
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w02_1",
+      "title": "BentoRush [cooking]",
+      "genre": "cooking",
+      "series": "series_cooking_1",
+      "layout": "layout_cooking_1_1",
+      "people": [
+        "anon_11",
+        "anon_27",
+        "anon_30",
+        "anon_23"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "素材",
+        "success_threshold": 116,
+        "hazard_interval_s": 39,
+        "goal_switch_s": 539
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w03_0",
+      "title": "RuneVale [rpg]",
+      "genre": "rpg",
+      "series": "series_rpg_0",
+      "layout": "layout_rpg_0_1",
+      "people": [
+        "anon_10",
+        "anon_32",
+        "anon_30",
+        "anon_13"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "コイン",
+        "success_threshold": 85,
+        "hazard_interval_s": 22,
+        "goal_switch_s": 828
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w03_1",
+      "title": "StarOath [rpg]",
+      "genre": "rpg",
+      "series": "series_rpg_1",
+      "layout": "layout_rpg_1_2",
+      "people": [
+        "anon_04",
+        "anon_11",
+        "anon_01",
+        "anon_13"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "スタミナ",
+        "success_threshold": 90,
+        "hazard_interval_s": 17,
+        "goal_switch_s": 497
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w04_0",
+      "title": "HexDominion [strategy]",
+      "genre": "strategy",
+      "series": "series_strategy_0",
+      "layout": "layout_strategy_0_1",
+      "people": [
+        "anon_25",
+        "anon_36",
+        "anon_02",
+        "anon_19"
+      ],
+      "rules": {
+        "primary_action": "trade",
+        "resource_name": "酸素",
+        "success_threshold": 118,
+        "hazard_interval_s": 27,
+        "goal_switch_s": 719
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w04_1",
+      "title": "IronTide [strategy]",
+      "genre": "strategy",
+      "series": "series_strategy_1",
+      "layout": "layout_strategy_1_2",
+      "people": [
+        "anon_21",
+        "anon_30",
+        "anon_19",
+        "anon_26"
+      ],
+      "rules": {
+        "primary_action": "build",
+        "resource_name": "酸素",
+        "success_threshold": 113,
+        "hazard_interval_s": 34,
+        "goal_switch_s": 615
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w05_0",
+      "title": "JumpLoop [platformer]",
+      "genre": "platformer",
+      "series": "series_platformer_0",
+      "layout": "layout_platformer_0_2",
+      "people": [
+        "anon_15",
+        "anon_27",
+        "anon_18",
+        "anon_03"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "エネルギー",
+        "success_threshold": 82,
+        "hazard_interval_s": 20,
+        "goal_switch_s": 581
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w05_1",
+      "title": "CloudStep [platformer]",
+      "genre": "platformer",
+      "series": "series_platformer_1",
+      "layout": "layout_platformer_1_2",
+      "people": [
+        "anon_03",
+        "anon_40",
+        "anon_28",
+        "anon_21"
+      ],
+      "rules": {
+        "primary_action": "boost",
+        "resource_name": "酸素",
+        "success_threshold": 66,
+        "hazard_interval_s": 33,
+        "goal_switch_s": 1040
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w06_0",
+      "title": "BeatOrbit [rhythm]",
+      "genre": "rhythm",
+      "series": "series_rhythm_0",
+      "layout": "layout_rhythm_0_3",
+      "people": [
+        "anon_18",
+        "anon_20",
+        "anon_22",
+        "anon_29"
+      ],
+      "rules": {
+        "primary_action": "build",
+        "resource_name": "コイン",
+        "success_threshold": 89,
+        "hazard_interval_s": 22,
+        "goal_switch_s": 1084
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w06_1",
+      "title": "PulseLine [rhythm]",
+      "genre": "rhythm",
+      "series": "series_rhythm_1",
+      "layout": "layout_rhythm_1_2",
+      "people": [
+        "anon_01",
+        "anon_05",
+        "anon_36",
+        "anon_06"
+      ],
+      "rules": {
+        "primary_action": "scan",
+        "resource_name": "コイン",
+        "success_threshold": 84,
+        "hazard_interval_s": 20,
+        "goal_switch_s": 556
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w07_0",
+      "title": "GoalArena [sports]",
+      "genre": "sports",
+      "series": "series_sports_0",
+      "layout": "layout_sports_0_2",
+      "people": [
+        "anon_30",
+        "anon_13",
+        "anon_01",
+        "anon_23"
+      ],
+      "rules": {
+        "primary_action": "trade",
+        "resource_name": "コイン",
+        "success_threshold": 75,
+        "hazard_interval_s": 27,
+        "goal_switch_s": 754
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w07_1",
+      "title": "CourtZero [sports]",
+      "genre": "sports",
+      "series": "series_sports_1",
+      "layout": "layout_sports_1_3",
+      "people": [
+        "anon_07",
+        "anon_12",
+        "anon_11",
+        "anon_20"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "コイン",
+        "success_threshold": 97,
+        "hazard_interval_s": 23,
+        "goal_switch_s": 595
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w08_0",
+      "title": "NightCorridor [horror]",
+      "genre": "horror",
+      "series": "series_horror_0",
+      "layout": "layout_horror_0_2",
+      "people": [
+        "anon_19",
+        "anon_16",
+        "anon_30",
+        "anon_14"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "エネルギー",
+        "success_threshold": 71,
+        "hazard_interval_s": 23,
+        "goal_switch_s": 835
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w08_1",
+      "title": "HollowBell [horror]",
+      "genre": "horror",
+      "series": "series_horror_1",
+      "layout": "layout_horror_1_2",
+      "people": [
+        "anon_37",
+        "anon_30",
+        "anon_01",
+        "anon_02"
+      ],
+      "rules": {
+        "primary_action": "shield",
+        "resource_name": "エネルギー",
+        "success_threshold": 111,
+        "hazard_interval_s": 21,
+        "goal_switch_s": 1058
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w09_0",
+      "title": "MistHarbor [adventure]",
+      "genre": "adventure",
+      "series": "series_adventure_0",
+      "layout": "layout_adventure_0_3",
+      "people": [
+        "anon_23",
+        "anon_04",
+        "anon_35",
+        "anon_28"
+      ],
+      "rules": {
+        "primary_action": "boost",
+        "resource_name": "酸素",
+        "success_threshold": 110,
+        "hazard_interval_s": 22,
+        "goal_switch_s": 1003
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w09_1",
+      "title": "EchoIsle [adventure]",
+      "genre": "adventure",
+      "series": "series_adventure_1",
+      "layout": "layout_adventure_1_1",
+      "people": [
+        "anon_23",
+        "anon_34",
+        "anon_17",
+        "anon_36"
+      ],
+      "rules": {
+        "primary_action": "boost",
+        "resource_name": "酸素",
+        "success_threshold": 132,
+        "hazard_interval_s": 42,
+        "goal_switch_s": 1091
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w10_0",
+      "title": "QuizForge [quiz]",
+      "genre": "quiz",
+      "series": "series_quiz_0",
+      "layout": "layout_quiz_0_3",
+      "people": [
+        "anon_13",
+        "anon_25",
+        "anon_21",
+        "anon_09"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "エネルギー",
+        "success_threshold": 68,
+        "hazard_interval_s": 39,
+        "goal_switch_s": 537
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w10_1",
+      "title": "KnowSpark [quiz]",
+      "genre": "quiz",
+      "series": "series_quiz_1",
+      "layout": "layout_quiz_1_2",
+      "people": [
+        "anon_09",
+        "anon_01",
+        "anon_38",
+        "anon_27"
+      ],
+      "rules": {
+        "primary_action": "scan",
+        "resource_name": "酸素",
+        "success_threshold": 133,
+        "hazard_interval_s": 40,
+        "goal_switch_s": 730
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w11_0",
+      "title": "DeckDuel [card]",
+      "genre": "card",
+      "series": "series_card_0",
+      "layout": "layout_card_0_3",
+      "people": [
+        "anon_16",
+        "anon_13",
+        "anon_34",
+        "anon_12"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "素材",
+        "success_threshold": 137,
+        "hazard_interval_s": 40,
+        "goal_switch_s": 650
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w11_1",
+      "title": "DrawTactic [card]",
+      "genre": "card",
+      "series": "series_card_1",
+      "layout": "layout_card_1_2",
+      "people": [
+        "anon_10",
+        "anon_39",
+        "anon_02",
+        "anon_12"
+      ],
+      "rules": {
+        "primary_action": "shield",
+        "resource_name": "素材",
+        "success_threshold": 128,
+        "hazard_interval_s": 36,
+        "goal_switch_s": 909
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w12_0",
+      "title": "SproutFarm [farming]",
+      "genre": "farming",
+      "series": "series_farming_0",
+      "layout": "layout_farming_0_1",
+      "people": [
+        "anon_06",
+        "anon_19",
+        "anon_24",
+        "anon_38"
+      ],
+      "rules": {
+        "primary_action": "build",
+        "resource_name": "素材",
+        "success_threshold": 134,
+        "hazard_interval_s": 18,
+        "goal_switch_s": 549
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w12_1",
+      "title": "HarvestMoonX [farming]",
+      "genre": "farming",
+      "series": "series_farming_1",
+      "layout": "layout_farming_1_1",
+      "people": [
+        "anon_33",
+        "anon_02",
+        "anon_14",
+        "anon_24"
+      ],
+      "rules": {
+        "primary_action": "shield",
+        "resource_name": "エネルギー",
+        "success_threshold": 126,
+        "hazard_interval_s": 23,
+        "goal_switch_s": 795
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w13_0",
+      "title": "AsteroidRun [shooting]",
+      "genre": "shooting",
+      "series": "series_shooting_0",
+      "layout": "layout_shooting_0_2",
+      "people": [
+        "anon_37",
+        "anon_13",
+        "anon_29",
+        "anon_08"
+      ],
+      "rules": {
+        "primary_action": "trade",
+        "resource_name": "素材",
+        "success_threshold": 92,
+        "hazard_interval_s": 37,
+        "goal_switch_s": 746
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w13_1",
+      "title": "LaserGrid [shooting]",
+      "genre": "shooting",
+      "series": "series_shooting_1",
+      "layout": "layout_shooting_1_3",
+      "people": [
+        "anon_14",
+        "anon_21",
+        "anon_19",
+        "anon_05"
+      ],
+      "rules": {
+        "primary_action": "trade",
+        "resource_name": "酸素",
+        "success_threshold": 88,
+        "hazard_interval_s": 23,
+        "goal_switch_s": 1075
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w14_0",
+      "title": "ClueHouse [mystery]",
+      "genre": "mystery",
+      "series": "series_mystery_0",
+      "layout": "layout_mystery_0_2",
+      "people": [
+        "anon_18",
+        "anon_30",
+        "anon_39",
+        "anon_08"
+      ],
+      "rules": {
+        "primary_action": "shield",
+        "resource_name": "エネルギー",
+        "success_threshold": 138,
+        "hazard_interval_s": 28,
+        "goal_switch_s": 907
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w14_1",
+      "title": "AlibiRoom [mystery]",
+      "genre": "mystery",
+      "series": "series_mystery_1",
+      "layout": "layout_mystery_1_1",
+      "people": [
+        "anon_23",
+        "anon_13",
+        "anon_06",
+        "anon_16"
+      ],
+      "rules": {
+        "primary_action": "scan",
+        "resource_name": "スタミナ",
+        "success_threshold": 89,
+        "hazard_interval_s": 26,
+        "goal_switch_s": 1024
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w15_0",
+      "title": "BlockMeadow [sandbox]",
+      "genre": "sandbox",
+      "series": "series_sandbox_0",
+      "layout": "layout_sandbox_0_1",
+      "people": [
+        "anon_10",
+        "anon_26",
+        "anon_04",
+        "anon_20"
+      ],
+      "rules": {
+        "primary_action": "scan",
+        "resource_name": "コイン",
+        "success_threshold": 92,
+        "hazard_interval_s": 36,
+        "goal_switch_s": 529
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    },
+    {
+      "work_id": "w15_1",
+      "title": "BuildAtlas [sandbox]",
+      "genre": "sandbox",
+      "series": "series_sandbox_1",
+      "layout": "layout_sandbox_1_2",
+      "people": [
+        "anon_25",
+        "anon_38",
+        "anon_39",
+        "anon_09"
+      ],
+      "rules": {
+        "primary_action": "dash",
+        "resource_name": "コイン",
+        "success_threshold": 94,
+        "hazard_interval_s": 43,
+        "goal_switch_s": 690
+      },
+      "sessions": 2,
+      "session_seconds": 1800,
+      "synthetic": true
+    }
+  ],
+  "counts": {
+    "works": 32,
+    "genres": 16,
+    "sessions": 64,
+    "visual_observations": 23040,
+    "audio_observations": 11520,
+    "av_audio_events": 5760,
+    "events": 5760,
+    "session_minutes": 30,
+    "gap_days": 7,
+    "synthetic": true
+  }
+}

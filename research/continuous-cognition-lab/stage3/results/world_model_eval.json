@@ -1,0 +1,66 @@
+{
+  "synthetic_notice": "Controlled procedural latent-rule worlds; not real game footage",
+  "rows": [
+    {
+      "variant": "majority_markov_baseline",
+      "brier": 0.2541,
+      "accuracy": 0.4991,
+      "abstain_rate": 0.0,
+      "action_success": 0.496,
+      "late_action_success": 0.4917,
+      "recovery_mean_steps": 2.0042,
+      "causal_identification": null,
+      "drift_detected_rate": 0.0
+    },
+    {
+      "variant": "observational_correlation",
+      "brier": 0.1287,
+      "accuracy": 0.8049,
+      "abstain_rate": 0.0,
+      "action_success": 0.8042,
+      "late_action_success": 0.8094,
+      "recovery_mean_steps": 1.364,
+      "causal_identification": null,
+      "drift_detected_rate": 0.0
+    },
+    {
+      "variant": "structured_no_intervention",
+      "brier": 0.0934,
+      "accuracy": 0.8946,
+      "abstain_rate": 0.06,
+      "action_success": 0.8565,
+      "late_action_success": 0.8945,
+      "recovery_mean_steps": 1.1126,
+      "causal_identification": 0.9688,
+      "drift_detected_rate": 0.1562
+    },
+    {
+      "variant": "structured_with_intervention",
+      "brier": 0.0927,
+      "accuracy": 0.8943,
+      "abstain_rate": 0.0719,
+      "action_success": 0.8326,
+      "late_action_success": 0.8466,
+      "recovery_mean_steps": 1.1552,
+      "causal_identification": 0.9062,
+      "drift_detected_rate": 0.1875
+    },
+    {
+      "variant": "structured_intervention_rule_change",
+      "brier": 0.1232,
+      "accuracy": 0.8523,
+      "abstain_rate": 0.0732,
+      "action_success": 0.7973,
+      "late_action_success": 0.776,
+      "recovery_mean_steps": 1.3609,
+      "causal_identification": 0.6875,
+      "drift_detected_rate": 0.875
+    }
+  ],
+  "calibration": {
+    "ece_structured_with_intervention": 0.0079,
+    "mean_confidence": 0.6926,
+    "mean_accuracy": 0.699,
+    "n": 7680
+  }
+}

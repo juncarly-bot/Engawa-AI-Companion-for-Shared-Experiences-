@@ -1,0 +1,56 @@
+{
+  "n_rows": 500,
+  "valid_json": 500,
+  "valid_rate": 1.0,
+  "reaction_distribution": {
+    "silent": 339,
+    "short_comment": 146,
+    "abstain": 1,
+    "question": 10,
+    "gesture": 1,
+    "recall": 3
+  },
+  "remember_true_rate_all": 0.424,
+  "by_group": {
+    "old314": {
+      "n": 314,
+      "remember_true_rate": 0.5096,
+      "reaction_dist": {
+        "silent": 186,
+        "short_comment": 114,
+        "abstain": 1,
+        "question": 9,
+        "gesture": 1,
+        "recall": 3
+      },
+      "importance_mean": 36.74,
+      "confidence_mean": 73.57
+    },
+    "new186_diverse": {
+      "n": 186,
+      "remember_true_rate": 0.2796,
+      "reaction_dist": {
+        "silent": 153,
+        "short_comment": 32,
+        "question": 1
+      },
+      "importance_mean": 34.06,
+      "confidence_mean": 76.48
+    }
+  },
+  "v1_v2_comparison_shared": {
+    "n": 314,
+    "v1_remember_true_rate": 0.9299,
+    "v2_remember_true_rate": 0.5096,
+    "remember_agreement": 0.5732,
+    "remember_cohen_kappa": 0.1322,
+    "v1_non_silent_rate": 0.7006,
+    "v2_non_silent_rate_excl_abstain": 0.4058,
+    "reaction_agreement_excl_abstain": 0.6613,
+    "reaction_cohen_kappa_excl_abstain": 0.3701,
+    "v2_abstain_rate": 0.0032,
+    "importance_spearman": 0.559,
+    "human_gold_available": false,
+    "note": "Teacher error rate cannot be measured without human labels; v1-v2 agreement/remember bias only."
+  }
+}

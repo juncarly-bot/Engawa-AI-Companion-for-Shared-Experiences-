@@ -1,0 +1,79 @@
+{
+  "n": 500,
+  "tasks": {
+    "reaction_non_silent": {
+      "pos": 160,
+      "neg": 340,
+      "models": {
+        "Rule_baseline": {
+          "macro_f1_randomcv": 0.5775302023938089,
+          "size_bytes": 0
+        },
+        "LogisticRegression": {
+          "macro_f1_randomcv": 0.6492,
+          "macro_f1_source_grouped": 0.4198,
+          "size_bytes": 3082,
+          "int8_macro_f1": 0.6495,
+          "int8_drop": -0.0003
+        },
+        "DecisionTree": {
+          "macro_f1_randomcv": 0.7209,
+          "macro_f1_source_grouped": 0.5294,
+          "size_bytes": 6503
+        },
+        "GBDT": {
+          "macro_f1_randomcv": 0.7251,
+          "macro_f1_source_grouped": 0.4694,
+          "size_bytes": 271886
+        },
+        "MLP": {
+          "macro_f1_randomcv": 0.7293,
+          "macro_f1_source_grouped": 0.4867,
+          "size_bytes": 320422
+        },
+        "SmallTransformer": {
+          "macro_f1_randomcv": 0.6913,
+          "note": "1-layer d_model=32, 4 heads, 60 epochs, 5 folds seed42; CPU",
+          "size_bytes": null
+        }
+      }
+    },
+    "remember_true": {
+      "pos": 212,
+      "neg": 288,
+      "models": {
+        "Rule_baseline": {
+          "macro_f1_randomcv": 0.5607900871058765,
+          "size_bytes": 0
+        },
+        "LogisticRegression": {
+          "macro_f1_randomcv": 0.6924,
+          "macro_f1_source_grouped": 0.4005,
+          "size_bytes": 3063,
+          "int8_macro_f1": 0.6984,
+          "int8_drop": -0.006
+        },
+        "DecisionTree": {
+          "macro_f1_randomcv": 0.7781,
+          "macro_f1_source_grouped": 0.5731,
+          "size_bytes": 6279
+        },
+        "GBDT": {
+          "macro_f1_randomcv": 0.7817,
+          "macro_f1_source_grouped": 0.4536,
+          "size_bytes": 271886
+        },
+        "MLP": {
+          "macro_f1_randomcv": 0.7521,
+          "macro_f1_source_grouped": 0.4143,
+          "size_bytes": 319413
+        },
+        "SmallTransformer": {
+          "macro_f1_randomcv": 0.7093,
+          "note": "1-layer d_model=32, 4 heads, 60 epochs, 5 folds seed42; CPU",
+          "size_bytes": null
+        }
+      }
+    }
+  }
+}

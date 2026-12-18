@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "load_s": 18.0,
+  "n_clips": 10,
+  "done": 10,
+  "latency_mean_s": 5.66,
+  "latency_p95_s": 8.41,
+  "tokens_per_s": 14.74,
+  "mean_char_bigram_jaccard_with_ref": 0.1394,
+  "peak_allocated_mb": 16512.6,
+  "peak_reserved_mb": 17124.0,
+  "gpu_samples": {
+    "n": 75,
+    "util_mean": 68.9,
+    "mem_mib_max": 17368.0,
+    "power_w_mean": 55.9
+  },
+  "total_wall_s": 81.3
+}

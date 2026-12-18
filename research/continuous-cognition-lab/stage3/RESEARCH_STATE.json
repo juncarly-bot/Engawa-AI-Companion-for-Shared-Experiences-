@@ -1,0 +1,58 @@
+{
+  "stage": "stage3",
+  "title": "Engawa Stage 3: Continuous World Understanding & Autonomous Cognition Lab",
+  "branch": "research/continuous-cognition-stage3",
+  "base_branch": "research/continuous-cognition-stage2",
+  "base_commit": "33580f3",
+  "stage3_commit_note": "This file is part of the final Stage-3 commit; the commit hash is reported in the final response and git log.",
+  "status": "completed_with_explicit_gaps",
+  "budget": {
+    "cu_start": 125.25,
+    "cu_final": 124.03,
+    "cu_consumed": 1.22,
+    "cu_limit_new": 90,
+    "cu_min_reserve": 28,
+    "gpu_type": "L4",
+    "gpu_sessions_max_concurrent": 1,
+    "final_sessions": "none",
+    "final_usage_rate_per_hour": 0.0,
+    "final_active_assignments": 0,
+    "paid_api_calls": 0,
+    "extra_cu_purchase": false,
+    "extra_gcp_billing": false
+  },
+  "gpu_runs": [
+    {"task": "audio_teacher_fleurs10", "model": "Qwen/Qwen2-Audio-7B-Instruct", "clips": 10, "load_s": 18.0, "latency_mean_s": 5.66, "latency_p95_s": 8.41, "tokens_per_s": 14.74, "peak_allocated_mb": 16512.6, "gpu_util_mean": 68.9, "mean_char_bigram_jaccard_with_ref": 0.1394, "wall_s": 81.3},
+    {"task": "teacher_labels_v2", "model": "Qwen/Qwen3-VL-8B-Instruct", "items": 500, "valid_json": 500, "load_s": 81.9, "latency_mean_s": 1.84, "latency_p95_s": 1.92, "tokens_per_s": 13.99, "peak_allocated_mb": 16830.8, "total_wall_s": 1007.1}
+  ],
+  "datasets": {
+    "stage3_dev_worlds_synthetic": {"works": 32, "genres": 16, "sessions": 64, "visual_observations": 23040, "audio_observations": 11520, "av_audio_events": 5760, "events": 5760, "source": "synthetic_oracle", "split": "train_dev_synthetic_procedural"},
+    "stage2_independent_pilot": {"records": 297, "queries": 272, "answerable": 272, "reject": 0, "works": 6, "sealed": false},
+    "stage3_teacher_quality_pool": {"items": 500, "old314": 314, "new186_synthetic": 186},
+    "fleurs_ja_dev_audio_subset": {"clips": 10, "real": true, "license": "CC-BY-4.0", "raw_audio_committed": false}
+  },
+  "headline_results": {
+    "retrieval_stage2_independent_272q": {"OldB0": 0.5692, "Java_b88d60d_FULL": 0.6081, "M_v1_lex": 0.853, "M_v3_full": 0.86, "causal_M_v1": 0.5, "causal_M_v3": 0.5714, "foreshadow_M_v1": 0.0, "foreshadow_M_v3": 0.3333, "M_v3_no_type": 0.8065},
+    "tracking_synthetic_mot": {"iou_greedy_idf1": 0.604, "kalman_iou_idf1": 0.7819, "bytetrack_idf1": 0.7766, "appearance_idf1": 0.6194, "combined_idf1": 0.93, "combined_hota_approx": 0.9447, "combined_idsw": 0.9375, "combined_reentry_acc": 0.8125, "combined_id_theft": 0.0337, "combined_latency_ms": 2.357},
+    "world_model_synthetic": {"majority_acc": 0.4991, "observational_acc": 0.8049, "structured_no_intervention_acc": 0.8946, "structured_with_intervention_acc": 0.8943, "rule_change_acc": 0.8523, "structured_with_intervention_brier": 0.0927, "structured_with_intervention_causal": 0.9062, "rule_change_causal": 0.6875, "rule_change_drift": 0.875, "ece": 0.0079},
+    "visual_change_synthetic": {"region_max_cell_f1": 0.9372, "global_mae_f1": 0.8929, "pan_compensated_f1": 0.8969, "dhash8_f1": 0.4129, "region_localization": 0.9106, "adaptive_selected_fraction": 0.1042, "adaptive_event_recall": 0.8293},
+    "memory_rehydration_synthetic_5seed": {"active_only_detail_hit@10": 0.5303, "rehydrated_detail_hit@10": 0.8823, "full_raw_detail_hit@10": 0.8853, "active_only_low_importance": 0.0, "rehydrated_low_importance": 0.8492, "active_only_order": 0.3333, "rehydrated_order": 0.83, "important_detail_hit": 0.9339, "number_span": 0.63, "archive_compression": 0.9086, "storage_ratio_vs_raw": 0.7718, "deletion_reemerged": 0},
+    "autonomy_proxy": {"delayed_drop15_two_stage_asr_interruption": 0.3, "delayed_drop15_two_stage_vad_interruption": 0.0, "two_stage_vad_important_coverage": 0.833, "immediate_speech_interruption_ontime": 1.0},
+    "emotion_proxy": {"no_memory_afterglow": 0.0, "decay10s_afterglow": 0.0599, "decay10s_continuity": 0.0352, "decay10s_corr": 0.5135, "decay30s_afterglow": 0.0426, "decay30s_continuity": 0.0145},
+    "teacher_v2": {"valid_rate": 1.0, "remember_true_all": 0.424, "v1_remember_true_shared314": 0.9299, "v2_remember_true_shared314": 0.5096, "remember_kappa": 0.1322, "reaction_kappa": 0.3701, "importance_spearman": 0.559},
+    "distillation_v2": {"reaction_linear_randomcv": 0.6492, "reaction_linear_groupcv": 0.4198, "reaction_dt_randomcv": 0.7209, "reaction_gbdt_randomcv": 0.7251, "reaction_mlp_randomcv": 0.7293, "reaction_transformer": 0.6913, "reaction_int8_drop": -0.0003, "remember_linear_randomcv": 0.6924, "remember_linear_groupcv": 0.4005, "remember_dt_randomcv": 0.7781, "remember_gbdt_randomcv": 0.7817, "remember_mlp_randomcv": 0.7521, "remember_transformer": 0.7093, "remember_int8_drop": -0.006, "linear_size_bytes": 3082},
+    "ood_cross_source": {"reaction_linear_old_to_new": 0.3616, "reaction_rule_old_to_new": 0.4513, "remember_linear_old_to_new": 0.5458, "remember_linear_new_to_old": 0.3291, "leave_one_genre_out_range": [0.4022, 0.6299]},
+    "independent_submission_local_test": {"n": 272, "schema_valid_rate": 1.0, "ids_le6_rate": 1.0, "answered_rate": 1.0, "id_hit_at_6_non_order": 0.9658, "mean_latency_ms_per_query": 3.96, "note": "public Stage-2 pilot converted to text-only protocol; NOT sealed eval"}
+  },
+  "not_done": [
+    "64-work / 32-sealed-work real dataset (only 32 synthetic dev worlds)",
+    "Astra sealed independent evaluation",
+    "human evaluation (naturalness, emotion, teacher gold)",
+    "teacher label expansion to 5000-15000 (stopped at 500)",
+    "Android device evaluation",
+    "15000-item dataset and Drive weights retrieval",
+    "png/wav base64 decoding inside independent submission",
+    "real-world visual tracking / screen change / world model evaluation"
+  ],
+  "deliverables_dir": "research/continuous-cognition-lab/stage3/"
+}

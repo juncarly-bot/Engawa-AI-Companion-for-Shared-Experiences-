@@ -1,0 +1,1107 @@
+{
+  "suite": "Stage-2 independent_v2 pilot (6 works 272 q) evaluated for Stage-3 retrieval",
+  "systems": {
+    "M_v1_lex_reproduced": {
+      "system": "M_v1_lex_reproduced",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.8529809084039095,
+      "micro_all_query_success": 0.8455882352941176,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8778625954198473,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7735849056603774,
+        "霧の遺跡 Mist Relic": 0.8043478260869565,
+        "ピクセルキッチン Pixel Kitchen": 0.8888888888888888,
+        "放課後のカフェ After-School Cafe": 0.8,
+        "一次関数と二次方程式の10分レッスン": 0.851063829787234,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.6428571428571429,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9,
+          "all_query_success": 0.9,
+          "success_top5": 0.9,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.0,
+          "all_query_success": 0.0,
+          "success_top5": 0.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    },
+    "M_v3_full": {
+      "system": "M_v3_full",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.859986870608587,
+      "micro_all_query_success": 0.8529411764705882,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8854961832061069,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7924528301886793,
+        "霧の遺跡 Mist Relic": 0.8043478260869565,
+        "ピクセルキッチン Pixel Kitchen": 0.9111111111111111,
+        "放課後のカフェ After-School Cafe": 0.8222222222222222,
+        "一次関数と二次方程式の10分レッスン": 0.8297872340425532,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5714285714285714,
+          "all_query_success": 0.5714285714285714,
+          "success_top5": 0.6428571428571429,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9,
+          "all_query_success": 0.9,
+          "success_top5": 0.9,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.3333333333333333,
+          "all_query_success": 0.3333333333333333,
+          "success_top5": 0.3333333333333333,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    },
+    "M_v3_no_causal": {
+      "system": "M_v3_no_causal",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.8561255624919598,
+      "micro_all_query_success": 0.8492647058823529,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8816793893129771,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7924528301886793,
+        "霧の遺跡 Mist Relic": 0.8043478260869565,
+        "ピクセルキッチン Pixel Kitchen": 0.8888888888888888,
+        "放課後のカフェ After-School Cafe": 0.8,
+        "一次関数と二次方程式の10分レッスン": 0.851063829787234,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.6428571428571429,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9,
+          "all_query_success": 0.9,
+          "success_top5": 0.9,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.3333333333333333,
+          "all_query_success": 0.3333333333333333,
+          "success_top5": 0.3333333333333333,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    },
+    "M_v3_no_foreshadow": {
+      "system": "M_v3_no_foreshadow",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.8568422165205366,
+      "micro_all_query_success": 0.8492647058823529,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8816793893129771,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7735849056603774,
+        "霧の遺跡 Mist Relic": 0.8043478260869565,
+        "ピクセルキッチン Pixel Kitchen": 0.9111111111111111,
+        "放課後のカフェ After-School Cafe": 0.8222222222222222,
+        "一次関数と二次方程式の10分レッスン": 0.8297872340425532,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5714285714285714,
+          "all_query_success": 0.5714285714285714,
+          "success_top5": 0.6428571428571429,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9,
+          "all_query_success": 0.9,
+          "success_top5": 0.9,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.0,
+          "all_query_success": 0.0,
+          "success_top5": 0.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    },
+    "M_v3_no_goal": {
+      "system": "M_v3_no_goal",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.8562831669048833,
+      "micro_all_query_success": 0.8492647058823529,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8816793893129771,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7924528301886793,
+        "霧の遺跡 Mist Relic": 0.8043478260869565,
+        "ピクセルキッチン Pixel Kitchen": 0.9111111111111111,
+        "放課後のカフェ After-School Cafe": 0.8,
+        "一次関数と二次方程式の10分レッスン": 0.8297872340425532,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.5714285714285714,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9,
+          "all_query_success": 0.9,
+          "success_top5": 0.9,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.3333333333333333,
+          "all_query_success": 0.3333333333333333,
+          "success_top5": 0.3333333333333333,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    },
+    "M_v3_no_type": {
+      "system": "M_v3_no_type",
+      "n_queries": 272,
+      "n_answerable": 272,
+      "n_reject": 0,
+      "work_equal_success": 0.8065018931276589,
+      "micro_all_query_success": 0.7977941176470589,
+      "micro_answered_rate": 0.9632352941176471,
+      "micro_conditional_success": 0.8282442748091603,
+      "by_work": {
+        "蒼穹レース Skyline Sprint": 0.7547169811320755,
+        "霧の遺跡 Mist Relic": 0.717391304347826,
+        "ピクセルキッチン Pixel Kitchen": 0.8444444444444444,
+        "放課後のカフェ After-School Cafe": 0.7777777777777778,
+        "一次関数と二次方程式の10分レッスン": 0.7446808510638298,
+        "FLEURS dev 日本語講義ストリーム": 1.0
+      },
+      "by_qtype": {
+        "single_hop": {
+          "n": 13,
+          "answered_rate": 1.0,
+          "conditional_success": 0.7692307692307693,
+          "all_query_success": 0.7692307692307693,
+          "success_top5": 0.7692307692307693,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.23076923076923078
+        },
+        "alias": {
+          "n": 5,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "knowledge_update": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.8571428571428571,
+          "all_query_success": 0.8571428571428571,
+          "success_top5": 0.8571428571428571,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 1,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "causal": {
+          "n": 14,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5714285714285714,
+          "all_query_success": 0.5714285714285714,
+          "success_top5": 0.6428571428571429,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.2857142857142857
+        },
+        "prediction_fact": {
+          "n": 20,
+          "answered_rate": 1.0,
+          "conditional_success": 0.15,
+          "all_query_success": 0.15,
+          "success_top5": 0.25,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.75
+        },
+        "opinion_holder": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "foreshadow": {
+          "n": 3,
+          "answered_rate": 1.0,
+          "conditional_success": 0.3333333333333333,
+          "all_query_success": 0.3333333333333333,
+          "success_top5": 0.3333333333333333,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.6666666666666666
+        },
+        "number_span": {
+          "n": 21,
+          "answered_rate": 1.0,
+          "conditional_success": 0.9523809523809523,
+          "all_query_success": 0.9523809523809523,
+          "success_top5": 0.9523809523809523,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.047619047619047616
+        },
+        "av_visual": {
+          "n": 15,
+          "answered_rate": 1.0,
+          "conditional_success": 0.6,
+          "all_query_success": 0.6,
+          "success_top5": 0.6,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.4
+        },
+        "av_audio": {
+          "n": 8,
+          "answered_rate": 1.0,
+          "conditional_success": 0.5,
+          "all_query_success": 0.5,
+          "success_top5": 0.625,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.5
+        },
+        "order": {
+          "n": 126,
+          "answered_rate": 0.9206349206349206,
+          "conditional_success": 0.9655172413793104,
+          "all_query_success": 0.8888888888888888,
+          "success_top5": 0.8888888888888888,
+          "abstain_on_answerable": 0.07936507936507936,
+          "wrong_in_budget_rate": 0.0
+        },
+        "proper_span": {
+          "n": 12,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        },
+        "keyword_lookup": {
+          "n": 10,
+          "answered_rate": 1.0,
+          "conditional_success": 1.0,
+          "all_query_success": 1.0,
+          "success_top5": 1.0,
+          "abstain_on_answerable": 0.0,
+          "wrong_in_budget_rate": 0.0
+        }
+      },
+      "order_variants": {
+        "orig": {
+          "n": 21,
+          "success": 1.0
+        },
+        "reversed": {
+          "n": 21,
+          "success": 1.0
+        },
+        "punct": {
+          "n": 21,
+          "success": 1.0
+        },
+        "short8": {
+          "n": 21,
+          "success": 1.0
+        },
+        "normalized": {
+          "n": 21,
+          "success": 1.0
+        },
+        "paraphrase": {
+          "n": 21,
+          "success": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "controlled_seed42_regression": {
+    "M_v1_lex": {
+      "work_equal_success": 0.8697735930361791,
+      "micro_all_query_success": 0.8681506849315068,
+      "by_qtype": {
+        "single_hop": 0.825,
+        "alias": 0.38,
+        "paraphrase": 1.0,
+        "same_name": 0.782608695652174,
+        "knowledge_update": 1.0,
+        "stale_location": 1.0,
+        "temporal": 1.0,
+        "future_info": null,
+        "revealed_fact": 1.0,
+        "prediction_fact": 1.0,
+        "number_span": 1.0,
+        "opinion_holder": 1.0,
+        "multi_hop": 0.0,
+        "unobserved": null,
+        "order": 0.9
+      }
+    },
+    "M_v3_full": {
+      "work_equal_success": 0.8697735930361791,
+      "micro_all_query_success": 0.8681506849315068,
+      "by_qtype": {
+        "single_hop": 0.825,
+        "alias": 0.38,
+        "paraphrase": 1.0,
+        "same_name": 0.782608695652174,
+        "knowledge_update": 1.0,
+        "stale_location": 1.0,
+        "temporal": 1.0,
+        "future_info": null,
+        "revealed_fact": 1.0,
+        "prediction_fact": 1.0,
+        "number_span": 1.0,
+        "opinion_holder": 1.0,
+        "multi_hop": 0.0,
+        "unobserved": null,
+        "order": 0.9
+      }
+    }
+  },
+  "stage2_reference_baselines": {
+    "OldB0": {
+      "work_equal_success": 0.5691772506627725,
+      "micro_all_query_success": 0.5514705882352942
+    },
+    "Java_b88d60d_FULL": {
+      "work_equal_success": 0.6081003367355976,
+      "micro_all_query_success": 0.5919117647058824
+    },
+    "B0_work_pos_recorded": {
+      "work_equal_success": 0.5722448156358059,
+      "micro_all_query_success": 0.5551470588235294
+    },
+    "M_v1_lex": {
+      "work_equal_success": 0.8529809084039095,
+      "micro_all_query_success": 0.8455882352941176
+    },
+    "M_v1_no_type": {
+      "work_equal_success": 0.7994959309229813,
+      "micro_all_query_success": 0.7904411764705882
+    },
+    "M_v1_causal_1hop": {
+      "work_equal_success": 0.813834506316136,
+      "micro_all_query_success": 0.8051470588235294
+    }
+  }
+}

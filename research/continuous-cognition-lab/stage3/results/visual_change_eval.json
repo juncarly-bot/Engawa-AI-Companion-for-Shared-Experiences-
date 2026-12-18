@@ -1,0 +1,95 @@
+{
+  "global_mae": {
+    "train": {
+      "threshold": 0.006,
+      "precision": 0.9904,
+      "recall": 0.8879,
+      "f1": 0.9364,
+      "fp": 1,
+      "fn": 13,
+      "tp": 103
+    },
+    "test": {
+      "threshold": 0.006,
+      "precision": 0.9901,
+      "recall": 0.813,
+      "f1": 0.8929,
+      "fp": 1,
+      "fn": 23,
+      "tp": 100
+    }
+  },
+  "region_max_cell": {
+    "train": {
+      "threshold": 0.078,
+      "precision": 0.9339,
+      "recall": 0.9741,
+      "f1": 0.9536,
+      "fp": 8,
+      "fn": 3,
+      "tp": 113
+    },
+    "test": {
+      "threshold": 0.078,
+      "precision": 0.9655,
+      "recall": 0.9106,
+      "f1": 0.9372,
+      "fp": 4,
+      "fn": 11,
+      "tp": 112
+    }
+  },
+  "region_pan_compensated_mae": {
+    "train": {
+      "threshold": 0.006,
+      "precision": 1.0,
+      "recall": 0.8707,
+      "f1": 0.9309,
+      "fp": 0,
+      "fn": 15,
+      "tp": 101
+    },
+    "test": {
+      "threshold": 0.006,
+      "precision": 1.0,
+      "recall": 0.813,
+      "f1": 0.8969,
+      "fp": 0,
+      "fn": 23,
+      "tp": 100
+    }
+  },
+  "dhash_threshold_8": {
+    "train": {
+      "threshold": 8,
+      "precision": 1.0,
+      "recall": 0.3534,
+      "f1": 0.5223,
+      "fp": 0,
+      "fn": 75,
+      "tp": 41
+    },
+    "test": {
+      "threshold": 8,
+      "precision": 1.0,
+      "recall": 0.2602,
+      "f1": 0.4129,
+      "fp": 0,
+      "fn": 91,
+      "tp": 32
+    }
+  },
+  "region_localization_hit_rate": 0.9106,
+  "region_localization_random_baseline": 0.0156,
+  "adaptive_selection": {
+    "fraction_frames_selected": 0.1042,
+    "event_recall_within_1frame": 0.8293,
+    "uniform_1of3_recall": 0.6667,
+    "note": "uniform every 3rd frame captures an event of duration>=2 frames only if aligned; report rough reference"
+  },
+  "dhash_camera_pan_false_trigger": {
+    "threshold_8": 0.0,
+    "threshold_20": 0.0
+  },
+  "synthetic_notice": "Synthetic procedural 160x90 frames; not real game/UI recordings. Thresholds fixed on first 4 sequences, evaluated on last 4."
+}

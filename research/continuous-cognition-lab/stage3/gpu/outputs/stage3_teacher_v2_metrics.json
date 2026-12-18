@@ -1,0 +1,12 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "load_s": 81.9,
+  "n_items": 500,
+  "done": 500,
+  "valid_json_new": 500,
+  "latency_mean_s": 1.84,
+  "latency_p95_s": 1.92,
+  "tokens_per_s_mean": 13.99,
+  "peak_allocated_mb": 16830.8,
+  "total_wall_s": 1007.1
+}

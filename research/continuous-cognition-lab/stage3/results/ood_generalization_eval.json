@@ -1,0 +1,653 @@
+{
+  "n": 500,
+  "n_old": 314,
+  "n_new": 186,
+  "tasks": {
+    "reaction_non_silent": {
+      "rule_old_to_new": 0.4513,
+      "rule_new_to_old": 0.5671,
+      "models": {
+        "LogisticRegression": {
+          "old_to_new": 0.3616,
+          "old_to_new_acc": 0.3817,
+          "new_to_old": 0.294,
+          "new_to_old_acc": 0.4076,
+          "leave_one_genre_out_macro_f1_mean": 0.4331,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.3125
+            ],
+            [
+              "card",
+              12,
+              0.4783
+            ],
+            [
+              "cooking",
+              12,
+              0.4783
+            ],
+            [
+              "farming",
+              12,
+              0.4783
+            ],
+            [
+              "horror",
+              12,
+              0.4
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              0.4545
+            ],
+            [
+              "puzzle",
+              12,
+              0.4783
+            ],
+            [
+              "quiz",
+              12,
+              0.4783
+            ],
+            [
+              "rpg",
+              12,
+              0.4545
+            ],
+            [
+              "shooting",
+              12,
+              0.4
+            ],
+            [
+              "sports",
+              10,
+              0.4737
+            ],
+            [
+              "strategy",
+              10,
+              0.375
+            ]
+          ]
+        },
+        "DecisionTree": {
+          "old_to_new": 0.3759,
+          "old_to_new_acc": 0.4409,
+          "new_to_old": 0.517,
+          "new_to_old_acc": 0.5318,
+          "leave_one_genre_out_macro_f1_mean": 0.4959,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.4762
+            ],
+            [
+              "card",
+              12,
+              0.4783
+            ],
+            [
+              "cooking",
+              12,
+              0.4783
+            ],
+            [
+              "farming",
+              12,
+              0.4545
+            ],
+            [
+              "horror",
+              12,
+              0.6211
+            ],
+            [
+              "mystery",
+              12,
+              0.2941
+            ],
+            [
+              "platformer",
+              12,
+              0.8095
+            ],
+            [
+              "puzzle",
+              12,
+              0.4286
+            ],
+            [
+              "quiz",
+              12,
+              0.3778
+            ],
+            [
+              "rpg",
+              12,
+              0.8095
+            ],
+            [
+              "shooting",
+              12,
+              0.4
+            ],
+            [
+              "sports",
+              10,
+              0.4444
+            ],
+            [
+              "strategy",
+              10,
+              0.375
+            ]
+          ]
+        },
+        "GBDT": {
+          "old_to_new": 0.4464,
+          "old_to_new_acc": 0.8065,
+          "new_to_old": 0.5548,
+          "new_to_old_acc": 0.6242,
+          "leave_one_genre_out_macro_f1_mean": 0.427,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.3125
+            ],
+            [
+              "card",
+              12,
+              0.4545
+            ],
+            [
+              "cooking",
+              12,
+              0.4783
+            ],
+            [
+              "farming",
+              12,
+              0.4783
+            ],
+            [
+              "horror",
+              12,
+              0.4
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              0.4545
+            ],
+            [
+              "puzzle",
+              12,
+              0.4783
+            ],
+            [
+              "quiz",
+              12,
+              0.4783
+            ],
+            [
+              "rpg",
+              12,
+              0.4286
+            ],
+            [
+              "shooting",
+              12,
+              0.4
+            ],
+            [
+              "sports",
+              10,
+              0.4444
+            ],
+            [
+              "strategy",
+              10,
+              0.375
+            ]
+          ]
+        },
+        "MLP": {
+          "old_to_new": 0.2947,
+          "old_to_new_acc": 0.2957,
+          "new_to_old": 0.415,
+          "new_to_old_acc": 0.5669,
+          "leave_one_genre_out_macro_f1_mean": 0.482,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.4762
+            ],
+            [
+              "card",
+              12,
+              0.4286
+            ],
+            [
+              "cooking",
+              12,
+              0.4783
+            ],
+            [
+              "farming",
+              12,
+              0.4783
+            ],
+            [
+              "horror",
+              12,
+              0.4
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              1.0
+            ],
+            [
+              "puzzle",
+              12,
+              0.4545
+            ],
+            [
+              "quiz",
+              12,
+              0.4783
+            ],
+            [
+              "rpg",
+              12,
+              0.4545
+            ],
+            [
+              "shooting",
+              12,
+              0.4
+            ],
+            [
+              "sports",
+              10,
+              0.4737
+            ],
+            [
+              "strategy",
+              10,
+              0.375
+            ]
+          ]
+        }
+      },
+      "majority_old_to_new": 0.4513
+    },
+    "remember_true": {
+      "rule_old_to_new": 0.4188,
+      "rule_new_to_old": 0.5667,
+      "models": {
+        "LogisticRegression": {
+          "old_to_new": 0.5458,
+          "old_to_new_acc": 0.5484,
+          "new_to_old": 0.3291,
+          "new_to_old_acc": 0.4904,
+          "leave_one_genre_out_macro_f1_mean": 0.4022,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.3125
+            ],
+            [
+              "card",
+              12,
+              0.4286
+            ],
+            [
+              "cooking",
+              12,
+              0.4783
+            ],
+            [
+              "farming",
+              12,
+              0.4783
+            ],
+            [
+              "horror",
+              12,
+              0.3684
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              0.4783
+            ],
+            [
+              "puzzle",
+              12,
+              0.3333
+            ],
+            [
+              "quiz",
+              12,
+              0.4545
+            ],
+            [
+              "racing",
+              11,
+              0.45
+            ],
+            [
+              "rpg",
+              12,
+              0.4783
+            ],
+            [
+              "sandbox",
+              12,
+              0.4286
+            ],
+            [
+              "shooting",
+              12,
+              0.3333
+            ],
+            [
+              "sports",
+              10,
+              0.4118
+            ],
+            [
+              "strategy",
+              10,
+              0.2308
+            ]
+          ]
+        },
+        "DecisionTree": {
+          "old_to_new": 0.4058,
+          "old_to_new_acc": 0.6828,
+          "new_to_old": 0.4749,
+          "new_to_old_acc": 0.5541,
+          "leave_one_genre_out_macro_f1_mean": 0.6299,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.5299
+            ],
+            [
+              "card",
+              12,
+              0.4286
+            ],
+            [
+              "cooking",
+              12,
+              0.4545
+            ],
+            [
+              "farming",
+              12,
+              0.4545
+            ],
+            [
+              "horror",
+              12,
+              0.8125
+            ],
+            [
+              "mystery",
+              12,
+              0.5556
+            ],
+            [
+              "platformer",
+              12,
+              0.4545
+            ],
+            [
+              "puzzle",
+              12,
+              0.3333
+            ],
+            [
+              "quiz",
+              12,
+              0.8737
+            ],
+            [
+              "racing",
+              11,
+              0.807
+            ],
+            [
+              "rpg",
+              12,
+              0.6211
+            ],
+            [
+              "sandbox",
+              12,
+              0.8125
+            ],
+            [
+              "shooting",
+              12,
+              0.7333
+            ],
+            [
+              "sports",
+              10,
+              0.6875
+            ],
+            [
+              "strategy",
+              10,
+              0.8901
+            ]
+          ]
+        },
+        "GBDT": {
+          "old_to_new": 0.4132,
+          "old_to_new_acc": 0.7043,
+          "new_to_old": 0.4802,
+          "new_to_old_acc": 0.535,
+          "leave_one_genre_out_macro_f1_mean": 0.4451,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.3125
+            ],
+            [
+              "card",
+              12,
+              0.4286
+            ],
+            [
+              "cooking",
+              12,
+              0.4545
+            ],
+            [
+              "farming",
+              12,
+              0.4783
+            ],
+            [
+              "horror",
+              12,
+              0.3684
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              0.4545
+            ],
+            [
+              "puzzle",
+              12,
+              0.3333
+            ],
+            [
+              "quiz",
+              12,
+              0.4545
+            ],
+            [
+              "racing",
+              11,
+              0.807
+            ],
+            [
+              "rpg",
+              12,
+              0.4286
+            ],
+            [
+              "sandbox",
+              12,
+              0.8125
+            ],
+            [
+              "shooting",
+              12,
+              0.3333
+            ],
+            [
+              "sports",
+              10,
+              0.4118
+            ],
+            [
+              "strategy",
+              10,
+              0.2308
+            ]
+          ]
+        },
+        "MLP": {
+          "old_to_new": 0.5458,
+          "old_to_new_acc": 0.5484,
+          "new_to_old": 0.3321,
+          "new_to_old_acc": 0.4745,
+          "leave_one_genre_out_macro_f1_mean": 0.4726,
+          "leave_one_genre_out": [
+            [
+              "adventure",
+              11,
+              0.3125
+            ],
+            [
+              "card",
+              12,
+              0.4286
+            ],
+            [
+              "cooking",
+              12,
+              0.8095
+            ],
+            [
+              "farming",
+              12,
+              0.4286
+            ],
+            [
+              "horror",
+              12,
+              0.3684
+            ],
+            [
+              "mystery",
+              12,
+              0.3684
+            ],
+            [
+              "platformer",
+              12,
+              0.8095
+            ],
+            [
+              "puzzle",
+              12,
+              0.3333
+            ],
+            [
+              "quiz",
+              12,
+              0.4286
+            ],
+            [
+              "racing",
+              11,
+              0.45
+            ],
+            [
+              "rpg",
+              12,
+              0.4783
+            ],
+            [
+              "sandbox",
+              12,
+              0.6211
+            ],
+            [
+              "shooting",
+              12,
+              0.3333
+            ],
+            [
+              "sports",
+              10,
+              0.6875
+            ],
+            [
+              "strategy",
+              10,
+              0.2308
+            ]
+          ]
+        }
+      },
+      "majority_old_to_new": 0.2185
+    }
+  }
+}

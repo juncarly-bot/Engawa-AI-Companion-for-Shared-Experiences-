@@ -1,0 +1,80 @@
+{
+  "phase": 0,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "stage2_assets": {
+    "stage2_controlled.json": {
+      "exists": true,
+      "sha256": "c4ad196ece8e61a78f42264a9f7b43318acbdee210a8878cfed5840bab526535"
+    },
+    "stage2_independent.json": {
+      "exists": true,
+      "sha256": "f14e4050cd8ca0b01c8200dbc8940eae49df4b8c765819456d2a3566fc980eb8"
+    },
+    "stage2_memory_retention.json": {
+      "exists": true,
+      "sha256": "3ce3aa4af4f0997759503b563b9a971b76ae58fa51f8e1e3298d769522928991"
+    },
+    "stage2_autonomy_agg.json": {
+      "exists": true,
+      "sha256": "6f694a659f0afa19c326c1fa60d5dad4adf6b92f4367e52dc7ce046f51319876"
+    },
+    "teacher_eval.json": {
+      "exists": true,
+      "sha256": "b7275a5afbbf5b698388c7ba484f9ad4ac398a87001eb145d296965dd9cd78c2"
+    },
+    "stage2_distill_eval.json": {
+      "exists": true,
+      "sha256": "b71fbfcb00c077214d9ba9bbde38d882972863cbb2b16c081731213c6423aa34"
+    },
+    "distilled_stage2_speak_gate_linear_weights.json": {
+      "exists": true,
+      "sha256": "295c6b93478d6b29bf1111adb3a80ee0376fa5832cef3037b7c55d7b9254a6aa"
+    }
+  },
+  "datasets": {
+    "independent_records": 297,
+    "independent_queries": 272,
+    "independent_answers": 272,
+    "independent_answerable": 272,
+    "independent_reject": 0,
+    "independent_questions_type_counts": {
+      "single_hop": 13,
+      "alias": 5,
+      "knowledge_update": 14,
+      "temporal": 1,
+      "causal": 14,
+      "prediction_fact": 20,
+      "opinion_holder": 10,
+      "foreshadow": 3,
+      "number_span": 21,
+      "av_visual": 15,
+      "av_audio": 8,
+      "order": 126,
+      "proper_span": 12,
+      "keyword_lookup": 10
+    },
+    "distill_pool": 254,
+    "teacher_labels_stage1": 136,
+    "teacher_labels_stage2": 254,
+    "train_pool_text_overlap_with_independent": 0,
+    "stage2_manifest_exists": true,
+    "stage2_freeze_amendment": true
+  },
+  "reproduction": {
+    "m_v1_lex_matches_stored_top10": "272/272",
+    "m_v1_lex_recomputed_all_query_success": 0.8456,
+    "stage2_saved_all_query_success": 0.8455882352941176,
+    "note": "Deterministic pure-Python M_v1_lex rerun on the frozen independent suite; no embeddings needed. Data paths resolved inside Stage-3 worktree."
+  },
+  "unavailable_assets": {
+    "15000_item_dataset": "not present in repository (Stage-1 and Stage-2 searched; only 1,911 frozen manifest in perception-lab and stage2/3 sets)",
+    "drive_weights": "not accessible from this environment; no external Drive mount verified",
+    "sealed_stage3_test": "not accessed by design; only public handoff/interface read"
+  },
+  "stage3_interface": {
+    "handoff_present": true,
+    "interface_present": true,
+    "protocol": "JSONL stdin/stdout; one independent query per line; events filtered by available_ms<=now_ms and media_ms<=cap_ms; answer short string; ids<=6; abstain=(null,[])"
+  }
+}

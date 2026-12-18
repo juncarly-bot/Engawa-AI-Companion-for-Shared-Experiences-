@@ -1,0 +1,10 @@
+{
+  "submission": "engawa-stage3-lightweight-v1",
+  "protocol": "Astra public interface v1 (JSONL stdin/stdout, one independent query per line)",
+  "runtime": "Python 3.12+ standard library only; no network, no file reads at inference, no logging of input, no state across lines",
+  "model": "deterministic BM25 character-bigram retriever with query-intent heuristics (opinion/prediction/fact/order/causal/foreshadow), type-marker filtering, recency tiebreak, short-answer clause selection",
+  "weights_learned": "none (rule+lexical baseline; learned small-model weights not used in sealed submission because source-generalization is unverified)",
+  "limits": "binary png/wav event text (base64) is not decoded; queries whose evidence exists only as raw image/audio evidence abstain. Causal/foreshadow/paraphrase robustness bounded by lexical evidence.",
+  "max_ids": 6,
+  "max_answer_chars": 90
+}

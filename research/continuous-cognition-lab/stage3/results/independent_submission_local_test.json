@@ -1,0 +1,29 @@
+{
+  "note": "Local protocol conversion test on public Stage-2 independent pilot; NOT sealed independent evaluation.",
+  "n_requests": 272,
+  "n_outputs": 272,
+  "schema_valid_rate": 1.0,
+  "ids_le6_rate": 1.0,
+  "answered_rate": 1.0,
+  "answered_n": 272,
+  "id_hit_at_6_rate_non_order": 0.9658,
+  "by_qtype_id_hit": {
+    "single_hop": 1.0,
+    "alias": 1.0,
+    "knowledge_update": 1.0,
+    "temporal": 1.0,
+    "causal": 0.9286,
+    "prediction_fact": 0.95,
+    "opinion_holder": 1.0,
+    "foreshadow": 0.0,
+    "number_span": 1.0,
+    "av_visual": 1.0,
+    "av_audio": 1.0,
+    "order": 0.8889,
+    "proper_span": 1.0,
+    "keyword_lookup": 1.0
+  },
+  "total_latency_s": 1.078,
+  "mean_latency_ms_per_query": 3.96,
+  "stderr_tail": ""
+}
