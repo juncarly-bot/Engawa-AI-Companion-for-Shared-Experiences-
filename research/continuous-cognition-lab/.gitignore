@@ -1,0 +1,19 @@
+# Raw licensed media and downloaded datasets (never committed; see LICENSE_AUDIT.md)
+data_raw/
+# Large binary caches / model weights
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.tflite
+*.onnx.data
+# Python
+__pycache__/
+*.pyc
+.venv/
+# OS
+Thumbs.db
+.DS_Store

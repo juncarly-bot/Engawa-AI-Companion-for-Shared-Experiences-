@@ -1,0 +1,10 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+requests==2.34.2
+torch==2.16.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+huggingface-hub==2.8.0
+tokenizers==0.23.3
+pillow==13.0.0

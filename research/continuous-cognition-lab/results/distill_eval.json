@@ -1,0 +1,54 @@
+{
+  "target": "teacher_non_silent_reaction",
+  "n_rows": 136,
+  "pos": 78,
+  "feature_dim": 289,
+  "hash_dim": 256,
+  "models": {
+    "Rule_baseline": {
+      "macro_f1_mean": 0.35942028985507246,
+      "macro_f1_std": 0.0,
+      "accuracy_mean": 0.4264705882352941,
+      "latency_us": 0.5,
+      "size_bytes": 0
+    },
+    "LogisticRegression": {
+      "macro_f1_mean": 0.7917806212502956,
+      "macro_f1_std": 0.05404004123410993,
+      "accuracy_mean": 0.7973544973544974,
+      "roc_auc_mean": 0.8253989898989899,
+      "latency_us_per_sample": 13.72,
+      "size_bytes": 2964,
+      "folds": 25
+    },
+    "DecisionTree": {
+      "macro_f1_mean": 0.7251751411535254,
+      "macro_f1_std": 0.07026567980506118,
+      "accuracy_mean": 0.7322751322751323,
+      "roc_auc_mean": 0.7169835858585859,
+      "latency_us_per_sample": 10.37,
+      "size_bytes": 5159,
+      "folds": 25
+    },
+    "GBDT": {
+      "macro_f1_mean": 0.7864020482562347,
+      "macro_f1_std": 0.07375225478211045,
+      "accuracy_mean": 0.7914814814814816,
+      "roc_auc_mean": 0.8770296717171717,
+      "latency_us_per_sample": 19.77,
+      "size_bytes": 271678,
+      "folds": 25
+    },
+    "MLP": {
+      "macro_f1_mean": 0.7893658464571698,
+      "macro_f1_std": 0.06256734112207943,
+      "accuracy_mean": 0.7957142857142857,
+      "roc_auc_mean": 0.8206805555555556,
+      "latency_us_per_sample": 16.79,
+      "size_bytes": 319301,
+      "folds": 25
+    }
+  },
+  "label_source": "Qwen/Qwen3-VL-8B-Instruct (Apache-2.0) teacher labels on ToS subtitles + GPU observations",
+  "note": "n is small (~128); 5-fold x 5 seeds. Proxy label, not human naturalness."
+}

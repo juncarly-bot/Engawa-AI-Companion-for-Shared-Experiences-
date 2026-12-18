@@ -1,0 +1,1851 @@
+{
+  "events": [
+    {
+      "id": "tos/vis05000",
+      "t_ms": 5000,
+      "end_ms": 5500,
+      "text": "【映像 00:05】画面は完全に黒く、何も映っていません。人物、ロボット、機械、武器、炎や爆発、背景の建物、文字など、一切の視覚的要素が存在しません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis20000",
+      "t_ms": 20000,
+      "end_ms": 20500,
+      "text": "【映像 00:20】画面には、曇り空の下、複雑なパイプラインや高層構造物が立ち並ぶ工業地帯が広がっています。中央奥には明るい光が差し込み、煙や霧が漂っています。画面下部には「This film is supported by the Netherlands Film Fund」という英語のテキストが表示されています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub1",
+      "t_ms": 23000,
+      "end_ms": 24500,
+      "text": "あなたは馬鹿よ、トム",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 24500
+    },
+    {
+      "id": "sub2",
+      "t_ms": 25000,
+      "end_ms": 27000,
+      "text": "セリア、僕たちは夢を追いかけないと",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 27000
+    },
+    {
+      "id": "sub3",
+      "t_ms": 27000,
+      "end_ms": 30500,
+      "text": "...君はロボット工学があるし、 僕も宇宙に行きたいだけなんだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 30500
+    },
+    {
+      "id": "sub4",
+      "t_ms": 30800,
+      "end_ms": 34000,
+      "text": "なぜ私のロボットハンドが 怖くなったっていわないの？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 34000
+    },
+    {
+      "id": "sub5",
+      "t_ms": 34500,
+      "end_ms": 36000,
+      "text": "僕は怖くなんか...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 36000
+    },
+    {
+      "id": "tos/vis35000",
+      "t_ms": 35000,
+      "end_ms": 35500,
+      "text": "【映像 00:35】画面には、アムステルダムの運河に架かる橋の上に立つ二人の人物が写っています。左側の男性は黒いレザージャケットを着ており、右側の女性は青いシャツに黒いベストを着用し、右手に金属製の機械的な手（義手）を装着しています。背景には緑の木々と運河沿いのヨーロッパ風の建物が見えます。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub6",
+      "t_ms": 37000,
+      "end_ms": 38000,
+      "text": "...ああそうとも！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 38000
+    },
+    {
+      "id": "tos/aud20000",
+      "t_ms": 37500,
+      "end_ms": 38000,
+      "text": "【音声 00:20〜】この音声クリップは、効果音や音楽を含む疑似ドキュメンタリーの一部で、人間の会話も含まれますが、その内容は日本語で要約できません。また、背景に指す特定の出来事が実際に起きたかどうかは不明です。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub7",
+      "t_ms": 38000,
+      "end_ms": 41000,
+      "text": "怖いさ！ 夢の中で 追いかけられて...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 41000
+    },
+    {
+      "id": "sub8",
+      "t_ms": 41000,
+      "end_ms": 42000,
+      "text": "...巨大なロボットの爪に...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 42000
+    },
+    {
+      "id": "sub9",
+      "t_ms": 43000,
+      "end_ms": 45000,
+      "text": "とにかくトム、もう終わりね",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 45000
+    },
+    {
+      "id": "tos/pred_sync",
+      "t_ms": 45000,
+      "end_ms": 46000,
+      "text": "【予想】ロボットのメモリ同期は失敗するだろう",
+      "importance": 70,
+      "emotion": 40,
+      "kind": "prediction",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub10",
+      "t_ms": 50000,
+      "end_ms": 53500,
+      "text": "ロボットのメモリとの同期・ロック完了！",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 53500
+    },
+    {
+      "id": "tos/vis50000",
+      "t_ms": 50000,
+      "end_ms": 50500,
+      "text": "【映像 00:50】画面には、紫色の袖の服を着た人物の手が、複雑な電子回路やボタン、スイッチが並ぶ機械装置を操作している様子が映っています。装置の上部には「LOCK-IN 98% - 90KHZ」という文字と、99% RTと表示された円形のディスプレイがあり、下部には「00:03:17」のカウントダウンが青い数字で表示されています。背景には緑色のデジタルグラフィ",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub11",
+      "t_ms": 61000,
+      "end_ms": 63000,
+      "text": "本当に怖いな",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 63000
+    },
+    {
+      "id": "tos/vis65000",
+      "t_ms": 65000,
+      "end_ms": 65500,
+      "text": "【映像 01:05】画面は完全な黒背景で、中央に白い文字「TEARS of STEEL」が表示されています。文字は装飾的なフォントで、やや薄く、影や光の効果は見られません。他の画像要素や人物、機械、爆発、背景の建物などは一切映っていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis80000",
+      "t_ms": 80000,
+      "end_ms": 80500,
+      "text": "【映像 01:20】画面には、手が新聞を握っている様子が写っています。新聞の見出しには「ROBOTICIST CLENS KILLER ROBOTS」とあり、その下に「PANIC IN THE NETHERLANDS AS ENRAGED ROBOTS KILL CIVILIAN VICTIMS」という文字が確認できます。背景はぼやけており、具体的な場所や建物の形状は不明です。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis95000",
+      "t_ms": 95000,
+      "end_ms": 95500,
+      "text": "【映像 01:35】画面には、銃口が前景に大きく写る銃を構えた人物の顔の一部がぼかして映っています。銃には赤い点が光る光学機器が取り付けられており、人物は銃を構える姿勢で、背景は薄暗い青みがかった空間です。画面下部には「95」という数字が表示されています。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis110000",
+      "t_ms": 110000,
+      "end_ms": 110500,
+      "text": "【映像 01:50】画面は円形のフレームを通して撮影されており、その中心には複数の明るいライトを備えた大型の飛行船が写っています。飛行船は複雑な機械構造を持ち、煙や蒸気を噴き出しており、下方には屋根が密集した都市の建物群が見えます。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub12",
+      "t_ms": 117000,
+      "end_ms": 119000,
+      "text": "降りなくていいんですか？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 119000
+    },
+    {
+      "id": "tos/pred_start",
+      "t_ms": 120000,
+      "end_ms": 121000,
+      "text": "【予想】メモリ上書きはまだ始まっていないだろう",
+      "importance": 70,
+      "emotion": 40,
+      "kind": "prediction",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis125000",
+      "t_ms": 125000,
+      "end_ms": 125500,
+      "text": "【映像 02:05】画面左側には、白髪で顎にひげを生やした男性が、青と黒のチェック柄のジャケットを着て、床にうつ伏せに倒れています。彼の背後には、木製の手すりと柱があり、背景は薄い青色の壁で、全体的に薄暗い室内のようです。画面右奥には、黒い服を着た人物が、銃を構えて座っているように見えます。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub13",
+      "t_ms": 131000,
+      "end_ms": 133000,
+      "text": "昨日話してたのを聞いた",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 133000
+    },
+    {
+      "id": "sub14",
+      "t_ms": 136000,
+      "end_ms": 138000,
+      "text": "俺の所為じゃない、わかってくれ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 138000
+    },
+    {
+      "id": "tos/vis140000",
+      "t_ms": 140000,
+      "end_ms": 140500,
+      "text": "【映像 02:20】画面には、黒人男性が登場しており、彼は青みがかった照明の下、バルコニーのような場所に立っています。彼は両手で銃を構え、銃口を前方に向け、狙いを定めている様子です。銃にはスコープが取り付けられており、銃身には赤いLEDライトが点灯しています。背景には白い装飾的な柱が見え、左端には黄色い光を放つろうそくが置かれています。画面内には文字は",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis155000",
+      "t_ms": 155000,
+      "end_ms": 155500,
+      "text": "【映像 02:35】画面中央には、大きな管風琴の下に吊り下げられた人物がいます。その人物は黒い服を着ており、手を広げて空中に浮かんでいるように見えます。背景には、石造りの柱や装飾が施された教会のような建物の内部が広がっており、左側の柱には緑の植物が絡みついています。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis170000",
+      "t_ms": 170000,
+      "end_ms": 170500,
+      "text": "【映像 02:50】画面には、白髪で青と黒のチェック柄のマントを羽織った人物が背中を向けて立っています。その人物は、荒廃したコンクリートの床に置かれた木製の板や、背景の壊れた建物の残骸の前で、ゆっくりと前を向いています。背景には、金属製の構造物や、植物が生い茂る廃墟が広がっており、画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis185000",
+      "t_ms": 185000,
+      "end_ms": 185500,
+      "text": "【映像 03:05】画面中央には、長めのコートを着た男性が立っており、右手に何かを握っているように見えます。背景には、植物で覆われた古びた建物があり、窓の近くには明かりが灯るランプと、木製の椅子や机が置かれています。画面右側の壁には、錆びた金属製の格子窓が見えます。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/aud170000",
+      "t_ms": 185000,
+      "end_ms": 185500,
+      "text": "【音声 02:50〜】音声クリップには爆発や悲鳴などの効果音、機械音、そして男性の英語の会話が含まれており、それ以外の音はありません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub15",
+      "t_ms": 191000,
+      "end_ms": 192000,
+      "text": "準備はいいか？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 192000
+    },
+    {
+      "id": "sub16",
+      "t_ms": 193000,
+      "end_ms": 195000,
+      "text": "当然だな、君はロックスターだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 195000
+    },
+    {
+      "id": "sub17",
+      "t_ms": 197000,
+      "end_ms": 198000,
+      "text": "バーレイ、そっちはどうだ？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 198000
+    },
+    {
+      "id": "sub18",
+      "t_ms": 199000,
+      "end_ms": 201000,
+      "text": "10分ぐらいしかないですね...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 201000
+    },
+    {
+      "id": "tos/vis200000",
+      "t_ms": 200000,
+      "end_ms": 200500,
+      "text": "【映像 03:20】画面には、黒人男性が銃を構えている姿が写っています。彼は白い装飾的な柱の間から顔を出し、銃口を前方に向け、集中して前方を見つめています。銃には光学式のスコープが取り付けられており、銃身には複数のグリップや部品が見えます。背景は明るく、柱や壁の一部がぼんやりと見えますが、建物の詳細や文字は確認できません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub19",
+      "t_ms": 201500,
+      "end_ms": 203000,
+      "text": "ばっちりだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 203000
+    },
+    {
+      "id": "sub20",
+      "t_ms": 203500,
+      "end_ms": 206500,
+      "text": "みんな行くぞ！ 全システム起動！ よし行け！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 206500
+    },
+    {
+      "id": "sub21",
+      "t_ms": 208000,
+      "end_ms": 212000,
+      "text": "急げ！ 早くしろ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 212000
+    },
+    {
+      "id": "sub22",
+      "t_ms": 213000,
+      "end_ms": 217000,
+      "text": "よしいいぞ！ 頑張れ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 217000
+    },
+    {
+      "id": "tos/vis215000",
+      "t_ms": 215000,
+      "end_ms": 215500,
+      "text": "【映像 03:35】画面中央には、右目が赤い球体の機械装置で置き換えられた男性がおり、口を大きく開けて叫んでいるように見える。彼は赤と黒の模様が入ったジャケットを着用し、首元には赤い布のようなものが巻かれている。背景には、青と黒のチェック柄シャツを着た白髪の男性が立っており、部屋の奥には木製のキャビネットや壁に掛けられた絵画が見える。画面内には文字は表示されて",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub23",
+      "t_ms": 223000,
+      "end_ms": 224000,
+      "text": "素晴らしい",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 224000
+    },
+    {
+      "id": "sub24",
+      "t_ms": 224500,
+      "end_ms": 225700,
+      "text": "心配するな",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 225700
+    },
+    {
+      "id": "sub25",
+      "t_ms": 226000,
+      "end_ms": 227000,
+      "text": "トム、",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 227000
+    },
+    {
+      "id": "tos/vis230000",
+      "t_ms": 230000,
+      "end_ms": 230500,
+      "text": "【映像 03:50】画面には3人の人物が写っており、中央の男性は右目を機械的な義眼で、赤と黒の模様が入った破れたジャケットを着用し、左側の白髪の男性の後頭部を手で押さえている。右端の女性は黒髪で、落ち着いた表情をしており、茶色のジャケットを着ている。背景には木製の家具や壁に掛けられた絵画、そして暖色系の照明が見える。画面内には文字は表示されていない",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub26",
+      "t_ms": 231000,
+      "end_ms": 233000,
+      "text": "あそこに彼女がいる",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 233000
+    },
+    {
+      "id": "sub27",
+      "t_ms": 233500,
+      "end_ms": 234500,
+      "text": "今",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 234500
+    },
+    {
+      "id": "sub28",
+      "t_ms": 235000,
+      "end_ms": 236000,
+      "text": "君は彼女が大好きだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 236000
+    },
+    {
+      "id": "sub29",
+      "t_ms": 237000,
+      "end_ms": 238500,
+      "text": "彼女は君の夢だ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 238500
+    },
+    {
+      "id": "sub30",
+      "t_ms": 240000,
+      "end_ms": 241000,
+      "text": "やさしくしてやれ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 241000
+    },
+    {
+      "id": "tos/pred_90",
+      "t_ms": 240000,
+      "end_ms": 241000,
+      "text": "【予想】メモリ上書きは90%まで進むだろう",
+      "importance": 70,
+      "emotion": 40,
+      "kind": "prediction",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub31",
+      "t_ms": 241500,
+      "end_ms": 244500,
+      "text": "誠実に！...やさしくな",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 244500
+    },
+    {
+      "id": "sub32",
+      "t_ms": 245000,
+      "end_ms": 248000,
+      "text": "愛を思い出させるんだ",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 248000
+    },
+    {
+      "id": "tos/vis245000",
+      "t_ms": 245000,
+      "end_ms": 245500,
+      "text": "【映像 04:05】画面には3人の人物が写っており、左側の白髪の男性はチェック柄のシャツを着て、右側の男性は赤と黒の模様が入ったジャケットを着て左側の男性の肩に手を置いている。右端の女性は黒髪で、表情が真剣な様子で画面右側を向いている。背景には木製の家具や壁に貼られた紙、白いランプシェードが見える。画面内には文字は表示されていない。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis260000",
+      "t_ms": 260000,
+      "end_ms": 260500,
+      "text": "【映像 04:20】画面中央には、透明な立方体のブロックが積み重なったような構造物がぼんやりと見え、その奥には石造りの建物のドアと窓が確認できます。前景にはぼやけた金属製の柵や柱があり、右上には緑の葉を持つ木が写っています。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis275000",
+      "t_ms": 275000,
+      "end_ms": 275500,
+      "text": "【映像 04:35】画面には、黒髪の若い男性が写っており、青いレザージャケットに白地に模様のあるTシャツを着用しています。彼は橋の上を歩きながら、画面右方向を向いています。背景にはアムステルダム風の建物と緑の木々があり、橋の手すりは黒く、その奥には黄色い「F」の標識と赤い「止まれ」の標識が見えます。画面内に文字は「F」のみが",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis290000",
+      "t_ms": 290000,
+      "end_ms": 290500,
+      "text": "【映像 04:50】画面中央には、右目が赤い光を放つ機械的な義眼を装着した男性がいます。彼は茶色のジャケットを着ており、肩には赤い花の飾りが見えます。背景にはピアノと本棚があり、右側には銃を構えた人物が立っています。画面下部には白い紙コップが置かれています。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub33",
+      "t_ms": 292000,
+      "end_ms": 295000,
+      "text": "...よし、アクション！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 295000
+    },
+    {
+      "id": "tos/vis296000",
+      "t_ms": 296000,
+      "end_ms": 296500,
+      "text": "【映像 04:56】画面には、紫色の袖のついた服を着た人物の手が写っており、その手は緑色の「PLAY」および「PLAYBACK」と書かれた大型のボタンを押している様子です。背景には、ピンクや青の光を放つ複雑なデジタルディスプレイや、電子回路のような部品が見えます。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub34",
+      "t_ms": 296500,
+      "end_ms": 298000,
+      "text": "メモリ上書き進行中！",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 298000
+    },
+    {
+      "id": "sub35",
+      "t_ms": 299000,
+      "end_ms": 301000,
+      "text": "あなたは馬鹿よ、トム！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 301000
+    },
+    {
+      "id": "sub36",
+      "t_ms": 302500,
+      "end_ms": 305000,
+      "text": "おっと、すまんすまん！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 305000
+    },
+    {
+      "id": "tos/aud285000",
+      "t_ms": 302500,
+      "end_ms": 303000,
+      "text": "【音声 04:45〜】音声クリップには効果音や音楽などさまざまな音が含まれており、人間の会話も聞こえ、「oh i'm sorry」という内容です。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis305000",
+      "t_ms": 305000,
+      "end_ms": 305500,
+      "text": "【映像 05:05】画面右側には、眼鏡をかけた巻き毛の男性が、机に向かって何かを見つめている。彼の前には白いランプがあり、背景には青と紫のネオン光で照らされたデジタルなグラフィックが浮かんでいる。画面左下には「SAR」の文字が部分的に見える。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub37",
+      "t_ms": 316000,
+      "end_ms": 317000,
+      "text": "セリア、",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 317000
+    },
+    {
+      "id": "sub38",
+      "t_ms": 318000,
+      "end_ms": 320000,
+      "text": "僕たちは夢を追いかけないと",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 320000
+    },
+    {
+      "id": "tos/vis320000",
+      "t_ms": 320000,
+      "end_ms": 320500,
+      "text": "【映像 05:20】画面中央には、茶色の髪を後ろで束ねた若い女性が写っており、彼女の目は真剣で、やや下を向いています。背景はぼかされており、緑の木々と建物が見えますが、具体的な建物の形状や文字は識別できません。画面内には文字やロボット、機械、武器、炎、爆発などの要素は一切見られません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub39",
+      "t_ms": 321000,
+      "end_ms": 323000,
+      "text": "君はロボット工学があるし...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 323000
+    },
+    {
+      "id": "sub40",
+      "t_ms": 325000,
+      "end_ms": 328000,
+      "text": "...僕も宇宙に行きたいだけなんだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 328000
+    },
+    {
+      "id": "tos/vis335000",
+      "t_ms": 335000,
+      "end_ms": 335500,
+      "text": "【映像 05:35】画面中央には、金属製の複雑な構造を持つ大型ロボットが写っており、その背後には赤茶色の瓦屋根と灰色の金属屋根の建物が見えます。ロボットの右側（画面左）には、黒い服を着た人物の一部が写っており、その人物はロボットの手元に近づいているように見えます。画面下部には、ロボットの足元に散らばる破片や、わずかに光る小さな物体が確認",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub41",
+      "t_ms": 339000,
+      "end_ms": 341000,
+      "text": "やつらが来ました。あと2分！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 341000
+    },
+    {
+      "id": "sub42",
+      "t_ms": 343000,
+      "end_ms": 344000,
+      "text": "トム、急いでくれ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 344000
+    },
+    {
+      "id": "sub43",
+      "t_ms": 345000,
+      "end_ms": 346000,
+      "text": "ヴィヴァチッシモ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 346000
+    },
+    {
+      "id": "sub44",
+      "t_ms": 347000,
+      "end_ms": 350000,
+      "text": "なぜ私のロボットハンドが 怖くなったっていわないの？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 350000
+    },
+    {
+      "id": "tos/vis350000",
+      "t_ms": 350000,
+      "end_ms": 350500,
+      "text": "【映像 05:50】画面には、アムステルダムの運河沿いの橋の上に立つ二人の人物が写っています。左側の男性は黒髪で、黒いジャケットに黄色い模様が入った服を着ており、右側の女性は茶色の髪を後ろで束ね、青いジャケットに黒いベストを着用しています。女性は右手に金属製の機械的な手を装着しており、その手で男性の顎に触れています。背景には運河と",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub45",
+      "t_ms": 356000,
+      "end_ms": 359000,
+      "text": "聞いてくれセリア、僕は若かった...",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 359000
+    },
+    {
+      "id": "sub46",
+      "t_ms": 359500,
+      "end_ms": 361000,
+      "text": "...そして馬鹿だった",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 361000
+    },
+    {
+      "id": "sub47",
+      "t_ms": 361000,
+      "end_ms": 363000,
+      "text": "でもそれは世界を滅ぼす 理由にはならないよ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 363000
+    },
+    {
+      "id": "sub48",
+      "t_ms": 365000,
+      "end_ms": 366000,
+      "text": "なぜ彼はあんなことを？",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 366000
+    },
+    {
+      "id": "tos/vis365000",
+      "t_ms": 365000,
+      "end_ms": 365500,
+      "text": "【映像 06:05】画面中央には、茶色の軍服風のジャケットを着た若い女性が写っており、右肩には黒いコイルコードの通信機器が装着されている。彼女の髪は後ろでまとめられ、口元をわずかに開けて何かを話している様子である。背景は暖色系の照明で照らされた室内で、左側には木製の棚とランプがあり、棚の上には数冊の本が並んでいる。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub49",
+      "t_ms": 366500,
+      "end_ms": 368500,
+      "text": "すでに試したんだよ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 368500
+    },
+    {
+      "id": "sub50",
+      "t_ms": 371500,
+      "end_ms": 372500,
+      "text": "中止！",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 372500
+    },
+    {
+      "id": "sub51",
+      "t_ms": 373000,
+      "end_ms": 374000,
+      "text": "カット！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 374000
+    },
+    {
+      "id": "sub52",
+      "t_ms": 374000,
+      "end_ms": 375000,
+      "text": "うわぁー！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 375000
+    },
+    {
+      "id": "sub53",
+      "t_ms": 379000,
+      "end_ms": 380000,
+      "text": "うわ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 380000
+    },
+    {
+      "id": "tos/vis380000",
+      "t_ms": 380000,
+      "end_ms": 380500,
+      "text": "【映像 06:20】画面には眼鏡をかけた男性が写っており、顔の前にはピンク色のデスクランプが置かれている。彼は口を開けて何かを話しているように見え、背景には青や緑のデジタルなグラフィックが重なっており、画面下部には「10:00」という数字が表示されている。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub54",
+      "t_ms": 381000,
+      "end_ms": 383000,
+      "text": "だめだぁー！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 383000
+    },
+    {
+      "id": "sub55",
+      "t_ms": 383000,
+      "end_ms": 385000,
+      "text": "あなたは私を傷つけた",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 385000
+    },
+    {
+      "id": "sub56",
+      "t_ms": 386000,
+      "end_ms": 387000,
+      "text": "わかってる",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 387000
+    },
+    {
+      "id": "sub57",
+      "t_ms": 387000,
+      "end_ms": 389000,
+      "text": "地球にいる私を忘れた",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 389000
+    },
+    {
+      "id": "sub58",
+      "t_ms": 389000,
+      "end_ms": 390000,
+      "text": "わかってる",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 390000
+    },
+    {
+      "id": "tos/aud375000",
+      "t_ms": 390000,
+      "end_ms": 390500,
+      "text": "【音声 06:15〜】音声クリップには効果音、音楽、機械音、悲鳴や泣き声などの人的な感情表現、および人間の会話が含まれていますが、爆発音は含まれていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub59",
+      "t_ms": 390500,
+      "end_ms": 393000,
+      "text": "あなたを殺すかもしれない",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 393000
+    },
+    {
+      "id": "tos/vis395000",
+      "t_ms": 395000,
+      "end_ms": 395500,
+      "text": "【映像 06:35】画面には、目を閉じた若い男性の顔が写っており、彼の口元に複雑な構造を持つ灰色の機械装置が接触しています。背景はぼかされており、緑の木々と街灯らしきものが見えますが、建物や具体的な場所は識別できません。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub60",
+      "t_ms": 396000,
+      "end_ms": 397000,
+      "text": "本当は―",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 397000
+    },
+    {
+      "id": "sub61",
+      "t_ms": 407000,
+      "end_ms": 408000,
+      "text": "本当にすまなかった",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 408000
+    },
+    {
+      "id": "sub62",
+      "t_ms": 410000,
+      "end_ms": 411000,
+      "text": "いいアドリブだ",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 411000
+    },
+    {
+      "id": "tos/vis410000",
+      "t_ms": 410000,
+      "end_ms": 410500,
+      "text": "【映像 06:50】画面中央には、右目を覆う複雑な機械的な義眼を装着した男性がいます。彼は口を開けて上を向いており、右手で黄色い物体（おそらく薬品や液体）を握っています。背景には、軍事的な服装をした女性が立っており、彼女の背後には鏡と壁に掛けられた絵画が見えます。部屋の照明は温かみのある黄色で、右側の壁にはランプが設置されています。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub63",
+      "t_ms": 419000,
+      "end_ms": 420500,
+      "text": "俺の所為じゃない！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 420500
+    },
+    {
+      "id": "sub64",
+      "t_ms": 422000,
+      "end_ms": 423000,
+      "text": "今回は",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 423000
+    },
+    {
+      "id": "tos/vis425000",
+      "t_ms": 425000,
+      "end_ms": 425500,
+      "text": "【映像 07:05】画面には眼鏡をかけた男性が写っており、顔を少し上に向けて口を半開きにしています。背景には緑や青の光で照らされた複数のディスプレイがあり、その上にはコードやグラフのようなデータが表示されています。画面下部には「er:」という文字が青い光で部分的に見えています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub65",
+      "t_ms": 428000,
+      "end_ms": 429500,
+      "text": "本番行くぞ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 429500
+    },
+    {
+      "id": "sub66",
+      "t_ms": 430000,
+      "end_ms": 431000,
+      "text": "時間切れです！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 431000
+    },
+    {
+      "id": "tos/vis440000",
+      "t_ms": 440000,
+      "end_ms": 440500,
+      "text": "【映像 07:20】画面左側には、複雑な構造を持つ高層の塔状建造物が写っており、その表面には金属製の装飾や機械的なパーツが多数取り付けられている。空は曇り空で、右上には小さな黒い物体（おそらく鳥）が飛んでいる。画面内には文字や人物は確認できない。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis455000",
+      "t_ms": 455000,
+      "end_ms": 455500,
+      "text": "【映像 07:35】画面には、白いフード付きジャケットを着た若い男性が写っており、彼の左肩にはサングラスがかけられている。彼は右手で複雑な構造を持つ白と黒の機械装置を掲げており、その装置は複数の部品や回転部が見える。背景はぼやけており、金属製の機械やパイプが密集した工場や施設の内部のように見える。画面内には文字は表示されていない。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis470000",
+      "t_ms": 470000,
+      "end_ms": 470500,
+      "text": "【映像 07:50】画面には、柱や破壊された建物の一部が前景にあり、その奥に巨大なロボットが倒れている様子が写っています。ロボットは金属製で、複雑な機械構造と破損した部分が確認でき、周囲には煙や瓦礫が散乱しており、戦闘後の荒廃した都市の風景が描かれています。画面内には文字は表示されていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis485000",
+      "t_ms": 485000,
+      "end_ms": 485500,
+      "text": "【映像 08:05】画面には、黒い毛皮のような素材のジャケットを着た男性が写っており、顔には涙や汗が見られ、口を少し開けて苦痛や驚きの表情をしています。背景は明るく、木製の構造物や梁が見え、屋内か屋外の建物内部である可能性があります。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/aud470000",
+      "t_ms": 487500,
+      "end_ms": 488000,
+      "text": "【音声 07:50〜】音声クリップはゲーム内の戦闘やイベントの効果音で、銃声、爆発、叫び声など多様なサウンドを含み、背景には軽快な楽曲も流れており、人物の会話は一切なく単一の音声です。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub67",
+      "t_ms": 493000,
+      "end_ms": 494000,
+      "text": "来いよ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 494000
+    },
+    {
+      "id": "tos/vis500000",
+      "t_ms": 500000,
+      "end_ms": 500500,
+      "text": "【映像 08:20】画面左側には、複数の円形の目と金属製の体を持つロボットが、壁に沿って倒れているように見えます。右側には、白と黄色の斑点がある大きなパイプが並ぶオルガンの一部が写っており、その下部には木製の装飾的な構造物が確認できます。背景は壁とパイプで構成され、画面内に文字は表示されていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub68",
+      "t_ms": 502000,
+      "end_ms": 504000,
+      "text": "おらあああああ！",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 504000
+    },
+    {
+      "id": "sub69",
+      "t_ms": 504000,
+      "end_ms": 505000,
+      "text": "メモリ上書き90％",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 505000
+    },
+    {
+      "id": "tos/vis504000",
+      "t_ms": 504000,
+      "end_ms": 504500,
+      "text": "【映像 08:24】画面中央には眼鏡をかけた男性がおり、前髪が額にかかっています。彼は灰色のフード付きジャケットを着用し、前方の機械装置に集中して見つめています。背景には複数の機器や配線が見え、その上部には緑色の枠線で囲まれた複数のデジタル表示画面が浮かんでいます。画面下部には緑色の光を放つ機械的な構造物が配置されています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub70",
+      "t_ms": 506000,
+      "end_ms": 508000,
+      "text": "キャプテン！ 中止命令を！",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 508000
+    },
+    {
+      "id": "tos/vis515000",
+      "t_ms": 515000,
+      "end_ms": 515500,
+      "text": "【映像 08:35】画面左側には、黒い髪の若い男性が立っており、青いジャケットに黄色い模様が入った白いシャツを着用しています。彼は右を向いており、右手を軽く腰に当てた姿勢です。画面右側には、複雑な配線と金属部品で構成された巨大なロボットの一部が写っており、その背後には緑の木々とヨーロッパ風の建物が見えます。画面内には文字は表示",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub71",
+      "t_ms": 518000,
+      "end_ms": 520000,
+      "text": "世界は変わったんだよ、セリア...",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 520000
+    },
+    {
+      "id": "tos/vis530000",
+      "t_ms": 530000,
+      "end_ms": 530500,
+      "text": "【映像 08:50】画面には巨大な機械的構造物が写っており、その表面は錆びや汚れで覆われ、複雑なギアやパイプが組み合わされています。右側には煙や蒸気のようなものが立ち上っており、全体的に暗く、工業的または廃墟のような環境が暗示されています。人物や文字、明確な爆発や炎は確認できません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/aud515000",
+      "t_ms": 532500,
+      "end_ms": 533000,
+      "text": "【音声 08:35〜】音声クリップには効果音、音楽、機械音、爆発音などがあり、人間の感情を表す悲鳴や泣き声、喜びの歓声も聞こえます。人的な交流は、男性が英語で「The world's changed, Celia.」と話す場面から始まります。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub72",
+      "t_ms": 534000,
+      "end_ms": 536000,
+      "text": "...多分僕たちも",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 536000
+    },
+    {
+      "id": "sub73",
+      "t_ms": 538000,
+      "end_ms": 539000,
+      "text": "メモリ上書き完了！",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 539000
+    },
+    {
+      "id": "tos/vis538000",
+      "t_ms": 538000,
+      "end_ms": 538500,
+      "text": "【映像 08:58】画面には「MEMORY OVERWRITE」という青い文字が表示され、その下にピンク色の進行バーがあり、進捗率「098.56%」が示されています。背景には人物の後ろ姿がぼんやりと写っており、その人物は白い布を頭に巻いているように見えます。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis545000",
+      "t_ms": 545000,
+      "end_ms": 545500,
+      "text": "【映像 09:05】画面には、白髪で長く、チェック柄のシャツとダークなズボンを着用した人物が写っています。その人物は、巨大な機械的なロボットの胸元に手を置き、何かを操作しているか、あるいはそのロボットに触れているように見えます。ロボットは金属製で、紫色の模様や塗装が施されており、複雑な配線や部品が露出しています。背景には、古びた金属製の手すりと、ぼん",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub74",
+      "t_ms": 559000,
+      "end_ms": 560000,
+      "text": "なあ、",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 560000
+    },
+    {
+      "id": "tos/vis560000",
+      "t_ms": 560000,
+      "end_ms": 560500,
+      "text": "【映像 09:20】画面には、顔の右側に赤い目玉のような機械が取り付けられた男性が写っています。彼は茶色のジッパー付きジャケットを着ており、肩には赤い糸で編まれたような装飾が見えます。背景には木製の家具やランプがあり、室内の様子が確認できます。画面内には文字は表示されていません。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "sub75",
+      "t_ms": 562000,
+      "end_ms": 564000,
+      "text": "ここから学ぶべき教訓がある",
+      "importance": 85,
+      "emotion": 65,
+      "kind": "dialogue",
+      "dialogue_active_until": 564000
+    },
+    {
+      "id": "sub76",
+      "t_ms": 566000,
+      "end_ms": 567000,
+      "text": "この程度でよかったです",
+      "importance": 55,
+      "emotion": 25,
+      "kind": "dialogue",
+      "dialogue_active_until": 567000
+    },
+    {
+      "id": "tos/vis575000",
+      "t_ms": 575000,
+      "end_ms": 575500,
+      "text": "【映像 09:35】画面には、灰色の髪とひげを持つ男性が、青と黒のチェック柄のシャツに黒いコートを着用し、両手を前に出し、何かを説明または制止しているように立っています。彼の右側には、青と黒の装甲をまとった大型ロボットが、複雑な配線やパイプで構成された機械的な体躯を持ち、地面に足を置いた状態で静止しています。背景は、瓦礫や倒壊した",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/aud560000",
+      "t_ms": 575000,
+      "end_ms": 575500,
+      "text": "【音声 09:20〜】音声クリップには、効果音や音楽、ゲーム音声、人声の一部、および一部の自然音が含まれています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis590000",
+      "t_ms": 590000,
+      "end_ms": 590500,
+      "text": "【映像 09:50】画面中央には「Written and Directed by IAN HUBERT」という白いテキストが表示されています。背景は青とオレンジのコントラストが強い抽象的な機械的デザインで、左側には青い線で描かれた複雑な構造物、右側にはオレンジ色の機械部品が配置されています。画面内に人物や武器、爆発、建物などの描写は一切ありません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis605000",
+      "t_ms": 605000,
+      "end_ms": 605500,
+      "text": "【映像 10:05】画面右側には青い光で照らされた銃のような武器が、手に持たれた状態で描かれています。武器の構造は線画風で、金属製の質感と複雑な部品が確認できます。画面左側には薄い青色の文字がぼんやりと表示されており、その内容は「Cry」や「THEY’RE COMING FOR US」などのフレーズが部分的に読み取れます。背景は完全な黒で、他の物体や場所の描写は一切ありません",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis620000",
+      "t_ms": 620000,
+      "end_ms": 620500,
+      "text": "【映像 10:20】画面右側には青く光る人間の脳の模型が描かれており、その周囲にはオレンジ色の破片や機械的な形状が散らばっています。画面左側には白い文字で「Blender development, scripting & studio pipeline」とあり、その下に「BRECHT VAN LOMMEL」「CAMPBELL BARTON」「SERGEY SHARYBIN」という名前が記されています。背景は黒で、全体的に暗いトーンのデザインです。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis635000",
+      "t_ms": 635000,
+      "end_ms": 635500,
+      "text": "【映像 10:35】画面は黒を基調とし、オレンジ色の線で描かれた技術的な図面風のデザインです。中央には「STUDIO AND LOCATION FILM CREW」というタイトルがあり、その下に「Assistant director」「Gaffer」「Best boy」「Electricians」などの映画制作スタッフの役職と名前が白文字で並んでいます。右側には「Focus puller」「Key grip」「Sound recordist」などの職種と名前が、左側には「Set design」「Set Construction」「Props」「Set dresser」などの",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis650000",
+      "t_ms": 650000,
+      "end_ms": 650500,
+      "text": "【映像 10:50】画面には、映画『アバター：水の戦士』のクレジット（スタッフリスト）が表示されており、左上にはオレンジ色の生物（おそらく「アバター」のキャラクター）のシルエットが描かれています。右下には青い光で描かれた人間の脳の3Dモデルが見え、その周囲には「Ubuntu・Debian」「Render farm: JustaCluster」「Premium sponsor: Google」などのテキストが配置されています。背景は暗く、青",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/aud640000",
+      "t_ms": 655000,
+      "end_ms": 655500,
+      "text": "【音声 10:40〜】音声クリップには、効果音や音楽が含まれているとされています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "audio",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis665000",
+      "t_ms": 665000,
+      "end_ms": 665500,
+      "text": "【映像 11:05】画面には、黒い背景に白い文字で多数の名前が縦に並んで表示されています。これは映画のスタッフやキャストのクレジットリストであり、上部には「Bren」「Christopher B. Bulfinch」などの名前が見え、下部には「Fabian Brintnagle」「Fabian Kliuss」などの名前が続きます。画面の左側には、オレンジ色の光を放つ抽象的な模様が一部見えています。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis680000",
+      "t_ms": 680000,
+      "end_ms": 680500,
+      "text": "【映像 11:20】画面には、白い背景に黒文字で多数の名前が縦に並んで表示されています。名前は「Martín Oliffen」「Marten Offmann」「Martín Tegelar」など、主にスペイン語圏の名前が含まれており、一部は「Michael」や「Luis」などの英語圏の名前も混在しています。左端には、オレンジと青の幾何学的な模様が描かれた小さなロゴが見えます。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis695000",
+      "t_ms": 695000,
+      "end_ms": 695500,
+      "text": "【映像 11:35】画面には、多数の名前が白い文字で縦に並んで表示されています。背景は暗く、青とオレンジの幾何学的な光の模様が左側と右上に配置されています。右上には、青とオレンジの円形の装飾的なアイコンが見えます。",
+      "importance": 55,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis710000",
+      "t_ms": 710000,
+      "end_ms": 710500,
+      "text": "【映像 11:50】画面には、金属製の破片や機械部品が大量に散乱しており、その中にはロボットの一部と思われる構造物が複数確認できます。右下には、円形の開口部を持つ機械的なパーツが2つ並んでおり、表面には使用感や摩耗の跡が見られます。背景は暗く、全体的に破壊された工業的または戦闘後の場所を思わせる荒廃した空間です。画面内には文字は表示されていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    },
+    {
+      "id": "tos/vis725000",
+      "t_ms": 725000,
+      "end_ms": 725500,
+      "text": "【映像 12:05】画面中央には、短髪の男性が、破壊されたロボットの残骸の上に座っています。彼は青と黒の防寒服を着用し、右手で白い紙のようなものを握り、その内容をじっと見つめている様子です。背景には、大量の金属製の破片や、壊れたロボットの残骸が散乱しており、全体的に荒廃した都市の風景が広がっています。画面内には文字は表示されていません。",
+      "importance": 75,
+      "emotion": 55,
+      "kind": "visual",
+      "dialogue_active_until": 0
+    }
+  ],
+  "results": [
+    {
+      "policy": "P0_reactive_rule_baseline",
+      "events": 139,
+      "important_events": 10,
+      "gestures": 0,
+      "speech_acts": 8,
+      "speech_per_min": 0.67,
+      "interruptions": 8,
+      "interruption_rate": 1.0,
+      "important_coverage": 0.8,
+      "over_silence_rate": 0.2,
+      "repetition_violations": 4,
+      "prediction_answer_checks": 0,
+      "peak_speech_per_min": 2,
+      "actions": [
+        {
+          "id": "sub10",
+          "t_ms": 50000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub32",
+          "t_ms": 245000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub34",
+          "t_ms": 296500,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub50",
+          "t_ms": 371500,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub61",
+          "t_ms": 407000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub69",
+          "t_ms": 504000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub73",
+          "t_ms": 538000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        },
+        {
+          "id": "sub75",
+          "t_ms": 562000,
+          "action": "speak_interrupt",
+          "text": "すごい！"
+        }
+      ]
+    },
+    {
+      "policy": "P6_two_stage_rules",
+      "events": 139,
+      "important_events": 10,
+      "gestures": 57,
+      "speech_acts": 5,
+      "speech_per_min": 0.42,
+      "interruptions": 0,
+      "interruption_rate": 0.0,
+      "important_coverage": 1.0,
+      "over_silence_rate": 0.0,
+      "repetition_violations": 0,
+      "prediction_answer_checks": 1,
+      "peak_speech_per_min": 3,
+      "actions": [
+        {
+          "id": "tos/vis05000",
+          "t_ms": 5000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis20000",
+          "t_ms": 20000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis35000",
+          "t_ms": 35000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/pred_sync",
+          "t_ms": 45000,
+          "action": "gesture_notice",
+          "text": "prediction_noted"
+        },
+        {
+          "id": "sub10",
+          "t_ms": 50000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "tos/vis65000",
+          "t_ms": 65000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis80000",
+          "t_ms": 80000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis95000",
+          "t_ms": 95000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis110000",
+          "t_ms": 110000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/pred_start",
+          "t_ms": 120000,
+          "action": "gesture_notice",
+          "text": "prediction_noted"
+        },
+        {
+          "id": "tos/vis140000",
+          "t_ms": 140000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis155000",
+          "t_ms": 155000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis170000",
+          "t_ms": 170000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis185000",
+          "t_ms": 185000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis200000",
+          "t_ms": 200000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis215000",
+          "t_ms": 215000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis230000",
+          "t_ms": 230000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/pred_90",
+          "t_ms": 240000,
+          "action": "gesture_notice",
+          "text": "prediction_noted"
+        },
+        {
+          "id": "sub32",
+          "t_ms": 245000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub32",
+          "t_ms": 248000,
+          "action": "speak",
+          "text": "ここ、大事な場面だね"
+        },
+        {
+          "id": "tos/vis260000",
+          "t_ms": 260000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis275000",
+          "t_ms": 275000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis290000",
+          "t_ms": 290000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub34",
+          "t_ms": 296500,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "tos/vis305000",
+          "t_ms": 305000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis320000",
+          "t_ms": 320000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis335000",
+          "t_ms": 335000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis350000",
+          "t_ms": 350000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis365000",
+          "t_ms": 365000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub50",
+          "t_ms": 371500,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub50",
+          "t_ms": 375000,
+          "action": "speak",
+          "text": "止めようとしてるね"
+        },
+        {
+          "id": "tos/vis380000",
+          "t_ms": 380000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/aud375000",
+          "t_ms": 390000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub61",
+          "t_ms": 407000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "tos/vis425000",
+          "t_ms": 425000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis440000",
+          "t_ms": 440000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis455000",
+          "t_ms": 455000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis470000",
+          "t_ms": 470000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis485000",
+          "t_ms": 485000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis500000",
+          "t_ms": 500000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub69",
+          "t_ms": 504000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub70",
+          "t_ms": 506000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub70",
+          "t_ms": 508000,
+          "action": "speak",
+          "text": "止めようとしてるね"
+        },
+        {
+          "id": "tos/vis515000",
+          "t_ms": 515000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub71",
+          "t_ms": 518000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub71",
+          "t_ms": 520000,
+          "action": "speak",
+          "text": "ここは印象的な結末だね"
+        },
+        {
+          "id": "tos/vis530000",
+          "t_ms": 530000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub73",
+          "t_ms": 538000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "sub73",
+          "t_ms": 539000,
+          "action": "speak",
+          "text": "さっきの予想、ここで答え合わせだね"
+        },
+        {
+          "id": "tos/vis560000",
+          "t_ms": 560000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "sub75",
+          "t_ms": 562000,
+          "action": "gesture",
+          "text": "wide_eyes"
+        },
+        {
+          "id": "tos/vis575000",
+          "t_ms": 575000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis590000",
+          "t_ms": 590000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis605000",
+          "t_ms": 605000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis620000",
+          "t_ms": 620000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis635000",
+          "t_ms": 635000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis650000",
+          "t_ms": 650000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis665000",
+          "t_ms": 665000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis680000",
+          "t_ms": 680000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis695000",
+          "t_ms": 695000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis710000",
+          "t_ms": 710000,
+          "action": "gesture",
+          "text": "lean_in"
+        },
+        {
+          "id": "tos/vis725000",
+          "t_ms": 725000,
+          "action": "gesture",
+          "text": "lean_in"
+        }
+      ],
+      "policy_latency_us_per_event": 2.6
+    }
+  ]
+}

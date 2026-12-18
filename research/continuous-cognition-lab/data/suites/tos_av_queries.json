@@ -1,0 +1,17 @@
+[
+ {"id": "tos/av_robot_fallen", "qtype": "av_visual", "text": "巨大なロボットが倒れている様子が写っている場面は？", "correct": ["tos/vis470000", "tos/vis500000"]},
+ {"id": "tos/av_whitehair_down", "qtype": "av_visual", "text": "白髪の男性が床にうつ伏せに倒れている場面は？", "correct": ["tos/vis125000"]},
+ {"id": "tos/av_airship", "qtype": "av_visual", "text": "煙や蒸気を噴き出す大型の飛行船が写っている場面は？", "correct": ["tos/vis110000"]},
+ {"id": "tos/av_newspaper", "qtype": "av_visual", "text": "新聞の見出しにロボットの記事が書かれている場面は？", "correct": ["tos/vis80000"]},
+ {"id": "tos/av_title", "qtype": "av_visual", "text": "「TEARS of STEEL」というタイトル文字が表示される場面は？", "correct": ["tos/vis65000"]},
+ {"id": "tos/av_console", "qtype": "av_visual", "text": "紫色の袖の人物が電子回路やボタンの機械装置を操作している場面は？", "correct": ["tos/vis50000", "tos/vis296000"]},
+ {"id": "tos/av_robot_touch", "qtype": "av_visual", "text": "白髪の人物が巨大なロボットの胸元に手を置いている場面は？", "correct": ["tos/vis545000"]},
+ {"id": "tos/av_brain", "qtype": "av_visual", "text": "青く光る人間の脳の模型が描かれている場面は？", "correct": ["tos/vis620000"]},
+ {"id": "tos/av_desklamp", "qtype": "av_visual", "text": "眼鏡をかけた男性がピンク色のデスクランプの前にいる場面は？", "correct": ["tos/vis380000"]},
+ {"id": "tos/av_hoodie", "qtype": "av_visual", "text": "白いフード付きジャケットの若い男性が機械装置を掲げている場面は？", "correct": ["tos/vis455000"]},
+ {"id": "tos/av_bluegun", "qtype": "av_visual", "text": "青い光で照らされた銃のような武器が描かれている場面は？", "correct": ["tos/vis605000"]},
+ {"id": "tos/av_memory_overwrite_en", "qtype": "av_visual", "text": "「MEMORY OVERWRITE」という青い文字と進行バーが表示される場面は？", "correct": ["tos/vis538000"]},
+ {"id": "tos/av_audio_battle", "qtype": "av_audio", "text": "銃声や爆発、叫び声が含まれる戦闘音の音声は？", "correct": ["tos/aud470000"]},
+ {"id": "tos/av_audio_cry", "qtype": "av_audio", "text": "爆発や悲鳴、歓声が聞こえる音声は？", "correct": ["tos/aud515000", "tos/aud170000"]},
+ {"id": "tos/av_audio_english", "qtype": "av_audio", "text": "「The world's changed, Celia.」という英語の台詞が聞こえる音声は？", "correct": ["tos/aud515000"]}
+]

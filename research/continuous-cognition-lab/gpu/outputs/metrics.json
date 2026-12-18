@@ -1,0 +1,162 @@
+{
+  "torch": "2.14.1+cu130",
+  "gpu_name": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "session_start_unix": 1797586841.3831933,
+  "events": [
+    {
+      "seconds": 1.8,
+      "bytes": 372178639,
+      "event": "video_downloaded",
+      "t_unix": 1797586850.1263342,
+      "elapsed_s": 8.7
+    },
+    {
+      "n": 52,
+      "event": "frames_extracted",
+      "t_unix": 1797586861.5075755,
+      "elapsed_s": 20.1
+    },
+    {
+      "bytes": 23491056,
+      "event": "audio_extracted",
+      "t_unix": 1797586864.1259704,
+      "elapsed_s": 22.7
+    },
+    {
+      "quant": "bf16",
+      "load_s": 71.3,
+      "event": "vision_loaded",
+      "t_unix": 1797586946.670848,
+      "elapsed_s": 105.3
+    },
+    {
+      "quant": "bf16",
+      "load_s": 71.3,
+      "frames_done": 52,
+      "latency_mean_s": 6.91,
+      "latency_p50_s": 7.21,
+      "latency_p95_s": 8.06,
+      "tokens_per_s_mean": 14.74,
+      "peak_allocated_mb": 16807.5,
+      "peak_reserved_mb": 16872.0,
+      "event": "vision_done",
+      "t_unix": 1797587306.5047488,
+      "elapsed_s": 465.1
+    },
+    {
+      "clips": 10,
+      "latency_mean_s": 3.44,
+      "latency_p50_s": 3.24,
+      "latency_p95_s": 4.32,
+      "event": "temporal_done",
+      "t_unix": 1797587346.5234132,
+      "elapsed_s": 505.1
+    },
+    {
+      "load_s": 58.9,
+      "peak_mb": 16025.9,
+      "event": "audio_loaded",
+      "t_unix": 1797587405.79852,
+      "elapsed_s": 564.4
+    },
+    {
+      "model": "Qwen/Qwen2-Audio-7B-Instruct",
+      "load_s": 58.9,
+      "latency_mean_s": 3.79,
+      "latency_p95_s": 5.65,
+      "tokens_per_s_mean": 14.09,
+      "peak_allocated_mb": 16714.5,
+      "peak_reserved_mb": 16988.0,
+      "event": "audio_done",
+      "t_unix": 1797587436.3229928,
+      "elapsed_s": 594.9
+    }
+  ],
+  "duration_s": 734.166667,
+  "vision": {
+    "quant": "bf16",
+    "load_s": 71.3,
+    "frames_done": 52,
+    "latency_mean_s": 6.91,
+    "latency_p50_s": 7.21,
+    "latency_p95_s": 8.06,
+    "tokens_per_s_mean": 14.74,
+    "peak_allocated_mb": 16807.5,
+    "peak_reserved_mb": 16872.0
+  },
+  "temporal": {
+    "clips": 10,
+    "latency_mean_s": 3.44,
+    "latency_p50_s": 3.24,
+    "latency_p95_s": 4.32
+  },
+  "audio": {
+    "model": "Qwen/Qwen2-Audio-7B-Instruct",
+    "segments": [
+      {
+        "start_s": 20,
+        "dur_s": 35,
+        "latency_s": 4.67,
+        "new_tokens": 67
+      },
+      {
+        "start_s": 170,
+        "dur_s": 30,
+        "latency_s": 3.5,
+        "new_tokens": 50
+      },
+      {
+        "start_s": 285,
+        "dur_s": 35,
+        "latency_s": 3.18,
+        "new_tokens": 45
+      },
+      {
+        "start_s": 375,
+        "dur_s": 30,
+        "latency_s": 3.96,
+        "new_tokens": 57
+      },
+      {
+        "start_s": 470,
+        "dur_s": 35,
+        "latency_s": 4.98,
+        "new_tokens": 73
+      },
+      {
+        "start_s": 515,
+        "dur_s": 35,
+        "latency_s": 6.01,
+        "new_tokens": 89
+      },
+      {
+        "start_s": 560,
+        "dur_s": 30,
+        "latency_s": 2.43,
+        "new_tokens": 33
+      },
+      {
+        "start_s": 640,
+        "dur_s": 30,
+        "latency_s": 1.6,
+        "new_tokens": 20
+      }
+    ],
+    "load_s": 58.9,
+    "latency_mean_s": 3.79,
+    "latency_p95_s": 5.65,
+    "tokens_per_s_mean": 14.09,
+    "peak_allocated_mb": 16714.5,
+    "peak_reserved_mb": 16988.0
+  },
+  "gpu_samples": {
+    "n": 565,
+    "util_mean": 69.9,
+    "util_p95": 98.0,
+    "mem_mib_mean": 12846.0,
+    "mem_mib_max": 17282.0,
+    "power_w_mean": 58.1
+  },
+  "total_wall_s": 596.4
+}

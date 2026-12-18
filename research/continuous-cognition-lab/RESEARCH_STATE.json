@@ -1,0 +1,71 @@
+{
+  "project": "Engawa Continuous Cognition & Memory Lab",
+  "state_date": "2026-12-18",
+  "branch": "research/continuous-cognition-lab",
+  "base_commit": "3887832f0f52fe058cc6e45840c77152f94f34a7",
+  "status": "all_phases_completed_with_documented_limitations",
+  "cu": {
+    "start_balance": 128.56,
+    "final_balance": 127.57,
+    "consumed": 0.99,
+    "budget_cap": 100.0,
+    "reserve_floor": 28.0,
+    "l4_rate_cu_per_hour": 2.73,
+    "l4_used_cu": 0.99,
+    "a100_used_cu": 0.0,
+    "a100_status": "unavailable_http_503_x3_no_measurement",
+    "sessions_active_at_end": 0,
+    "usage_rate_at_end": 0.0
+  },
+  "phases": {
+    "0_baseline_audit": "completed",
+    "1_dataset_and_eval_infra": "completed",
+    "2_continuous_audiovisual": "completed_on_L4_teacher_observations; real_device_and_independent_human_eval_pending",
+    "3_async_temporal_state": "completed_controlled_and_ToS; realtime_stream_replay_not_repeated",
+    "4_long_term_and_associative_memory": "completed_5seeds_controlled_and_3_real_suites",
+    "5_forgetting_compression_contradiction": "completed_compression_has_large_detail_loss_needs_tuning",
+    "6_spontaneous_reaction": "proxy_evaluation_completed_human_naturalness_unmeasured",
+    "7_selective_distillation": "completed_small_n136_teacher_labels_linear_2964B_research_prototype_only",
+    "8_independent_eval_audit": "completed_reports_REPRODUCE_SHA_CU"
+  },
+  "key_results": {
+    "controlled_5seed_B0": {"recall@5": 0.655, "stale_state_error_rate": 0.699, "prediction_fact_confusion_rate": 0.333, "order_accuracy": 0.25, "misrecall_rate": 0.84, "future_information_leak_rate": 1.0},
+    "controlled_5seed_P1": {"recall@5": 0.842, "recall@10": 0.931, "stale_state_error_rate": 0.0, "prediction_fact_confusion_rate": 0.0, "order_accuracy": 0.993, "misrecall_rate": 0.0, "future_information_leak_rate": 0.0},
+    "controlled_5seed_P1_no_forgetting": {"recall@5": 0.938, "recall@10": 0.982},
+    "tos_P1": {"recall@5": 0.971, "recall@10": 0.971, "av_only_recall@5": 1.0, "stale_state_error_rate": 0.0, "prediction_fact_confusion_rate": 0.0, "order_accuracy": 1.0, "misrecall_rate": 0.0},
+    "tos_C5_subtitle_only_vs_av": {"av_only_recall@5": [0.0, 1.0]},
+    "fleurs_B0_C2_P1_recall@5": [0.905, 1.0, 0.985],
+    "aozora_B0_C2_P1_recall@5": [0.118, 0.979, 0.954],
+    "forgetting_30d": {"compression_ratio": 0.182, "important_event_hit@10": 0.87, "number_span_retention@10": 0.41},
+    "forgetting_90d": {"compression_ratio": 0.435, "important_event_hit@10": 0.713, "number_span_retention@10": 0.203},
+    "autonomy_P6_two_stage": {"interruption_rate": 0.0, "important_coverage": 1.0, "over_silence_rate": 0.0, "repetition_violations": 0, "latency_us_per_event": 2.6},
+    "distillation_linear": {"macro_f1": 0.792, "macro_f1_std": 0.054, "accuracy": 0.797, "auc": 0.825, "size_bytes": 2964, "latency_us": 13.72},
+    "distillation_rule_baseline": {"macro_f1": 0.359, "accuracy": 0.426},
+    "deletion_reemergence": 0
+  },
+  "gpu_measurements": {
+    "L4_Qwen3VL_8B_bf16": {"frames": 52, "latency_mean_s": 6.91, "latency_p95_s": 8.06, "tokens_per_s": 14.74, "peak_allocated_mb": 16807.5, "load_s": 71.3},
+    "L4_Qwen2Audio_7B_bf16": {"segments": 8, "latency_mean_s": 3.79, "latency_p95_s": 5.65, "tokens_per_s": 14.09, "peak_allocated_mb": 16714.5, "load_s": 58.9},
+    "L4_teacher_label_text": {"items": 136, "latency_mean_s": 2.44, "latency_p95_s": 2.56, "tokens_per_s": 14.85, "peak_allocated_mb": 16794.7, "load_s": 53.8},
+    "L4_sampler": {"util_mean_pct": 69.9, "util_p95_pct": 98.0, "vram_max_mib": 17282, "power_mean_w": 58.1, "total_wall_s_596_4": 596.4},
+    "L4_temporal_3frame": {"clips": 10, "latency_mean_s": 3.44, "latency_p95_s": 4.32}
+  },
+  "artifacts": {
+    "scripts": "scripts/",
+    "gpu_scripts": "gpu/",
+    "gpu_outputs": "gpu/outputs/",
+    "results": "results/",
+    "frozen_suites": "data/suites/",
+    "distilled_weights": "results/distilled_speak_gate_linear_weights.json",
+    "reports": ["FINAL_REPORT_JA.md", "BASELINE_AUDIT.md", "RESEARCH_PLAN.md", "DATASET_AUDIT.md", "MODEL_COMPARISON.md", "CONTINUOUS_UNDERSTANDING_REPORT.md", "MEMORY_RESEARCH_REPORT.md", "AUTONOMY_RESEARCH_REPORT.md", "DISTILLATION_REPORT.md", "FAILURE_ANALYSIS.md", "LICENSE_AUDIT.md", "ANDROID_INTEGRATION_HANDOFF.md", "REPRODUCE.md", "CU_USAGE.md"]
+  },
+  "next_steps": [
+    "Android実機で二重時間軸・型分離・削除カスケード・順序リランカーを実装し、端末内検索p50/p95・RAM・電池を再計測",
+    "ruri-v3-30m等を導入する場合はONNX/TFLite化・INT8量子化・端末推論・RAMを検証し、クエリ意図別重みを実装",
+    "ToS以外の日本語実作品・複数映画/アニメ/実ゲーム画面で教師観測と独立人手評価を拡充",
+    "忘却圧縮は重要・承認・反復を保持する多段階方式に再設計し、詳細追記ログと併用",
+    "A100可用時に同一ワークロードでL4比の速度/CUを実測",
+    "A100/L4でQwen3-VLのトークン上限を増やし、複数フレーム時系列のフレーム混入を定量評価",
+    "DeepSeek API削減率と反応品質のトレードオフを実機で評価"
+  ]
+}

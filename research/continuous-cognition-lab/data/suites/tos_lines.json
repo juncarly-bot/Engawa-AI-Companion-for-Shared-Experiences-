@@ -1,0 +1,534 @@
+[
+ {
+  "id": "tos/sub1",
+  "pos_ms": 23000,
+  "end_ms": 24500,
+  "text": "あなたは馬鹿よ、トム",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub2",
+  "pos_ms": 25000,
+  "end_ms": 27000,
+  "text": "セリア、僕たちは夢を追いかけないと",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub3",
+  "pos_ms": 27000,
+  "end_ms": 30500,
+  "text": "...君はロボット工学があるし、 僕も宇宙に行きたいだけなんだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub4",
+  "pos_ms": 30800,
+  "end_ms": 34000,
+  "text": "なぜ私のロボットハンドが 怖くなったっていわないの？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub5",
+  "pos_ms": 34500,
+  "end_ms": 36000,
+  "text": "僕は怖くなんか...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub6",
+  "pos_ms": 37000,
+  "end_ms": 38000,
+  "text": "...ああそうとも！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub7",
+  "pos_ms": 38000,
+  "end_ms": 41000,
+  "text": "怖いさ！ 夢の中で 追いかけられて...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub8",
+  "pos_ms": 41000,
+  "end_ms": 42000,
+  "text": "...巨大なロボットの爪に...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub9",
+  "pos_ms": 43000,
+  "end_ms": 45000,
+  "text": "とにかくトム、もう終わりね",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub10",
+  "pos_ms": 50000,
+  "end_ms": 53500,
+  "text": "ロボットのメモリとの同期・ロック完了！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub11",
+  "pos_ms": 61000,
+  "end_ms": 63000,
+  "text": "本当に怖いな",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub12",
+  "pos_ms": 117000,
+  "end_ms": 119000,
+  "text": "降りなくていいんですか？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub13",
+  "pos_ms": 131000,
+  "end_ms": 133000,
+  "text": "昨日話してたのを聞いた",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub14",
+  "pos_ms": 136000,
+  "end_ms": 138000,
+  "text": "俺の所為じゃない、わかってくれ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub15",
+  "pos_ms": 191000,
+  "end_ms": 192000,
+  "text": "準備はいいか？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub16",
+  "pos_ms": 193000,
+  "end_ms": 195000,
+  "text": "当然だな、君はロックスターだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub17",
+  "pos_ms": 197000,
+  "end_ms": 198000,
+  "text": "バーレイ、そっちはどうだ？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub18",
+  "pos_ms": 199000,
+  "end_ms": 201000,
+  "text": "10分ぐらいしかないですね...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub19",
+  "pos_ms": 201500,
+  "end_ms": 203000,
+  "text": "ばっちりだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub20",
+  "pos_ms": 203500,
+  "end_ms": 206500,
+  "text": "みんな行くぞ！ 全システム起動！ よし行け！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub21",
+  "pos_ms": 208000,
+  "end_ms": 212000,
+  "text": "急げ！ 早くしろ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub22",
+  "pos_ms": 213000,
+  "end_ms": 217000,
+  "text": "よしいいぞ！ 頑張れ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub23",
+  "pos_ms": 223000,
+  "end_ms": 224000,
+  "text": "素晴らしい",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub24",
+  "pos_ms": 224500,
+  "end_ms": 225700,
+  "text": "心配するな",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub25",
+  "pos_ms": 226000,
+  "end_ms": 227000,
+  "text": "トム、",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub26",
+  "pos_ms": 231000,
+  "end_ms": 233000,
+  "text": "あそこに彼女がいる",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub27",
+  "pos_ms": 233500,
+  "end_ms": 234500,
+  "text": "今",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub28",
+  "pos_ms": 235000,
+  "end_ms": 236000,
+  "text": "君は彼女が大好きだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub29",
+  "pos_ms": 237000,
+  "end_ms": 238500,
+  "text": "彼女は君の夢だ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub30",
+  "pos_ms": 240000,
+  "end_ms": 241000,
+  "text": "やさしくしてやれ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub31",
+  "pos_ms": 241500,
+  "end_ms": 244500,
+  "text": "誠実に！...やさしくな",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub32",
+  "pos_ms": 245000,
+  "end_ms": 248000,
+  "text": "愛を思い出させるんだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub33",
+  "pos_ms": 292000,
+  "end_ms": 295000,
+  "text": "...よし、アクション！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub34",
+  "pos_ms": 296500,
+  "end_ms": 298000,
+  "text": "メモリ上書き進行中！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub35",
+  "pos_ms": 299000,
+  "end_ms": 301000,
+  "text": "あなたは馬鹿よ、トム！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub36",
+  "pos_ms": 302500,
+  "end_ms": 305000,
+  "text": "おっと、すまんすまん！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub37",
+  "pos_ms": 316000,
+  "end_ms": 317000,
+  "text": "セリア、",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub38",
+  "pos_ms": 318000,
+  "end_ms": 320000,
+  "text": "僕たちは夢を追いかけないと",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub39",
+  "pos_ms": 321000,
+  "end_ms": 323000,
+  "text": "君はロボット工学があるし...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub40",
+  "pos_ms": 325000,
+  "end_ms": 328000,
+  "text": "...僕も宇宙に行きたいだけなんだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub41",
+  "pos_ms": 339000,
+  "end_ms": 341000,
+  "text": "やつらが来ました。あと2分！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub42",
+  "pos_ms": 343000,
+  "end_ms": 344000,
+  "text": "トム、急いでくれ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub43",
+  "pos_ms": 345000,
+  "end_ms": 346000,
+  "text": "ヴィヴァチッシモ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub44",
+  "pos_ms": 347000,
+  "end_ms": 350000,
+  "text": "なぜ私のロボットハンドが 怖くなったっていわないの？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub45",
+  "pos_ms": 356000,
+  "end_ms": 359000,
+  "text": "聞いてくれセリア、僕は若かった...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub46",
+  "pos_ms": 359500,
+  "end_ms": 361000,
+  "text": "...そして馬鹿だった",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub47",
+  "pos_ms": 361000,
+  "end_ms": 363000,
+  "text": "でもそれは世界を滅ぼす 理由にはならないよ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub48",
+  "pos_ms": 365000,
+  "end_ms": 366000,
+  "text": "なぜ彼はあんなことを？",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub49",
+  "pos_ms": 366500,
+  "end_ms": 368500,
+  "text": "すでに試したんだよ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub50",
+  "pos_ms": 371500,
+  "end_ms": 372500,
+  "text": "中止！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub51",
+  "pos_ms": 373000,
+  "end_ms": 374000,
+  "text": "カット！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub52",
+  "pos_ms": 374000,
+  "end_ms": 375000,
+  "text": "うわぁー！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub53",
+  "pos_ms": 379000,
+  "end_ms": 380000,
+  "text": "うわ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub54",
+  "pos_ms": 381000,
+  "end_ms": 383000,
+  "text": "だめだぁー！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub55",
+  "pos_ms": 383000,
+  "end_ms": 385000,
+  "text": "あなたは私を傷つけた",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub56",
+  "pos_ms": 386000,
+  "end_ms": 387000,
+  "text": "わかってる",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub57",
+  "pos_ms": 387000,
+  "end_ms": 389000,
+  "text": "地球にいる私を忘れた",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub58",
+  "pos_ms": 389000,
+  "end_ms": 390000,
+  "text": "わかってる",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub59",
+  "pos_ms": 390500,
+  "end_ms": 393000,
+  "text": "あなたを殺すかもしれない",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub60",
+  "pos_ms": 396000,
+  "end_ms": 397000,
+  "text": "本当は―",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub61",
+  "pos_ms": 407000,
+  "end_ms": 408000,
+  "text": "本当にすまなかった",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub62",
+  "pos_ms": 410000,
+  "end_ms": 411000,
+  "text": "いいアドリブだ",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub63",
+  "pos_ms": 419000,
+  "end_ms": 420500,
+  "text": "俺の所為じゃない！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub64",
+  "pos_ms": 422000,
+  "end_ms": 423000,
+  "text": "今回は",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub65",
+  "pos_ms": 428000,
+  "end_ms": 429500,
+  "text": "本番行くぞ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub66",
+  "pos_ms": 430000,
+  "end_ms": 431000,
+  "text": "時間切れです！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub67",
+  "pos_ms": 493000,
+  "end_ms": 494000,
+  "text": "来いよ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub68",
+  "pos_ms": 502000,
+  "end_ms": 504000,
+  "text": "おらあああああ！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub69",
+  "pos_ms": 504000,
+  "end_ms": 505000,
+  "text": "メモリ上書き90％",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub70",
+  "pos_ms": 506000,
+  "end_ms": 508000,
+  "text": "キャプテン！ 中止命令を！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub71",
+  "pos_ms": 518000,
+  "end_ms": 520000,
+  "text": "世界は変わったんだよ、セリア...",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub72",
+  "pos_ms": 534000,
+  "end_ms": 536000,
+  "text": "...多分僕たちも",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub73",
+  "pos_ms": 538000,
+  "end_ms": 539000,
+  "text": "メモリ上書き完了！",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub74",
+  "pos_ms": 559000,
+  "end_ms": 560000,
+  "text": "なあ、",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub75",
+  "pos_ms": 562000,
+  "end_ms": 564000,
+  "text": "ここから学ぶべき教訓がある",
+  "kind": "subtitle"
+ },
+ {
+  "id": "tos/sub76",
+  "pos_ms": 566000,
+  "end_ms": 567000,
+  "text": "この程度でよかったです",
+  "kind": "subtitle"
+ }
+]
