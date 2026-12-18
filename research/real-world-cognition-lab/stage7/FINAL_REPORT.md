@@ -110,7 +110,7 @@ Stage 7は「実データでの学習・新規独立評価・蒸留・軽量化�
 ## 7. 再現・引き渡し・計算資源
 - 再現: `REPRODUCE.md`（GPUスクリプト実行順、ローカルCPU手順、重み復元`recover_frame_mlp_stage7.py`、既知バグ修正履歴、データ取得元）。
 - Android引き渡し: `ANDROID_MODEL_HANDOFF.md`（モデルカード・入出力仕様・fixture・バンドル構成・推奨: frame MLP ONNX fp32 30KB、精度優先はHGB7 JSON 1.25MB、保留v4は追加0バイト、MOT17/ESC-50由来は非商用研究限定）。
-- CU: 開始121.00→最終116.30（消費4.70 CU、上限40・予備28遵守）、T4 1セッション停止済み。終了確認時に外部セッション`engawa-lv1`が残存しアカウント表示はActive 1/Usage rate 1.32/hr（自セッションはsessions非表示・terminated）。詳細`CU_USAGE.md`。
+- CU: 開始121.00→自セッション停止時116.30（消費4.70 CU、上限40・予備28遵守）、T4 1セッション停止済み。終了確認時に外部セッション`engawa-lv1`が残存しアカウント表示はActive 1/Usage rate 1.32/hr（自セッションはsessions非表示・terminated）。push後の07:13再確認時は外部セッションの継続消費により116.14 CU。詳細`CU_USAGE.md`。
 
 ## 8. 次回課題（優先順）
 1. 追跡: 独立シーケンスでの検出recall・閾値汎化・再登場重視の選択、大規模ReID、実アニメ/ゲーム追跡。
