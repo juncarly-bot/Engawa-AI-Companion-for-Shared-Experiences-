@@ -490,3 +490,23 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 - [x] GPU 研究連携：`PerceptionBackend` の検証・出所メタデータと `PerceptionBackends` の fail-closed ゲートを追加（未検証モデルを自動採用しない）。研究側の Colab 作業と重複しない契約を文書化。
 - [x] 検証：JVM 364 件成功（`CoViewingScenarioBenchTest` を含む。検証済み APK 実行時は 363 件）、Android 15 push 回帰 run 50283304553 は 42 passed / 0 failed / 6 skipped、モデル付き workflow_dispatch run 50283897445 は 45 passed / 0 failed / 3 skipped、31 分共同鑑賞 trial run 50283304848 は成功（620 フレーム、spoken 1、memoryBackedKept 1、エンジン平均 0.867 ms、PSS 32,708〜37,213 KB、API 0 回・$0）。検証済み APK は `Engawa-0.6.0-dev-11863f2-debug.apk`（SHA-256 `320710f9…e890a`）。継続署名の鍵は未登録のまま。
 - [ ] 実機（Motorola edge 40）での実測・実 DeepSeek API の費用/品質・GPU 研究モデルの実機適合は未検証。
+
+## Phase 9 Android：統合認知と表現豊かなコンパニオン（feature/phase9-cognition）
+
+基準は Phase 8 最終 `6a40059`。研究ブランチ（Stage 3/4/5/6）は変更せず、`research/` には触れていない。Stage 6 は `research/perception-stage6` 最終 `4ce1af3` の成果物を確認し、`STAGE6_MODEL_INTEGRATION_GUIDE.md` に受け入れ条件と現状判断（モデル未採用・fail-closed 維持）を記録した。詳細は [PHASE9_ANDROID_REPORT.md](PHASE9_ANDROID_REPORT.md) と各 Phase 9 ドキュメント。
+
+- [x] Phase 0 監査：画面取得（Accessibility＋Window スクリーンショット）/ML Kit OCR/再生音声 `AudioPlaybackCapture`/YAMNet/SenseVoice/Silero VAD/CoViewingDirector/記憶/感情/アニメーション/API 費用/プライバシーの実装状況を分類し、JVM 364 件のベースラインを保存。
+- [x] 認知イベント統合：`CognitionEvent`（研究共通フィールド＋observed/inferred/uncertain/retracted）と `CognitionEventBus`（重複統合・時系列・遅延 ASR・期限・矛盾・取消・容量 512）。`MuseOverlay` へ接続。
+- [x] 長期記憶：`MemoryArchive` + `MemorySalientIndex`（gzip 非破壊アーカイブ、単一漢数字/アラビア数字/助数詞/固有名詞、選択的再水和、訂正・失効・削除 tombstone、既存行移行）。1,000/10,000/50,000 件ベンチマーク、Store 削除連鎖と接続。
+- [x] 動的画面認識：`ScreenChangeAnalyzer`（32×18 輝度グリッド、字幕/HUD/スクロール/カメラ移動/場面転換/静止、変化信頼度、動的間隔提案）を `ScreenAccess`/`MuseOverlay`/`AdaptiveTurbo` の visual/important トリガーへ接続（静止バックオフは既存 `Cognition` の連続不変判定を維持）。Stage 5 の実映像追跡・統合人物追跡は本番採用しない。
+- [x] 聴覚・エコー：`AudioEchoGuard`（再生音/マイク/Engawa 発声/環境音、スピーカー 3 秒尾、AEC 可否、相関・音量比・経路・ヒステリシス、マイク未取得フォールバック、身体反応維持）を `PlaybackService` へ接続。現行は再生音のみでマイク入力を新設していない。
+- [x] 感情の連続性：`EmotionContinuity`（10 次元、半減期、共存、戦闘履歴に応じた勝利の joy/relief/余韻）を `Mood`/`MuseOverlay` へ接続。
+- [x] 非言語リアクション：`BodyPresence`（IDLE/OBSERVE/MAJOR の 3 層、余韻、可変待機間隔、直近反復禁止、出荷済みアニメーションのみ）を `MuseOverlay` へ接続。6 つの共同体験シーンと 30/60/120 分仮想試験を追加。
+- [x] API 費用最適化：`ApiCostGate`（重要・新規・矛盾・複雑・記憶・不確実は API、重複画像・同一字幕・既知イベント・明確な非言語反応・単純変化は端末内、周期機会で過剰抑制防止）を `AutonomyHost.model().think` へ接続。API タブへ実測トークン・画像回数・キャッシュ・未報告の区別を追加。
+- [x] 保留判断：`UncertaintyPolicy`（人物/発話者不明、画面/音声取得不能、API 遅延、字幕矛盾、未来不明、未検証モデル、低信頼）と `PerceptionIntegration.uncertainty`。推測を確定記憶にしない。
+- [x] プライバシー・安定性：既存の同意・`PlaybackGate`・`FLAG_SECURE`・機密判定・停止世代を維持。新しい研究用設定画面は追加せず、`researchPerceptionModules` は既定オフのまま。
+- [x] Stage 6 受け入れ準備：`STAGE6_MODEL_INTEGRATION_GUIDE.md` と fail-closed ゲート（`PerceptionBackends`）を維持。蒸留モデル・実映像追跡・未検証研究モデルは採用しない。Stage 6 の `ANDROID_MODEL_HANDOFF.md` を確認し、保留判断 v3 を第一候補、音響 CRNN v2 等は研究試作・非商用ライセンスのため未採用と整理した。
+- [x] 検証（コード `bb00ac9`、run 50350908007）：JVM 401 tests / 0 failures / 0 errors / 0 skipped（82 suites）、`lintDebug` 成功（ローカル実行の lint レポート: 0 errors / 27 warnings）、Android 15 エミュレーター 43 passed / 0 failed / 6 skipped（`Phase9DeviceTest` 平均 97.0 µs/frame・最大 17.89 ms、`AdaptiveTurboDeviceTest` 55.657 s を含む）、upgrade-from-051 成功。初回 `974aa93` で見つかった画面変化の初回 STATIC 誤判定（`AdaptiveTurboDeviceTest` 失敗）を `bb00ac9` で修正し再検証した。
+- [x] 長時間試験：31 分共同鑑賞 trial run 50347904255（commit `974aa93`、Android 15 エミュレーター、オフライン計数モデル）成功。620 フレーム、spoken 1、memoryBackedKept 1、エンジン平均 1.1184 ms / 最大 9.350 ms、モデル要求 50・API 0 回・$0、PSS 35,264→37,285 KB（+5.7%）。成果物 `Engawa-phase9-soak-results`（`coving_progress` 30 件（minute 1〜30）、`coving_final`、test XML）。
+- [x] APK 署名・整合性：run 50350908007 の `Engawa-0.6.0-dev-bb00ac9-debug.apk`（107,651,388 bytes、SHA-256 `66451802edc949947b415ffc966498522424dc78de2219a810faf601ab67b6c4`）は `.sha256` と一致し、apksigner で v2 署名検証成功（Android Debug 証明書 SHA-256 `fa3c24e4…2252e9`）。継続署名秘密鍵は未登録のため `release-signed-apk` は `signed=false` でリリース署名 APK は未生成。
+- [ ] 実機（Motorola edge 40）での実測、実 DeepSeek API 費用・品質、Stage 6 実モデル、実マイク/AEC の挙動は未検証（`DEVICE_TEST_REPORT.md`）。

@@ -10,12 +10,18 @@ on:
         required: true
         default: '31'
   # workflow_dispatch is only available once the workflow is on main. While the branch is unmerged, pushing this file
-  # starts the trial (minutes fall back to 31).
+  # starts the trial (minutes fall back to 31). The Phase 9 verification commit re-runs the 31-minute trial on the
+  # latest feature/phase9-cognition commit; results are recorded in engawa/PHASE9_ANDROID_REPORT.md and
+  # engawa/DEVICE_TEST_REPORT.md.
   push:
     branches: ['feature/phase9-cognition']
     paths: ['.github/workflows/engawa-phase9-soak.yml']
 permissions:
   contents: read
+# Never cancel or overlap a real-time 31-minute trial on the same branch; queue a newer run instead.
+concurrency:
+  group: engawa-phase9-soak-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   phase9-soak:
     runs-on: ubuntu-latest
