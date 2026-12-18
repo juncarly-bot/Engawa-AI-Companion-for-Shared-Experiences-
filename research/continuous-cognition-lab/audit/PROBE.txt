@@ -1,0 +1,11 @@
+42 {'total': 72, 'empty': 0, 'miss': 0, 'changed': 36, 'future': 6, 'raw': 6, 'masked': 0, 'order': 60, 'orig': 60, 'punct': 8, 'short': 7}
+101 {'total': 69, 'empty': 0, 'miss': 0, 'changed': 33, 'future': 6, 'raw': 6, 'masked': 0, 'order': 60, 'orig': 60, 'punct': 7, 'short': 9}
+202 {'total': 63, 'empty': 0, 'miss': 0, 'changed': 25, 'future': 6, 'raw': 6, 'masked': 0, 'order': 60, 'orig': 60, 'punct': 3, 'short': 6}
+303 {'total': 75, 'empty': 1, 'miss': 1, 'changed': 36, 'future': 6, 'raw': 6, 'masked': 0, 'order': 60, 'orig': 60, 'punct': 5, 'short': 5}
+404 {'total': 77, 'empty': 1, 'miss': 1, 'changed': 36, 'future': 6, 'raw': 6, 'masked': 0, 'order': 60, 'orig': 60, 'punct': 14, 'short': 14}
+P1_no_av 37 0.5294117647058824 3 5
+P1_no_av 15 0.0 0 0
+P1_integrated 37 0.9705882352941176 3 5
+P1_integrated 15 1.0 0 0
+B0_baseline 37 0.9705882352941176 3 5
+B0_baseline 15 1.0 0 0
