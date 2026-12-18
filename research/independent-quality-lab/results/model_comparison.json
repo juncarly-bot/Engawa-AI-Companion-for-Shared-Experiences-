@@ -1,0 +1,5 @@
+{
+  "rows": 36,
+  "csv": "MODEL_COMPARISON.csv",
+  "note": "CSV contains version×capability rows plus proxy candidate-set rows."
+}

@@ -1,0 +1,159 @@
+{
+  "old": {
+    "product": {
+      "ok": true,
+      "compiled_files": 16,
+      "excluded_jvm_incompatible": [
+        "AnimationSpec.java",
+        "ContextData.java",
+        "UsageBudget.java"
+      ],
+      "blocked_android_imports": [
+        "Ai.java",
+        "CharacterPack.java",
+        "ChatPanel.java",
+        "EmbeddedEngine.java",
+        "Keys.java",
+        "MainActivity.java",
+        "ModelDownloadService.java",
+        "ModelManager.java",
+        "Mood.java",
+        "MuseOverlay.java",
+        "PhoneTools.java",
+        "ScreenAccess.java",
+        "Store.java",
+        "Ui.java",
+        "Voice.java"
+      ],
+      "blocked_count": 15,
+      "compiler_error_tail": "",
+      "adapter": "PlaybackWords.Result stub + CharacterProfile with configured(Store) removed + 4 Android-bound classes excluded"
+    },
+    "legacy_harness": {
+      "returncode": 0,
+      "error_tail": "",
+      "ok": true
+    },
+    "profile": "legacy_only"
+  },
+  "mid": {
+    "product": {
+      "ok": true,
+      "compiled_files": 92,
+      "excluded_jvm_incompatible": [
+        "AnimationSpec.java",
+        "ContextData.java",
+        "Diary.java",
+        "UsageBudget.java"
+      ],
+      "blocked_android_imports": [
+        "Ai.java",
+        "AutonomyHost.java",
+        "CharacterPack.java",
+        "ChatPanel.java",
+        "CompanionData.java",
+        "Composer.java",
+        "GestureAnimation.java",
+        "ItakoVoice.java",
+        "Keys.java",
+        "LifeHost.java",
+        "MainActivity.java",
+        "Mood.java",
+        "MovingLayer.java",
+        "MuseOverlay.java",
+        "PhoneTools.java",
+        "PlaybackService.java",
+        "ScreenAccess.java",
+        "SettingsMigration.java",
+        "SileroVad.java",
+        "SoundModel.java",
+        "Store.java",
+        "Ui.java",
+        "UsageChart.java",
+        "UsageReader.java",
+        "Veranda.java",
+        "VerandaScene.java",
+        "Voice.java",
+        "WebpMascot.java",
+        "YamNet.java"
+      ],
+      "blocked_count": 29,
+      "compiler_error_tail": "",
+      "adapter": "PlaybackWords.Result stub + CharacterProfile with configured(Store) removed + 4 Android-bound classes excluded"
+    },
+    "legacy_harness": {
+      "returncode": 0,
+      "error_tail": "",
+      "ok": true
+    },
+    "profile": "extended_phase8",
+    "quality_harness": {
+      "returncode": 0,
+      "error_tail": "",
+      "probes_run": true,
+      "scenarios_run": 561,
+      "longterm_run": true,
+      "ok": true
+    }
+  },
+  "new": {
+    "product": {
+      "ok": true,
+      "compiled_files": 102,
+      "excluded_jvm_incompatible": [
+        "AnimationSpec.java",
+        "ContextData.java",
+        "Diary.java",
+        "UsageBudget.java"
+      ],
+      "blocked_android_imports": [
+        "Ai.java",
+        "AutonomyHost.java",
+        "CharacterPack.java",
+        "ChatPanel.java",
+        "CompanionData.java",
+        "Composer.java",
+        "GestureAnimation.java",
+        "ItakoVoice.java",
+        "Keys.java",
+        "LifeHost.java",
+        "MainActivity.java",
+        "Mood.java",
+        "MovingLayer.java",
+        "MuseOverlay.java",
+        "PhoneTools.java",
+        "PlaybackService.java",
+        "ScreenAccess.java",
+        "SettingsMigration.java",
+        "SileroVad.java",
+        "SoundModel.java",
+        "Store.java",
+        "Ui.java",
+        "UsageChart.java",
+        "UsageReader.java",
+        "Veranda.java",
+        "VerandaScene.java",
+        "Voice.java",
+        "WebpMascot.java",
+        "YamNet.java"
+      ],
+      "blocked_count": 29,
+      "compiler_error_tail": "",
+      "adapter": "PlaybackWords.Result stub + CharacterProfile with configured(Store) removed + 4 Android-bound classes excluded"
+    },
+    "legacy_harness": {
+      "returncode": 0,
+      "error_tail": "",
+      "ok": true
+    },
+    "profile": "extended_phase9",
+    "quality_harness": {
+      "returncode": 0,
+      "error_tail": "",
+      "probes_run": true,
+      "scenarios_run": 561,
+      "longterm_run": true,
+      "ok": true
+    }
+  }
+}

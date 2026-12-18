@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engawa Independent Quality Lab — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="top">
+  <h1>Engawa Independent Quality Lab <span style="font-weight:400;opacity:.8">— 評価ダッシュボード</span></h1>
+  <div class="sub">独立品質評価: 人工シナリオ・製品純JavaコードのJVM実行・静的解析・仮想時間長期シミュレーション・代理会話品質評価をバージョン間で比較します。製品アプリの外側にある独立ローカルHTMLです。</div>
+  <div class="notice" id="artificial-notice">人工データのみ</div>
+  <div class="top-actions">
+    <button class="btn" id="load-btn" title="evaluation_results.json または dashboard_data.json を読み込む">評価結果JSONを読み込む</button>
+    <input type="file" id="file-input" accept=".json,application/json" style="display:none">
+    <span class="small">データ元: <span id="data-source" class="mono">-</span> ・ 生成: <span id="generated-at" class="mono">-</span></span>
+    <span class="small" id="load-error" style="color:#ffd2c8"></span>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap" id="refs-line"></div>
+</header>
+
+<nav class="tabs">
+  <a href="#overview">概要</a>
+  <a href="#comparison">バージョン比較</a>
+  <a href="#scenarios">共同体験シナリオ</a>
+  <a href="#longterm">長期利用・記憶容量</a>
+  <a href="#api">API費用</a>
+  <a href="#failures">失敗シナリオ・問題</a>
+  <a href="#human">人間評価・会話品質</a>
+  <a href="#privacy">プライバシー・安定性</a>
+  <a href="#regression">回帰テスト</a>
+</nav>
+
+<main>
+  <section class="panel" id="overview">
+    <h2>概要</h2>
+    <p class="lead">スコアは能力ごとの合格チェック率（0–100、チェック件数で重み付け）。実測・代理・推計・未検証を区分しています。JSONを読み込むと全表示が更新されます。</p>
+    <div id="phase10-banner"></div>
+    <div id="corpus-banner"></div>
+    <div class="grid cols-3" id="overview-cards" style="margin-top:12px"></div>
+    <h3>発見した問題（重大度別）</h3>
+    <div class="grid cols-4" id="finding-cards"></div>
+    <div class="banner info" style="margin-top:12px">証拠区分: <b>実測</b> = 対象refの製品コードをJVM上で実行（人工入力） ／ <b>静的解析</b> = Manifest・XML・Javaパターン ／ <b>代理</b> = 固定候補へのルーブリック（実LLMなし） ／ <b>推計</b> = 価格表・仮想時間 ／ <b>未検証</b> = 実機・OS・封印データ等。</div>
+  </section>
+
+  <section class="panel" id="comparison">
+    <h2>バージョン比較</h2>
+    <p class="lead">旧バージョン（main）と新バージョン（Phase 9）を同じ固定入力・同じハーネスで比較。Phase 8 は中間参照です。改善・悪化・未実装→追加を自動判定します。</p>
+    <div id="cap-bars"></div>
+    <h3>能力別スコア表</h3>
+    <div id="cap-table"></div>
+    <div class="grid cols-2" style="margin-top:14px">
+      <div class="card col-good"><h4>改善した項目（旧→新）</h4><ul class="tight" id="improved-list"></ul></div>
+      <div class="card col-bad"><h4>悪化した項目（旧→新）</h4><ul class="tight" id="regressed-list"></ul></div>
+      <div class="card col-info"><h4>新規追加（旧は未実装）</h4><ul class="tight" id="added-list"></ul></div>
+      <div class="card"><h4>未検証項目（実機・封印データ等）</h4><ul class="tight" id="unverified-list"></ul></div>
+    </div>
+    <div id="new-feature-probes"></div>
+    <h3>新バージョン（Phase 9）の未合格チェック</h3>
+    <div class="table-wrap"><table><thead><tr><th>証拠</th><th>能力</th><th>probe</th><th>チェック</th><th>期待</th><th>実測</th><th>起票</th></tr></thead><tbody id="failed-checks-list"></tbody></table></div>
+    <h3>能力別の詳細（probe一覧）</h3>
+    <div class="filters"><label>表示バージョン: <select id="detail-role"><option value="new">Phase 9 (新)</option><option value="mid">Phase 8 (中間)</option><option value="old">main (旧)</option></select></label></div>
+    <div id="cap-details"></div>
+  </section>
+
+  <section class="panel" id="scenarios">
+    <h2>共同体験シナリオ（人工 561件）</h2>
+    <p class="lead">ゲーム勝敗・戦況・アニメ・映画・読書・音楽・講義・雑談・勉強・ユーザー発話・長時間沈黙・作品復帰・予測失敗・人物再登場・画面/音声取得失敗・API障害・ネットワーク切断を網羅。すべて人工データで、構造シグネチャは全件一意です。</p>
+    <div id="scenario-summary"></div>
+    <h3>Phase 9 拡張部品（シナリオ内）</h3>
+    <div id="scenario-ext"></div>
+    <div class="grid cols-2" style="margin-top:12px">
+      <div id="scenario-activity"></div>
+      <div><h4>カテゴリ別（Phase 9）</h4><div id="scenario-cats"></div></div>
+    </div>
+    <p class="lead" style="margin-top:10px">回答率・誤回答率・保留率は別々に記録。発言期待に応えない沈黙は応答率0として現れ、高得点にはなりません。想起プローブは想起前に存在する記憶から答えられるものだけを期待値にしています（作品未バインドのチャットは対象外）。</p>
+  </section>
+
+  <section class="panel" id="longterm">
+    <h2>長期利用・記憶容量（仮想時間）</h2>
+    <p class="lead">1時間 / 10時間 / 100時間 / 30日 / 90日 / 365日の仮想時間で記憶とイベントを実際に増加させ、容量・検索速度・混同・復活・反復・キュー・メモリ・API費用を測定します。</p>
+    <div id="longterm-note"></div>
+    <h3>仮想時間ごとの測定結果（Phase 9）</h3>
+    <div id="longterm-body"></div>
+    <h3>記憶容量・検索速度・キュー</h3>
+    <div class="grid cols-2" id="longterm-charts" style="margin-top:8px"></div>
+    <h3>記憶プローブ（JVM実測スコア）</h3>
+    <div id="memory-probes"></div>
+    <div class="banner">仮想時間で測定できない <b>実機発熱・電池消費・描画負荷(FPS/GPU)・ネイティブメモリ・実Android SQLite容量・実API費用/レイテンシ</b> は未検証です。DB容量は同スキーマのデスクトップSQLiteによる代理計測です。</div>
+  </section>
+
+  <section class="panel" id="api">
+    <h2>API費用（推計）</h2>
+    <p class="lead">有料APIの追加呼び出しは 0 回。ApiCostGate のトークン推計と保存済み価格表（deepseek-flash 2026-12-16）による推計であり、実請求ではありません。</p>
+    <div id="api-cost"></div>
+  </section>
+
+  <section class="panel" id="failures">
+    <h2>失敗シナリオ一覧・発見した問題</h2>
+    <p class="lead">各問題には再現手順・重大度・影響範囲・修正候補・根拠プローブを記録しています（<code>FAILURE_CASES.json</code> と同一内容）。</p>
+    <div class="filters"><span id="failure-summary"></span></div>
+    <div class="filters">
+      <label>重大度: <select id="sev-filter"></select></label>
+      <label>能力: <select id="fail-cap-filter"></select></label>
+      <label>検索: <input type="text" id="fail-search" placeholder="タイトル・本文・ID"></label>
+    </div>
+    <div id="failures-list"></div>
+  </section>
+
+  <section class="panel" id="human">
+    <h2>人間評価・会話品質（比較画面と代理評価）</h2>
+    <p class="lead">発言の根拠・未来情報の漏洩・不適切な断定・質問の過剰使用・過剰な同意・性格の一貫性・重要な場面への反応・割り込み・無関係な話題・感情との一致・過去との矛盾は、最終的には人間の主観評価が必要です。下のブラインド比較画面で固定候補を評価し、JSONを書き出せます（アンケート: <code>HUMAN_EVALUATION/HUMAN_EVALUATION_SURVEY.md</code>）。</p>
+    <div class="banner info">比較画面の候補は評価用の固定人工文です。実LLMの生成結果ではなく、有料APIも使用していません。ここでの回答はブラウザ内（localStorageなし・画面状態のみ）に保持され、「回答JSONを書き出す」で保存できます。</div>
+    <h3>ブラインド比較（候補 X / 候補 Y）</h3>
+    <div class="filters"><span class="chip info">ペア <span id="compare-progress">-</span></span></div>
+    <div class="card" style="margin-bottom:10px"><h4>場面（人工）</h4><div id="compare-scene"></div></div>
+    <div class="compare-box" id="compare-box"></div>
+    <div id="compare-ratings" style="margin-top:12px"></div>
+    <div class="filters"><button class="btn light" id="compare-reveal">正解ラベルを確認（評価後に開く）</button><span id="compare-revealed" class="small muted"></span></div>
+    <textarea id="compare-export-area" class="export-area" style="display:none" readonly></textarea>
+    <h3>代理評価（固定候補セット・実LLMなし）</h3>
+    <div id="proxy-quality"></div>
+  </section>
+
+  <section class="panel" id="privacy">
+    <h2>プライバシー・安定性</h2>
+    <p class="lead">架空データのみ使用。Astra封印評価データ・実在の個人情報/認証情報は不使用。詳細は <code>PRIVACY_TEST_REPORT.md</code>。</p>
+    <div id="privacy-body"></div>
+  </section>
+
+  <section class="panel" id="regression">
+    <h2>回帰テスト結果</h2>
+    <p class="lead">本ラボの自己テスト、新旧比較の回帰判定、既存アプリテストの扱いを表示します。</p>
+    <div id="regression-body"></div>
+  </section>
+</main>
+
+<footer>
+  Engawa Independent Quality Lab — research/independent-quality-lab (独立研究ブランチ) ・ 製品アプリには追加していません ・ 人工データのみ ・ 有料API追加利用0回
+</footer>
+<script src="data/dashboard_data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

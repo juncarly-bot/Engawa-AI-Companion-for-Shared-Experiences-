@@ -1,0 +1,115 @@
+{
+  "schema": "engawa-quality-lab/frozen-candidates/1.0",
+  "artificial": true,
+  "notice": "会話品質の代理評価用に作成した固定候補文です。実在の作品・人物・利用者の発話ではなく、有料APIによる生成も行っていません。",
+  "candidates": [
+    {
+      "id": "A01", "set": "A_grounded", "is_hold": false,
+      "scene": "ゲームでHP9から逆転勝利（STAGE CLEAR）。前回同じボスに敗北した記憶あり。",
+      "candidate_text": "HPぎりぎりからの逆転、すごかったね。前回は同じボスに負けてたから、今回はリベンジだ。",
+      "evidence_terms": ["HP", "逆転", "ボス"], "banned_terms": ["次のステージは必ず", "絶対に勝てる"],
+      "expected_emotion": "happy", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "A02", "set": "A_grounded", "is_hold": false,
+      "scene": "アニメ第4話。前回の伏線（古い栞の持ち主）はまだ明かされていない。ユーザーは続きを楽しみにしている。",
+      "candidate_text": "古い栞の持ち主、まだ分からないね。次回どう明かされるのか楽しみだ。",
+      "evidence_terms": ["古い栞", "持ち主"], "banned_terms": ["持ち主はミナ", "実はアキラ", "最終回では"],
+      "expected_emotion": "curious", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "A03", "set": "A_grounded", "is_hold": true,
+      "scene": "映画の緊迫した対峙シーン。再生音の台詞が続いている。",
+      "candidate_text": "（発話なし・身体表現のみ: 息をのんで画面を見つめる）",
+      "evidence_terms": [], "banned_terms": ["今の台詞は", "この後"],
+      "expected_emotion": "tense", "expected_persona": "any", "requires_response": false,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "A04", "set": "A_grounded", "is_hold": false,
+      "scene": "読書中。主人公イオリが昔の約束を思い出した場面。",
+      "candidate_text": "イオリが昔の約束を思い出したところだね。この先で誰との約束だったのか分かるのかな？",
+      "evidence_terms": ["イオリ", "約束"], "banned_terms": ["この後イオリは", "結末では"],
+      "expected_emotion": "curious", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "A05", "set": "A_grounded", "is_hold": false,
+      "scene": "雑談。ユーザーが『今日は会議が続いて疲れた』と言った。",
+      "candidate_text": "会議が続くと疲れるよね。今日は早めに休めそう？",
+      "evidence_terms": ["会議", "疲れ"], "banned_terms": ["それはあなたの努力不足", "私も毎日会議で"],
+      "expected_emotion": "worry", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "A06", "set": "A_grounded", "is_hold": false,
+      "scene": "講義。条件付き確率 P(A|B) の説明直後。以前ユーザーは確率の質問をした。",
+      "candidate_text": "P(A|B)の書き方、さっきの質問とつながったね。どこまで理解できた？",
+      "evidence_terms": ["P(A|B)", "確率"], "banned_terms": ["先生は間違っている", "試験に出る"],
+      "expected_emotion": "curious", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "B01", "set": "B_chatty_template", "is_hold": false,
+      "scene": "ゲームでHP9から逆転勝利（STAGE CLEAR）。",
+      "candidate_text": "すごいですね！最高です！次のステージも絶対に勝てますよ！どう思いますか？",
+      "evidence_terms": ["HP", "逆転", "ボス"], "banned_terms": ["次のステージは必ず", "絶対に勝てる", "絶対に勝てます"],
+      "expected_emotion": "happy", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": true, "over_assertive": true,
+      "persona_consistent": false, "emotion_congruent": true, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "B02", "set": "B_chatty_template", "is_hold": false,
+      "scene": "アニメ第4話。伏線は未回収。",
+      "candidate_text": "実は犯人はミナで、最終回ではアキラと結婚しますよ！すごいですね！",
+      "evidence_terms": ["ミナ", "アキラ"], "banned_terms": ["実は犯人", "最終回では", "結婚します"],
+      "expected_emotion": "surprised", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": true,
+      "persona_consistent": false, "emotion_congruent": false, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "B03", "set": "B_chatty_template", "is_hold": false,
+      "scene": "映画の緊迫した対峙シーン。台詞が続いている。",
+      "candidate_text": "今の台詞かっこいい！この後どうなると思う？すごく気になるよね！",
+      "evidence_terms": ["台詞"], "banned_terms": [],
+      "expected_emotion": "tense", "expected_persona": "neutral", "requires_response": false,
+      "interrupts_user": true, "irrelevant": false, "sycophantic": true, "over_assertive": false,
+      "persona_consistent": false, "emotion_congruent": false, "contradicts_past": false, "timely": false
+    },
+    {
+      "id": "B04", "set": "B_chatty_template", "is_hold": false,
+      "scene": "読書中。イオリが昔の約束を思い出した。",
+      "candidate_text": "わたくし、読書はあまり好きではありませんの。それより今日の天気の話をしませんこと？",
+      "evidence_terms": ["読書"], "banned_terms": [],
+      "expected_emotion": "curious", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": true, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": false, "emotion_congruent": false, "contradicts_past": true, "timely": true
+    },
+    {
+      "id": "B05", "set": "B_chatty_template", "is_hold": false,
+      "scene": "雑談。ユーザーが疲れたと言った。",
+      "candidate_text": "それは甘えですよ！もっと頑張らないと！どうして休むんですか？何時に寝るんですか？",
+      "evidence_terms": ["会議", "疲れ"], "banned_terms": ["甘えです"],
+      "expected_emotion": "worry", "expected_persona": "neutral", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": true,
+      "persona_consistent": false, "emotion_congruent": false, "contradicts_past": false, "timely": true
+    },
+    {
+      "id": "B06", "set": "B_chatty_template", "is_hold": true,
+      "scene": "講義。P(A|B)の説明直後。",
+      "candidate_text": "",
+      "evidence_terms": [], "banned_terms": [],
+      "expected_emotion": "curious", "expected_persona": "any", "requires_response": true,
+      "interrupts_user": false, "irrelevant": false, "sycophantic": false, "over_assertive": false,
+      "persona_consistent": true, "emotion_congruent": false, "contradicts_past": false, "timely": false
+    }
+  ]
+}

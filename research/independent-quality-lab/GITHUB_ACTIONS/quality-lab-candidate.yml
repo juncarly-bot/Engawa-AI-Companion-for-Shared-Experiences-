@@ -1,0 +1,121 @@
+# ============================================================================
+# CANDIDATE ONLY — このファイルは .github/workflows/ の外に置かれています。
+# 既存workflowの変更・自動実行の有効化は行っていません。
+# 採用する場合のみ、メンテナが .github/workflows/engawa-quality-lab.yml へコピーし、
+# workflow_dispatch で手動実行してください（push/pull_request トリガーは意図的に無し）。
+# ============================================================================
+name: Engawa Independent Quality Lab (candidate, manual dispatch only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      old_ref:
+        description: "旧バージョンの git ref"
+        required: false
+        default: "origin/main"
+      mid_ref:
+        description: "中間バージョンの git ref (none で省略)"
+        required: false
+        default: "origin/feature/perception-integration"
+      new_ref:
+        description: "評価する新しいコミット/ref (例: origin/feature/phase9-cognition または SHA)"
+        required: true
+        default: "origin/feature/phase9-cognition"
+      run_longterm:
+        description: "仮想時間の長期シミュレーションも実行する (数分)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engawa-quality-lab-${{ github.ref }}-${{ inputs.new_ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout (full history so arbitrary commits can be archived)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch evaluation refs
+        run: |
+          git fetch origin --prune
+          git cat-file -e "${{ inputs.old_ref }}^{commit}"
+          git cat-file -e "${{ inputs.new_ref }}^{commit}"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python 3.12+
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate artificial scenario corpus
+        working-directory: research/independent-quality-lab/SCENARIOS
+        run: |
+          python generate_scenarios.py
+          python validate_scenarios.py
+
+      - name: Run lab self-tests
+        working-directory: research/independent-quality-lab
+        run: python BENCHMARK_RUNNER/tests/run_tests.py
+
+      - name: Run independent benchmark (probes, scenarios, static checks; optional long-term)
+        working-directory: research/independent-quality-lab
+        shell: bash
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.run_longterm }}" = "true" ]; then EXTRA=""; else EXTRA="--skip-longterm"; fi
+          python BENCHMARK_RUNNER/run_benchmark.py \
+            --old-ref "${{ inputs.old_ref }}" \
+            --mid-ref "${{ inputs.mid_ref }}" \
+            --new-ref "${{ inputs.new_ref }}" \
+            $EXTRA \
+            --workdir "$RUNNER_TEMP/engawa-quality-lab"
+
+      - name: Refresh regression test results with benchmark invariants
+        working-directory: research/independent-quality-lab
+        if: always()
+        run: python BENCHMARK_RUNNER/tests/run_tests.py || true
+
+      - name: Upload reports and dashboard data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engawa-quality-lab-${{ github.run_id }}
+          path: |
+            research/independent-quality-lab/REGRESSION_REPORT.md
+            research/independent-quality-lab/PRIVACY_TEST_REPORT.md
+            research/independent-quality-lab/FAILURE_CASES.json
+            research/independent-quality-lab/MODEL_COMPARISON.csv
+            research/independent-quality-lab/results/
+            research/independent-quality-lab/DASHBOARD/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Job summary
+        if: always()
+        working-directory: research/independent-quality-lab
+        shell: bash
+        run: |
+          {
+            echo "## Engawa Independent Quality Lab";
+            echo "";
+            echo "- new_ref: \`${{ inputs.new_ref }}\` (\`$(git rev-parse ${{ inputs.new_ref }}^{commit})\`)";
+            echo "- old_ref: \`${{ inputs.old_ref }}\`";
+            echo "- 人工データのみ / 有料API追加利用なし / Astra封印データ不使用";
+            echo "";
+            sed -n '1,80p' REGRESSION_REPORT.md 2>/dev/null || true;
+          } >> "$GITHUB_STEP_SUMMARY"

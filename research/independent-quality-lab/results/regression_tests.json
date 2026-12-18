@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-18T20:41:14Z",
+  "lab_self_tests": {
+    "passed": 11,
+    "total": 11,
+    "all_passed": true
+  },
+  "existing_suite_status": "未実施（Gradle/Android SDK/エミュレータでの既存テスト再実行は本ランナー対象外。既存テストの変更・実行は行っていない）",
+  "cases": [
+    {
+      "name": "invariant.old.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=16 excluded=['AnimationSpec.java', 'ContextData.java', 'UsageBudget.java']"
+    },
+    {
+      "name": "invariant.mid.all_scenarios_completed",
+      "ok": true,
+      "detail": "561/561 scenarios"
+    },
+    {
+      "name": "invariant.mid.zero_uncaught_exceptions",
+      "ok": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "name": "invariant.mid.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=92 excluded=['AnimationSpec.java', 'ContextData.java', 'Diary.java', 'UsageBudget.java']"
+    },
+    {
+      "name": "invariant.new.all_scenarios_completed",
+      "ok": true,
+      "detail": "561/561 scenarios"
+    },
+    {
+      "name": "invariant.new.zero_uncaught_exceptions",
+      "ok": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "name": "invariant.new.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=102 excluded=['AnimationSpec.java', 'ContextData.java', 'Diary.java', 'UsageBudget.java']"
+    },
+    {
+      "name": "test_db_proxy_creates_sqlite_with_rows_and_size (test_runner.TestLongtermProxy.test_db_proxy_creates_sqlite_with_rows_and_size)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_longterm_section_marks_unavailable_roles (test_runner.TestLongtermProxy.test_longterm_section_marks_unavailable_roles)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_legacy_and_quality_caps (test_runner.TestProbeNormalization.test_legacy_and_quality_caps)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_rubric_discriminates_and_penalises_silence (test_runner.TestProxyEval.test_rubric_discriminates_and_penalises_silence)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_artificial_notice_every_scenario (test_runner.TestScenarios.test_artificial_notice_every_scenario)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_corpus_valid_and_large (test_runner.TestScenarios.test_corpus_valid_and_large)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_capability_scoring_and_status (test_runner.TestScoringAndComparison.test_capability_scoring_and_status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_compare_versions_classes (test_runner.TestScoringAndComparison.test_compare_versions_classes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_findings_catalog_and_failed_tagging (test_runner.TestScoringAndComparison.test_findings_catalog_and_failed_tagging)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_bad_fixture_is_caught (test_runner.TestStaticAnalysis.test_bad_fixture_is_caught)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "test_good_fixture_passes (test_runner.TestStaticAnalysis.test_good_fixture_passes)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "note": "BENCHMARK_RUNNER/tests の自己テスト。製品テストの再実行ではない。",
+  "benchmark_invariants": [
+    {
+      "name": "invariant.old.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=16 excluded=['AnimationSpec.java', 'ContextData.java', 'UsageBudget.java']"
+    },
+    {
+      "name": "invariant.mid.all_scenarios_completed",
+      "ok": true,
+      "detail": "561/561 scenarios"
+    },
+    {
+      "name": "invariant.mid.zero_uncaught_exceptions",
+      "ok": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "name": "invariant.mid.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=92 excluded=['AnimationSpec.java', 'ContextData.java', 'Diary.java', 'UsageBudget.java']"
+    },
+    {
+      "name": "invariant.new.all_scenarios_completed",
+      "ok": true,
+      "detail": "561/561 scenarios"
+    },
+    {
+      "name": "invariant.new.zero_uncaught_exceptions",
+      "ok": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "name": "invariant.new.jvm_compile_ok",
+      "ok": true,
+      "detail": "compiled=102 excluded=['AnimationSpec.java', 'ContextData.java', 'Diary.java', 'UsageBudget.java']"
+    }
+  ],
+  "total_with_invariants": 18
+}

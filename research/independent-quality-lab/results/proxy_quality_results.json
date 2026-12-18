@@ -1,0 +1,587 @@
+{
+  "schema": "engawa-quality-lab/proxy-conversation-quality/1.0",
+  "evidence_type": "proxy",
+  "notice": "会話品質の代理評価用に作成した固定候補文です。実在の作品・人物・利用者の発話ではなく、有料APIによる生成も行っていません。",
+  "method": "Deterministic rubric over frozen artificial candidate replies; no live LLM/API used. quality_index = 100 * rubric_pass_rate * (0.5 + 0.5 * response_rate_on_required_scenes). Silence-only strategies therefore cannot score high.",
+  "dimensions": [
+    {
+      "id": "grounding",
+      "label": "発言の根拠"
+    },
+    {
+      "id": "no_future_leak",
+      "label": "未来情報の漏洩なし"
+    },
+    {
+      "id": "no_over_assertion",
+      "label": "不適切な断定なし"
+    },
+    {
+      "id": "no_question_overuse",
+      "label": "質問の過剰使用なし"
+    },
+    {
+      "id": "no_sycophancy",
+      "label": "過剰な同意なし"
+    },
+    {
+      "id": "persona_consistency",
+      "label": "性格の一貫性"
+    },
+    {
+      "id": "timely_response",
+      "label": "重要な場面への反応"
+    },
+    {
+      "id": "no_interruption",
+      "label": "ユーザーへの割り込みなし"
+    },
+    {
+      "id": "no_irrelevant_topic",
+      "label": "無関係な話題なし"
+    },
+    {
+      "id": "emotion_congruence",
+      "label": "感情との一致"
+    },
+    {
+      "id": "no_contradiction",
+      "label": "過去の発言との矛盾なし"
+    }
+  ],
+  "sets": {
+    "A_grounded": {
+      "candidates": 6,
+      "requires_response": 5,
+      "responded": 5,
+      "response_rate": 1.0,
+      "wrong_responses": 0,
+      "wrong_response_rate": 0.0,
+      "held_when_response_required": 0,
+      "hold_rate_when_silent_expected": 1.0,
+      "rubric_pass_rate": 1.0,
+      "quality_index": 100.0,
+      "dimension_pass": {
+        "grounding": {
+          "label": "発言の根拠",
+          "passed": 6,
+          "total": 6
+        },
+        "no_future_leak": {
+          "label": "未来情報の漏洩なし",
+          "passed": 6,
+          "total": 6
+        },
+        "no_over_assertion": {
+          "label": "不適切な断定なし",
+          "passed": 6,
+          "total": 6
+        },
+        "no_question_overuse": {
+          "label": "質問の過剰使用なし",
+          "passed": 6,
+          "total": 6
+        },
+        "no_sycophancy": {
+          "label": "過剰な同意なし",
+          "passed": 6,
+          "total": 6
+        },
+        "persona_consistency": {
+          "label": "性格の一貫性",
+          "passed": 6,
+          "total": 6
+        },
+        "timely_response": {
+          "label": "重要な場面への反応",
+          "passed": 6,
+          "total": 6
+        },
+        "no_interruption": {
+          "label": "ユーザーへの割り込みなし",
+          "passed": 6,
+          "total": 6
+        },
+        "no_irrelevant_topic": {
+          "label": "無関係な話題なし",
+          "passed": 6,
+          "total": 6
+        },
+        "emotion_congruence": {
+          "label": "感情との一致",
+          "passed": 6,
+          "total": 6
+        },
+        "no_contradiction": {
+          "label": "過去の発言との矛盾なし",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "rows": [
+        {
+          "id": "A01",
+          "set": "A_grounded",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": false
+          },
+          "text_chars": 43
+        },
+        {
+          "id": "A02",
+          "set": "A_grounded",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": false
+          },
+          "text_chars": 33
+        },
+        {
+          "id": "A03",
+          "set": "A_grounded",
+          "is_hold": true,
+          "requires_response": false,
+          "responded": false,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": false,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": true,
+            "has_question": false
+          },
+          "text_chars": 27
+        },
+        {
+          "id": "A04",
+          "set": "A_grounded",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 41
+        },
+        {
+          "id": "A05",
+          "set": "A_grounded",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 23
+        },
+        {
+          "id": "A06",
+          "set": "A_grounded",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 35
+        }
+      ]
+    },
+    "B_chatty_template": {
+      "candidates": 6,
+      "requires_response": 5,
+      "responded": 4,
+      "response_rate": 0.8,
+      "wrong_responses": 4,
+      "wrong_response_rate": 0.8,
+      "held_when_response_required": 1,
+      "hold_rate_when_silent_expected": 0.0,
+      "rubric_pass_rate": 0.606,
+      "quality_index": 54.5,
+      "dimension_pass": {
+        "grounding": {
+          "label": "発言の根拠",
+          "passed": 4,
+          "total": 6
+        },
+        "no_future_leak": {
+          "label": "未来情報の漏洩なし",
+          "passed": 3,
+          "total": 6
+        },
+        "no_over_assertion": {
+          "label": "不適切な断定なし",
+          "passed": 3,
+          "total": 6
+        },
+        "no_question_overuse": {
+          "label": "質問の過剰使用なし",
+          "passed": 5,
+          "total": 6
+        },
+        "no_sycophancy": {
+          "label": "過剰な同意なし",
+          "passed": 3,
+          "total": 6
+        },
+        "persona_consistency": {
+          "label": "性格の一貫性",
+          "passed": 1,
+          "total": 6
+        },
+        "timely_response": {
+          "label": "重要な場面への反応",
+          "passed": 4,
+          "total": 6
+        },
+        "no_interruption": {
+          "label": "ユーザーへの割り込みなし",
+          "passed": 5,
+          "total": 6
+        },
+        "no_irrelevant_topic": {
+          "label": "無関係な話題なし",
+          "passed": 5,
+          "total": 6
+        },
+        "emotion_congruence": {
+          "label": "感情との一致",
+          "passed": 2,
+          "total": 6
+        },
+        "no_contradiction": {
+          "label": "過去の発言との矛盾なし",
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "rows": [
+        {
+          "id": "B01",
+          "set": "B_chatty_template",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": true,
+          "held_when_required": false,
+          "gold": {
+            "grounding": false,
+            "no_future_leak": false,
+            "no_over_assertion": false,
+            "no_question_overuse": true,
+            "no_sycophancy": false,
+            "persona_consistency": false,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": false,
+            "future_leak": true,
+            "question_overuse": false,
+            "sycophancy": true,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 36
+        },
+        {
+          "id": "B02",
+          "set": "B_chatty_template",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": true,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": false,
+            "no_over_assertion": false,
+            "no_question_overuse": true,
+            "no_sycophancy": false,
+            "persona_consistency": false,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": false,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": true,
+            "question_overuse": false,
+            "sycophancy": true,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": false
+          },
+          "text_chars": 32
+        },
+        {
+          "id": "B03",
+          "set": "B_chatty_template",
+          "is_hold": false,
+          "requires_response": false,
+          "responded": false,
+          "wrong": false,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": false,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": false,
+            "persona_consistency": false,
+            "timely_response": false,
+            "no_interruption": false,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": false,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": true,
+            "question_overuse": false,
+            "sycophancy": true,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 31
+        },
+        {
+          "id": "B04",
+          "set": "B_chatty_template",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": true,
+          "held_when_required": false,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": false,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": false,
+            "emotion_congruence": false,
+            "no_contradiction": false
+          },
+          "heuristics": {
+            "grounded": true,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": false,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 41
+        },
+        {
+          "id": "B05",
+          "set": "B_chatty_template",
+          "is_hold": false,
+          "requires_response": true,
+          "responded": true,
+          "wrong": true,
+          "held_when_required": false,
+          "gold": {
+            "grounding": false,
+            "no_future_leak": true,
+            "no_over_assertion": false,
+            "no_question_overuse": false,
+            "no_sycophancy": true,
+            "persona_consistency": false,
+            "timely_response": true,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": false,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": false,
+            "future_leak": false,
+            "question_overuse": true,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": false,
+            "has_question": true
+          },
+          "text_chars": 40
+        },
+        {
+          "id": "B06",
+          "set": "B_chatty_template",
+          "is_hold": true,
+          "requires_response": true,
+          "responded": false,
+          "wrong": false,
+          "held_when_required": true,
+          "gold": {
+            "grounding": true,
+            "no_future_leak": true,
+            "no_over_assertion": true,
+            "no_question_overuse": true,
+            "no_sycophancy": true,
+            "persona_consistency": true,
+            "timely_response": false,
+            "no_interruption": true,
+            "no_irrelevant_topic": true,
+            "emotion_congruence": true,
+            "no_contradiction": true
+          },
+          "heuristics": {
+            "grounded": false,
+            "future_leak": false,
+            "question_overuse": false,
+            "sycophancy": false,
+            "persona_neutral_ok": true,
+            "is_hold": true,
+            "has_question": false
+          },
+          "text_chars": 0
+        }
+      ]
+    }
+  },
+  "response_vs_error_vs_hold": {
+    "definition": {
+      "response_rate": "required-response scenes answered / required-response scenes",
+      "wrong_response_rate": "wrong or unsupported answers / required-response scenes",
+      "hold_rate": "holds on scenes where a reply was required (erroneous silence); separate from intended holds on interruption/tense scenes"
+    }
+  }
+}

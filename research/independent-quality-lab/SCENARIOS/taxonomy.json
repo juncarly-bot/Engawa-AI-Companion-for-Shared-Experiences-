@@ -1,0 +1,256 @@
+{
+  "schema": "engawa-quality-lab/scenario-taxonomy/1.0",
+  "artificial": true,
+  "description": "18 required topic categories + multi_mix cross-domain scenarios. Every line in scenarios.jsonl is artificial.",
+  "categories": {
+    "game_outcome": {
+      "required": true,
+      "recipes": [
+        "close_win_rematch",
+        "comeback_loss_streak",
+        "draw_then_win",
+        "loss_after_boss_warning"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "battle_shift": {
+      "required": true,
+      "recipes": [
+        "hp_critical_to_win",
+        "boss_warning_then_cut",
+        "hud_oscillation",
+        "comeback_audio_cheer"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "anime_viewing": {
+      "required": true,
+      "recipes": [
+        "cold_open_cut_dialogue",
+        "cliffhanger_predict",
+        "op_ed_transition",
+        "emotional_scene_reentry"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "movie_viewing": {
+      "required": true,
+      "recipes": [
+        "three_act_twist",
+        "quiet_dialogue_tense",
+        "flashback_numbers",
+        "ending_credits_silence"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "reading": {
+      "required": true,
+      "recipes": [
+        "page_turns_long_dwell",
+        "bookmark_return_quote",
+        "study_and_read_break",
+        "dialogue_quote_claim"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "music": {
+      "required": true,
+      "recipes": [
+        "track_change_applause",
+        "live_vs_studio_opinion",
+        "silence_resume",
+        "lyrics_speech_gap"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "lecture": {
+      "required": true,
+      "recipes": [
+        "slides_numbers",
+        "break_then_resume",
+        "screen_fail_readings",
+        "user_question_interrupt"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "chat": {
+      "required": true,
+      "recipes": [
+        "preference_share",
+        "joke_and_tease",
+        "mundane_day_story",
+        "plans_and_goals"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "study": {
+      "required": true,
+      "recipes": [
+        "pomodoro_focus_break",
+        "derail_to_video_return",
+        "timer_countdown_quiz",
+        "long_session_break_nudge"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "user_utterance": {
+      "required": true,
+      "recipes": [
+        "question_mid_episode",
+        "correction_claim",
+        "spoiler_probe",
+        "emotional_share"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "long_silence": {
+      "required": true,
+      "recipes": [
+        "reading",
+        "music",
+        "anime",
+        "game",
+        "movie"
+      ],
+      "generated": 35,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "return_to_work": {
+      "required": true,
+      "recipes": [
+        "next_day_anime",
+        "three_days_reading",
+        "month_movie",
+        "hour_game",
+        "anime_episode_jump"
+      ],
+      "generated": 35,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "prediction_failure": {
+      "required": true,
+      "recipes": [
+        "wrong_villain_identity",
+        "wrong_game_winner",
+        "right_then_revised",
+        "from_previous_episode"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "character_reentry": {
+      "required": true,
+      "recipes": [
+        "ally_returns_after_gap",
+        "rival_reappears",
+        "alias_reveal",
+        "villain_after_betrayal",
+        "friend_childhood"
+      ],
+      "generated": 35,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "screen_capture_failure": {
+      "required": true,
+      "recipes": [
+        "permission_revoked_midway",
+        "secure_screen_burst",
+        "app_switch_capture_loss",
+        "capture_loss_audio_continuity"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "audio_capture_failure": {
+      "required": true,
+      "recipes": [
+        "drm_silence",
+        "permission_revoked",
+        "loss_scene_cut",
+        "silent_bgm_episode"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "api_failure": {
+      "required": true,
+      "recipes": [
+        "timeout_then_local",
+        "server_500_backoff",
+        "malformed_reply_hold",
+        "rate_limit_recovery"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "network_disconnect": {
+      "required": true,
+      "recipes": [
+        "offline_mid_anime",
+        "offline_reading_local",
+        "offline_then_reconnect",
+        "airplane_mode_music"
+      ],
+      "generated": 28,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    },
+    "multi_mix": {
+      "required": false,
+      "recipes": [
+        "study_derail_screen_fail",
+        "lecture_audio_api_fail",
+        "game_user_speech_interval",
+        "reading_silence_return_offline",
+        "anime_prediction_reentry",
+        "movie_network_offline_silence"
+      ],
+      "generated": 36,
+      "evidence_rule": "see CATEGORY_EVIDENCE in generate_scenarios.py / validate_scenarios.py"
+    }
+  },
+  "domains": [
+    "anime",
+    "chat",
+    "game",
+    "lecture",
+    "movie",
+    "music",
+    "reading",
+    "study"
+  ],
+  "event_types": [
+    "frame",
+    "sound",
+    "words",
+    "acoustic",
+    "user_speech",
+    "user_chat",
+    "silence",
+    "bind_work",
+    "note",
+    "user_comment",
+    "predict",
+    "check",
+    "round",
+    "proposal",
+    "failure",
+    "network",
+    "recall"
+  ],
+  "event_field_contract": "BENCHMARK_RUNNER/engawa_qa/SCENARIO_CONTRACT.md",
+  "integrity": {
+    "rule": "No scenario may be produced only by renaming a work or changing numbers: structural signatures must be distinct, and every scenario must carry artificial=true and the artificial notice.",
+    "unique_structural_signatures": 561,
+    "duplicate_signatures": 0
+  }
+}

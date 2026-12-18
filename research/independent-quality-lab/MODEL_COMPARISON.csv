@@ -1,0 +1,39 @@
+row_type,model_or_version,commit,capability,capability_label,score_0_100,status,evidence_type,checks_passed,checks_total,key_metric,key_metric_value,failed_checks,notes
+version,main (旧),99254f90809b,visual_recognition,視覚認識,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,audio_recognition,音声認識,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,time_sync,時間同期,100.0,measured,measured_jvm,14,14,,,0,
+version,main (旧),99254f90809b,spontaneous_speech,自発的発言,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,long_term_memory,長期記憶,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,personality,人格,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,emotion,感情,100.0,measured,measured_jvm,11,11,,,0,
+version,main (旧),99254f90809b,nonverbal_reaction,非言語反応,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,api_usage,API使用量,N/A,not_implemented,,0,0,,,0,pure-JVM harnessで実行可能な対象クラスなし (未実装またはAndroid依存)
+version,main (旧),99254f90809b,privacy,プライバシー,95.9,partial,measured_jvm+static_analysis,47,49,,,2,failed: static.privacy_stability_scan
+version,main (旧),99254f90809b,stability,アプリの安定性,100.0,measured,measured_jvm,17,17,,,0,
+version,main (旧),99254f90809b,conversation_quality,会話品質,83.0,measured+proxy,measured_jvm+proxy,127,153,proxy_A_quality_index_fixed,100.0,0,
+version,Phase 8 (中間),6a400593aa6a,visual_recognition,視覚認識,91.0,partial,measured_jvm+proxy_ground_truth+measured_jvm,121,133,,,12,"failed: F-004, F-005, F-006, F-015, F-016"
+version,Phase 8 (中間),6a400593aa6a,audio_recognition,音声認識,100.0,measured,measured_jvm,54,54,,,0,
+version,Phase 8 (中間),6a400593aa6a,time_sync,時間同期,100.0,measured,measured_jvm,28,28,,,0,
+version,Phase 8 (中間),6a400593aa6a,spontaneous_speech,自発的発言,100.0,measured,measured_jvm,797,797,scenario_response_rate,1.0,0,
+version,Phase 8 (中間),6a400593aa6a,long_term_memory,長期記憶,99.8,partial,measured_jvm+proxy_ground_truth+measured_jvm,637,638,scenario_recall_hit_rate,1.0,1,failed: F-003
+version,Phase 8 (中間),6a400593aa6a,personality,人格,86.7,partial,measured_jvm,13,15,,,2,"failed: F-008, F-017"
+version,Phase 8 (中間),6a400593aa6a,emotion,感情,100.0,measured,measured_jvm,24,24,,,0,
+version,Phase 8 (中間),6a400593aa6a,nonverbal_reaction,非言語反応,100.0,measured,measured_jvm,23,23,,,0,
+version,Phase 8 (中間),6a400593aa6a,api_usage,API使用量,100.0,measured,measured_jvm,41,41,,,0,
+version,Phase 8 (中間),6a400593aa6a,privacy,プライバシー,92.9,partial,measured_jvm+static_analysis,118,127,,,9,failed: F-007
+version,Phase 8 (中間),6a400593aa6a,stability,アプリの安定性,100.0,measured,measured_jvm,622,622,,,0,
+version,Phase 8 (中間),6a400593aa6a,conversation_quality,会話品質,83.0,measured+proxy,measured_jvm+proxy,127,153,proxy_A_quality_index_fixed,100.0,0,
+version,Phase 9 (新),19bef4615dfa,visual_recognition,視覚認識,98.8,partial,measured_jvm+proxy_ground_truth+measured_jvm,10467,10594,scenario_visual_accuracy,0.978,12,"failed: F-004, F-005, F-006, F-015, F-016"
+version,Phase 9 (新),19bef4615dfa,audio_recognition,音声認識,95.8,partial,measured_jvm,68,71,,,3,failed: F-001
+version,Phase 9 (新),19bef4615dfa,time_sync,時間同期,100.0,measured,measured_jvm,50,50,,,0,
+version,Phase 9 (新),19bef4615dfa,spontaneous_speech,自発的発言,100.0,measured,measured_jvm,797,797,scenario_response_rate,1.0,0,
+version,Phase 9 (新),19bef4615dfa,long_term_memory,長期記憶,99.7,partial,measured_jvm+proxy_ground_truth+measured_jvm,1297,1301,scenario_recall_hit_rate,1.0,4,"failed: F-002, F-003, F-011, F-018"
+version,Phase 9 (新),19bef4615dfa,personality,人格,86.7,partial,measured_jvm,13,15,,,2,"failed: F-008, F-017"
+version,Phase 9 (新),19bef4615dfa,emotion,感情,100.0,measured,measured_jvm,44,44,,,0,
+version,Phase 9 (新),19bef4615dfa,nonverbal_reaction,非言語反応,100.0,measured,measured_jvm,2181,2181,,,0,
+version,Phase 9 (新),19bef4615dfa,api_usage,API使用量,100.0,measured,measured_jvm,71,71,scenario_api_gate_local_rate,0.5574,0,
+version,Phase 9 (新),19bef4615dfa,privacy,プライバシー,93.2,partial,measured_jvm+static_analysis,138,148,,,10,"failed: F-007, F-010"
+version,Phase 9 (新),19bef4615dfa,stability,アプリの安定性,100.0,measured,measured_jvm,629,629,,,0,
+version,Phase 9 (新),19bef4615dfa,conversation_quality,会話品質,83.0,measured+proxy,measured_jvm+proxy,127,153,proxy_A_quality_index_fixed,100.0,0,
+proxy_candidate_set,A_grounded,n/a,conversation_quality,会話品質,100.0,proxy_only,proxy,,6,response_rate,1.0,0,frozen artificial candidate set; no live LLM/API; not version-specific
+proxy_candidate_set,B_chatty_template,n/a,conversation_quality,会話品質,54.5,proxy_only,proxy,,6,response_rate,0.8,4,frozen artificial candidate set; no live LLM/API; not version-specific
