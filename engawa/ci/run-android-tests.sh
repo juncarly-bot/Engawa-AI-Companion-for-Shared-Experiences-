@@ -63,7 +63,13 @@ if [[ -n "${SOAK_MINUTES:-}" ]]; then
   gradle_args=()
   source ci/pcm-fixture.sh
   if [[ ${#gradle_args[@]} -eq 0 ]]; then
-    gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaPcm=true -Pandroid.testInstrumentationRunnerArguments.engawaVad=true)
+    # push-triggered soak: the workflow_dispatch-only helper did not prepare fixtures itself.
+    if prepare_pcm; then
+      gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaPcm=true -Pandroid.testInstrumentationRunnerArguments.engawaVad=true)
+    else
+      echo "::error::Verified PCM / Silero VAD fixtures unavailable; cannot run the soak"
+      exit 1
+    fi
   fi
   result=0
   ./gradlew :app:connectedDebugAndroidTest \

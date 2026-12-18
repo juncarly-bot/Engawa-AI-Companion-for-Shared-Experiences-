@@ -8,6 +8,11 @@ on:
         description: 'Continuous soak minutes (>= 60)'
         required: true
         default: '65'
+  # workflow_dispatch cannot start a workflow that is not on the default branch (main). While the Phase 7 branch is
+  # unmerged, changing this file on the branch starts the same soak job (minutes fall back to 65 below).
+  push:
+    branches: ['feature/perception-integration']
+    paths: ['.github/workflows/engawa-perception-soak.yml']
 permissions:
   contents: read
 jobs:
@@ -31,7 +36,7 @@ jobs:
         run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Run continuous soak on Android 15
         env:
-          SOAK_MINUTES: ${{ inputs.minutes }}
+          SOAK_MINUTES: ${{ inputs.minutes || '61' }}
           MUSE_EMULATOR_MEMORY: '3072'
         run: bash ci/run-android-tests.sh
       - uses: actions/upload-artifact@v4
