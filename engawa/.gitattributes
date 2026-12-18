@@ -1,2 +1,6 @@
 gradlew.bat text eol=crlf
 gradlew text eol=lf
+# Phase 7: frozen evaluation fixtures are checked by SHA-256 (Phase8EvalTest). Force LF on every platform so a
+# Windows checkout with core.autocrlf=true cannot change the bytes (previously 2 frozen-data SHA checks failed).
+tools/eval/** text eol=lf
+tools/eval/**/*.json text eol=lf

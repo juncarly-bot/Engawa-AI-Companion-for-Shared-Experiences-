@@ -33,21 +33,29 @@ public class PerceptionRulesTest {
         assertFalse(PerceptionRules.lowHealth("STAGE CLEAR!"));
     }
 
-    @Test public void bothMarkersOnOneScreenAreAmbiguous() {
+    @Test public void bothMarkersOnOneScreenAreContradictory() {
         assertEquals(PerceptionRules.Outcome.NONE, PerceptionRules.outcome("WINNER ... GAME OVER"));
-        assertTrue(PerceptionRules.audioConflict("WINNER / GAME OVER", List.of()));
+        assertTrue(PerceptionRules.conflict("WINNER / GAME OVER", ""));
     }
 
-    @Test public void audioConflictFollowsResearchExamples() {
-        // Visual trophy + crying (defeat-like) audio, without cheering: conflict.
-        assertTrue(PerceptionRules.audioConflict("STAGE CLEAR! WINNER", List.of("泣き声")));
-        // Win with cheering/applause is consistent.
-        assertFalse(PerceptionRules.audioConflict("STAGE CLEAR! WINNER", List.of("歓声", "拍手")));
-        // Defeat screen with cheering is a contradiction; defeat with crying is consistent.
-        assertTrue(PerceptionRules.audioConflict("GAME OVER", List.of("歓声")));
-        assertFalse(PerceptionRules.audioConflict("GAME OVER", List.of("泣き声")));
-        // Non-outcome screens never conflict.
-        assertFalse(PerceptionRules.audioConflict("今日の天気 晴れ", List.of("泣き声", "歓声")));
+    @Test public void speechOppositeToTheScreenIsAConflict() {
+        assertTrue(PerceptionRules.conflict("STAGE CLEAR! WINNER", "ああ、負けた…"));
+        assertTrue(PerceptionRules.conflict("GAME OVER 敗北", "やった、勝った！"));
+        assertFalse(PerceptionRules.conflict("STAGE CLEAR! WINNER", "やった、勝った！"));
+        assertFalse(PerceptionRules.conflict("GAME OVER 敗北", "負けちゃった"));
+        assertFalse(PerceptionRules.conflict("今日の天気 晴れ", "負けた 勝った"));
+    }
+
+    @Test public void tearsOfJoyIsNotAHardConflict() {
+        // Phase 7: victory + crying (no cheering) is a plausible "moved / tears of joy" moment, not a contradiction.
+        assertTrue(PerceptionRules.tearsOfJoy("STAGE CLEAR! WINNER", List.of("泣き声")));
+        assertFalse("win with cheering is a plain win", PerceptionRules.tearsOfJoy("STAGE CLEAR! WINNER", List.of("歓声", "拍手")));
+        assertFalse("win with crying and cheering is not isolated crying",
+                PerceptionRules.tearsOfJoy("STAGE CLEAR! WINNER", List.of("泣き声", "歓声")));
+        assertFalse("defeat with crying is consistent sadness", PerceptionRules.tearsOfJoy("GAME OVER", List.of("泣き声")));
+        assertFalse(PerceptionRules.tearsOfJoy("今日の天気 晴れ", List.of("泣き声")));
+        assertFalse("audio alone never makes a conflict", PerceptionRules.conflict("STAGE CLEAR! WINNER", ""));
+        assertFalse("loss with ambient cheering is not a hard contradiction", PerceptionRules.conflict("GAME OVER", ""));
     }
 
     @Test public void compactNormalisesWidthSpacingAndPunctuation() {

@@ -216,13 +216,16 @@ final class AutonomyPerception {
             }
         }
         boolean win = WIN.matcher(obs).find(), loss = LOSS.matcher(obs).find();
-        boolean conflict = false;
+        boolean conflict = false, tears = false;
         if (c.perception_hygiene) {
             // Extended tolerant outcome rules (K.O. WINNER / LOW HP! / WARNING:BOSS / STAGE CLEAR) and conflict gate.
             var extended = PerceptionRules.outcome(obs);
             win = win || extended == PerceptionRules.Outcome.WIN;
             loss = loss || extended == PerceptionRules.Outcome.LOSS;
-            if (PerceptionRules.audioConflict(obs, new ArrayList<>(audio))) { conflict = true; win = false; loss = false; }
+            conflict = PerceptionRules.conflict(obs, "");
+            if (conflict) { win = false; loss = false; }
+            // Phase 7: victory + crying without cheering is "moved / tears of joy", not a contradiction.
+            tears = !conflict && win && PerceptionRules.tearsOfJoy(obs, new ArrayList<>(audio));
         }
         boolean outcome = win || loss;
         if (outcome || !evidence.isEmpty() || !tick.openQuestion().isEmpty() || !tick.resolvedQuestion().isEmpty()) hud = false;
@@ -247,6 +250,7 @@ final class AutonomyPerception {
         if (c.perception_hygiene) {
             // Extended markers ("K.O. WINNER", "STAGE CLEAR") must reach the cue too; conflicting cues stay neutral.
             if (conflict) cue = "tense";
+            else if (tears) cue = "moved";
             else if (win && !"moved".equals(cue)) cue = "win";
             else if (loss) cue = "loss";
         }

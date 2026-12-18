@@ -43,16 +43,20 @@ public class PerceptionHygieneTest {
         assertTrue(modern.importance() > old.importance());
     }
 
-    @Test public void winWithCryingAudioAbstainsFromTheDecisiveCue() throws Exception {
+    @Test public void victoryWithCryingBecomesMovedNotConflicted() throws Exception {
         var crying = List.of(new AutonomyTypes.AudioEvent("泣き声", .85, 1.2));
+        // Phase 7: tears of joy is a moved moment, not a contradictory frame to abstain from.
         var modern = step(engine(true), tick(10, "STAGE CLEAR! WINNER", null, 0, crying));
-        assertEquals("tense", modern.cue());
-        assertFalse("conflicting outcome is not treated as observed", modern.outcome());
-        var consistent = step(engine(true), tick(10, "STAGE CLEAR! WINNER", null, 0, List.of(new AutonomyTypes.AudioEvent("歓声", .9, 1.2))));
-        assertEquals("win", consistent.cue());
-        assertTrue(consistent.outcome());
+        assertEquals("moved", modern.cue());
+        assertTrue("the win stays observed; crying only colours the reaction", modern.outcome());
+        var cheering = step(engine(true), tick(10, "STAGE CLEAR! WINNER", null, 0, List.of(new AutonomyTypes.AudioEvent("歓声", .9, 1.2))));
+        assertEquals("win", cheering.cue());
+        assertTrue(cheering.outcome());
+        // Hard conflict: contradictory sight on the same screen still neutralises the cue.
+        var conflict = step(engine(true), tick(10, "STAGE CLEAR! WINNER / GAME OVER", null, 0, crying));
+        assertEquals("tense", conflict.cue());
+        assertFalse(conflict.outcome());
         var old = step(engine(false), tick(10, "STAGE CLEAR! WINNER", null, 0, crying));
-        assertNotEquals("tense", old.cue());
         assertEquals("sad", old.cue());
     }
 

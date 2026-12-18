@@ -75,7 +75,9 @@ final class PerceptionPacket {
             if (a.score() >= 0.4 && !cats.contains(a.category())) cats.add(a.category());
             if (hits.size() < 3 && a.score() >= 0.16) hits.add(new Hit(a.category(), round(a.score(), 3), (long) (a.durationSec() * 1000)));
         }
-        boolean conflict = PerceptionRules.audioConflict(ocr, cats);
+        // Phase 7: hard conflict is contradictory sight or speech, not audio colour (tears of joy are not a conflict).
+        boolean conflict = PerceptionRules.conflict(ocr, speechText);
+        boolean tears = PerceptionRules.tearsOfJoy(ocr, cats);
         PerceptionRules.Outcome outcome = conflict ? PerceptionRules.Outcome.NONE : PerceptionRules.outcome(ocr);
         boolean salient = cats.contains("歓声") || cats.contains("拍手") || cats.contains("爆発音") || cats.contains("警報音")
                 || cats.contains("笑い声") || cats.contains("泣き声");
@@ -109,7 +111,7 @@ final class PerceptionPacket {
                 new Audio(vad != null && vad.available() ? round(vad.probability(), 4) : 0, round(rmsDbfs, 2),
                         List.copyOf(hits), vad != null && vad.speakerGap(), round(audioConfidence, 4)),
                 List.copyOf(names), speech ? head(speechText.strip(), 200) : "",
-                emotion(cue, conflict), round(confidence, 4), round(uncertainty, 4), conflict, round(importance, 4), round(novelty, 4));
+                emotion(cue, conflict, tears), round(confidence, 4), round(uncertainty, 4), conflict, round(importance, 4), round(novelty, 4));
     }
 
     private static String eventType(boolean conflict, PerceptionRules.Outcome outcome, String ocr, String activity,
@@ -132,8 +134,9 @@ final class PerceptionPacket {
     }
 
     /** Conservative mapping: an uncertain hypothesis, never a fact; conflict abstains instead of guessing. */
-    private static Emotion emotion(String cue, boolean conflict) {
+    private static Emotion emotion(String cue, boolean conflict, boolean tears) {
         if (conflict) return new Emotion("uncertain_abstain", true, 0);
+        if (tears) return new Emotion("moved", true, 0.3);
         String label = switch (cue == null ? "" : cue) {
             case "win" -> "joy";
             case "sad" -> "sad";

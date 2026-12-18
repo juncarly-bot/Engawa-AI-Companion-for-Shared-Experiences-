@@ -28,7 +28,7 @@ public class PerceptionConflictAbstentionTest {
     }
 
     @Test public void conflictPacketWithholdsDecisiveSpeechAndKeepsPredictionsUnsettled() {
-        var packet = packet("STAGE CLEAR! WINNER", "泣き声");
+        var packet = packet("STAGE CLEAR! WINNER / GAME OVER", "泣き声");
         assertTrue(packet.abstainDueToConflict());
         assertFalse(PerceptionIntegration.allowsObservedFacts(packet));
         assertFalse(PerceptionIntegration.allowsMemory(packet));
@@ -58,6 +58,21 @@ public class PerceptionConflictAbstentionTest {
         assertTrue(absten.llmCalls().isEmpty());
         assertFalse(absten.delegated());
         assertNull(absten.surfacedTopicId());
+    }
+
+    @Test public void tearsOfJoyKeepsTheNormalReactionPath() {
+        // Phase 7: victory + crying (no cheering) is not a hard conflict; it is only a moved hypothesis.
+        var packet = packet("STAGE CLEAR! WINNER", "泣き声");
+        assertFalse(packet.abstainDueToConflict());
+        assertEquals("victory_or_clear", packet.eventType());
+        assertEquals("moved", packet.emotionEstimate().label());
+        assertTrue(packet.emotionEstimate().isUncertainHypothesis());
+        assertTrue(PerceptionIntegration.allowsObservedFacts(packet));
+        assertTrue(PerceptionIntegration.allowsMemory(packet));
+        assertTrue(PerceptionIntegration.allowsModelCall(packet));
+        var decision = speakDecision();
+        assertSame(decision, PerceptionIntegration.abstain(decision, packet));
+        assertFalse(PerceptionIntegration.suppressSpeech(decision, packet));
     }
 
     @Test public void consistentPacketIsNotAltered() {

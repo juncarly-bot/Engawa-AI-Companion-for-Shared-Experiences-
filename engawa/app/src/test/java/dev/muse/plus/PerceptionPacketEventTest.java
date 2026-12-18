@@ -56,7 +56,7 @@ public class PerceptionPacketEventTest {
     }
 
     @Test public void jsonHasEveryRequiredSchemaFieldAndValidEnums() throws Exception {
-        var p = packet("STAGE CLEAR! WINNER", audio("泣き声", 0.82), "win", VisualStats.Stats.EMPTY, 0, 0);
+        var p = packet("STAGE CLEAR! WINNER / GAME OVER", audio("泣き声", 0.82), "win", VisualStats.Stats.EMPTY, 0, 0);
         JSONObject json = p.toJson();
         for (String key : new String[]{"timestamp", "event_type", "observed_facts", "visual_evidence", "audio_evidence",
                 "detected_entities", "speech_text", "emotion_estimate", "confidence", "uncertainty", "importance", "novelty"})

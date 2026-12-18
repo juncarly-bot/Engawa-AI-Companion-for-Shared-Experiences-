@@ -18,8 +18,8 @@ final class PerceptionRules {
     // Unambiguous markers are matched as substrings of the compact text (they may be glued to other words);
     // short words (WIN / CLEAR / LOSE / LOST) need letter boundaries so WINDOW or clear sky do not count.
     private static final List<String> WIN_STRONG = List.of("WINNER", "YOUWIN", "VICTORY", "STAGECLEAR", "GAMECLEAR",
-            "MISSIONCOMPLETE", "KNOCKOUT", "NEWRECORD", "LEVELUP", "FLAWLESS", "勝利", "クリア", "撃破", "優勝", "達成",
-            "合格", "完全勝利");
+            "MISSIONCOMPLETE", "KNOCKOUT", "NEWRECORD", "LEVELUP", "FLAWLESS", "勝った", "勝利", "クリア", "撃破", "優勝",
+            "達成", "合格", "完全勝利");
     private static final List<String> WIN_SHORT = List.of("WIN", "WINS");
     private static final List<String> LOSS_STRONG = List.of("LOSER", "YOULOSE", "DEFEAT", "DEFEATED", "GAMEOVER",
             "YOUDIED", "FAILED", "FAILURE", "KNOCKEDOUT", "敗北", "ゲームオーバー", "失敗", "やられた", "全滅", "敗退", "負け");
@@ -123,19 +123,34 @@ final class PerceptionRules {
     }
 
     /**
-     * Visual outcome contradicting the audio: a win screen with crying (and no cheering) or a loss screen with
-     * cheering/applause; or both outcome markers on screen at once. Crying sound is an acoustic event from YAMNet,
-     * not an emotion claim, and only makes the packet abstain from a decisive remark.
+     * True when the sight itself is contradictory (both win and loss markers on screen) or when the VAD-gated speech
+     * transcript states the opposite outcome of the screen. Phase 7 finding: audio alone (crying on a win screen,
+     * cheering on a loss screen) is NOT a contradiction — "victory with tears of joy" is a real and common moment,
+     * and crowd/applause can be background audio. Those cases are coloured by {@link #tearsOfJoy} instead of
+     * suppressing the reaction entirely.
      */
-    static boolean audioConflict(String text, List<String> audioCategories) {
+    static boolean conflict(String text, String speechText) {
         boolean win = winMarker(text), loss = lossMarker(text);
         if (win && loss) return true;
+        if (speechText != null && !speechText.isBlank()) {
+            if (win && lossMarker(speechText)) return true;
+            if (loss && winMarker(speechText)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Victory on screen with crying (and no cheering/applause): a plausible "moved / tears of joy" moment, kept as an
+     * uncertain hypothesis (never a fact). Used to choose the gentle "moved" reaction instead of the hard abstention
+     * the earlier conflict rule applied.
+     */
+    static boolean tearsOfJoy(String text, List<String> audioCategories) {
         if (audioCategories == null || audioCategories.isEmpty()) return false;
+        boolean win = winMarker(text), loss = lossMarker(text);
+        if (!win || loss) return false;
         boolean crying = audioCategories.contains("泣き声");
         boolean cheering = audioCategories.contains("歓声") || audioCategories.contains("拍手");
-        if (win && crying && !cheering) return true;
-        if (loss && cheering && !crying) return true;
-        return false;
+        return crying && !cheering;
     }
 
     private PerceptionRules() {}

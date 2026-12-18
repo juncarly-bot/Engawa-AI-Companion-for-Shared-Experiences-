@@ -1243,6 +1243,11 @@ public final class MuseOverlay extends Service {
     private final PerceptionBackend perceptionBackend=PerceptionBackend.NOT_IMPLEMENTED;
     private volatile String adaptiveMode="通常観察";
     private volatile long adaptiveInterval=AdaptiveTurbo.BASE_MS;
+    // Phase 7 measurement hooks (no UI): actual observation timestamps and how often each Turbo mode was chosen.
+    private final java.util.ArrayDeque<Long> observationStamps=new java.util.ArrayDeque<>();
+    private int normalDecisions, burstDecisions, staticDecisions, slowDecisions;
+    long[] observationStamps(){ synchronized(observationStamps){ long[] out=new long[observationStamps.size()]; int i=0; for(long t:observationStamps)out[i++]=t; return out; } }
+    int[] adaptiveCounts(){ return new int[]{normalDecisions,burstDecisions,staticDecisions,slowDecisions}; }
     private boolean turboEnabled(){ return store.prefs.getBoolean("adaptiveTurbo",true); }
     String adaptiveMode(){ return adaptiveMode; }
     long adaptiveInterval(){ return adaptiveInterval; }
@@ -1263,6 +1268,12 @@ public final class MuseOverlay extends Service {
         long next=turbo.next(configured,signals,at);
         adaptiveMode=AdaptiveTurbo.mode(signals,next);
         adaptiveInterval=next;
+        switch(adaptiveMode){
+            case "重要場面" -> burstDecisions++;
+            case "静止" -> staticDecisions++;
+            case "減速" -> slowDecisions++;
+            default -> normalDecisions++;
+        }
         return next;
     }
     /** PerceptionPacket v1 for one frame: facts, uncertain emotion hypothesis and the conflict abstention flag. */
@@ -1565,6 +1576,10 @@ public final class MuseOverlay extends Service {
     private long lastHomePlay;
     private boolean atHome;
     private void rememberFrame(ScreenAccess.Frame frame) {
+        synchronized(observationStamps){
+            observationStamps.addLast(SystemClock.uptimeMillis());
+            while(observationStamps.size()>128)observationStamps.removeFirst();
+        }
         bindEvidence(frame.app());
         var work = workRef();
         if (work != null) narrative.bind(work, frame.app(), viewingStatus(), frame.text(), System.currentTimeMillis());
@@ -1576,8 +1591,11 @@ public final class MuseOverlay extends Service {
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
             var cats=new java.util.TreeSet<String>();
             for(var a:obs.audio())if(a.score()>=.4)cats.add(a.category());
-            // PerceptionPacket v1 conflict gate: a win screen with crying audio (or loss with cheering) settles nothing.
-            boolean conflict=PerceptionRules.audioConflict(frame.text(),new java.util.ArrayList<>(cats));
+            // PerceptionPacket v1 conflict gate: contradictory sight or speech settles nothing. Audio colour such as
+            // tears of joy on a victory screen is not a contradiction (Phase 7) and keeps the normal memory path.
+            long nowMs=SystemClock.uptimeMillis();
+            String recentSpeech=lastSpeechAt>0 && nowMs-lastSpeechAt<=10000?lastSpeechText:"";
+            boolean conflict=PerceptionRules.conflict(frame.text(),recentSpeech);
             if(narrative!=null && !conflict){
                 String heardText=store.flag("audioContext")?recentScenes.sounds(SystemClock.uptimeMillis(),frame.capturedAt()):"";
                 var story=storyLink.frame(narrative,frame.app(),frame.text(),heardText,System.currentTimeMillis());

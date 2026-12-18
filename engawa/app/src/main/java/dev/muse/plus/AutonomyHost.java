@@ -60,6 +60,9 @@ final class AutonomyHost {
         this.store = store;
         this.stage = stage;
         AutonomyConfig config = config(context);
+        // Android-only perception hygiene (Phase 2). Applied only to the running host so the shipped research config
+        // returned by config(Context) stays bit-identical to v3_optimized_config.json and the 1,676-tick parity fixture.
+        config.perception_hygiene = store.prefs.getBoolean("perceptionHygiene", true);
         worker.execute(() -> {
             String saved = null;
             try { saved = store.narrative().read(KEY); } catch (RuntimeException unreadable) { /* start fresh */ }
@@ -72,11 +75,9 @@ final class AutonomyHost {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[4096];
             for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-            AutonomyConfig config = AutonomyConfig.v3(out.toString(StandardCharsets.UTF_8.name()));
-            // Android-only perception hygiene (Phase 2): keeps v3_optimized_config.json byte-identical to the research
-            // file and the 1,676-tick parity fixture untouched (its config leaves the flag at the default false).
-            config.perception_hygiene = Store.get(context).prefs.getBoolean("perceptionHygiene", true);
-            return config;
+            // The research configuration as shipped. Device parity (AutonomyDeviceParityTest) and the long-run
+            // evaluations use this exact config, so Android-only switches are applied in the constructor below.
+            return AutonomyConfig.v3(out.toString(StandardCharsets.UTF_8.name()));
         } catch (Exception missing) {
             throw new IllegalStateException("v3 configuration asset is missing", missing);
         }
@@ -92,11 +93,9 @@ final class AutonomyHost {
 
     static boolean cloudAllowed(Store store) {
         String mode = store.text("mode", "mock");
-        if (!Ai.generative(store) || "mock".equals(mode) || Ai.DEVICE.equals(mode) || store.flag("offline") || !store.flag("shareContext"))
-            return false;
-        if (Ai.flash(store))
-            return "deepseek\nhttps://api.deepseek.com".equals(store.text("keyEndpoint", "")) && !store.text("encryptedKey", "").isBlank();
-        return true;
+        return CloudConsent.allowed(new CloudConsent.Policy(Ai.generative(store), mode, Ai.DEVICE.equals(mode),
+                store.flag("offline"), store.flag("shareContext"), Ai.flash(store), store.text("keyEndpoint", ""),
+                !store.text("encryptedKey", "").isBlank()));
     }
 
     /** A screen moment. Dropped when the previous one is still being processed. */
