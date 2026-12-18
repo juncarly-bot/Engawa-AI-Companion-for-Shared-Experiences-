@@ -1,0 +1,80 @@
+{
+  "note": "SELF-AUTHORED synthetic validation mini-games (6 genres, 128x128 renders, exact internal state GT); NOT real/commercial game footage",
+  "games_train": [
+    "rpg",
+    "strategy",
+    "action",
+    "puzzle"
+  ],
+  "games_test_unseen": [
+    "simulation",
+    "platformer"
+  ],
+  "frames_per_game": 420,
+  "train_frames": 1680,
+  "test_frames": 840,
+  "state_metrics": {
+    "hp_mae": 15.498,
+    "mp_mae": 27.544,
+    "resource_mae": 5.742,
+    "score_mae": 1335.834,
+    "progress_mae": 26.337,
+    "item_count_mae": 1.417,
+    "danger_accuracy": 0.769,
+    "danger_f1": 0.8044,
+    "event_accuracy": 0.9869,
+    "event_macro_f1": 0.874,
+    "event_f1_by_class": {
+      "none": 0.9922,
+      "damage": 1.0,
+      "heal": 1.0,
+      "item_get": 1.0,
+      "victory": 1.0,
+      "defeat": 1.0,
+      "combat_start": 1.0,
+      "combat_end": 0.0
+    }
+  },
+  "per_unseen_game": {
+    "simulation": {
+      "hp_mae": 15.36,
+      "mp_mae": 11.67,
+      "score_mae": 981.89,
+      "event_macro_f1": 0.8738
+    },
+    "platformer": {
+      "hp_mae": 15.63,
+      "mp_mae": 43.42,
+      "score_mae": 1689.77,
+      "event_macro_f1": 0.8743
+    }
+  },
+  "classical_baselines": {
+    "pixel_linear_hp_mae": 15.953,
+    "pixel_linear_event_accuracy": 0.8381,
+    "pixel_linear_event_macro_f1": 0.114,
+    "frame_diff_event_binary": {
+      "threshold_calibrated_train": 0.005,
+      "test_precision": 0.5455,
+      "test_recall": 0.9706,
+      "test_f1": 0.6984,
+      "note": "binary any-event vs none; cannot distinguish event type; no training on test"
+    }
+  },
+  "single_frame_latency_ms": 1.161,
+  "batch_ms_per_frame": 0.1188,
+  "model_params": 80847,
+  "export": {
+    "error": "ModuleNotFoundError(\"No module named 'onnxscript'\")"
+  },
+  "events": [
+    "none",
+    "damage",
+    "heal",
+    "item_get",
+    "victory",
+    "defeat",
+    "combat_start",
+    "combat_end"
+  ]
+}

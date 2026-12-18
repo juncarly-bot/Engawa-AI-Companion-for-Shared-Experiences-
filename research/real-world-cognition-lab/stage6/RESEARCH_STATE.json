@@ -1,0 +1,33 @@
+{
+  "suite": "Engawa Stage 6 — Real-World Perception Learning & Domain Adaptation",
+  "status": "completed",
+  "branch": "research/perception-stage6",
+  "base_branch": "research/integrated-real-world-stage5",
+  "base_commit": "6246f844a8d4f2cd05b63e2e687956ee94c67e3b",
+  "directory": "research/real-world-cognition-lab/stage6",
+  "main_commit": "__MAIN_COMMIT__",
+  "final_meta_commit": "see git log -1 (SHA256SUMS refresh commit)",
+  "completed_at_local": "2026-12-19",
+  "verification_labels": ["measured", "proxy", "estimated", "research_prototype", "unverified", "not_performed"],
+  "phases": {
+    "phase0_stage5_audit": {"status": "done", "result": "results/stage5_baseline_audit.json", "all_checks_match": true},
+    "phase1_data_license_leakage": {"status": "done", "raw_media_committed": false},
+    "phase2_tracking_reid": {"status": "done_goal_not_met", "metric": "MOT17 held-out IDF1 public-det best 0.4283/0.4621; GT-det upper bound 0.930/0.895", "goal_idf1": 0.70},
+    "phase3_game_understanding": {"status": "done_synthetic_only", "event_macro_f1": 0.874, "event_accuracy": 0.9869, "danger_accuracy": 0.769, "hp_mae": 15.498},
+    "phase4_frame_selection": {"status": "done_machine_proxy_reference", "hgb_f1": 0.9139, "hgb_precision": 0.9099, "hgb_recall": 0.9185, "selected_fraction": 0.0833, "false_triggers_per_min": 0.8387, "high_precision_variant": {"precision": 0.9824, "recall": 0.8364, "false_triggers_per_min": 0.176}},
+    "phase5_audio_events": {"status": "done", "clap_mlp_head": {"clean_top1": 0.9575, "mix_macro_f1": 0.5848, "mix_map": 0.6898, "snr0_target_top1": 0.325}, "crnn_v2": {"clean_top1": 0.5425, "mix_macro_f1": 0.4147, "mix_map": 0.4543, "event_recall": 0.5429, "event_precision": 0.1856, "onset_mae_s": 0.465, "rtf": 0.00012}, "clap_zero_shot": {"clean_top1": 0.93, "mix_macro_f1": 0.0904, "mix_map": 0.566}},
+    "phase6_enhancement_asr": {"status": "done_snr0_goal_not_met", "whisper_small_cer": {"clean": 0.1126, "snr10": 0.122, "snr5": 0.1445, "snr0": 0.205}, "snr0_unet_cer": 0.218, "snr5_unet_cer": 0.1718, "env_event_retention_unet": {"before": 0.92, "after": 0.73, "delta": -0.19}, "goal_snr0_cer": 0.18},
+    "phase7_rejection_v3": {"status": "done_partial", "contradiction_reject_recall": {"v2": 0.1333, "v3": 0.3}, "future_reject_recall": 0.2333, "evidence_hidden_reject_recall": 0.2333, "answerable": {"answer_rate": 0.9375, "id_hit_at_6": 0.875}, "sealed_used": false},
+    "phase8_distillation_compression": {"status": "done", "student_params": 98258, "hard_vs_distill": {"clean_top1": [0.5363, 0.6062], "mix_macro_f1": [0.3475, 0.2744], "mix_map": [0.3612, 0.3966], "event_recall": [0.4746, 0.2968], "event_precision": [0.1585, 0.3431], "false_alarms_per_mixture": [5.4596, 1.214]}, "dynamic_int8_slower_on_cpu": true},
+    "phase9_integrated_benchmark": {"status": "done_offline_replay", "realtime_factor": 0.1302, "rows_seconds": {"5min": 39.09, "15min": 117.23, "30min": 234.42, "60min_constructed_loop": 468.79}, "live_end_to_end": false},
+    "phase10_event_schema": {"status": "done", "validation": "results/event_schema_validation.json"},
+    "phase11_audit_commit_push": {"status": "done", "sha256sums": "results/SHA256SUMS.txt", "all_match": true}
+  },
+  "cu": {"start": 122.2, "end": 121.0, "consumed": 1.2, "max_allowed": 40, "reserve_required": 28, "reserve_maintained": true, "accelerator": "T4", "paid_api_calls": 0, "end_sessions_empty": true, "end_active_assignments": 0, "end_usage_rate_per_hr": 0.0},
+  "frozen_and_unused": {"stage5_reaction_remember_weights": "frozen; not used for production judgement or data expansion", "sealed_astra_accessed": false, "android_main_stage1_to_5_modified": false, "raw_media_committed": false},
+  "licenses": {"mot17_derived_weights": "non-commercial research only", "esc50_derived_weights": "CC BY-NC 4.0 non-commercial research only", "fleurs_bbb_unet": "CC-BY attribution", "self_games": "self-authored synthetic", "films": "CC-BY (not committed)"},
+  "required_artifacts_count": 24,
+  "weights_files": 22,
+  "key_failures": ["learned ReID heads overfit and underperform raw MobileNet on unseen IDs", "tracking IDF1 target 0.70 not met (public detection bottleneck)", "small U-Net speech enhancement worsens ASR at SNR5/0 and destroys environmental event recognition (-19pt)", "dynamic INT8 slows CPU inference 6.6-11.4x", "frame-change reference is ffmpeg scene machine proxy (circularity risk)", "v3 future/evidence-hidden rejection unchanged (0.233)", "game understanding is self-authored synthetic only", "distillation trades event recall for precision/clean accuracy"],
+  "next_priorities": ["domain-adapted detection + large-scale/self-supervised ReID", "frame-level distillation, threshold calibration, event post-processing, real multi-source audio", "stronger speech enhancement or selective ASR; keep ASR and environmental audio paths separate", "human-GT cut and semantic event evaluation", "licensed real game footage + temporal models + OCR/UI detection", "extend rejection protocol with EVENT_SCHEMA fields (type/expiry/provenance/state)", "QAT/Pruning/TFLite/NNAPI and Android device measurement", "live end-to-end benchmark"]
+}

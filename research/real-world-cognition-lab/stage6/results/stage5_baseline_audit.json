@@ -1,0 +1,95 @@
+{
+  "phase": 0,
+  "reproduced_from_saved_artifacts": {
+    "tracking_combined_idf1": {
+      "values": [
+        0.3042,
+        0.3133,
+        0.2388
+      ],
+      "reported_range": ".239-.313",
+      "match": true
+    },
+    "tracking_iou_idf1": {
+      "values": [
+        0.2901,
+        0.3561,
+        0.2964
+      ],
+      "match": true
+    },
+    "scene_f1_tos_ed": {
+      "values": {
+        "global_mae": [
+          0.726,
+          0.6557
+        ],
+        "region_max_cell": [
+          0.6515,
+          0.625
+        ],
+        "pan_comp_mae": [
+          0.6951,
+          0.6631
+        ]
+      },
+      "reported": ".625-.726",
+      "match": true
+    },
+    "scene_false_triggers_per_min": {
+      "values": [
+        3.722,
+        4.823,
+        6.514
+      ],
+      "reported": "3.7-6.5",
+      "match": true
+    },
+    "clap_overlap_snr0_top1": {
+      "value": 0.4375,
+      "reported": ".4375",
+      "match": true
+    },
+    "clap_onset_detected_rate": {
+      "value": 0.0833,
+      "reported": ".0833",
+      "match": true
+    },
+    "whisper_small_snr0_cer": {
+      "value": 0.2313,
+      "reported": ".2313",
+      "match": true
+    },
+    "v2_heldout_reject_over_answer": {
+      "value": 0.7708,
+      "reported": ".771",
+      "match": true
+    },
+    "lowdim_source_cv": {
+      "values": {
+        "reaction_non_silent": 0.4728,
+        "remember_true": 0.4729
+      },
+      "reported": ".473",
+      "match": true
+    }
+  },
+  "all_checks_match": true,
+  "audit": {
+    "scene_reference": "ffmpeg scene>0.25 (machine-assisted, same video signal family as detectors; circular/not human GT)",
+    "tracking_reference": "high-confidence YOLOS>=0.65 + Hungarian IoU+CLIP (detector-dependent pseudo-GT, not human IDs, evaluation leakage risk: evaluated tracker uses same YOLOS/CLIP family)",
+    "mini_gt_qa": "auto-generated from derived cut/VAD/CLAP records; reject future/nonexistent; human_verified_rows=0",
+    "human_annotation": "none in Stage5; template only",
+    "clap_onset_stream": "ESC-50 test clips concatenated with silence; artificial stream, not film GT",
+    "whisper_snr_mix": "FLEURS dev clean speech mixed with real film audio at SNR; artificial mixture; not real film dialogue GT",
+    "lowdim_distill": "500 model-generated teacher-v2 labels, no human gold; source-grouped split by source/genre bucket",
+    "stage5_v2_reject": "evidence-withdrawn pseudo-reject on public Stage2 pilot; not sealed evaluation; calibration and held-out split by works but same public source family",
+    "metric_validity": [
+      "Tracking proxy-IDF1 may understate/overstate absolute performance due to circular pseudo-GT; requires human/MOT17 GT.",
+      "Scene F1 vs ffmpeg reference is not human cut GT; improving against ffmpeg without human audit risks metric overfitting.",
+      "Mini-GT top1 is dominated by cut-fact questions (60/87), audio only 6; not balanced multimodal understanding.",
+      "Stage5 low-dim/source CV uses source strings 'old' vs 16 synthetic genres; not real-work source split.",
+      "VAD speech fraction lacks human speech-activity GT; BGM/SE-induced false positives not measured."
+    ]
+  }
+}

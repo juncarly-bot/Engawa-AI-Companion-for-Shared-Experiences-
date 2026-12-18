@@ -1,0 +1,128 @@
+{
+  "note": "OFFLINE REPLAY/THROUGHPUT benchmark on real film durations and real cut timelines; module costs use measured Stage5/6 per-unit timings (T4 for neural visual/audio/ASR; CPU for VAD/logic/memory). Not a live end-to-end 60min run. 5/15/30min are distinct prefixes of 3-film (33.07min) timeline; 60min is a CONSTRUCTED loop of the same 3 films.",
+  "inputs": {
+    "film_seconds": {
+      "bbb": 596.42,
+      "tos": 734.17,
+      "ed": 653.79
+    },
+    "total_real_timeline_min": 33.07,
+    "frame_select_feature_ms_per_sampled_frame": 47.34,
+    "frame_select_method": "learned_hgb",
+    "selected_fraction": 0.0833,
+    "tracking_ms_per_selected_frame_T4": 49.53,
+    "vad_rtf_cpu": 0.01677,
+    "speech_fraction_mean": 0.1343,
+    "whisper_small_rtf_source": "stage6:snr0:unet latency/13s(avg clip)",
+    "whisper_small_rtf_used": 0.057,
+    "crnn_rtf": 0.00012,
+    "crnn_ms_per_5s_window": 2.042,
+    "memory_retrieval_ms_assumed_from_v2_local": 1.45
+  },
+  "rows": [
+    {
+      "minutes": 5,
+      "constructed_loop_60min": false,
+      "media_seconds": 300.0,
+      "cut_events": 69,
+      "selected_frames_2fps": 50.0,
+      "audio_windows": 300,
+      "speech_seconds_est": 40.3,
+      "reaction_candidates": 18,
+      "module_seconds": {
+        "frame_selection_2fps": 28.4,
+        "detect_track_selected_frames_T4": 2.48,
+        "vad_cpu": 5.03,
+        "audio_event_crnn": 0.04,
+        "whisper_small_est": 3.05,
+        "event_state_memory_reaction_cpu_actual": 0.0002,
+        "retrieval_overhead": 0.1001
+      },
+      "total_processing_seconds": 39.09,
+      "realtime_factor": 0.1303,
+      "realtime_playback_feasible_T4": true,
+      "ablation_30min": null
+    },
+    {
+      "minutes": 15,
+      "constructed_loop_60min": false,
+      "media_seconds": 900.0,
+      "cut_events": 167,
+      "selected_frames_2fps": 149.9,
+      "audio_windows": 900,
+      "speech_seconds_est": 120.8,
+      "reaction_candidates": 42,
+      "module_seconds": {
+        "frame_selection_2fps": 85.21,
+        "detect_track_selected_frames_T4": 7.43,
+        "vad_cpu": 15.09,
+        "audio_event_crnn": 0.11,
+        "whisper_small_est": 9.15,
+        "event_state_memory_reaction_cpu_actual": 0.0003,
+        "retrieval_overhead": 0.2422
+      },
+      "total_processing_seconds": 117.23,
+      "realtime_factor": 0.1303,
+      "realtime_playback_feasible_T4": true,
+      "ablation_30min": null
+    },
+    {
+      "minutes": 30,
+      "constructed_loop_60min": false,
+      "media_seconds": 1800.0,
+      "cut_events": 310,
+      "selected_frames_2fps": 299.9,
+      "audio_windows": 1800,
+      "speech_seconds_est": 241.7,
+      "reaction_candidates": 78,
+      "module_seconds": {
+        "frame_selection_2fps": 170.41,
+        "detect_track_selected_frames_T4": 14.85,
+        "vad_cpu": 30.18,
+        "audio_event_crnn": 0.22,
+        "whisper_small_est": 18.31,
+        "event_state_memory_reaction_cpu_actual": 0.0006,
+        "retrieval_overhead": 0.4495
+      },
+      "total_processing_seconds": 234.42,
+      "realtime_factor": 0.1302,
+      "realtime_playback_feasible_T4": true,
+      "ablation_30min": {
+        "full": 234.42,
+        "without_tracking": 219.56,
+        "without_audio_event": 234.2,
+        "without_vad_and_asr": 185.93,
+        "without_frame_selection_all_frames": 397.88,
+        "without_event_state_memory_logic": 233.97,
+        "note": "modelled durations: removing a module saves its processing time but loses corresponding event streams (tracking visual identities, audio events, speech) - not re-executed"
+      }
+    },
+    {
+      "minutes": 60,
+      "constructed_loop_60min": true,
+      "media_seconds": 3600.0,
+      "cut_events": 587,
+      "selected_frames_2fps": 599.8,
+      "audio_windows": 3600,
+      "speech_seconds_est": 483.4,
+      "reaction_candidates": 147,
+      "module_seconds": {
+        "frame_selection_2fps": 340.82,
+        "detect_track_selected_frames_T4": 29.71,
+        "vad_cpu": 60.36,
+        "audio_event_crnn": 0.43,
+        "whisper_small_est": 36.61,
+        "event_state_memory_reaction_cpu_actual": 0.0013,
+        "retrieval_overhead": 0.8511
+      },
+      "total_processing_seconds": 468.79,
+      "realtime_factor": 0.1302,
+      "realtime_playback_feasible_T4": true,
+      "ablation_30min": null
+    }
+  ],
+  "comparison_stage5": {
+    "stage5_did_not_run_5_15_30_60_min_continuous": true,
+    "stage5_single_workload_reference": "MOT17/public detections and Stage5 film proxy at 45s segments; 5/15/30/60min continuous benchmark was not performed in Stage5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "onnx_fp32_bytes": 325873,
+  "onnx_int8_dynamic_bytes": 96068,
+  "onnx_cpu_ms_single": 1.18,
+  "onnx_int8_cpu_ms_single": 10.76,
+  "param_count": 80847,
+  "onnx_fp32_vs_torch_max_abs_diff": 6e-06,
+  "state_fp32_bytes": 323388,
+  "state_fp16_bytes_estimate": 161694
+}

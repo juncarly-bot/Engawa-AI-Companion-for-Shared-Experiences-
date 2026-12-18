@@ -1,0 +1,50 @@
+minutes,constructed_loop_60min,media_seconds,total_processing_seconds,realtime_factor,realtime_playback_feasible_T4,cut_events,selected_frames_2fps,module,module_seconds,delta_seconds_vs_full,event_stream_effect,measurement_type
+5,False,300.0,39.09,0.1303,True,69,50.0,full,39.09,0.0,all modules,OFFLINE replay of measured per-unit costs (+CPU logic actually run)
+15,False,900.0,117.23,0.1303,True,167,149.9,full,117.23,0.0,all modules,OFFLINE replay of measured per-unit costs (+CPU logic actually run)
+30,False,1800.0,234.42,0.1302,True,310,299.9,full,234.42,0.0,all modules,OFFLINE replay of measured per-unit costs (+CPU logic actually run)
+30,False,1800.0,219.56,0.122,True,310,299.9,tracking on selected frames,-14.86,-14.86,loses person IDs / tracking events on selected frames,modelled time difference from measured per-unit costs (not re-executed)
+30,False,1800.0,234.2,0.1301,True,310,299.9,audio event CRNN v2,-0.22,-0.22,loses environmental audio event stream,modelled time difference from measured per-unit costs (not re-executed)
+30,False,1800.0,185.93,0.1033,True,310,299.9,VAD + Whisper-small ASR,-48.49,-48.49,loses speech segments / transcriptions,modelled time difference from measured per-unit costs (not re-executed)
+30,False,1800.0,397.88,0.221,True,310,299.9,frame selection (runs tracking on ALL 2fps frames),163.46,163.46,"adds cost, no event loss but no selection savings",modelled time difference from measured per-unit costs (not re-executed)
+30,False,1800.0,233.97,0.13,True,310,299.9,event/state/memory/reaction CPU logic + retrieval,-0.45,-0.45,"loses event integration, reaction candidates, retrieval",modelled time difference from measured per-unit costs (not re-executed)
+60,True,3600.0,468.79,0.1302,True,587,599.8,full,468.79,0.0,all modules,OFFLINE replay of measured per-unit costs (+CPU logic actually run)
+,,,,,,,,tracking ablation MOT17-10-FRCNN:iou_greedy,,,IDF1 0.3878 MOTA 0.4132 IDSW 460 detA 0.5223,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-10-FRCNN:kalman_iou,,,IDF1 0.3946 MOTA 0.4069 IDSW 541 detA 0.5223,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-10-FRCNN:bytetrack_like,,,IDF1 0.4283 MOTA 0.4397 IDSW 426 detA 0.5276,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-10-FRCNN:botsort_ce,,,IDF1 0.3756 MOTA 0.4137 IDSW 454 detA 0.5223,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-10-FRCNN:deepsort_ce,,,IDF1 0.3962 MOTA 0.4077 IDSW 530 detA 0.5223,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-13-FRCNN:iou_greedy,,,IDF1 0.353 MOTA 0.3735 IDSW 918 detA 0.5181,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-13-FRCNN:kalman_iou,,,IDF1 0.4034 MOTA 0.3862 IDSW 770 detA 0.5181,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-13-FRCNN:bytetrack_like,,,IDF1 0.4621 MOTA 0.4417 IDSW 618 detA 0.5309,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-13-FRCNN:botsort_ce,,,IDF1 0.4321 MOTA 0.4084 IDSW 511 detA 0.5181,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,tracking ablation MOT17-13-FRCNN:deepsort_ce,,,IDF1 0.4459 MOTA 0.4098 IDSW 495 detA 0.5181,MEASURED on MOT17 public FRCNN detections
+,,,,,,,,ReID feature ablation MOT17-10-FRCNN:color,,,rank1 0.3632 mAP 0.1677,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-10-FRCNN:mobilenet_raw,,,rank1 0.462 mAP 0.1918,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-10-FRCNN:triplet,,,rank1 0.2914 mAP 0.1211,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-10-FRCNN:supcon,,,rank1 0.2481 mAP 0.1068,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-10-FRCNN:ce,,,rank1 0.3495 mAP 0.1601,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-13-FRCNN:color,,,rank1 0.3272 mAP 0.1618,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-13-FRCNN:mobilenet_raw,,,rank1 0.4456 mAP 0.2072,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-13-FRCNN:triplet,,,rank1 0.3138 mAP 0.1219,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-13-FRCNN:supcon,,,rank1 0.2397 mAP 0.0942,MEASURED held-out MOT17 seq
+,,,,,,,,ReID feature ablation MOT17-13-FRCNN:ce,,,rank1 0.3496 mAP 0.144,MEASURED held-out MOT17 seq
+,,,,,,,,audio head ablation clap_mlp_head,,,clean top1 0.9575 mix macro-F1 0.5848 mix mAP 0.6898,MEASURED ESC-50 folds4-5
+,,,,,,,,audio head ablation clap_linear_head,,,clean top1 0.9475 mix macro-F1 0.284 mix mAP 0.6208,MEASURED ESC-50 folds4-5
+,,,,,,,,ASR/enhancement ablation small:clean:noisy,,,CER 0.1126,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:clean:unet,,,CER 0.1102,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr10:noisy,,,CER 0.122,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr10:unet,,,CER 0.1197,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr5:noisy,,,CER 0.1445,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr5:unet,,,CER 0.1718,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr0:noisy,,,CER 0.205,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr0:unet,,,CER 0.218,MEASURED FLEURS 16 held-out clips
+,,,,,,,,ASR/enhancement ablation small:snr0:spectral_sub,,,CER 0.205,MEASURED FLEURS 16 held-out clips
+,,,,,,,,frame-selection ablation baseline_global_mae_thr,,,F1 0.7195 precision 0.6584 recall 0.8167 selected 0.1051 FA/min 4.4723,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,frame-selection ablation baseline_region8_thr,,,F1 0.6476 precision 0.5574 recall 0.8042 selected 0.1183 FA/min 6.3727,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,frame-selection ablation learned_logreg,,,F1 0.8769 precision 0.8942 recall 0.8613 selected 0.0788 FA/min 0.9227,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,frame-selection ablation learned_hgb,,,F1 0.9139 precision 0.9099 recall 0.9185 selected 0.0833 FA/min 0.8387,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,frame-selection ablation learned_hgb_recall90,,,F1 0.8982 precision 0.9824 recall 0.8364 selected 0.0717 FA/min 0.176,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,frame-selection ablation learned_logreg_recall90,,,F1 0.8787 precision 0.8916 recall 0.8667 selected 0.0797 FA/min 0.9563,MEASURED leave-one-film-out (ffmpeg scene proxy)
+,,,,,,,,distillation ablation student_hard_only,,,clean top1 0.5363 clean macro-F1 0.5017 mix macro-F1 0.3475 mix mAP 0.3612 event recall 0.4746 precision 0.1585,MEASURED ESC-50 folds4-5
+,,,,,,,,distillation ablation student_distilled,,,clean top1 0.6062 clean macro-F1 0.5449 mix macro-F1 0.2744 mix mAP 0.3966 event recall 0.2968 precision 0.3431,MEASURED ESC-50 folds4-5
+,,,,,,,,game state input ablation: GameCNN vs pixel-linear/frame-diff,,,GameCNN event macro-F1 0.874 vs pixel-linear 0.114; frame-diff binary F1 0.6984,MEASURED unseen synthetic titles

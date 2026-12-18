@@ -1,0 +1,21 @@
+{
+  "note": "MobileNetV3-small(ImageNet pretrained, 3.85MB state) + trained ReID head (799KB); MOT17 non-commercial research weights; ONNX/INT8 storage measured on Colab VM CPU, not Android device",
+  "triplet": {
+    "onnx_fp32_bytes": 4449060,
+    "onnx_int8_dynamic_bytes": 1298946,
+    "onnx_cpu_ms_batch1": 0.77,
+    "onnx_int8_cpu_ms_batch1": 8.6
+  },
+  "supcon": {
+    "onnx_fp32_bytes": 4449060,
+    "onnx_int8_dynamic_bytes": 1298946,
+    "onnx_cpu_ms_batch1": 0.77,
+    "onnx_int8_cpu_ms_batch1": 9.74
+  },
+  "ce": {
+    "onnx_fp32_bytes": 4449060,
+    "onnx_int8_dynamic_bytes": 1298946,
+    "onnx_cpu_ms_batch1": 0.75,
+    "onnx_int8_cpu_ms_batch1": 8.57
+  }
+}

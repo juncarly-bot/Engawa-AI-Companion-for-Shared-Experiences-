@@ -1,0 +1,20 @@
+{
+  "jsonschema_available": false,
+  "files": {
+    "test_fixtures.jsonl": {
+      "n_records": 7,
+      "n_errors": 0,
+      "errors": []
+    },
+    "input_examples.jsonl": {
+      "n_records": 4,
+      "n_errors": 0,
+      "errors": []
+    },
+    "output_examples.jsonl": {
+      "n_records": 7,
+      "n_errors": 0,
+      "errors": []
+    }
+  }
+}

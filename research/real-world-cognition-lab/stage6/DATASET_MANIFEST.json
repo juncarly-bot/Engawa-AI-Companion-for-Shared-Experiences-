@@ -1,0 +1,302 @@
+{
+  "suite": "Engawa Stage 6 Real-World Perception Learning & Domain Adaptation",
+  "base_commit": "6246f844a8d4f2cd05b63e2e687956ee94c67e3b",
+  "branch": "research/perception-stage6",
+  "datasets": {
+    "mot17_tracking": {
+      "source": "MOTChallenge MOT17 via HuggingFace dataset mirror Lekim89/MOT17 (train/<seq>/{img1,gt,det}); original motchallenge.net",
+      "license": "MOTChallenge research/non-commercial terms (CC BY-NC-SA-like; HF license 'other'); verify before use; trained ReID weights are non-commercial research only",
+      "raw_media_committed": false,
+      "train_sequences_for_reid": [
+        "MOT17-02-FRCNN",
+        "MOT17-05-FRCNN"
+      ],
+      "eval_sequences_heldout": [
+        "MOT17-10-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "n_train_ids": 132,
+      "n_train_crops": 2442,
+      "eval_gt_detections": {
+        "MOT17-10-FRCNN": 12836,
+        "MOT17-13-FRCNN": 11642
+      },
+      "eval_public_detections": {
+        "MOT17-10-FRCNN": 9701,
+        "MOT17-13-FRCNN": 8442
+      },
+      "human_gt": true,
+      "note": "GT boxes/IDs human-annotated by MOTChallenge; public FRCNN detections used for realistic evaluation; GT detections also used for upper bound"
+    },
+    "esc50_audio_events": {
+      "source": "ESC-50 (github.com/karoldvl/ESC-50) zip ephemeral on Colab",
+      "license": "CC BY-NC 4.0 (non-commercial); trained CRNN weights are non-commercial research only",
+      "raw_audio_committed": false,
+      "n_clips": 2000,
+      "n_classes": 50,
+      "train_folds": [
+        1,
+        2,
+        3
+      ],
+      "test_folds": [
+        4,
+        5
+      ],
+      "test_mixtures": {
+        "n_mixtures": null,
+        "two_source_snrs_db": [
+          -10,
+          -5,
+          0,
+          5,
+          10,
+          20
+        ],
+        "three_source": 60,
+        "type": "ARTIFICIAL mixtures of real ESC-50 fold4-5 clips with onsets/durations/SNR retained"
+      }
+    },
+    "fleurs_ja_dev": {
+      "source": "google/fleurs ja_jp dev tar (HuggingFace), descriptor Stage4 data/fleurs_whisper_40.json",
+      "license": "CC-BY-4.0",
+      "raw_audio_committed": false,
+      "n_clips": 40,
+      "enhancement_train_clips": 24,
+      "enhancement_test_clips_heldout": 16,
+      "test_background_bgm": "Big Buck Bunny film audio (real, CC-BY-3.0), mixed at SNR 10/5/0 dB (artificial mixture)"
+    },
+    "film_frame_selection": {
+      "source": "Big Buck Bunny (media.w3.org), Tears of Steel (download.blender.org), Elephants Dream (archive.org)",
+      "licenses": {
+        "bbb": "CC-BY-3.0",
+        "tos": "CC-BY-3.0",
+        "ed": "CC-BY-2.5"
+      },
+      "raw_media_committed": false,
+      "n_films": 3,
+      "fps_eval": 2,
+      "resize": "160x90",
+      "reference": "ffmpeg scene>0.25 (MACHINE-ASSISTED proxy; not human cut GT); leave-one-film-out",
+      "frames": {
+        "bbb": {
+          "n_frames": 1193,
+          "n_ref_cuts": 122,
+          "duration_min": 9.94,
+          "elapsed_s": 53.0
+        },
+        "tos": {
+          "n_frames": 1468,
+          "n_ref_cuts": 119,
+          "duration_min": 12.23,
+          "elapsed_s": 112.5
+        },
+        "ed": {
+          "n_frames": 1308,
+          "n_ref_cuts": 83,
+          "duration_min": 10.9,
+          "elapsed_s": 27.4
+        }
+      }
+    },
+    "self_authored_games": {
+      "source": "Stage6 gpu/s6_game.py procedural PIL renderer (self-authored)",
+      "license": "self-authored synthetic (no third-party game content)",
+      "raw_media_committed": false,
+      "type": "SYNTHETIC validation mini-games, NOT real/commercial game footage",
+      "n_games": 6,
+      "frames_per_game": 420,
+      "genres": [
+        "rpg",
+        "strategy",
+        "action",
+        "puzzle",
+        "simulation",
+        "platformer"
+      ],
+      "train_games": [
+        "rpg",
+        "strategy",
+        "action",
+        "puzzle"
+      ],
+      "test_unseen_games": [
+        "simulation",
+        "platformer"
+      ],
+      "ground_truth": "exact internal state (hp, mp, resource, score, progress, item_count, danger, event) used only for labels/eval; input is rendered image only"
+    },
+    "stage5_reference_not_stage6_training": {
+      "frozen_teacher_v2_labels_500": "not used for training (frozen); inspected only in Stage5",
+      "stage2_independent_pilot": "used only for v3 rejection local evaluation (public, not sealed)"
+    }
+  },
+  "derived_files": {
+    "s6_audio_crnn_v1.pt": {
+      "sha256": "d2a1ca65e47eb05199fe610ae02b8cfb97a312e19f7de92d49ad81ed9dc176be",
+      "bytes": 329525
+    },
+    "s6_audio_crnn_v2.onnx": {
+      "sha256": "7d2420464d78ff66a0b12f5806ea35293c9d9a62b0da693c1359bbf6d508e2bb",
+      "bytes": 1216332
+    },
+    "s6_audio_crnn_v2.pt": {
+      "sha256": "28633fb71766acaa923750157c39d76dac853d1e5c456002e9195bf5cd746401",
+      "bytes": 1227044
+    },
+    "s6_audio_crnn_v2_int8.onnx": {
+      "sha256": "461592c75357e36e3d312e3a33575247e90067c025ab932c56e8aeba3bf48358",
+      "bytes": 706928
+    },
+    "s6_audio_student_distill.pt": {
+      "sha256": "2887463c725ac7194bd683ddd52c90867b1eaed4869cf52e47faea69061cf321",
+      "bytes": 406156
+    },
+    "s6_audio_student_distilled.onnx": {
+      "sha256": "0654f48b8dcb1087cacc2364f5fdcce865d0d2418af3d52f35f1258806161500",
+      "bytes": 43364
+    },
+    "s6_audio_student_distilled_int8.onnx": {
+      "sha256": "b59634f0a42b51c5805b80c374e46b2ea29223ac5ff855c45cf62f95efd0210a",
+      "bytes": 237222
+    },
+    "s6_audio_student_hard.pt": {
+      "sha256": "f72548c6ec8edd5a227971f66f6d5e4233c89e387ea3968fda91068be02333de",
+      "bytes": 406045
+    },
+    "s6_clap_linear_head.pt": {
+      "sha256": "707f8eca4051d12f4ef525db17abfbc603308ec14bb3e72375091613f8b0f065",
+      "bytes": 104621
+    },
+    "s6_game_hud_cnn.onnx": {
+      "sha256": "9764790d62448417f64f8257a9748a2762b69f493a4642d23790dc4035c37a2d",
+      "bytes": 325873
+    },
+    "s6_game_hud_cnn.pt": {
+      "sha256": "c6065e3fd4c8cee41254d171848b22a957413ceb540a40cfbd5c56e5bc64ea85",
+      "bytes": 337093
+    },
+    "s6_game_hud_cnn_int8.onnx": {
+      "sha256": "14466a7e9cadc360183c6394a8635d0cafcef9da7ab6da48358397381b9f0592",
+      "bytes": 96068
+    },
+    "s6_reid_head_ce.pt": {
+      "sha256": "1facd59c1c073a0b8fc0a7f45532a0b8e8a04a48f03eee59e59c7fa5aaeecd53",
+      "bytes": 799191
+    },
+    "s6_reid_head_supcon.pt": {
+      "sha256": "9ddd42ec576739c7c9e36edee9b86dbb050ea9719707aadc0f5c4b769124b283",
+      "bytes": 799259
+    },
+    "s6_reid_head_triplet.pt": {
+      "sha256": "08bc99896f83f0bb54ac42a54ca1a0fc84a5a79c15f79a35e11d381aaf64b7e3",
+      "bytes": 799340
+    },
+    "s6_reid_mobilenetv3_ce.onnx": {
+      "sha256": "adc89eaa791d0d3aaeafb170470ac9f077db7494db87610a2dbf0f57e6a4c892",
+      "bytes": 4449060
+    },
+    "s6_reid_mobilenetv3_ce_int8.onnx": {
+      "sha256": "0b30651f899733a703c53158299cbd93d86443ff003641ca0a296f8c4e33020c",
+      "bytes": 1298946
+    },
+    "s6_reid_mobilenetv3_supcon.onnx": {
+      "sha256": "49ce6ce10ba175def98cc95bd4498d46d92a8aeb35761fef60959ee0eb9a4ef3",
+      "bytes": 4449060
+    },
+    "s6_reid_mobilenetv3_supcon_int8.onnx": {
+      "sha256": "cd0946223f526e898afe58b3a2a546fa76a5c4d7ccaacf99956d870fc640f94d",
+      "bytes": 1298946
+    },
+    "s6_reid_mobilenetv3_triplet.onnx": {
+      "sha256": "1f5c5e7ab7bfa90fa9d828810a46ecd4b0b37b8e59f8b78490f62b809ef6cfe2",
+      "bytes": 4449060
+    },
+    "s6_reid_mobilenetv3_triplet_int8.onnx": {
+      "sha256": "3c7b6141ab3b49781f6e4a1c12bd3b7cda55f53569171d656cf0109312a2b31d",
+      "bytes": 1298946
+    },
+    "s6_speech_unet.pt": {
+      "sha256": "3c99a7e1fdd864d98ee15b64e66af9582177874a03ecf74eaffc471cf70724c4",
+      "bytes": 992238
+    },
+    "results/audio_distill_metrics.json": {
+      "sha256": "8fa4ba4c85c3162e8a4e2bfde0aa391a9e2ebc0a648c1396bf04acdb2fdd45be",
+      "bytes": 4502
+    },
+    "results/audio_event_metrics_v1.json": {
+      "sha256": "60525d60a13efd5786565f59e566b6f0ec60d93fa5a2b374d2922d2c82969732",
+      "bytes": 6493
+    },
+    "results/audio_event_metrics_v2.json": {
+      "sha256": "0765148d58f8f69e55981c570088813714597ddcc1e00b87463b37bd06a285ea",
+      "bytes": 7807
+    },
+    "results/enhancement_asr_metrics.json": {
+      "sha256": "c3faff7081d5dd3b02f3db43c1f123f385fc7e4e6a83b9ce76d9d02ab966f9ac",
+      "bytes": 2826
+    },
+    "results/event_schema_validation.json": {
+      "sha256": "bce7a496d2774f533851986d96bb0e7c3e7f48880af268767c6a6df9601bd25e",
+      "bytes": 349
+    },
+    "results/frame_selection.json": {
+      "sha256": "e5be9cdc6b6d320cf21b8bcf7c207262cdac46846eb0a17e294d5fd2a02f93dd",
+      "bytes": 3309
+    },
+    "results/game_export.json": {
+      "sha256": "8da3583f9a9367377eb3f6e3bffae79c792da926e14bda8f74eb1c272d7a1e74",
+      "bytes": 270
+    },
+    "results/game_metrics.json": {
+      "sha256": "c7e97acc19747cf4ef84bdf4acbf6d25bf6fa2904e8db1da778957946d7c5304",
+      "bytes": 1893
+    },
+    "results/integrated_benchmark.json": {
+      "sha256": "9f27e24087c254218ca22ea89d2ea0d1958915f244f79a4cfb95bc05c3d9631e",
+      "bytes": 4576
+    },
+    "results/reid_eval.json": {
+      "sha256": "eb23a8a4f729052fc63b8276f3615395e8d7161d5eecfdc25acd496d91bd974c",
+      "bytes": 1178
+    },
+    "results/reid_export.json": {
+      "sha256": "0879a979689c9966f4a137ab7177d10d317aa035d965c2c55a97af046dd7f007",
+      "bytes": 672
+    },
+    "results/rejection_v3_eval.json": {
+      "sha256": "c18444b820ce2ce896fa5ee0e95b30178467af3c8dff007712b5366014a48188",
+      "bytes": 3040
+    },
+    "results/stage5_baseline_audit.json": {
+      "sha256": "a57bec7457e9c8b78740e7c3221519da6023cdeec0af8892c02ed816debd1183",
+      "bytes": 3170
+    },
+    "results/tracking_metrics_mot17.json": {
+      "sha256": "7f603857f472916eddaf6da4f0f04cdc425df39f9cca5118711a5686f03cdd92",
+      "bytes": 15801
+    }
+  },
+  "leakage_audit": {
+    "mot17_train_eval_sequence_disjoint": true,
+    "esc50_official_fold_split": true,
+    "fleurs_clip_split_24train_16test": true,
+    "frame_selection_leave_one_film_out": true,
+    "game_train_test_titles_disjoint": true,
+    "sealed_astra_accessed": false,
+    "raw_media_committed": false,
+    "human_gold_available": {
+      "mot17": true,
+      "esc50": true,
+      "fleurs": true,
+      "self_games_internal_state": true,
+      "film_cut_ref": false,
+      "mini_gt_auto": false
+    },
+    "notes": [
+      "MOT17/ESC-50 derived weights are non-commercial research only.",
+      "Film cut reference is ffmpeg machine-assisted, not human GT.",
+      "Self-authored games are synthetic renders, not real commercial games."
+    ]
+  }
+}

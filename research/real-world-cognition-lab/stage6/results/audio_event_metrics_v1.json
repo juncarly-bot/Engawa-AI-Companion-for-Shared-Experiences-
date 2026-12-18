@@ -1,0 +1,356 @@
+{
+  "dataset": "ESC-50 real audio (CC BY-NC 4.0), official folds 1-3 train/4-5 test; mixtures are ARTIFICIAL real-clip mixtures",
+  "crnn": {
+    "clean_real_records": {
+      "n": 800,
+      "macro_f1_frame": 0.1377,
+      "mAP": 0.2737,
+      "top1_clip": 0.1625,
+      "elapsed_s": 0.5
+    },
+    "mixtures_overall": {
+      "macro_f1": 0.1207,
+      "mAP": 0.2416,
+      "n_classes_eval": 50
+    },
+    "two_source_by_snr": {
+      "-10": {
+        "n": 35,
+        "target_top1": 0.1429,
+        "target_top3": 0.2571
+      },
+      "-5": {
+        "n": 35,
+        "target_top1": 0.1143,
+        "target_top3": 0.2
+      },
+      "0": {
+        "n": 40,
+        "target_top1": 0.025,
+        "target_top3": 0.225
+      },
+      "5": {
+        "n": 40,
+        "target_top1": 0.075,
+        "target_top3": 0.225
+      },
+      "10": {
+        "n": 40,
+        "target_top1": 0.15,
+        "target_top3": 0.35
+      },
+      "20": {
+        "n": 35,
+        "target_top1": 0.1429,
+        "target_top3": 0.4286
+      }
+    },
+    "event_metrics": {
+      "total_gt_events": 630,
+      "pred_events": 985,
+      "hits": 132,
+      "miss_rate": 0.7905,
+      "false_alarms": 840,
+      "false_alarms_per_mixture": 2.9474,
+      "event_recall": 0.2095,
+      "event_precision": 0.134,
+      "onset_mae_s": 0.644
+    },
+    "n_mixtures": 285,
+    "single_latency_ms": 2.107,
+    "batch16_per_clip_ms": 0.569,
+    "rtf": 0.00011,
+    "peak_allocated_mb": 555.1,
+    "model_params": 79890
+  },
+  "clap_zero_shot": {
+    "model": "laion/clap-htsat-unfused",
+    "load_s": 17.5,
+    "clean_subset_n": 200,
+    "clean_top1": 0.93,
+    "mixtures_overall": {
+      "macro_f1": 0.0904,
+      "mAP": 0.566,
+      "n_classes_eval": 50
+    },
+    "two_source_by_snr": {
+      "-10": {
+        "n": 35,
+        "target_top1": 0.2286,
+        "target_top3": 0.6857
+      },
+      "-5": {
+        "n": 35,
+        "target_top1": 0.3714,
+        "target_top3": 0.7143
+      },
+      "0": {
+        "n": 40,
+        "target_top1": 0.3,
+        "target_top3": 0.575
+      },
+      "5": {
+        "n": 40,
+        "target_top1": 0.5,
+        "target_top3": 0.775
+      },
+      "10": {
+        "n": 40,
+        "target_top1": 0.6,
+        "target_top3": 0.825
+      },
+      "20": {
+        "n": 35,
+        "target_top1": 0.6286,
+        "target_top3": 0.8286
+      }
+    },
+    "peak_allocated_mb": 1027.2
+  },
+  "mixture_examples": [
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        32,
+        12
+      ],
+      "srcs": [
+        [
+          0.10495399678207588,
+          3.9523140166940287,
+          0.0
+        ],
+        [
+          2.1702710950506567,
+          2.48979310755084,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "5-242932-B-26.wav",
+        "4-155650-A-24.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        35,
+        30
+      ],
+      "srcs": [
+        [
+          0.03423082313544911,
+          2.3366802349087648,
+          0.0
+        ],
+        [
+          1.1963130715155168,
+          2.1767921781034496,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "4-172377-A-17.wav",
+        "5-194932-A-7.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        4,
+        12
+      ],
+      "srcs": [
+        [
+          0.88746333811068,
+          3.3623694661127583,
+          0.0
+        ],
+        [
+          1.128027851740617,
+          3.659065318649766,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "5-179860-A-43.wav",
+        "5-184871-A-24.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        17,
+        42
+      ],
+      "srcs": [
+        [
+          0.16018756581459986,
+          2.0220102365226262,
+          0.0
+        ],
+        [
+          0.5333506918555472,
+          3.001499683857663,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "5-151085-A-20.wav",
+        "4-183882-A-28.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        29,
+        5
+      ],
+      "srcs": [
+        [
+          0.06814664889016098,
+          2.2979481660141907,
+          0.0
+        ],
+        [
+          0.5538202706701136,
+          2.5293105588822633,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "4-200330-A-6.wav",
+        "4-149940-B-5.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        42,
+        36
+      ],
+      "srcs": [
+        [
+          0.6195286855590635,
+          3.128907976721341,
+          0.0
+        ],
+        [
+          0.906700576734672,
+          3.402812600958211,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "4-191297-A-28.wav",
+        "5-203739-A-10.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        10,
+        19
+      ],
+      "srcs": [
+        [
+          0.7787256628241125,
+          3.4472683023292525,
+          0.0
+        ],
+        [
+          1.0157433742101993,
+          2.8960001071993546,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "5-219242-A-37.wav",
+        "5-191497-A-33.wav"
+      ]
+    },
+    {
+      "n_src": 2,
+      "snr": -10,
+      "labels": [
+        23,
+        33
+      ],
+      "srcs": [
+        [
+          2.01758935403016,
+          2.6831473540389528,
+          0.0
+        ],
+        [
+          0.46758164436160954,
+          3.5913357436244757,
+          -10.0
+        ]
+      ],
+      "filenames": [
+        "5-160614-F-48.wav",
+        "5-223103-A-31.wav"
+      ]
+    }
+  ],
+  "class_list": [
+    "airplane",
+    "breathing",
+    "brushing_teeth",
+    "can_opening",
+    "car_horn",
+    "cat",
+    "chainsaw",
+    "chirping_birds",
+    "church_bells",
+    "clapping",
+    "clock_alarm",
+    "clock_tick",
+    "coughing",
+    "cow",
+    "crackling_fire",
+    "crickets",
+    "crow",
+    "crying_baby",
+    "dog",
+    "door_wood_creaks",
+    "door_wood_knock",
+    "drinking_sipping",
+    "engine",
+    "fireworks",
+    "footsteps",
+    "frog",
+    "glass_breaking",
+    "hand_saw",
+    "helicopter",
+    "hen",
+    "insects",
+    "keyboard_typing",
+    "laughing",
+    "mouse_click",
+    "pig",
+    "pouring_water",
+    "rain",
+    "rooster",
+    "sea_waves",
+    "sheep",
+    "siren",
+    "sneezing",
+    "snoring",
+    "thunderstorm",
+    "toilet_flush",
+    "train",
+    "vacuum_cleaner",
+    "washing_machine",
+    "water_drops",
+    "wind"
+  ]
+}

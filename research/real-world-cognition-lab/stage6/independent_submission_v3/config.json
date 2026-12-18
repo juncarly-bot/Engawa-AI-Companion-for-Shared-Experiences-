@@ -1,0 +1,12 @@
+{
+  "submission": "engawa-stage6-lightweight-v3",
+  "protocol": "Astra public interface v1 (JSONL stdin/stdout, one independent query per line, visible filter available_ms<=now_ms && media_ms<=cap_ms, output {qid,answer|null,ids<=6})",
+  "runtime": "Python 3.12+ standard library only (base64, io, math, re, struct, unicodedata, wave, zlib); no network, no file reads, no logging of inputs, no state across queries",
+  "changes_from_stage5_v2": [
+    "v3 modality evidence check: visual-only/audio-only intent requires corresponding visual/audio evidence cues or png/wav events, else abstain",
+    "v3 contradiction handling: near-duplicate top candidates with conflicting numeric values are abstained unless the query explicitly asks for the current/latest state (then prefer the more recent available_ms evidence)",
+    "v3 retains v2 abstention calibration, salient-token support/boost, and safe pure-stdlib PNG/WAV base64 decoding"
+  ],
+  "frozen_params": {"cov_thr": 0.2, "margin_thr": 0.0, "salient_required": true, "max_b64_len": 3000000, "require_modality_evidence": true, "detect_contradiction": true},
+  "limits": "PNG supports 8-bit gray/RGB/RGBA/gray-alpha non-interlaced up to 6M pixels; WAV supports PCM 8/16-bit stats and RIFF header fallback. No neural models; semantic visual/audio-only questions are abstained. Contradiction detection is heuristic (term-Jaccard + numeric mismatch among top3). Calibration is exploratory on public Stage-2 pilot/constructed rejects, NOT sealed evaluation."
+}

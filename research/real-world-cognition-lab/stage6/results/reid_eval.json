@@ -1,0 +1,66 @@
+{
+  "MOT17-10-FRCNN": {
+    "color": {
+      "rank1": 0.3632,
+      "mAP": 0.1677,
+      "n_query": 1707,
+      "gallery": 7722
+    },
+    "mobilenet_raw": {
+      "rank1": 0.462,
+      "mAP": 0.1918,
+      "n_query": 1723,
+      "gallery": 7722
+    },
+    "triplet": {
+      "rank1": 0.2914,
+      "mAP": 0.1211,
+      "n_query": 1692,
+      "gallery": 7722
+    },
+    "supcon": {
+      "rank1": 0.2481,
+      "mAP": 0.1068,
+      "n_query": 1697,
+      "gallery": 7722
+    },
+    "ce": {
+      "rank1": 0.3495,
+      "mAP": 0.1601,
+      "n_query": 1771,
+      "gallery": 7722
+    }
+  },
+  "MOT17-13-FRCNN": {
+    "color": {
+      "rank1": 0.3272,
+      "mAP": 0.1618,
+      "n_query": 1623,
+      "gallery": 7011
+    },
+    "mobilenet_raw": {
+      "rank1": 0.4456,
+      "mAP": 0.2072,
+      "n_query": 1582,
+      "gallery": 7011
+    },
+    "triplet": {
+      "rank1": 0.3138,
+      "mAP": 0.1219,
+      "n_query": 1571,
+      "gallery": 7011
+    },
+    "supcon": {
+      "rank1": 0.2397,
+      "mAP": 0.0942,
+      "n_query": 1477,
+      "gallery": 7011
+    },
+    "ce": {
+      "rank1": 0.3496,
+      "mAP": 0.144,
+      "n_query": 1602,
+      "gallery": 7011
+    }
+  }
+}

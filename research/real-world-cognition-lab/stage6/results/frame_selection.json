@@ -1,0 +1,134 @@
+{
+  "note": "3 real CC films, 2fps 160x90, ffmpeg scene>0.25 reference is MACHINE-ASSISTED proxy not human cut GT; leave-one-film-out supervised frame-change classifiers",
+  "films": {
+    "bbb": {
+      "n_frames": 1193,
+      "n_ref_cuts": 122,
+      "duration_min": 9.94,
+      "elapsed_s": 53.0
+    },
+    "tos": {
+      "n_frames": 1468,
+      "n_ref_cuts": 119,
+      "duration_min": 12.23,
+      "elapsed_s": 112.5
+    },
+    "ed": {
+      "n_frames": 1308,
+      "n_ref_cuts": 83,
+      "duration_min": 10.9,
+      "elapsed_s": 27.4
+    }
+  },
+  "methods": {
+    "baseline_global_mae_thr": {
+      "precision": 0.6584,
+      "recall": 0.8167,
+      "f1": 0.7195,
+      "selected_fraction": 0.1051,
+      "false_triggers_per_min_nonref": 4.4723
+    },
+    "baseline_region8_thr": {
+      "precision": 0.5574,
+      "recall": 0.8042,
+      "f1": 0.6476,
+      "selected_fraction": 0.1183,
+      "false_triggers_per_min_nonref": 6.3727
+    },
+    "learned_logreg": {
+      "precision": 0.8942,
+      "recall": 0.8613,
+      "f1": 0.8769,
+      "selected_fraction": 0.0788,
+      "false_triggers_per_min_nonref": 0.9227
+    },
+    "learned_hgb": {
+      "precision": 0.9099,
+      "recall": 0.9185,
+      "f1": 0.9139,
+      "selected_fraction": 0.0833,
+      "false_triggers_per_min_nonref": 0.8387
+    },
+    "learned_hgb_recall90": {
+      "precision": 0.9824,
+      "recall": 0.8364,
+      "f1": 0.8982,
+      "selected_fraction": 0.0717,
+      "false_triggers_per_min_nonref": 0.176
+    },
+    "learned_logreg_recall90": {
+      "precision": 0.8916,
+      "recall": 0.8667,
+      "f1": 0.8787,
+      "selected_fraction": 0.0797,
+      "false_triggers_per_min_nonref": 0.9563
+    }
+  },
+  "folds": {
+    "bbb": {
+      "train_films": [
+        "tos",
+        "ed"
+      ]
+    },
+    "tos": {
+      "train_films": [
+        "bbb",
+        "ed"
+      ]
+    },
+    "ed": {
+      "train_films": [
+        "bbb",
+        "tos"
+      ]
+    }
+  },
+  "api_cost_tradeoff": {
+    "assumed_usd_per_frame_call": 0.000104,
+    "uniform_0.5fps_frames_per_hour": 1800,
+    "uniform_frame_cost_usd_per_hour": 0.1872,
+    "baseline_global_mae_thr": {
+      "selected_frames_per_hour": 189,
+      "frame_cost_usd_per_hour": 0.01967,
+      "recall": 0.8167,
+      "f1": 0.7195,
+      "false_triggers_per_min": 4.4723
+    },
+    "baseline_region8_thr": {
+      "selected_frames_per_hour": 213,
+      "frame_cost_usd_per_hour": 0.02215,
+      "recall": 0.8042,
+      "f1": 0.6476,
+      "false_triggers_per_min": 6.3727
+    },
+    "learned_logreg": {
+      "selected_frames_per_hour": 142,
+      "frame_cost_usd_per_hour": 0.01475,
+      "recall": 0.8613,
+      "f1": 0.8769,
+      "false_triggers_per_min": 0.9227
+    },
+    "learned_hgb": {
+      "selected_frames_per_hour": 150,
+      "frame_cost_usd_per_hour": 0.01559,
+      "recall": 0.9185,
+      "f1": 0.9139,
+      "false_triggers_per_min": 0.8387
+    },
+    "learned_hgb_recall90": {
+      "selected_frames_per_hour": 129,
+      "frame_cost_usd_per_hour": 0.01342,
+      "recall": 0.8364,
+      "f1": 0.8982,
+      "false_triggers_per_min": 0.176
+    },
+    "learned_logreg_recall90": {
+      "selected_frames_per_hour": 143,
+      "frame_cost_usd_per_hour": 0.01492,
+      "recall": 0.8667,
+      "f1": 0.8787,
+      "false_triggers_per_min": 0.9563
+    }
+  }
+}

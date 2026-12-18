@@ -1,0 +1,102 @@
+{
+  "dataset": "FLEURS dev 40 real clips split train 24 (enhancement training) / test 16 (held-out); background = real Big Buck Bunny film audio; mixtures artificial real+real; Whisper T4",
+  "models": {
+    "small": {
+      "model_id": "openai/whisper-small",
+      "load_s": 26.7,
+      "peak_allocated_mb": 561.6,
+      "conditions": {
+        "clean:noisy": {
+          "corpus_cer": 0.1126,
+          "latency_mean_s": 0.814
+        },
+        "clean:spectral_sub": {
+          "corpus_cer": 0.1197,
+          "latency_mean_s": 0.769
+        },
+        "clean:unet": {
+          "corpus_cer": 0.1102,
+          "latency_mean_s": 0.77
+        },
+        "snr10:noisy": {
+          "corpus_cer": 0.122,
+          "latency_mean_s": 0.761
+        },
+        "snr10:spectral_sub": {
+          "corpus_cer": 0.1268,
+          "latency_mean_s": 0.759
+        },
+        "snr10:unet": {
+          "corpus_cer": 0.1197,
+          "latency_mean_s": 0.768
+        },
+        "snr5:noisy": {
+          "corpus_cer": 0.1445,
+          "latency_mean_s": 0.768
+        },
+        "snr5:spectral_sub": {
+          "corpus_cer": 0.1611,
+          "latency_mean_s": 0.763
+        },
+        "snr5:unet": {
+          "corpus_cer": 0.1718,
+          "latency_mean_s": 0.746
+        },
+        "snr0:noisy": {
+          "corpus_cer": 0.205,
+          "latency_mean_s": 0.762
+        },
+        "snr0:spectral_sub": {
+          "corpus_cer": 0.205,
+          "latency_mean_s": 0.772
+        },
+        "snr0:unet": {
+          "corpus_cer": 0.218,
+          "latency_mean_s": 0.741
+        }
+      },
+      "total_wall_s": 176.9
+    },
+    "base": {
+      "model_id": "openai/whisper-base",
+      "load_s": 6.3,
+      "peak_allocated_mb": 194.7,
+      "conditions": {
+        "clean:noisy": {
+          "corpus_cer": 0.2962,
+          "latency_mean_s": 0.47
+        },
+        "clean:spectral_sub": {
+          "corpus_cer": 0.3282,
+          "latency_mean_s": 0.447
+        },
+        "clean:unet": {
+          "corpus_cer": 0.2855,
+          "latency_mean_s": 0.472
+        },
+        "snr0:noisy": {
+          "corpus_cer": 0.3839,
+          "latency_mean_s": 0.455
+        },
+        "snr0:spectral_sub": {
+          "corpus_cer": 0.3827,
+          "latency_mean_s": 0.449
+        },
+        "snr0:unet": {
+          "corpus_cer": 0.4254,
+          "latency_mean_s": 0.453
+        }
+      },
+      "total_wall_s": 51.8
+    }
+  },
+  "environmental_event_retention": {
+    "n_clips": 100,
+    "clap_zero_shot_top1_original": 0.92,
+    "clap_zero_shot_top1_after_unet": 0.73,
+    "clap_zero_shot_top1_after_spectral_sub": 0.91,
+    "delta_unet": -0.19,
+    "delta_ss": -0.01,
+    "note": "ESC-50 real environmental clips passed through speech enhancement (no background added); tests whether speech-denoising destroys non-speech events"
+  }
+}

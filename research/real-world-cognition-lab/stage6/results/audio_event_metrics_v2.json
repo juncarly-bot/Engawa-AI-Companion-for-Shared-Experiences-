@@ -1,0 +1,328 @@
+{
+  "dataset": "ESC-50 real audio CC BY-NC 4.0; official folds1-3 train / folds4-5 test; artificial mixtures ON-THE-FLY; 5s 16k",
+  "clap": {
+    "zero_shot_prev": {
+      "model": "laion/clap-htsat-unfused",
+      "load_s": 17.5,
+      "clean_subset_n": 200,
+      "clean_top1": 0.93,
+      "mixtures_overall": {
+        "macro_f1": 0.0904,
+        "mAP": 0.566,
+        "n_classes_eval": 50
+      },
+      "two_source_by_snr": {
+        "-10": {
+          "n": 35,
+          "target_top1": 0.2286,
+          "target_top3": 0.6857
+        },
+        "-5": {
+          "n": 35,
+          "target_top1": 0.3714,
+          "target_top3": 0.7143
+        },
+        "0": {
+          "n": 40,
+          "target_top1": 0.3,
+          "target_top3": 0.575
+        },
+        "5": {
+          "n": 40,
+          "target_top1": 0.5,
+          "target_top3": 0.775
+        },
+        "10": {
+          "n": 40,
+          "target_top1": 0.6,
+          "target_top3": 0.825
+        },
+        "20": {
+          "n": 35,
+          "target_top1": 0.6286,
+          "target_top3": 0.8286
+        }
+      },
+      "peak_allocated_mb": 1027.2
+    },
+    "model": "laion/clap-htsat-unfused",
+    "load_s": 18.4,
+    "trained_heads": {
+      "clap_mlp_head": {
+        "n_params": 144178,
+        "fp32_bytes_estimate": 576712,
+        "clean_real_records": {
+          "macro_f1": 0.9473,
+          "mAP": 0.9826,
+          "n_classes_eval": 50,
+          "top1_clip": 0.9575
+        },
+        "mixtures_overall": {
+          "macro_f1": 0.5848,
+          "mAP": 0.6898,
+          "n_classes_eval": 50
+        },
+        "two_source_by_snr": {
+          "-10": {
+            "n": 35,
+            "target_top1": 0.3714,
+            "target_top3": 0.6857
+          },
+          "-5": {
+            "n": 35,
+            "target_top1": 0.4857,
+            "target_top3": 0.7429
+          },
+          "0": {
+            "n": 40,
+            "target_top1": 0.325,
+            "target_top3": 0.725
+          },
+          "5": {
+            "n": 40,
+            "target_top1": 0.575,
+            "target_top3": 0.9
+          },
+          "10": {
+            "n": 40,
+            "target_top1": 0.75,
+            "target_top3": 0.925
+          },
+          "20": {
+            "n": 35,
+            "target_top1": 0.8571,
+            "target_top3": 1.0
+          }
+        }
+      },
+      "clap_linear_head": {
+        "n_params": 25650,
+        "fp32_bytes_estimate": 102600,
+        "clean_real_records": {
+          "macro_f1": 0.8454,
+          "mAP": 0.9535,
+          "n_classes_eval": 50,
+          "top1_clip": 0.9475
+        },
+        "mixtures_overall": {
+          "macro_f1": 0.284,
+          "mAP": 0.6208,
+          "n_classes_eval": 50
+        },
+        "two_source_by_snr": {
+          "-10": {
+            "n": 35,
+            "target_top1": 0.2857,
+            "target_top3": 0.7143
+          },
+          "-5": {
+            "n": 35,
+            "target_top1": 0.4571,
+            "target_top3": 0.7429
+          },
+          "0": {
+            "n": 40,
+            "target_top1": 0.3,
+            "target_top3": 0.65
+          },
+          "5": {
+            "n": 40,
+            "target_top1": 0.575,
+            "target_top3": 0.85
+          },
+          "10": {
+            "n": 40,
+            "target_top1": 0.725,
+            "target_top3": 0.925
+          },
+          "20": {
+            "n": 35,
+            "target_top1": 0.8,
+            "target_top3": 0.9714
+          }
+        }
+      }
+    },
+    "n_train_clean": 1200,
+    "n_train_mixtures": 2400,
+    "note": "CLAP-backbone heads are multi-label clip-level (512->50), trained on folds1-3 real+artificial mixtures; backbone is heavy (server/research), not lightweight"
+  },
+  "crnn_v2": {
+    "clean_real_records": {
+      "macro_f1": 0.4963,
+      "mAP": 0.6376,
+      "n_classes_eval": 50,
+      "top1_clip": 0.5425
+    },
+    "mixtures_overall": {
+      "macro_f1": 0.4147,
+      "mAP": 0.4543,
+      "n_classes_eval": 50
+    },
+    "two_source_by_snr": {
+      "-10": {
+        "n": 35,
+        "target_top1": 0.3429,
+        "target_top3": 0.5429
+      },
+      "-5": {
+        "n": 35,
+        "target_top1": 0.3143,
+        "target_top3": 0.5714
+      },
+      "0": {
+        "n": 40,
+        "target_top1": 0.2,
+        "target_top3": 0.425
+      },
+      "5": {
+        "n": 40,
+        "target_top1": 0.275,
+        "target_top3": 0.625
+      },
+      "10": {
+        "n": 40,
+        "target_top1": 0.4,
+        "target_top3": 0.75
+      },
+      "20": {
+        "n": 35,
+        "target_top1": 0.4,
+        "target_top3": 0.7143
+      }
+    },
+    "event_metrics": {
+      "total_gt_events": 630,
+      "pred_events": 1843,
+      "hits": 342,
+      "miss_rate": 0.4571,
+      "false_alarms": 1478,
+      "false_alarms_per_mixture": 5.186,
+      "event_recall": 0.5429,
+      "event_precision": 0.1856,
+      "onset_mae_s": 0.465
+    },
+    "single_latency_ms": 2.042,
+    "batch16_per_clip_ms": 0.578,
+    "rtf": 0.00012,
+    "model_params": 303362,
+    "peak_allocated_mb": 1429.9,
+    "train_steps": 2200,
+    "export": {
+      "onnx_fp32_bytes": 1216332,
+      "onnx_int8_dynamic_bytes": 706928,
+      "onnx_cpu_ms_batch1": 7.15,
+      "onnx_int8_cpu_ms_batch1": 46.99,
+      "state_fp16_bytes_estimate": 607924
+    }
+  },
+  "stage6_prev": {
+    "crnn_v1": {
+      "clean_real_records": {
+        "n": 800,
+        "macro_f1_frame": 0.1377,
+        "mAP": 0.2737,
+        "top1_clip": 0.1625,
+        "elapsed_s": 0.5
+      },
+      "mixtures_overall": {
+        "macro_f1": 0.1207,
+        "mAP": 0.2416,
+        "n_classes_eval": 50
+      },
+      "two_source_by_snr": {
+        "-10": {
+          "n": 35,
+          "target_top1": 0.1429,
+          "target_top3": 0.2571
+        },
+        "-5": {
+          "n": 35,
+          "target_top1": 0.1143,
+          "target_top3": 0.2
+        },
+        "0": {
+          "n": 40,
+          "target_top1": 0.025,
+          "target_top3": 0.225
+        },
+        "5": {
+          "n": 40,
+          "target_top1": 0.075,
+          "target_top3": 0.225
+        },
+        "10": {
+          "n": 40,
+          "target_top1": 0.15,
+          "target_top3": 0.35
+        },
+        "20": {
+          "n": 35,
+          "target_top1": 0.1429,
+          "target_top3": 0.4286
+        }
+      },
+      "event_metrics": {
+        "total_gt_events": 630,
+        "pred_events": 985,
+        "hits": 132,
+        "miss_rate": 0.7905,
+        "false_alarms": 840,
+        "false_alarms_per_mixture": 2.9474,
+        "event_recall": 0.2095,
+        "event_precision": 0.134,
+        "onset_mae_s": 0.644
+      },
+      "n_mixtures": 285,
+      "single_latency_ms": 2.107,
+      "batch16_per_clip_ms": 0.569,
+      "rtf": 0.00011,
+      "peak_allocated_mb": 555.1,
+      "model_params": 79890
+    },
+    "clap_zero_shot": {
+      "model": "laion/clap-htsat-unfused",
+      "load_s": 17.5,
+      "clean_subset_n": 200,
+      "clean_top1": 0.93,
+      "mixtures_overall": {
+        "macro_f1": 0.0904,
+        "mAP": 0.566,
+        "n_classes_eval": 50
+      },
+      "two_source_by_snr": {
+        "-10": {
+          "n": 35,
+          "target_top1": 0.2286,
+          "target_top3": 0.6857
+        },
+        "-5": {
+          "n": 35,
+          "target_top1": 0.3714,
+          "target_top3": 0.7143
+        },
+        "0": {
+          "n": 40,
+          "target_top1": 0.3,
+          "target_top3": 0.575
+        },
+        "5": {
+          "n": 40,
+          "target_top1": 0.5,
+          "target_top3": 0.775
+        },
+        "10": {
+          "n": 40,
+          "target_top1": 0.6,
+          "target_top3": 0.825
+        },
+        "20": {
+          "n": 35,
+          "target_top1": 0.6286,
+          "target_top3": 0.8286
+        }
+      },
+      "peak_allocated_mb": 1027.2
+    }
+  }
+}
