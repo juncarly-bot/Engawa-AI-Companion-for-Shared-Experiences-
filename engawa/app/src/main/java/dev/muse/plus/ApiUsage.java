@@ -128,6 +128,42 @@ final class ApiUsage {
         double totalYen() { return yen + (legacy == null ? 0 : legacy.costMicros() / 1e6 * legacy.jpyPerUsd()); }
     }
 
+    /**
+     * Phase 9 API tab detail: provider-reported token counts are measured values from the DeepSeek response; yen is
+     * always an estimate from the stored price table. Image calls are the calls sent for screen understanding
+     * (purpose SCREEN; the per-call image flag is not a separate column, so this is a purpose-based count).
+     */
+    record Detail(int calls, int reported, int unreported, int rejected, long inputTokens, long outputTokens,
+                  long cacheHitTokens, long cacheTotalTokens, int imageCalls, double estimatedYen) {
+        Double hitRate() { return cacheTotalTokens <= 0 ? null : cacheHitTokens / (double) cacheTotalTokens; }
+        String summary() {
+            return "detail calls=" + calls + " reported=" + reported + " unreported=" + unreported + " rejected="
+                    + rejected + " input=" + inputTokens + " output=" + outputTokens + " imageCalls=" + imageCalls
+                    + " cacheHit=" + cacheHitTokens + "/" + cacheTotalTokens + " estimatedYen="
+                    + String.format(java.util.Locale.ROOT, "%.2f", estimatedYen);
+        }
+    }
+
+    /** Aggregates the same rows as {@link #summarize} for the API tab's measured vs estimated section. */
+    static Detail detail(List<Call> rows, YearMonth month) {
+        int calls = 0, reported = 0, unreported = 0, rejected = 0, images = 0;
+        long input = 0, output = 0, hits = 0, cacheTotal = 0;
+        double yen = 0;
+        for (var row : rows) {
+            if (!month.toString().equals(row.month())) continue;
+            calls++;
+            if (row.outcome() == Outcome.REJECTED) { rejected++; continue; }
+            if (SCREEN.equals(row.purpose())) images++;
+            if (row.outcome() == Outcome.UNREPORTED || row.input() == null || row.output() == null) { unreported++; continue; }
+            reported++;
+            input += row.input();
+            output += row.output();
+            if (row.hit() != null) { hits += row.hit(); cacheTotal += row.input(); }
+            if (row.costMicros() != null) yen += row.costMicros() / 1e6 * row.jpyPerUsd();
+        }
+        return new Detail(calls, reported, unreported, rejected, input, output, hits, cacheTotal, images, yen);
+    }
+
     /** Builds the month view from rows; used by tests and as the reference for the SQL aggregation. */
     static Month summarize(YearMonth month, List<Call> rows, LocalDate today, Legacy legacy, LocalDate loggingSince) {
         int calls = 0, unknown = 0;

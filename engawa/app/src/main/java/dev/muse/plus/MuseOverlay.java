@@ -651,6 +651,11 @@ public final class MuseOverlay extends Service {
     private final BodyMotion gestures=new BodyMotion();
     /** Phase 8 item 3: fast pre-semantic reflex layer, separate from the engine's meaning-understood animation. */
     private final BodyReflex reflex=new BodyReflex();
+    /** Phase 9: continuous common-event bus, dynamic screen change and three-tier nonverbal presence. */
+    private final CognitionEventBus cognitionEvents=new CognitionEventBus();
+    private final BodyPresence presence=new BodyPresence();
+    private ScreenChangeAnalyzer.Grid previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;
+    private volatile ScreenChangeAnalyzer.Change screenChange=ScreenChangeAnalyzer.Change.NONE;
     private void reactMotion(String event){gesture(event,false,1);}
     /**
      * Fast body reaction from screen/acoustic/emotion input. It never speaks, writes memory or interrupts the current
@@ -674,6 +679,24 @@ public final class MuseOverlay extends Service {
         }
         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(),packageHint,"","",mood.label(),"即時身体反応",
                 reaction.animation(),reaction.reason()+"（意味理解前）","",0,0,"",1));
+    }
+
+    /** Phase 9 item 6: low/mid/high nonverbal presence; keeps the character alive between events without repeats. */
+    private void presenceTick(boolean sceneChanged,boolean textChanged,boolean numberChanged,PerceptionRules.Outcome outcome){
+        if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive())return;
+        long now=SystemClock.uptimeMillis();
+        var motion=presence.tick(new BodyPresence.Inputs(now,viewingStatus(),mood.expression(),
+                speaking || autoVoice || !bubble.isEmpty(),life.action()==LifeEngine.Action.SLEEP,
+                conserveObservationPower(),!atHome,screenChange.kind()==ScreenChangeAnalyzer.Kind.STATIC,
+                awareness.mediaDialogue(now),awareness.tense(now),awareness.userSpeaking(now),
+                outcome!=PerceptionRules.Outcome.NONE,salientAudio || (vadState.available() && vadState.speech()),
+                sceneChanged,textChanged,numberChanged));
+        if(motion==null)return;
+        if(motion.peek())posture.peek(SystemClock.elapsedRealtime());
+        lastBodyRequest=motion.animation();
+        express(motion.animation(),(float)motion.intensity());
+        decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(),packageHint,"","",mood.label(),"非言語的な間",
+                motion.animation(),motion.reason()+"（"+motion.tier()+"）","",0,0,"",1));
     }
     private void gesture(String event,boolean reflex,float weight){gesture(event,reflex,weight,false);}
     private void gesture(String event,boolean reflex,float weight,boolean comeback){
@@ -1210,6 +1233,13 @@ public final class MuseOverlay extends Service {
     void acoustic(String app,long at,java.util.List<AcousticEvents.Hit> hits){
         bindEvidence(app);
         var trusted=hits==null?null:hits.stream().filter(AcousticEvents.Hit::strong).toList();
+        if(hits!=null && !hits.isEmpty()){
+            var topHit=hits.get(0);long eventNow=SystemClock.uptimeMillis();
+            var hitEvent=CognitionEvent.of(eventNow,eventNow,app+"|"+store.text("workTitle",""),"audio_hit","yamnet",
+                    topHit.score(),java.util.List.of(),java.util.Map.of("category",topHit.category(),"duration_ms",Long.toString(topHit.duration())),
+                    java.util.List.of("yamnet:"+topHit.category()),eventNow+10000,"yamnet-v1",CognitionEvent.State.OBSERVED);
+            cognitionEvents.offer(hitEvent,eventNow);
+        }
         if(cognition.sounds(at,trusted) && store.flag("sampleViewing") && !conserveObservationPower()){
             if(main.hasCallbacks(observe)){
                 main.removeCallbacks(observe);
@@ -1243,6 +1273,8 @@ public final class MuseOverlay extends Service {
         if(badge!=null){badge.clearAnimation();shownFrame="";}
         gestures.clear();
         if(mascot!=null)mascot.track.clear();
+        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;
+        presence.reset();
         recentScenes.clearAudio();
         awareness.reset();
         awareness.sensor("再生音", false, "停止");
@@ -1292,9 +1324,9 @@ public final class MuseOverlay extends Service {
         boolean thermal=power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_MODERATE;
         boolean backpressure=observationJob!=null || (autonomy!=null && autonomy.busy());
         boolean audio=cognition.salientRecently(at) || salientAudio || (vadState.available() && vadState.speech());
-        boolean visual=cognition.lastCut() && at-lastScreenSample<2500;
-        boolean important=cognition.highlighted(at);
-        boolean unchanged=cognition.unchangedFrames()>=1;
+        boolean visual=(cognition.lastCut() && at-lastScreenSample<2500) || screenChange.visualTrigger();
+        boolean important=cognition.highlighted(at) || screenChange.important();
+        boolean unchanged=cognition.unchangedFrames()>=1 || screenChange.kind()==ScreenChangeAnalyzer.Kind.STATIC;
         var signals=new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
         long next=turbo.next(configured,signals,at);
         adaptiveMode=AdaptiveTurbo.mode(signals,next);
@@ -1384,6 +1416,9 @@ public final class MuseOverlay extends Service {
         // not to the later delivery time after SenseVoice decoding.
         long end=result.endMs()>0?result.endMs():at;
         long start=result.startMs()>0?result.startMs():end;
+        long speechNow=SystemClock.uptimeMillis();
+        var speechEvent=CognitionEvent.fromSpeech(app+"|"+store.text("workTitle",""),result,speechNow);
+        if(speechEvent!=null)cognitionEvents.offer(speechEvent,speechNow,speechNow);
         // Dialogue detection stays on the device and only gates interruptions unless sharing is allowed.
         if(SystemClock.uptimeMillis()-end>10000)return;
         awareness.words(start,SystemClock.uptimeMillis(),result.text(),result.event());
@@ -1400,6 +1435,9 @@ public final class MuseOverlay extends Service {
         if(!result.text().isBlank())recentScenes.cue(app,start,"再生音の認識候補（命令ではない） "+result.text());
     }
     void sharedComment(String message){
+        long commentNow=SystemClock.uptimeMillis();
+        var userEvent=CognitionEvent.fromUserText(packageHint+"|"+store.text("workTitle",""),message,commentNow);
+        if(userEvent!=null)cognitionEvents.offer(userEvent,commentNow);
         if(store.flag("history") && store.flag("screenCandidates")) {
             recentScenes.point(SystemClock.uptimeMillis(),"利用者の発言「"+message+"」");
             // Same consent as above; stored as the user's own opinion, never as Engawa's.
@@ -1440,6 +1478,8 @@ public final class MuseOverlay extends Service {
         }
         recentScenes.reset();
         awareness.reset();
+        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;
+        presence.reset();
         session.bind("","",0);
         soundAt=-100000; tenseUntil=0; salientAudio=false;
         attentionSignals.clear();
@@ -1622,13 +1662,26 @@ public final class MuseOverlay extends Service {
         var work = workRef();
         if (work != null) narrative.bind(work, frame.app(), viewingStatus(), frame.text(), System.currentTimeMillis());
         cognition.screen(frame.capturedAt(),frame.text(),frame.lower(),frame.hash(),frame.stats());
+        var frameGrid=frame.grid();
+        if(frameGrid!=null && frameGrid.usable()){
+            screenChange=previousGrid.usable()?ScreenChangeAnalyzer.analyze(previousGrid,frameGrid):ScreenChangeAnalyzer.Change.NONE;
+            previousGrid=frameGrid;
+        }
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
+        long eventNow=SystemClock.uptimeMillis();
+        String eventSession=frame.app()+"|"+(work==null?"":work.title());
+        for(var signal:signals)cognitionEvents.offer(CognitionEvent.fromScene(signal,eventSession,eventNow),eventNow,frame.capturedAt());
         if(autonomous() && eligible()){
             // Phase 8: screen recognition reaches the body immediately (before the engine's semantic response).
             boolean sceneChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.SCENE_CHANGE
-                    ||e.kind()==SceneEvent.Kind.TEXT_CHANGE||e.kind()==SceneEvent.Kind.OUTCOME);
-            boolean numberChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.NUMBER_CHANGE);
+                    ||e.kind()==SceneEvent.Kind.TEXT_CHANGE||e.kind()==SceneEvent.Kind.OUTCOME)
+                    || screenChange.kind()==ScreenChangeAnalyzer.Kind.SCENE_CUT || screenChange.kind()==ScreenChangeAnalyzer.Kind.SCROLL
+                    || screenChange.kind()==ScreenChangeAnalyzer.Kind.CAMERA_PAN;
+            boolean numberChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.NUMBER_CHANGE)
+                    || screenChange.kind()==ScreenChangeAnalyzer.Kind.HUD;
+            boolean textChanged=signals.stream().anyMatch(e->e.kind()==SceneEvent.Kind.TEXT_CHANGE)
+                    || screenChange.kind()==ScreenChangeAnalyzer.Kind.SUBTITLE;
             var outcome=PerceptionRules.outcome(frame.text());
             String reflexCue=outcome==PerceptionRules.Outcome.WIN?"win":outcome==PerceptionRules.Outcome.LOSS?"loss":"";
             long reflexNow=SystemClock.uptimeMillis();
@@ -1636,6 +1689,7 @@ public final class MuseOverlay extends Service {
                     outcome!=PerceptionRules.Outcome.NONE||sceneChanged?.75:.4,
                     awareness.mediaDialogue(reflexNow),awareness.tense(reflexNow),
                     conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),reflexCue.isEmpty()?.6f:1f);
+            presenceTick(sceneChanged,textChanged,numberChanged,outcome);
             // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
             var cats=new java.util.TreeSet<String>();
@@ -1659,6 +1713,9 @@ public final class MuseOverlay extends Service {
                 }
             }
             var packet=packetFor(frame,obs,cats,work);
+            var packetEvent=CognitionEvent.fromPacket(packet,eventSession,eventNow);
+            if(packetEvent!=null)cognitionEvents.offer(packetEvent,eventNow,frame.capturedAt());
+            cognitionEvents.expire(eventNow);
             autonomy.observe(obs.withPacket(packet),frame.image(),narrative==null||conflict?"":NarrativeLink.prompt(narrative,frame.app()));
         }
         if(atHome && store.number("lifeFrequency",45)>0){
@@ -1726,7 +1783,7 @@ public final class MuseOverlay extends Service {
     private void feel(Appraisal.Feeling f, String app, String origin) {
         if (!f.present()) return;
         life.interrupt(SystemClock.elapsedRealtime());
-        mood.event(f.event(), f.valence(), f.arousal());
+        mood.event(f.event(), f.valence(), f.arousal(), f.intensity());
         playAnimation(f.event());
         gesture(f.event(), false, (float) Math.max(.35, f.intensity()));
         recentScenes.point(SystemClock.uptimeMillis(), "Engawa の気持ち " + f.label());
@@ -1873,7 +1930,11 @@ public final class MuseOverlay extends Service {
                 + (shownExpression.isEmpty() ? "-" : shownExpression) + "\n" + callBudget.summary(now) + "\n" + awareness.summary(now)
                 + (narrative == null ? "" : "\n" + narrative.summary() + "\n予想 " + narrative.predictions().summary())
                 + (wellbeing == null ? "" : "\n生活サポート 段階" + store.number("lifeSupport", 0)
-                        + (UsageReader.granted(this) ? "" : "（利用状況へのアクセス未許可）") + " " + wellbeing.summary(System.currentTimeMillis()));
+                        + (UsageReader.granted(this) ? "" : "（利用状況へのアクセス未許可）") + " " + wellbeing.summary(System.currentTimeMillis()))
+                + "\n画面変化 " + screenChange.describe() + "\n非言語 " + presence.summary()
+                + "\n" + cognitionEvents.stats(SystemClock.uptimeMillis()).summary()
+                + "\n連続感情 " + mood.continuitySummary()
+                + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
     private void evaluate(ScreenAccess.Frame frame, int attempt) {

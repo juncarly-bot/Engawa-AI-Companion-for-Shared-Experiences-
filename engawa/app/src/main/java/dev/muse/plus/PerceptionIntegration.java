@@ -60,6 +60,12 @@ final class PerceptionIntegration {
                 false, false, List.of(), List.of(), List.of());
     }
 
+    /** Phase 9 item 8: uncertainty assessment shared with the common event bus and memory admission. */
+    static UncertaintyPolicy.Assessment uncertainty(PerceptionPacket.Packet packet, boolean screenAvailable,
+                                                    boolean audioAvailable, boolean apiStale) {
+        return UncertaintyPolicy.assess(UncertaintyPolicy.fromPacket(packet, screenAvailable, audioAvailable, apiStale));
+    }
+
     /** The few engine values echoed into an abstention trace (no screen text, no memory ids). */
     record PacketContext(String tickId, double tSec, String sessionId, double momentum, double moodValence,
                          double moodArousal, String arc) {}

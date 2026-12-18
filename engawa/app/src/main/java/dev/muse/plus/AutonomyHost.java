@@ -50,6 +50,8 @@ final class AutonomyHost {
     private final AutonomyBridge.Sessions sessions = new AutonomyBridge.Sessions();
     /** Phase 8 item 4: Android-only co-viewing review after the engine decision (never changes v3 parity). */
     private final CoViewingDirector director = new CoViewingDirector();
+    /** Phase 9 item 7: local-first API cost gate before a proactive DeepSeek thought call. */
+    private final ApiCostGate costGate = new ApiCostGate();
     private AutonomyEngine engine;
     private int seq;
     private long lastSave;
@@ -167,10 +169,14 @@ final class AutonomyHost {
             String text = String.format(java.util.Locale.ROOT,
                     "自律人格 v3 · 会話 %s · 勢い %.2f · 気分 v%.2f a%.2f · 好奇心 %.2f · 疲れ %.2f · 意見 %d · 関心 %d · 保留話題 %d · 記憶 %d",
                     engine.conversation.s.arc, engine.conversation.s.momentum, s.moodValence, s.moodArousal, s.curiosity, s.fatigue,
-                    engine.opinion.activeList().size(), engine.interest.interests.size(), engine.topicBuffer.activeCount(), engine.memory.nodes.size());
+                    engine.opinion.activeList().size(), engine.interest.interests.size(), engine.topicBuffer.activeCount(), engine.memory.nodes.size())
+                    + "\n" + costGate.summary();
             main.post(() -> out.accept(text));
         });
     }
+
+    /** Phase 9: API cost gate counters (no screen text, no keys). */
+    String costSummary() { return costGate.summary(); }
 
     /** True while one observation step is still running (used as Turbo frame backpressure). */
     boolean busy() { return busy.get(); }
@@ -234,6 +240,9 @@ final class AutonomyHost {
             @Override public Reply think(JSONObject context, String model, boolean allowed) {
                 // User turns are answered by the conversation panel; a second model reply would double the cost.
                 if (!allowed || userTurn || !cloudAllowed(store)) return new Reply(null, false);
+                // Phase 9 item 7: simple/repeated/known moments stay on-device; important/new/uncertain ones ask the API.
+                var costDecision = costGate.decide(costInputs(current));
+                if (costDecision.saved()) return new Reply(null, false);
                 String picture = Ai.cloudImage(store) && store.flag("observeVision") ? image : "";
                 String raw = call(new Ai.Request("think", AutonomyBridge.canonical(context) + predictionNote, "", "", picture,
                         picture.isEmpty() ? ApiUsage.SPONTANEOUS : ApiUsage.SCREEN));
@@ -251,6 +260,37 @@ final class AutonomyHost {
                 return raw == null ? new Reply(null, false) : new Reply(AutonomyBridge.parse(raw), true);
             }
         };
+    }
+
+    /** Inputs for {@link ApiCostGate} from the moment already observed; no content is sent anywhere on a local gate. */
+    private ApiCostGate.Inputs costInputs(AutonomyBridge.Observation o) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (o == null) return new ApiCostGate.Inputs(now, "", "", 0, List.of(), .5, .5, false, false, false, false,
+                false, false, false, false);
+        var packet = o.packet();
+        String eventType = packet == null ? "" : packet.eventType();
+        double novelty = packet == null ? .4 : packet.novelty();
+        double importance = packet == null
+                ? (PerceptionRules.outcome((o.screenText() == null ? "" : o.screenText()) + " "
+                + (o.subtitle() == null ? "" : o.subtitle())) != PerceptionRules.Outcome.NONE ? .75 : .3)
+                : packet.importance();
+        if (packet == null) {
+            String text = (o.screenText() == null ? "" : o.screenText()) + " " + (o.subtitle() == null ? "" : o.subtitle());
+            var outcome = PerceptionRules.outcome(text);
+            if (outcome == PerceptionRules.Outcome.WIN) eventType = "victory_or_clear";
+            else if (outcome == PerceptionRules.Outcome.LOSS) eventType = "defeat_or_ko";
+            else if (PerceptionRules.bossWarning(text)) eventType = "boss_or_entity_enter";
+            else if (PerceptionRules.lowHealth(text)) eventType = "hud_hp_critical";
+        }
+        boolean contradiction = packet != null && packet.abstainDueToConflict();
+        boolean uncertain = packet != null && packet.uncertainty() >= .7;
+        boolean memoryLink = o.storyPos() >= 0 || (o.evidence() != null && !o.evidence().isEmpty());
+        boolean complex = o.resolvedQuestion() != null && !o.resolvedQuestion().isBlank();
+        boolean audioHighlight = "audio_only_highlight".equals(eventType);
+        boolean clearNonverbal = audioHighlight || "scene_cut".equals(eventType) || "hud_oscillation".equals(eventType);
+        return new ApiCostGate.Inputs(now, eventType, o.screenText() == null ? "" : o.screenText(), o.frameHash(),
+                o.entities(), novelty, importance, false, contradiction, complex, false, memoryLink, uncertain,
+                clearNonverbal, audioHighlight);
     }
 
     /** Blocks the worker (never the main thread) until the existing client answers; null when nothing was sent. */

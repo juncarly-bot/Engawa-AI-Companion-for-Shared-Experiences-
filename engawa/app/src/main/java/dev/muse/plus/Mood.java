@@ -11,6 +11,8 @@ final class Mood {
     private final float[] values = new float[BASE.length];
     private long updated;
     private MiruEmotionDynamics.State miru;
+    /** Phase 9 item 5: persistent multi-emotion state read after a single-event hold expires. */
+    private final EmotionContinuity continuity = new EmotionContinuity();
     private String emotion = "";
     private long emotionUntil;
 
@@ -41,7 +43,12 @@ final class Mood {
     }
 
     synchronized void event(String event, Double valence, Double arousal) {
+        event(event, valence, arousal, 0);
+    }
+
+    synchronized void event(String event, Double valence, Double arousal, double intensity) {
         relax(System.currentTimeMillis());
+        continuity.observe(android.os.SystemClock.elapsedRealtime(), event, continuityIntensity(event, valence, arousal, intensity));
         float[] delta = switch (event) {
             case "win", "pet", "funny","moved","shy" -> new float[]{.14f, .03f, 0, .08f, -.04f, 0, .03f, -.08f};
             case "loss", "sad","scared","frustrated" -> new float[]{-.08f, 0, 0, -.04f, .12f, .03f, 0, 0};
@@ -116,6 +123,11 @@ final class Mood {
                 default -> "idle";
             };
         }
+        var carried = continuity.snapshot(android.os.SystemClock.elapsedRealtime());
+        if (carried.intensity() >= .12 || carried.afterglow() >= .15) {
+            String carriedExpression = carried.expression();
+            if (!"idle".equals(carriedExpression)) return carriedExpression;
+        }
         if (values[3] < .3f) return "sleep";
         if (values[4] > .6f) return "worry";
         if (values[0] > .62f) return "happy";
@@ -124,6 +136,23 @@ final class Mood {
         if (miru.valence() > .5) return "happy";
         return "idle";
     }
+
+    private static double continuityIntensity(String event, Double valence, Double arousal, double intensity) {
+        if (Double.isFinite(intensity) && intensity > 0) return Math.min(1, intensity);
+        if (valence != null && arousal != null)
+            return Math.max(.25, Math.min(1, .55 + Math.abs(valence) * .3 + arousal * .15));
+        return switch (event == null ? "" : event) {
+            case "win", "funny", "moved", "pet" -> .8;
+            case "loss", "sad", "angry", "frustrated" -> .75;
+            case "surprise" -> .7;
+            case "scared", "worry", "tense", "disappointed" -> .65;
+            case "relief" -> .6;
+            default -> .5;
+        };
+    }
+
+    synchronized EmotionContinuity continuity() { return continuity; }
+    synchronized String continuitySummary() { return continuity.summary(android.os.SystemClock.elapsedRealtime()); }
 
     /** One of MoodMath.LABELS. It shapes tone and expression only; it never changes observed facts. */
     synchronized String label() {

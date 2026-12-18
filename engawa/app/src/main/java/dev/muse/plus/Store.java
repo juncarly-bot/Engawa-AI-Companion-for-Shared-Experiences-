@@ -16,7 +16,19 @@ final class Store extends SQLiteOpenHelper {
     private static Store instance;
     final SharedPreferences prefs;
     private final Context appContext;
+    /** Phase 9: lazily created Stage 4/5 memory archive over the existing narrative table (no new DB schema). */
+    private MemoryArchive archive;
     Context context() { return appContext; }
+
+    /** Migrates existing memory rows once, flushes the gzip archive and returns the shared archive. */
+    synchronized MemoryArchive memoryArchive() {
+        if (archive == null) {
+            archive = new MemoryArchive(narrative());
+            archive.migrate(rows("memory", 10000), System.currentTimeMillis());
+            archive.flush();
+        }
+        return archive;
+    }
 
     boolean localAudioOnly() {
         return flag("offline") || text("mode", "mock").equals(Ai.DEVICE);
@@ -213,8 +225,10 @@ final class Store extends SQLiteOpenHelper {
         java.util.Set<String> refs = new java.util.HashSet<>();
         for (JSONObject row : rows("memory", 10000)) {
             if (NarrativeMemory.tagged(title, row.optString("body"))) {
-                getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(row.optLong("id"))});
-                refs.add("entry:" + row.optLong("id"));
+                long rowId = row.optLong("id");
+                getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(rowId)});
+                if (archive != null) archive.delete(rowId); else MemoryArchive.markDeleted(narrative(), rowId);
+                refs.add("entry:" + rowId);
             }
         }
         java.util.Set<String> diaryRefs = new java.util.HashSet<>(refs);
@@ -230,6 +244,7 @@ final class Store extends SQLiteOpenHelper {
     }
     synchronized void delete(long id) {
         getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(id)});
+        if (archive != null) archive.delete(id); else MemoryArchive.markDeleted(narrative(), id);
         // Deleting a memory removes the diary sentence written from it.
         new Diary.Book(narrative()).forgetSource("entry:" + id, null);
     }
@@ -274,6 +289,7 @@ final class Store extends SQLiteOpenHelper {
         db.delete("narrative", null, null);
         db.delete("api_usage", null, null);
         db.execSQL("VACUUM");
+        archive = null;
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
     }
 

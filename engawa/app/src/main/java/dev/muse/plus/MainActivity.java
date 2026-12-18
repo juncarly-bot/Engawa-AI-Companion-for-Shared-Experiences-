@@ -1532,18 +1532,20 @@ public final class MainActivity extends Activity {
             store.usageBaseline();
             List<java.time.YearMonth> months = store.usageMonths();
             java.time.YearMonth month = months.contains(requested) ? requested : months.get(0);
-            var summary = ApiUsage.summarize(month, store.usageRows(month.toString()), java.time.LocalDate.now(),
+            var rows = store.usageRows(month.toString());
+            var detail = ApiUsage.detail(rows, month);
+            var summary = ApiUsage.summarize(month, rows, java.time.LocalDate.now(),
                     store.usageLegacy(), store.usageLogSince());
             runOnUiThread(() -> {
                 if (!"api".equals(page) || body.getParent() != root) return;
                 usageMonth = month;
                 body.removeAllViews();
-                renderUsage(body, summary, months);
+                renderUsage(body, summary, months, detail);
             });
         }, "usage-summary").start();
     }
 
-    private void renderUsage(LinearLayout body, ApiUsage.Month m, List<java.time.YearMonth> months) {
+    private void renderUsage(LinearLayout body, ApiUsage.Month m, List<java.time.YearMonth> months, ApiUsage.Detail detail) {
         boolean current = m.month().equals(java.time.YearMonth.now());
         // Month switcher: months are newest first.
         int at = months.indexOf(m.month());
@@ -1580,6 +1582,25 @@ public final class MainActivity extends Activity {
         Ui.spaced(total, stats, 12);
         Ui.spaced(body, total, 10);
 
+        LinearLayout measured = Ui.card(this);
+        measured.addView(Ui.title(this, "実測値と推計値", 15));
+        LinearLayout tokens = Ui.row(this);
+        tokens.addView(stat("入力トークン（実測）", detail.reported() == 0 ? "—" : String.format(java.util.Locale.ROOT, "%,d", detail.inputTokens())),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        tokens.addView(stat("出力トークン（実測）", detail.reported() == 0 ? "—" : String.format(java.util.Locale.ROOT, "%,d", detail.outputTokens())),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        Ui.spaced(measured, tokens, 8);
+        LinearLayout extra = Ui.row(this);
+        extra.addView(stat("画像処理（画面理解）", detail.imageCalls() + " 回"), new LinearLayout.LayoutParams(0, -2, 1));
+        extra.addView(stat("キャッシュ利用（実測）", detail.cacheTotalTokens() <= 0 ? "不明"
+                : detail.cacheHitTokens() + " / " + detail.cacheTotalTokens()), new LinearLayout.LayoutParams(0, -2, 1));
+        Ui.spaced(measured, extra, 8);
+        LinearLayout outcomes = Ui.row(this);
+        outcomes.addView(stat("使用量報告あり", detail.reported() + " 回"), new LinearLayout.LayoutParams(0, -2, 1));
+        outcomes.addView(stat("未報告・拒否", (detail.unreported() + detail.rejected()) + " 回"), new LinearLayout.LayoutParams(0, -2, 1));
+        Ui.spaced(measured, outcomes, 8);
+        Ui.spaced(body, measured, 10);
+
         LinearLayout daily = Ui.card(this);
         daily.addView(Ui.title(this, "日別の費用", 15));
         int today = current ? java.time.LocalDate.now().getDayOfMonth() - 1 : -1;
@@ -1608,7 +1629,9 @@ public final class MainActivity extends Activity {
         }
         Ui.spaced(body, purposes, 10);
 
-        StringBuilder note = new StringBuilder("金額は推定です（DeepSeek の公表単価、1 USD = 150円）。公式の請求額とは異なります。");
+        StringBuilder note = new StringBuilder("呼び出し回数・入力/出力トークン・キャッシュ利用は DeepSeek の応答で計測した実測値です。金額は推定です（DeepSeek の公表単価、1 USD = 150円）。公式の請求額とは異なります。");
+        note.append("\n画像処理回数は画面・状況理解として送信した呼び出し回数です（画像フラグ別の保存はしていないため用途ベースの集計）。");
+        note.append("\n開発用の DeepSeek 利用はアプリ内の集計に含まれません。");
         if (m.unknown() > 0) note.append("\n使用量が返らなかった ").append(m.unknown()).append(" 回は費用不明として金額に含めていません。");
         if (m.legacy() != null) note.append("\n記録開始前の今月分は合計のみで、日別・用途別には含みません。");
         TextView foot = Ui.text(this, note.toString(), 11, Ui.MUTED);

@@ -29,12 +29,15 @@ public final class ScreenAccess extends AccessibilityService {
      * feeds AutonomyTypes.Frame instead of the hardcoded 0.0. Older constructors keep zeroed stats.
      */
     record Frame(String app, String text, long hash, String image, long capturedAt, String lower,
-                 VisualStats.Stats stats) {
+                 VisualStats.Stats stats, ScreenChangeAnalyzer.Grid grid) {
+        Frame(String app, String text, long hash, String image, long capturedAt, String lower, VisualStats.Stats stats) {
+            this(app, text, hash, image, capturedAt, lower, stats, ScreenChangeAnalyzer.Grid.EMPTY);
+        }
         Frame(String app, String text, long hash, String image, long capturedAt, String lower) {
-            this(app, text, hash, image, capturedAt, lower, VisualStats.Stats.EMPTY);
+            this(app, text, hash, image, capturedAt, lower, VisualStats.Stats.EMPTY, ScreenChangeAnalyzer.Grid.EMPTY);
         }
         Frame(String app, String text, long hash, String image, long capturedAt) {
-            this(app, text, hash, image, capturedAt, null, VisualStats.Stats.EMPTY);
+            this(app, text, hash, image, capturedAt, null, VisualStats.Stats.EMPTY, ScreenChangeAnalyzer.Grid.EMPTY);
         }
         double motionScore() { return stats.motionScore(); }
         double borderRedRatio() { return stats.borderRedRatio(); }
@@ -234,12 +237,13 @@ public final class ScreenAccess extends AccessibilityService {
                 long hash = differenceHash(scaled);
                 // ~1 ms, 0 MB extra model: border red / centre gold / Laplacian motion / brightness (research Tier 1C).
                 VisualStats.Stats stats = visualStats(scaled);
+                ScreenChangeAnalyzer.Grid grid = screenGrid(scaled);
                 int height=scaled.getHeight();
                 String image = includeImage ? jpeg(scaled) : "";
                 // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
                 main.removeCallbacks(timeout);
                 Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", null, hash, image,
-                        stats, success, failure);
+                        stats, grid, success, failure);
                 main.postDelayed(textFallback, 5500);
                 try {
                     ensureOcr(ScreenAccess.this);
@@ -263,12 +267,12 @@ public final class ScreenAccess extends AccessibilityService {
                                     lines.add(line.getText().replaceAll("\\s+",""));
                             }
                         completeFrame(started, timeout, target, structure, recognized,
-                                result.isSuccessful()?String.join(" ",lines):null, hash, image, stats, success, failure);
+                                result.isSuccessful()?String.join(" ",lines):null, hash, image, stats, grid, success, failure);
                     });
                 } catch (RuntimeException error) {
                     main.removeCallbacks(textFallback);
                     scaled.recycle();
-                    completeFrame(started, timeout, target, structure, "", null, hash, image, stats, success, failure);
+                    completeFrame(started, timeout, target, structure, "", null, hash, image, stats, grid, success, failure);
                 }
             }
         }); } catch (SecurityException | IllegalStateException error) {
@@ -293,9 +297,24 @@ public final class ScreenAccess extends AccessibilityService {
         }
     }
 
+    /** Phase 9: 32x18 luminance grid for dynamic region/pan/subtitle/HUD change analysis (pure Java, tiny). */
+    private static ScreenChangeAnalyzer.Grid screenGrid(Bitmap bitmap) {
+        try {
+            int w = 32, h = 18;
+            Bitmap small = bitmap.getWidth() == w && bitmap.getHeight() == h ? bitmap
+                    : Bitmap.createScaledBitmap(bitmap, w, h, true);
+            int[] pixels = new int[w * h];
+            small.getPixels(pixels, 0, w, 0, 0, w, h);
+            if (small != bitmap) small.recycle();
+            return ScreenChangeAnalyzer.Grid.fromArgb(pixels, w, h, w, h);
+        } catch (RuntimeException | OutOfMemoryError unavailable) {
+            return ScreenChangeAnalyzer.Grid.EMPTY;
+        }
+    }
+
     private void completeFrame(long started, Runnable timeout, Target target, String structure,
                                String recognized, String lower, long hash, String image, VisualStats.Stats stats,
-                               Consumer<Frame> success, Consumer<String> failure) {
+                               ScreenChangeAnalyzer.Grid grid, Consumer<Frame> success, Consumer<String> failure) {
         if (!pending(started)) return;
         finish(timeout);
         if (!target.equals(target()) || treeText(target.id()) == null) {
@@ -304,7 +323,7 @@ public final class ScreenAccess extends AccessibilityService {
         }
         String text = structure + "\n" + recognized;
         if (Rules.confidential(text)) { failure.accept("機密情報を検出したため観察を休止"); return; }
-        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower, stats));
+        success.accept(new Frame(target.app(), text.substring(0, Math.min(text.length(), 4500)), hash, image, started, lower, stats, grid));
     }
 
     private boolean pending(long started) { return captureInFlight && started == lastCapture; }

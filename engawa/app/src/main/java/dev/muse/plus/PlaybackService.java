@@ -3,6 +3,7 @@ package dev.muse.plus;
 import android.app.*;
 import android.content.Intent;
 import android.media.*;
+import android.media.audiofx.AcousticEchoCanceler;
 import android.media.projection.*;
 import android.os.*;
 import android.widget.Toast;
@@ -20,6 +21,13 @@ public final class PlaybackService extends Service {
 
     private YamNet yam;
     private PlaybackWords words;
+    /** Phase 9 item 4: route/AEC aware echo guard. Current capture is playback-only (no microphone path). */
+    private final AudioEchoGuard echoGuard=new AudioEchoGuard();
+    private volatile AudioEchoGuard.Decision echoDecision;
+    private volatile AudioEchoGuard.Route echoRoute=AudioEchoGuard.Route.UNKNOWN;
+    private volatile boolean aecAvailable;
+    AudioEchoGuard.Decision echoDecision(){return echoDecision;}
+    String echoSummary(){var d=echoDecision;return d==null?"echo pending":d.describe();}
     private volatile boolean loaded;
     public IBinder onBind(Intent i){return null;}
     public int onStartCommand(Intent i,int flags,int id){
@@ -53,8 +61,25 @@ public final class PlaybackService extends Service {
     private boolean allowed(){ return PlaybackGate.allowed(inputs()); }
     private void pause(){
         running=false;session.stop();
+        echoGuard.reset();echoDecision=null;
         if(yam!=null){yam.close();yam=null;}
         if(words!=null){words.close();words=null;}
+    }
+    /** Output route and AEC availability, used only to classify audio; no microphone is captured by PlaybackService. */
+    private AudioEchoGuard.Route detectRoute(){
+        try{
+            AudioManager am=getSystemService(AudioManager.class);
+            if(am==null)return AudioEchoGuard.Route.UNKNOWN;
+            boolean speaker=false,headset=false,bluetooth=false;
+            for(var device:am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)){
+                int type=device.getType();
+                if(type==AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || type==AudioDeviceInfo.TYPE_BLUETOOTH_SCO)bluetooth=true;
+                else if(type==AudioDeviceInfo.TYPE_WIRED_HEADSET || type==AudioDeviceInfo.TYPE_WIRED_HEADPHONES
+                        || type==AudioDeviceInfo.TYPE_USB_HEADSET)headset=true;
+                else if(type==AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)speaker=true;
+            }
+            return AudioEchoGuard.routeOf(speaker,headset,bluetooth);
+        }catch(RuntimeException unavailable){return AudioEchoGuard.Route.UNKNOWN;}
     }
     private boolean bind(String candidate){
         try {
@@ -107,6 +132,8 @@ public final class PlaybackService extends Service {
             // Silero VAD v5 through the bundled sherpa-onnx AAR; missing model or failure keeps the -49 dB energy gate.
             gate=SileroVadGate.of(SileroVad.open(this));
             final SileroVadGate vadGate=gate;
+            aecAvailable=AcousticEchoCanceler.isAvailable();
+            echoRoute=detectRoute();
             boolean priority=false;
             PhraseBuffer phrases=new PhraseBuffer();
             // Bounded per-consumer queues (Tier 1E): a slow decode can never stall capture or VAD.
@@ -128,6 +155,8 @@ public final class PlaybackService extends Service {
                 var cue=sound.analyze(block);
                 var vad=vadGate.accept(block);
                 boolean active=vad.available()?vad.active():cue.busy();
+                echoDecision=echoGuard.observe(blockStart,new AudioEchoGuard.Inputs(false,aecAvailable,echoRoute,
+                        active,vad.available()?vad.probability():(cue.busy()?.5:0),cue.db(),0,-90,false,0,vad.onset()));
                 priority|=cue.salient()||vad.onset();
                 short[] sample=phrases.push(block,active,loaded);
                 boolean important=priority;
