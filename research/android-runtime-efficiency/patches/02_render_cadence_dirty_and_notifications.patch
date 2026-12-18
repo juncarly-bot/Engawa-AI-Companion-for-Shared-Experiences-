@@ -1,0 +1,121 @@
+diff --git a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+index 01b30fe..b627117 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
++++ b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+@@ -262,7 +262,17 @@ public final class MuseOverlay extends Service {
+                 saving = conserveObservationPower();
+                 powerCheck = now + 30000;
+             }
+-            main.postDelayed(this, speaking ? 120 : blink ? (nativePack()?130:250) : saving ? 400 : 160);
++            // Candidate B: sleep until the next blink or state change instead of a fixed 160 ms tick.
++            long tickDelay;
++            if (blink) tickDelay = nativePack() ? 130 : 250;
++            else if (speaking) tickDelay = 120;
++            else if (animation != null || routineAnimation != null) tickDelay = 160;
++            else if (saving) tickDelay = 400;
++            else {
++                tickDelay = 300;
++                if (allowBlink && nextBlink > now) tickDelay = Math.max(60, Math.min(tickDelay, nextBlink - now));
++            }
++            main.postDelayed(this, tickDelay);
+         }
+     };
+     private final ViewingSession session=new ViewingSession();
+@@ -615,7 +625,10 @@ public final class MuseOverlay extends Service {
+         state(running ? "操作中 · ボタンで中断" : "待機中");
+     }
+ 
++    private long lastStateNotifyAt;
++    private String lastNotifiedState = "";
+     private void state(String value) {
++        long notifyNow = SystemClock.uptimeMillis();
+         if (badge != null) {
+             String marker = switch (value) {
+                 case "画面を観察中" -> "観察";
+@@ -634,7 +647,14 @@ public final class MuseOverlay extends Service {
+             }
+             badge.setContentDescription("Engawa " + value + (PhoneTools.running() ? "、中断" : "、会話を開く"));
+         }
+-        getSystemService(NotificationManager.class).notify(301, notification(value));
++        // Candidate B: transient states (画面を観察中 / 観察待機中 / 思考中) are at most one
++        // notification update per second; idle and speaking transitions are immediate.
++        boolean urgent = "待機中".equals(value) || "発言中".equals(value);
++        if (!value.equals(lastNotifiedState) && (urgent || notifyNow - lastStateNotifyAt >= 1000)) {
++            getSystemService(NotificationManager.class).notify(301, notification(value));
++            lastNotifiedState = value;
++            lastStateNotifyAt = notifyNow;
++        }
+     }
+ 
+     private void breathe(TextView character) {
+diff --git a/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java b/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
+index 8062f98..12cb65f 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
++++ b/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
+@@ -85,6 +85,14 @@ final class WebpMascot extends Drawable {
+     private float amplitude = 1f;
+     private String lastValidKey = "expressions/idle";
+     private Bitmap idleBitmap;
++    // Candidate B: only invalidate when an input actually changes, and back off idle draws.
++    private String lastUpdateKey = "";
++    private String lastContentKey = "";
++    private long stateChangedAt = SystemClock.elapsedRealtime();
++    private int renderCapMs = 0;
++
++    /** Optional thermal / power render cap from RuntimeBudget (0 = no cap). */
++    void setRenderCap(int capMs) { this.renderCapMs = Math.max(0, capMs); }
+ 
+     // Smoothly damped transform state to eliminate sudden start/end snaps and breathing collisions.
+     private float curX, curY, curAngle, curZoom;
+@@ -171,9 +179,23 @@ final class WebpMascot extends Drawable {
+ 
+     void update(String expression, String stage, long life, boolean walk, boolean speaking, String mouth,
+                 boolean blink, boolean breathing, boolean saving, float amplitude) {
++        long now = SystemClock.elapsedRealtime();
++        String contentKey = expression + "/" + stage + "/" + walk + "/" + speaking + "/" + mouth + "/"
++                + breathing + "/" + saving + "/" + amplitude + "/" + facing + "/" + Math.round(facingAngle);
++        String fullKey = contentKey + "/" + blink;
++        boolean contentChanged = !contentKey.equals(lastContentKey);
++        if (!fullKey.equals(lastUpdateKey)) {
++            lastUpdateKey = fullKey;
++            invalidateSelf();
++        }
++        if (contentChanged) {
++            lastContentKey = contentKey;
++            stateChangedAt = now;
++            invalidateSelf();
++        }
+         face = expression;
+         this.stage = stage;
+-        lifeStart = SystemClock.elapsedRealtime() - life;
++        this.lifeStart = now - life;
+         this.walking = walk;
+         this.speaking = speaking;
+         this.mouth = mouth;
+@@ -181,7 +203,6 @@ final class WebpMascot extends Drawable {
+         this.breathing = breathing;
+         this.saving = saving;
+         this.amplitude = amplitude;
+-        invalidateSelf();
+     }
+ 
+     private String cacheKey(String key) { return maxDecodeDim + ":" + key; }
+@@ -414,7 +435,17 @@ final class WebpMascot extends Drawable {
+         c.restoreToCount(saved);
+ 
+         if (!saving && amplitude > 0) {
+-            scheduleSelf(tick, SystemClock.uptimeMillis() + (action.isEmpty() || action.equals("sleep") ? 72 : 38));
++            // Candidate B: 38 ms while a clip/action plays (unchanged smoothness), 84 ms idle,
++            // 160 ms after 10 s without a content change (blink does not reset the timer).
++            // A thermal/power cap from RuntimeBudget can only slow this down.
++            int intervalMs;
++            if (action.isEmpty() || action.equals("sleep")) {
++                intervalMs = now - stateChangedAt >= 10_000L ? 160 : 84;
++            } else {
++                intervalMs = 38;
++            }
++            if (renderCapMs > 0) intervalMs = Math.max(intervalMs, renderCapMs);
++            scheduleSelf(tick, SystemClock.uptimeMillis() + intervalMs);
+         }
+     }
+ 

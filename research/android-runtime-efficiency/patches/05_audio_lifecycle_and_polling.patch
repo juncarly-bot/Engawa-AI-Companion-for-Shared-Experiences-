@@ -1,0 +1,453 @@
+diff --git a/engawa/app/src/main/java/dev/muse/plus/AudioBlockPool.java b/engawa/app/src/main/java/dev/muse/plus/AudioBlockPool.java
+new file mode 100644
+index 0000000..ea5f4e1
+--- /dev/null
++++ b/engawa/app/src/main/java/dev/muse/plus/AudioBlockPool.java
+@@ -0,0 +1,38 @@
++package dev.muse.plus;
++
++/**
++ * Candidate D(5): bounded pool of 4000-sample mono PCM blocks. Baseline
++ * PlaybackService.capture() allocates `new short[4000]` every 250 ms (8 KB x 4/s).
++ * 24 blocks = 192 KB covers the bounded YAMNet (8), ASR (2), UI (8) and current block.
++ * acquire/release are synchronized because blocks are recycled from the main-thread drain.
++ */
++final class AudioBlockPool {
++    static final int BLOCK_SAMPLES = 4000;
++    private final short[][] free;
++    private int top;
++    private int overflow;
++
++    AudioBlockPool(int capacity) {
++        if (capacity < 4) throw new IllegalArgumentException("capacity");
++        free = new short[capacity][];
++        for (int i = 0; i < capacity; i++) free[i] = new short[BLOCK_SAMPLES];
++        top = capacity;
++    }
++
++    synchronized short[] acquire() {
++        if (top == 0) {
++            // Never stall the capture thread: fall back to a fresh block on overflow.
++            overflow++;
++            return new short[BLOCK_SAMPLES];
++        }
++        return free[--top];
++    }
++
++    synchronized void release(short[] block) {
++        if (block == null || block.length != BLOCK_SAMPLES) return;
++        if (top < free.length) free[top++] = block;
++    }
++
++    synchronized int overflow() { return overflow; }
++    synchronized int capacity() { return free.length; }
++}
+diff --git a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+index 3465d6c..9edab1e 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
++++ b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+@@ -53,6 +53,7 @@ public final class MuseOverlay extends Service {
+                 saveNarrative.run();
+                 main.removeCallbacks(dailyTick);
+                 saveWellbeing();
++                PlaybackService.kick();
+                 life.pause(SystemClock.elapsedRealtime());
+                 cancelObservation();
+                 resetScene();
+@@ -63,6 +64,13 @@ public final class MuseOverlay extends Service {
+                 if (restMove != null) restMove.cancel();
+             } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
+                 armDailyTick(20000);
++                PlaybackService.kick();
++                // Candidate D(5): resume observation from the screen-on event instead of waiting
++                // for the recover safety poll (now 20 s).
++                if (eligible() && !main.hasCallbacks(observe) && ScreenAccess.active != null) {
++                    String foreground = ScreenAccess.active.foregroundApp();
++                    if (!foreground.isEmpty() && store.permitted(foreground)) schedule(foreground);
++                }
+                 TextView character = badge;
+                 if (character != null && !expanded) {
+                     main.removeCallbacks(expressionUpdate);
+@@ -1518,7 +1526,7 @@ public final class MuseOverlay extends Service {
+         }
+     }
+     private void scheduleNarrativeSave() { main.removeCallbacks(saveNarrative); main.postDelayed(saveNarrative, 30000); }
+-    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();}
++    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();PlaybackService.kick();}
+ 
+     // A transition can happen while the IME is still open or before the service binds.
+     // Re-arm only a missing observation. Do not reset the debounce timer on static screens.
+@@ -1529,7 +1537,8 @@ public final class MuseOverlay extends Service {
+                 String app=ScreenAccess.active.foregroundApp();
+                 if(!app.isEmpty() && (!main.hasCallbacks(observe) || !app.equals(packageHint)))schedule(app);
+             }
+-            main.postDelayed(this,conserveObservationPower()?30000:10000);
++            // Candidate D(5): 20 s safety poll; screen-on and app events schedule/resume directly.
++            main.postDelayed(this,20000);
+         }
+     };
+ 
+@@ -1584,6 +1593,7 @@ public final class MuseOverlay extends Service {
+                             .addCategory(android.content.Intent.CATEGORY_HOME),
+                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+             atHome=launcher!=null && launcher.activityInfo!=null && pkg.equals(launcher.activityInfo.packageName);
++            PlaybackService.kick();
+         }
+         long now = SystemClock.elapsedRealtime();
+         if (firstChangeAt == 0) firstChangeAt = now;
+diff --git a/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java b/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
+index ad08588..b5494b5 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
++++ b/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
+@@ -21,6 +21,16 @@ public final class PlaybackService extends Service {
+ 
+     private YamNet yam;
+     private PlaybackWords words;
++    // Candidate D(5): retain Silero VAD / YAMNet / SenseVoice across short pauses and unload
++    // after ENGINE_IDLE_UNLOAD_MS. Baseline pause() closed both engines on every screen-off.
++    private SileroVadGate retainedVadGate;
++    private final VadSilenceGate vadSilenceGate=new VadSilenceGate();
++    private long pausedAt;
++    private static final long ENGINE_IDLE_UNLOAD_MS=300_000L;
++    private static final long POLL_MS=3_000L;
++    private static volatile PlaybackService active;
++    private boolean pollScheduled;
++    private final Runnable pollRunnable=()->{pollScheduled=false;pollOnce();};
+     /** Phase 9 item 4: route/AEC aware echo guard. Current capture is playback-only (no microphone path). */
+     private final AudioEchoGuard echoGuard=new AudioEchoGuard();
+     private volatile AudioEchoGuard.Decision echoDecision;
+@@ -44,7 +54,8 @@ public final class PlaybackService extends Service {
+             projection.registerCallback(new MediaProjection.Callback(){
+                 @Override public void onStop(){shutdown();stopSelf();}
+             },main);
+-            poll();
++            active=this;
++            pollOnce();
+         }catch(Exception e){failed();}
+         return START_NOT_STICKY;
+     }
+@@ -62,8 +73,15 @@ public final class PlaybackService extends Service {
+     private void pause(){
+         running=false;session.stop();
+         echoGuard.reset();echoDecision=null;
++        pausedAt=SystemClock.uptimeMillis();
++        if(retainedVadGate!=null)retainedVadGate.reset();
++        vadSilenceGate.reset();
++        // Engines stay loaded; pollOnce() calls unloadEngines() after ENGINE_IDLE_UNLOAD_MS.
++    }
++    private void unloadEngines(){
+         if(yam!=null){yam.close();yam=null;}
+         if(words!=null){words.close();words=null;}
++        if(retainedVadGate!=null){retainedVadGate.close();retainedVadGate=null;}
+     }
+     /** Output route and AEC availability, used only to classify audio; no microphone is captured by PlaybackService. */
+     private AudioEchoGuard.Route detectRoute(){
+@@ -92,9 +110,29 @@ public final class PlaybackService extends Service {
+             return true;
+         }catch(Exception unavailable){return false;}
+     }
+-    private void poll(){
++    /** Event-driven wake from MuseOverlay (app change, screen on/off) without restarting the timer chain. */
++    static void kick(){
++        PlaybackService service=active;
++        if(service==null)return;
++        service.main.post(()->{
++            if(service.closed)return;
++            service.main.removeCallbacks(service.pollRunnable);
++            service.pollScheduled=false;
++            service.pollOnce();
++        });
++    }
++    private void schedulePoll(long delayMs){
++        if(closed || pollScheduled)return;
++        pollScheduled=true;
++        main.postDelayed(pollRunnable,delayMs);
++    }
++    private void pollOnce(){
+         if(closed)return;
+         if(MuseOverlay.active==null || !Store.get(this).flag("observe")){shutdown();stopSelf();return;}
++        if(!running && pausedAt>0 && SystemClock.uptimeMillis()-pausedAt>=ENGINE_IDLE_UNLOAD_MS
++                && (yam!=null || words!=null || retainedVadGate!=null)){
++            unloadEngines();
++        }
+         var access=ScreenAccess.active;
+         String next=access==null?"":access.foregroundApp();
+         if(!app.equals(next)){
+@@ -110,7 +148,8 @@ public final class PlaybackService extends Service {
+             var bound=config;
+             new Thread(()->capture(token,bound),"EngawaPlayback").start();
+         }
+-        main.postDelayed(this::poll,750);
++        // Candidate D(5): 3 s safety poll instead of 750 ms; state transitions call kick().
++        schedulePoll(POLL_MS);
+     }
+     /** One 250 ms PCM block for a consumer channel (read-only after the capture thread publishes it). */
+     private record Block(short[] pcm,long start,long end,boolean active){}
+@@ -120,7 +159,14 @@ public final class PlaybackService extends Service {
+     @android.annotation.SuppressLint("MissingPermission")
+     private void capture(int token,AudioPlaybackCaptureConfiguration bound){
+         AudioRecord record=null;
+-        SileroVadGate gate=null;
++        SileroVadGate vadGate;
++        synchronized(this){
++            if(retainedVadGate==null || (!retainedVadGate.available() && SoundModel.vadReady(this)))
++                retainedVadGate=SileroVadGate.of(SileroVad.open(this));
++            retainedVadGate.reset();
++            vadGate=retainedVadGate;
++        }
++        vadSilenceGate.reset();
+         try{
+             record=new AudioRecord.Builder().setAudioPlaybackCaptureConfig(bound)
+                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000)
+@@ -130,8 +176,8 @@ public final class PlaybackService extends Service {
+             var sound=new SoundWindow();
+             boolean installed=SoundModel.yam(this).isFile(), asr=SoundModel.ready(this);
+             // Silero VAD v5 through the bundled sherpa-onnx AAR; missing model or failure keeps the -49 dB energy gate.
+-            gate=SileroVadGate.of(SileroVad.open(this));
+-            final SileroVadGate vadGate=gate;
++            // (Candidate D(5): vadGate is the retained per-service gate created above.)
++            AudioBlockPool pool=new AudioBlockPool(24);
+             aecAvailable=AcousticEchoCanceler.isAvailable();
+             echoRoute=detectRoute();
+             boolean priority=false;
+@@ -148,12 +194,14 @@ public final class PlaybackService extends Service {
+                 // Phase 8: audio events are intervals on the same uptimeMillis clock as video observations. A block is
+                 // [blockStart, blockEnd]; the UI/acoustic/memory timestamps use the content start, not post-decode time.
+                 long blockStart=SystemClock.uptimeMillis();
+-                short[] block=new short[4000];
++                short[] block=pool.acquire();
+                 int n=record.read(block,0,block.length);
+                 if(n!=block.length)throw new IllegalStateException();
+                 long blockEnd=SystemClock.uptimeMillis();
+                 var cue=sound.analyze(block);
+-                var vad=vadGate.accept(block);
++                int peak=0;
++                for(int i=0;i<block.length;i++){int v=block[i];if(v<0)v=-v;if(v>peak)peak=v;}
++                var vad=vadSilenceGate.onBlock(peak/32768f)?SileroVadGate.State.quiet():vadGate.accept(block);
+                 boolean active=vad.available()?vad.active():cue.busy();
+                 echoDecision=echoGuard.observe(blockStart,new AudioEchoGuard.Inputs(false,aecAvailable,echoRoute,
+                         active,vad.available()?vad.probability():(cue.busy()?.5:0),cue.db(),0,-90,false,0,vad.onset()));
+@@ -162,7 +210,12 @@ public final class PlaybackService extends Service {
+                 boolean important=priority;
+                 if(sample!=null)priority=false;
+                 long at=blockStart;
+-                if(installed && Store.get(this).flag("yamnet"))AudioFanout.offer(yamQueue,new Block(block,blockStart,blockEnd,active),blockEnd);
++                boolean yamOffered=false;
++                if(installed && Store.get(this).flag("yamnet")){
++                    AudioFanout.offer(yamQueue,new Block(block,blockStart,blockEnd,active),blockEnd);
++                    yamOffered=true;
++                }
++                if(!yamOffered)pool.release(block);
+                 if(asr && sample!=null){
+                     long phraseEnd=blockEnd;
+                     long phraseStart=phraseEnd-Math.max(0,sample.length*1000L/16000L);
+@@ -182,33 +235,37 @@ public final class PlaybackService extends Service {
+                         MuseOverlay.active.vad(app,blockStart,vad);
+                     });
+                 }
+-                if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy);
++                if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy,pool);
+                 if(asr && asrQueue.depth()>0 && asrBusy.compareAndSet(false,true))drainAsr(token,asrQueue,asrBusy);
+             }
+         }catch(Exception e){main.post(()->{if(session.current(token))failed();});}
+-        finally{if(gate!=null)gate.close();if(record!=null)record.release();}
++        finally{if(record!=null)record.release();}
+     }
+     /** Pushes bounded blocks to YamNet on the main thread; inference stays on YamNet's single worker. */
+-    private void drainYam(int token,AudioFanout.Channel<Block> queue,java.util.concurrent.atomic.AtomicBoolean busy){
++    private void drainYam(int token,AudioFanout.Channel<Block> queue,java.util.concurrent.atomic.AtomicBoolean busy,AudioBlockPool pool){
+         main.post(()->{
+             try{
+                 Block item;
+                 while(session.current(token) && (item=queue.poll())!=null){
+-                    if(!allowed())break;
+-                    if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
+-                    if(SystemClock.uptimeMillis()-item.end()>2000)continue;
+-                    // Candidate C: thermal / power budget gates the YAMNet stride (paused at SEVERE).
+-                    var budget=MuseOverlay.active==null?null:MuseOverlay.active.budgetState();
+-                    if(budget==null || budget.yamnetIntervalMs()<=0)continue;
+-                    if(yam==null)yam=new YamNet(SoundModel.yam(this));
+-                    final Block block=item;
+-                    yam.push(block.pcm(),block.start(),block.active(),budget.yamnetIntervalMs(),hits->{
+-                        if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
+-                    });
++                    try{
++                        if(!allowed())break;
++                        if(MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
++                        if(SystemClock.uptimeMillis()-item.end()>2000)continue;
++                        // Candidate C: thermal / power budget gates the YAMNet stride (paused at SEVERE).
++                        var budget=MuseOverlay.active==null?null:MuseOverlay.active.budgetState();
++                        if(budget==null || budget.yamnetIntervalMs()<=0)continue;
++                        if(yam==null)yam=new YamNet(SoundModel.yam(this));
++                        final Block block=item;
++                        yam.push(block.pcm(),block.start(),block.active(),budget.yamnetIntervalMs(),hits->{
++                            if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
++                        });
++                    } finally {
++                        pool.release(item.pcm());
++                    }
+                 }
+             }finally{
+                 busy.set(false);
+-                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy);
++                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy,pool);
+             }
+         });
+     }
+@@ -250,7 +307,8 @@ public final class PlaybackService extends Service {
+     }
+     private void shutdown(){
+         if(closed)return;
+-        closed=true;pause();main.removeCallbacksAndMessages(null);
++        closed=true;pause();unloadEngines();main.removeCallbacksAndMessages(null);pollScheduled=false;
++        if(active==this)active=null;
+         if(MuseOverlay.active!=null)MuseOverlay.active.clearAudio();
+         if(projection!=null)projection.stop();
+     }
+diff --git a/engawa/app/src/main/java/dev/muse/plus/PlaybackWords.java b/engawa/app/src/main/java/dev/muse/plus/PlaybackWords.java
+index e8e041c..3c86b8a 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/PlaybackWords.java
++++ b/engawa/app/src/main/java/dev/muse/plus/PlaybackWords.java
+@@ -46,6 +46,8 @@ final class PlaybackWords {
+     private String previous="";
+     private long previousEnd;
+     private volatile long decodeMs;
++    // Candidate D(5): reusable worker-thread float buffer (one decode at a time).
++    private float[] floatScratch=new float[0];
+     boolean loaded(){return queue.depth()>1 || decodeMs>3000;}
+     int pending(){return queue.depth();}
+     void start(Context c,short[] pcm,Consumer<Result> callback){
+@@ -91,8 +93,9 @@ final class PlaybackWords {
+                 }
+                 if(closed)return;
+                 var stream=engine.createStream();
++                float[] samples=floatScratch;
++                if(samples.length<pcm.length){samples=new float[pcm.length];floatScratch=samples;}
+                 try{
+-                    float[] samples=new float[pcm.length];
+                     for(int i=0;i<pcm.length;i++)samples[i]=pcm[i]/32768f;
+                     stream.acceptWaveform(samples,16000);
+                     engine.decode(stream);
+@@ -115,7 +118,10 @@ final class PlaybackWords {
+                         if(stats!=null)stats.delivered(Math.max(0,android.os.SystemClock.uptimeMillis()-clip.end()),decodeSpent);
+                         clip.delivery().accept(result);
+                     });
+-                }finally{stream.release();}
++                }finally{
++                    java.util.Arrays.fill(samples,0,pcm.length,0f);
++                    stream.release();
++                }
+             }catch(RuntimeException | LinkageError | OutOfMemoryError e){
+                 main.post(()->{if(!closed)android.widget.Toast.makeText(context,"端末内音声認識を停止しました",android.widget.Toast.LENGTH_LONG).show();});
+                 int pending=queue.depth();
+diff --git a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+index c39664f..7e488c7 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
++++ b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+@@ -136,9 +136,21 @@ public final class ScreenAccess extends AccessibilityService {
+         return text!=null && text.contains(query);
+     }
+     boolean gestureAllowed() { return target() != null; }
++    // Candidate D(5): playback gate checks called ~8-10 times/s from the audio path used to run a
++    // full 600-node treeText scan each time. Cache the result for 1 s (window/permission changes
++    // are still revalidated every second and the PlaybackGate generation guards stale work).
++    private String safeApp="";
++    private boolean safeResult;
++    private long safeUntil;
+     boolean playbackSafe(String app) {
++        long now=SystemClock.uptimeMillis();
++        if(now<safeUntil && app!=null && app.equals(safeApp))return safeResult;
+         Target current=target();
+-        return current!=null && current.app().equals(app) && treeText(current.id())!=null;
++        boolean ok=current!=null && current.app().equals(app) && treeText(current.id())!=null;
++        safeApp=app==null?"":app;
++        safeResult=ok;
++        safeUntil=now+1000;
++        return ok;
+     }
+     boolean stillOn(String app) {
+         Target current = target();
+diff --git a/engawa/app/src/main/java/dev/muse/plus/SileroVadGate.java b/engawa/app/src/main/java/dev/muse/plus/SileroVadGate.java
+index 83eb3ce..12b62da 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/SileroVadGate.java
++++ b/engawa/app/src/main/java/dev/muse/plus/SileroVadGate.java
+@@ -27,6 +27,11 @@ final class SileroVadGate {
+     record State(boolean available, boolean speech, boolean onset, boolean offset, boolean turnGap,
+                  boolean gapArmed, float probability, int speechMs, int silenceMs) {
+         static State unavailable() { return new State(false, false, false, false, false, false, 0f, 0, 0); }
++        /**
++         * Candidate D(5): the model was intentionally skipped on digital silence by
++         * VadSilenceGate. Treated as available silence for phrase segmentation and echo gating.
++         */
++        static State quiet() { return new State(true, false, false, false, false, false, 0f, 0, 0); }
+         /** Speech active for phrase segmentation (short pauses below minSilence are bridged). */
+         boolean active() { return available && speech; }
+         /** A speaker turn gap happened within the last closed phrase (persists until speech resumes). */
+diff --git a/engawa/app/src/main/java/dev/muse/plus/VadSilenceGate.java b/engawa/app/src/main/java/dev/muse/plus/VadSilenceGate.java
+new file mode 100644
+index 0000000..effb7cd
+--- /dev/null
++++ b/engawa/app/src/main/java/dev/muse/plus/VadSilenceGate.java
+@@ -0,0 +1,23 @@
++package dev.muse.plus;
++
++/**
++ * Candidate D(5): energy pre-gate in front of Silero VAD. Only after two consecutive
++ * near-digital-silence blocks (peak below -54 dBFS) are the 7-8 Silero windows skipped;
++ * any louder block immediately re-enables the model, so speech over playback audio is
++ * never gated by this class.
++ */
++final class VadSilenceGate {
++    static final int BYPASS_BLOCKS = 2;
++    static final float SILENCE_PEAK = 0.002f; // 0.002 full-scale = -54 dBFS
++    private int quietBlocks;
++    private boolean bypassed;
++
++    boolean onBlock(float peakAmplitude) {
++        if (peakAmplitude < SILENCE_PEAK) quietBlocks++;
++        else { quietBlocks = 0; bypassed = false; }
++        bypassed = quietBlocks >= BYPASS_BLOCKS;
++        return bypassed;
++    }
++
++    void reset() { quietBlocks = 0; bypassed = false; }
++}
+diff --git a/engawa/app/src/main/java/dev/muse/plus/YamNet.java b/engawa/app/src/main/java/dev/muse/plus/YamNet.java
+index a7735b7..50d9c55 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/YamNet.java
++++ b/engawa/app/src/main/java/dev/muse/plus/YamNet.java
+@@ -15,6 +15,10 @@ final class YamNet implements AutoCloseable {
+     private final Handler main=new Handler(Looper.getMainLooper());
+     private final AcousticEvents events=new AcousticEvents();
+     private final float[] window=new float[15600];
++    // Candidate D(5): two preallocated snapshots + reusable score buffer (one inference in flight).
++    private final float[] audioA=new float[15600], audioB=new float[15600];
++    private boolean useA;
++    private final float[][] scores=new float[1][521];
+     private final File model;
+     private int samples;
+     private long last;
+@@ -33,12 +37,13 @@ final class YamNet implements AutoCloseable {
+         samples=Math.min(window.length,samples+block.length);
+         if(!active || minIntervalMs<=0 || samples<window.length || at-last<minIntervalMs || !busy.compareAndSet(false,true))return;
+         last=at;
+-        float[] audio=window.clone();
++        useA=!useA;
++        float[] audio=useA?audioA:audioB;
++        System.arraycopy(window,0,audio,0,window.length);
+         worker.execute(()->{
+             try{
+                 if(closed||SystemClock.uptimeMillis()-at>2000)return;
+                 if(engine==null)engine=new Interpreter(model,new Interpreter.Options().setNumThreads(1));
+-                float[][] scores=new float[1][521];
+                 engine.run(audio,scores);
+                 var hits=events.accept(scores[0],at);
+                 main.post(()->{if(!closed && SystemClock.uptimeMillis()-at<2500)deliver.accept(hits);});
+@@ -49,6 +54,7 @@ final class YamNet implements AutoCloseable {
+     }
+     public void close(){
+         closed=true;java.util.Arrays.fill(window,0);
++        java.util.Arrays.fill(audioA,0);java.util.Arrays.fill(audioB,0);
+         worker.execute(()->{if(engine!=null)engine.close();engine=null;});
+     }
+ }

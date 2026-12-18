@@ -1,0 +1,142 @@
+{
+  "schema": "engawa-research-state/1",
+  "theme": "Engawa Android Runtime Efficiency & Reliability",
+  "branch": "research/android-runtime-efficiency",
+  "worktree": "Engawa-android-runtime-efficiency",
+  "baseline": {
+    "ref": "origin/feature/phase9-cognition",
+    "commit": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
+    "short": "19bef46",
+    "main_at_start": "99254f90809bb7996c06c012f4e167086fa59078"
+  },
+  "references": {
+    "stage5": "6246f844a8d4f2cd05b63e2e687956ee94c67e3b",
+    "stage6": "4ce1af3736bcb82070041771b3093e065d343c3a",
+    "phase10": "not_present_on_origin",
+    "stage7": "not_present_on_origin (local research/multimodal-stage7 == 4ce1af3)",
+    "issue_20": "PC Companion Bridge deferred - out of scope"
+  },
+  "constraints_honored": {
+    "no_main_or_research_or_other_worker_edits": true,
+    "android_app_source_unchanged": true,
+    "patches_unapplied": true,
+    "no_pc_bridge": true,
+    "no_on_device_llm": true,
+    "no_voicevox": true,
+    "paid_api_calls": 0,
+    "astra_sealed_data_used": false,
+    "pii_secrets_raw_media_committed": false,
+    "gradle_started": false,
+    "emulator_started": false,
+    "shared_emulator_emulator5556_untouched": true
+  },
+  "environment": {
+    "os": "Windows",
+    "jdk": "OpenJDK 17.0.20.1",
+    "python": "3.15.2",
+    "node": "26.13.0",
+    "real_device_connected": false,
+    "verification_tools": ["git apply", "javac (android-35 android.jar + cached AAR/JAR + R/BuildConfig stub)", "JUnitCore (selected pure-JVM tests)", "python unittest", "bash -n"]
+  },
+  "evidence_classes": {
+    "simulated": ["results/replay_results.json", "results/replay_results.csv", "results/summary_table.md"],
+    "jvm_proxy": ["results/jvm_proxy_bench.txt", "prototype-java/"],
+    "static": ["reports/01_STATIC_ANALYSIS.md"],
+    "emulator_reference": "quoted only from Phase 7/8/9 reports",
+    "patch_check": ["results/patches_apply_check.txt", "results/patch_verification.txt"],
+    "device_measured": "NONE (Motorola edge 40 not connected)"
+  },
+  "findings": {
+    "F1_sticky_salient_audio_v3_locks_1200ms_burst": "critical; fixed in patch 01",
+    "F2_a11y_event_schedule_and_turbo_state_on_reschedule_wakes": "high; patch 01",
+    "F3_trailing_debounce_starves_captures": "high; patch 01 (lead-edge)",
+    "F4_audio_allocations_and_vad_rate_31_25_windows_per_s": "high; patch 05",
+    "F5_engine_reload_every_pause": "high; patch 05",
+    "F6_playback_gate_tree_walk_9_to_10_per_s": "high; patch 05 (1 s cache)",
+    "F7_render_loop_never_rests_thermal_unaware": "medium-high; patches 02, 03",
+    "F8_thermal_power_shedding_only_observation": "high; patch 03 RuntimeBudget",
+    "F9_full_res_bitmap_copy_and_ocr_every_capture": "high; patches 03, 04",
+    "F10_screen_on_resume_via_10s_recover_and_notify_x2": "medium; patches 02, 05",
+    "F11_store_log_bounded_memory_archive_unwired": "observation only",
+    "F12_lifecycle_fgs_manifest_and_start_not_sticky_reviewed": "observation only"
+  },
+  "simulation_summary": {
+    "proxy_index_note": "relative weighted counters, NOT energy/mJ/battery",
+    "game_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 86.3, "detection_baseline": "21/40", "detection_ALL": "40/40", "captures_baseline": 679, "captures_ALL": 1192},
+    "video_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 63.2, "detection_baseline": "13/20", "detection_ALL": "20/20"},
+    "study_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 33.7, "ocr_baseline": 334, "ocr_ALL": 114},
+    "idle_30m": {"baseline_proxy_pct": 100.0, "ALL_proxy_pct": 23.4, "draws_baseline": 25349, "draws_ALL": 13856},
+    "mixed_8h": {"baseline_proxy": 4667131, "ALL_proxy": 2662059, "ALL_proxy_pct": 57.0, "detection_baseline": "105/213", "detection_ALL": "193/213", "engine_loads_baseline": 19, "engine_loads_ALL": 9, "asr_drops_thermal": 329},
+    "thermal_ramp_60m": {"ALL_proxy_pct": 57.5, "draws_pct_change": -55.2, "yamnet_pct_change": -49.2, "asr_pct_change": -55.8, "asr_drops_thermal": 134, "detection_baseline": "23/80", "detection_ALL": "48/80"},
+    "A_alone_proxy_pct_game_30m": 131.0,
+    "seed_sensitivity_5_seeds": {"game_baseline_detect_mean_pct": 46.0, "game_ALL_detect_mean_pct": 100.0, "video_baseline_detect_mean_pct": 65.0, "video_ALL_detect_mean_pct": 100.0, "thermal_baseline_detect_mean_pct": 38.5, "thermal_ALL_detect_mean_pct": 87.0}
+  },
+  "jvm_proxy_summary": {
+    "runtime_budget_ns_per_step": 19.0,
+    "event_coalescer_reduction_pct": 93.33,
+    "render_cadence_8h_pct": -13.75,
+    "render_idle_10min_pct": -54.32,
+    "audio_pool_ns_per_op": 7.45,
+    "audio_alloc_ns_per_op": 112.91,
+    "ocr_gate_skip_pct": 80.0,
+    "vad_gate_bypass_pct": 80.0,
+    "permit_memoized_speedup": 266.5,
+    "engine_retention": "19 sessions -> 10 loads, 9 reuses"
+  },
+  "patch_series": [
+    {"id": "01", "file": "patches/01_a11y_coalescing_and_turbo_purity.patch", "files": ["ScreenAccess.java", "AdaptiveTurbo.java", "MuseOverlay.java"], "bundle": "A_a11y_turbo"},
+    {"id": "02", "file": "patches/02_render_cadence_dirty_and_notifications.patch", "files": ["WebpMascot.java", "MuseOverlay.java"], "bundle": "B_render"},
+    {"id": "03", "file": "patches/03_runtime_budget_thermal_and_ocr_reuse.patch", "files": ["RuntimeBudget.java(new)", "WebpMascot.java", "MuseOverlay.java", "ScreenAccess.java", "PlaybackService.java", "YamNet.java"], "bundle": "C_thermal_ocr"},
+    {"id": "04", "file": "patches/04_screen_buffer_reuse.patch", "files": ["ScreenAccess.java"], "bundle": "included in ALL bitmap model"},
+    {"id": "05", "file": "patches/05_audio_lifecycle_and_polling.patch", "files": ["AudioBlockPool.java(new)", "VadSilenceGate.java(new)", "PlaybackService.java", "YamNet.java", "PlaybackWords.java", "SileroVadGate.java", "ScreenAccess.java", "MuseOverlay.java"], "bundle": "D_audio_lifecycle"}
+  ],
+  "verification": {
+    "patches_apply_cleanly_on_19bef46_in_order": true,
+    "javac_main_sources": 140,
+    "javac_main_exit": 0,
+    "javac_test_sources": 85,
+    "javac_test_exit": 0,
+    "selected_junit_tests_passed": 26,
+    "gradle_build_run": false,
+    "lint_run": false,
+    "apk_built": false,
+    "android_instrumentation_run": false,
+    "caveat": "javac uses generated R/BuildConfig stub; not an AGP build"
+  },
+  "adopt_candidates": [
+    "patch 01 (a11y coalescing + lead-edge + turbo preview/commit + salientAudio reset) - necessary correctness; combine with others",
+    "patch 02 (render dirty/backoff + notification dedupe/throttle)",
+    "patch 03 (RuntimeBudget thermal/power tiers + draw caps + YAMNet/ASR gating + OCR static reuse)",
+    "patch 04 (hardware buffer direct scaled draw + reusable small bitmaps) - after dHash parity check",
+    "patch 05 (audio block pool, YamNet/PlaybackWords buffer reuse, VadSilenceGate, engine retention, poll 3s + kick, playbackSafe cache, recover 20s, screen-on resume)"
+  ],
+  "rejected_or_deferred": [
+    "A alone (energy proxy worse: game +31%)",
+    "always 60fps or 30fps active cadence (increases draws)",
+    "RuntimeBudget hysteresis across screen-off->on (fixed: immediate wake)",
+    "pooling the async OCR scaled bitmap (lifetime risk)",
+    "stop YAMNet/ASR in LIGHT tier (breaks core function)",
+    "removing PlaybackService safety poll",
+    "SQLite batched log delete (deferred)",
+    "wiring MemoryArchive into runtime (out of theme)"
+  ],
+  "unverified": [
+    "Motorola edge 40 real device: battery, thermal, CPU time, PSS/GPU, real fps/jank, OCR/VAD/ASR latency, AudioPlaybackCapture/DRM/FLAG_SECURE, AEC, vendor background limits",
+    "patch 04 Canvas bilinear vs createScaledBitmap dHash bit parity",
+    "thermal ASR priority quality impact",
+    "VAD silence-bypass detection rate",
+    "Gradle full JVM tests, lintDebug, APK build, Android instrumentation",
+    "ART/GC behaviour of buffer reuse"
+  ],
+  "next_actions": [
+    "integration branch from feature/phase9-cognition 19bef46: apply patches 01..05 in order",
+    "add RuntimeBudgetTest, AdaptiveTurbo preview/commit tests, ScreenObservationTest regression for patch 04",
+    "run Gradle unit tests/lint/APK and Android 15 instrumentation (serial, not concurrent with other workers)",
+    "real device Motorola edge 40: checklist + adb_measure A/B, then decide adoption"
+  ],
+  "status": {
+    "phase": "complete_for_this_session",
+    "artifacts_commit": "PENDING_AFTER_COMMIT",
+    "final_branch_head": "PENDING_AFTER_COMMIT"
+  }
+}

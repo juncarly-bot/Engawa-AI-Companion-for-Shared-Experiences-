@@ -1,0 +1,368 @@
+diff --git a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+index b627117..3465d6c 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
++++ b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+@@ -262,6 +262,10 @@ public final class MuseOverlay extends Service {
+                 saving = conserveObservationPower();
+                 powerCheck = now + 30000;
+             }
++            if (now >= budgetRenderAt) {
++                applyRenderCaps();
++                budgetRenderAt = now + 5000;
++            }
+             // Candidate B: sleep until the next blink or state change instead of a fixed 160 ms tick.
+             long tickDelay;
+             if (blink) tickDelay = nativePack() ? 130 : 250;
+@@ -549,6 +553,7 @@ public final class MuseOverlay extends Service {
+                 main.post(()->{
+                     if(destroyed)return;
+                     mascot=art;
++                    applyRenderCaps();
+                     if(nativePack() && badge!=null && !expanded){
+                         badge.animate().cancel();
+                         badge.setTranslationY(0);
+@@ -1325,6 +1330,35 @@ public final class MuseOverlay extends Service {
+     private long perceptionPrevHash;
+     /** Adaptive Turbo (Phase 3): observation cadence only; thought/speech/body keep their own independent gates. */
+     private final AdaptiveTurbo turbo=new AdaptiveTurbo();
++    // Candidate C: staged runtime budget from thermal / power / battery / backpressure.
++    private final RuntimeBudget runtimeBudget=new RuntimeBudget();
++    private volatile RuntimeBudget.Outputs runtimeTier;
++    private long budgetInputsAt;
++    private long budgetRenderAt;
++    private boolean budgetInputsInteractive;
++
++    /** Cached 5 s; reads thermal, power-save and battery only when the cache is stale. Main thread. */
++    RuntimeBudget.Outputs runtimeTier(long at, boolean backpressure){
++        boolean interactive=getSystemService(PowerManager.class).isInteractive();
++        if(runtimeTier==null || at-budgetInputsAt>=5000 || interactive!=budgetInputsInteractive || backpressure){
++            PowerManager power=getSystemService(PowerManager.class);
++            android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
++            int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
++            var inputs=new RuntimeBudget.Inputs(power.getCurrentThermalStatus(), power.isPowerSaveMode(), charge,
++                    interactive, speaking || autoVoice, backpressure);
++            runtimeTier=runtimeBudget.step(at, inputs);
++            budgetInputsAt=at;
++            budgetInputsInteractive=interactive;
++        }
++        return runtimeTier;
++    }
++    RuntimeBudget.Outputs budgetState(){ return runtimeTier(SystemClock.elapsedRealtime(), false); }
++    boolean ocrReuseAllowed(){ return runtimeTier(SystemClock.elapsedRealtime(), false).ocrStaticReuse(); }
++    private void applyRenderCaps(){
++        if(mascot==null)return;
++        int[] caps=RuntimeBudget.renderCaps(runtimeTier(SystemClock.elapsedRealtime(), false));
++        mascot.setRenderCaps(caps[0], caps[1], caps[2]);
++    }
+     /** Not implemented on the device; a future GPU understanding engine can hook here without touching the host. */
+     private final PerceptionBackend perceptionBackend=PerceptionBackend.NOT_IMPLEMENTED;
+     private volatile String adaptiveMode="通常観察";
+@@ -1540,6 +1574,7 @@ public final class MuseOverlay extends Service {
+         // System overlays and notifications emit their own events. Recheck the actual window before using a frame.
+         if (!pkg.equals(packageHint)) {
+             if(!ScreenAccess.active.stillOn(pkg))return;
++            if(ScreenAccess.active!=null)ScreenAccess.active.invalidateOcrCache();
+             resetScene();
+             cancelObservation();
+             packageHint = pkg;
+diff --git a/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java b/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
+index b09b9dd..ad08588 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
++++ b/engawa/app/src/main/java/dev/muse/plus/PlaybackService.java
+@@ -197,9 +197,12 @@ public final class PlaybackService extends Service {
+                     if(!allowed())break;
+                     if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
+                     if(SystemClock.uptimeMillis()-item.end()>2000)continue;
++                    // Candidate C: thermal / power budget gates the YAMNet stride (paused at SEVERE).
++                    var budget=MuseOverlay.active==null?null:MuseOverlay.active.budgetState();
++                    if(budget==null || budget.yamnetIntervalMs()<=0)continue;
+                     if(yam==null)yam=new YamNet(SoundModel.yam(this));
+                     final Block block=item;
+-                    yam.push(block.pcm(),block.start(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
++                    yam.push(block.pcm(),block.start(),block.active(),budget.yamnetIntervalMs(),hits->{
+                         if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
+                     });
+                 }
+@@ -221,6 +224,13 @@ public final class PlaybackService extends Service {
+                         asrStats.dropped(1);
+                         continue;
+                     }
++                    // Candidate C: priority-only phrases at MODERATE thermal, pause at SEVERE.
++                    var budget=MuseOverlay.active.budgetState();
++                    if("off".equals(budget.asrMode())
++                            || ("priority".equals(budget.asrMode()) && !item.priority())){
++                        asrStats.dropped(1);
++                        continue;
++                    }
+                     if(SystemClock.uptimeMillis()-item.end()>8500){
+                         asrStats.dropped(1);
+                         continue;
+diff --git a/engawa/app/src/main/java/dev/muse/plus/RuntimeBudget.java b/engawa/app/src/main/java/dev/muse/plus/RuntimeBudget.java
+new file mode 100644
+index 0000000..5157ddc
+--- /dev/null
++++ b/engawa/app/src/main/java/dev/muse/plus/RuntimeBudget.java
+@@ -0,0 +1,112 @@
++package dev.muse.plus;
++
++import android.os.PowerManager;
++
++/**
++ * Candidate C: staged runtime budget from thermal status, power save, battery level and
++ * backpressure. Pure Java (only references PowerManager status constants) so the tier and
++ * hysteresis rules can be unit-tested on the JVM.
++ *
++ * Baseline (Phase 9) slows only the observation cadence on THERMAL_STATUS_MODERATE and stops
++ * observation at SEVERE, but YAMNet, SenseVoice and the 72/38 ms mascot draw loop keep running
++ * at full rate under thermal pressure. This budget also caps rendering, YAMNet stride and ASR
++ * verbosity under the same signals, with immediate escalation and a 60 s recovery hold.
++ */
++final class RuntimeBudget {
++    enum Tier { FULL, LIGHT, MODERATE, SEVERE }
++
++    record Inputs(int thermalStatus, boolean powerSave, int batteryPct, boolean interactive,
++                  boolean speaking, boolean backpressure) {}
++
++    record Outputs(Tier tier, boolean observationPaused, boolean ocrStaticReuse, int yamnetIntervalMs,
++                   String asrMode, boolean vadEnabled, boolean audioCaptureEnabled, boolean conserveBattery,
++                   String reason) {}
++
++    static final long RECOVERY_HOLD_MS = 60_000L;
++
++    private Tier tier = Tier.FULL;
++    private long belowSinceMs = Long.MIN_VALUE;
++    private boolean wasInteractive = true;
++
++    static Tier rawTier(Inputs in) {
++        if (!in.interactive()) return Tier.SEVERE;
++        if (in.thermalStatus() >= PowerManager.THERMAL_STATUS_SEVERE) return Tier.SEVERE;
++        if (in.thermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE
++                || (in.thermalStatus() >= PowerManager.THERMAL_STATUS_LIGHT && in.powerSave())
++                || in.backpressure()) return Tier.MODERATE;
++        if (in.powerSave() || (in.batteryPct() >= 0 && in.batteryPct() <= 20)
++                || in.thermalStatus() >= PowerManager.THERMAL_STATUS_LIGHT) return Tier.LIGHT;
++        return Tier.FULL;
++    }
++
++    synchronized Outputs step(long nowMs, Inputs in) {
++        Tier want = rawTier(in);
++        if (!in.interactive()) {
++            // Screen off: immediate SEVERE (audio capture is gated separately by allowed()).
++            tier = Tier.SEVERE;
++            belowSinceMs = Long.MIN_VALUE;
++            wasInteractive = false;
++            return outputs(in);
++        }
++        if (!wasInteractive) {
++            // Screen just turned back on: wake immediately at the raw tier. The recovery hold is
++            // for thermal/power de-escalation only, not for every screen-on.
++            wasInteractive = true;
++            tier = want;
++            belowSinceMs = Long.MIN_VALUE;
++            return outputs(in);
++        }
++        if (want.ordinal() >= tier.ordinal()) {
++            // Escalation (more load reduction) is immediate.
++            tier = want;
++            belowSinceMs = Long.MIN_VALUE;
++        } else {
++            // Recovery hysteresis: stay at the higher tier until the lighter condition held 60 s.
++            if (belowSinceMs == Long.MIN_VALUE) belowSinceMs = nowMs;
++            if (nowMs - belowSinceMs >= RECOVERY_HOLD_MS) {
++                tier = want;
++                belowSinceMs = Long.MIN_VALUE;
++            }
++        }
++        return outputs(in);
++    }
++
++    synchronized Tier tier() { return tier; }
++
++    Outputs outputs(Inputs in) {
++        boolean conserve = in.powerSave() || (in.batteryPct() >= 0 && in.batteryPct() <= 20);
++        if (!in.interactive()) {
++            return new Outputs(Tier.SEVERE, true, false, 0, "off", false, false, conserve, "画面消灯");
++        }
++        Tier t = tier;
++        int yamnet = switch (t) {
++            case FULL -> in.speaking() ? 1500 : 1000;
++            case LIGHT -> 2000;
++            case MODERATE -> 2500;
++            case SEVERE -> 0;
++        };
++        String asr = switch (t) {
++            case FULL, LIGHT -> "all";
++            case MODERATE -> "priority";
++            case SEVERE -> "off";
++        };
++        String reason = switch (t) {
++            case FULL -> "通常";
++            case LIGHT -> "省電力/低電池/軽度発熱";
++            case MODERATE -> "中度発熱/バックプレッシャー";
++            case SEVERE -> "重度発熱/CRITICAL";
++        };
++        return new Outputs(t, t == Tier.SEVERE, t != Tier.SEVERE, yamnet, asr, true, true, conserve, reason);
++    }
++
++    /** Mascot render caps in ms: {active motion, idle, idle-static (>= 10 s without change)}. */
++    static int[] renderCaps(Outputs out) {
++        if (out.conserveBattery()) return new int[]{400, 400, 400};
++        return switch (out.tier()) {
++            case FULL -> new int[]{38, 84, 160};
++            case LIGHT -> new int[]{66, 132, 250};
++            case MODERATE -> new int[]{100, 200, 333};
++            case SEVERE -> new int[]{132, 333, 500};
++        };
++    }
++}
+diff --git a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+index 82547dc..598143a 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
++++ b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+@@ -58,6 +58,18 @@ public final class ScreenAccess extends AccessibilityService {
+     private boolean chinese;
+     private long lastCapture;
+     private boolean captureInFlight;
++    // Candidate C: reuse the last OCR result on visually unchanged frames with bounded staleness.
++    static final int OCR_REUSE_MAX_STREAK = 4;
++    static final long OCR_REUSE_MAX_AGE_MS = 60_000L;
++    private boolean haveOcrCache;
++    private long lastOcrHash;
++    private ScreenChangeAnalyzer.Grid lastOcrGrid = ScreenChangeAnalyzer.Grid.EMPTY;
++    private String lastOcrText = "";
++    private String lastOcrLower = null;
++    private long lastOcrAt;
++    private int ocrSkipsInRow;
++    /** Forget the cached OCR text (app switch, recognition language change, OCR failure). */
++    void invalidateOcrCache() { haveOcrCache = false; ocrSkipsInRow = 0; }
+     private final Handler main = new Handler(Looper.getMainLooper());
+     // Candidate A: coalesce accessibility event bursts to at most one schedule() evaluation
+     // per 250 ms (baseline forwarded every event to MuseOverlay.screenChanged on the main thread).
+@@ -263,8 +275,27 @@ public final class ScreenAccess extends AccessibilityService {
+                 String image = includeImage ? jpeg(scaled) : "";
+                 // The screenshot was accepted. If OCR stalls we can still safely use this window's structure.
+                 main.removeCallbacks(timeout);
+-                Runnable textFallback = () -> completeFrame(started, timeout, target, structure, "", null, hash, image,
+-                        stats, grid, success, failure);
++                boolean visualChanged = !haveOcrCache || Long.bitCount(hash ^ lastOcrHash) >= 8
++                        || (lastOcrGrid.usable() && grid.usable()
++                            && ScreenChangeAnalyzer.analyze(lastOcrGrid, grid).changed());
++                boolean reuseOcr = !visualChanged
++                        && Store.get(ScreenAccess.this).prefs.getBoolean("ocrStaticReuse", true)
++                        && MuseOverlay.active != null && MuseOverlay.active.ocrReuseAllowed()
++                        && ocrSkipsInRow < OCR_REUSE_MAX_STREAK
++                        && SystemClock.uptimeMillis() - lastOcrAt < OCR_REUSE_MAX_AGE_MS;
++                if (reuseOcr) {
++                    ocrSkipsInRow++;
++                    scaled.recycle();
++                    completeFrame(started, timeout, target, structure, lastOcrText, lastOcrLower, hash, image,
++                            stats, grid, success, failure);
++                    return;
++                }
++                ocrSkipsInRow = 0;
++                Runnable textFallback = () -> {
++                    haveOcrCache = false;
++                    completeFrame(started, timeout, target, structure, "", null, hash, image,
++                            stats, grid, success, failure);
++                };
+                 main.postDelayed(textFallback, 5500);
+                 try {
+                     ensureOcr(ScreenAccess.this);
+@@ -273,6 +304,7 @@ public final class ScreenAccess extends AccessibilityService {
+                         if (ocr != null) ocr.close();
+                         ocr = null;
+                         chinese = useChinese;
++                        haveOcrCache = false;
+                         ocr = useChinese ? TextRecognition.getClient(new ChineseTextRecognizerOptions.Builder().build())
+                                 : TextRecognition.getClient(new JapaneseTextRecognizerOptions.Builder().build());
+                     }
+@@ -287,11 +319,23 @@ public final class ScreenAccess extends AccessibilityService {
+                                 if(box!=null && box.centerY()*5>=height*3)
+                                     lines.add(line.getText().replaceAll("\\s+",""));
+                             }
++                        String lower = result.isSuccessful() ? String.join(" ", lines) : null;
++                        if (result.isSuccessful()) {
++                            lastOcrText = recognized;
++                            lastOcrLower = lower;
++                            lastOcrHash = hash;
++                            lastOcrGrid = grid;
++                            lastOcrAt = SystemClock.uptimeMillis();
++                            haveOcrCache = true;
++                        } else {
++                            haveOcrCache = false;
++                        }
+                         completeFrame(started, timeout, target, structure, recognized,
+-                                result.isSuccessful()?String.join(" ",lines):null, hash, image, stats, grid, success, failure);
++                                lower, hash, image, stats, grid, success, failure);
+                     });
+                 } catch (RuntimeException error) {
+                     main.removeCallbacks(textFallback);
++                    haveOcrCache = false;
+                     scaled.recycle();
+                     completeFrame(started, timeout, target, structure, "", null, hash, image, stats, grid, success, failure);
+                 }
+diff --git a/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java b/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
+index 12cb65f..36646ab 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
++++ b/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
+@@ -89,10 +89,14 @@ final class WebpMascot extends Drawable {
+     private String lastUpdateKey = "";
+     private String lastContentKey = "";
+     private long stateChangedAt = SystemClock.elapsedRealtime();
+-    private int renderCapMs = 0;
++    private int activeCapMs = 38, idleCapMs = 84, idleStaticCapMs = 160;
+ 
+-    /** Optional thermal / power render cap from RuntimeBudget (0 = no cap). */
+-    void setRenderCap(int capMs) { this.renderCapMs = Math.max(0, capMs); }
++    /** Candidate C: thermal / power render caps from RuntimeBudget (38/84/160 by default). */
++    void setRenderCaps(int activeMs, int idleMs, int idleStaticMs) {
++        activeCapMs = Math.max(16, activeMs);
++        idleCapMs = Math.max(16, idleMs);
++        idleStaticCapMs = Math.max(idleCapMs, idleStaticMs);
++    }
+ 
+     // Smoothly damped transform state to eliminate sudden start/end snaps and breathing collisions.
+     private float curX, curY, curAngle, curZoom;
+@@ -435,16 +439,14 @@ final class WebpMascot extends Drawable {
+         c.restoreToCount(saved);
+ 
+         if (!saving && amplitude > 0) {
+-            // Candidate B: 38 ms while a clip/action plays (unchanged smoothness), 84 ms idle,
+-            // 160 ms after 10 s without a content change (blink does not reset the timer).
+-            // A thermal/power cap from RuntimeBudget can only slow this down.
++            // Candidate B/C: RuntimeBudget caps (38/84/160 ms in FULL; slower under thermal and
++            // power pressure). Idle backoff after 10 s without a content change (blink excluded).
+             int intervalMs;
+             if (action.isEmpty() || action.equals("sleep")) {
+-                intervalMs = now - stateChangedAt >= 10_000L ? 160 : 84;
++                intervalMs = now - stateChangedAt >= 10_000L ? idleStaticCapMs : idleCapMs;
+             } else {
+-                intervalMs = 38;
++                intervalMs = activeCapMs;
+             }
+-            if (renderCapMs > 0) intervalMs = Math.max(intervalMs, renderCapMs);
+             scheduleSelf(tick, SystemClock.uptimeMillis() + intervalMs);
+         }
+     }
+diff --git a/engawa/app/src/main/java/dev/muse/plus/YamNet.java b/engawa/app/src/main/java/dev/muse/plus/YamNet.java
+index 97a0cbc..a7735b7 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/YamNet.java
++++ b/engawa/app/src/main/java/dev/muse/plus/YamNet.java
+@@ -22,12 +22,16 @@ final class YamNet implements AutoCloseable {
+     private volatile boolean closed;
+     YamNet(File model){this.model=model;}
+     void push(short[] block,long at,boolean active,boolean game,Consumer<List<AcousticEvents.Hit>> deliver){
++        push(block,at,active,game?1500:1000,deliver);
++    }
++    /** Candidate C: minIntervalMs from RuntimeBudget (0 or negative pauses inference). */
++    void push(short[] block,long at,boolean active,int minIntervalMs,Consumer<List<AcousticEvents.Hit>> deliver){
+         if(closed)return;
+         int offset=window.length-block.length;
+         System.arraycopy(window,block.length,window,0,offset);
+         for(int i=0;i<block.length;i++)window[offset+i]=block[i]/32768f;
+         samples=Math.min(window.length,samples+block.length);
+-        if(!active || samples<window.length || at-last<(game?1500:1000) || !busy.compareAndSet(false,true))return;
++        if(!active || minIntervalMs<=0 || samples<window.length || at-last<minIntervalMs || !busy.compareAndSet(false,true))return;
+         last=at;
+         float[] audio=window.clone();
+         worker.execute(()->{

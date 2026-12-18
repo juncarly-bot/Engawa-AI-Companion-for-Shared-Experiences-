@@ -1,0 +1,18 @@
+﻿# Engawa JVM proxy microbenchmarks (desktop OpenJDK, NOT Android/ART device measurement)
+# evidence_class=jvm_proxy
+# date=2026-12-19
+# java=openjdk version "17.0.20.1" 2026-08-18 LTS OpenJDK Runtime Environment Microsoft-14940689 (build 17.0.20.1+1-LTS) OpenJDK 64-Bit Server VM Microsoft-14940689 (build 17.0.20.1+1-LTS, mixed mode, sharing)
+# os=Microsoft Windows NT 10.0.26300.0
+# cpu_count=12
+# note: rerun after RuntimeBudget screen-on transition fix
+JVM_PROXY runtime_budget steps=10000000 ns_per_step=19.0 checksum=10000000
+JVM_PROXY runtime_budget_trace FULL,LIGHT,MODERATE,SEVERE,SEVERE,SEVERE,FULL
+JVM_PROXY event_coalescer events=1728000 baseline_schedule_calls=1728000 coalesced_schedule_calls=115201 reduction_pct=93.33 ns_per_event=11.7
+JVM_PROXY event_coalescer_trace true,false,false,true,false
+JVM_PROXY render_cadence hours=8 active_period_3s baseline_draws=407157 candidate_draws=351157 reduction_pct=13.75 eval_ns_per_tick=61.7
+JVM_PROXY render_idle_10min baseline_draws=8333 candidate_draws=3807 reduction_pct=54.32 thermal_idle_static_ms=[0:160 1:250 2:333 3:500]
+JVM_PROXY audio_pool pool_cycles=4000000 pool_ns_per_op=7.45 overflow_allocs=0 pool_bytes=192000 baseline_alloc_cycles=1000000 baseline_alloc_ns_per_op=112.91 pool_8h_blocks=115200 baseline_8h_alloc_bytes=921600000 checksum=143975008
+JVM_PROXY ocr_gate decisions=2000000 ocr_runs=400000 skip_pct=80.00 ns_per_decision=5.98
+JVM_PROXY vad_gate blocks=4000000 silence_bypass_blocks=3200000 (80.0%) silero_windows_skipped=25600000 ns_per_block=5.27
+JVM_PROXY engine_retention sessions=19 baseline_loads=19 retention_loads=10 reused_resumes=9 unloads=9
+JVM_PROXY permit_check calls=1000000 baseline_ns_per_call=13371.4 regex_cache_ns_per_call=5278.5 memoized_ns_per_call=50.2 speedup_memoized=266.5x hits=571429/571429/571429

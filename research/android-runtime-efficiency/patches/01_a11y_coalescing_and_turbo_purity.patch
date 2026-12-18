@@ -1,0 +1,237 @@
+diff --git a/engawa/app/src/main/java/dev/muse/plus/AdaptiveTurbo.java b/engawa/app/src/main/java/dev/muse/plus/AdaptiveTurbo.java
+index abbff23..d62eba9 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/AdaptiveTurbo.java
++++ b/engawa/app/src/main/java/dev/muse/plus/AdaptiveTurbo.java
+@@ -47,28 +47,43 @@ final class AdaptiveTurbo {
+      * means the default). Turbo caps the normal cadence at {@link #BASE_MS}; a user choice below the research base is
+      * still honoured down to {@link #MIN_GAP_MS}.
+      */
+-    long next(long configured, Signals s, long atMs) {
++    long next(long configured, Signals s, long atMs) { return decide(configured, s, atMs, true); }
++    long next(Signals s, long atMs) { return next(0, s, atMs); }
++
++    /**
++     * Same decision as {@link #next} without changing burst/streak state. Reschedule-only
++     * wakes (accessibility events, recover, replay) must not mutate the observation state
++     * machine or the decision counters; only a real capture commits.
++     */
++    long preview(long configured, Signals s, long atMs) { return decide(configured, s, atMs, false); }
++
++    private long decide(long configured, Signals s, long atMs, boolean commit) {
+         if (mustSlow(s)) {
+-            burstUntil = Long.MIN_VALUE;
+-            unchangedStreak = 0;
+-            lastAt = atMs;
++            if (commit) {
++                burstUntil = Long.MIN_VALUE;
++                unchangedStreak = 0;
++                lastAt = atMs;
++            }
+             return SLOW_MS;
+         }
+         boolean trigger = s.audioTrigger() || s.visualTrigger() || s.importantEvent();
+-        if (trigger) burstUntil = Math.max(burstUntil, atMs + BURST_HOLD_MS);
+-        unchangedStreak = s.unchanged() ? unchangedStreak + 1 : 0;
++        long burst = burstUntil;
++        if (trigger) burst = Math.max(burst, atMs + BURST_HOLD_MS);
++        int streak = s.unchanged() ? unchangedStreak + 1 : 0;
+         long base = configured > 0 ? Math.min(BASE_MS, Math.max(MIN_GAP_MS, configured)) : BASE_MS;
+         long interval;
+-        if (atMs < burstUntil) interval = BURST_MS;
+-        else if (unchangedStreak >= STATIC_MAX_AFTER_FRAMES) interval = STATIC_MAX_MS;
+-        else if (unchangedStreak >= STATIC_AFTER_FRAMES) interval = STATIC_FIRST_MS;
++        if (atMs < burst) interval = BURST_MS;
++        else if (streak >= STATIC_MAX_AFTER_FRAMES) interval = STATIC_MAX_MS;
++        else if (streak >= STATIC_AFTER_FRAMES) interval = STATIC_FIRST_MS;
+         else interval = base;
+-        lastAt = atMs;
++        if (commit) {
++            burstUntil = burst;
++            unchangedStreak = streak;
++            lastAt = atMs;
++        }
+         return Math.max(MIN_GAP_MS, interval);
+     }
+ 
+-    long next(Signals s, long atMs) { return next(0, s, atMs); }
+-
+     boolean bursting(long atMs) { return atMs < burstUntil; }
+     int unchangedStreak() { return unchangedStreak; }
+     long lastAt() { return lastAt; }
+diff --git a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+index a95f93a..01b30fe 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
++++ b/engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java
+@@ -135,6 +135,7 @@ public final class MuseOverlay extends Service {
+     private long changeAt;
+     private long firstChangeAt;
+     private int windowRetries;
++    private long observeDueAt;
+     private long lastScreenSample;
+     private long lastEvaluation;
+     private String lastEvaluatedPackage="";
+@@ -1316,8 +1317,8 @@ public final class MuseOverlay extends Service {
+     private boolean turboEnabled(){ return store.prefs.getBoolean("adaptiveTurbo",true); }
+     String adaptiveMode(){ return adaptiveMode; }
+     long adaptiveInterval(){ return adaptiveInterval; }
+-    /** Next observation delay under Adaptive Turbo, with power/thermal/backpressure automatic slow-down. */
+-    private long turboDelay(long configured,long at){
++    /** AdaptiveTurbo inputs for one decision; reads device state once per call. */
++    private AdaptiveTurbo.Signals turboSignals(long at){
+         PowerManager power=getSystemService(PowerManager.class);
+         android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
+         int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+@@ -1331,7 +1332,21 @@ public final class MuseOverlay extends Service {
+         // Static backoff is driven by Cognition's consecutive-unchanged streak (3rd/6th frames -> 10/20 s).
+         // ScreenChangeAnalyzer only adds visual/important triggers; STATIC here would force backoff from frame 1.
+         boolean unchanged=cognition.unchangedFrames()>=1;
+-        var signals=new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
++        return new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
++    }
++    /** Preview: no AdaptiveTurbo state or decision-counter change (safe on reschedule-only wakes). */
++    private long turboDelayPreview(long configured,long at){
++        if(!turboEnabled())return 0;
++        var signals=turboSignals(at);
++        long next=turbo.preview(configured,signals,at);
++        adaptiveMode=AdaptiveTurbo.mode(signals,next);
++        adaptiveInterval=next;
++        return next;
++    }
++    /** Commit: called once per real capture under Adaptive Turbo. */
++    private long turboDelay(long configured,long at){
++        if(!turboEnabled())return 0;
++        var signals=turboSignals(at);
+         long next=turbo.next(configured,signals,at);
+         adaptiveMode=AdaptiveTurbo.mode(signals,next);
+         adaptiveInterval=next;
+@@ -1519,11 +1534,18 @@ public final class MuseOverlay extends Service {
+         if (firstChangeAt == 0) firstChangeAt = now;
+         changeAt = now;
+         windowRetries = 0;
+-        main.removeCallbacks(observe);
+         long settle = Rules.observationDelay(now, firstChangeAt);
+         if (lively() && Ai.flash(store) && !conserveObservationPower())
+             settle = Math.min(settle, Math.max(0, Math.min(1500, 5000 - (now - firstChangeAt))));
+-        main.postDelayed(observe, settle);
++        // Candidate A: leading-edge debounce. Additional events pull a pending observation no
++        // later; they never postpone the first event's settled capture (baseline removed and
++        // re-posted observe on every event, starving captures during change bursts).
++        long dueAt = now + settle;
++        if (!main.hasCallbacks(observe) || observeDueAt == 0 || dueAt < observeDueAt) {
++            main.removeCallbacks(observe);
++            observeDueAt = dueAt;
++            main.postDelayed(observe, settle);
++        }
+     }
+     private void saveLife() { LifeHost.save(this); }
+ 
+@@ -1550,6 +1572,7 @@ public final class MuseOverlay extends Service {
+     private void cancelObservation() {
+         generation++;
+         main.removeCallbacks(observe);
++        observeDueAt = 0;
+         if (observationJob != null) observationJob.cancel();
+         observationJob = null;
+         firstChangeAt = 0;
+@@ -1580,6 +1603,7 @@ public final class MuseOverlay extends Service {
+     }
+ 
+     private void observeScreen() {
++        observeDueAt = 0;
+         firstChangeAt = 0;
+         if (!eligible() || PhoneTools.running()) return;
+         if (observationJob != null) {
+@@ -1605,7 +1629,8 @@ public final class MuseOverlay extends Service {
+         String viewing = viewingStatus();
+         // Before the first classification a video may have no view events (SurfaceView).
+         // Adaptive Turbo (Phase 3): 3 s base / 1.1-1.5 s burst / 10-20 s static / forced slow; degrades to the old cadence.
+-        long normalSample = turboEnabled() ? turboDelay(configuredMs,SystemClock.uptimeMillis())
++        // Preview only: a reschedule-only wake must not advance AdaptiveTurbo state.
++        long normalSample = turboEnabled() ? turboDelayPreview(configuredMs,SystemClock.uptimeMillis())
+                 : cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
+         // A real accessibility change can end static-screen backoff. Never advance the AI budget.
+         long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
+@@ -1618,6 +1643,8 @@ public final class MuseOverlay extends Service {
+             return;
+         }
+         boolean evaluateNow = Rules.remainingInterval(now, lastEvaluation, minimum) == 0;
++        // Commit the AdaptiveTurbo decision exactly once per real capture (not per wake).
++        if (turboEnabled()) turboDelay(configuredMs, SystemClock.uptimeMillis());
+         lastScreenSample = now;
+ 
+         int attempt = generation;
+@@ -1642,7 +1669,7 @@ public final class MuseOverlay extends Service {
+                 state("観察待機中");
+             }
+             if(attempt==generation && sampleInterval>0 && !main.hasCallbacks(observe))
+-                main.postDelayed(observe,turboEnabled()?turboDelay(configuredMs,SystemClock.uptimeMillis())
++                main.postDelayed(observe,turboEnabled()?turboDelayPreview(configuredMs,SystemClock.uptimeMillis())
+                         :cognition.interval(10000,SystemClock.uptimeMillis()));
+         }, failure -> {
+             if (attempt != generation) return;
+@@ -1777,7 +1804,7 @@ public final class MuseOverlay extends Service {
+     private void scheduleReplay(String activity, long fallback) {
+         if (main.hasCallbacks(observe)) return;
+         long replay = samplePeriod(activity,conserveObservationPower(),20000);
+-        main.postDelayed(observe, replay > 0 ? (turboEnabled()?turboDelay(0,SystemClock.uptimeMillis())
++        main.postDelayed(observe, replay > 0 ? (turboEnabled()?turboDelayPreview(0,SystemClock.uptimeMillis())
+                 :cognition.interval(replay,SystemClock.uptimeMillis())) : fallback);
+     }
+     /** Long quiet stretches in a game or study build shared concentration instead of chatter. */
+@@ -1953,6 +1980,10 @@ public final class MuseOverlay extends Service {
+             lastApp = frame.app();
+             lastHash = frame.hash();
+             scheduleReplay(viewingStatus(), 15000);
++            // Consume the edge trigger after this evaluation. The legacy path clears salientAudio
++            // at the end of evaluate(); the v3 early return skipped that, so one salient cue stuck
++            // audio=true and locked AdaptiveTurbo into the 1.2 s burst until the scene reset.
++            salientAudio = false;
+             state("観察待機中");
+             return;
+         }
+diff --git a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+index 71b3132..82547dc 100644
+--- a/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
++++ b/engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java
+@@ -59,11 +59,28 @@ public final class ScreenAccess extends AccessibilityService {
+     private long lastCapture;
+     private boolean captureInFlight;
+     private final Handler main = new Handler(Looper.getMainLooper());
++    // Candidate A: coalesce accessibility event bursts to at most one schedule() evaluation
++    // per 250 ms (baseline forwarded every event to MuseOverlay.screenChanged on the main thread).
++    static final long FORWARD_WINDOW_MS = 250;
++    private volatile String pendingForeground;
++    private long lastForegroundNotify;
++    private final Runnable foregroundNotify = new Runnable() {
++        @Override public void run() {
++            String pkg = pendingForeground;
++            if (pkg == null) return;
++            long now = SystemClock.uptimeMillis();
++            long wait = FORWARD_WINDOW_MS - (now - lastForegroundNotify);
++            if (wait > 0) { main.postDelayed(this, wait); return; }
++            lastForegroundNotify = now;
++            MuseOverlay.screenChanged(pkg);
++        }
++    };
+ 
+     @Override protected void onServiceConnected() { active = this; }
+     @Override public void onInterrupt() { MuseOverlay.screenInterrupted(); }
+     @Override public void onDestroy() {
+         if (active == this) active = null;
++        main.removeCallbacks(foregroundNotify);
+         MuseOverlay.screenInterrupted();
+         if (ocr != null) ocr.close();
+         super.onDestroy();
+@@ -75,7 +92,11 @@ public final class ScreenAccess extends AccessibilityService {
+         if(event.getEventType()==AccessibilityEvent.TYPE_VIEW_SCROLLED && scrollStarted>0 && event.getEventTime()>=scrollStarted
+                 && SystemClock.uptimeMillis()-scrollStarted<=2000 && (event.getScrollDeltaY()!=0 || event.getScrollY()>0))
+             scrollWindow=event.getWindowId();
+-        MuseOverlay.screenChanged(pkg.toString());
++        pendingForeground = pkg.toString();
++        long now = SystemClock.uptimeMillis();
++        main.removeCallbacks(foregroundNotify);
++        long wait = Math.max(0, FORWARD_WINDOW_MS - (now - lastForegroundNotify));
++        main.postDelayed(foregroundNotify, wait);
+     }
+ 
+     private int scrollWindow=-1;
