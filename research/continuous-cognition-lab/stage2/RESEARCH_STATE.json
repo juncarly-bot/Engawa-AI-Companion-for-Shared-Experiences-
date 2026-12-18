@@ -7,12 +7,16 @@
   "status": "completed_exploratory_pilot_with_documented_gaps",
   "cu": {
     "start_balance": 127.57,
-    "final_balance": 125.48,
-    "consumed": 2.09,
+    "final_balance": 125.25,
+    "consumed": 2.32,
     "budget_cap": 95.0,
     "reserve_floor": 28.0,
     "l4_rate_cu_per_hour": 2.73,
-    "sessions_created": ["engawa-stage2-l4", "engawa-stage2-l4b", "engawa-stage2-l4c"],
+    "sessions_created": [
+      "engawa-stage2-l4",
+      "engawa-stage2-l4b",
+      "engawa-stage2-l4c"
+    ],
     "sessions_active_at_end": 0,
     "usage_rate_at_end": 0.0,
     "a100_used_cu": 0.0,
@@ -43,25 +47,28 @@
     "independent_pilot_java_work_equal_success": 0.608,
     "independent_pilot_M_v1_lex_work_equal_success": 0.853,
     "independent_pilot_M_minus_java_mean": 0.2449,
-    "independent_pilot_M_minus_java_ci95": [0.1375, 0.3210],
+    "independent_pilot_M_minus_java_ci95": [
+      0.1375,
+      0.321
+    ],
     "independent_pilot_min_genre_delta": 0.0,
     "independent_pilot_primary_gate_pass_exploratory": true,
     "independent_pilot_order_paraphrase_identify": 0.524,
     "independent_pilot_order_paraphrase_success": 0.333,
-    "modality_work_equal_text_only": 0.640,
+    "modality_work_equal_text_only": 0.64,
     "modality_work_equal_text_visual_oracle": 0.676,
     "modality_work_equal_text_audio_oracle": 0.821,
     "modality_work_equal_all_oracle": 0.853,
     "teacher_qa_balanced_accuracy": 1.0,
     "teacher_qa_balanced_n": 30,
-    "teacher_visual_retrieval_av_visual_oracle": 0.600,
+    "teacher_visual_retrieval_av_visual_oracle": 0.6,
     "teacher_visual_retrieval_av_visual_teacher": 0.267,
     "teacher_visual_retrieval_av_visual_none": 0.0,
     "retention_30d_active_ratio": 0.907,
     "retention_30d_important_detail_hit": 0.916,
     "retention_30d_low_detail_hit": 0.0,
     "retention_30d_low_gist_hit": 0.364,
-    "retention_90d_active_ratio": 0.880,
+    "retention_90d_active_ratio": 0.88,
     "retention_90d_important_detail_hit": 0.934,
     "retention_archived_recoverable_rate": 1.0,
     "explicit_delete_reemerged": 0,
@@ -73,17 +80,53 @@
     "distill_linear_macro_f1": 0.7331,
     "distill_linear_size_bytes": 3003,
     "distill_linear_int8_f1_drop": 0.0,
-    "distill_loso_linear_f1_range": [0.235, 0.455],
+    "distill_loso_linear_f1_range": [
+      0.235,
+      0.455
+    ],
     "distill_remember_true_rate": 0.93
   },
   "gpu_measurements": {
-    "L4_Qwen3VL_8B_trial_caption_70": {"latency_mean_s": 4.98, "tokens_per_s": 14.05, "peak_allocated_mb": 16920.8, "gpu_util_mean_pct": 77.7},
-    "L4_Qwen3VL_8B_balanced_QA_30": {"accuracy": 1.0, "latency_mean_s": 6.54},
-    "L4_Qwen3VL_8B_distill_labels_254": {"latency_mean_s": 2.47, "latency_p95_s": 2.56, "tokens_per_s": 14.88, "peak_allocated_mb": 16769.3, "load_s": 71.6, "total_wall_s": 710.1}
+    "L4_Qwen3VL_8B_trial_caption_70": {
+      "latency_mean_s": 4.98,
+      "tokens_per_s": 14.05,
+      "peak_allocated_mb": 16920.8,
+      "gpu_util_mean_pct": 77.7
+    },
+    "L4_Qwen3VL_8B_balanced_QA_30": {
+      "accuracy": 1.0,
+      "latency_mean_s": 6.54
+    },
+    "L4_Qwen3VL_8B_distill_labels_254": {
+      "latency_mean_s": 2.47,
+      "latency_p95_s": 2.56,
+      "tokens_per_s": 14.88,
+      "peak_allocated_mb": 16769.3,
+      "load_s": 71.6,
+      "total_wall_s": 710.1
+    }
   },
   "artifacts": {
     "root": "research/continuous-cognition-lab/stage2/",
-    "mandatory_reports": ["STAGE2_FINAL_REPORT_JA.md", "BASELINE_PARITY_REPORT.md", "LEAKAGE_AUDIT.md", "DATASET_MANIFEST.json", "OOD_GENERALIZATION_REPORT.md", "VISUAL_UNDERSTANDING_REPORT.md", "AUDIO_VISUAL_FUSION_REPORT.md", "CONTINUOUS_COGNITION_REPORT.md", "MEMORY_RETENTION_REPORT.md", "AUTONOMOUS_REACTION_REPORT.md", "DISTILLATION_REPORT.md", "MODEL_COMPARISON.csv", "FAILURE_ANALYSIS.md", "ANDROID_HANDOFF.md", "REPRODUCE.md", "CU_USAGE.md", "RESEARCH_STATE.json"],
+    "mandatory_reports": [
+      "STAGE2_FINAL_REPORT_JA.md",
+      "BASELINE_PARITY_REPORT.md",
+      "LEAKAGE_AUDIT.md",
+      "DATASET_MANIFEST.json",
+      "OOD_GENERALIZATION_REPORT.md",
+      "VISUAL_UNDERSTANDING_REPORT.md",
+      "AUDIO_VISUAL_FUSION_REPORT.md",
+      "CONTINUOUS_COGNITION_REPORT.md",
+      "MEMORY_RETENTION_REPORT.md",
+      "AUTONOMOUS_REACTION_REPORT.md",
+      "DISTILLATION_REPORT.md",
+      "MODEL_COMPARISON.csv",
+      "FAILURE_ANALYSIS.md",
+      "ANDROID_HANDOFF.md",
+      "REPRODUCE.md",
+      "CU_USAGE.md",
+      "RESEARCH_STATE.json"
+    ],
     "scripts": "stage2/scripts/",
     "java": "stage2/java/",
     "gpu_scripts": "stage2/gpu/",
