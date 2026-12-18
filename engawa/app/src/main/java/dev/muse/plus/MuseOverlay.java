@@ -656,6 +656,8 @@ public final class MuseOverlay extends Service {
     private final BodyPresence presence=new BodyPresence();
     private ScreenChangeAnalyzer.Grid previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;
     private volatile ScreenChangeAnalyzer.Change screenChange=ScreenChangeAnalyzer.Change.NONE;
+    /** False until a real luminance grid was analyzed; Change.NONE.kind is STATIC but means "no data" here. */
+    private volatile boolean screenChangeValid;
     private void reactMotion(String event){gesture(event,false,1);}
     /**
      * Fast body reaction from screen/acoustic/emotion input. It never speaks, writes memory or interrupts the current
@@ -1273,7 +1275,7 @@ public final class MuseOverlay extends Service {
         if(badge!=null){badge.clearAnimation();shownFrame="";}
         gestures.clear();
         if(mascot!=null)mascot.track.clear();
-        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;
+        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
         recentScenes.clearAudio();
         awareness.reset();
@@ -1324,9 +1326,11 @@ public final class MuseOverlay extends Service {
         boolean thermal=power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_MODERATE;
         boolean backpressure=observationJob!=null || (autonomy!=null && autonomy.busy());
         boolean audio=cognition.salientRecently(at) || salientAudio || (vadState.available() && vadState.speech());
-        boolean visual=(cognition.lastCut() && at-lastScreenSample<2500) || screenChange.visualTrigger();
-        boolean important=cognition.highlighted(at) || screenChange.important();
-        boolean unchanged=cognition.unchangedFrames()>=1 || screenChange.kind()==ScreenChangeAnalyzer.Kind.STATIC;
+        boolean visual=(cognition.lastCut() && at-lastScreenSample<2500) || (screenChangeValid && screenChange.visualTrigger());
+        boolean important=cognition.highlighted(at) || (screenChangeValid && screenChange.important());
+        // Static backoff is driven by Cognition's consecutive-unchanged streak (3rd/6th frames -> 10/20 s).
+        // ScreenChangeAnalyzer only adds visual/important triggers; STATIC here would force backoff from frame 1.
+        boolean unchanged=cognition.unchangedFrames()>=1;
         var signals=new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
         long next=turbo.next(configured,signals,at);
         adaptiveMode=AdaptiveTurbo.mode(signals,next);
@@ -1478,7 +1482,7 @@ public final class MuseOverlay extends Service {
         }
         recentScenes.reset();
         awareness.reset();
-        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;
+        cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
         session.bind("","",0);
         soundAt=-100000; tenseUntil=0; salientAudio=false;
@@ -1665,7 +1669,12 @@ public final class MuseOverlay extends Service {
         var frameGrid=frame.grid();
         if(frameGrid!=null && frameGrid.usable()){
             screenChange=previousGrid.usable()?ScreenChangeAnalyzer.analyze(previousGrid,frameGrid):ScreenChangeAnalyzer.Change.NONE;
+            screenChangeValid=true;
             previousGrid=frameGrid;
+        } else {
+            screenChange=ScreenChangeAnalyzer.Change.NONE;
+            screenChangeValid=false;
+            previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;
         }
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
