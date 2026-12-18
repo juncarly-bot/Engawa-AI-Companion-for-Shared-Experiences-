@@ -2,7 +2,7 @@
 
 - ブランチ: `research/integrated-real-world-stage5`（起点 `c40e1ae280a907b152b901c23eda1f1d2bd9ccea`）
 - 保存先: `research/real-world-cognition-lab/stage5/`
-- コミット: 主要成果物コミットは **（コミット後に確定、最終回答および後続メタコミットで明記）**。
+- コミット: 主要成果物コミット **`6465f8a35eb126dca42e741bb49e190deb5dc763`（`6465f8a`）**。本ハッシュ追記と `results/SHA256SUMS.txt` 再生成のみのメタコミットが後続し、最終ハッシュは最終回答で報告する。
 - 表記: **実測**（実際に計測）／**代理評価**（pseudo-GT・機械支援参照・構成混合物）／**研究試作**／**推計**／**未検証**／**未実施**を区別。合成・自動ラベル・同ドメイン単体ベンチを実作品性能として扱わない。
 
 ---
@@ -118,7 +118,7 @@
 
 ## 14. 保存先・ブランチ・主要／最終コミットハッシュ・SHA256SUMS 一致結果
 - 保存先: `Engawa-research-stage5/research/real-world-cognition-lab/stage5/`。ブランチ `research/integrated-real-world-stage5`。
-- 主要成果物コミット: **（コミット後に確定、最終回答およびメタコミットで明記）**。
+- 主要成果物コミット: **`6465f8a35eb126dca42e741bb49e190deb5dc763`（`6465f8a`）**。本ハッシュ追記とSHA256SUMS再生成のみの後続メタコミット（`git log -1`、最終回答で報告）。
 - 必須成果物: `RESEARCH_PLAN.md`, `PROGRESS.md`, `BASELINE_AUDIT.md`, `DATASET_MANIFEST.json`, `LICENSE_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `REAL_VIDEO_TRACKING_AND_SCENE_REPORT.md`, `STREAMING_AUDIO_AND_VAD_COST_REPORT.md`, `AUDIOVISUAL_FUSION_AND_WORLD_MODEL_REPORT.md`, `MEMORY_UPDATE_AND_REJECTION_REPORT.md`, `DISTILLATION_FEATURE_ABLATION_REPORT.md`, `ANDROID_INTEGRATION_HANDOFF.md`, `INDEPENDENT_EVALUATION_HANDOFF.md`, `MODEL_COMPARISON.csv`, `ABLATION_RESULTS.csv`, `FAILURE_ANALYSIS.md`, `REPRODUCE.md`, `CU_USAGE.md`, `RESEARCH_STATE.json`, `FINAL_REPORT.md`、`independent_submission_v2/`, `scripts/`, `gpu/`, `results/`（JSON/CSV/npz/onnx/tflite/テンプレート/SHA256SUMS.txt）。
 - SHA-256: `results/SHA256SUMS.txt` を生成し全件一致を確認（`.gitattributes * -text` 維持）。研究ブランチのみpush、Android本体・main・Stage1-4ディレクトリ・Stage3 `independent_submission/` は未変更。
 

@@ -4,7 +4,8 @@
   "branch": "research/integrated-real-world-stage5",
   "base_branch": "research/real-world-cognition-stage4",
   "base_commit": "c40e1ae280a907b152b901c23eda1f1d2bd9ccea",
-  "main_artifacts_commit_note": "Main artifacts commit hash is reported in the final response and added to FINAL_REPORT.md via a follow-up metadata commit; SHA256SUMS regenerated there.",
+  "main_artifacts_commit": "6465f8a35eb126dca42e741bb49e190deb5dc763",
+  "main_artifacts_commit_note": "Main artifacts are in 6465f8a; this metadata update and results/SHA256SUMS.txt refresh are in the subsequent commit whose hash is reported in the final response and git log.",
   "status": "completed_with_explicit_gaps",
   "budget": {
     "cu_start": 122.45, "cu_final": 122.20, "cu_consumed": 0.25, "cu_limit_new": 25, "cu_min_reserve": 28,
