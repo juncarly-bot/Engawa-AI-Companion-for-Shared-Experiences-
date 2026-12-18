@@ -330,9 +330,10 @@
 ### 12.1 コミット・push
 
 - 作業ブランチ: `research/personality-conversation-lab`（専用 worktree `Engawa-personality-lab`）。
-- コミット構成（予定）: ①実装・シナリオ・プロンプト・結果・文書・テスト・Java 候補の本体コミット、②`RESEARCH_STATE.json`・`FINAL_REPORT.md`・チェックサムを最終化するメタデータコミット。
-- push 先: `origin/research/personality-conversation-lab`。実際のコミットハッシュ・push 結果は [RESEARCH_STATE.json](RESEARCH_STATE.json) に記録します（本ファイルはメタデータコミットで最新化）。
-- `main`・`feature/phase9-cognition`・他研究ブランチ・worktree は未変更です。
+- **本体コミット:** `7fb1a819ab10a158116122061fe7da45a55d9685` —「Add independent personality and spontaneous conversation research lab」（74 ファイル、実装・シナリオ・プロンプト・結果・文書・テスト・Java 候補）。
+- **メタデータコミット:** `RESEARCH_STATE.json`、`.gitattributes`、`FINAL_REPORT.md` のコミット情報、`results/SHA256SUMS.txt` を最終化する後続コミット（ハッシュは `git log -1 --format=%H`、[RESEARCH_STATE.json](RESEARCH_STATE.json) の `final_meta_commit` を参照）。
+- **push 先:** `origin/research/personality-conversation-lab`。本体コミットは push 済み（`git ls-remote --heads origin research/personality-conversation-lab` で確認）、メタデータコミットも同じブランチへ push します。PR は作成していません。
+- `main`・`feature/phase9-cognition`・他研究ブランチ・worktree は未変更です。変更は `research/personality-conversation-lab/` の追加のみです。
 
 ---
 

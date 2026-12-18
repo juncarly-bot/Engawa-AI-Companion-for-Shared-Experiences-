@@ -1,0 +1,8 @@
+# Keep text artifacts byte-stable across Windows/Linux checkouts so results/SHA256SUMS.txt verifies.
+* text=auto eol=lf
+*.csv text eol=lf
+*.jsonl text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.md text eol=lf
