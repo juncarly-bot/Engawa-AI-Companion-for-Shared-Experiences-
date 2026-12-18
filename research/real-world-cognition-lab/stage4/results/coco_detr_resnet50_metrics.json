@@ -1,0 +1,32 @@
+{
+  "model": "facebook/detr-resnet-50",
+  "tag": "detr_resnet50",
+  "n_images": 120,
+  "n_gt_ann": 920,
+  "threshold": 0.05,
+  "params_m": 41.52,
+  "load_s": 0.6,
+  "latency_mean_s": 0.0806,
+  "latency_p95_s": 0.091,
+  "fps": 12.4,
+  "peak_allocated_mb": 860.1,
+  "mean_detections_per_image": 34.07,
+  "coco_ap50": 0.6988,
+  "coco_ap50_95": 0.4974,
+  "coco_ar100": 0.5995,
+  "coco_stats": [
+    0.4974,
+    0.6988,
+    0.5266,
+    0.3427,
+    0.5007,
+    0.709,
+    0.3934,
+    0.5831,
+    0.5995,
+    0.3878,
+    0.6061,
+    0.7933
+  ],
+  "eval_lib": "pycocotools"
+}

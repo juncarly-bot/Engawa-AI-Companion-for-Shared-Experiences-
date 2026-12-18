@@ -1,0 +1,160 @@
+{
+  "phase": 0,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "stage3_commit_expected": "4d00f9d1a2c5de7ef3b4d8bbfa7a356363af548a",
+  "stage3_sha256_entries": 86,
+  "stage3_sha256_mismatches": [],
+  "stage3_sha256_mismatch_count": 0,
+  "stage3_checkout_copy_crlf_mismatch_count": 53,
+  "stage3_checkout_copy_normalized_matches": 53,
+  "stage3_checkout_note": "core.autocrlf=true converts LF to CRLF on fresh Windows checkout, so raw-byte SHA256 differs for text files while LF-normalized content matches. Stage-4 fixes this with .gitattributes * -text.",
+  "stage4_git_head": "4d00f9d1a2c5de7ef3b4d8bbfa7a356363af548a",
+  "stage4_git_branch": "research/real-world-cognition-stage4",
+  "reproduction": {
+    "M_v1_lex_work_equal": 0.853,
+    "M_v1_lex_stored": 0.853,
+    "M_v1_lex_all_query": 0.8456,
+    "M_v1_lex_stored_all_query": 0.8456,
+    "M_v3_full_work_equal": 0.86,
+    "M_v3_full_stored": 0.86,
+    "M_v3_causal": 0.5714,
+    "M_v3_foreshadow": 0.3333,
+    "n_queries": 272,
+    "n_records": 297
+  },
+  "stage3_handoff_files": {
+    "STAGE3_FINAL_REPORT_JA.md": true,
+    "ANDROID_INTEGRATION_HANDOFF.md": true,
+    "INDEPENDENT_EVALUATION_HANDOFF.md": true,
+    "RESEARCH_STATE.json": true,
+    "MODEL_COMPARISON.csv": true,
+    "ABLATION_RESULTS.csv": true,
+    "results/SHA256SUMS.txt": true,
+    "independent_submission/predict.py": true
+  },
+  "data_raw_inventory": {
+    "botchan.txt": 265980,
+    "fleurs_ja_dev.tsv": 142341,
+    "kokoro.txt": 484403
+  },
+  "stage3_reference": {
+    "retrieval_stage2_independent_272q": {
+      "OldB0": 0.5692,
+      "Java_b88d60d_FULL": 0.6081,
+      "M_v1_lex": 0.853,
+      "M_v3_full": 0.86,
+      "causal_M_v1": 0.5,
+      "causal_M_v3": 0.5714,
+      "foreshadow_M_v1": 0.0,
+      "foreshadow_M_v3": 0.3333,
+      "M_v3_no_type": 0.8065
+    },
+    "tracking_synthetic_mot": {
+      "iou_greedy_idf1": 0.604,
+      "kalman_iou_idf1": 0.7819,
+      "bytetrack_idf1": 0.7766,
+      "appearance_idf1": 0.6194,
+      "combined_idf1": 0.93,
+      "combined_hota_approx": 0.9447,
+      "combined_idsw": 0.9375,
+      "combined_reentry_acc": 0.8125,
+      "combined_id_theft": 0.0337,
+      "combined_latency_ms": 2.357
+    },
+    "world_model_synthetic": {
+      "majority_acc": 0.4991,
+      "observational_acc": 0.8049,
+      "structured_no_intervention_acc": 0.8946,
+      "structured_with_intervention_acc": 0.8943,
+      "rule_change_acc": 0.8523,
+      "structured_with_intervention_brier": 0.0927,
+      "structured_with_intervention_causal": 0.9062,
+      "rule_change_causal": 0.6875,
+      "rule_change_drift": 0.875,
+      "ece": 0.0079
+    },
+    "visual_change_synthetic": {
+      "region_max_cell_f1": 0.9372,
+      "global_mae_f1": 0.8929,
+      "pan_compensated_f1": 0.8969,
+      "dhash8_f1": 0.4129,
+      "region_localization": 0.9106,
+      "adaptive_selected_fraction": 0.1042,
+      "adaptive_event_recall": 0.8293
+    },
+    "memory_rehydration_synthetic_5seed": {
+      "active_only_detail_hit@10": 0.5303,
+      "rehydrated_detail_hit@10": 0.8823,
+      "full_raw_detail_hit@10": 0.8853,
+      "active_only_low_importance": 0.0,
+      "rehydrated_low_importance": 0.8492,
+      "active_only_order": 0.3333,
+      "rehydrated_order": 0.83,
+      "important_detail_hit": 0.9339,
+      "number_span": 0.63,
+      "archive_compression": 0.9086,
+      "storage_ratio_vs_raw": 0.7718,
+      "deletion_reemerged": 0
+    },
+    "autonomy_proxy": {
+      "delayed_drop15_two_stage_asr_interruption": 0.3,
+      "delayed_drop15_two_stage_vad_interruption": 0.0,
+      "two_stage_vad_important_coverage": 0.833,
+      "immediate_speech_interruption_ontime": 1.0
+    },
+    "emotion_proxy": {
+      "no_memory_afterglow": 0.0,
+      "decay10s_afterglow": 0.0599,
+      "decay10s_continuity": 0.0352,
+      "decay10s_corr": 0.5135,
+      "decay30s_afterglow": 0.0426,
+      "decay30s_continuity": 0.0145
+    },
+    "teacher_v2": {
+      "valid_rate": 1.0,
+      "remember_true_all": 0.424,
+      "v1_remember_true_shared314": 0.9299,
+      "v2_remember_true_shared314": 0.5096,
+      "remember_kappa": 0.1322,
+      "reaction_kappa": 0.3701,
+      "importance_spearman": 0.559
+    },
+    "distillation_v2": {
+      "reaction_linear_randomcv": 0.6492,
+      "reaction_linear_groupcv": 0.4198,
+      "reaction_dt_randomcv": 0.7209,
+      "reaction_gbdt_randomcv": 0.7251,
+      "reaction_mlp_randomcv": 0.7293,
+      "reaction_transformer": 0.6913,
+      "reaction_int8_drop": -0.0003,
+      "remember_linear_randomcv": 0.6924,
+      "remember_linear_groupcv": 0.4005,
+      "remember_dt_randomcv": 0.7781,
+      "remember_gbdt_randomcv": 0.7817,
+      "remember_mlp_randomcv": 0.7521,
+      "remember_transformer": 0.7093,
+      "remember_int8_drop": -0.006,
+      "linear_size_bytes": 3082
+    },
+    "ood_cross_source": {
+      "reaction_linear_old_to_new": 0.3616,
+      "reaction_rule_old_to_new": 0.4513,
+      "remember_linear_old_to_new": 0.5458,
+      "remember_linear_new_to_old": 0.3291,
+      "leave_one_genre_out_range": [
+        0.4022,
+        0.6299
+      ]
+    },
+    "independent_submission_local_test": {
+      "n": 272,
+      "schema_valid_rate": 1.0,
+      "ids_le6_rate": 1.0,
+      "answered_rate": 1.0,
+      "id_hit_at_6_non_order": 0.9658,
+      "mean_latency_ms_per_query": 3.96,
+      "note": "public Stage-2 pilot converted to text-only protocol; NOT sealed eval"
+    }
+  }
+}

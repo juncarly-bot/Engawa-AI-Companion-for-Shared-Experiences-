@@ -1,0 +1,19 @@
+{
+  "model": "openai/whisper-base",
+  "load_s": 19.9,
+  "n_clips": 40,
+  "audio_dur_mean_s": 13.04,
+  "corpus_cer": 0.2626,
+  "mean_utterance_cer": 0.2533,
+  "median_utterance_cer": 0.234,
+  "exact_match_rate": 0.0,
+  "latency_mean_s": 0.47,
+  "latency_p95_s": 0.623,
+  "rtf_mean": 0.0365,
+  "cer_by_gender": {
+    "MALE": 0.2573,
+    "FEMALE": 0.2731
+  },
+  "peak_allocated_mb": 172.3,
+  "total_wall_s": 39.7
+}

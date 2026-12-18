@@ -1,0 +1,74 @@
+{
+  "dataset": "ESC-50 (2000 real environmental/action sound clips, 50 classes, 5s, official folds 1-3 train / 4-5 test)",
+  "license": "CC BY-NC 4.0 (research/non-commercial; audio not committed)",
+  "n_clips": 2000,
+  "n_classes": 50,
+  "probes": {
+    "log_mel_mean_std_128d": {
+      "train_n": 1200,
+      "test_n": 800,
+      "dim": 128,
+      "accuracy": 0.4263,
+      "macro_f1": 0.4081
+    },
+    "ast_embedding_768d": {
+      "train_n": 1200,
+      "test_n": 800,
+      "dim": 768,
+      "accuracy": 0.9387,
+      "macro_f1": 0.938
+    },
+    "clap_embedding_512d": {
+      "train_n": 1200,
+      "test_n": 800,
+      "dim": 512,
+      "accuracy": 0.9675,
+      "macro_f1": 0.9673
+    }
+  },
+  "five_fold_cv": {
+    "ast_embedding_768d": {
+      "fold_macro_f1": [
+        0.9343,
+        0.9696,
+        0.9501,
+        0.9623,
+        0.9403
+      ],
+      "mean": 0.9513,
+      "std": 0.0132
+    },
+    "clap_embedding_512d": {
+      "fold_macro_f1": [
+        0.9541,
+        0.975,
+        0.9652,
+        0.9749,
+        0.9642
+      ],
+      "mean": 0.9667,
+      "std": 0.0078
+    }
+  },
+  "clap_zero_shot": {
+    "n_test": 800,
+    "zero_shot_top1": 0.9213,
+    "zero_shot_macro_f1": 0.9203,
+    "prompt_template": "This is a sound of {category}."
+  },
+  "latency_s_per_clip": {
+    "ast_mean": null,
+    "ast_p95": null,
+    "clap_mean": 0.006447011947631836,
+    "clap_p95": 0.0076535046100616455
+  },
+  "peak_vram_mb": {
+    "ast": null,
+    "clap": 1412.7
+  },
+  "model_load_s": {
+    "ast": null,
+    "clap": 3.6296164989471436
+  },
+  "note": "Linear probes on frozen embeddings; no ESC-50 fine-tuning; official-fold test set held out. GPU T4/L4."
+}

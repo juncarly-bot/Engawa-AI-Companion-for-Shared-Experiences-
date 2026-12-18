@@ -1,0 +1,64 @@
+{
+  "stage": "stage4",
+  "title": "Engawa Stage 4: Real-World Continuous Cognition",
+  "branch": "research/real-world-cognition-stage4",
+  "base_branch": "research/continuous-cognition-stage3",
+  "base_commit": "4d00f9d1a2c5de7ef3b4d8bbfa7a356363af548a",
+  "stage4_commit_note": "Main artifacts commit hash is reported in the final response and written in FINAL_REPORT.md via a follow-up metadata commit; RESEARCH_STATE.json is committed with the main artifacts.",
+  "status": "completed_with_major_explicit_gaps",
+  "budget": {
+    "cu_start": 124.03, "cu_final": 122.45, "cu_consumed": 1.58, "cu_limit_new": 90, "cu_min_reserve": 28,
+    "rates_measured_per_hour": {"L4": 2.73, "T4": 1.32},
+    "final_sessions": "none", "final_usage_rate_per_hour": 0.0, "final_active_assignments": 0,
+    "paid_api_calls": 0, "extra_cu_purchase": false, "extra_gcp_billing": false, "paid_datasets": false
+  },
+  "phase0": {
+    "stage3_sha_original_worktree_match": "86/86",
+    "stage3_checkout_copy_crlf_mismatch": 53,
+    "reproduction": {"M_v1_lex_work_equal": 0.853, "M_v1_lex_all_query": 0.8456, "M_v3_full_work_equal": 0.86, "M_v3_causal": 0.5714, "M_v3_foreshadow": 0.3333}
+  },
+  "real_datasets": {
+    "fleurs_ja_dev": {"whisper_clips": 40, "qwen_clips": 10, "whisper_gender": {"MALE": 24, "FEMALE": 16}, "overlap_with_stage3_clips": 2, "license": "CC-BY-4.0", "raw_audio_committed": false},
+    "esc50": {"clips": 2000, "classes": 50, "folds_train": [1,2,3], "folds_test": [4,5], "license": "CC-BY-NC-4.0", "raw_audio_committed": false},
+    "coco_val2017_subset": {"images": 120, "gt_annotations": 920, "categories": 77, "selection_seed": 404, "license": "annotations CC-BY-4.0; images individual CC; raw not committed", "domain": "COCO-pretrained in-domain real-image benchmark"},
+    "public_domain_books": {"botchan.txt_bytes": 265980, "kokoro.txt_bytes": 484403, "chunks_220chars": 1252, "auto_queries": 121, "qtypes": {"number_span": 28, "keyword_lookup": 58, "order": 35}, "license": "public domain"}
+  },
+  "gpu_results": {
+    "whisper_base": {"corpus_cer": 0.2626, "mean_utterance_cer": 0.2533, "latency_mean_s": 0.47, "p95_s": 0.623, "rtf_mean": 0.0365, "peak_allocated_mb": 172.3},
+    "whisper_small": {"corpus_cer": 0.1179, "mean_utterance_cer": 0.1151, "exact_match_rate": 0.15, "latency_mean_s": 0.704, "p95_s": 1.061, "rtf_mean": 0.0543, "peak_allocated_mb": 549.8},
+    "qwen2_audio_s4": {"n_clips": 10, "mean_char_bigram_jaccard_with_ref": 0.2786, "latency_mean_s": 6.16, "p95_s": 7.72, "tokens_per_s": 15.32, "peak_allocated_mb": 16572.4, "stage3_reference_jaccard": 0.1394},
+    "esc50": {"log_mel_linear_macro_f1": 0.4081, "ast_linear_macro_f1": 0.938, "ast_5fold_mean": 0.9513, "clap_linear_macro_f1": 0.9673, "clap_5fold_mean": 0.9667, "clap_zero_shot_macro_f1": 0.9203, "clap_zero_shot_top1": 0.9213, "clap_latency_s_per_clip": 0.0064, "clap_peak_vram_mb": 1412.7, "ast_logged_approx_s_per_clip_t4": 0.089},
+    "coco": {
+      "yolos_tiny": {"params_m": 6.49, "ap50": 0.6133, "ap50_95": 0.4066, "ar100": 0.5374, "latency_mean_ms": 16.7, "latency_p95_ms": 27.2, "fps": 59.82, "peak_allocated_mb": 477.5},
+      "detr_resnet50": {"params_m": 41.52, "ap50": 0.6988, "ap50_95": 0.4974, "ar100": 0.5995, "latency_mean_ms": 80.6, "latency_p95_ms": 91.0, "fps": 12.4, "peak_allocated_mb": 860.1}
+    }
+  },
+  "cpu_results": {
+    "real_books_memory": {"corpus_730d": 1252, "queries_730d": 121, "active_only_730d": {"detail_hit@10": 0.6279, "number_hit@10": 0.4643, "keyword_hit@10": 0.7069, "order_accuracy": 0.4286}, "rehyd_indexed_730d": {"detail_hit@10": 0.9419, "number_hit@10": 0.8929, "keyword_hit@10": 0.9655, "order_accuracy": 0.8571, "storage_ratio_vs_raw": 0.524, "archive_compression_vs_raw": 0.776}, "full_raw_730d": {"detail_hit@10": 0.9302, "number_hit@10": 0.8929, "keyword_hit@10": 0.9483, "order_accuracy": 0.8857}},
+    "synthetic_memory_fastranker_90d": {"full_raw_detail": 0.8577, "active_only_detail": 0.5139, "rehyd_indexed_detail": 0.8497, "active_only_number": 0.6275, "rehyd_indexed_number": 1.0, "active_only_order": 0.42, "rehyd_indexed_order": 0.9967, "note": "FastRanker approximate reimplementation; Stage3 M_v1 stored values differ (rehyd detail .882, number .6275, order .830)"},
+    "causal_real_text_autolabel_160q": {"M_v1_lex_cause_hit@1": 0.0, "M_v1_lex_cause_hit@10": 0.0719, "M_v3_no_causal_hit@10": 0.0719, "M_v3_causal_hit@1": 1.0, "caveat": "cause edges injected; explicit connective auto-labels; not human causal gold, not causal understanding evidence"},
+    "distill_stage4_500labels": {
+      "reaction": {"rule_f1": 0.6163, "linear_randomcv": 0.7218, "linear_source_grouped": 0.4782, "linear_old_to_new": 0.1579, "linear_new_to_old": 0.3752, "linear_leave_one_genre_out": 0.5302, "dt_source_grouped": 0.487, "gbdt_old_to_new": 0.5269, "mlp_source_grouped": 0.6006, "mlp_leave_one_genre_out": 0.6059, "int8_f1": 0.7209, "json_bytes": 5997, "int8_size_bytes": 618},
+      "remember": {"rule_f1": 0.5416, "linear_randomcv": 0.7621, "linear_source_grouped": 0.4142, "linear_old_to_new": 0.2185, "linear_new_to_old": 0.336, "linear_leave_one_genre_out": 0.4755, "dt_source_grouped": 0.5802, "gbdt_old_to_new": 0.4369, "mlp_source_grouped": 0.5776, "mlp_leave_one_genre_out": 0.6279, "int8_f1": 0.759, "json_bytes": 6003, "int8_size_bytes": 618},
+      "data_expansion_to_2000_plus": "stopped: independent-source macro-F1 target .70 not met"
+    },
+    "android_cpu_linear_gate": {"reaction_total_ms_per_sample": 0.067, "remember_total_ms_per_sample": 0.07, "int8_weight_bytes": 314, "note": "Windows desktop CPU; not Android device"},
+    "api_cost_hypothetical_estimate": {"uniform_0.5fps_plus_asr_usd_per_hour": 0.5472, "adaptive_10.42pct_plus_asr_usd_per_hour": 0.3796, "local_only_usd_per_hour": 0.0, "actual_paid_api_cost_usd": 0.0}
+  },
+  "targets_achieved_vs_not": {
+    "achieved": ["ESC-50 audio event count 2000 >= 500", "real-book 730d memory detail_hit .942 >= .90 (auto-generated lookup queries)", "real-book 730d number retention .893 >= .85 (same caveat)", "synthetic memory number .628 -> 1.000 with salient-token index"],
+    "not_achieved_or_not_tested": ["32 real works / 32 independent sources / 1280 unified QA", "long sessions 10/30/60/120 min", "causal 100+ human-gold", "foreshadow 100+", "prediction 100+", "real tracking IDF1 .85 (untested)", "real screen-change F1 .85 (untested)", "real audio-based retrieval .75 (untested)", "distillation independent-source macro-F1 .70 (max .6279)", "spontaneous interruption .05 / coverage .85 on real users (untested)", "Android device evaluation", "Astra sealed independent evaluation"]
+  },
+  "not_done": [
+    "real-world 64+ source QA benchmark and human annotation",
+    "real video tracking / game understanding / AV fusion / world model / foreshadow / prediction",
+    "long continuous session 10-120 minutes",
+    "speaker diarization and audio event onset timing",
+    "human evaluation of teacher labels, emotion, spontaneous naturalness",
+    "teacher data expansion beyond 500 (stopped by pre-set OOD rule)",
+    "PNG/WAV base64 decoding in independent submission",
+    "Android device/emulator and ONNX/TFLite conversion",
+    "Astra sealed independent evaluation"
+  ],
+  "deliverables_dir": "research/real-world-cognition-lab/stage4/"
+}

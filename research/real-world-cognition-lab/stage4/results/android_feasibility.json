@@ -1,0 +1,134 @@
+{
+  "linear_gate_desktop_cpu_benchmark": {
+    "reaction_non_silent": {
+      "json_bytes": 3082,
+      "feature_dim": 289,
+      "int8_weight_bytes": 314,
+      "desktop_cpu_feature_us": 64.6,
+      "desktop_cpu_float_dot_us": 2.05,
+      "desktop_cpu_int8_dequant_dot_us": 7.08,
+      "total_desktop_cpu_ms_per_sample": 0.067,
+      "note": "measured on Windows desktop CPU in Python; not Android device measurement"
+    },
+    "remember_true": {
+      "json_bytes": 3063,
+      "feature_dim": 289,
+      "int8_weight_bytes": 314,
+      "desktop_cpu_feature_us": 68.1,
+      "desktop_cpu_float_dot_us": 2.17,
+      "desktop_cpu_int8_dequant_dot_us": 8.65,
+      "total_desktop_cpu_ms_per_sample": 0.07,
+      "note": "measured on Windows desktop CPU in Python; not Android device measurement"
+    }
+  },
+  "model_inventory": [
+    {
+      "model": "rule + linear distilled gate (289-dim, 3 KB JSON / ~1.2 KB INT8)",
+      "category": "A_always_on_device",
+      "params_m": 0.000289,
+      "approx_size_mb": 0.0012,
+      "measured_latency_note": "0.07 ms/sample desktop CPU",
+      "evidence": "stage3/results/distilled_stage3_*_linear_weights.json",
+      "note": "candidate for on-device always-on gating; OOD accuracy low (Stage3 .29-.55), use with rule fallback"
+    },
+    {
+      "model": "Silero VAD (small ONNX)",
+      "category": "A_always_on_device",
+      "params_m": 0.0009,
+      "approx_size_mb": 2.0,
+      "measured_latency_note": "not measured locally (not installed); literature <1 ms/chunk on mobile",
+      "evidence": "official silero-vad distribution (not run)",
+      "note": "candidate always-on speech activity gate; needs on-device verification"
+    },
+    {
+      "model": "ML Kit OCR / Text Recognition (Google Play Services)",
+      "category": "A_always_on_device",
+      "params_m": null,
+      "approx_size_mb": 0.0,
+      "measured_latency_note": "not measured",
+      "evidence": "Android on-device ML Kit (not in this environment)",
+      "note": "system-provided model, no APK model size; sub-frame latency on device reported by Google; verify on target device"
+    },
+    {
+      "model": "YOLOS-tiny (COCO object detection)",
+      "category": "B_on_demand_device_or_edge",
+      "params_m": 6.3,
+      "approx_size_mb": "~25 MB fp32 / ~13 MB fp16",
+      "measured_latency_note": "L4 GPU latency in results/coco_yolos_tiny_metrics.json; mobile CPU not measured",
+      "evidence": "hustvl/yolos-tiny",
+      "note": "smallest tested real detector; may run on high-end phone via ONNX/TFLite after conversion; verify"
+    },
+    {
+      "model": "DETR-ResNet50 (COCO)",
+      "category": "C_research_gpu_or_server",
+      "params_m": 41.0,
+      "approx_size_mb": "~160 MB fp32",
+      "measured_latency_note": "L4 GPU latency in results/coco_detr_resnet50_metrics.json",
+      "evidence": "facebook/detr-resnet-50",
+      "note": "too heavy for always-on phone; server/GPU"
+    },
+    {
+      "model": "AST AudioSet (frozen embedding + linear probe)",
+      "category": "B_on_demand_device_or_edge",
+      "params_m": 86.7,
+      "approx_size_mb": "~350 MB fp32",
+      "measured_latency_note": "L4 GPU latency in results/esc50_metrics.json",
+      "evidence": "MIT/ast-finetuned-audioset-10-10-0.4593",
+      "note": "research CPU/GPU; lightweight student needed for phone"
+    },
+    {
+      "model": "CLAP HTSAT (audio-text embedding)",
+      "category": "C_research_gpu_or_server",
+      "params_m": 150.0,
+      "approx_size_mb": "~600 MB fp32",
+      "measured_latency_note": "L4 GPU latency in results/esc50_metrics.json",
+      "evidence": "laion/clap-htsat-unfused",
+      "note": "heavy; use as teacher / server analyzer"
+    },
+    {
+      "model": "Whisper base / small",
+      "category": "C_research_gpu_or_server",
+      "params_m": "74 / 244",
+      "approx_size_mb": "~150 / 500 MB fp32",
+      "measured_latency_note": "L4 GPU CER in results/whisper_*_metrics.json; tiny/base could be on-demand on-device in quantized form",
+      "evidence": "openai/whisper-base, openai/whisper-small",
+      "note": "C for research; quantized tiny on-device is a candidate to verify"
+    },
+    {
+      "model": "Qwen2-Audio-7B-Instruct",
+      "category": "C_external_api_or_research_gpu",
+      "params_m": 7000.0,
+      "approx_size_mb": "~16000 MB bf16",
+      "measured_latency_note": "L4 GPU 5-6 s/clip, 16.5 GB VRAM (Stage3/4)",
+      "evidence": "stage4 gpu outputs qwen2_audio_metrics_s4.json",
+      "note": "not for phone; teacher/server only"
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "category": "C_external_api_or_research_gpu",
+      "params_m": 8000.0,
+      "approx_size_mb": "~16000 MB bf16",
+      "measured_latency_note": "L4 GPU ~1.8 s/text item, 16.8 GB VRAM (Stage3)",
+      "evidence": "stage3 gpu outputs",
+      "note": "teacher/server only"
+    }
+  ],
+  "android_device_measurement": "not performed (no Android device/emulator SDK attached); desktop CPU and GPU numbers are explicitly distinguished",
+  "apk_size_estimate": {
+    "linear_gate_weights_only_kb": 3.1,
+    "int8_weights_only_kb": 1.2,
+    "onnxruntime_mobile_aar_mb": "~8-15 (estimate, not built)",
+    "model_download_vs_bundled": "recommend on-demand download for any model >10 MB; only rule/linear weights bundled"
+  },
+  "ram_estimate_mb": {
+    "always_on_rules_plus_linear": "<5 (estimate incl. Java heap)",
+    "on_demand_yolos_tiny_quantized": "50-150 (estimate, unverified)",
+    "never_on_device_llm": "16+ GB"
+  },
+  "privacy_design": [
+    "process screen/audio locally first; send to external API only coarse text/derived features when enabled by user",
+    "no raw frame/audio persistence by default; opt-in consent per session",
+    "exclude sensitive UI via allowlist/redaction before any external call",
+    "local VAD/OCR/change detection can avoid external calls when no important event"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "note": "HYPOTHETICAL ESTIMATE ONLY. No paid external API was used or billed in Stage 4. Assumed unit prices are generic low-cost hosted-tier assumptions, not quotes from any vendor.",
+  "assumptions": {
+    "input_usd_per_million_tokens": 0.2,
+    "output_usd_per_million_tokens": 0.8,
+    "image_tokens_per_frame": 258,
+    "asr_usd_per_minute": 0.006,
+    "frame_sampling_uniform_fps": 0.5,
+    "adaptive_selected_fraction": 0.1042
+  },
+  "per_call_cost_usd": {
+    "single_frame_text_label": 0.000104,
+    "audio_clip_10s_caption": 0.000132
+  },
+  "one_hour_session_estimates_usd": {
+    "uniform_0.5fps_plus_asr": {
+      "frames": 1800,
+      "frame_cost_usd": 0.1872,
+      "asr_cost_usd": 0.36,
+      "total_usd": 0.5472
+    },
+    "adaptive_10.42pct_plus_asr": {
+      "frames": 188,
+      "frame_cost_usd": 0.0196,
+      "asr_cost_usd": 0.36,
+      "total_usd": 0.3796
+    },
+    "local_only_no_api": {
+      "frames": 0,
+      "frame_cost_usd": 0.0,
+      "asr_cost_usd": 0.0,
+      "total_usd": 0.0,
+      "note": "local rules/VAD/linear gate + on-device small model only"
+    },
+    "savings_adaptive_vs_uniform_pct": 30.6
+  },
+  "reduction_levers": [
+    "adaptive frame selection (Stage3 synthetic 10.4% frames; real-world fraction unverified)",
+    "text-only events to LLM instead of images where OCR/detector suffices",
+    "local VAD/ASR + local important-event gate",
+    "batch/cache repeated UI states",
+    "on-device linear model predicts whether API call is needed"
+  ]
+}

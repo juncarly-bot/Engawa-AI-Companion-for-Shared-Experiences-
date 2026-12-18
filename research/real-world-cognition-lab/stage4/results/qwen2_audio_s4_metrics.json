@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "load_s": 58.1,
+  "n_clips": 10,
+  "latency_mean_s": 6.16,
+  "latency_p95_s": 7.72,
+  "tokens_per_s": 15.32,
+  "mean_char_bigram_jaccard_with_ref": 0.2786,
+  "peak_allocated_mb": 16572.4
+}

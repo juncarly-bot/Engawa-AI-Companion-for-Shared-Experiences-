@@ -1,0 +1,24 @@
+{
+  "benchmark": "real public-domain Japanese books: auto-extracted explicit causal connective pairs (ので/ため) + 240 distractors per work",
+  "n_queries": 139,
+  "n_records": 758,
+  "auto_labels": true,
+  "human_gold": false,
+  "systems": {
+    "M_v1_lex": {
+      "cause_hit@1": 0.0,
+      "cause_hit@3": 0.036,
+      "cause_hit@10": 0.0719
+    },
+    "M_v3_no_causal": {
+      "cause_hit@1": 0.0,
+      "cause_hit@3": 0.036,
+      "cause_hit@10": 0.0719
+    },
+    "M_v3_causal": {
+      "cause_hit@1": 1.0,
+      "cause_hit@3": 1.0,
+      "cause_hit@10": 1.0
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "n": 500,
+  "feature_dim": 578,
+  "n_old": 314,
+  "n_new": 186,
+  "tasks": {
+    "reaction_non_silent": {
+      "rule_agreement_with_teacher_macro_f1": 0.6163,
+      "rule_positive_rate": 0.23,
+      "teacher_positive_rate": 0.32,
+      "rule_accuracy": 0.694,
+      "models": {
+        "LogisticRegression": {
+          "randomcv_macro_f1": 0.7218,
+          "randomcv_std": 0.0432,
+          "source_grouped_cv_macro_f1": 0.4782,
+          "source_grouped_std": 0.067,
+          "old_to_new_macro_f1": 0.1579,
+          "old_to_new_acc": 0.1828,
+          "new_to_old_macro_f1": 0.3752,
+          "new_to_old_acc": 0.5828,
+          "leave_one_genre_out_mean": 0.5302,
+          "leave_one_genre_out_min": 0.3125,
+          "full_param_bytes_estimate": 4624,
+          "json_bytes": 5997,
+          "int8_macro_f1": 0.7209,
+          "int8_size_bytes": 618
+        },
+        "DecisionTree": {
+          "randomcv_macro_f1": 0.6847,
+          "randomcv_std": 0.0584,
+          "source_grouped_cv_macro_f1": 0.487,
+          "source_grouped_std": 0.0426,
+          "old_to_new_macro_f1": 0.4701,
+          "old_to_new_acc": 0.8011,
+          "new_to_old_macro_f1": 0.5611,
+          "new_to_old_acc": 0.5669,
+          "leave_one_genre_out_mean": 0.4371,
+          "leave_one_genre_out_min": 0.3125,
+          "full_param_bytes_estimate": 10159
+        },
+        "GBDT": {
+          "randomcv_macro_f1": 0.7373,
+          "randomcv_std": 0.0305,
+          "source_grouped_cv_macro_f1": 0.4874,
+          "source_grouped_std": 0.045,
+          "old_to_new_macro_f1": 0.5269,
+          "old_to_new_acc": 0.7688,
+          "new_to_old_macro_f1": 0.5329,
+          "new_to_old_acc": 0.5955,
+          "leave_one_genre_out_mean": 0.4604,
+          "leave_one_genre_out_min": 0.3125,
+          "full_param_bytes_estimate": 569202
+        },
+        "MLP": {
+          "randomcv_macro_f1": 0.7643,
+          "randomcv_std": 0.0329,
+          "source_grouped_cv_macro_f1": 0.6006,
+          "source_grouped_std": 0.0932,
+          "old_to_new_macro_f1": 0.3317,
+          "old_to_new_acc": 0.3387,
+          "new_to_old_macro_f1": 0.4666,
+          "new_to_old_acc": 0.6051,
+          "leave_one_genre_out_mean": 0.6059,
+          "leave_one_genre_out_min": 0.4,
+          "full_param_bytes_estimate": 906858
+        }
+      }
+    },
+    "remember_true": {
+      "rule_agreement_with_teacher_macro_f1": 0.5416,
+      "rule_positive_rate": 0.546,
+      "teacher_positive_rate": 0.424,
+      "rule_accuracy": 0.542,
+      "models": {
+        "LogisticRegression": {
+          "randomcv_macro_f1": 0.7621,
+          "randomcv_std": 0.0329,
+          "source_grouped_cv_macro_f1": 0.4142,
+          "source_grouped_std": 0.0553,
+          "old_to_new_macro_f1": 0.2185,
+          "old_to_new_acc": 0.2796,
+          "new_to_old_macro_f1": 0.336,
+          "new_to_old_acc": 0.4936,
+          "leave_one_genre_out_mean": 0.4755,
+          "leave_one_genre_out_min": 0.2308,
+          "full_param_bytes_estimate": 4624,
+          "json_bytes": 6003,
+          "int8_macro_f1": 0.759,
+          "int8_size_bytes": 618
+        },
+        "DecisionTree": {
+          "randomcv_macro_f1": 0.7019,
+          "randomcv_std": 0.0301,
+          "source_grouped_cv_macro_f1": 0.5802,
+          "source_grouped_std": 0.0823,
+          "old_to_new_macro_f1": 0.5355,
+          "old_to_new_acc": 0.7419,
+          "new_to_old_macro_f1": 0.5268,
+          "new_to_old_acc": 0.551,
+          "leave_one_genre_out_mean": 0.5705,
+          "leave_one_genre_out_min": 0.4286,
+          "full_param_bytes_estimate": 11503
+        },
+        "GBDT": {
+          "randomcv_macro_f1": 0.7516,
+          "randomcv_std": 0.0388,
+          "source_grouped_cv_macro_f1": 0.4354,
+          "source_grouped_std": 0.0644,
+          "old_to_new_macro_f1": 0.4369,
+          "old_to_new_acc": 0.6559,
+          "new_to_old_macro_f1": 0.3583,
+          "new_to_old_acc": 0.465,
+          "leave_one_genre_out_mean": 0.414,
+          "leave_one_genre_out_min": 0.2308,
+          "full_param_bytes_estimate": 569202
+        },
+        "MLP": {
+          "randomcv_macro_f1": 0.772,
+          "randomcv_std": 0.0331,
+          "source_grouped_cv_macro_f1": 0.5776,
+          "source_grouped_std": 0.1379,
+          "old_to_new_macro_f1": 0.5424,
+          "old_to_new_acc": 0.543,
+          "new_to_old_macro_f1": 0.3291,
+          "new_to_old_acc": 0.4904,
+          "leave_one_genre_out_mean": 0.6279,
+          "leave_one_genre_out_min": 0.3333,
+          "full_param_bytes_estimate": 907504
+        }
+      }
+    }
+  },
+  "teacher_pool": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-research-stage3\\research\\continuous-cognition-lab\\stage3\\gpu\\outputs\\stage3_teacher_labels_v2.jsonl",
+  "human_gold_available": false,
+  "note": "Teacher-v2 labels are model-generated (Qwen3-VL-8B); agreement/consistency metrics are NOT human accuracy."
+}

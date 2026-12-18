@@ -1,0 +1,32 @@
+{
+  "model": "hustvl/yolos-tiny",
+  "tag": "yolos_tiny",
+  "n_images": 120,
+  "n_gt_ann": 920,
+  "threshold": 0.05,
+  "params_m": 6.49,
+  "load_s": 0.4,
+  "latency_mean_s": 0.0167,
+  "latency_p95_s": 0.0272,
+  "fps": 59.82,
+  "peak_allocated_mb": 477.5,
+  "mean_detections_per_image": 49.08,
+  "coco_ap50": 0.6133,
+  "coco_ap50_95": 0.4066,
+  "coco_ar100": 0.5374,
+  "coco_stats": [
+    0.4066,
+    0.6133,
+    0.4321,
+    0.2238,
+    0.3856,
+    0.632,
+    0.3485,
+    0.5161,
+    0.5374,
+    0.2816,
+    0.5118,
+    0.7552
+  ],
+  "eval_lib": "pycocotools"
+}
