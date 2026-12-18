@@ -200,6 +200,7 @@ final class AutonomyBridge {
             case "nod" -> "nod";
             case "look_around" -> "glance";
             case "head_bob", "dance", "dance_excited", "music" -> "music";
+            case "pet_shy" -> "shy";
             default -> "";
         };
     }

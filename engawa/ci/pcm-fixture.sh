@@ -23,6 +23,8 @@ if [[ "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "${GITHUB_ACTIONS:-}" == 
     if prepare_pcm; then
         gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaPcm=true)
         gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaVad=true)
+        # Phase 8: real SenseVoice decode measurement (AsrRealDecodeDeviceTest); distinct from the pseudo-load timing test.
+        gradle_args+=(-Pandroid.testInstrumentationRunnerArguments.engawaAsrReal=true)
     else
         echo "::warning::Verified Japanese PCM / Silero VAD test inputs unavailable; skipping model tests"
     fi

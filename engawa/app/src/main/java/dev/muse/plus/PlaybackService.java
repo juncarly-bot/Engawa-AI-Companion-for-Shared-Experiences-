@@ -13,6 +13,9 @@ public final class PlaybackService extends Service {
     private AudioPlaybackCaptureConfiguration config;
     private String app;
     private final PlaybackGate.Session session=new PlaybackGate.Session();
+    /** Phase 8: ASR input/real-decode counters (numbers only; reset only with a new service). */
+    private final AudioPipelineStats asrStats=new AudioPipelineStats(AudioPipelineStats.Evidence.REAL_DECODE);
+    AudioPipelineStats asrStats(){return asrStats;}
     private boolean running, closed;
 
     private YamNet yam;
@@ -85,9 +88,9 @@ public final class PlaybackService extends Service {
         main.postDelayed(this::poll,750);
     }
     /** One 250 ms PCM block for a consumer channel (read-only after the capture thread publishes it). */
-    private record Block(short[] pcm,long at,boolean active){}
-    /** One VAD-gated utterance for SenseVoice. */
-    private record Phrase(short[] pcm,long at,boolean priority){}
+    private record Block(short[] pcm,long start,long end,boolean active){}
+    /** One VAD-gated utterance for SenseVoice; [start,end] is the utterance span on the uptimeMillis clock. */
+    private record Phrase(short[] pcm,long start,long end,boolean priority){}
 
     @android.annotation.SuppressLint("MissingPermission")
     private void capture(int token,AudioPlaybackCaptureConfiguration bound){
@@ -115,9 +118,13 @@ public final class PlaybackService extends Service {
             var asrBusy=new java.util.concurrent.atomic.AtomicBoolean();
             var uiPending=new java.util.concurrent.atomic.AtomicInteger();
             while(session.current(token)){
+                // Phase 8: audio events are intervals on the same uptimeMillis clock as video observations. A block is
+                // [blockStart, blockEnd]; the UI/acoustic/memory timestamps use the content start, not post-decode time.
+                long blockStart=SystemClock.uptimeMillis();
                 short[] block=new short[4000];
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
+                long blockEnd=SystemClock.uptimeMillis();
                 var cue=sound.analyze(block);
                 var vad=vadGate.accept(block);
                 boolean active=vad.available()?vad.active():cue.busy();
@@ -125,17 +132,25 @@ public final class PlaybackService extends Service {
                 short[] sample=phrases.push(block,active,loaded);
                 boolean important=priority;
                 if(sample!=null)priority=false;
-                long at=SystemClock.uptimeMillis();
-                if(installed && Store.get(this).flag("yamnet"))AudioFanout.offer(yamQueue,new Block(block,at,active),at);
-                if(asr && sample!=null)AudioFanout.offer(asrQueue,new Phrase(sample,at,important),at);
+                long at=blockStart;
+                if(installed && Store.get(this).flag("yamnet"))AudioFanout.offer(yamQueue,new Block(block,blockStart,blockEnd,active),blockEnd);
+                if(asr && sample!=null){
+                    long phraseEnd=blockEnd;
+                    long phraseStart=phraseEnd-Math.max(0,sample.length*1000L/16000L);
+                    int lostBefore=asrQueue.dropped();
+                    AudioFanout.offer(asrQueue,new Phrase(sample,phraseStart,phraseEnd,important),phraseEnd);
+                    asrStats.offered(asrQueue.depth());
+                    int lost=asrQueue.dropped()-lostBefore;
+                    if(lost>0)asrStats.dropped(lost);
+                }
                 if(uiPending.get()<8){
                     uiPending.incrementAndGet();
                     main.post(()->{
                         uiPending.decrementAndGet();
                         if(!session.current(token) || MuseOverlay.active==null)return;
-                        if(SystemClock.uptimeMillis()-at>1000 || !allowed()){pause();return;}
-                        MuseOverlay.active.sound(app,at,cue);
-                        MuseOverlay.active.vad(app,at,vad);
+                        if(SystemClock.uptimeMillis()-blockStart>1000 || !allowed()){pause();return;}
+                        MuseOverlay.active.sound(app,blockStart,cue);
+                        MuseOverlay.active.vad(app,blockStart,vad);
                     });
                 }
                 if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy);
@@ -152,11 +167,11 @@ public final class PlaybackService extends Service {
                 while(session.current(token) && (item=queue.poll())!=null){
                     if(!allowed())break;
                     if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
-                    if(SystemClock.uptimeMillis()-item.at()>2000)continue;
+                    if(SystemClock.uptimeMillis()-item.end()>2000)continue;
                     if(yam==null)yam=new YamNet(SoundModel.yam(this));
                     final Block block=item;
-                    yam.push(block.pcm(),block.at(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
-                        if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.at(),hits);
+                    yam.push(block.pcm(),block.start(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
+                        if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
                     });
                 }
             }finally{
@@ -173,13 +188,19 @@ public final class PlaybackService extends Service {
                 while(session.current(token) && (item=queue.poll())!=null){
                     if(!allowed())break;
                     if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower()
-                            || !Store.get(this).flag("playbackWords") || getSystemService(PowerManager.class).isPowerSaveMode())continue;
-                    if(SystemClock.uptimeMillis()-item.at()>8500)continue;
-                    if(words==null)words=new PlaybackWords();
+                            || !Store.get(this).flag("playbackWords") || getSystemService(PowerManager.class).isPowerSaveMode()){
+                        asrStats.dropped(1);
+                        continue;
+                    }
+                    if(SystemClock.uptimeMillis()-item.end()>8500){
+                        asrStats.dropped(1);
+                        continue;
+                    }
+                    if(words==null)words=new PlaybackWords(asrStats);
                     loaded=words.loaded();
                     final Phrase phrase=item;
-                    words.start(this,phrase.pcm(),phrase.at(),phrase.priority(),text->{
-                        if(session.current(token) && allowed())MuseOverlay.active.words(app,phrase.at(),text);
+                    words.start(this,phrase.pcm(),phrase.end(),phrase.priority(),text->{
+                        if(session.current(token) && allowed())MuseOverlay.active.words(app,phrase.end(),text);
                     });
                 }
             }finally{

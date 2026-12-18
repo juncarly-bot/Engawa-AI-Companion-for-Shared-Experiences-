@@ -375,7 +375,16 @@ final class WebpMascot extends Drawable {
         c.rotate(curAngle, PIVOT_X, PIVOT_Y);
         c.scale(1f + curZoom, 1f + curZoom, PIVOT_X, PIVOT_Y);
 
+        // Phase 8: short cross-fade when MascotTrack switched sprite paths, so a new pose/expression does not snap.
+        String blendPath = track.previousPath(now);
+        float blend = track.transitionBlend(now);
+        boolean crossfade = blend < .999f && !blendPath.isEmpty() && !blendPath.equals(key)
+                && assetPaths.containsKey(blendPath);
+        int savedPaintAlpha = paint.getAlpha();
+        if (crossfade) render(c, blendPath);
+        if (crossfade) paint.setAlpha(Math.round(savedPaintAlpha * blend));
         boolean drewBase = render(c, key);
+        if (crossfade) paint.setAlpha(savedPaintAlpha);
         if (drewBase) {
             lastValidKey = key;
         } else {

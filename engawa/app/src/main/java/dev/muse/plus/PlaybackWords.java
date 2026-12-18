@@ -28,31 +28,56 @@ final class PlaybackWords {
     }
     private final AtomicBoolean busy=new AtomicBoolean();
     private final Handler main=new Handler(Looper.getMainLooper());
+    private final AudioPipelineStats stats;
     private OfflineRecognizer engine;
     private volatile boolean closed;
-    record Result(String text,String event) {}
+    /**
+     * Phase 8: a decoded phrase carries the utterance span [startMs, endMs] on the uptimeMillis clock, the time its
+     * decode finished and the measured real decode time. The previous 2-argument form is kept for callers/tests that
+     * only need text and event.
+     */
+    record Result(String text,String event,long startMs,long endMs,long decodedAtMs,long decodeMs){
+        Result(String text,String event){this(text,event,0,0,0,0);}
+    }
 
+    PlaybackWords(){this(null);}
+    PlaybackWords(AudioPipelineStats stats){this.stats=stats;}
     private final AudioBacklog<Consumer<Result>> queue=new AudioBacklog<>();
     private String previous="";
     private long previousEnd;
     private volatile long decodeMs;
     boolean loaded(){return queue.depth()>1 || decodeMs>3000;}
+    int pending(){return queue.depth();}
     void start(Context c,short[] pcm,Consumer<Result> callback){
         start(c,pcm,android.os.SystemClock.uptimeMillis(),false,callback);
     }
     void start(Context context,short[] pcm,long at,boolean priority,Consumer<Result> callback){
-        if(closed || !SoundModel.ready(context))return;
+        if(closed || !SoundModel.ready(context)){
+            if(stats!=null)stats.dropped(1);
+            return;
+        }
+        int before=queue.dropped();
         queue.offer(new AudioBacklog.Clip<>(pcm,at,priority,callback));
+        if(stats!=null){
+            int lost=queue.dropped()-before;
+            if(lost>0)stats.dropped(lost);
+        }
         dispatch(context);
     }
     private void dispatch(Context context){
         if(closed || !busy.compareAndSet(false,true))return;
         worker.execute(()->{
             long now=android.os.SystemClock.uptimeMillis();
+            int droppedBefore=queue.dropped();
             var clip=queue.poll(now);
+            if(stats!=null){
+                int lost=queue.dropped()-droppedBefore;
+                if(lost>0)stats.dropped(lost);
+            }
             try{
                 if(closed || clip==null)return;
                 short[] pcm=clip.pcm();
+                long decodeStart=android.os.SystemClock.uptimeMillis();
                 if(engine==null){
                     var config=new OfflineRecognizerConfig();
                     var model=config.getModelConfig();
@@ -75,15 +100,28 @@ final class PlaybackWords {
                     String text=out.getText().strip();
                     // out.getEmotion(): never used. Research RAVDESS actor-disjoint OOD Macro-F1 = 0.078; the tag is
                     // not a fact and must not reach the engine, memories or Astra's state.
-                    decodeMs=android.os.SystemClock.uptimeMillis()-now;
+                    long decodedAt=android.os.SystemClock.uptimeMillis();
+                    long measured=Math.max(0,decodedAt-decodeStart);
+                    decodeMs=measured;
                     String novel=AudioBacklog.join(previous,text,previousEnd-clip.start());
                     previous=text;previousEnd=clip.end();
-                    var result=new Result(novel,SoundWindow.classification(out.getEvent(),novel));
-                    main.post(()->{if(!closed)clip.delivery().accept(result);});
+                    // Phase 8: the result carries the utterance span [startMs, endMs] on the same uptimeMillis clock as
+                    // video observations; the delivery delay (decode latency) no longer shifts the speech timestamp.
+                    var result=new Result(novel,SoundWindow.classification(out.getEvent(),novel),
+                            clip.start(),clip.end(),decodedAt,measured);
+                    final long decodeSpent=measured;
+                    main.post(()->{
+                        if(closed)return;
+                        if(stats!=null)stats.delivered(Math.max(0,android.os.SystemClock.uptimeMillis()-clip.end()),decodeSpent);
+                        clip.delivery().accept(result);
+                    });
                 }finally{stream.release();}
             }catch(RuntimeException | LinkageError | OutOfMemoryError e){
                 main.post(()->{if(!closed)android.widget.Toast.makeText(context,"端末内音声認識を停止しました",android.widget.Toast.LENGTH_LONG).show();});
-                queue.clear();release();
+                int pending=queue.depth();
+                queue.clear();
+                if(stats!=null)stats.dropped(1+pending);
+                release();
             }finally{
                 if(clip!=null)clip.erase();
                 busy.set(false);

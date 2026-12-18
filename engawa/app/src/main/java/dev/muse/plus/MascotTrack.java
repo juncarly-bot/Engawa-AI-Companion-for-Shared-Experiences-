@@ -34,13 +34,17 @@ final class MascotTrack {
     }
 
     record Frame(String path,String action,long elapsed,float strength){}
+    /** Phase 8: short cross-fade window when the displayed sprite path changes, and a minimum dwell for major clips. */
+    static final long TRANSITION_MS=140, MIN_MAJOR_DWELL_MS=160;
     Expansion expansion;
     private Expansion.Clip extra;
     private String action="";
     private long start,until;
     private float strength;
     private boolean major;
-    void clear(){extra=null;until=0;action="";}
+    private String returnedPath="",previousReturnedPath="";
+    private long returnedSwitchAt=-1;
+    void clear(){extra=null;until=0;action="";returnedPath="";previousReturnedPath="";returnedSwitchAt=-1;}
     void welcome(String pose,long now) {
         if (now < until || !(pose.equals("wave") || pose.equals("greeting"))) return;
         extra=null;
@@ -75,6 +79,8 @@ final class MascotTrack {
      */
     boolean perform(String id,long now,float level){
         if(extra!=null && now<until && !extra.interruptible())return false;
+        // Phase 8: do not visibly replace a major clip inside its first dwell window (avoids abrupt cutting).
+        if(major && now<until && now-start<MIN_MAJOR_DWELL_MS)return false;
         String key=expansion!=null && expansion.clips.containsKey("extra/"+id)?"extra/"+id:sequences.containsKey(id)?id:null;
         if(key==null || !preview(key,now))return false;
         strength=Math.max(.2f,Math.min(1f,level));
@@ -84,6 +90,7 @@ final class MascotTrack {
     void trigger(BodyMotion.Cue cue,String mode,boolean comeback){
         if(extra!=null && cue.start()<until && !extra.interruptible())return;
         if(major && cue.start()<until && cue.reflex())return;
+        if(major && cue.start()<until && cue.start()-start<MIN_MAJOR_DWELL_MS)return;
         if(expansion!=null){
             String selected=Expansion.select(cue,mode,comeback);
             if(expansion.clips.containsKey(selected)){
@@ -116,22 +123,38 @@ final class MascotTrack {
         strength=cue.intensity();
         until=start+(clip==null?cue.duration():clip.loop?Math.max(clip.total,clip.total*2L):clip.total);
     }
+    /** Path of the previous sprite during the short cross-fade window, or "" when no blend is active. */
+    String previousPath(long now){
+        return returnedSwitchAt>=0 && now-returnedSwitchAt<TRANSITION_MS?previousReturnedPath:"";
+    }
+    /** 0..1 progress of the cross-fade after a sprite path change (1 when settled). */
+    float transitionBlend(long now){
+        if(returnedSwitchAt<0)return 1f;
+        return Math.max(0f,Math.min(1f,(now-returnedSwitchAt)/(float)TRANSITION_MS));
+    }
+    private Frame out(String path,String action,long elapsed,float strength,long now){
+        if(path!=null && !path.equals(returnedPath)){
+            if(!returnedPath.isEmpty()){previousReturnedPath=returnedPath;returnedSwitchAt=now;}
+            returnedPath=path;
+        }
+        return new Frame(path,action,elapsed,strength);
+    }
     Frame choose(long now,String face,String stage,long life,boolean walking,boolean speaking,String mouth){
         if(now<until && (major || !speaking)){
             if(extra!=null){
                 var sample=extra.at(now-start);
-                if(sample!=null)return new Frame(sample.phase().path(),action,now-start,strength);
+                if(sample!=null)return out(sample.phase().path(),action,now-start,strength,now);
             }
             if (action.equals("wave") || action.equals("greeting"))
-                return new Frame("poses/"+action,action,now-start,strength);
+                return out("poses/"+action,action,now-start,strength,now);
             Sequence clip=sequences.get(action);
-            return new Frame(clip==null?"expressions/"+action:clip.at(now-start),action,now-start,strength);
+            return out(clip==null?"expressions/"+action:clip.at(now-start),action,now-start,strength,now);
         }
-        if(speaking)return new Frame("expressions/"+(mouth.isEmpty()?face:mouth),"",now,1);
-        if(walking)return new Frame(sequences.get("walk").at(now),"walk",now,1);
-        if(stage.equals("wake"))return new Frame("poses/sleep_wake","",life,1);
-        if(stage.equals("doze"))return new Frame("poses/doze_sway","rest",life,1);
-        if(stage.equals("ponder"))return new Frame("poses/think_idle","read",life,1);
+        if(speaking)return out("expressions/"+(mouth.isEmpty()?face:mouth),"",now,1,now);
+        if(walking)return out(sequences.get("walk").at(now),"walk",now,1,now);
+        if(stage.equals("wake"))return out("poses/sleep_wake","",life,1,now);
+        if(stage.equals("doze"))return out("poses/doze_sway","rest",life,1,now);
+        if(stage.equals("ponder"))return out("poses/think_idle","read",life,1,now);
         // The short preview loops have a different clock. Follow the real sip and page turns.
         String pose = switch(stage){
             case "hold","aroma" -> "tea";
@@ -142,8 +165,8 @@ final class MascotTrack {
             case "sleep" -> "sleep";
             default -> "";
         };
-        if (pose.equals("sleep")) return new Frame("expressions/sleep","sleep",life,1);
-        if (!pose.isEmpty()) return new Frame("poses/"+pose,pose.equals("read")?"read":"tea",life,1);
+        if (pose.equals("sleep")) return out("expressions/sleep","sleep",life,1,now);
+        if (!pose.isEmpty()) return out("poses/"+pose,pose.equals("read")?"read":"tea",life,1,now);
         String name=switch(stage){
             case "rest","stretch" -> life<2400?"stretch":"rest";
             default -> "";
@@ -151,8 +174,8 @@ final class MascotTrack {
         if(!name.isEmpty()){
             long t=life;
             String path=sequences.get(name).at(Math.max(0,t));
-            if(path!=null)return new Frame(path,name,Math.max(0,t),1);
+            if(path!=null)return out(path,name,Math.max(0,t),1,now);
         }
-        return new Frame("expressions/"+face,"",now,1);
+        return out("expressions/"+face,"",now,1,now);
     }
 }

@@ -30,7 +30,7 @@ final class Cognition {
     private static final Pattern SCORE=Pattern.compile("(?i)(?:score|スコア|得点|分数)\\s*[:：]?\\s*([0-9]{1,9})");
     private static final Pattern RESULT=Pattern.compile("(?i)勝利|敗北|胜利|失败|\\b(?:victory|defeat|game over)\\b");
     private String scope="",caption="",score="",result="";
-    private long session,id,burst,cooldown,lastSpeech=-10000,lastHighlight=-10000,lastFrame=-1,lastSalientAt=-10000;
+    private long session,id,burst,cooldown,lastSpeech=-10000,lastSpeechStart=-10000,lastSpeechEnd=-10000,lastHighlight=-10000,lastFrame=-1,lastSalientAt=-10000;
     private int stable,textHash,unchanged,lastCutBits;
     private long hash;
     private boolean lastCut;
@@ -44,7 +44,7 @@ final class Cognition {
     }
     void clear(){
         queue.clear();scope=caption=score=result="";
-        lastFrame=-1;lastSpeech=lastHighlight=lastSalientAt=-10000;stable=0;burst=cooldown=0;
+        lastFrame=-1;lastSpeech=lastSpeechStart=lastSpeechEnd=lastHighlight=lastSalientAt=-10000;stable=0;burst=cooldown=0;
         unchanged=0;lastCutBits=0;lastCut=false;stats=VisualStats.Stats.EMPTY;
         Arrays.fill(changes.slots,0);changes.tick=-1;changes.total=0;session++;state="待機";
     }
@@ -72,8 +72,20 @@ final class Cognition {
         if(salient)lastSalientAt=at;
         return salient && request(at);
     }
-    void speech(long at){lastSpeech=Math.max(lastSpeech,at);record("SenseVoice",at,"会話候補",-1,0);}
+    void speech(long at){speech(at,at);}
+    /**
+     * Phase 8: speech is an utterance interval [start,end] of the decoded audio, not the (later) delivery time.
+     * The event is recorded at its content start so audio/video correlation (3.5 s window) matches the scene.
+     */
+    void speech(long start,long end){
+        long lo=Math.min(start,end),hi=Math.max(start,end);
+        lastSpeechStart=lo;
+        lastSpeechEnd=Math.max(lastSpeechEnd,hi);
+        lastSpeech=Math.max(lastSpeech,hi);
+        record("SenseVoice",lo,"会話候補",-1,0);
+    }
     boolean talking(long at){return at-lastSpeech<2200;}
+    long speechEnd(){return lastSpeechEnd;}
     long interval(long normal,long at){
         return normal==0?0:at<burst?Math.min(normal,3000):stable>=3?20000:normal;
     }
