@@ -1,0 +1,202 @@
+{
+  "schema": "engawa-phase15-failure-cases-after-fix-v1",
+  "generated": "2026-12-20",
+  "branch": "fix/phase14-privacy-persistence",
+  "base_branch": "integration/phase14-unified-companion",
+  "base_commit": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+  "implementation_commits": [
+    "2dc02ad2af94c026d640620fbfbeb4520b3d187e",
+    "4112641ba8152b427b62d6a727ab660420c573d5",
+    "e6c5a8dcee9abcef72ad3d42883a1fa2cb4e3e30"
+  ],
+  "references_read_only": {
+    "audit": "research/continuous-independent-audit@505e3eb",
+    "runtime": "research/runtime-reliability-replay@23bd0be",
+    "personality_lab": "research/personality-shared-memory-lab@83cbfe0"
+  },
+  "summary": {
+    "product_jvm_tests_before": {"classes": 119, "tests": 623, "failures": 0, "errors": 0, "skipped": 0},
+    "product_jvm_tests_after": {"classes": 123, "tests": 645, "failures": 0, "errors": 0, "skipped": 0},
+    "new_product_jvm_tests": 22,
+    "audit_privacy_probes_stock_before": {"ref": "9b9745e", "tests": 4, "failures": 0, "note": "passed by asserting old residual behavior"},
+    "audit_privacy_probes_stock_after": {"ref": "4112641", "tests": 4, "failures": 4, "note": "old residual assertions no longer hold"},
+    "audit_privacy_probes_adapted_desired_after": {"ref": "4112641", "tests": 12, "failures": 0, "errors": 0},
+    "runtime_replay_suite_adapted_after": {"ref": "4112641", "tests": 28, "failures": 0, "errors": 0, "skipped": 0, "classes": ["RuntimeReplayTest", "LongRunStressTest", "ApiRouteEvalTest", "FaultInjectionTest"]},
+    "fault_injection_probes_before": {"pass": 23, "fail": 2, "fail_ids": ["MEM-02", "MEM-03"], "total": 25},
+    "fault_injection_probes_after": {"pass": 25, "fail": 0, "total": 25, "desired_behavior_pass_rate": 1.0},
+    "privacy_sanitizer_benchmark": {"vectors_positive": 46, "vectors_negative": 28, "detected": 46, "detection_rate": 1.0, "false_positives": 0, "false_positive_rate": 0.0, "runs": 2000, "corpus_chars": 1597, "mean_ms": 4.79, "p95_ms": 7.5264, "max_ms": 54.1832, "note": "host JVM; GC spike in final run; earlier clean runs mean 3.15-3.78ms, p95 4.30-4.62ms"},
+    "virtual_long_run_after": {
+      "24h_virtual_coviewing": {"events": 17280, "safety_violations": 0, "stop_resume_cycles": 0, "max_queue": 1, "max_gate": 6, "wall_ms": 285},
+      "72h_virtual_fault_stress": {"events": 51840, "safety_violations": 0, "stop_resume_cycles": 11, "max_queue": 1, "max_gate": 6, "wall_ms": 446}
+    },
+    "dedicated_emulator": {
+      "device": "emulator-5582",
+      "avd": "MuseCI10",
+      "api": 35,
+      "shared_emulator_5556_used": false,
+      "process_kill_phase1": "Process crashed (Runtime.halt(0)); pidof dev.muse.plus empty",
+      "restart_phase2": "OK (1 test)",
+      "phase14_device_test": "OK (3 tests)"
+    },
+    "build": {
+      "lint_debug": {"errors": 0, "warnings": 40},
+      "assemble_debug": {"status": "success", "bytes": 110671858, "sha256": "1df94a257639bcddae92eb374dc5d49ce152adf0e663fc19205e54373b961f3d"},
+      "assemble_debug_android_test": {"status": "success", "bytes": 2246474, "sha256": "528d2f127f123de63f2fdd16908bb8db66c72fd93445fe87b118bb14379b74d3"},
+      "compile_release_java_with_javac": "success"
+    },
+    "paid_api_calls": 0,
+    "gpu_training": false
+  },
+  "cases": [
+    {
+      "case_id": "PS-01",
+      "title": "Keyword-only confidential filter misses raw card numbers, email, phone, MyNumber-like digits and bare OTP codes",
+      "severity": "High",
+      "before": "confirmed defect: stock audit probe @9b9745e passed 4/4 documenting misses; Ai/observation/memory carried raw PII",
+      "status": "FIXED",
+      "after_behavior": "Central PrivacySanitizer detects all structured kinds incl. full-width variants, refuses automatic PII storage, redacts prompts/diary/import/logs/external payload; 46/46 positives detected, 0/28 false positives",
+      "verification": ["PrivacySanitizerTest", "Phase15PrivacyIntegrationTest", "Phase15ApiReliabilityContractTest", "adapted audit probe probe_rulesConfidentialDetectsStructuredPiiAndWildcardBlocksDialerOrMessaging", "adapted audit probe probe_rawPiiBlockedForAutomaticSourcesAndKeywordSecretsStillBlocked", "adapted audit probe probe_storeImportSanitizesEverySourceLabel"],
+      "evidence": ["engawa/app/build/phase15/privacy_benchmark.json", "PRIVACY_HARDENING_REPORT.md"],
+      "residual_risk": "Non-JP local-format phones without + and dot-separated phones excluded; bare generic 'code 123456' not OTP; current chat user_input preserved by design",
+      "spec_change_required": "UI warning/confirmation for current user_input containing secrets; optional per-locale phone formats with expanded vectors"
+    },
+    {
+      "case_id": "PS-02",
+      "title": "Delete-all and work deletion erase episodic-memory.db asynchronously; process death before worker runs leaves deleted memories recallable",
+      "severity": "High",
+      "before": "confirmed defect: audit P2 and runtime MEM-02 reproduced recallable deleted memory/PII after restart",
+      "status": "FIXED",
+      "after_behavior": "Schema v5 deletion_state commits generation+durable markers first; Store.clearAll synchronously erases episodic DB even with blocked worker; CompanionMemory startup recovery erases before engine construction, reconciles mappings and completes markers only after success; all worker tasks epoch-fenced; DB-write/erase failures throw and keep fail-closed marker; double delete idempotent",
+      "verification": ["adapted audit probes probe_deleteAllBeforeEpisodicWorkerEraseSurvivesRestartAndIsNotRecallable, probe_workDeleteDurableBeforeBlockedWorkerAndStartupRecovery, probe_deleteAllDbWriteFailureDoesNotDeleteOrReportSuccess, probe_startupRecoveryErasesSeededEpisodicDbAndEraseFailureNeverReportsSuccess, probe_doubleDeleteAndMissingRowReconciliation", "runtime MEM-02 PASS", "dedicated emulator Phase15DeletionRestartDeviceTest phase1/phase2"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md", "PRIVACY_REGRESSION_MATRIX.csv"],
+      "residual_risk": "Single-process cooperative SQLite; secure_delete/VACUUM not cryptographic flash erase; permanent storage failure stays fail-closed; legacy rows lack stable work_key column",
+      "spec_change_required": "Schema v6 stable work_key/source_ids for legacy rows per PHASE15_MEMORY_DELETION_CONTRACT.md"
+    },
+    {
+      "case_id": "PS-03",
+      "title": "Stale saveNarrative callback after delete-all recreates deleted work graph, bond and predictions",
+      "severity": "High",
+      "before": "confirmed defect: audit P4 and runtime MEM-03 resurrected work/bond/predictions",
+      "status": "FIXED",
+      "after_behavior": "Store.narrative check+write atomic under Store monitor with clearEpoch+narrativeConsentEpoch; MuseOverlay openedEpoch guards debounce/receiver/refreshSettings/onDestroy/diary/AI callbacks; prepareForWipe cancels callbacks before wipe; Mood/ShadowEvaluationLog epoch guards; stale startup archive no longer writes empty archive keys",
+      "verification": ["adapted audit probes probe_postWipeStaleSaveNarrativeDoesNotRecreateWorkBondAndPredictions, probe_prepareForWipeCancelsWritersWithoutDestroyingDataEarly, probe_overlayConsentWithdrawalDropsNarrativeAndOldHandle", "runtime MEM-03 PASS", "ShadowEvaluationLogTest.wipedEpochFailsClosedAndOldInstanceNeverAppendsAgain"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md", "PRIVACY_REGRESSION_MATRIX.csv"],
+      "residual_risk": "Unguarded callbacks outside covered paths cannot be proven exhaustively; single-process assumption",
+      "spec_change_required": "None for PS-03"
+    },
+    {
+      "case_id": "PS-04",
+      "title": "confirmDelete ordering non-atomic; earlier Keys/CharacterPack exception aborts store.clearAll; async stopService window",
+      "severity": "Medium",
+      "before": "confirmed by source: single try block, stopService async, apply() consent flags",
+      "status": "FIXED",
+      "after_behavior": "AppWipe executes data/life/packs/keys independently with per-step failures and retry; performDeleteAll calls overlay.prepareForWipe before data wipe; stopAll commits consent withdrawal synchronously; success only if all steps complete",
+      "verification": ["AppWipeTest (4 tests)", "adapted audit probe probe_prepareForWipeCancelsWritersWithoutDestroyingDataEarly"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md"],
+      "residual_risk": "Keystore/asset failure path tested by pure-JVM fault injection; physical Keystore not fault-injected on device",
+      "spec_change_required": "None"
+    },
+    {
+      "case_id": "PS-05",
+      "title": "Wildcard allow permits dialer and non-SMS messaging apps (WhatsApp/Telegram/LINE) as observation targets",
+      "severity": "Medium",
+      "before": "confirmed defect: wildcard allowed dialer/WhatsApp/Telegram/LINE",
+      "status": "FIXED",
+      "after_behavior": "Always denied under wildcard for dialer/telecom/contacts/phone and major IM/messaging packages; existing explicit-allow finance behavior and system/authenticator/password-manager denials preserved",
+      "verification": ["Phase15PrivacyIntegrationTest", "adapted audit probe probe_rulesConfidentialDetectsStructuredPiiAndWildcardBlocksDialerOrMessaging", "existing Phase10RegressionTest#wildcardAllowBlocksSensitiveAppClasses preserved"],
+      "evidence": ["PRIVACY_HARDENING_REPORT.md"],
+      "residual_risk": "Unknown vendor package names still depend on heuristics",
+      "spec_change_required": "None"
+    },
+    {
+      "case_id": "PS-06",
+      "title": "Chat/user/imported secret text persisted intentionally and recalled into prompt context without prompt-time filtering",
+      "severity": "Medium",
+      "before": "confirmed: raw context concatenated into Ai.online context_data; import not sanitized",
+      "status": "FIXED",
+      "after_behavior": "Prompt renderers redact; import redacted for every source label; ApiPayload boundary redacts screen/context/observe-prefs/autonomy/selection while preserving live chat user_input; memory extraction input redacted",
+      "verification": ["Phase15PrivacyIntegrationTest", "Phase15ApiReliabilityContractTest", "adapted audit probe probe_storeImportSanitizesEverySourceLabel", "runtime API/NET loopback probes pass"],
+      "evidence": ["PRIVACY_HARDENING_REPORT.md"],
+      "residual_risk": "Current chat message containing a secret not silently rewritten; user-authored storage remains as typed; export not redacted",
+      "spec_change_required": "Optional UI warning for secret-bearing current input; decision on redacting user notes at rest/export"
+    },
+    {
+      "case_id": "PS-07",
+      "title": "Screen-off receiver also rewrites life/wellbeing prefs and timeline blob in post-wipe window",
+      "severity": "Low",
+      "before": "confirmed by source",
+      "status": "FIXED",
+      "after_behavior": "Receiver early-return on destroyed/wiped/epoch change; prepareForWipe unregisters receiver/removes callbacks; saveLife/saveWellbeing/Mood guarded by epoch; timeline/narrative epoch-bound",
+      "verification": ["adapted audit probe probe_postWipeStaleSaveNarrativeDoesNotRecreateWorkBondAndPredictions screen-off/onDestroy assertions"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md"],
+      "residual_risk": "Other non-overlay surfaces may create fresh state after reset; no deleted data recreated",
+      "spec_change_required": "None"
+    },
+    {
+      "case_id": "PS-08",
+      "title": "Work deletion uses title substring/exact-title heuristics; legacy episodic rows rely on async mapping deletion",
+      "severity": "Low",
+      "before": "confirmed by source: async-only deletion window, title/key mismatch, migrator lacks work id",
+      "status": "PARTIALLY_FIXED",
+      "after_behavior": "Durable work_delete marker stores title+workKey+entryIds before rows removed; CompanionMemory applies mapped IDs/deleteWork(title+key) at startup and reconciles orphans; Store/MainActivity cascade to timeline/world/autonomy/knowledge/diary by both title and key",
+      "verification": ["adapted audit probe probe_workDeleteDurableBeforeBlockedWorkerAndStartupRecovery", "adapted audit probe probe_doubleDeleteAndMissingRowReconciliation", "runtime MEM-01/MEM-04 pass"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md", "PHASE15_MEMORY_DELETION_CONTRACT.md"],
+      "residual_risk": "Store entries and legacy migrator still lack persisted work_key/source_ids; arbitrary user notes without 作品指定 tag not auto-deleted",
+      "spec_change_required": "Schema v6 stable work_key/source_ids backfill per PHASE15_MEMORY_DELETION_CONTRACT.md"
+    },
+    {
+      "case_id": "RR-01",
+      "title": "Durable delete-all for episodic memory (runtime P0; same as PS-02)",
+      "severity": "High",
+      "before": "MEM-02 FAIL at 23bd0be (recalled_after_restart=true; resurrected_pii=true)",
+      "status": "FIXED",
+      "after_behavior": "MEM-02 desired PASS: recalled_after_restart=false; store_rows_after_clear=0; queued_erase_lost_on_kill=false; resurrected_pii=false",
+      "verification": ["runtime adapted suite FaultInjectionTest MEM-02 PASS", "full runtime adapted suite 28/28 tests", "dedicated emulator process-kill/restart phase2 OK"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md"],
+      "residual_risk": "Same as PS-02",
+      "spec_change_required": "Same as PS-02"
+    },
+    {
+      "case_id": "RR-02",
+      "title": "Guard stale narrative saves after delete-all (runtime P0; same as PS-03)",
+      "severity": "High",
+      "before": "MEM-03 FAIL at 23bd0be (resurrected_work=true; bond=true; predictions=true)",
+      "status": "FIXED",
+      "after_behavior": "MEM-03 desired PASS: resurrected_work=false; resurrected_bond=false; resurrected_predictions=false; narrative_keys empty",
+      "verification": ["runtime adapted suite FaultInjectionTest MEM-03 PASS", "full runtime adapted suite 28/28 tests"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md"],
+      "residual_risk": "Same as PS-03",
+      "spec_change_required": "None"
+    },
+    {
+      "case_id": "RR-03",
+      "title": "DeepSeekContextBridge not production-wired; prefix mismatch/risk of bypassing Ai budgets",
+      "severity": "Medium",
+      "before": "open integration risk documented at 23bd0be (bridge not wired; no current paid API behavior affected)",
+      "status": "DOCUMENTED_CONTRACT_TESTED_NOT_WIRED",
+      "after_behavior": "Existing Ai -> DeepSeekProtocol -> UsageBudget/ApiUsage/CallBudget path kept intact; added contract tests for prefix determinism (208-char SHA-256 5cb13c10…), single-flight source contract, budget reserve/finally settle, usage logging, CallBudget, and bridge absence from Ai/MuseOverlay; ApiPayload privacy boundary added",
+      "verification": ["Phase15ApiReliabilityContractTest (4 tests)", "runtime adapted ApiRouteEvalTest + FaultInjectionTest API/NET probes"],
+      "evidence": ["PRIVACY_HARDENING_REPORT.md", "PERSISTENCE_RECOVERY_REPORT.md"],
+      "residual_risk": "Bridge prefix still differs from PersonalityPromptAssembler.chatSystem; direct wiring would split prefix cache and could bypass Ai single-flight/budgets; remains unwired",
+      "spec_change_required": "Before enabling DISTILLED bridge network calls: unify system prompt prefix and route all bridge calls through Ai.run/Ai.online with purpose, budgets, single-flight, usage rows and watchdog; keep SHADOW debug-only/network-free"
+    },
+    {
+      "case_id": "CONSENT-WITHDRAWAL",
+      "title": "Consent withdrawal lacked durable generation/tombstone semantics",
+      "severity": "Medium",
+      "before": "narrativeMemory toggle only stopped/cleared in-memory reference; SHADOW log cleared files without always bumping epoch; stopAll applied prefs asynchronously",
+      "status": "FIXED",
+      "after_behavior": "Store.withdrawNarrativeConsent commits consent_withdraw marker, bumps narrativeConsentEpoch, deletes work/bond/predictions/world rows; recovery completes crashed markers; overlay drops stale narrative; SHADOW epoch bumped+files cleared on observe/log/mode/stop/destroy consent changes; stopAll commits flags synchronously",
+      "verification": ["adapted audit probes probe_narrativeConsentWithdrawalIsDurableAndBlocksStaleHandles, probe_overlayConsentWithdrawalDropsNarrativeAndOldHandle", "ShadowEvaluationLogTest epoch test", "AppWipeTest"],
+      "evidence": ["PERSISTENCE_RECOVERY_REPORT.md", "PHASE15_MEMORY_DELETION_CONTRACT.md"],
+      "residual_risk": "Only narrativeMemory has a durable row-deleting scope today; future personality/emotion/embedding consent scopes specified in contract",
+      "spec_change_required": "Scope-specific consent withdrawal UI/semantics for future derived classes"
+    }
+  ],
+  "unexecuted_items": [
+    "Physical Motorola edge 40 device validation (thermal/battery/RAM/real OCR/ASR/AudioPlaybackCapture/DRM/human evaluation)",
+    "Real paid DeepSeek API evaluation (0 calls; requires explicit approval + cost cap)",
+    "Full instrumentation suite/soak on device (only dedicated emulator process-kill/restart + Phase14DeviceTest 3/3 executed)",
+    "Personality/shared-memory integration (deliberately out of scope; contract only)"
+  ]
+}
