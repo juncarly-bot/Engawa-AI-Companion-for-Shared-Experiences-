@@ -16,3 +16,5 @@ python3 paired.py
 java -ea -Xmx192m -cp .build lab.Checks
 python3 audit.py
 bash patch_test.sh
+java -ea -cp .build lab.EnvelopeTest > transport.csv
+java -ea -Xmx192m -cp .build lab.Stress
