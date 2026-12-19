@@ -1,0 +1,207 @@
+{
+  "schema": "engawa-runtime-reliability-failure-cases/v1",
+  "task": "Engawa — Runtime Reliability & Replay Evaluation",
+  "branch": "research/runtime-reliability-replay",
+  "target_ref": "9b9745e",
+  "target_sha": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+  "target_description": "origin/integration/phase14-unified-companion (Phase 14 unified integration; latest integrated branch at final evaluation; Phase 13 eb378c5 baseline retained under evidence/phase13-eb378c5-*)",
+  "evaluated_at": "2026-12-20",
+  "constraints": {
+    "synthetic_data_only": true,
+    "product_code_modified": false,
+    "paid_api_calls": 0,
+    "external_network_calls": 0,
+    "gpu_used": false,
+    "device_or_emulator_touched": false,
+    "astra_sealed_data_used": false
+  },
+  "severity_scale": {
+    "Critical": "Data corruption/leak or unsafe behavior on an ordinary user path with no reasonable precondition.",
+    "High": "Confirmed deletion-integrity, privacy, or runtime safety failure reachable with documented settings or a process kill.",
+    "Medium": "Confirmed defect/risk that weakens a safeguard, testability, or integration contract under realistic conditions.",
+    "Low": "Edge-case residue, hardening gap, or maintainability risk with limited direct impact.",
+    "Info": "Observation or validation gap only; not a confirmed product defect."
+  },
+  "cases": [
+    {
+      "case_id": "RR-01",
+      "aliases": [
+        "PS-02"
+      ],
+      "category": "memory_deletion_integrity",
+      "subcategory": "forced_process_kill_lost_async_episodic_erase",
+      "severity": "High",
+      "status": "confirmed_probe_and_source",
+      "title": "Delete-all followed by process death before the async episodic worker runs leaves deleted memories recallable after restart",
+      "component": "Store.clearAll -> CompanionMemory.onCleared -> CompanionMemory.eraseAllInternal; startup ensureEngine/LegacyMemoryMigrator",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:406-423",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:55-63",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:102-145",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:318-328",
+        "engawa/app/src/main/java/dev/muse/plus/LegacyMemoryMigrator.java",
+        "engawa/app/src/main/java/dev/engawa/episodic/EpisodicMemoryEngine.java"
+      ],
+      "summary": "Store.clearAll() clears muse.db and prefs synchronously and only queues CompanionMemory.eraseAllInternal() on the single companion-memory worker via sink.onCleared(). If the process dies before that queued task executes, the episodic SQLite DB still holds deleted rows. On next launch EpisodicMemoryEngine loads those rows; startup migration sees an empty Store and does not purge them. The deleted memory remains recallable, including synthetic PII that was supposed to be erased.",
+      "fault_sequence": [
+        "Create CompanionMemory over a test episodic DB and awaitReady(8000).",
+        "Store a synthetic episode containing a synthetic email; awaitReady(8000) and confirm recall('海辺') returns it.",
+        "Submit a latch-blocking task to CompanionMemory.worker so queued eraseAllInternal cannot run.",
+        "Call Store.clearAll() (Store rows and narrative table become empty).",
+        "Simulate process death before the worker executes: open AndroidSqliteStore on the same DB, construct EpisodicMemoryEngine, run LegacyMemoryMigrator.migrate against the empty Store, and recall('海辺')."
+      ],
+      "synthetic_repro": "FaultInjectionTest#forcedProcessKillBeforeAsyncEpisodicEraseDoesNotReviveMemory (row MEM-02)",
+      "observed": {
+        "case_id": "MEM-02",
+        "status": "FAIL",
+        "store_rows_after_clear": 0,
+        "queued_erase_lost_on_kill": true,
+        "recalled_after_restart": true,
+        "resurrected_synthetic_pii": true,
+        "raw": "recalled_after_restart=true; store_rows_after_clear=0; queued_erase_lost_on_kill=true; resurrected_pii=true"
+      },
+      "expected": "After delete-all and a process kill at any point, restart must not recall any deleted memory or deleted PII. Wipe durability must not depend on an in-memory background queue surviving.",
+      "impact": "User-visible delete-all and work/text deletion can silently resurrect deleted memories and sensitive text after a kill or crash, violating deletion integrity. Episodic search mode is opt-in; memory facade and mirroring are present in the integrated runtime.",
+      "probe": "dev.muse.plus.FaultInjectionTest#forcedProcessKillBeforeAsyncEpisodicEraseDoesNotReviveMemory",
+      "evidence": [
+        "FAULT_INJECTION_RESULTS.csv#MEM-02",
+        "evidence/replay/replay/FAULT_INJECTION_RESULTS.csv",
+        "evidence/replay/dev.muse.plus.FaultInjectionTest.xml"
+      ],
+      "recommended_fix": [
+        "Make wipe durable and fail-closed: commit a pending-episode-wipe marker in prefs or a durable file before/with Store.clearAll(), without clearing that marker in prefs.edit().clear().",
+        "On CompanionMemory.ensureEngine()/startup, check the marker synchronously before migration or recall; erase the episodic DB synchronously (and handle failure by retrying/refusing recall) and clear the marker only after success.",
+        "For in-process delete-all, either await/perform eraseAllInternal synchronously before reporting completion or guard queued worker tasks with the Store clearEpoch captured at enqueue so stale queued erase/mirror tasks cannot act on a new generation.",
+        "Add startup reconciliation that deletes episodic rows mapped to missing Store rows, or clears all rows when the wipe marker is set; apply the same durable pending-delete mechanism to work/text deletion.",
+        "Do not rely only on an in-memory queue for erasure; keep the single-writer property of EpisodicMemoryEngine."
+      ],
+      "verification_after_fix": [
+        "Re-run the evaluation suite and flip the characterization assertion in FaultInjectionTest#forcedProcessKillBeforeAsyncEpisodicEraseDoesNotReviveMemory to assert desired=true; row MEM-02 must become PASS.",
+        "Add a product regression test that blocks the worker, calls Store.clearAll(), simulates restart, and asserts recall('海辺') is empty and the synthetic email is absent from all stores.",
+        "Run the product suite cleanly at the fixed ref: python -X utf8 research/runtime-reliability-replay/runner/run_product_suite.py --repo <repo> --ref <fixed-ref> --out <out>."
+      ],
+      "residual_risk_after_fix": "Actual process-kill behavior on Android (SIGKILL/force-stop) still needs device/emulator validation; the JVM/Robolectric probe proves the persistence ordering defect deterministically."
+    },
+    {
+      "case_id": "RR-02",
+      "aliases": [
+        "PS-03"
+      ],
+      "category": "memory_deletion_integrity",
+      "subcategory": "stale_async_writer_after_delete_all",
+      "severity": "High",
+      "status": "confirmed_probe_and_source",
+      "title": "Stale MuseOverlay.saveNarrative callback after delete-all recreates deleted work graph, bond and predictions",
+      "component": "MuseOverlay.saveNarrative -> NarrativeMemory.save; Store.clearAll clearEpoch",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:316-320",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2132-2140",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:3258-3292",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:406-423",
+        "engawa/app/src/main/java/dev/muse/plus/NarrativeMemory.java"
+      ],
+      "summary": "Phase 14 still leaves MuseOverlay.saveNarrative (used by the 30-second delayed save, ACTION_SCREEN_OFF receiver, refreshSettings and onDestroy) with only the check narrative != null && narrative.dirty() and calls narrative.save(). It has no Store.clearEpoch() guard, and NarrativeMemory.save() unconditionally writes work:<current.key>, bond and predictions. Store.clearAll() clears the narrative table and increments clearEpoch, but the overlay's in-memory NarrativeMemory remains dirty and an already queued/early saveNarrative callback can run after the wipe and resurrect deleted work, bond and predictions.",
+      "fault_sequence": [
+        "Create MuseOverlay under Robolectric with narrativeMemory, observe and workTitle synthetic settings.",
+        "Bind the work narrative twice so NarrativeMemory is dirty.",
+        "Call Store.clearAll() and LifeHost.reset() (the delete-all prefix; stopService/onDestroy is asynchronous while callbacks may remain posted).",
+        "Run the exact product saveNarrative Runnable before onDestroy completes.",
+        "Inspect store.narrative().keys('') for recreated work:<key>, bond and predictions."
+      ],
+      "synthetic_repro": "FaultInjectionTest#staleOverlaySaveAfterDeleteAllDoesNotResurrectNarrativeState (row MEM-03)",
+      "observed": {
+        "case_id": "MEM-03",
+        "status": "FAIL",
+        "resurrected_work": true,
+        "resurrected_bond": true,
+        "resurrected_predictions": true,
+        "narrative_keys": [
+          "bond",
+          "predictions",
+          "work:星降るアニメ"
+        ]
+      },
+      "expected": "After delete-all, any queued/early saveNarrative (screen-off, 30 s delayed save, refreshSettings, or onDestroy) must fail closed and write no work graph, bond, predictions or other narrative rows for the cleared generation.",
+      "impact": "Deleted work narrative, relationship/bond state and predictions can reappear after a delete-all if a callback runs before the async service teardown completes. This is a deletion-integrity and privacy failure related to the previously reported E2E-003/PS-03 class of stale-writer bugs.",
+      "probe": "dev.muse.plus.FaultInjectionTest#staleOverlaySaveAfterDeleteAllDoesNotResurrectNarrativeState",
+      "evidence": [
+        "FAULT_INJECTION_RESULTS.csv#MEM-03",
+        "evidence/replay/replay/FAULT_INJECTION_RESULTS.csv",
+        "evidence/replay/dev.muse.plus.FaultInjectionTest.xml"
+      ],
+      "recommended_fix": [
+        "Give saveNarrative a generation guard: capture/compare Store.clearEpoch() against the epoch the overlay narrative was opened/bound with (similar to worldModelEpoch/WorldModelSession), and return without saving when stale.",
+        "Make NarrativeMemory capable of fail-closed saves against a Store clearEpoch supplier (or check clearEpoch inside/around save) so any other stale path cannot write work/bond/predictions after a wipe.",
+        "Cancel pending narrative-save callbacks (main.removeCallbacks(saveNarrative) and related delayed saves) as part of the delete-all path, and ensure onDestroy/refreshSettings/screen-off paths re-check the generation.",
+        "Consider clearing the overlay's in-memory NarrativeMemory / predictions on clearEpoch change or Store clear callback so subsequent legitimate saves cannot carry old state."
+      ],
+      "verification_after_fix": [
+        "Re-run the evaluation suite and flip the characterization assertions in FaultInjectionTest#staleOverlaySaveAfterDeleteAllDoesNotResurrectNarrativeState to assert keys.isEmpty(); row MEM-03 must become PASS.",
+        "Add a product regression test covering action-screen-off/queued save + Store.clearAll() + overlay.onDestroy() and assert no work/bond/predictions/autonomy rows remain.",
+        "Run the full product suite cleanly at the fixed ref; keep E2E-003/CR-04 regression coverage intact."
+      ],
+      "residual_risk_after_fix": "Real Android service teardown timing (stopService vs callback queue) and process-kill ordering still require dedicated-device validation; the Robolectric probe exercises the same product Runnable/callback ordering deterministically."
+    },
+    {
+      "case_id": "RR-03",
+      "category": "api_route_integration",
+      "subcategory": "bridge_prefix_and_routing_not_connected_to_ai_path",
+      "severity": "Medium",
+      "status": "confirmed_source_and_contract_eval",
+      "title": "DeepSeekContextBridge is not wired into the production DeepSeek request path; its stable prefix differs from Ai.java's chat system prompt and would bypass usage/single-flight controls if connected directly",
+      "component": "DeepSeekContextBridge; Ai.online; PersonalityPromptAssembler; UsageBudget; Ai.current single-flight",
+      "locations": [
+        "engawa/app/src/main/java/dev/engawa/policy/DeepSeekContextBridge.java:23-56",
+        "engawa/app/src/main/java/dev/engawa/policy/DeepSeekContextBridge.java:59-93",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:119-165",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:206-260",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2927-2937",
+        "engawa/app/src/main/java/dev/muse/plus/SpontaneousSpeechIntegration.java:219-300",
+        "engawa/app/src/main/java/dev/engawa/policy/HybridSpontaneousSpeechPolicy.java"
+      ],
+      "summary": "The Phase 13 DeepSeekContextBridge builds FAST/DELIBERATE request plans with a fixed 208-character STABLE_SYSTEM_PREFIX, compact canonical JSON, PII redaction, timeout/max-token caps and route selection. Source search shows no production caller outside its own class/tests: MuseOverlay calls SpontaneousSpeechIntegration.observe (SHADOW telemetry, now fed by Stage8GateSignalState) only; Phase 14 adds sealed HybridSpontaneousSpeechPolicy / EmbodiedReactionScheduler / ShadowEvaluationLog helpers but does not call DeepSeekContextBridge for network requests. Ai.java's actual DeepSeek chat path builds its system prompt from PersonalityPromptAssembler.chatSystem plus tools/observe notices and a DeepSeek guard. If a future integration sends bridge plans directly rather than through Ai.run/Ai.online, it would split the prefix cache between two different system prompts and could bypass Ai's single-flight, CallBudget/UsageBudget reservation/settlement and ApiUsage logging.",
+      "fault_sequence": [
+        "Static source search: DeepSeekContextBridge references in engawa/app/src/main are confined to its own file; Ai.java:163 uses PersonalityPromptAssembler.chatSystem.",
+        "ApiRouteEvalTest builds DELIBERATE and FAST plans on identical contexts and verifies byte-stable bridge prefix, SHA-256, timeout/max token values, PII redaction and compact JSON.",
+        "Compare composition with Ai.java's DeepSeek chat path: chatSystem + tools/observe notices + DeepSeek guard (and labPrompts max_tokens override), not DeepSeekContextBridge.STABLE_SYSTEM_PREFIX."
+      ],
+      "observed": {
+        "bridge_prefix_chars": 208,
+        "bridge_prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "prefix_byte_stable_across_calls": true,
+        "deliberate_route": {
+          "timeout_ms": 40000,
+          "max_tokens": 120
+        },
+        "fast_route": {
+          "timeout_ms": 20000,
+          "max_tokens": 64
+        },
+        "context_cap_chars": 420,
+        "bloated_json_chars": 398,
+        "production_callers_outside_bridge": 0,
+        "actual_chat_system_source": "PersonalityPromptAssembler.chatSystem + notices + DeepSeek guard in Ai.java"
+      },
+      "expected": "Any wiring of the distilled speech gate/bridge into production DeepSeek requests must use one byte-stable system prompt shared with Ai.java's DeepSeek path, and all network attempts must flow through Ai.run/Ai.online so single-flight, CallBudget, UsageBudget reservation/settlement and ApiUsage logging remain authoritative. Diagnostic SHADOW mode must never call the network.",
+      "impact": "Not a current default-path runtime failure (bridge is not called for network requests today), but a high-risk integration trap: wiring it naively would reduce prefix-cache hits, potentially create a second unlogged/unbudgeted API path, and diverge from the contract tests in SpontaneousSpeechIntegrationTest. This evaluation did not call any real API.",
+      "probe": "dev.muse.plus.ApiRouteEvalTest#purposeClassificationAndRoutePlansAreConsistent; source search at Phase 14 9b9745e",
+      "evidence": [
+        "evidence/replay/replay/API_ROUTE_RESULTS.json",
+        "API_ROUTE_REPORT.md",
+        "evidence/replay/dev.muse.plus.ApiRouteEvalTest.xml"
+      ],
+      "recommended_fix": [
+        "Before enabling DISTILLED/API routing in production, unify the system prompt: either make DeepSeekContextBridge use the existing PersonalityPromptAssembler.chatSystem/thinkSystem output (with a single shared byte-stable base for the chosen route) or make Ai.java consume the same constant; add a contract test comparing the exact bytes of the system message in Ai's DeepSeek request and the bridge plan.",
+        "Route bridge plans through Ai.run/Ai.online with explicit purpose (spontaneous/screen) so Ai.current single-flight, CallBudget, UsageBudget reserve/settle and ApiUsage rows apply; do not add a parallel HTTP client.",
+        "Keep SHADOW telemetry network-free and debug-only until the unified prefix and budget path are tested; keep LEGACY as default.",
+        "Re-run ApiRouteEvalTest + DeepSeekApiEvaluationPhase12Test mock loopback + clean product suite after wiring; real API evaluation still requires explicit approval and a cost cap."
+      ],
+      "verification_after_fix": [
+        "ApiRouteEvalTest should assert bridge prefix SHA equals the exact system prompt bytes sent by Ai.java for the corresponding route.",
+        "FaultInjectionTest loopback probes must still show no duplicate/in-flight/retry/budget/cancel regressions.",
+        "No paid API call is part of the default verification path."
+      ]
+    }
+  ],
+  "target_note": "Phase 14 branch was published during this evaluation window. The final evaluation and all reports target Phase 14 9b9745e; the earlier Phase 13 eb378c5 baseline evidence is retained for traceability."
+}

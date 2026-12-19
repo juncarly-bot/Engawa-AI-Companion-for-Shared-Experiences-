@@ -1,0 +1,70 @@
+{
+  "schema": "engawa-runtime-replay-scenarios/v1",
+  "note": "All content is synthetic. Screen/ASR text is a SIMULATED perception input; downstream stages call product code.",
+  "scenarios": [
+    {
+      "id": "game_action", "activity": "ゲーム", "app": "com.example.syntheticgame", "work": "星の航海",
+      "events": [
+        {"dt_ms": 0, "text": "STAGE CLEAR! 勝利 ボス撃破 ミナ", "audio": "歓声", "dialogue": false},
+        {"dt_ms": 5000, "text": "HP 20/100 ピンチ ボス警告", "audio": "警報音", "dialogue": false},
+        {"dt_ms": 10000, "text": "STAGE CLEAR! 勝利 逆転", "audio": "拍手", "dialogue": false}
+      ],
+      "foreshadow": "", "payoff": false, "prediction": {"proposition": "ミナがボスを倒す", "probability": 0.75, "occurs": true},
+      "memories": ["作品「星の航海」でミナは海辺で過去を語った", "前回のゲームで惜敗した"],
+      "appraisal": {"actual": 0.8, "expected": 0.2, "agency": 0.3, "person_eval": 0.2, "history": 0.5, "intensity": 0.9, "certainty": 0.8, "payoff": false, "hit": true}
+    },
+    {
+      "id": "anime_emotional", "activity": "動画", "app": "com.example.syntheticvideo", "work": "灯台の秘話",
+      "events": [
+        {"dt_ms": 0, "text": "第3話 灯台の秘話 ミナ「鍵は海に捨てた」", "audio": "会話", "dialogue": true},
+        {"dt_ms": 10000, "text": "第3話 灯台の秘話 ミナが鍵を見つけた 伏線回収", "audio": "音楽", "dialogue": true},
+        {"dt_ms": 20000, "text": "第3話 灯台の秘話 静かな別れの場面", "audio": "", "dialogue": false}
+      ],
+      "foreshadow": "時計台の鍵の手がかり", "payoff": true, "prediction": {"proposition": "鍵は海に捨てられた", "probability": 0.8, "occurs": true},
+      "memories": ["灯台の秘話 第2話でミナは鍵を拾っていた", "ミナは夜にコーヒーを飲む"],
+      "appraisal": {"actual": 0.5, "expected": 0.35, "agency": 0.1, "person_eval": 0.4, "history": 0.6, "intensity": 0.7, "certainty": 0.6, "payoff": true, "hit": false}
+    },
+    {
+      "id": "reading_quiet", "activity": "読書", "app": "com.example.syntheticreader", "work": "静かなページの栞",
+      "events": [
+        {"dt_ms": 0, "text": "第1章 朝の光が窓辺に差し込む 静かな物語", "audio": "", "dialogue": false},
+        {"dt_ms": 12000, "text": "第1章 朝の光が窓辺に差し込む 静かな物語", "audio": "", "dialogue": false},
+        {"dt_ms": 24000, "text": "第2章 主人公は古い手紙を見つけた", "audio": "", "dialogue": false}
+      ],
+      "foreshadow": "", "payoff": false, "prediction": {"proposition": "主人公は手紙を読む", "probability": 0.7, "occurs": true},
+      "memories": ["静かなページの栞 第1章のあらすじ", "読書中は静かに見守る"],
+      "appraisal": {"actual": 0.2, "expected": 0.1, "agency": -0.2, "person_eval": 0.2, "history": 0.3, "intensity": 0.4, "certainty": 0.7, "payoff": false, "hit": true}
+    },
+    {
+      "id": "study_focus", "activity": "勉強", "app": "com.example.syntheticnotes", "work": "",
+      "events": [
+        {"dt_ms": 0, "text": "ガウスの法則 電場と磁場の復習 問題3", "audio": "", "dialogue": false},
+        {"dt_ms": 15000, "text": "ガウスの法則 電場と磁場の復習 問題4", "audio": "", "dialogue": false},
+        {"dt_ms": 30000, "text": "解答 STAGE CLEAR 理解できた", "audio": "", "dialogue": false}
+      ],
+      "foreshadow": "", "payoff": false, "prediction": {"proposition": "問題4は解ける", "probability": 0.65, "occurs": true},
+      "memories": ["ガウスの法則の学習メモ", "電場と磁場の違い"],
+      "appraisal": {"actual": 0.35, "expected": 0.0, "agency": 0.4, "person_eval": 0.1, "history": 0.2, "intensity": 0.5, "certainty": 0.8, "payoff": false, "hit": true}
+    },
+    {
+      "id": "chat_consult", "activity": "自動", "app": "com.example.launcher", "work": "",
+      "events": [
+        {"dt_ms": 0, "text": "", "user_chat": "この作品、どのように楽しめばいいですか？", "audio": "", "dialogue": false}
+      ],
+      "foreshadow": "", "payoff": false, "prediction": {"proposition": "ユーザーが作品を気に入る", "probability": 0.6, "occurs": false},
+      "memories": ["ユーザーは星の航海の第2話が好き", "ミナは夜にコーヒーを飲む"],
+      "appraisal": {"actual": 0.1, "expected": 0.0, "agency": 0.2, "person_eval": 0.3, "history": 0.4, "intensity": 0.45, "certainty": 0.6, "payoff": false, "hit": false}
+    },
+    {
+      "id": "idle_static", "activity": "自動", "app": "com.example.launcher", "work": "",
+      "events": [
+        {"dt_ms": 0, "text": "", "audio": "", "dialogue": false},
+        {"dt_ms": 10000, "text": "", "audio": "", "dialogue": false},
+        {"dt_ms": 20000, "text": "", "audio": "", "dialogue": false}
+      ],
+      "foreshadow": "", "payoff": false, "prediction": {"proposition": "静かな時間が続く", "probability": 0.5, "occurs": true},
+      "memories": ["過去の静かな鑑賞記録"],
+      "appraisal": {"actual": 0.0, "expected": 0.0, "agency": 0.0, "person_eval": 0.0, "history": 0.1, "intensity": 0.25, "certainty": 0.5, "payoff": false, "hit": false}
+    }
+  ]
+}

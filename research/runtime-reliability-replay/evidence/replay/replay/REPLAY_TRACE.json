@@ -1,0 +1,2929 @@
+{
+  "schema": "engawa-runtime-replay/v1",
+  "fixture": "fixtures/scenarios.json",
+  "summary": {
+    "variant_runs": 6,
+    "api_plans_offered": 14,
+    "paid_api_calls": 0,
+    "body_clips": 32,
+    "network_calls": 0,
+    "scenarios": 6,
+    "shadow_counters": {
+      "avoidedApi": 16,
+      "calls": 32,
+      "agree": 16
+    },
+    "baseline_runs": 6
+  },
+  "note": "Perception text/ASR input is SIMULATED; all downstream stages call product code in-process. No network/API call.",
+  "runs": [
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 93,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 118,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "win",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 100,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 118,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "nod",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 100,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 4
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 88,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "tense",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "ゲーム",
+      "scenario": "game_action",
+      "variant": "baseline-product",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "win",
+          "nod",
+          "tense"
+        ],
+        "recognition_events": 10,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0.5544,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SILENT_EMBODIED",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "ATTENTIVE_TENSE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "recordForeshadow",
+          "stage": "world_model",
+          "source": "PRODUCT",
+          "evidence_id": "world:foreshadow"
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 63,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0.8999999761581421,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 173,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "tense",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 70,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 4
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0.8999999761581421,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 173,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "tense",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 70,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 142,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 241,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "動画",
+      "scenario": "anime_emotional",
+      "variant": "baseline-product",
+      "stages": 25,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 241,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "tense",
+          "tense",
+          "interesting"
+        ],
+        "recognition_events": 9,
+        "api_plans_offered": 1,
+        "appraisal_intensity": 0.3614,
+        "body_clips": 3,
+        "world_model_ops": 9,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 54,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 233,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 54,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 233,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 43,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 175,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "読書",
+      "scenario": "reading_quiet",
+      "variant": "baseline-product",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "satisfaction",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 175,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "interesting"
+        ],
+        "recognition_events": 4,
+        "api_plans_offered": 3,
+        "appraisal_intensity": 0.1197,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 52,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 11
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 212,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 52,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 11
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 212,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 84,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 55,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 0,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 0
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "win",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 192,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "勉強",
+      "scenario": "study_focus",
+      "variant": "baseline-product",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 192,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "win"
+        ],
+        "recognition_events": 5,
+        "api_plans_offered": 3,
+        "appraisal_intensity": 0.1563,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 16
+        },
+        {
+          "intensity": 0.0248,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0.1313,
+          "source": "PRODUCT",
+          "arousal": 0.2855
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "IGNORE",
+          "policy_eval_decision": "IGNORE",
+          "consult": false,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "WAIT"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "自動",
+      "scenario": "chat_consult",
+      "variant": "baseline-product",
+      "stages": 8,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "IGNORE",
+        "appraisal_dominant": "neutral",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 2,
+        "body_sequence": ["interesting"],
+        "recognition_events": 2,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0.0248,
+        "body_clips": 1,
+        "world_model_ops": 4,
+        "policy_decision": "IGNORE",
+        "legacy_local": "WAIT",
+        "body_stats": 1,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": false
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 53,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 53,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "自動",
+      "scenario": "idle_static",
+      "variant": "baseline-product",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "neutral",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 1,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "interesting"
+        ],
+        "recognition_events": 3,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "IGNORE",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 93,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 118,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "win",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 100,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 118,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "nod",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "ゲーム",
+          "novelty": 100,
+          "importance": 100,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 4
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0.8999999761581421,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 88,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 21
+        },
+        {
+          "intensity": 0.5544,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.6,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.9702,
+          "source": "PRODUCT",
+          "arousal": 0.7121
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "ゲーム",
+      "scenario": "game_action",
+      "variant": "personality-guard-variant",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "win",
+          "nod",
+          "interesting"
+        ],
+        "recognition_events": 10,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0.5544,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SILENT_EMBODIED",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "ATTENTIVE_TENSE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "recordForeshadow",
+          "stage": "world_model",
+          "source": "PRODUCT",
+          "evidence_id": "world:foreshadow"
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 63,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0.8999999761581421,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 173,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 70,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 4
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 1,
+          "media_dialogue": 0.8999999761581421,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 173,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "ATTENTIVE_TENSE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SILENT_EMBODIED",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "動画",
+          "novelty": 100,
+          "importance": 70,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 142,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 20
+        },
+        {
+          "intensity": 0.3614,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.15,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.6665,
+          "source": "PRODUCT",
+          "arousal": 0.4968
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 241,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "動画",
+      "scenario": "anime_emotional",
+      "variant": "personality-guard-variant",
+      "stages": 25,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 241,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "interesting"
+        ],
+        "recognition_events": 9,
+        "api_plans_offered": 1,
+        "appraisal_intensity": 0.3614,
+        "body_clips": 3,
+        "world_model_ops": 9,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 54,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 233,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 54,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 233,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "読書",
+          "novelty": 100,
+          "importance": 43,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 17
+        },
+        {
+          "intensity": 0.1197,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "satisfaction",
+          "valence": 0.2749,
+          "source": "PRODUCT",
+          "arousal": 0.3242
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 175,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "読書",
+      "scenario": "reading_quiet",
+      "variant": "personality-guard-variant",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "satisfaction",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 175,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "interesting"
+        ],
+        "recognition_events": 4,
+        "api_plans_offered": 3,
+        "appraisal_intensity": 0.1197,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 52,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 11
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 212,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 52,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 11
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 212,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "勉強",
+          "novelty": 100,
+          "importance": 84,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 3
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0.75
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 55,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 0,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 0
+        },
+        {
+          "intensity": 0.1563,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.35,
+          "stage": "appraisal",
+          "dominant": "joy",
+          "valence": 0.4334,
+          "source": "PRODUCT",
+          "arousal": 0.4008
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "SPEAK",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "win",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 192,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "DELIBERATE",
+          "stage": "api_consult",
+          "max_tokens": 120,
+          "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 40000,
+          "should_call": true
+        }
+      ],
+      "activity": "勉強",
+      "scenario": "study_focus",
+      "variant": "personality-guard-variant",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "joy",
+        "api_route_last": "DELIBERATE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": true,
+        "api_json_len_last": 192,
+        "memory_hits_max": 2,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "win"
+        ],
+        "recognition_events": 5,
+        "api_plans_offered": 3,
+        "appraisal_intensity": 0.1563,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "SPEAK",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+        "legacy_consult": true
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 2
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 2,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 16
+        },
+        {
+          "intensity": 0.0248,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0.1,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0.1313,
+          "source": "PRODUCT",
+          "arousal": 0.2855
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "IGNORE",
+          "policy_eval_decision": "IGNORE",
+          "consult": false,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "WAIT"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "自動",
+      "scenario": "chat_consult",
+      "variant": "personality-guard-variant",
+      "stages": 8,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "IGNORE",
+        "appraisal_dominant": "neutral",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 2,
+        "body_sequence": ["interesting"],
+        "recognition_events": 2,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0.0248,
+        "body_clips": 1,
+        "world_model_ops": 4,
+        "policy_decision": "IGNORE",
+        "legacy_local": "WAIT",
+        "body_stats": 1,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": false
+      }
+    },
+    {
+      "trace": [
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 53,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 1,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 0,
+          "prompt_chars": 53,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 2,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        },
+        {
+          "op": "ContextEngine.frame/sound/words/userChat",
+          "stage": "recognition",
+          "activity": "自動",
+          "novelty": 100,
+          "importance": 40,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "events": 1
+        },
+        {
+          "op": "Stage8GateSignalState.acceptLegacySceneCut/recordVadEvidence/acceptYamnet/recordAsrDialogue/snapshot",
+          "audio_cue_conf": 0,
+          "stage": "stage8_signals",
+          "audio_available": 0,
+          "media_dialogue": 0,
+          "visual": 0,
+          "simulated_input": true,
+          "source": "PRODUCT+SIMULATED_INPUT",
+          "degraded": true,
+          "scene": 0
+        },
+        {
+          "op": "WorldModelSession.observeScreen/drainHighlights/promptContext",
+          "highlights": 1,
+          "prompt_chars": 0,
+          "stage": "world_model",
+          "cognitive_present": true,
+          "source": "PRODUCT"
+        },
+        {
+          "hits": 1,
+          "op": "MemoryArchive.search",
+          "stage": "memory_search",
+          "source": "PRODUCT",
+          "top_chars": 10
+        },
+        {
+          "intensity": 0,
+          "op": "CognitiveCompanion.appraisal().appraise",
+          "expectation_gap": 0,
+          "stage": "appraisal",
+          "dominant": "neutral",
+          "valence": 0,
+          "source": "PRODUCT",
+          "arousal": 0.212
+        },
+        {
+          "policy_eval_hint": "NONE",
+          "op": "CompanionPolicy.dispatchGate+SpontaneousSpeechIntegration",
+          "stage": "speech_policy",
+          "shadow_decision": "SPEAK",
+          "policy_eval_decision": "IGNORE",
+          "consult": true,
+          "shadow_mode": "SHADOW",
+          "source": "PRODUCT",
+          "local": "NONE"
+        },
+        {
+          "op": "EmbodiedBody.event/tick(+SpontaneousEmbodiedBridge)",
+          "invalid_id": 0,
+          "stage": "body",
+          "active": "interesting",
+          "source": "PRODUCT",
+          "starts": 3,
+          "blocked_inferred": 0
+        },
+        {
+          "json_len": 0,
+          "op": "DeepSeekContextBridge.buildPlan+DeepSeekProtocol.request",
+          "route": "NONE",
+          "stage": "api_consult",
+          "max_tokens": 0,
+          "prefix_sha256": "",
+          "source": "PRODUCT_PLAN+NO_NETWORK",
+          "timeout_ms": 0,
+          "should_call": false
+        }
+      ],
+      "activity": "自動",
+      "scenario": "idle_static",
+      "variant": "personality-guard-variant",
+      "stages": 24,
+      "model_id": "existing_ai_mode",
+      "metrics": {
+        "shadow_decision": "SPEAK",
+        "appraisal_dominant": "neutral",
+        "api_route_last": "NONE",
+        "stage8_degraded_last": true,
+        "api_should_call_last": false,
+        "api_json_len_last": 0,
+        "memory_hits_max": 1,
+        "body_sequence": [
+          "interesting",
+          "interesting",
+          "interesting"
+        ],
+        "recognition_events": 3,
+        "api_plans_offered": 0,
+        "appraisal_intensity": 0,
+        "body_clips": 3,
+        "world_model_ops": 8,
+        "policy_decision": "IGNORE",
+        "legacy_local": "NONE",
+        "body_stats": 3,
+        "policy_hint": "NONE",
+        "api_prefix_sha_last": "",
+        "legacy_consult": true
+      }
+    }
+  ]
+}

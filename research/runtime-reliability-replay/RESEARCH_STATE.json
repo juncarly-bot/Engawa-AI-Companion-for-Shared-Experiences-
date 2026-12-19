@@ -1,0 +1,241 @@
+{
+  "schema": "engawa-runtime-reliability-state/v1",
+  "task": "Engawa — Runtime Reliability & Replay Evaluation",
+  "updated_at": "2026-12-20",
+  "branch": "research/runtime-reliability-replay",
+  "worktree_role": "independent evaluation worktree; only research/runtime-reliability-replay added",
+  "target": {
+    "ref": "origin/integration/phase14-unified-companion",
+    "short_sha": "9b9745e",
+    "sha": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+    "description": "Phase 14 unified integration (latest integrated branch available at final evaluation; Phase 13 eb378c5 baseline evidence retained under evidence/phase13-eb378c5-*)"
+  },
+  "status": "complete_evaluation_phase14_product_defects_handed_off",
+  "constraints": {
+    "product_code_modified": false,
+    "main_modified": false,
+    "other_research_or_integration_branches_modified": false,
+    "gpu_used": false,
+    "paid_api_calls": 0,
+    "external_network_calls": 0,
+    "astra_sealed_data_used": false,
+    "synthetic_data_only": true,
+    "device_or_emulator_touched": false
+  },
+  "work_items": {
+    "work_1_fault_injection": {
+      "status": "completed",
+      "test_class": "dev.muse.plus.FaultInjectionTest",
+      "probes_total": 25,
+      "probes_pass": 23,
+      "probes_fail": 2,
+      "failed_probe_ids": [
+        "MEM-02",
+        "MEM-03"
+      ],
+      "combined_sequences": [
+        "COMB-01",
+        "COMB-02",
+        "COMB-03"
+      ],
+      "evidence": "evidence/replay/replay/FAULT_INJECTION_RESULTS.json"
+    },
+    "work_2_e2e_replay": {
+      "status": "completed",
+      "test_class": "dev.muse.plus.RuntimeReplayTest",
+      "scenario_families": [
+        "game",
+        "anime",
+        "reading",
+        "study",
+        "casual_chat",
+        "idle"
+      ],
+      "variants": [
+        "baseline-product",
+        "personality-guard-variant"
+      ],
+      "runs": 12,
+      "stages_per_run": "7 required product stages + Phase 14 stage8_signals (synthetic numeric inputs)",
+      "body_clips": 32,
+      "api_plans_offered": 14,
+      "network_calls": 0,
+      "evidence": [
+        "evidence/replay/replay/REPLAY_TRACE.json",
+        "evidence/replay/replay/REPLAY_METRICS.csv"
+      ],
+      "shadow_counters": {
+        "calls": 32,
+        "agree": 16,
+        "avoidedApi": 16
+      }
+    },
+    "work_3_api_route_mock": {
+      "status": "completed",
+      "test_class": "dev.muse.plus.ApiRouteEvalTest",
+      "protocol_reused": "engawa/API_EVALUATION_PROTOCOL.md",
+      "paid_api_calls": 0,
+      "real_api_evaluation": "not_run",
+      "bridge_prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+      "context_cap_chars": 420,
+      "evidence": "evidence/replay/replay/API_ROUTE_RESULTS.json"
+    },
+    "work_4_long_run": {
+      "status": "completed_virtual; real_time_2h_not_run",
+      "test_class": "dev.muse.plus.LongRunStressTest",
+      "virtual_24h": {
+        "events": 17280,
+        "interval_ms": 5000,
+        "safety_violations": 0,
+        "max_queue": 1,
+        "max_gate": 6,
+        "body_starts": 14221,
+        "body_accepted": 13448,
+        "body_blocked": 0,
+        "body_duplicates": 494,
+        "lip_protected_ticks": 0,
+        "attempts_after_stop": 0,
+        "queue_after_stop": 0,
+        "wall_ms": 276,
+        "host_process_cpu_ms": 937,
+        "host_process_cpu_percent_of_wall": 339.49,
+        "heap_start_bytes": 77988656,
+        "heap_peak_sampled_bytes": 143276456,
+        "heap_end_bytes": 76162592,
+        "heap_delta_bytes_observed": -1826064,
+        "host_process_cpu_ms_per_virtual_hour": 39.04
+      },
+      "virtual_72h_fault": {
+        "events": 51840,
+        "interval_ms": 5000,
+        "injected_fault_ticks": 1887,
+        "thermal_fault_ticks": 4440,
+        "power_fault_ticks": 2350,
+        "stop_resume_cycles": 11,
+        "safety_violations": 0,
+        "max_queue": 1,
+        "max_gate": 6,
+        "body_starts": 35822,
+        "body_accepted": 33668,
+        "body_blocked": 21,
+        "body_duplicates": 1211,
+        "lip_protected_ticks": 709,
+        "attempts_after_stop": 0,
+        "queue_after_stop": 0,
+        "recovery_samples": 115,
+        "recovery_max_ms": 65000,
+        "max_fault_window_ms": 300000,
+        "wall_ms": 555,
+        "host_process_cpu_ms": 2157,
+        "host_process_cpu_percent_of_wall": 388.65,
+        "heap_start_bytes": 75260232,
+        "heap_peak_sampled_bytes": 169632072,
+        "heap_end_bytes": 75887136,
+        "heap_delta_bytes_observed": 626904,
+        "host_process_cpu_ms_per_virtual_hour": 29.96
+      },
+      "real_time_2h": {
+        "status": "not_run",
+        "reason": "Only shared emulator-5556 attached (used by other sessions); no dedicated device/emulator; avoided interference",
+        "device_thermal_battery_ram_measured": false
+      },
+      "evidence": "evidence/replay/replay/LONGRUN_RESULTS.json"
+    },
+    "work_5_handoff": {
+      "status": "completed",
+      "failure_cases": [
+        "RR-01",
+        "RR-02",
+        "RR-03"
+      ],
+      "severities": {
+        "RR-01": "High",
+        "RR-02": "High",
+        "RR-03": "Medium"
+      },
+      "handoff_doc": "INTEGRATION_HANDOFF.md",
+      "failure_cases_doc": "FAILURE_CASES.json"
+    }
+  },
+  "verification": {
+    "product_suite": {
+      "ref": "9b9745e",
+      "sha": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+      "classes": 119,
+      "tests": 623,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gradle_exit": 0,
+      "gradle_seconds": 172.8,
+      "evidence": "evidence/product-suite/SUMMARY.json"
+    },
+    "evaluation_suite": {
+      "ref": "9b9745e",
+      "sha": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gradle_exit": 0,
+      "gradle_seconds": 83.8,
+      "test_classes": {
+        "RuntimeReplayTest": 1,
+        "LongRunStressTest": 1,
+        "ApiRouteEvalTest": 1,
+        "FaultInjectionTest": 25
+      },
+      "evidence": "evidence/replay/SUMMARY.json"
+    },
+    "phase13_baseline_archive": {
+      "ref": "eb378c5",
+      "sha": "eb378c5206c8c7bdc14a85e693e256c1edc235ff",
+      "evaluation_suite": "28/28 pass (prior adapter without Phase14 Stage8 signal stage)",
+      "fault_probes": "25 = 23 PASS + 2 FAIL (same MEM-02/MEM-03)",
+      "product_suite": "579/579 pass, 113 classes",
+      "evidence": [
+        "evidence/phase13-eb378c5-replay",
+        "evidence/phase13-eb378c5-product-suite"
+      ]
+    }
+  },
+  "residuals": [
+    "RR-01/PS-02 High: async episodic erase lost on process kill; deleted memory/PII recallable after restart (re-confirmed at Phase 14; Phase 14 report also lists PS-02 unfixed).",
+    "RR-02/PS-03 High: stale MuseOverlay.saveNarrative after delete-all resurrects work/bond/predictions (re-confirmed at Phase 14; Phase 14 report also lists PS-03 unfixed).",
+    "RR-03 Medium: DeepSeekContextBridge not wired to production Ai path; prefix differs from chatSystem; direct wiring risks cache split and budget/usage bypass.",
+    "Device validation pending: 2h real-time, ML Kit OCR failures/backoff, native SenseVoice failure, AudioPlaybackCapture/RECORD_AUDIO, WebP/lip-sync/FPS, thermal/battery/RAM/PSS, real process-kill persistence.",
+    "Inherited audit PS-01 (keyword-only Rules.confidential) not re-probed in this task; bridge redaction is bridge-scoped only.",
+    "Phase 13 baseline eb378c5 evidence retained under evidence/phase13-eb378c5-* for traceability; it used the earlier replay adapter without the Phase14 stage8_signals stage."
+  ],
+  "deliverables": {
+    "reports": [
+      "RUNTIME_RELIABILITY_REPORT.md",
+      "E2E_REGRESSION_REPORT.md",
+      "API_ROUTE_REPORT.md",
+      "INTEGRATION_HANDOFF.md",
+      "REPRODUCE.md",
+      "PROGRESS.md"
+    ],
+    "data": [
+      "FAULT_INJECTION_RESULTS.csv",
+      "FAILURE_CASES.json",
+      "RESEARCH_STATE.json"
+    ],
+    "code": [
+      "evaluation/java/dev/muse/plus/RuntimeReplayTest.java",
+      "evaluation/java/dev/muse/plus/LongRunStressTest.java",
+      "evaluation/java/dev/muse/plus/ApiRouteEvalTest.java",
+      "evaluation/java/dev/muse/plus/FaultInjectionTest.java",
+      "runner/run_replay_suite.py",
+      "runner/run_product_suite.py"
+    ],
+    "fixtures": [
+      "fixtures/scenarios.json",
+      "fixtures/README.md"
+    ],
+    "evidence": [
+      "evidence/replay",
+      "evidence/product-suite"
+    ]
+  }
+}

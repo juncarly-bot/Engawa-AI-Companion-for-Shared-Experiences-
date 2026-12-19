@@ -1,0 +1,268 @@
+{
+  "schema": "engawa-runtime-replay-run/v1",
+  "target_ref": "eb378c5",
+  "target_sha": "eb378c5206c8c7bdc14a85e693e256c1edc235ff",
+  "repo": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\runtime-reliability-replay",
+  "generated": "2026-12-20T01:58:49+0900",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "robolectric": "4.14.1",
+  "command": "gradlew.bat --offline --no-daemon --console=plain :app:testDebugUnitTest --tests <4 replay test classes>",
+  "run": {
+    "ref": "eb378c5",
+    "sha": "eb378c5206c8c7bdc14a85e693e256c1edc235ff",
+    "out": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\runtime-reliability-replay\\research\\runtime-reliability-replay\\evidence\\replay",
+    "started": "2026-12-20T01:57:23+0900",
+    "gradle_exit": 0,
+    "elapsed_s": 84.7,
+    "gradle_seconds": 82.4,
+    "log": "gradle.log",
+    "reports": [
+      {
+        "class": "dev.muse.plus.RuntimeReplayTest",
+        "report": "dev.muse.plus.RuntimeReplayTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "dev.muse.plus.LongRunStressTest",
+        "report": "dev.muse.plus.LongRunStressTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "dev.muse.plus.ApiRouteEvalTest",
+        "report": "dev.muse.plus.ApiRouteEvalTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "report": "dev.muse.plus.FaultInjectionTest.xml",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "totals": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "class": "dev.muse.plus.RuntimeReplayTest",
+        "name": "sixScenarioReplayTracesProductStagesAndComparesHookVariants",
+        "time_s": 0.161,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.LongRunStressTest",
+        "name": "virtual24hAnd72hFaultStreamsRemainBoundedAndSafe",
+        "time_s": 1.017,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.ApiRouteEvalTest",
+        "name": "purposeClassificationAndRoutePlansAreConsistent",
+        "time_s": 0.093,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "cancelObservationAdvancesGenerationAndRemovesScreenCallbacks",
+        "time_s": 5.704,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "consecutiveScreenCaptureFailuresInvokeFailureCallbackWithoutCrash",
+        "time_s": 0.291,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "networkDisconnectAndReconnectRecoverWithNoStuckJob",
+        "time_s": 0.254,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "rapidAppSwitchingDropsOldSceneAndAudioState",
+        "time_s": 0.065,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "forcedProcessKillBeforeAsyncEpisodicEraseDoesNotReviveMemory",
+        "time_s": 0.582,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "memorySingleDeletionPersistsAcrossReopen",
+        "time_s": 0.06,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "staleEmotionDecaysToNeutralInsteadOfPersisting",
+        "time_s": 0.049,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "apiBalanceExhaustionAndBudgetFailClosed",
+        "time_s": 0.141,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "offlineAndDeviceModesNeverReachNetwork",
+        "time_s": 0.16,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "combinedBodyThermalStopAndDeletionKeepStateBounded",
+        "time_s": 0.051,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "duplicateInFlightRequestIsRejectedAndNextCallRecovers",
+        "time_s": 0.557,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "http500FailsOnceWithoutAutomaticRetry",
+        "time_s": 0.095,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "combinedServiceScreenPermissionFaultsKeepOldCallbacksInvalid",
+        "time_s": 0.041,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "apiTimeoutFailsWithinReadTimeoutWithoutRetry",
+        "time_s": 20.113,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "combinedNetworkApiFaultSequenceRecoversCleanly",
+        "time_s": 1.18,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "worldModelForgetTextRemovesDerivedContextAcrossReopen",
+        "time_s": 0.091,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "postStopBodyNeverFiresQueuedOrSpeakingClips",
+        "time_s": 0.041,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "screenOffPausesAndScreenOnRestoresImmediately",
+        "time_s": 0.031,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "thermalAndPowerSaveBlockBodyThenRecoverAfterHold",
+        "time_s": 0.029,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "staleOverlaySaveAfterDeleteAllDoesNotResurrectNarrativeState",
+        "time_s": 0.175,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "permissionRevocationFailsClosedAndReenableRequiresNewSession",
+        "time_s": 0.029,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "cancelSuppressesLateResponseAndAllowsNextCall",
+        "time_s": 1.24,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "http429FailsOnceWithoutAutomaticRetry",
+        "time_s": 0.108,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "speechRecognitionFailureDropsWorkAndClearsStaleUserSpeech",
+        "time_s": 0.064,
+        "status": "pass",
+        "message": ""
+      },
+      {
+        "class": "dev.muse.plus.FaultInjectionTest",
+        "name": "serviceStopRestartInvalidatesQueuedAudioCallbacks",
+        "time_s": 0.042,
+        "status": "pass",
+        "message": ""
+      }
+    ],
+    "outputs": [
+      "API_ROUTE_RESULTS.json",
+      "FAULT_INJECTION_RESULTS.csv",
+      "FAULT_INJECTION_RESULTS.json",
+      "LONGRUN_RESULTS.json",
+      "REPLAY_METRICS.csv",
+      "REPLAY_TRACE.json"
+    ],
+    "workdir": "(removed)"
+  }
+}

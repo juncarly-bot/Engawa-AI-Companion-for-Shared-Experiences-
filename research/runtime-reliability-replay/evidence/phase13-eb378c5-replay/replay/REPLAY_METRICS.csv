@@ -1,0 +1,13 @@
+variant,model_id,scenario,activity,recognition_events,memory_hits,world_model_ops,appraisal_dominant,appraisal_intensity,legacy_consult,legacy_local,shadow_decision,policy_decision,policy_hint,body_clips,body_sequence,api_should_call,api_route,api_json_len,api_prefix_sha,stages
+baseline-product,existing_ai_mode,game_action,ゲーム,10,2,8,joy,0.55,true,NONE,SPEAK,SILENT_EMBODIED,ATTENTIVE_TENSE,3,win;nod;tense,false,NONE,0,,21
+baseline-product,existing_ai_mode,anime_emotional,動画,9,2,9,joy,0.36,true,NONE,SPEAK,SPEAK,NONE,3,tense;tense;interesting,true,DELIBERATE,241,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,22
+baseline-product,existing_ai_mode,reading_quiet,読書,4,2,8,satisfaction,0.12,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;interesting,true,DELIBERATE,175,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21
+baseline-product,existing_ai_mode,study_focus,勉強,5,2,8,joy,0.16,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;win,true,DELIBERATE,192,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21
+baseline-product,existing_ai_mode,chat_consult,自動,2,2,4,neutral,0.02,false,WAIT,IGNORE,IGNORE,NONE,1,interesting,false,NONE,0,,7
+baseline-product,existing_ai_mode,idle_static,自動,3,1,8,neutral,0.00,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;interesting,true,FAST,134,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21
+personality-guard-variant,existing_ai_mode,game_action,ゲーム,10,2,8,joy,0.55,true,NONE,SPEAK,SILENT_EMBODIED,ATTENTIVE_TENSE,3,win;nod;interesting,false,NONE,0,,21
+personality-guard-variant,existing_ai_mode,anime_emotional,動画,9,2,9,joy,0.36,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;interesting,true,DELIBERATE,241,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,22
+personality-guard-variant,existing_ai_mode,reading_quiet,読書,4,2,8,satisfaction,0.12,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;interesting,true,DELIBERATE,175,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21
+personality-guard-variant,existing_ai_mode,study_focus,勉強,5,2,8,joy,0.16,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;win,true,DELIBERATE,192,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21
+personality-guard-variant,existing_ai_mode,chat_consult,自動,2,2,4,neutral,0.02,false,WAIT,IGNORE,IGNORE,NONE,1,interesting,false,NONE,0,,7
+personality-guard-variant,existing_ai_mode,idle_static,自動,3,1,8,neutral,0.00,true,NONE,SPEAK,SPEAK,NONE,3,interesting;interesting;interesting,true,FAST,134,5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c,21

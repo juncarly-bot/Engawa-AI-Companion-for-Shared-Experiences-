@@ -1,0 +1,53 @@
+{
+  "mock_route_checks": {
+    "offline_and_device_fail_closed": "PASS (FaultInjectionTest API-03)",
+    "no_auto_retry_429_500_timeout": "PASS (FaultInjectionTest NET-02/03/04)",
+    "cached_prefix": "stable constant prefix + compact canonical JSON (this test)",
+    "budget_overrun_fail_closed": "PASS (FaultInjectionTest NET-05)",
+    "context_bloat": "cap 420 chars, <=2 memories, event 80 chars (this test)",
+    "duplicate_in_flight": "PASS (FaultInjectionTest#duplicateInFlightRequestIsRejectedAndNextCallRecovers)",
+    "post_cancel_late_response": "PASS (FaultInjectionTest API-01)"
+  },
+  "purpose_map": {
+    "spontaneous_reflection": "memory",
+    "diary": "memory",
+    "humor": "chat_or_spontaneous(no dedicated purpose)",
+    "memory_extraction": "memory",
+    "chat": "chat",
+    "recognition_text": "spontaneous",
+    "recognition_image": "screen"
+  },
+  "paid_api_calls": 0,
+  "budget_math": {
+    "reported_tokens_json": [
+      1200,
+      80,
+      900
+    ],
+    "daily_default_micros": 421,
+    "reported_estimate_1000_100": 420,
+    "peak_micros_events": 420
+  },
+  "route_plan": {
+    "bloated_json_chars": 398,
+    "fast": {
+      "route": "FAST",
+      "max_tokens": 64,
+      "timeout_ms": 20000
+    },
+    "context_cap_chars": 420,
+    "bloated_memory_count": 2,
+    "prefix_byte_stable_across_calls": true,
+    "prefix_sha256": "5cb13c10b1d5058bc3525a07dac2ad568dc85cb1d8658ef8406a1f3659db4c2c",
+    "bloated_ev_chars": 80,
+    "silent_should_call": false,
+    "deliberate": {
+      "json_chars": 215,
+      "route": "DELIBERATE",
+      "max_tokens": 120,
+      "prefix_chars": 208,
+      "timeout_ms": 40000
+    }
+  },
+  "external_network_calls": 0
+}
