@@ -1,0 +1,53 @@
+{
+  "schema": "engawa-stage9-phase0-fullfixture-v1",
+  "fixture_file": "s9_visual_fixture_full.npz",
+  "fixture_bytes": 4094017,
+  "keys": [
+    [
+      "sintel",
+      792,
+      "notification"
+    ],
+    [
+      "sintel",
+      792,
+      "notif_left"
+    ],
+    [
+      "sintel",
+      792,
+      "badge"
+    ],
+    [
+      "sintel",
+      792,
+      "popup"
+    ],
+    [
+      "sintel",
+      792,
+      "subtitle"
+    ],
+    [
+      "sintel",
+      792,
+      "subtitle_change"
+    ],
+    [
+      "sintel",
+      792,
+      "hud_change"
+    ],
+    [
+      "sintel",
+      792,
+      "hud_number"
+    ]
+  ],
+  "reload_recompute_max_abs_diff": 0.0,
+  "reload_pass": true,
+  "vs_stage8_recorded_hgb8_max_abs_diff_full_features": 0.054402291774749756,
+  "vs_stage8_recorded_hgb8_max_abs_diff_rounded_inputs": 0.02961897850036621,
+  "finding": "Stage-8 recorded fixture is NOT bit-reproducible on this L4 VM from the Sintel video even with full-precision features (feature max diff ~0.003 vs rounded fixture, HGB8 diff .0544); rounded-input replay diff .0296. This is platform frame/torch pipeline drift, not weight corruption. Stage-9 canonical fixture therefore stores raw uint8 frames + full-precision features/expected outputs; reload+recompute from saved frames passes.",
+  "features_vs_rounded_fixture_max_abs_diff": 0.003097936511039734
+}

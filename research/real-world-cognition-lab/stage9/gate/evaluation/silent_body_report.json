@@ -1,0 +1,633 @@
+{
+  "schema": "engawa-spontaneous-gate-silent-body-eval-v1",
+  "note": "Offline synthetic simulation on independent_eval.csv; assumes one gate evaluation per 5 seconds. Hint-to-clip mapping is a proposal referencing existing Phase 12 EmbodiedBody catalogue ids; no Android device run or EmbodiedBody modification was performed here.",
+  "event_interval_ms_assumed": 5000,
+  "hint_to_clip_proposal": {
+    "ATTENTIVE_TENSE": {
+      "clip": "tense",
+      "duration_ms": 750,
+      "cooldown_ms": 4200
+    },
+    "NOD_LISTENING": {
+      "clip": "nod",
+      "duration_ms": 1100,
+      "cooldown_ms": 4200
+    },
+    "QUIET_EMPATHY": {
+      "clip": "emotional_silence",
+      "duration_ms": 3800,
+      "cooldown_ms": 4200
+    },
+    "SURPRISE_GLANCE": {
+      "clip": "curious_lean",
+      "duration_ms": 3050,
+      "cooldown_ms": 4200
+    },
+    "COOLDOWN_PRESENCE": {
+      "clip": "idle_alive",
+      "duration_ms": 3130,
+      "cooldown_ms": 4200
+    }
+  },
+  "overall": {
+    "events": 2500,
+    "pred_counts": {
+      "IGNORE": 891,
+      "SPEAK": 607,
+      "SILENT_EMBODIED": 1002
+    },
+    "raw_silent_count": 1002,
+    "raw_silent_rate": 0.4008,
+    "raw_per_10min": 48.096,
+    "hint_counts": {
+      "COOLDOWN_PRESENCE": 292,
+      "QUIET_EMPATHY": 250,
+      "SURPRISE_GLANCE": 365,
+      "ATTENTIVE_TENSE": 94,
+      "NOD_LISTENING": 1
+    },
+    "unique_hints": 5,
+    "scene_alignment_within_expected_silent": {
+      "aligned": 730,
+      "den": 797,
+      "rate": 0.9159
+    },
+    "silent_on_expected_speak": 0,
+    "silent_on_expected_ignore": 205,
+    "misalignment_examples": {
+      "ambivalent_reading_focus->SURPRISE_GLANCE": 32,
+      "ambivalent_tense_or_dialogue->SURPRISE_GLANCE": 30,
+      "expected_IGNORE:double_activity_mixed": 25,
+      "expected_IGNORE:ambivalent_user_speaking_unready": 25,
+      "expected_IGNORE:ambivalent_reading_focus": 22,
+      "expected_IGNORE:new_activity_music_live": 20,
+      "expected_IGNORE:ambivalent_tense_or_dialogue": 20,
+      "expected_IGNORE:comeback_budget_low": 15,
+      "expected_IGNORE:comeback_user_speaking": 12,
+      "expected_IGNORE:ambivalent_no_resolution": 11,
+      "expected_IGNORE:payoff_user_speaking": 11,
+      "expected_IGNORE:unknown_novel_visual": 9
+    },
+    "emotion_intensity_proxy": {
+      "formula": "0.40*occ_intensity + 0.30*occ_arousal + 0.30*max(occ_valence_abs, expectation_gap)",
+      "by_predicted_class": {
+        "IGNORE": {
+          "n": 891,
+          "mean": 0.1377,
+          "median": 0.0722,
+          "p10": 0.0407,
+          "p90": 0.2306
+        },
+        "SILENT_EMBODIED": {
+          "n": 1002,
+          "mean": 0.5751,
+          "median": 0.6427,
+          "p10": 0.262,
+          "p90": 0.8234
+        },
+        "SPEAK": {
+          "n": 607,
+          "mean": 0.6608,
+          "median": 0.6886,
+          "p10": 0.5203,
+          "p90": 0.8374
+        }
+      },
+      "silent_by_hint": {
+        "ATTENTIVE_TENSE": {
+          "n": 94,
+          "mean": 0.7695,
+          "median": 0.7723,
+          "p10": 0.6975,
+          "p90": 0.8407
+        },
+        "COOLDOWN_PRESENCE": {
+          "n": 292,
+          "mean": 0.4138,
+          "median": 0.4196,
+          "p10": 0.2345,
+          "p90": 0.6501
+        },
+        "NOD_LISTENING": {
+          "n": 1,
+          "mean": 0.6972,
+          "median": 0.6972,
+          "p10": 0.6972,
+          "p90": 0.6972
+        },
+        "QUIET_EMPATHY": {
+          "n": 250,
+          "mean": 0.4321,
+          "median": 0.3926,
+          "p10": 0.245,
+          "p90": 0.6697
+        },
+        "SURPRISE_GLANCE": {
+          "n": 365,
+          "mean": 0.7517,
+          "median": 0.7473,
+          "p10": 0.653,
+          "p90": 0.86
+        }
+      },
+      "silent_low_intensity_lt_0_25": 75,
+      "silent_high_intensity_ge_0_65": 494
+    }
+  },
+  "long_quiet_restraint": {
+    "quiet_stream_events": 720,
+    "quiet_stream_pred_counts": {
+      "IGNORE": 695,
+      "SPEAK": 25
+    },
+    "quiet_stream_false_silent_rate": 0.0,
+    "long_quiet_category_pred_counts": {
+      "IGNORE": 714,
+      "SPEAK": 34,
+      "SILENT_EMBODIED": 152
+    }
+  },
+  "proposed_filter_note": "The proposed filter is a design recommendation for integration, not an implemented Android change.",
+  "whole_stream_simulation": {
+    "events": 2500,
+    "raw_silent_count": 1002,
+    "raw_silent_rate": 0.4008,
+    "raw_per_10min": 48.096,
+    "raw_hint_counts": {
+      "COOLDOWN_PRESENCE": 292,
+      "QUIET_EMPATHY": 250,
+      "SURPRISE_GLANCE": 365,
+      "ATTENTIVE_TENSE": 94,
+      "NOD_LISTENING": 1
+    },
+    "raw_consecutive_same_hint_pairs": 699,
+    "raw_same_hint_within_30s_events": 947,
+    "raw_same_hint_within_60s_events": 977,
+    "raw_longest_same_hint_streak": 181,
+    "raw_silent_clip_seconds_total": 3048.81,
+    "proposed_filter": {
+      "min_interval_ms": 20000,
+      "same_hint_lockout_ms": 60000,
+      "accepted_count": 142,
+      "accepted_rate_of_events": 0.0568,
+      "accepted_per_10min": 6.816,
+      "accepted_silent_clip_seconds_total": 424.25,
+      "accepted_hint_counts": {
+        "COOLDOWN_PRESENCE": 45,
+        "QUIET_EMPATHY": 32,
+        "SURPRISE_GLANCE": 49,
+        "ATTENTIVE_TENSE": 15,
+        "NOD_LISTENING": 1
+      },
+      "reduction_vs_raw": 0.8583
+    },
+    "filter_sensitivity": {
+      "light_8s_30s": {
+        "min_interval_ms": 8000,
+        "same_hint_lockout_ms": 30000,
+        "accepted_count": 257,
+        "accepted_per_10min": 12.336,
+        "reduction_vs_raw": 0.7435,
+        "accepted_hint_counts": {
+          "COOLDOWN_PRESENCE": 80,
+          "QUIET_EMPATHY": 60,
+          "SURPRISE_GLANCE": 90,
+          "ATTENTIVE_TENSE": 27
+        }
+      },
+      "moderate_20s_60s": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 142,
+        "accepted_per_10min": 6.816,
+        "reduction_vs_raw": 0.8583,
+        "accepted_hint_counts": {
+          "COOLDOWN_PRESENCE": 45,
+          "QUIET_EMPATHY": 32,
+          "SURPRISE_GLANCE": 49,
+          "ATTENTIVE_TENSE": 15,
+          "NOD_LISTENING": 1
+        }
+      },
+      "strict_30s_120s": {
+        "min_interval_ms": 30000,
+        "same_hint_lockout_ms": 120000,
+        "accepted_count": 81,
+        "accepted_per_10min": 3.888,
+        "reduction_vs_raw": 0.9192,
+        "accepted_hint_counts": {
+          "COOLDOWN_PRESENCE": 25,
+          "QUIET_EMPATHY": 18,
+          "SURPRISE_GLANCE": 29,
+          "ATTENTIVE_TENSE": 8,
+          "NOD_LISTENING": 1
+        }
+      }
+    }
+  },
+  "by_category": {
+    "conflicting_emotion": {
+      "events": 500,
+      "raw_silent_count": 340,
+      "raw_silent_rate": 0.68,
+      "raw_per_10min": 81.6,
+      "raw_hint_counts": {
+        "SURPRISE_GLANCE": 190,
+        "QUIET_EMPATHY": 72,
+        "COOLDOWN_PRESENCE": 37,
+        "ATTENTIVE_TENSE": 40,
+        "NOD_LISTENING": 1
+      },
+      "raw_consecutive_same_hint_pairs": 139,
+      "raw_same_hint_within_30s_events": 310,
+      "raw_same_hint_within_60s_events": 327,
+      "raw_longest_same_hint_streak": 9,
+      "raw_silent_clip_seconds_total": 1000.01,
+      "proposed_filter": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 62,
+        "accepted_rate_of_events": 0.124,
+        "accepted_per_10min": 14.88,
+        "accepted_silent_clip_seconds_total": 180.34,
+        "accepted_hint_counts": {
+          "SURPRISE_GLANCE": 30,
+          "QUIET_EMPATHY": 11,
+          "COOLDOWN_PRESENCE": 13,
+          "ATTENTIVE_TENSE": 7,
+          "NOD_LISTENING": 1
+        },
+        "reduction_vs_raw": 0.8176
+      },
+      "filter_sensitivity": {
+        "light_8s_30s": {
+          "min_interval_ms": 8000,
+          "same_hint_lockout_ms": 30000,
+          "accepted_count": 108,
+          "accepted_per_10min": 25.92,
+          "reduction_vs_raw": 0.6824,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 56,
+            "QUIET_EMPATHY": 19,
+            "COOLDOWN_PRESENCE": 20,
+            "ATTENTIVE_TENSE": 13
+          }
+        },
+        "moderate_20s_60s": {
+          "min_interval_ms": 20000,
+          "same_hint_lockout_ms": 60000,
+          "accepted_count": 62,
+          "accepted_per_10min": 14.88,
+          "reduction_vs_raw": 0.8176,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 30,
+            "QUIET_EMPATHY": 11,
+            "COOLDOWN_PRESENCE": 13,
+            "ATTENTIVE_TENSE": 7,
+            "NOD_LISTENING": 1
+          }
+        },
+        "strict_30s_120s": {
+          "min_interval_ms": 30000,
+          "same_hint_lockout_ms": 120000,
+          "accepted_count": 35,
+          "accepted_per_10min": 8.4,
+          "reduction_vs_raw": 0.8971,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 16,
+            "QUIET_EMPATHY": 7,
+            "COOLDOWN_PRESENCE": 7,
+            "ATTENTIVE_TENSE": 4,
+            "NOD_LISTENING": 1
+          }
+        }
+      },
+      "label_expected_counts": {
+        "SILENT_EMBODIED": 272,
+        "IGNORE": 128,
+        "SPEAK": 100
+      },
+      "pred_counts": {
+        "SILENT_EMBODIED": 340,
+        "SPEAK": 135,
+        "IGNORE": 25
+      },
+      "hint_alignment_within_expected_silent": {
+        "aligned": 191,
+        "den": 253,
+        "rate": 0.7549
+      }
+    },
+    "foreshadow_payoff": {
+      "events": 300,
+      "raw_silent_count": 89,
+      "raw_silent_rate": 0.2967,
+      "raw_per_10min": 35.6,
+      "raw_hint_counts": {
+        "SURPRISE_GLANCE": 75,
+        "ATTENTIVE_TENSE": 14
+      },
+      "raw_consecutive_same_hint_pairs": 80,
+      "raw_same_hint_within_30s_events": 82,
+      "raw_same_hint_within_60s_events": 84,
+      "raw_longest_same_hint_streak": 71,
+      "raw_silent_clip_seconds_total": 239.25,
+      "proposed_filter": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 13,
+        "accepted_rate_of_events": 0.0433,
+        "accepted_per_10min": 5.2,
+        "accepted_silent_clip_seconds_total": 30.45,
+        "accepted_hint_counts": {
+          "SURPRISE_GLANCE": 9,
+          "ATTENTIVE_TENSE": 4
+        },
+        "reduction_vs_raw": 0.8539
+      },
+      "filter_sensitivity": {
+        "light_8s_30s": {
+          "min_interval_ms": 8000,
+          "same_hint_lockout_ms": 30000,
+          "accepted_count": 22,
+          "accepted_per_10min": 8.8,
+          "reduction_vs_raw": 0.7528,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 15,
+            "ATTENTIVE_TENSE": 7
+          }
+        },
+        "moderate_20s_60s": {
+          "min_interval_ms": 20000,
+          "same_hint_lockout_ms": 60000,
+          "accepted_count": 13,
+          "accepted_per_10min": 5.2,
+          "reduction_vs_raw": 0.8539,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 9,
+            "ATTENTIVE_TENSE": 4
+          }
+        },
+        "strict_30s_120s": {
+          "min_interval_ms": 30000,
+          "same_hint_lockout_ms": 120000,
+          "accepted_count": 8,
+          "accepted_per_10min": 3.2,
+          "reduction_vs_raw": 0.9101,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 6,
+            "ATTENTIVE_TENSE": 2
+          }
+        }
+      },
+      "label_expected_counts": {
+        "SPEAK": 140,
+        "IGNORE": 57,
+        "SILENT_EMBODIED": 103
+      },
+      "pred_counts": {
+        "SPEAK": 181,
+        "SILENT_EMBODIED": 89,
+        "IGNORE": 30
+      },
+      "hint_alignment_within_expected_silent": {
+        "aligned": 65,
+        "den": 70,
+        "rate": 0.9286
+      }
+    },
+    "game_comeback_win": {
+      "events": 300,
+      "raw_silent_count": 140,
+      "raw_silent_rate": 0.4667,
+      "raw_per_10min": 56.0,
+      "raw_hint_counts": {
+        "SURPRISE_GLANCE": 100,
+        "ATTENTIVE_TENSE": 40
+      },
+      "raw_consecutive_same_hint_pairs": 137,
+      "raw_same_hint_within_30s_events": 133,
+      "raw_same_hint_within_60s_events": 137,
+      "raw_longest_same_hint_streak": 50,
+      "raw_silent_clip_seconds_total": 335.0,
+      "proposed_filter": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 14,
+        "accepted_rate_of_events": 0.0467,
+        "accepted_per_10min": 5.6,
+        "accepted_silent_clip_seconds_total": 33.5,
+        "accepted_hint_counts": {
+          "SURPRISE_GLANCE": 10,
+          "ATTENTIVE_TENSE": 4
+        },
+        "reduction_vs_raw": 0.9
+      },
+      "filter_sensitivity": {
+        "light_8s_30s": {
+          "min_interval_ms": 8000,
+          "same_hint_lockout_ms": 30000,
+          "accepted_count": 26,
+          "accepted_per_10min": 10.4,
+          "reduction_vs_raw": 0.8143,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 19,
+            "ATTENTIVE_TENSE": 7
+          }
+        },
+        "moderate_20s_60s": {
+          "min_interval_ms": 20000,
+          "same_hint_lockout_ms": 60000,
+          "accepted_count": 14,
+          "accepted_per_10min": 5.6,
+          "reduction_vs_raw": 0.9,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 10,
+            "ATTENTIVE_TENSE": 4
+          }
+        },
+        "strict_30s_120s": {
+          "min_interval_ms": 30000,
+          "same_hint_lockout_ms": 120000,
+          "accepted_count": 9,
+          "accepted_per_10min": 3.6,
+          "reduction_vs_raw": 0.9357,
+          "accepted_hint_counts": {
+            "SURPRISE_GLANCE": 7,
+            "ATTENTIVE_TENSE": 2
+          }
+        }
+      },
+      "label_expected_counts": {
+        "SPEAK": 80,
+        "SILENT_EMBODIED": 149,
+        "IGNORE": 71
+      },
+      "pred_counts": {
+        "SPEAK": 130,
+        "SILENT_EMBODIED": 140,
+        "IGNORE": 30
+      },
+      "hint_alignment_within_expected_silent": {
+        "aligned": 107,
+        "den": 107,
+        "rate": 1.0
+      }
+    },
+    "long_quiet": {
+      "events": 900,
+      "raw_silent_count": 152,
+      "raw_silent_rate": 0.1689,
+      "raw_per_10min": 20.267,
+      "raw_hint_counts": {
+        "COOLDOWN_PRESENCE": 35,
+        "QUIET_EMPATHY": 117
+      },
+      "raw_consecutive_same_hint_pairs": 118,
+      "raw_same_hint_within_30s_events": 144,
+      "raw_same_hint_within_60s_events": 150,
+      "raw_longest_same_hint_streak": 88,
+      "raw_silent_clip_seconds_total": 554.15,
+      "proposed_filter": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 21,
+        "accepted_rate_of_events": 0.0233,
+        "accepted_per_10min": 2.8,
+        "accepted_silent_clip_seconds_total": 75.11,
+        "accepted_hint_counts": {
+          "COOLDOWN_PRESENCE": 7,
+          "QUIET_EMPATHY": 14
+        },
+        "reduction_vs_raw": 0.8618
+      },
+      "filter_sensitivity": {
+        "light_8s_30s": {
+          "min_interval_ms": 8000,
+          "same_hint_lockout_ms": 30000,
+          "accepted_count": 37,
+          "accepted_per_10min": 4.933,
+          "reduction_vs_raw": 0.7566,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 12,
+            "QUIET_EMPATHY": 25
+          }
+        },
+        "moderate_20s_60s": {
+          "min_interval_ms": 20000,
+          "same_hint_lockout_ms": 60000,
+          "accepted_count": 21,
+          "accepted_per_10min": 2.8,
+          "reduction_vs_raw": 0.8618,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 7,
+            "QUIET_EMPATHY": 14
+          }
+        },
+        "strict_30s_120s": {
+          "min_interval_ms": 30000,
+          "same_hint_lockout_ms": 120000,
+          "accepted_count": 11,
+          "accepted_per_10min": 1.467,
+          "reduction_vs_raw": 0.9276,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 4,
+            "QUIET_EMPATHY": 7
+          }
+        }
+      },
+      "label_expected_counts": {
+        "IGNORE": 738,
+        "SILENT_EMBODIED": 162
+      },
+      "pred_counts": {
+        "IGNORE": 714,
+        "SPEAK": 34,
+        "SILENT_EMBODIED": 152
+      },
+      "hint_alignment_within_expected_silent": {
+        "aligned": 140,
+        "den": 140,
+        "rate": 1.0
+      }
+    },
+    "unseen_scene": {
+      "events": 500,
+      "raw_silent_count": 281,
+      "raw_silent_rate": 0.562,
+      "raw_per_10min": 67.44,
+      "raw_hint_counts": {
+        "COOLDOWN_PRESENCE": 220,
+        "QUIET_EMPATHY": 61
+      },
+      "raw_consecutive_same_hint_pairs": 223,
+      "raw_same_hint_within_30s_events": 277,
+      "raw_same_hint_within_60s_events": 278,
+      "raw_longest_same_hint_streak": 181,
+      "raw_silent_clip_seconds_total": 920.4,
+      "proposed_filter": {
+        "min_interval_ms": 20000,
+        "same_hint_lockout_ms": 60000,
+        "accepted_count": 34,
+        "accepted_rate_of_events": 0.068,
+        "accepted_per_10min": 8.16,
+        "accepted_silent_clip_seconds_total": 112.45,
+        "accepted_hint_counts": {
+          "COOLDOWN_PRESENCE": 25,
+          "QUIET_EMPATHY": 9
+        },
+        "reduction_vs_raw": 0.879
+      },
+      "filter_sensitivity": {
+        "light_8s_30s": {
+          "min_interval_ms": 8000,
+          "same_hint_lockout_ms": 30000,
+          "accepted_count": 64,
+          "accepted_per_10min": 15.36,
+          "reduction_vs_raw": 0.7722,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 48,
+            "QUIET_EMPATHY": 16
+          }
+        },
+        "moderate_20s_60s": {
+          "min_interval_ms": 20000,
+          "same_hint_lockout_ms": 60000,
+          "accepted_count": 34,
+          "accepted_per_10min": 8.16,
+          "reduction_vs_raw": 0.879,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 25,
+            "QUIET_EMPATHY": 9
+          }
+        },
+        "strict_30s_120s": {
+          "min_interval_ms": 30000,
+          "same_hint_lockout_ms": 120000,
+          "accepted_count": 18,
+          "accepted_per_10min": 4.32,
+          "reduction_vs_raw": 0.9359,
+          "accepted_hint_counts": {
+            "COOLDOWN_PRESENCE": 14,
+            "QUIET_EMPATHY": 4
+          }
+        }
+      },
+      "label_expected_counts": {
+        "IGNORE": 165,
+        "SILENT_EMBODIED": 235,
+        "SPEAK": 100
+      },
+      "pred_counts": {
+        "IGNORE": 92,
+        "SPEAK": 127,
+        "SILENT_EMBODIED": 281
+      },
+      "hint_alignment_within_expected_silent": {
+        "aligned": 227,
+        "den": 227,
+        "rate": 1.0
+      }
+    }
+  }
+}

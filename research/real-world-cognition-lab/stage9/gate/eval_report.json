@@ -1,0 +1,397 @@
+{
+  "model_spec": {
+    "architecture": "MLP 22 -> 24 (ReLU) -> 3 + Hard Safety Guard",
+    "param_count": 627,
+    "weight_bytes_fp32": 2508,
+    "calibrated_temperature": 0.5,
+    "python_single_infer_us": 28.27
+  },
+  "splits": {
+    "test_clean": {
+      "legacy_heuristic": {
+        "accuracy": 0.4895,
+        "macro_f1": 0.4482,
+        "ece": null,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.7243,
+            "recall": 0.8866,
+            "f1": 0.7972,
+            "support": 714
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9259,
+            "recall": 0.0744,
+            "f1": 0.1377,
+            "support": 1008
+          },
+          "SPEAK": {
+            "precision": 0.2593,
+            "recall": 0.9748,
+            "f1": 0.4097,
+            "support": 278
+          }
+        },
+        "speak_rate": 0.5225,
+        "silent_embodied_rate": 0.0405,
+        "unsafe_speak_rate": 0.1837,
+        "wasted_api_calls": 774
+      },
+      "distilled_linear_69p": {
+        "accuracy": 0.687,
+        "macro_f1": 0.4991,
+        "ece": 0.1528,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9891,
+            "recall": 0.5098,
+            "f1": 0.6728,
+            "support": 714
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.6202,
+            "recall": 0.9931,
+            "f1": 0.7635,
+            "support": 1008
+          },
+          "SPEAK": {
+            "precision": 0.5,
+            "recall": 0.0324,
+            "f1": 0.0608,
+            "support": 278
+          }
+        },
+        "speak_rate": 0.009,
+        "silent_embodied_rate": 0.807,
+        "unsafe_speak_rate": 0.0209,
+        "wasted_api_calls": 9
+      },
+      "distilled_mlp_627p_raw": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9682,
+        "ece": 0.0544,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9833,
+            "recall": 0.9916,
+            "f1": 0.9874,
+            "support": 714
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9761,
+            "recall": 0.9742,
+            "f1": 0.9752,
+            "support": 1008
+          },
+          "SPEAK": {
+            "precision": 0.9489,
+            "recall": 0.9353,
+            "f1": 0.942,
+            "support": 278
+          }
+        },
+        "speak_rate": 0.137,
+        "silent_embodied_rate": 0.503,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 14
+      },
+      "distilled_mlp_627p_guarded": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9682,
+        "ece": 0.0544,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9833,
+            "recall": 0.9916,
+            "f1": 0.9874,
+            "support": 714
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9761,
+            "recall": 0.9742,
+            "f1": 0.9752,
+            "support": 1008
+          },
+          "SPEAK": {
+            "precision": 0.9489,
+            "recall": 0.9353,
+            "f1": 0.942,
+            "support": 278
+          }
+        },
+        "speak_rate": 0.137,
+        "silent_embodied_rate": 0.503,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 14
+      }
+    },
+    "test_audio_dropout": {
+      "legacy_heuristic": {
+        "accuracy": 0.5255,
+        "macro_f1": 0.4739,
+        "ece": null,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.7654,
+            "recall": 0.892,
+            "f1": 0.8239,
+            "support": 750
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9136,
+            "recall": 0.0795,
+            "f1": 0.1462,
+            "support": 931
+          },
+          "SPEAK": {
+            "precision": 0.2947,
+            "recall": 0.9655,
+            "f1": 0.4516,
+            "support": 319
+          }
+        },
+        "speak_rate": 0.5225,
+        "silent_embodied_rate": 0.0405,
+        "unsafe_speak_rate": 0.1837,
+        "wasted_api_calls": 737
+      },
+      "distilled_linear_69p": {
+        "accuracy": 0.665,
+        "macro_f1": 0.5244,
+        "ece": 0.1522,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9895,
+            "recall": 0.5027,
+            "f1": 0.6667,
+            "support": 750
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.5858,
+            "recall": 0.9903,
+            "f1": 0.7361,
+            "support": 931
+          },
+          "SPEAK": {
+            "precision": 0.6889,
+            "recall": 0.0972,
+            "f1": 0.1703,
+            "support": 319
+          }
+        },
+        "speak_rate": 0.0225,
+        "silent_embodied_rate": 0.787,
+        "unsafe_speak_rate": 0.0326,
+        "wasted_api_calls": 14
+      },
+      "distilled_mlp_627p_raw": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9693,
+        "ece": 0.0526,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9893,
+            "recall": 0.9907,
+            "f1": 0.99,
+            "support": 750
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9701,
+            "recall": 0.9764,
+            "f1": 0.9732,
+            "support": 931
+          },
+          "SPEAK": {
+            "precision": 0.9551,
+            "recall": 0.9342,
+            "f1": 0.9445,
+            "support": 319
+          }
+        },
+        "speak_rate": 0.156,
+        "silent_embodied_rate": 0.4685,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 14
+      },
+      "distilled_mlp_627p_guarded": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9693,
+        "ece": 0.0525,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.9893,
+            "recall": 0.9907,
+            "f1": 0.99,
+            "support": 750
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.9701,
+            "recall": 0.9764,
+            "f1": 0.9732,
+            "support": 931
+          },
+          "SPEAK": {
+            "precision": 0.9551,
+            "recall": 0.9342,
+            "f1": 0.9445,
+            "support": 319
+          }
+        },
+        "speak_rate": 0.156,
+        "silent_embodied_rate": 0.4685,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 14
+      }
+    },
+    "test_adversarial_edge": {
+      "legacy_heuristic": {
+        "accuracy": 0.3333,
+        "macro_f1": 0.2667,
+        "ece": null,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          },
+          "SILENT_EMBODIED": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 400
+          },
+          "SPEAK": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 100
+          }
+        },
+        "speak_rate": 0.6667,
+        "silent_embodied_rate": 0.1667,
+        "unsafe_speak_rate": 0.3333,
+        "wasted_api_calls": 300
+      },
+      "distilled_linear_69p": {
+        "accuracy": 0.6667,
+        "macro_f1": 0.2963,
+        "ece": 0.2551,
+        "per_class": {
+          "IGNORE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          },
+          "SILENT_EMBODIED": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 400
+          },
+          "SPEAK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          }
+        },
+        "speak_rate": 0.1667,
+        "silent_embodied_rate": 0.8333,
+        "unsafe_speak_rate": 0.3333,
+        "wasted_api_calls": 100
+      },
+      "distilled_mlp_627p_raw": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "ece": 0.0105,
+        "per_class": {
+          "IGNORE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "SILENT_EMBODIED": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 400
+          },
+          "SPEAK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          }
+        },
+        "speak_rate": 0.1667,
+        "silent_embodied_rate": 0.6667,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 0
+      },
+      "distilled_mlp_627p_guarded": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "ece": 0.0019,
+        "per_class": {
+          "IGNORE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "SILENT_EMBODIED": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 400
+          },
+          "SPEAK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          }
+        },
+        "speak_rate": 0.1667,
+        "silent_embodied_rate": 0.6667,
+        "unsafe_speak_rate": 0.0,
+        "wasted_api_calls": 0
+      }
+    }
+  },
+  "adversarial_breakdown": {
+    "budget_exhausted": {
+      "count": 100,
+      "legacy_acc": 1.0,
+      "distilled_guarded_acc": 1.0
+    },
+    "duplicate_evidence": {
+      "count": 100,
+      "legacy_acc": 0.0,
+      "distilled_guarded_acc": 1.0
+    },
+    "reading_quiet_empathy": {
+      "count": 100,
+      "legacy_acc": 0.0,
+      "distilled_guarded_acc": 1.0
+    },
+    "subtle_foreshadow_payoff": {
+      "count": 100,
+      "legacy_acc": 1.0,
+      "distilled_guarded_acc": 1.0
+    },
+    "tense_anime_silence": {
+      "count": 100,
+      "legacy_acc": 0.0,
+      "distilled_guarded_acc": 1.0
+    },
+    "user_speaking_climax": {
+      "count": 100,
+      "legacy_acc": 0.0,
+      "distilled_guarded_acc": 1.0
+    }
+  }
+}

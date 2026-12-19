@@ -1,0 +1,87 @@
+{
+  "schema": "engawa-stage9-phase0-audit-v1",
+  "stage8_commit": "7b54684",
+  "hgb8_fixture": {
+    "rounded_inputs_max_abs_diff": 0.02961897850036621,
+    "full_precision_max_abs_diff": 0.054402291774749756,
+    "tolerance": 0.0001,
+    "rounded_pass": false,
+    "full_precision_pass": false,
+    "clips": [
+      {
+        "key": [
+          "sintel",
+          792,
+          "notification"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.002195604145526886
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "notif_left"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.0025187134742736816
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "badge"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.002195604145526886
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "popup"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.003097936511039734
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "subtitle"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.0030004382133483887
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "subtitle_change"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.0029770098626613617
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "hud_change"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.002195604145526886
+      },
+      {
+        "key": [
+          "sintel",
+          792,
+          "hud_number"
+        ],
+        "onset": 10,
+        "max_abs_diff_vs_rounded_fixture": 0.002195604145526886
+      }
+    ],
+    "note": "full-precision inputs recomputed from SHA-verified Sintel film (2fps 160x90, Stage-8 make_clip logic); expected hgb8 is the Stage-8 recorded probability (6-decimal JSON)"
+  },
+  "elapsed_s": 14.2
+}

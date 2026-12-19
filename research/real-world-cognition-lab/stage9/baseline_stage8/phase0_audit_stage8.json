@@ -1,0 +1,349 @@
+{
+  "schema": "engawa-stage8-phase0-audit-v1",
+  "stage7_dir": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-active-perception-stage8\\research\\real-world-cognition-lab\\stage7",
+  "checks": {
+    "sha256_157": {
+      "entries": 157,
+      "verified": 157,
+      "mismatched": [],
+      "missing": [],
+      "unlisted_files": [],
+      "pass": true,
+      "sha256sums_sha256": "d93d84a9fd04c790d3383479b9bb8f24817523fc32ae9e66d9433d7e0861592c"
+    },
+    "stage7_key_metrics": [
+      {
+        "check": "frame_hgb7_important_macro_recall",
+        "recomputed": 0.4389,
+        "reported": 0.4389,
+        "match": true,
+        "note": "mean of notification/subtitle/hud_change recall"
+      },
+      {
+        "check": "frame_hgb7_notification_recall",
+        "recomputed": 0.3667,
+        "reported": 0.3667,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "frame_hgb7_subtitle_recall",
+        "recomputed": 0.55,
+        "reported": 0.55,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "frame_hgb7_hud_recall",
+        "recomputed": 0.4,
+        "reported": 0.4,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "frame_hgb7_mean_new_f1",
+        "recomputed": 0.8779,
+        "reported": 0.8779,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "frame_hgb7_false_triggers_per_min",
+        "recomputed": 0.798,
+        "reported": 0.798,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "tracking_test11_idf1",
+        "recomputed": 0.5323,
+        "reported": 0.5323,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "tracking_test11_reentry_same_id_rate",
+        "recomputed": 0.44,
+        "reported": 0.44,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "tracking_test11_idsw",
+        "recomputed": 36,
+        "reported": 36,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "audio_conformer_event_precision",
+        "recomputed": 0.4466,
+        "reported": 0.4466,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "audio_conformer_event_recall",
+        "recomputed": 0.5175,
+        "reported": 0.5175,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "audio_conformer_onset_mae_s",
+        "recomputed": 0.454,
+        "reported": 0.454,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "asr_sensevoice_ja_snr0_cer",
+        "recomputed": 0.0786,
+        "reported": 0.0786,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "rejection_v4_test_reject_micro",
+        "recomputed": 0.9858,
+        "reported": 0.9858,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "rejection_v4_test_reject_macro",
+        "recomputed": 0.9917,
+        "reported": 0.9917,
+        "match": true,
+        "note": ""
+      },
+      {
+        "check": "rejection_v4_test_answerable_answered",
+        "recomputed": 0.963,
+        "reported": 0.963,
+        "match": true,
+        "note": ""
+      }
+    ],
+    "long_video_lab": {
+      "source_dir": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-long-video-teacher-lab\\research\\long-video-teacher-lab",
+      "qwen3_4b_vmme_ablation_recomputed": {
+        "vmme:frames16": {
+          "n": 45,
+          "correct": 23,
+          "acc": 0.5111
+        },
+        "vmme:frames32": {
+          "n": 45,
+          "correct": 22,
+          "acc": 0.4889
+        },
+        "vmme:frames32_audio": {
+          "n": 45,
+          "correct": 21,
+          "acc": 0.4667
+        },
+        "vmme:frames32_full": {
+          "n": 45,
+          "correct": 31,
+          "acc": 0.6889
+        },
+        "vmme:frames32_subs": {
+          "n": 45,
+          "correct": 30,
+          "acc": 0.6667
+        },
+        "vmme:frames32_time": {
+          "n": 45,
+          "correct": 21,
+          "acc": 0.4667
+        },
+        "vmme:frames64": {
+          "n": 45,
+          "correct": 23,
+          "acc": 0.5111
+        },
+        "vmme:frames8": {
+          "n": 45,
+          "correct": 23,
+          "acc": 0.5111
+        }
+      },
+      "subtitle_effect_frames32_to_subs": 0.1778,
+      "audio_tag_effect_frames32_to_audio": -0.0222,
+      "note": "recomputed from results/raw/eval_qwen3_4b_vmme_ablation.json in commit 669436f; n=45 per condition",
+      "sha256sums_entries": 136,
+      "sha256sums_verified": 136,
+      "sha256sums_bad": 0,
+      "event_conversion_keys": [
+        "schema",
+        "model",
+        "prompt_version",
+        "timestamp",
+        "n_items",
+        "total_valid_events",
+        "total_parsed_events",
+        "all_schema_valid",
+        "all_common_projection_valid",
+        "total_conversion_ms",
+        "items"
+      ],
+      "event_qa_csv": "context_kind,dataset,bucket,n,correct,accuracy,wilson_low,wilson_high,invalid,invalid_rate,mean_input_tokens,mean_visual_tokens,mean_prompt_chars,mean_latency_s,median_latency_s,mean_vram_gb\nevents_chunked,ALL,ALL,26,20,0.7692,0.5795,0.8897,2,0.0769,7366.308,,,5.085,3.901,11.452\nevents_chunked,dev,15min,6,5,0.8333,0.4365,0.9699,0,0.0,6350.333,,,3.853,3.87,11.68\nevents_chunked,dev,30min,6,6,1.0,0.6097,1.0,0,0.0,12089.667,,,9.505,9.503,11.685\nevents_chunked,dev,5min,6,5,0.8333,0.4365,0.9699,0,0.0,2015.833,,,0.973,0.972,11.68\nevents_chunked,lvb,15min,3,0,0.0,0.0,0.5615,2,0.6667,8592.667,,,5.57,5.723,10.9\nevents_chunked,lvb,30min,3,2,0.6667,0.2077,0.9385,0,0.0,12087.667,,,8.808,8.847,11.68\nevents_chunked,lvb,5min,2,2,1.0,0.3424,1.0,0,0.0,3374.0,,,1.543,1.543,9.87\nevents_single,ALL,ALL,26,17,0.6538,0.4622,0.8059,2,0.0769,4086.654,,,2.258,2.186,11.384\nevents_single,dev,15min,6,5,0.8333,0.4365,0.9699,0,0.0,4096.333,,,2.34,2.386,11.68\nevents_single,dev,30min,6,3,0.5,0.1876,0.8124,0,0.0,3959.667,,,2.182,2.183,11.683\nevents_single,dev,5min,6,5,0.8333,0.4365,0.9699,0,0.0,3954.833,,,2.072,2.065,11.68\nevents_single,lvb,15min,3,0,0.0,0.0,0.5615,1,0.3333,4345.667,,,2.317,2.166,10.577\nevents_singl"
+    },
+    "weight_recovery": {
+      "s7_frame_mlp80_pt_bytes": 31957,
+      "pt_sha256": "c49dd7e2ff3233affc0d31d25c28ada5900000d447f635c0b9806820a5eb079b",
+      "matches_recovery_record": true,
+      "onnx_bytes": 30284,
+      "onnx_int8_bytes": 12278,
+      "pruned50_bytes": 15729,
+      "original_weights_recoverable": false,
+      "reason": "Original in-memory model was lost on kernel restart before torch.save; recovery is deterministic retrain from saved npz with identical code/seed/epochs. NEW-film metrics in frame_s7.json belong to the lost original run and cannot be recomputed.",
+      "distill_npz_sha256": "ecda3d9e1825dd46e4945bb25c1edeed92470a5c589ef2ba0b79ac1bf42f4dd0",
+      "recovered_heldout": {
+        "n": 1121,
+        "n_pos": 65,
+        "split": "RandomState(3).permutation(7479), first 15% = 1121 rows (held out from MLP training; same split as Android evaluation)",
+        "f1": 0.8136,
+        "precision": 0.9057,
+        "recall": 0.7385,
+        "prob_mean": 0.0477,
+        "prob_pos_rate_ge_thr": 0.0473
+      }
+    },
+    "quantization": {
+      "frame_mlp_eval_keys": [
+        "onnx_fp32",
+        "n_val_rows",
+        "int8_dynamic",
+        "int8_static",
+        "fp16",
+        "pruned50_structured",
+        "tflite"
+      ],
+      "errors": {
+        "qat:frame_mlp80": "NotImplementedError(\"Could not run 'quantized::linear' with arguments from the 'CPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, paten/src/ATen/functorch/DynamicLayer.cpp:475 [backend fallback]\nPreDispatch: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:204 [backend fallback]\nPythonDispatcher: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:196 [backend fallback]\n\n"
+      },
+      "note": "Sizes are artifact file sizes; latencies measured on Colab VM CPU via ONNX Runtime (or PyTorch for QAT/pruned MLP) -> NOT Android device measurements. FP16 ORT CPU support may fail (recorded). Static INT8 calibrated with random/real calibration samples; quantized accuracy on random inputs only (except frame MLP evaluated on held-out distill rows).",
+      "frame_mlp_f1_entries": [
+        {
+          "val_f1": 0.8136
+        },
+        {
+          "val_f1": 0.7748
+        },
+        {
+          "val_f1": 0.0
+        },
+        {
+          "val_f1": 0.7517
+        }
+      ],
+      "all_f1_values": []
+    },
+    "stage7_manifest_keys": [
+      "suite",
+      "base_commit",
+      "branch",
+      "datasets",
+      "derived_files",
+      "leakage_audit",
+      "notes"
+    ],
+    "licenses_from_research_state": {
+      "raw_media_committed": false,
+      "total_stage7_files_committed_media": "only results/metrics/weights/code/logs; results/game_real_contact.png (6 thumbnails, attribution in manifest/report)",
+      "licenses": {
+        "MOT17": "research/non-commercial only (derived weights research only)",
+        "YOLO11s-FT": "AGPL-3.0 + MOT17 research only",
+        "ESC-50": "CC BY-NC 4.0 non-commercial",
+        "FLEURS": "CC-BY-4.0",
+        "films OLD": "bbb/tos CC-BY-3.0, ed CC-BY-2.5",
+        "films NEW": "sintel CC-BY-3.0, spring/cosmos/spritefright/agent327 CC-BY-4.0",
+        "games": "Wikimedia Commons GPL/CC BY-SA per titles in manifest"
+      },
+      "sealed_astra_accessed": false,
+      "stage5_frozen_reaction_remember_used": false,
+      "external_paid_api_used": false,
+      "android_main_stage1_6_modified": false
+    }
+  },
+  "failures": [],
+  "stage7_baseline": {
+    "frame": {
+      "hgb6_mean_new_f1": 0.8913,
+      "hgb7_mean_new_f1": 0.8779,
+      "hgb7_important_macro_recall": 0.4389,
+      "hgb7_json_bytes": 1246802,
+      "mlp_original_new_f1": 0.8057,
+      "mlp_recovered_heldout_f1": 0.8136,
+      "mlp_recovered_bytes": 31957,
+      "mlp_recovered_sha256": "c49dd7e2ff3233affc0d31d25c28ada5900000d447f635c0b9806820a5eb079b",
+      "distill_n": 7479,
+      "films_new_total_min": 49.07
+    },
+    "tracking": {
+      "dev_10_idf1": 0.55,
+      "dev_13_idf1": 0.5644,
+      "test11_idf1": 0.5323,
+      "test11_mota": 0.5307,
+      "test11_idsw": 36,
+      "test11_reentry": 0.44,
+      "test11_reentry_gap30": 0.3333,
+      "stage6_equiv_test11_idf1": 0.5874,
+      "best_test11_note": "public_frcnn bytetrack_tuned 0.5917 per TRACKING_REPORT (dev-selected config is 0.5323)"
+    },
+    "audio": {
+      "ensemble_mix_macro_f1_val_thr": 0.689,
+      "ensemble_mix_macro_f1_default": 0.6053,
+      "ast_mix_macro_f1_calibrated": 0.6677,
+      "clap_mix_macro_f1_calibrated": 0.6027,
+      "conformer_mix_macro_f1_default": 0.4703,
+      "conformer_event_precision": 0.4466,
+      "conformer_event_recall": 0.5175,
+      "conformer_onset_mae_s": 0.454,
+      "conformer_params": 571906
+    },
+    "asr": {
+      "sensevoice_ja": {
+        "clean": 0.0536,
+        "snr10": 0.0611,
+        "snr5": 0.0686,
+        "snr0": 0.0786
+      },
+      "whisper_small_hf_ja": {
+        "clean": 0.0898,
+        "snr10": 0.0998,
+        "snr5": 0.0948,
+        "snr0": 0.1272
+      }
+    },
+    "rejection_v4": {
+      "test_reject_micro": 0.9858,
+      "test_reject_macro": 0.9917
+    },
+    "world_model": {
+      "keys": [
+        "note",
+        "n_scenarios_per_split",
+        "dev",
+        "test",
+        "future_leak_check",
+        "model_specs",
+        "summary_test",
+        "summary_dev"
+      ]
+    },
+    "integrated": {
+      "keys": [
+        "note",
+        "timeline",
+        "frame_threshold",
+        "audio_threshold",
+        "hgb_fixture_parity_max_abs_diff",
+        "trials",
+        "realtime_vs_offline_15min"
+      ]
+    }
+  }
+}

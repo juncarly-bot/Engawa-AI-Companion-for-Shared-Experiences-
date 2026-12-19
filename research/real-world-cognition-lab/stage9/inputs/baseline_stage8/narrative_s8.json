@@ -1,0 +1,1038 @@
+{
+  "schema": "engawa-stage8-narrative-v1",
+  "note": "AI-authored questions (NOT human GT) on famous public films; question_only control detects memorization/contamination. Treat as exploratory with contamination warning.",
+  "n_items_mc": 16,
+  "n_items_free": 4,
+  "mc_overall": {
+    "frames32_subs_events|causal": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "frames32_subs_events|contradiction": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "frames32_subs_events|foreshadow": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "frames32_subs_events|important_event": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "frames32_subs_events|person_relation": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "frames32_subs_events|prediction": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "frames32_subs_events|temporal": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "frames32_subs|causal": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32_subs|contradiction": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "frames32_subs|foreshadow": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32_subs|important_event": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "frames32_subs|person_relation": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "frames32_subs|prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32_subs|temporal": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667
+    },
+    "frames32|causal": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32|contradiction": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "frames32|foreshadow": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32|important_event": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "frames32|person_relation": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "frames32|prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "frames32|temporal": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333
+    },
+    "question_only|causal": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667
+    },
+    "question_only|contradiction": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "question_only|foreshadow": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "question_only|important_event": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "question_only|person_relation": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "question_only|prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "question_only|temporal": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "free_keyword": {
+    "frames32": {
+      "n": 4,
+      "ok": 0,
+      "rate": 0.0
+    },
+    "frames32_subs": {
+      "n": 4,
+      "ok": 2,
+      "rate": 0.5
+    }
+  },
+  "rows": [
+    {
+      "kind": "mc",
+      "id": "tos_1",
+      "film": "tos",
+      "ability": "causal",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.11
+    },
+    {
+      "kind": "mc",
+      "id": "tos_1",
+      "film": "tos",
+      "ability": "causal",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.66
+    },
+    {
+      "kind": "mc",
+      "id": "tos_1",
+      "film": "tos",
+      "ability": "causal",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 3.04
+    },
+    {
+      "kind": "mc",
+      "id": "tos_1",
+      "film": "tos",
+      "ability": "causal",
+      "cond": "question_only",
+      "correct": false,
+      "parsed": 2,
+      "answer": 0,
+      "raw": "C",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "tos_2",
+      "film": "tos",
+      "ability": "person_relation",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.08
+    },
+    {
+      "kind": "mc",
+      "id": "tos_2",
+      "film": "tos",
+      "ability": "person_relation",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.67
+    },
+    {
+      "kind": "mc",
+      "id": "tos_2",
+      "film": "tos",
+      "ability": "person_relation",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 3.04
+    },
+    {
+      "kind": "mc",
+      "id": "tos_2",
+      "film": "tos",
+      "ability": "person_relation",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "tos_3",
+      "film": "tos",
+      "ability": "temporal",
+      "cond": "frames32",
+      "correct": false,
+      "parsed": 3,
+      "answer": 1,
+      "raw": "D",
+      "latency_s": 2.12
+    },
+    {
+      "kind": "mc",
+      "id": "tos_3",
+      "film": "tos",
+      "ability": "temporal",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.67
+    },
+    {
+      "kind": "mc",
+      "id": "tos_3",
+      "film": "tos",
+      "ability": "temporal",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 3.04
+    },
+    {
+      "kind": "mc",
+      "id": "tos_3",
+      "film": "tos",
+      "ability": "temporal",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.13
+    },
+    {
+      "kind": "mc",
+      "id": "tos_4",
+      "film": "tos",
+      "ability": "foreshadow",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.09
+    },
+    {
+      "kind": "mc",
+      "id": "tos_4",
+      "film": "tos",
+      "ability": "foreshadow",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.67
+    },
+    {
+      "kind": "mc",
+      "id": "tos_4",
+      "film": "tos",
+      "ability": "foreshadow",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 3.05
+    },
+    {
+      "kind": "mc",
+      "id": "tos_4",
+      "film": "tos",
+      "ability": "foreshadow",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "tos_5",
+      "film": "tos",
+      "ability": "prediction",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.07
+    },
+    {
+      "kind": "mc",
+      "id": "tos_5",
+      "film": "tos",
+      "ability": "prediction",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.69
+    },
+    {
+      "kind": "mc",
+      "id": "tos_5",
+      "film": "tos",
+      "ability": "prediction",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 3.07
+    },
+    {
+      "kind": "mc",
+      "id": "tos_5",
+      "film": "tos",
+      "ability": "prediction",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.17
+    },
+    {
+      "kind": "mc",
+      "id": "tos_6",
+      "film": "tos",
+      "ability": "contradiction",
+      "cond": "frames32",
+      "correct": false,
+      "parsed": 2,
+      "answer": 1,
+      "raw": "C",
+      "latency_s": 2.14
+    },
+    {
+      "kind": "mc",
+      "id": "tos_6",
+      "film": "tos",
+      "ability": "contradiction",
+      "cond": "frames32_subs",
+      "correct": false,
+      "parsed": 2,
+      "answer": 1,
+      "raw": "C",
+      "latency_s": 2.74
+    },
+    {
+      "kind": "mc",
+      "id": "tos_6",
+      "film": "tos",
+      "ability": "contradiction",
+      "cond": "frames32_subs_events",
+      "correct": false,
+      "parsed": 2,
+      "answer": 1,
+      "raw": "C",
+      "latency_s": 3.15
+    },
+    {
+      "kind": "mc",
+      "id": "tos_6",
+      "film": "tos",
+      "ability": "contradiction",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "night_1",
+      "film": "night",
+      "ability": "causal",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 3.77
+    },
+    {
+      "kind": "mc",
+      "id": "night_1",
+      "film": "night",
+      "ability": "causal",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 7.81
+    },
+    {
+      "kind": "mc",
+      "id": "night_1",
+      "film": "night",
+      "ability": "causal",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 9.15
+    },
+    {
+      "kind": "mc",
+      "id": "night_1",
+      "film": "night",
+      "ability": "causal",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "night_2",
+      "film": "night",
+      "ability": "person_relation",
+      "cond": "frames32",
+      "correct": false,
+      "parsed": 0,
+      "answer": 1,
+      "raw": "A",
+      "latency_s": 3.74
+    },
+    {
+      "kind": "mc",
+      "id": "night_2",
+      "film": "night",
+      "ability": "person_relation",
+      "cond": "frames32_subs",
+      "correct": false,
+      "parsed": 0,
+      "answer": 1,
+      "raw": "A",
+      "latency_s": 7.64
+    },
+    {
+      "kind": "mc",
+      "id": "night_2",
+      "film": "night",
+      "ability": "person_relation",
+      "cond": "frames32_subs_events",
+      "correct": false,
+      "parsed": 0,
+      "answer": 1,
+      "raw": "A",
+      "latency_s": 8.86
+    },
+    {
+      "kind": "mc",
+      "id": "night_2",
+      "film": "night",
+      "ability": "person_relation",
+      "cond": "question_only",
+      "correct": false,
+      "parsed": 0,
+      "answer": 1,
+      "raw": "A",
+      "latency_s": 0.14
+    },
+    {
+      "kind": "mc",
+      "id": "night_3",
+      "film": "night",
+      "ability": "temporal",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 3.68
+    },
+    {
+      "kind": "mc",
+      "id": "night_3",
+      "film": "night",
+      "ability": "temporal",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 7.61
+    },
+    {
+      "kind": "mc",
+      "id": "night_3",
+      "film": "night",
+      "ability": "temporal",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 8.84
+    },
+    {
+      "kind": "mc",
+      "id": "night_3",
+      "film": "night",
+      "ability": "temporal",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "night_4",
+      "film": "night",
+      "ability": "important_event",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 3.66
+    },
+    {
+      "kind": "mc",
+      "id": "night_4",
+      "film": "night",
+      "ability": "important_event",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 7.64
+    },
+    {
+      "kind": "mc",
+      "id": "night_4",
+      "film": "night",
+      "ability": "important_event",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 8.93
+    },
+    {
+      "kind": "mc",
+      "id": "night_4",
+      "film": "night",
+      "ability": "important_event",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.13
+    },
+    {
+      "kind": "mc",
+      "id": "night_5",
+      "film": "night",
+      "ability": "foreshadow",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 3.71
+    },
+    {
+      "kind": "mc",
+      "id": "night_5",
+      "film": "night",
+      "ability": "foreshadow",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 7.64
+    },
+    {
+      "kind": "mc",
+      "id": "night_5",
+      "film": "night",
+      "ability": "foreshadow",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 8.91
+    },
+    {
+      "kind": "mc",
+      "id": "night_5",
+      "film": "night",
+      "ability": "foreshadow",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.14
+    },
+    {
+      "kind": "mc",
+      "id": "night_6",
+      "film": "night",
+      "ability": "prediction",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 3.7
+    },
+    {
+      "kind": "mc",
+      "id": "night_6",
+      "film": "night",
+      "ability": "prediction",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 7.64
+    },
+    {
+      "kind": "mc",
+      "id": "night_6",
+      "film": "night",
+      "ability": "prediction",
+      "cond": "frames32_subs_events",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 8.9
+    },
+    {
+      "kind": "mc",
+      "id": "night_6",
+      "film": "night",
+      "ability": "prediction",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.13
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_1",
+      "film": "sintel",
+      "ability": "causal",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.19
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_1",
+      "film": "sintel",
+      "ability": "causal",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.18
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_1",
+      "film": "sintel",
+      "ability": "causal",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.13
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_2",
+      "film": "sintel",
+      "ability": "temporal",
+      "cond": "frames32",
+      "correct": false,
+      "parsed": 2,
+      "answer": 0,
+      "raw": "C",
+      "latency_s": 2.15
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_2",
+      "film": "sintel",
+      "ability": "temporal",
+      "cond": "frames32_subs",
+      "correct": false,
+      "parsed": 2,
+      "answer": 0,
+      "raw": "C",
+      "latency_s": 2.15
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_2",
+      "film": "sintel",
+      "ability": "temporal",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_3",
+      "film": "sintel",
+      "ability": "foreshadow",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.14
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_3",
+      "film": "sintel",
+      "ability": "foreshadow",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 2.16
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_3",
+      "film": "sintel",
+      "ability": "foreshadow",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 1,
+      "answer": 1,
+      "raw": "B",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_4",
+      "film": "sintel",
+      "ability": "prediction",
+      "cond": "frames32",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.17
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_4",
+      "film": "sintel",
+      "ability": "prediction",
+      "cond": "frames32_subs",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 2.16
+    },
+    {
+      "kind": "mc",
+      "id": "sintel_4",
+      "film": "sintel",
+      "ability": "prediction",
+      "cond": "question_only",
+      "correct": true,
+      "parsed": 0,
+      "answer": 0,
+      "raw": "A",
+      "latency_s": 0.12
+    },
+    {
+      "kind": "free",
+      "id": "free_tos_1",
+      "film": "tos",
+      "cond": "frames32",
+      "keyword_hits": 1,
+      "keywords": [
+        "thom",
+        "celia",
+        "robot",
+        "past",
+        "future",
+        "memory",
+        "destroy"
+      ],
+      "keyword_ok": false,
+      "answer": "The central conflict involves a man's robotic hand being stolen, leading to a quest for its return. Resolved when the protagonist, aided by allies, retrieves it, restoring his connection to his identity and the world he once knew.",
+      "latency_s": 4.54
+    },
+    {
+      "kind": "free",
+      "id": "free_tos_1",
+      "film": "tos",
+      "cond": "frames32_subs",
+      "keyword_hits": 6,
+      "keywords": [
+        "thom",
+        "celia",
+        "robot",
+        "past",
+        "future",
+        "memory",
+        "destroy"
+      ],
+      "keyword_ok": true,
+      "answer": "Thom and Celia clash over passions—robotics vs. space exploration. Their conflict escalates to a destructive climax, resolved when Celia overwrites Thom’s memory, forcing him to confront his past and accept their shared future.",
+      "latency_s": 5.87
+    },
+    {
+      "kind": "free",
+      "id": "free_night_1",
+      "film": "night",
+      "cond": "frames32",
+      "keyword_hits": 0,
+      "keywords": [
+        "ben",
+        "harry",
+        "cellar",
+        "windows",
+        "boards",
+        "ghouls",
+        "overrun",
+        "fire"
+      ],
+      "keyword_ok": false,
+      "answer": "The survivors, a man and woman, initially cooperate, but tensions rise. The man becomes increasingly aggressive, leading to a violent confrontation where he attacks the woman, ultimately killing her.",
+      "latency_s": 5.68
+    },
+    {
+      "kind": "free",
+      "id": "free_night_1",
+      "film": "night",
+      "cond": "frames32_subs",
+      "keyword_hits": 0,
+      "keywords": [
+        "ben",
+        "harry",
+        "cellar",
+        "windows",
+        "boards",
+        "ghouls",
+        "overrun",
+        "fire"
+      ],
+      "keyword_ok": false,
+      "answer": "Survivors barricade their home, ration supplies, and attempt to stay safe. They struggle with communication, fear, and dwindling resources, leading to tension and eventual breakdown as the horror intensifies and their situation deteriorates.",
+      "latency_s": 11.08
+    },
+    {
+      "kind": "free",
+      "id": "free_sintel_1",
+      "film": "sintel",
+      "cond": "frames32",
+      "keyword_hits": 1,
+      "keywords": [
+        "scales",
+        "dragon",
+        "search",
+        "grown",
+        "kills",
+        "dies",
+        "old",
+        "finds"
+      ],
+      "keyword_ok": false,
+      "answer": "Sintel encounters a dragon in a dark cave, triggering a confrontation. The dragon attacks, and Sintel is injured. The dragon's presence and attack lead to her perilous situation, highlighting the danger of the wild, untamed world she explores.",
+      "latency_s": 4.79
+    },
+    {
+      "kind": "free",
+      "id": "free_sintel_1",
+      "film": "sintel",
+      "cond": "frames32_subs",
+      "keyword_hits": 1,
+      "keywords": [
+        "scales",
+        "dragon",
+        "search",
+        "grown",
+        "kills",
+        "dies",
+        "old",
+        "finds"
+      ],
+      "keyword_ok": false,
+      "answer": "Sintel encounters a dragon in a dark cave, triggering a confrontation. The dragon attacks, and Sintel is injured. The dragon's presence and attack lead to her perilous situation, highlighting the danger of the wild, untamed world she explores.",
+      "latency_s": 4.99
+    },
+    {
+      "kind": "free",
+      "id": "free_general_ane",
+      "film": "tos",
+      "cond": "frames32",
+      "keyword_hits": 1,
+      "keywords": [
+        "robot",
+        "attack",
+        "future",
+        "time",
+        "warning",
+        "army",
+        "destroy"
+      ],
+      "keyword_ok": false,
+      "answer": "The mission's urgency is shown through tense scenes: characters in combat gear, a man lying injured, a large mechanical structure looming, and a robotic arm threatening a character, all suggesting imminent danger and high stakes.",
+      "latency_s": 4.3
+    },
+    {
+      "kind": "free",
+      "id": "free_general_ane",
+      "film": "tos",
+      "cond": "frames32_subs",
+      "keyword_hits": 2,
+      "keywords": [
+        "robot",
+        "attack",
+        "future",
+        "time",
+        "warning",
+        "army",
+        "destroy"
+      ],
+      "keyword_ok": true,
+      "answer": "Dialogue: \"Abort!\" \"We're out of time!\" \"Speed it up, Thom!\" Visual: Characters rushing, frantic movements, and a looming, massive robot in the background, indicating imminent danger and urgency.",
+      "latency_s": 5.44
+    }
+  ]
+}

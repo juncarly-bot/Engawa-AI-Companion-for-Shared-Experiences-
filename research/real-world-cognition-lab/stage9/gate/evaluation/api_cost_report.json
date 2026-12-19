@@ -1,0 +1,394 @@
+{
+  "schema": "engawa-spontaneous-gate-api-cost-estimate-v1",
+  "warning": "All costs are offline estimates using a documented price table and assumed tokens/cache. Actual paid API calls: 0; billed $0. Real provider billing, cache hit rate and response quality are unverified and require separate approval and a real test.",
+  "price_table": {
+    "source": "Phase 13 engawa/ApiUsage.java (deepseek-flash, checked 2026-12-16)",
+    "usd_per_million_tokens": {
+      "peak": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "output": 1.2
+      },
+      "off_peak": {
+        "hit": 0.003,
+        "miss": 0.15,
+        "output": 0.6
+      }
+    },
+    "jpy_per_usd_provisional": 150.0
+  },
+  "gated_vs_non_gated": {
+    "gated": "proactive/spontaneous DeepSeek calls that pass the pre-call policy gate (Phase 9 ApiCostGate / new SpontaneousSpeechGate path; AutonomyHost.model().think)",
+    "non_gated": [
+      "user-initiated chat/voice turns in the conversation panel (documented in API_COST_REPORT.md as excluded from ApiCostGate)",
+      "explicit user-triggered requests/tools and any other API paths outside the proactive gate"
+    ],
+    "treatment": "The spontaneous gate only reduces gated calls. Non-gated calls are unaffected (0% reduction by construction).",
+    "note": "Synthetic benchmarks do not contain real non-gated traffic; total-bill savings cannot be claimed without real gated/non-gated call logs."
+  },
+  "route_mix": {
+    "deliberate_share_test_clean": 0.9599,
+    "deliberate_share_independent": 0.8418,
+    "deliberate_share_avg_used": 0.9008,
+    "deliberate_reasons": [
+      "speak_foreshadow_payoff",
+      "speak_prediction_outcome",
+      "speak_truth_correction"
+    ]
+  },
+  "gated_call_estimates": [
+    {
+      "benchmark": "24h_virtual_java_benchmark_5s_stream",
+      "legacy_gated_calls": 12178,
+      "distilled_gated_calls": 2051,
+      "avoided_gated_calls": 10127,
+      "gated_reduction_rate": 0.8316,
+      "deliberate_route_share_assumed": 0.9008,
+      "cost_profiles": {
+        "phase12_mock_chat_profile_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 0.00014517,
+          "cost_per_gated_call_jpy": 0.021776,
+          "legacy_gated_cost_usd": 1.767896,
+          "distilled_gated_cost_usd": 0.297746,
+          "gated_saving_usd": 1.47015,
+          "gated_saving_jpy": 220.5225,
+          "gated_reduction_rate": 0.8316
+        },
+        "phase12_mock_chat_profile_off_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 7.259e-05,
+          "cost_per_gated_call_jpy": 0.010888,
+          "legacy_gated_cost_usd": 0.883948,
+          "distilled_gated_cost_usd": 0.148873,
+          "gated_saving_usd": 0.735075,
+          "gated_saving_jpy": 110.2612,
+          "gated_reduction_rate": 0.8316
+        },
+        "bridge_short_profile_400in_82pcthit_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 114.45,
+          "cost_per_gated_call_usd": 0.00016074,
+          "cost_per_gated_call_jpy": 0.024111,
+          "legacy_gated_cost_usd": 1.957497,
+          "distilled_gated_cost_usd": 0.329679,
+          "gated_saving_usd": 1.627819,
+          "gated_saving_jpy": 244.1728,
+          "gated_reduction_rate": 0.8316
+        },
+        "bridge_short_profile_400in_82pcthit_off_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 114.45,
+          "cost_per_gated_call_usd": 8.037e-05,
+          "cost_per_gated_call_jpy": 0.012056,
+          "legacy_gated_cost_usd": 0.978749,
+          "distilled_gated_cost_usd": 0.164839,
+          "gated_saving_usd": 0.813909,
+          "gated_saving_jpy": 122.0864,
+          "gated_reduction_rate": 0.8316
+        }
+      }
+    },
+    {
+      "benchmark": "original_test_clean_2000_events",
+      "legacy_gated_calls": 1045,
+      "distilled_gated_calls": 274,
+      "avoided_gated_calls": 771,
+      "gated_reduction_rate": 0.7378,
+      "deliberate_route_share_assumed": 0.9599,
+      "cost_profiles": {
+        "phase12_mock_chat_profile_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 0.00014517,
+          "cost_per_gated_call_jpy": 0.021776,
+          "legacy_gated_cost_usd": 0.151704,
+          "distilled_gated_cost_usd": 0.039777,
+          "gated_saving_usd": 0.111927,
+          "gated_saving_jpy": 16.7891,
+          "gated_reduction_rate": 0.7378
+        },
+        "phase12_mock_chat_profile_off_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 7.259e-05,
+          "cost_per_gated_call_jpy": 0.010888,
+          "legacy_gated_cost_usd": 0.075852,
+          "distilled_gated_cost_usd": 0.019888,
+          "gated_saving_usd": 0.055964,
+          "gated_saving_jpy": 8.3945,
+          "gated_reduction_rate": 0.7378
+        },
+        "bridge_short_profile_400in_82pcthit_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 117.75,
+          "cost_per_gated_call_usd": 0.00016471,
+          "cost_per_gated_call_jpy": 0.024706,
+          "legacy_gated_cost_usd": 0.172117,
+          "distilled_gated_cost_usd": 0.045129,
+          "gated_saving_usd": 0.126988,
+          "gated_saving_jpy": 19.0482,
+          "gated_reduction_rate": 0.7378
+        },
+        "bridge_short_profile_400in_82pcthit_off_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 117.75,
+          "cost_per_gated_call_usd": 8.235e-05,
+          "cost_per_gated_call_jpy": 0.012353,
+          "legacy_gated_cost_usd": 0.086059,
+          "distilled_gated_cost_usd": 0.022565,
+          "gated_saving_usd": 0.063494,
+          "gated_saving_jpy": 9.5241,
+          "gated_reduction_rate": 0.7378
+        }
+      }
+    },
+    {
+      "benchmark": "independent_authored_2500_events",
+      "legacy_gated_calls": 1278,
+      "distilled_gated_calls": 607,
+      "avoided_gated_calls": 671,
+      "gated_reduction_rate": 0.525,
+      "deliberate_route_share_assumed": 0.8418,
+      "cost_profiles": {
+        "phase12_mock_chat_profile_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 0.00014517,
+          "cost_per_gated_call_jpy": 0.021776,
+          "legacy_gated_cost_usd": 0.185529,
+          "distilled_gated_cost_usd": 0.088119,
+          "gated_saving_usd": 0.09741,
+          "gated_saving_jpy": 14.6115,
+          "gated_reduction_rate": 0.525
+        },
+        "phase12_mock_chat_profile_off_peak": {
+          "assumed_input_tokens": 1226.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 61.2,
+          "cost_per_gated_call_usd": 7.259e-05,
+          "cost_per_gated_call_jpy": 0.010888,
+          "legacy_gated_cost_usd": 0.092764,
+          "distilled_gated_cost_usd": 0.044059,
+          "gated_saving_usd": 0.048705,
+          "gated_saving_jpy": 7.3057,
+          "gated_reduction_rate": 0.525
+        },
+        "bridge_short_profile_400in_82pcthit_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 111.14,
+          "cost_per_gated_call_usd": 0.00015678,
+          "cost_per_gated_call_jpy": 0.023516,
+          "legacy_gated_cost_usd": 0.200359,
+          "distilled_gated_cost_usd": 0.095163,
+          "gated_saving_usd": 0.105196,
+          "gated_saving_jpy": 15.7794,
+          "gated_reduction_rate": 0.525
+        },
+        "bridge_short_profile_400in_82pcthit_off_peak": {
+          "assumed_input_tokens": 400.0,
+          "assumed_cache_hit_rate": 0.8214,
+          "assumed_output_tokens": 111.14,
+          "cost_per_gated_call_usd": 7.839e-05,
+          "cost_per_gated_call_jpy": 0.011758,
+          "legacy_gated_cost_usd": 0.100179,
+          "distilled_gated_cost_usd": 0.047581,
+          "gated_saving_usd": 0.052598,
+          "gated_saving_jpy": 7.8897,
+          "gated_reduction_rate": 0.525
+        }
+      }
+    }
+  ],
+  "per_call_sensitivity_grid": [
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.0001668,
+      "off_peak_usd_per_call": 8.34e-05
+    },
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.000234,
+      "off_peak_usd_per_call": 0.000117
+    },
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.0001227,
+      "off_peak_usd_per_call": 6.135e-05
+    },
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.0001899,
+      "off_peak_usd_per_call": 9.495e-05
+    },
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 9.435e-05,
+      "off_peak_usd_per_call": 4.718e-05
+    },
+    {
+      "input_tokens": 300.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.00016155,
+      "off_peak_usd_per_call": 8.078e-05
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.0002568,
+      "off_peak_usd_per_call": 0.0001284
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.000324,
+      "off_peak_usd_per_call": 0.000162
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.0001686,
+      "off_peak_usd_per_call": 8.43e-05
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.0002358,
+      "off_peak_usd_per_call": 0.0001179
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.00011191,
+      "off_peak_usd_per_call": 5.595e-05
+    },
+    {
+      "input_tokens": 600.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.00017911,
+      "off_peak_usd_per_call": 8.955e-05
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.0004446,
+      "off_peak_usd_per_call": 0.0002223
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.0,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.0005118,
+      "off_peak_usd_per_call": 0.0002559
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.00026438,
+      "off_peak_usd_per_call": 0.00013219
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.5,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.00033158,
+      "off_peak_usd_per_call": 0.00016579
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 64.0,
+      "peak_usd_per_call": 0.00014853,
+      "off_peak_usd_per_call": 7.427e-05
+    },
+    {
+      "input_tokens": 1226.0,
+      "cache_hit_rate": 0.8214,
+      "output_tokens": 120.0,
+      "peak_usd_per_call": 0.00021573,
+      "off_peak_usd_per_call": 0.00010787
+    }
+  ],
+  "non_gated_sensitivity_illustration": {
+    "assumption": "24h Java gated counts; same per-call cost for gated and non-gated (illustrative only; real non-gated token profiles differ)",
+    "assumed_gated_cost_per_call_peak_usd": 0.00016074,
+    "table": [
+      {
+        "non_gated_calls_per_day_assumed": 0,
+        "gated_legacy_calls_per_day": 12178,
+        "gated_new_calls_per_day": 2051,
+        "non_gated_calls_saved": 0,
+        "total_call_reduction_rate": 0.8316,
+        "gated_cost_saving_usd_per_day": 1.627819
+      },
+      {
+        "non_gated_calls_per_day_assumed": 100,
+        "gated_legacy_calls_per_day": 12178,
+        "gated_new_calls_per_day": 2051,
+        "non_gated_calls_saved": 0,
+        "total_call_reduction_rate": 0.8248,
+        "gated_cost_saving_usd_per_day": 1.627819
+      },
+      {
+        "non_gated_calls_per_day_assumed": 500,
+        "gated_legacy_calls_per_day": 12178,
+        "gated_new_calls_per_day": 2051,
+        "non_gated_calls_saved": 0,
+        "total_call_reduction_rate": 0.7988,
+        "gated_cost_saving_usd_per_day": 1.627819
+      },
+      {
+        "non_gated_calls_per_day_assumed": 2000,
+        "gated_legacy_calls_per_day": 12178,
+        "gated_new_calls_per_day": 2051,
+        "non_gated_calls_saved": 0,
+        "total_call_reduction_rate": 0.7143,
+        "gated_cost_saving_usd_per_day": 1.627819
+      },
+      {
+        "non_gated_calls_per_day_assumed": 10000,
+        "gated_legacy_calls_per_day": 12178,
+        "gated_new_calls_per_day": 2051,
+        "non_gated_calls_saved": 0,
+        "total_call_reduction_rate": 0.4566,
+        "gated_cost_saving_usd_per_day": 1.627819
+      }
+    ]
+  },
+  "unverified": [
+    "real DeepSeek billed cost, real cache-hit ratio, real token counts for DeepSeekContextBridge prompts",
+    "share of non-gated calls in real usage",
+    "effect of prefix cache/prompt changes on provider billing"
+  ]
+}

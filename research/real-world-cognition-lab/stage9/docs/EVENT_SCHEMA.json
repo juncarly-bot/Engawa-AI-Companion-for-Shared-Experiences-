@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/common-event-v1.json",
+  "title": "Engawa Common Event v1",
+  "description": "Shared event envelope between Android on-device modules, PC/cloud perception workers, and memory/reaction layers. State distinguishes observed facts, inferred hypotheses, uncertain uncertain outputs and retracted events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "session_id",
+    "event_type",
+    "media_ms",
+    "available_ms",
+    "source",
+    "confidence",
+    "entity_ids",
+    "attributes",
+    "evidence_ids",
+    "expires_at",
+    "model_version",
+    "state"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "description": "Stable unique id of this event"},
+    "session_id": {"type": "string", "minLength": 1, "description": "Viewing/companionship session identifier"},
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "scene_cut", "screen_change", "visual_object", "person_track", "person_reentry",
+        "speech_segment", "speaker_turn", "audio_event", "audio_overlap", "asr_segment",
+        "game_state", "hud_value", "game_event", "contradiction", "retraction",
+        "memory_item", "memory_retrieval", "reaction_candidate", "importance_event"
+      ]
+    },
+    "media_ms": {"type": "integer", "minimum": 0, "description": "Timestamp in the media/program timeline (ms)"},
+    "available_ms": {"type": "integer", "minimum": 0, "description": "Wall-clock time when the event became knowable to Engawa (ms)"},
+    "source": {
+      "type": "string",
+      "enum": ["vad", "asr", "audio_model", "vision_model", "ocr", "tracker", "heuristic", "memory", "game_internal", "teacher_model", "user", "cloud_perception"]
+    },
+    "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "entity_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Persistent entity ids referenced by this event (person, object, location, game entity)"},
+    "attributes": {
+      "type": "object",
+      "description": "Event-type specific payload (e.g. label, bbox, hp, score, text, speaker, snr_db)",
+      "additionalProperties": true
+    },
+    "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Ids of raw/derived evidence records supporting this event; empty for direct observations"},
+    "expires_at": {"type": ["integer", "null"], "minimum": 0, "description": "Wall-clock ms after which the fact/state should not be treated as current; null if non-expiring"},
+    "model_version": {"type": "string", "minLength": 1, "description": "Model/pipeline identifier and quantization tag, e.g. whisper-small-int8-v1 or unet-mask-fp16-v1"},
+    "state": {
+      "type": "string",
+      "enum": ["observed", "inferred", "uncertain", "retracted"],
+      "description": "observed: direct sensor/model output; inferred: derived hypothesis (causal/foreshadow/prediction); uncertain: low-confidence or conflicting evidence; retracted: invalidated/corrected event (keep for audit, never use as current fact)"
+    },
+    "supersedes_event_id": {"type": ["string", "null"], "description": "Optional id of an earlier event replaced/corrected by this event"},
+    "state_reason": {"type": ["string", "null"], "description": "Optional reason for uncertain/retracted/inferred state"}
+  }
+}

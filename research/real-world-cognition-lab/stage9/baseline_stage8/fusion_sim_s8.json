@@ -1,0 +1,493 @@
+{
+  "schema": "engawa-stage8-fusion-sim-v1",
+  "note": "Constructed simulation using real Stage8 visual model probs & region evidence on NEW clips + real Stage8 audio student frame traces on ESC test mixtures; audio alignment/labels controlled. Not human multimodal GT, not VLM QA.",
+  "visual_model": "hgb8",
+  "n_train_episodes": 646,
+  "n_test_episodes": 765,
+  "models": {},
+  "scenarios": {
+    "clean": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.5066,
+        "recall": 0.8528,
+        "f1": 0.6356,
+        "tp": 307,
+        "fp": 299,
+        "fn": 53
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.8208,
+        "recall": 0.2417,
+        "f1": 0.3734,
+        "tp": 87,
+        "fp": 19,
+        "fn": 273
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.8983,
+        "recall": 0.1472,
+        "f1": 0.253,
+        "tp": 53,
+        "fp": 6,
+        "fn": 307
+      },
+      "cross_attention_fusion": {
+        "precision": 0.8333,
+        "recall": 0.2639,
+        "f1": 0.4008,
+        "tp": 95,
+        "fp": 19,
+        "fn": 265
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.8068,
+        "recall": 0.1972,
+        "f1": 0.317,
+        "tp": 71,
+        "fp": 17,
+        "fn": 289
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.8983,
+        "recall": 0.1472,
+        "f1": 0.253,
+        "tp": 53,
+        "fp": 6,
+        "fn": 307
+      }
+    },
+    "missing_audio": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 360
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.7451,
+        "recall": 0.1056,
+        "f1": 0.1849,
+        "tp": 38,
+        "fp": 13,
+        "fn": 322
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.8966,
+        "recall": 0.1444,
+        "f1": 0.2488,
+        "tp": 52,
+        "fp": 6,
+        "fn": 308
+      },
+      "cross_attention_fusion": {
+        "precision": 0.72,
+        "recall": 0.05,
+        "f1": 0.0935,
+        "tp": 18,
+        "fp": 7,
+        "fn": 342
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.8966,
+        "recall": 0.1444,
+        "f1": 0.2488,
+        "tp": 52,
+        "fp": 6,
+        "fn": 308
+      }
+    },
+    "noisy_audio": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.4628,
+        "recall": 0.3111,
+        "f1": 0.3721,
+        "tp": 112,
+        "fp": 130,
+        "fn": 248
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.7857,
+        "recall": 0.0917,
+        "f1": 0.1642,
+        "tp": 33,
+        "fp": 9,
+        "fn": 327
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.8947,
+        "recall": 0.1417,
+        "f1": 0.2446,
+        "tp": 51,
+        "fp": 6,
+        "fn": 309
+      },
+      "cross_attention_fusion": {
+        "precision": 0.7826,
+        "recall": 0.1,
+        "f1": 0.1773,
+        "tp": 36,
+        "fp": 10,
+        "fn": 324
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.7544,
+        "recall": 0.1194,
+        "f1": 0.2062,
+        "tp": 43,
+        "fp": 14,
+        "fn": 317
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.8947,
+        "recall": 0.1417,
+        "f1": 0.2446,
+        "tp": 51,
+        "fp": 6,
+        "fn": 309
+      }
+    },
+    "contradictory_audio": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.4842,
+        "recall": 0.8083,
+        "f1": 0.6056,
+        "tp": 291,
+        "fp": 310,
+        "fn": 69
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.7857,
+        "recall": 0.2139,
+        "f1": 0.3362,
+        "tp": 77,
+        "fp": 21,
+        "fn": 283
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.9167,
+        "recall": 0.1528,
+        "f1": 0.2619,
+        "tp": 55,
+        "fp": 5,
+        "fn": 305
+      },
+      "cross_attention_fusion": {
+        "precision": 0.787,
+        "recall": 0.2361,
+        "f1": 0.3632,
+        "tp": 85,
+        "fp": 23,
+        "fn": 275
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.7674,
+        "recall": 0.1833,
+        "f1": 0.296,
+        "tp": 66,
+        "fp": 20,
+        "fn": 294
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.9167,
+        "recall": 0.1528,
+        "f1": 0.2619,
+        "tp": 55,
+        "fp": 5,
+        "fn": 305
+      }
+    },
+    "noisy_subtitle": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.5263,
+        "recall": 0.8611,
+        "f1": 0.6533,
+        "tp": 310,
+        "fp": 279,
+        "fn": 50
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.8,
+        "recall": 0.2222,
+        "f1": 0.3478,
+        "tp": 80,
+        "fp": 20,
+        "fn": 280
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.9016,
+        "recall": 0.1528,
+        "f1": 0.2613,
+        "tp": 55,
+        "fp": 6,
+        "fn": 305
+      },
+      "cross_attention_fusion": {
+        "precision": 0.8053,
+        "recall": 0.2528,
+        "f1": 0.3848,
+        "tp": 91,
+        "fp": 22,
+        "fn": 269
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.7791,
+        "recall": 0.1861,
+        "f1": 0.3004,
+        "tp": 67,
+        "fp": 19,
+        "fn": 293
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.9016,
+        "recall": 0.1528,
+        "f1": 0.2613,
+        "tp": 55,
+        "fp": 6,
+        "fn": 305
+      }
+    },
+    "missing_audio_noisy_subtitle": {
+      "visual_only": {
+        "precision": 0.7788,
+        "recall": 0.225,
+        "f1": 0.3491,
+        "tp": 81,
+        "fp": 23,
+        "fn": 279
+      },
+      "subtitle_only": {
+        "precision": 0.4706,
+        "recall": 1.0,
+        "f1": 0.64,
+        "tp": 360,
+        "fp": 405,
+        "fn": 0
+      },
+      "audio_only": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 360
+      },
+      "visual+subtitle": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "visual+subtitle+audio_naive": {
+        "precision": 0.7451,
+        "recall": 0.1056,
+        "f1": 0.1849,
+        "tp": 38,
+        "fp": 13,
+        "fn": 322
+      },
+      "confidence_gated_fusion": {
+        "precision": 0.8966,
+        "recall": 0.1444,
+        "f1": 0.2488,
+        "tp": 52,
+        "fp": 6,
+        "fn": 308
+      },
+      "cross_attention_fusion": {
+        "precision": 0.72,
+        "recall": 0.05,
+        "f1": 0.0935,
+        "tp": 18,
+        "fp": 7,
+        "fn": 342
+      },
+      "confidence_threshold_audio": {
+        "precision": 0.7778,
+        "recall": 0.2333,
+        "f1": 0.359,
+        "tp": 84,
+        "fp": 24,
+        "fn": 276
+      },
+      "gated+temporal_smoothing": {
+        "precision": 0.8966,
+        "recall": 0.1444,
+        "f1": 0.2488,
+        "tp": 52,
+        "fp": 6,
+        "fn": 308
+      }
+    }
+  },
+  "confidence_threshold_audio_tau": 0.2,
+  "summary": {
+    "clean": {
+      "naive_minus_vis_sub": 0.0144,
+      "gated_minus_vis_sub": -0.106,
+      "threshold_audio_minus_vis_sub": -0.042,
+      "cross_attn_minus_vis_sub": 0.0418
+    },
+    "missing_audio": {
+      "naive_minus_vis_sub": -0.1741,
+      "gated_minus_vis_sub": -0.1102,
+      "threshold_audio_minus_vis_sub": 0.0,
+      "cross_attn_minus_vis_sub": -0.2655
+    },
+    "noisy_audio": {
+      "naive_minus_vis_sub": -0.1948,
+      "gated_minus_vis_sub": -0.1144,
+      "threshold_audio_minus_vis_sub": -0.1528,
+      "cross_attn_minus_vis_sub": -0.1817
+    },
+    "contradictory_audio": {
+      "naive_minus_vis_sub": -0.0228,
+      "gated_minus_vis_sub": -0.0971,
+      "threshold_audio_minus_vis_sub": -0.063,
+      "cross_attn_minus_vis_sub": 0.0042
+    },
+    "noisy_subtitle": {
+      "naive_minus_vis_sub": -0.0112,
+      "gated_minus_vis_sub": -0.0977,
+      "threshold_audio_minus_vis_sub": -0.0586,
+      "cross_attn_minus_vis_sub": 0.0258
+    },
+    "missing_audio_noisy_subtitle": {
+      "naive_minus_vis_sub": -0.1741,
+      "gated_minus_vis_sub": -0.1102,
+      "threshold_audio_minus_vis_sub": 0.0,
+      "cross_attn_minus_vis_sub": -0.2655
+    }
+  }
+}

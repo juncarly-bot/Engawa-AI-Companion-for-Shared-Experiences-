@@ -1,0 +1,1652 @@
+{
+  "schema": "engawa-stage8-android-v1",
+  "note": "Sizes are artifact bytes; latencies measured on Colab VM CPU (ONNX Runtime / TFLite interpreter) — NOT Android device measurements. Task accuracy measured on held-out Stage8 eval sets.",
+  "models": {
+    "vis_mlp": {
+      "kind": "mlp",
+      "params": 158401,
+      "threshold": 0.63,
+      "torch_task": {
+        "macro_recall": 0.0056,
+        "event_precision": 0.08,
+        "recall_by_event": {
+          "notification": 0.0,
+          "notif_left": 0.0,
+          "badge": 0.0,
+          "popup": 0.0,
+          "subtitle": 0.0,
+          "subtitle_change": 0.044444444444444446,
+          "hud_change": 0.0,
+          "hud_number": 0.0
+        },
+        "triggered_benign": 23,
+        "detected_important": 2,
+        "n_clips": 765
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_fp32.onnx",
+          "bytes": 644201,
+          "parity_max_abs_diff_vs_torch": 7.3e-07,
+          "task": {
+            "macro_recall": 0.0056,
+            "event_precision": 0.08,
+            "recall_by_event": {
+              "notification": 0.0,
+              "notif_left": 0.0,
+              "badge": 0.0,
+              "popup": 0.0,
+              "subtitle": 0.0,
+              "subtitle_change": 0.044444444444444446,
+              "hud_change": 0.0,
+              "hud_number": 0.0
+            },
+            "triggered_benign": 23,
+            "detected_important": 2,
+            "n_clips": 765
+          },
+          "latency_ms_fp32_cpu": 0.287,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "Gather",
+            "MatMul",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ],
+          "input_shape": [
+            "batch",
+            24,
+            200
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_dyn_int8.onnx",
+          "bytes": 176963,
+          "latency_ms_fp32_cpu": 0.203,
+          "task": {
+            "macro_recall": 0.0056,
+            "event_precision": 0.069,
+            "recall_by_event": {
+              "notification": 0.0,
+              "notif_left": 0.0,
+              "badge": 0.0,
+              "popup": 0.0,
+              "subtitle": 0.0,
+              "subtitle_change": 0.044444444444444446,
+              "hud_change": 0.0,
+              "hud_number": 0.0
+            },
+            "triggered_benign": 27,
+            "detected_important": 2,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.3764,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "DynamicQuantizeLinear",
+            "Gather",
+            "MatMulInteger",
+            "Mul",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_static_int8.onnx",
+          "bytes": 187161,
+          "latency_ms_fp32_cpu": 0.16,
+          "task": {
+            "macro_recall": 0.0139,
+            "event_precision": 0.1667,
+            "recall_by_event": {
+              "notification": 0.022222222222222223,
+              "notif_left": 0.0,
+              "badge": 0.0,
+              "popup": 0.0,
+              "subtitle": 0.0,
+              "subtitle_change": 0.06666666666666667,
+              "hud_change": 0.0,
+              "hud_number": 0.022222222222222223
+            },
+            "triggered_benign": 25,
+            "detected_important": 5,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.3601,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "DequantizeLinear",
+            "Gather",
+            "MatMul",
+            "Pad",
+            "QuantizeLinear",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_fp16.onnx",
+          "bytes": 332583,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "Gather",
+            "MatMul",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; latency/task not evaluated on CPU"
+        },
+        "pruned50_fp32": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_pruned50.onnx",
+          "bytes": 641560,
+          "weight_sparsity": 0.5,
+          "task": {
+            "macro_recall": 0.0667,
+            "event_precision": 0.5217,
+            "recall_by_event": {
+              "notification": 0.1111111111111111,
+              "notif_left": 0.044444444444444446,
+              "badge": 0.044444444444444446,
+              "popup": 0.044444444444444446,
+              "subtitle": 0.022222222222222223,
+              "subtitle_change": 0.17777777777777778,
+              "hud_change": 0.044444444444444446,
+              "hud_number": 0.044444444444444446
+            },
+            "triggered_benign": 22,
+            "detected_important": 24,
+            "n_clips": 765
+          },
+          "parity_max_abs_diff_vs_torch": 0.47486759,
+          "latency_ms_fp32_cpu": 0.18,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "MatMul",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "pruned50_static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_mlp_pruned50_static_int8.onnx",
+          "bytes": 183146,
+          "task": {
+            "macro_recall": 0.1083,
+            "event_precision": 0.5342,
+            "recall_by_event": {
+              "notification": 0.28888888888888886,
+              "notif_left": 0.06666666666666667,
+              "badge": 0.044444444444444446,
+              "popup": 0.044444444444444446,
+              "subtitle": 0.044444444444444446,
+              "subtitle_change": 0.2222222222222222,
+              "hud_change": 0.06666666666666667,
+              "hud_number": 0.08888888888888889
+            },
+            "triggered_benign": 34,
+            "detected_important": 39,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.5871,
+          "latency_ms_fp32_cpu": 0.164,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "DequantizeLinear",
+            "MatMul",
+            "Pad",
+            "QuantizeLinear",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "qat": {
+          "torch_fx": {
+            "status": "ok",
+            "task": {
+              "macro_recall": 0.0306,
+              "event_precision": 0.3235,
+              "recall_by_event": {
+                "notification": 0.044444444444444446,
+                "notif_left": 0.0,
+                "badge": 0.022222222222222223,
+                "popup": 0.044444444444444446,
+                "subtitle": 0.022222222222222223,
+                "subtitle_change": 0.044444444444444446,
+                "hud_change": 0.022222222222222223,
+                "hud_number": 0.044444444444444446
+              },
+              "triggered_benign": 23,
+              "detected_important": 11,
+              "n_clips": 765
+            }
+          },
+          "ste_fakequant": {
+            "status": "ok",
+            "note": "weights fake-quantized symmetric int8 (STE); activations fp32",
+            "task": {
+              "macro_recall": 0.1,
+              "event_precision": 0.5373,
+              "recall_by_event": {
+                "notification": 0.28888888888888886,
+                "notif_left": 0.044444444444444446,
+                "badge": 0.044444444444444446,
+                "popup": 0.044444444444444446,
+                "subtitle": 0.044444444444444446,
+                "subtitle_change": 0.24444444444444444,
+                "hud_change": 0.044444444444444446,
+                "hud_number": 0.044444444444444446
+              },
+              "triggered_benign": 31,
+              "detected_important": 36,
+              "n_clips": 765
+            }
+          }
+        },
+        "tflite": {
+          "fp32": {
+            "bytes": 635732,
+            "task": {
+              "macro_recall": 0.0056,
+              "event_precision": 0.08,
+              "recall_by_event": {
+                "notification": 0.0,
+                "notif_left": 0.0,
+                "badge": 0.0,
+                "popup": 0.0,
+                "subtitle": 0.0,
+                "subtitle_change": 0.044444444444444446,
+                "hud_change": 0.0,
+                "hud_number": 0.0
+              },
+              "triggered_benign": 23,
+              "detected_important": 2,
+              "n_clips": 765
+            }
+          },
+          "dyn_int8": {
+            "bytes": 162920,
+            "task": {
+              "macro_recall": 0.0056,
+              "event_precision": 0.069,
+              "recall_by_event": {
+                "notification": 0.0,
+                "notif_left": 0.0,
+                "badge": 0.0,
+                "popup": 0.0,
+                "subtitle": 0.0,
+                "subtitle_change": 0.044444444444444446,
+                "hud_change": 0.0,
+                "hud_number": 0.0
+              },
+              "triggered_benign": 27,
+              "detected_important": 2,
+              "n_clips": 765
+            }
+          },
+          "full_int8": {
+            "bytes": 164760,
+            "task": {
+              "macro_recall": 0.0083,
+              "event_precision": 0.1034,
+              "recall_by_event": {
+                "notification": 0.0,
+                "notif_left": 0.0,
+                "badge": 0.0,
+                "popup": 0.022222222222222223,
+                "subtitle": 0.0,
+                "subtitle_change": 0.022222222222222223,
+                "hud_change": 0.0,
+                "hud_number": 0.022222222222222223
+              },
+              "triggered_benign": 26,
+              "detected_important": 3,
+              "n_clips": 765
+            },
+            "note": "input int8 (quantized windows), output int8 dequantized",
+            "latency_ms_colab_cpu": 0.0052
+          },
+          "ops": [
+            "DELEGATE",
+            "FULLY_CONNECTED",
+            "LOGISTIC"
+          ]
+        }
+      },
+      "tflite_keras_parity_vs_torch": 1e-06
+    },
+    "vis_tcn": {
+      "kind": "tcn",
+      "params": 62849,
+      "threshold": 0.63,
+      "torch_task": {
+        "macro_recall": 0.1028,
+        "event_precision": 0.5692,
+        "recall_by_event": {
+          "notification": 0.2,
+          "notif_left": 0.044444444444444446,
+          "badge": 0.044444444444444446,
+          "popup": 0.044444444444444446,
+          "subtitle": 0.022222222222222223,
+          "subtitle_change": 0.26666666666666666,
+          "hud_change": 0.08888888888888889,
+          "hud_number": 0.1111111111111111
+        },
+        "triggered_benign": 28,
+        "detected_important": 37,
+        "n_clips": 765
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/vis_tcn_fp32.onnx",
+          "bytes": 257344,
+          "parity_max_abs_diff_vs_torch": 5e-07,
+          "task": {
+            "macro_recall": 0.1028,
+            "event_precision": 0.5692,
+            "recall_by_event": {
+              "notification": 0.2,
+              "notif_left": 0.044444444444444446,
+              "badge": 0.044444444444444446,
+              "popup": 0.044444444444444446,
+              "subtitle": 0.022222222222222223,
+              "subtitle_change": 0.26666666666666666,
+              "hud_change": 0.08888888888888889,
+              "hud_number": 0.1111111111111111
+            },
+            "triggered_benign": 28,
+            "detected_important": 37,
+            "n_clips": 765
+          },
+          "latency_ms_fp32_cpu": 0.152,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "Conv",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose"
+          ],
+          "input_shape": [
+            "batch",
+            24,
+            200
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/vis_tcn_dyn_int8.onnx",
+          "bytes": 81033,
+          "latency_ms_fp32_cpu": 0.539,
+          "task": {
+            "macro_recall": 0.1472,
+            "event_precision": 0.5889,
+            "recall_by_event": {
+              "notification": 0.37777777777777777,
+              "notif_left": 0.06666666666666667,
+              "badge": 0.06666666666666667,
+              "popup": 0.08888888888888889,
+              "subtitle": 0.044444444444444446,
+              "subtitle_change": 0.28888888888888886,
+              "hud_change": 0.1111111111111111,
+              "hud_number": 0.13333333333333333
+            },
+            "triggered_benign": 37,
+            "detected_important": 53,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.4418,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "ConvInteger",
+            "DynamicQuantizeLinear",
+            "Mul",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_tcn_static_int8.onnx",
+          "bytes": 88474,
+          "latency_ms_fp32_cpu": 0.069,
+          "task": {
+            "macro_recall": 0.175,
+            "event_precision": 0.5575,
+            "recall_by_event": {
+              "notification": 0.35555555555555557,
+              "notif_left": 0.15555555555555556,
+              "badge": 0.1111111111111111,
+              "popup": 0.13333333333333333,
+              "subtitle": 0.06666666666666667,
+              "subtitle_change": 0.28888888888888886,
+              "hud_change": 0.13333333333333333,
+              "hud_number": 0.15555555555555556
+            },
+            "triggered_benign": 50,
+            "detected_important": 63,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.566,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "Conv",
+            "DequantizeLinear",
+            "Pad",
+            "QuantizeLinear",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/vis_tcn_fp16.onnx",
+          "bytes": 136152,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "Conv",
+            "Pad",
+            "Relu",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Transpose"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; latency/task not evaluated on CPU"
+        }
+      }
+    },
+    "vis_gru": {
+      "kind": "gru",
+      "params": 51137,
+      "threshold": 0.29,
+      "torch_task": {
+        "macro_recall": 0.225,
+        "event_precision": 0.4821,
+        "recall_by_event": {
+          "notification": 0.28888888888888886,
+          "notif_left": 0.2,
+          "badge": 0.17777777777777778,
+          "popup": 0.2,
+          "subtitle": 0.2,
+          "subtitle_change": 0.26666666666666666,
+          "hud_change": 0.2222222222222222,
+          "hud_number": 0.24444444444444444
+        },
+        "triggered_benign": 87,
+        "detected_important": 81,
+        "n_clips": 765
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/vis_gru_fp32.onnx",
+          "bytes": 206470,
+          "parity_max_abs_diff_vs_torch": 1.8e-07,
+          "task": {
+            "macro_recall": 0.225,
+            "event_precision": 0.4821,
+            "recall_by_event": {
+              "notification": 0.28888888888888886,
+              "notif_left": 0.2,
+              "badge": 0.17777777777777778,
+              "popup": 0.2,
+              "subtitle": 0.2,
+              "subtitle_change": 0.26666666666666666,
+              "hud_change": 0.2222222222222222,
+              "hud_number": 0.24444444444444444
+            },
+            "triggered_benign": 87,
+            "detected_important": 81,
+            "n_clips": 765
+          },
+          "latency_ms_fp32_cpu": 0.138,
+          "ops": [
+            "Add",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "GRU",
+            "Gather",
+            "MatMul",
+            "Shape",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ],
+          "input_shape": [
+            "batch",
+            24,
+            200
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/vis_gru_dyn_int8.onnx",
+          "bytes": 207944,
+          "latency_ms_fp32_cpu": 0.142,
+          "task": {
+            "macro_recall": 0.225,
+            "event_precision": 0.4821,
+            "recall_by_event": {
+              "notification": 0.28888888888888886,
+              "notif_left": 0.2,
+              "badge": 0.17777777777777778,
+              "popup": 0.2,
+              "subtitle": 0.2,
+              "subtitle_change": 0.26666666666666666,
+              "hud_change": 0.2222222222222222,
+              "hud_number": 0.24444444444444444
+            },
+            "triggered_benign": 87,
+            "detected_important": 81,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.0028,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "DynamicQuantizeLinear",
+            "GRU",
+            "Gather",
+            "MatMulInteger",
+            "Mul",
+            "Shape",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_gru_static_int8.onnx",
+          "bytes": 209472,
+          "latency_ms_fp32_cpu": 0.147,
+          "task": {
+            "macro_recall": 0.225,
+            "event_precision": 0.485,
+            "recall_by_event": {
+              "notification": 0.28888888888888886,
+              "notif_left": 0.2,
+              "badge": 0.17777777777777778,
+              "popup": 0.2,
+              "subtitle": 0.2,
+              "subtitle_change": 0.26666666666666666,
+              "hud_change": 0.2222222222222222,
+              "hud_number": 0.24444444444444444
+            },
+            "triggered_benign": 86,
+            "detected_important": 81,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.0794,
+          "ops": [
+            "Add",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "DequantizeLinear",
+            "GRU",
+            "Gather",
+            "MatMul",
+            "QuantizeLinear",
+            "Shape",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/vis_gru_fp16.onnx",
+          "bytes": 105243,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConstantOfShape",
+            "GRU",
+            "Gather",
+            "MatMul",
+            "Shape",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; latency/task not evaluated on CPU"
+        }
+      }
+    },
+    "vis_transformer": {
+      "kind": "transformer",
+      "params": 83969,
+      "threshold": 0.3,
+      "torch_task": {
+        "macro_recall": 0.3833,
+        "event_precision": 0.575,
+        "recall_by_event": {
+          "notification": 0.6444444444444445,
+          "notif_left": 0.3333333333333333,
+          "badge": 0.24444444444444444,
+          "popup": 0.26666666666666666,
+          "subtitle": 0.4222222222222222,
+          "subtitle_change": 0.6222222222222222,
+          "hud_change": 0.26666666666666666,
+          "hud_number": 0.26666666666666666
+        },
+        "triggered_benign": 102,
+        "detected_important": 138,
+        "n_clips": 765
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/vis_transformer_fp32.onnx",
+          "bytes": 229643,
+          "parity_max_abs_diff_vs_torch": 3.4e-07,
+          "task": {
+            "macro_recall": 0.3833,
+            "event_precision": 0.575,
+            "recall_by_event": {
+              "notification": 0.6444444444444445,
+              "notif_left": 0.3333333333333333,
+              "badge": 0.24444444444444444,
+              "popup": 0.26666666666666666,
+              "subtitle": 0.4222222222222222,
+              "subtitle_change": 0.6222222222222222,
+              "hud_change": 0.26666666666666666,
+              "hud_number": 0.26666666666666666
+            },
+            "triggered_benign": 102,
+            "detected_important": 138,
+            "n_clips": 765
+          },
+          "latency_ms_fp32_cpu": 0.254,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Div",
+            "Equal",
+            "Expand",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "Mod",
+            "Mul",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Softmax",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Trilu",
+            "Unsqueeze",
+            "Where"
+          ],
+          "input_shape": [
+            "batch",
+            24,
+            200
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/vis_transformer_dyn_int8.onnx",
+          "bytes": 109939,
+          "latency_ms_fp32_cpu": 0.275,
+          "task": {
+            "macro_recall": 0.4028,
+            "event_precision": 0.5709,
+            "recall_by_event": {
+              "notification": 0.7333333333333333,
+              "notif_left": 0.37777777777777777,
+              "badge": 0.26666666666666666,
+              "popup": 0.26666666666666666,
+              "subtitle": 0.4,
+              "subtitle_change": 0.6,
+              "hud_change": 0.28888888888888886,
+              "hud_number": 0.28888888888888886
+            },
+            "triggered_benign": 109,
+            "detected_important": 145,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.3147,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Div",
+            "DynamicQuantizeLinear",
+            "Equal",
+            "Expand",
+            "Gather",
+            "LayerNormalization",
+            "MatMul",
+            "MatMulInteger",
+            "Mod",
+            "Mul",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Softmax",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Trilu",
+            "Unsqueeze",
+            "Where"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_transformer_static_int8.onnx",
+          "bytes": 141728,
+          "latency_ms_fp32_cpu": 0.252,
+          "task": {
+            "macro_recall": 0.7889,
+            "event_precision": 0.4965,
+            "recall_by_event": {
+              "notification": 0.9777777777777777,
+              "notif_left": 0.8,
+              "badge": 0.6888888888888889,
+              "popup": 0.7777777777777778,
+              "subtitle": 0.6666666666666666,
+              "subtitle_change": 0.8666666666666667,
+              "hud_change": 0.7777777777777778,
+              "hud_number": 0.7555555555555555
+            },
+            "triggered_benign": 288,
+            "detected_important": 284,
+            "n_clips": 765
+          },
+          "parity_vs_fp32": 0.7727,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "DequantizeLinear",
+            "Div",
+            "Equal",
+            "Expand",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "Mod",
+            "Mul",
+            "QuantizeLinear",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Softmax",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Trilu",
+            "Unsqueeze",
+            "Where"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/vis_transformer_fp16.onnx",
+          "bytes": 139773,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Div",
+            "Equal",
+            "Expand",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "Mod",
+            "Mul",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Slice",
+            "Softmax",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Trilu",
+            "Unsqueeze",
+            "Where"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; latency/task not evaluated on CPU"
+        }
+      }
+    },
+    "audio_student": {
+      "kind": "audio_student_mtl_conformer",
+      "params": 597706,
+      "thresholds": {
+        "esc_global_val": 0.475,
+        "fsd_global_val": 0.275
+      },
+      "torch_task": {
+        "esc_macro_f1_global_thr": 0.4169,
+        "fsd_macro_f1_global_thr": 0.1796,
+        "esc_event_precision": 0.229,
+        "esc_event_recall": 0.3854,
+        "esc_event_f1": 0.2873,
+        "esc_onset_mae_s": 0.566,
+        "esc_total_gt": 205,
+        "esc_pred_events": 345
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/audio_student_fp32.onnx",
+          "bytes": 2425977,
+          "parity_max_abs_diff_vs_torch": 1e-06,
+          "task": {
+            "esc_macro_f1_global_thr": 0.4169,
+            "fsd_macro_f1_global_thr": 0.1796,
+            "esc_event_precision": 0.229,
+            "esc_event_recall": 0.3854,
+            "esc_event_f1": 0.2873,
+            "esc_onset_mae_s": 0.566,
+            "esc_total_gt": 205,
+            "esc_pred_events": 345
+          },
+          "latency_ms_fp32_cpu": 9.077,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Conv",
+            "Div",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "MaxPool",
+            "Mod",
+            "Mul",
+            "ReduceMean",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Sigmoid",
+            "Slice",
+            "Softmax",
+            "Split",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/audio_student_dyn_int8.onnx",
+          "bytes": 736828,
+          "latency_ms_fp32_cpu": 54.044,
+          "task": {
+            "esc_macro_f1_global_thr": 0.4176,
+            "fsd_macro_f1_global_thr": 0.1789,
+            "esc_event_precision": 0.2297,
+            "esc_event_recall": 0.3854,
+            "esc_event_f1": 0.2878,
+            "esc_onset_mae_s": 0.579,
+            "esc_total_gt": 205,
+            "esc_pred_events": 344
+          },
+          "parity_vs_fp32": 0.0829,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConvInteger",
+            "Div",
+            "DynamicQuantizeLinear",
+            "Gather",
+            "LayerNormalization",
+            "MatMul",
+            "MatMulInteger",
+            "MaxPool",
+            "Mod",
+            "Mul",
+            "ReduceMean",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Sigmoid",
+            "Slice",
+            "Softmax",
+            "Split",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/audio_student_static_int8.onnx",
+          "bytes": 815969,
+          "latency_ms_fp32_cpu": 9.382,
+          "task": {
+            "esc_macro_f1_global_thr": 0.3998,
+            "fsd_macro_f1_global_thr": 0.1628,
+            "esc_event_precision": 0.2083,
+            "esc_event_recall": 0.3659,
+            "esc_event_f1": 0.2655,
+            "esc_onset_mae_s": 0.641,
+            "esc_total_gt": 205,
+            "esc_pred_events": 360
+          },
+          "parity_vs_fp32": 0.8848,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Conv",
+            "DequantizeLinear",
+            "Div",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "MaxPool",
+            "Mod",
+            "Mul",
+            "QuantizeLinear",
+            "ReduceMean",
+            "Reshape",
+            "Shape",
+            "Sigmoid",
+            "Slice",
+            "Softmax",
+            "Split",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/audio_student_fp16.onnx",
+          "bytes": 1249777,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "Conv",
+            "Div",
+            "Gather",
+            "Gemm",
+            "LayerNormalization",
+            "MatMul",
+            "MaxPool",
+            "Mod",
+            "Mul",
+            "ReduceMean",
+            "Relu",
+            "Reshape",
+            "Shape",
+            "Sigmoid",
+            "Slice",
+            "Softmax",
+            "Split",
+            "Sqrt",
+            "Squeeze",
+            "Transpose",
+            "Unsqueeze"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; not evaluated on CPU"
+        }
+      },
+      "input_spec": [
+        "batch",
+        1,
+        64,
+        501
+      ],
+      "preprocessing": "log-mel 64x501 (16kHz, n_fft 512, hop 160, f_min 40, f_max 8000, log+1e-5, per-clip mean/std), sigmoid outputs 250 classes (0-49 ESC-50, 50-249 FSD50K)"
+    },
+    "vis_hgb": {
+      "kind": "hgb_trees_json",
+      "json_bytes": 1693766,
+      "json_sha256": "10c190a12b4fc554eb4741bfed43f63aa7982552e242d30874085bd9e2909bab",
+      "note": "sklearn HistGradientBoosting trained on 200 features; JSON tree export (same format as Stage7)"
+    },
+    "vis_cnn": {
+      "kind": "cnn",
+      "params": 79537,
+      "threshold": 0.81,
+      "torch_task": {
+        "macro_recall": 1.0,
+        "event_precision": 0.9,
+        "recall_by_event": {
+          "notification": 1.0,
+          "notif_left": 1.0,
+          "badge": 1.0,
+          "popup": 1.0,
+          "subtitle": 1.0,
+          "subtitle_change": 1.0,
+          "hud_change": 1.0,
+          "hud_number": 1.0
+        },
+        "triggered_benign": 2,
+        "detected_important": 18,
+        "n_clips": 36
+      },
+      "variants": {
+        "fp32": {
+          "path": "/content/s8_outputs/android/models/vis_cnn_fp32.onnx",
+          "bytes": 326855,
+          "parity_max_abs_diff_vs_torch": 0.0,
+          "task": {
+            "macro_recall": 1.0,
+            "event_precision": 0.9,
+            "recall_by_event": {
+              "notification": 1.0,
+              "notif_left": 1.0,
+              "badge": 1.0,
+              "popup": 1.0,
+              "subtitle": 1.0,
+              "subtitle_change": 1.0,
+              "hud_change": 1.0,
+              "hud_number": 1.0
+            },
+            "triggered_benign": 2,
+            "detected_important": 18,
+            "n_clips": 36
+          },
+          "latency_ms_fp32_cpu": 0.766,
+          "ops": [
+            "Concat",
+            "Constant",
+            "Conv",
+            "Flatten",
+            "Gemm",
+            "ReduceMean",
+            "Relu",
+            "Slice",
+            "Squeeze",
+            "Unsqueeze"
+          ]
+        },
+        "dyn_int8": {
+          "path": "/content/s8_outputs/android/models/vis_cnn_dyn_int8.onnx",
+          "bytes": 101317,
+          "latency_ms_fp32_cpu": 3.493,
+          "task": {
+            "macro_recall": 0.9375,
+            "event_precision": 0.8947,
+            "recall_by_event": {
+              "notification": 1.0,
+              "notif_left": 1.0,
+              "badge": 0.5,
+              "popup": 1.0,
+              "subtitle": 1.0,
+              "subtitle_change": 1.0,
+              "hud_change": 1.0,
+              "hud_number": 1.0
+            },
+            "triggered_benign": 2,
+            "detected_important": 17,
+            "n_clips": 36
+          },
+          "parity_vs_fp32": 0.0564,
+          "ops": [
+            "Add",
+            "Cast",
+            "Concat",
+            "Constant",
+            "ConvInteger",
+            "DynamicQuantizeLinear",
+            "Flatten",
+            "MatMulInteger",
+            "Mul",
+            "ReduceMean",
+            "Relu",
+            "Reshape",
+            "Slice",
+            "Squeeze",
+            "Unsqueeze"
+          ]
+        },
+        "static_int8": {
+          "path": "/content/s8_outputs/android/models/vis_cnn_static_int8.onnx",
+          "bytes": 114970,
+          "latency_ms_fp32_cpu": 0.482,
+          "task": {
+            "macro_recall": 0.8958,
+            "event_precision": 0.8421,
+            "recall_by_event": {
+              "notification": 0.6666666666666666,
+              "notif_left": 1.0,
+              "badge": 0.5,
+              "popup": 1.0,
+              "subtitle": 1.0,
+              "subtitle_change": 1.0,
+              "hud_change": 1.0,
+              "hud_number": 1.0
+            },
+            "triggered_benign": 3,
+            "detected_important": 16,
+            "n_clips": 36
+          },
+          "parity_vs_fp32": 0.6245,
+          "ops": [
+            "Concat",
+            "Constant",
+            "Conv",
+            "DequantizeLinear",
+            "Flatten",
+            "Gemm",
+            "QuantizeLinear",
+            "ReduceMean",
+            "Slice",
+            "Squeeze",
+            "Unsqueeze"
+          ]
+        },
+        "fp16": {
+          "path": "/content/s8_outputs/android/models/vis_cnn_fp16.onnx",
+          "bytes": 172933,
+          "ort_cpu_load": false,
+          "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified",
+          "ops": [
+            "Cast",
+            "Concat",
+            "Constant",
+            "Conv",
+            "Flatten",
+            "Gemm",
+            "ReduceMean",
+            "Relu",
+            "Slice",
+            "Squeeze",
+            "Unsqueeze"
+          ],
+          "task_note": "fp16 CPU ORT load unsupported; not evaluated on CPU"
+        }
+      },
+      "input_spec": [
+        "batch",
+        4,
+        54,
+        96
+      ],
+      "preprocessing": "channels=[cur_gray, prev_gray, sqrt(|cur-prev|)*255, |edge_cur-edge_prev|*255] resized 96x54 uint8, divide by 255"
+    }
+  },
+  "errors": {},
+  "converters": {
+    "torch": "2.14.1+cu130",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  },
+  "bundles": {
+    "ultra_light_5mb": {
+      "target_bytes": 5242880,
+      "total_bytes": 1459823,
+      "total_mb": 1.392,
+      "meets_target": true,
+      "n_files": 5,
+      "files": [
+        {
+          "file": "vis_mlp_static_int8.onnx",
+          "role": "vis_mlp_static_int8",
+          "bytes": 187161,
+          "sha256": "0e0475dd1511d17e52fffa275021a4155656dec06580e9a54d0660e0e016fca3",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_dyn_int8.onnx",
+          "role": "vis_mlp_dyn_int8",
+          "bytes": 176963,
+          "sha256": "65b8be82d6d0123c9a9c66005aef7dd3d30661d08bde3dceecc9aa9704815c3b",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_tflite_fullint8.tflite",
+          "role": "vis_mlp_tflite_fullint8",
+          "bytes": 164760,
+          "sha256": "061d099a12eff9d0d8e51f49dc051b27b4e4a372ea741595f2e9f6df95b67183",
+          "license": "Engawa Stage8 TFLite full INT8"
+        },
+        {
+          "file": "vis_cnn_static_int8.onnx",
+          "role": "vis_cnn_static_int8",
+          "bytes": 114970,
+          "sha256": "473b61d65f9f937861f9d7571e9a2458ced68d0b6135aa56e21a0de01b243833",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_static_int8.onnx",
+          "role": "audio_student_static_int8",
+          "bytes": 815969,
+          "sha256": "ac7b8ced7053732114394d9abda89b32de0f6821b44b29a101d22f2ca5391019",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        }
+      ],
+      "missing": []
+    },
+    "standard_15mb": {
+      "target_bytes": 15728640,
+      "total_bytes": 7626028,
+      "total_mb": 7.273,
+      "meets_target": true,
+      "n_files": 13,
+      "files": [
+        {
+          "file": "vis_mlp_static_int8.onnx",
+          "role": "vis_mlp_static_int8",
+          "bytes": 187161,
+          "sha256": "0e0475dd1511d17e52fffa275021a4155656dec06580e9a54d0660e0e016fca3",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_dyn_int8.onnx",
+          "role": "vis_mlp_dyn_int8",
+          "bytes": 176963,
+          "sha256": "65b8be82d6d0123c9a9c66005aef7dd3d30661d08bde3dceecc9aa9704815c3b",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_tflite_fullint8.tflite",
+          "role": "vis_mlp_tflite_fullint8",
+          "bytes": 164760,
+          "sha256": "061d099a12eff9d0d8e51f49dc051b27b4e4a372ea741595f2e9f6df95b67183",
+          "license": "Engawa Stage8 TFLite full INT8"
+        },
+        {
+          "file": "vis_cnn_static_int8.onnx",
+          "role": "vis_cnn_static_int8",
+          "bytes": 114970,
+          "sha256": "473b61d65f9f937861f9d7571e9a2458ced68d0b6135aa56e21a0de01b243833",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_static_int8.onnx",
+          "role": "audio_student_static_int8",
+          "bytes": 815969,
+          "sha256": "ac7b8ced7053732114394d9abda89b32de0f6821b44b29a101d22f2ca5391019",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "vis_mlp_fp32.onnx",
+          "role": "vis_mlp_fp32",
+          "bytes": 644201,
+          "sha256": "9f2b2a147103596ad3366beb98feda0f3159465cbd709f32798865c765aed15d",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_tflite_fp32.tflite",
+          "role": "vis_mlp_tflite_fp32",
+          "bytes": 635732,
+          "sha256": "f902f9088b906258502953b0727ac4afbdd2a84224fbb10a2a7f967d5455007d",
+          "license": "Engawa Stage8 TFLite fp32 (same weights as vis_mlp fp32)"
+        },
+        {
+          "file": "vis_tcn_static_int8.onnx",
+          "role": "vis_tcn_static_int8",
+          "bytes": 88474,
+          "sha256": "c2624e75ad509be44954bc9aa4dc70ddcd5bcb7b37412e05bf30d80e55744dff",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_gru_static_int8.onnx",
+          "role": "vis_gru_static_int8",
+          "bytes": 209472,
+          "sha256": "28bd6be8993a955b56b46746ccfd8a0419ab222e0f46ae295de4910d653f8593",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_transformer_static_int8.onnx",
+          "role": "vis_transformer_static_int8",
+          "bytes": 141728,
+          "sha256": "58e05b026f19edc021442850bc278dcd71b27030a1a6cdcd08d1e503cd063dd9",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_cnn_fp32.onnx",
+          "role": "vis_cnn_fp32",
+          "bytes": 326855,
+          "sha256": "0a31cd579149facbb51245b4b319dfdf1381906c9876f399e2399e0a3d1901cc",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_fp32.onnx",
+          "role": "audio_student_fp32",
+          "bytes": 2425977,
+          "sha256": "89887ef2951a72615e59e61a9e939c5ef2c348cbdb0e0e4b95f67512422b0333",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "s8_vis_hgb.json",
+          "role": "vis_hgb_json",
+          "bytes": 1693766,
+          "sha256": "10c190a12b4fc554eb4741bfed43f63aa7982552e242d30874085bd9e2909bab",
+          "license": "Engawa Stage8 HGB tree JSON (sklearn); films CC-BY/PD; research artifact"
+        }
+      ],
+      "missing": []
+    },
+    "high_accuracy_30mb": {
+      "target_bytes": 31457280,
+      "total_bytes": 21918674,
+      "total_mb": 20.903,
+      "meets_target": true,
+      "n_files": 30,
+      "files": [
+        {
+          "file": "vis_mlp_static_int8.onnx",
+          "role": "vis_mlp_static_int8",
+          "bytes": 187161,
+          "sha256": "0e0475dd1511d17e52fffa275021a4155656dec06580e9a54d0660e0e016fca3",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_dyn_int8.onnx",
+          "role": "vis_mlp_dyn_int8",
+          "bytes": 176963,
+          "sha256": "65b8be82d6d0123c9a9c66005aef7dd3d30661d08bde3dceecc9aa9704815c3b",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_tflite_fullint8.tflite",
+          "role": "vis_mlp_tflite_fullint8",
+          "bytes": 164760,
+          "sha256": "061d099a12eff9d0d8e51f49dc051b27b4e4a372ea741595f2e9f6df95b67183",
+          "license": "Engawa Stage8 TFLite full INT8"
+        },
+        {
+          "file": "vis_cnn_static_int8.onnx",
+          "role": "vis_cnn_static_int8",
+          "bytes": 114970,
+          "sha256": "473b61d65f9f937861f9d7571e9a2458ced68d0b6135aa56e21a0de01b243833",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_static_int8.onnx",
+          "role": "audio_student_static_int8",
+          "bytes": 815969,
+          "sha256": "ac7b8ced7053732114394d9abda89b32de0f6821b44b29a101d22f2ca5391019",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "vis_mlp_fp32.onnx",
+          "role": "vis_mlp_fp32",
+          "bytes": 644201,
+          "sha256": "9f2b2a147103596ad3366beb98feda0f3159465cbd709f32798865c765aed15d",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_mlp_tflite_fp32.tflite",
+          "role": "vis_mlp_tflite_fp32",
+          "bytes": 635732,
+          "sha256": "f902f9088b906258502953b0727ac4afbdd2a84224fbb10a2a7f967d5455007d",
+          "license": "Engawa Stage8 TFLite fp32 (same weights as vis_mlp fp32)"
+        },
+        {
+          "file": "vis_tcn_static_int8.onnx",
+          "role": "vis_tcn_static_int8",
+          "bytes": 88474,
+          "sha256": "c2624e75ad509be44954bc9aa4dc70ddcd5bcb7b37412e05bf30d80e55744dff",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_gru_static_int8.onnx",
+          "role": "vis_gru_static_int8",
+          "bytes": 209472,
+          "sha256": "28bd6be8993a955b56b46746ccfd8a0419ab222e0f46ae295de4910d653f8593",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_transformer_static_int8.onnx",
+          "role": "vis_transformer_static_int8",
+          "bytes": 141728,
+          "sha256": "58e05b026f19edc021442850bc278dcd71b27030a1a6cdcd08d1e503cd063dd9",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_cnn_fp32.onnx",
+          "role": "vis_cnn_fp32",
+          "bytes": 326855,
+          "sha256": "0a31cd579149facbb51245b4b319dfdf1381906c9876f399e2399e0a3d1901cc",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_fp32.onnx",
+          "role": "audio_student_fp32",
+          "bytes": 2425977,
+          "sha256": "89887ef2951a72615e59e61a9e939c5ef2c348cbdb0e0e4b95f67512422b0333",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "s8_vis_hgb.json",
+          "role": "vis_hgb_json",
+          "bytes": 1693766,
+          "sha256": "10c190a12b4fc554eb4741bfed43f63aa7982552e242d30874085bd9e2909bab",
+          "license": "Engawa Stage8 HGB tree JSON (sklearn); films CC-BY/PD; research artifact"
+        },
+        {
+          "file": "vis_mlp_pruned50.onnx",
+          "role": "vis_mlp_pruned50_fp32",
+          "bytes": 641560,
+          "sha256": "58bf93a64b5c9a365340b69f74ff7a046c8f9bf7c92c4ecc8b6e42cf5d0e0c10",
+          "license": "Engawa Stage8 research model (pruned+fine-tuned)"
+        },
+        {
+          "file": "vis_mlp_pruned50_static_int8.onnx",
+          "role": "vis_mlp_pruned50_static_int8",
+          "bytes": 183146,
+          "sha256": "83151a66afe4cee715a5b102b01f4cd0277f45be10aa41bea38244a2c71063ca",
+          "license": "Engawa Stage8 research model (pruned+fine-tuned)"
+        },
+        {
+          "file": "vis_tcn_fp32.onnx",
+          "role": "vis_tcn_fp32",
+          "bytes": 257344,
+          "sha256": "f4a75bf6a2b094bd8b6231ad526fa2883ed94f81293024e7c64d68eb88a6931c",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_gru_fp32.onnx",
+          "role": "vis_gru_fp32",
+          "bytes": 206470,
+          "sha256": "3e38cf733749f5f3c640425e24eee2019283051fd845dc2ae447b9c44656fb34",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_transformer_fp32.onnx",
+          "role": "vis_transformer_fp32",
+          "bytes": 229643,
+          "sha256": "04790d6553d622a747de469850ed539dc946c55e894bf8cdc58105ddcd16acce",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "vis_cnn_dyn_int8.onnx",
+          "role": "vis_cnn_dyn_int8",
+          "bytes": 101317,
+          "sha256": "55e7be6ca07fa075b1cd80000d15ade7caec5c00d0cf3284712be2bad9a7ca00",
+          "license": "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)"
+        },
+        {
+          "file": "audio_student_dyn_int8.onnx",
+          "role": "audio_student_dyn_int8",
+          "bytes": 736828,
+          "sha256": "fbaececa192d9ff1165d19578c60542f8818b09b8d8903b78422e54f97b3cd70",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "audio_student_fp16.onnx",
+          "role": "audio_student_fp16",
+          "bytes": 1249777,
+          "sha256": "31fce8ed91af905665131a67b876fd5704285e5fcacff9320ef5e06cc24d08b3",
+          "license": "Engawa Stage8 research audio student (weights trained on ESC-50 CC BY-NC 4.0 + FSD50K CC0/CC-BY; ESC-50 training => research/non-commercial only)"
+        },
+        {
+          "file": "s7_frame_mlp80.onnx",
+          "role": "s7_s7_frame_mlp80.onnx",
+          "bytes": 30284,
+          "sha256": "83c6d3af4872a4c7bff205b1e2f295b15b0c22c3ae0b1a9f6d06e2ba6e842cd5",
+          "license": "Stage7 artifact (research; see Stage7 license audit)"
+        },
+        {
+          "file": "s7_frame_mlp80_int8.onnx",
+          "role": "s7_s7_frame_mlp80_int8.onnx",
+          "bytes": 12278,
+          "sha256": "7dc369371dce623ddb3c9711759ae9d700d04e97f9bd5da0e953fc91aa16763a",
+          "license": "Stage7 artifact (research; see Stage7 license audit)"
+        },
+        {
+          "file": "frame_hgb_stage7_features_80.json",
+          "role": "s7_s7_frame_hgb7.json",
+          "bytes": 1246802,
+          "sha256": "d10b387e036896e731f74444f8f0243b39aa1586e665c08b508cdd5778153f87",
+          "license": "Stage7 artifact (research; see Stage7 license audit)"
+        },
+        {
+          "file": "s8_audio_ast_head_esc.pt",
+          "role": "heads_s8_audio_ast_head_esc.pt",
+          "bytes": 841705,
+          "sha256": "db37c9cee7d221061a7d48840e066d51ab6d35bfd901912fe77bc2983fcacdad",
+          "license": "Stage8 teacher MLP head (requires frozen AST/CLAP backbones not included; research-only for ESC head)"
+        },
+        {
+          "file": "s8_audio_clap_head_esc.pt",
+          "role": "heads_s8_audio_clap_head_esc.pt",
+          "bytes": 579635,
+          "sha256": "3d4f34881888d0ee0157d5eb2604a39d9f51665c0511112bff3659fe8668c450",
+          "license": "Stage8 teacher MLP head (requires frozen AST/CLAP backbones not included; research-only for ESC head)"
+        },
+        {
+          "file": "s8_audio_ast_head_fsd.pt",
+          "role": "heads_s8_audio_ast_head_fsd.pt",
+          "bytes": 995881,
+          "sha256": "eb45f28653e4cfde63f514c36ef7fc7407dd4e14a61b63f40c0f8e5c9c1da21e",
+          "license": "Stage8 teacher MLP head (requires frozen AST/CLAP backbones not included; research-only for ESC head)"
+        },
+        {
+          "file": "s8_audio_clap_head_fsd.pt",
+          "role": "heads_s8_audio_clap_head_fsd.pt",
+          "bytes": 733811,
+          "sha256": "18226a11678e48d556a32562356956efc12a9defbb96a2296fed45636009f78d",
+          "license": "Stage8 teacher MLP head (requires frozen AST/CLAP backbones not included; research-only for ESC head)"
+        },
+        {
+          "file": "s6_reid_mobilenetv3_ce_int8.onnx",
+          "role": "s7_reid_mobilenetv3_int8.onnx",
+          "bytes": 1298946,
+          "sha256": "0b30651f899733a703c53158299cbd93d86443ff003641ca0a296f8c4e33020c",
+          "license": "Stage6/7 ReID weights trained on MOT17 => research/non-commercial only (MOT17 license)"
+        },
+        {
+          "file": "s7_reid_mobilenet.pt",
+          "role": "s7_reid_mobilenet_pt",
+          "bytes": 4947219,
+          "sha256": "cc8c1477362082846198c768ed0e260eed70afaf60af3b34b77aac0a310df287",
+          "license": "Stage6/7 ReID weights trained on MOT17 => research/non-commercial only (MOT17 license)"
+        }
+      ],
+      "missing": []
+    }
+  },
+  "bundle_note": "Tiers are distinct compositions: ultra_light (INT8/TFLite only), standard adds fp32 encoder/TCN/GRU/Transformer/CNN/HGB, high adds pruned50, fp16, Stage7 artifacts, teacher heads and research-only ReID. Files are not renamed duplicates; same underlying weights appear at most once per bundle under conversion-distinct names.",
+  "targets": {
+    "ultra_light_le_5MB": true,
+    "standard_le_15MB": true,
+    "high_accuracy_le_30MB": true
+  },
+  "elapsed_s": 66.9
+}

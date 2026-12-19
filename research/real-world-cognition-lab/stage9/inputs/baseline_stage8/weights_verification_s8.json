@@ -1,0 +1,102 @@
+{
+  "schema": "engawa-stage8-weight-verification-v1",
+  "checks": {
+    "vis_mlp": {
+      "reloaded": true,
+      "fixture_keys": 8,
+      "max_abs_diff": 6.288290023803711e-06,
+      "pass": true
+    },
+    "vis_tcn": {
+      "reloaded": true,
+      "fixture_keys": 8,
+      "max_abs_diff": 8.344650268554688e-06,
+      "pass": true
+    },
+    "vis_gru": {
+      "reloaded": true,
+      "fixture_keys": 8,
+      "max_abs_diff": 5.21540641784668e-06,
+      "pass": true
+    },
+    "vis_transformer": {
+      "reloaded": true,
+      "fixture_keys": 8,
+      "max_abs_diff": 8.374452590942383e-06,
+      "pass": true
+    },
+    "vis_cnn": {
+      "reloaded": true,
+      "fixture_frames": 4,
+      "max_abs_diff": 4.340399755164981e-07,
+      "pass": true
+    },
+    "vis_hgb8": {
+      "reloaded": true,
+      "max_abs_diff": 0.02961897403437619,
+      "pass": false
+    },
+    "audio_student_mtl": {
+      "reloaded": true,
+      "max_abs_diff_esc": 0.0,
+      "max_abs_diff_fsd": 0.0,
+      "pass": true
+    }
+  },
+  "weights": {
+    "s8_vis_mlp.pt": {
+      "bytes": 641977,
+      "sha256": "d00b32a270ac4e5118d1655ee7d20885a9112cbf1d1b78f8b453f16810d38a18"
+    },
+    "s8_vis_tcn.pt": {
+      "bytes": 269877,
+      "sha256": "e06b173020e8a23e67a981c6af3ee547f717b0ad2895d8f1c2e61c43893205e4"
+    },
+    "s8_vis_gru.pt": {
+      "bytes": 212220,
+      "sha256": "87ececbe4f6c08f935af2d960f3f3a829a371b93d1275b535746bde74d4b6a5f"
+    },
+    "s8_vis_transformer.pt": {
+      "bytes": 352525,
+      "sha256": "cd8a106b76eb3cc845d4650e09b714f5b8b31eee3a0fb768d2fc0862b2407fc1"
+    },
+    "s8_vis_cnn.pt": {
+      "bytes": 330741,
+      "sha256": "29314cbea8ffae22c8e4e4c6462925ef08a83c4b104c3af9b53551783b406fee"
+    },
+    "s8_vis_hgb.pkl": {
+      "bytes": 1033141,
+      "sha256": "cbd2703cf4a7554a195df2dc65737b4ae249077117ef780fbc9d3675b4b700a7"
+    },
+    "s8_audio_student_mtl.pt": {
+      "bytes": 2430019,
+      "sha256": "1bc3f3dc2465b7a5261aafbbd2e96cd348de98c6df5280735901ae05e178e268"
+    },
+    "s8_audio_ast_head_esc.pt": {
+      "bytes": 841705,
+      "sha256": "db37c9cee7d221061a7d48840e066d51ab6d35bfd901912fe77bc2983fcacdad"
+    },
+    "s8_audio_ast_head_fsd.pt": {
+      "bytes": 995881,
+      "sha256": "eb45f28653e4cfde63f514c36ef7fc7407dd4e14a61b63f40c0f8e5c9c1da21e"
+    },
+    "s8_audio_clap_head_esc.pt": {
+      "bytes": 579635,
+      "sha256": "3d4f34881888d0ee0157d5eb2604a39d9f51665c0511112bff3659fe8668c450"
+    },
+    "s8_audio_clap_head_fsd.pt": {
+      "bytes": 733811,
+      "sha256": "18226a11678e48d556a32562356956efc12a9defbb96a2296fed45636009f78d"
+    },
+    "s8_reid_mobilenet.pt": {
+      "bytes": 4807443,
+      "sha256": "4f7e629a37f63df29ea8ed5b88855f396861d04cf42395333aadff4793f2aebd"
+    },
+    "s7_yolo11s_mot17_best.pt": {
+      "bytes": 19179162,
+      "sha256": "c12cff3427e7bc4608d781358fc0be5fb61ca0ef53250c1b1570d9a13078bb02"
+    }
+  },
+  "n_passed": 6,
+  "n_failed": 1
+}

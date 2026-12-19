@@ -1,0 +1,526 @@
+{
+  "schema": "engawa-spontaneous-gate-leakage-audit-v1",
+  "summary": {
+    "shared_generator_functions": [
+      "teacher_dataset.generate_sessions (train/val/test_clean; same regimes and ranges, seeds 101/202/303)",
+      "teacher_dataset.teacher_oracle (labels for train/val/test_clean/test_audio_dropout and adversarial cases)",
+      "teacher_dataset.generate_adversarial_edge_cases (handcrafted feature ranges targeting oracle rules; labels still from teacher_oracle)"
+    ],
+    "row_level_duplication": "none material (different RNG seeds); see overlap",
+    "overestimation_evidence": {
+      "synthetic_oracle": {
+        "accuracy_gap": 0.1104,
+        "macro_f1_gap": 0.1271
+      },
+      "legacy_heuristic": {
+        "accuracy_gap": -0.0721,
+        "macro_f1_gap": -0.0406
+      },
+      "distilled_linear_69p": {
+        "accuracy_gap": -0.0094,
+        "macro_f1_gap": -0.0255
+      },
+      "decision_tree_cart": {
+        "accuracy_gap": 0.0897,
+        "macro_f1_gap": 0.0621
+      },
+      "threshold_rule_list": {
+        "accuracy_gap": 0.0575,
+        "macro_f1_gap": 0.0556
+      },
+      "distilled_mlp_627p_raw": {
+        "accuracy_gap": 0.1394,
+        "macro_f1_gap": 0.1357
+      },
+      "distilled_mlp_627p_guarded": {
+        "accuracy_gap": 0.1394,
+        "macro_f1_gap": 0.1357
+      }
+    },
+    "interpretation": "High same-generator scores (e.g. MLP test_clean 0.9750) measure interpolation on the teacher's own analytic distribution, not real-device performance. The independent authored set is also synthetic, but its scenarios and label rule were written separately; the gap is a leakage/optimism warning, not a real-world error estimate."
+  },
+  "label_identity": {
+    "test_clean_label_equals_teacher_oracle_rate": 1.0,
+    "adversarial_label_equals_teacher_oracle_rate": 1.0,
+    "independent_label_equals_teacher_oracle_rate": 0.8896,
+    "note": "Independent labels were authored in independent_data.py, which does not import or call teacher_oracle."
+  },
+  "distribution": {
+    "n_train": 6000,
+    "n_test_clean": 2000,
+    "n_independent": 2500,
+    "mean_abs_smd_test_vs_train": 0.076,
+    "max_abs_smd_test_vs_train": 0.3875,
+    "mean_abs_smd_ind_vs_train": 0.352,
+    "max_abs_smd_ind_vs_train": 1.9923,
+    "mean_inside_train_minmax_rate_test": 0.9999,
+    "mean_inside_train_minmax_rate_ind": 0.989,
+    "per_feature": {
+      "visual_event_score": {
+        "train_mean": 0.3958,
+        "train_std": 0.2495,
+        "test_mean": 0.4006,
+        "test_std": 0.2554,
+        "ind_mean": 0.3413,
+        "ind_std": 0.271,
+        "abs_smd_test_vs_train": 0.0189,
+        "abs_smd_ind_vs_train": 0.2092,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "scene_transition": {
+        "train_mean": 0.3529,
+        "train_std": 0.2292,
+        "test_mean": 0.3583,
+        "test_std": 0.2291,
+        "ind_mean": 0.2717,
+        "ind_std": 0.2227,
+        "abs_smd_test_vs_train": 0.0237,
+        "abs_smd_ind_vs_train": 0.3592,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 0.998
+      },
+      "audio_cue_conf": {
+        "train_mean": 0.26,
+        "train_std": 0.266,
+        "test_mean": 0.2945,
+        "test_std": 0.2704,
+        "ind_mean": 0.2379,
+        "ind_std": 0.2894,
+        "abs_smd_test_vs_train": 0.1286,
+        "abs_smd_ind_vs_train": 0.0797,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "audio_available": {
+        "train_mean": 0.7072,
+        "train_std": 0.4551,
+        "test_mean": 0.7765,
+        "test_std": 0.4166,
+        "ind_mean": 0.5996,
+        "ind_std": 0.49,
+        "abs_smd_test_vs_train": 0.1589,
+        "abs_smd_ind_vs_train": 0.2275,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "media_dialogue": {
+        "train_mean": 0.2113,
+        "train_std": 0.2724,
+        "test_mean": 0.1817,
+        "test_std": 0.2284,
+        "ind_mean": 0.0837,
+        "ind_std": 0.1696,
+        "abs_smd_test_vs_train": 0.1178,
+        "abs_smd_ind_vs_train": 0.5622,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "occ_intensity": {
+        "train_mean": 0.4162,
+        "train_std": 0.2748,
+        "test_mean": 0.4223,
+        "test_std": 0.2779,
+        "ind_mean": 0.4694,
+        "ind_std": 0.3281,
+        "abs_smd_test_vs_train": 0.0222,
+        "abs_smd_ind_vs_train": 0.1757,
+        "test_inside_train_minmax_rate": 0.9995,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "occ_arousal": {
+        "train_mean": 0.3807,
+        "train_std": 0.2588,
+        "test_mean": 0.3817,
+        "test_std": 0.2628,
+        "ind_mean": 0.3602,
+        "ind_std": 0.279,
+        "abs_smd_test_vs_train": 0.0038,
+        "abs_smd_ind_vs_train": 0.0764,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "occ_valence_abs": {
+        "train_mean": 0.406,
+        "train_std": 0.2734,
+        "test_mean": 0.4156,
+        "test_std": 0.2729,
+        "ind_mean": 0.4519,
+        "ind_std": 0.3314,
+        "abs_smd_test_vs_train": 0.0351,
+        "abs_smd_ind_vs_train": 0.1511,
+        "test_inside_train_minmax_rate": 0.9995,
+        "ind_inside_train_minmax_rate": 0.9984
+      },
+      "expectation_gap": {
+        "train_mean": 0.3225,
+        "train_std": 0.2743,
+        "test_mean": 0.3247,
+        "test_std": 0.2752,
+        "ind_mean": 0.3986,
+        "ind_std": 0.3092,
+        "abs_smd_test_vs_train": 0.008,
+        "abs_smd_ind_vs_train": 0.2603,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "foreshadow_payoff": {
+        "train_mean": 0.141,
+        "train_std": 0.348,
+        "test_mean": 0.134,
+        "test_std": 0.3407,
+        "ind_mean": 0.16,
+        "ind_std": 0.3666,
+        "abs_smd_test_vs_train": 0.0203,
+        "abs_smd_ind_vs_train": 0.0532,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "prediction_event": {
+        "train_mean": 0.116,
+        "train_std": 0.3202,
+        "test_mean": 0.12,
+        "test_std": 0.325,
+        "ind_mean": 0.1608,
+        "ind_std": 0.3673,
+        "abs_smd_test_vs_train": 0.0124,
+        "abs_smd_ind_vs_train": 0.13,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "truth_correction": {
+        "train_mean": 0.0705,
+        "train_std": 0.256,
+        "test_mean": 0.074,
+        "test_std": 0.2618,
+        "ind_mean": 0.0392,
+        "ind_std": 0.1941,
+        "abs_smd_test_vs_train": 0.0135,
+        "abs_smd_ind_vs_train": 0.1378,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "user_speaking": {
+        "train_mean": 0.104,
+        "train_std": 0.3053,
+        "test_mean": 0.109,
+        "test_std": 0.3116,
+        "ind_mean": 0.056,
+        "ind_std": 0.2299,
+        "abs_smd_test_vs_train": 0.0162,
+        "abs_smd_ind_vs_train": 0.1776,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "tense_scene": {
+        "train_mean": 0.2703,
+        "train_std": 0.2836,
+        "test_mean": 0.2737,
+        "test_std": 0.2846,
+        "ind_mean": 0.1534,
+        "ind_std": 0.1595,
+        "abs_smd_test_vs_train": 0.0119,
+        "abs_smd_ind_vs_train": 0.5079,
+        "test_inside_train_minmax_rate": 0.9995,
+        "ind_inside_train_minmax_rate": 0.9996
+      },
+      "activity_video": {
+        "train_mean": 0.4583,
+        "train_std": 0.4983,
+        "test_mean": 0.275,
+        "test_std": 0.4465,
+        "ind_mean": 0.1832,
+        "ind_std": 0.3868,
+        "abs_smd_test_vs_train": 0.3875,
+        "abs_smd_ind_vs_train": 0.6168,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "activity_game": {
+        "train_mean": 0.2333,
+        "train_std": 0.4229,
+        "test_mean": 0.4,
+        "test_std": 0.4899,
+        "ind_mean": 0.1624,
+        "ind_std": 0.3688,
+        "abs_smd_test_vs_train": 0.3642,
+        "abs_smd_ind_vs_train": 0.1788,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "activity_reading": {
+        "train_mean": 0.2,
+        "train_std": 0.4,
+        "test_mean": 0.125,
+        "test_std": 0.3307,
+        "ind_mean": 0.2532,
+        "ind_std": 0.4348,
+        "abs_smd_test_vs_train": 0.2044,
+        "abs_smd_ind_vs_train": 0.1273,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "recency_norm": {
+        "train_mean": 0.6124,
+        "train_std": 0.3362,
+        "test_mean": 0.6099,
+        "test_std": 0.3365,
+        "ind_mean": 0.7617,
+        "ind_std": 0.1532,
+        "abs_smd_test_vs_train": 0.0073,
+        "abs_smd_ind_vs_train": 0.5716,
+        "test_inside_train_minmax_rate": 0.9995,
+        "ind_inside_train_minmax_rate": 0.9992
+      },
+      "utterance_load_10m": {
+        "train_mean": 0.6367,
+        "train_std": 0.3037,
+        "test_mean": 0.6314,
+        "test_std": 0.3132,
+        "ind_mean": 0.1471,
+        "ind_std": 0.1689,
+        "abs_smd_test_vs_train": 0.0173,
+        "abs_smd_ind_vs_train": 1.9923,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "embodied_ready": {
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "ind_mean": 0.856,
+        "ind_std": 0.3511,
+        "abs_smd_test_vs_train": 0.0,
+        "abs_smd_ind_vs_train": 0.58,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 0.856
+      },
+      "evidence_duplicate": {
+        "train_mean": 0.0828,
+        "train_std": 0.2756,
+        "test_mean": 0.0725,
+        "test_std": 0.2593,
+        "ind_mean": 0.038,
+        "ind_std": 0.1912,
+        "abs_smd_test_vs_train": 0.0386,
+        "abs_smd_ind_vs_train": 0.189,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 1.0
+      },
+      "budget_ok": {
+        "train_mean": 0.6341,
+        "train_std": 0.2753,
+        "test_mean": 0.6509,
+        "test_std": 0.2798,
+        "ind_mean": 0.7264,
+        "ind_std": 0.204,
+        "abs_smd_test_vs_train": 0.0604,
+        "abs_smd_ind_vs_train": 0.381,
+        "test_inside_train_minmax_rate": 1.0,
+        "ind_inside_train_minmax_rate": 0.9068
+      }
+    }
+  },
+  "activity_patterns": {
+    "train": {
+      "single_video": 2750,
+      "single_game": 1400,
+      "single_reading": 1200,
+      "no_activity_flag": 650,
+      "multi_activity_flag": 0,
+      "unknown_or_multi_rate": 0.1083
+    },
+    "test_clean": {
+      "single_video": 550,
+      "single_game": 800,
+      "single_reading": 250,
+      "no_activity_flag": 400,
+      "multi_activity_flag": 0,
+      "unknown_or_multi_rate": 0.2
+    },
+    "independent": {
+      "single_video": 386,
+      "single_game": 333,
+      "single_reading": 566,
+      "no_activity_flag": 1109,
+      "multi_activity_flag": 106,
+      "unknown_or_multi_rate": 0.486
+    },
+    "independent_category_unknown_or_multi": {
+      "unseen_scene": 1.0,
+      "all": 0.486
+    }
+  },
+  "row_overlap": {
+    "test_exact_duplicates_train_rounded2dp": 0,
+    "independent_exact_duplicates_train_rounded2dp": 0,
+    "test_nearest_train_l2": {
+      "min": 0.0718,
+      "p05": 0.2099,
+      "median": 0.4212,
+      "p95": 0.8522,
+      "max": 1.3171,
+      "fraction_le_0_25": 0.127,
+      "fraction_le_0_50": 0.6595
+    },
+    "independent_nearest_train_l2": {
+      "min": 0.1517,
+      "p05": 0.2851,
+      "median": 0.5387,
+      "p95": 1.2231,
+      "max": 1.5928,
+      "fraction_le_0_25": 0.0224,
+      "fraction_le_0_50": 0.4332
+    }
+  },
+  "model_generalization_gap": {
+    "synthetic_oracle": {
+      "test_clean_accuracy": 1.0,
+      "independent_accuracy": 0.8896,
+      "accuracy_gap": 0.1104,
+      "test_clean_macro_f1": 1.0,
+      "independent_macro_f1": 0.8729,
+      "macro_f1_gap": 0.1271,
+      "adversarial_accuracy": 1.0
+    },
+    "legacy_heuristic": {
+      "test_clean_accuracy": 0.4895,
+      "independent_accuracy": 0.5616,
+      "accuracy_gap": -0.0721,
+      "test_clean_macro_f1": 0.4482,
+      "independent_macro_f1": 0.4888,
+      "macro_f1_gap": -0.0406,
+      "adversarial_accuracy": 0.3333
+    },
+    "distilled_linear_69p": {
+      "test_clean_accuracy": 0.687,
+      "independent_accuracy": 0.6964,
+      "accuracy_gap": -0.0094,
+      "test_clean_macro_f1": 0.4991,
+      "independent_macro_f1": 0.5246,
+      "macro_f1_gap": -0.0255,
+      "adversarial_accuracy": 0.6667
+    },
+    "decision_tree_cart": {
+      "test_clean_accuracy": 0.9125,
+      "independent_accuracy": 0.8228,
+      "accuracy_gap": 0.0897,
+      "test_clean_macro_f1": 0.8959,
+      "independent_macro_f1": 0.8338,
+      "macro_f1_gap": 0.0621,
+      "adversarial_accuracy": 1.0
+    },
+    "threshold_rule_list": {
+      "test_clean_accuracy": 0.7695,
+      "independent_accuracy": 0.712,
+      "accuracy_gap": 0.0575,
+      "test_clean_macro_f1": 0.7207,
+      "independent_macro_f1": 0.6651,
+      "macro_f1_gap": 0.0556,
+      "adversarial_accuracy": 0.5
+    },
+    "distilled_mlp_627p_raw": {
+      "test_clean_accuracy": 0.975,
+      "independent_accuracy": 0.8356,
+      "accuracy_gap": 0.1394,
+      "test_clean_macro_f1": 0.9682,
+      "independent_macro_f1": 0.8325,
+      "macro_f1_gap": 0.1357,
+      "adversarial_accuracy": 1.0
+    },
+    "distilled_mlp_627p_guarded": {
+      "test_clean_accuracy": 0.975,
+      "independent_accuracy": 0.8356,
+      "accuracy_gap": 0.1394,
+      "test_clean_macro_f1": 0.9682,
+      "independent_macro_f1": 0.8325,
+      "macro_f1_gap": 0.1357,
+      "adversarial_accuracy": 1.0
+    }
+  },
+  "noise_stress_audit": {
+    "note": "Original noise_stress_report.json labels come from the un-noised oracle; independent noise applies the same feature perturbation but scores against authored labels.",
+    "original_same_generator": {
+      "sigma_0.00": {
+        "accuracy": 0.975,
+        "macro_f1": 0.9682,
+        "unsafe_speak_rate": 0.0
+      },
+      "sigma_0.05": {
+        "accuracy": 0.96,
+        "macro_f1": 0.9538,
+        "unsafe_speak_rate": 0.0
+      },
+      "sigma_0.10": {
+        "accuracy": 0.919,
+        "macro_f1": 0.9157,
+        "unsafe_speak_rate": 0.0
+      },
+      "sigma_0.15": {
+        "accuracy": 0.8835,
+        "macro_f1": 0.8787,
+        "unsafe_speak_rate": 0.0
+      }
+    },
+    "independent_authored": {
+      "sigma_0.00": {
+        "accuracy": 0.8356,
+        "macro_f1": 0.8325,
+        "unsafe_speak_rate": 0.0,
+        "n": 2500
+      },
+      "sigma_0.05": {
+        "accuracy": 0.8328,
+        "macro_f1": 0.8305,
+        "unsafe_speak_rate": 0.0,
+        "n": 2500
+      },
+      "sigma_0.10": {
+        "accuracy": 0.816,
+        "macro_f1": 0.8162,
+        "unsafe_speak_rate": 0.0,
+        "n": 2500
+      },
+      "sigma_0.15": {
+        "accuracy": 0.806,
+        "macro_f1": 0.8061,
+        "unsafe_speak_rate": 0.0,
+        "n": 2500
+      }
+    }
+  },
+  "adversarial_circularity": {
+    "description": "600 adversarial cases are grouped into 6 handcrafted tags aligned with teacher_oracle branches; labels are generated by the same oracle. Perfect 1.0 accuracy on this split is circular.",
+    "same_generator_by_tag": {
+      "budget_exhausted": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "duplicate_evidence": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "reading_quiet_empathy": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "subtle_foreshadow_payoff": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "tense_anime_silence": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "user_speaking_climax": {
+        "n": 100,
+        "accuracy": 1.0
+      }
+    },
+    "independent_conflicting_emotion": 0.756,
+    "independent_foreshadow_payoff": 0.8,
+    "independent_game_comeback_win": 0.7233
+  },
+  "runtime_seconds": 1.64
+}

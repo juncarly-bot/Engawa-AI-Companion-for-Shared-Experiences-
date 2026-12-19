@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/shadow-event-v1.json",
+  "title": "Engawa SpontaneousSpeechGate SHADOW event (privacy-minimized)",
+  "description": "Offline/local allowlisted numeric event for real-device SHADOW evaluation. Never contains raw screen, audio, transcripts, app names, user identifiers or API payloads.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gate_mode",
+    "session_id",
+    "seq",
+    "t_bucket_5s",
+    "activity_coarse",
+    "legacy_decision",
+    "distilled_decision",
+    "legacy_call_api",
+    "distilled_call_api",
+    "avoided_api",
+    "distilled_hint",
+    "guard_triggered",
+    "reason_category",
+    "confidence_bin",
+    "feature_presence_bits",
+    "diagnostic_capture_level"
+  ],
+  "properties": {
+    "schema_version": {"const": "engawa-shadow-v1"},
+    "gate_mode": {"const": "SHADOW"},
+    "session_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$",
+      "description": "Random per-session identifier, rotated on restart/stop/opt-out; not a device or account ID."
+    },
+    "seq": {"type": "integer", "minimum": 0, "maximum": 1000000000},
+    "t_bucket_5s": {"type": "integer", "minimum": 0, "maximum": 2000000000},
+    "activity_coarse": {"enum": ["video", "game", "reading", "idle", "unknown"]},
+    "legacy_decision": {"enum": ["IGNORE", "SILENT_EMBODIED", "SPEAK"]},
+    "distilled_decision": {"enum": ["IGNORE", "SILENT_EMBODIED", "SPEAK"]},
+    "legacy_call_api": {"type": "boolean"},
+    "distilled_call_api": {"type": "boolean"},
+    "avoided_api": {"type": "boolean"},
+    "distilled_hint": {
+      "enum": ["NONE", "ATTENTIVE_TENSE", "NOD_LISTENING", "QUIET_EMPATHY", "SURPRISE_GLANCE", "COOLDOWN_PRESENCE"]
+    },
+    "guard_triggered": {"type": "boolean"},
+    "reason_category": {
+      "enum": [
+        "legacy_mode",
+        "ignore_low_salience_or_cooldown",
+        "silent_tense_immersion",
+        "silent_media_dialogue",
+        "silent_reading_focus",
+        "silent_pacing_presence",
+        "silent_budget_or_quiet_pref",
+        "speak_foreshadow_payoff",
+        "speak_prediction_outcome",
+        "speak_truth_correction",
+        "speak_salient_clear_window",
+        "guard_duplicate_evidence",
+        "guard_user_speaking",
+        "guard_budget_or_quiet"
+      ]
+    },
+    "confidence_bin": {"type": "integer", "minimum": 0, "maximum": 10},
+    "feature_presence_bits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 31,
+      "description": "bit0 Stage8 visual, bit1 Stage8 audio, bit2 Phase13 cognitive, bit3 Phase12 context, bit4 safety/budget."
+    },
+    "diagnostic_capture_level": {"enum": ["minimal", "extended"]},
+    "features_q": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {"type": "integer", "minimum": 0, "maximum": 10},
+      "description": "Optional (extended level only): 22 gate features quantized to tenths 0..10. No raw text/media."
+    }
+  }
+}

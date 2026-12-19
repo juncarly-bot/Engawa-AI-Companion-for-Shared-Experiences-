@@ -1,0 +1,94 @@
+{
+  "schema": "engawa-stage9-speech-gate-integration-v1",
+  "note": "Gate weights from Stage-8/Phase-13 commit 5f7cd87 (627-param distilled MLP). Independent eval is synthetic. Trace-mapped evaluation is a constructed simulation on Stage-9 offline detector traces with mock API (no paid calls) and approximated embodied cooldowns.",
+  "feature_mapping": {
+    "measured": [
+      "visual_event_score (S9 visual prob)",
+      "audio_cue_conf (S9 audio window prob)",
+      "audio_available (1)",
+      "media_dialogue (ASR transcript presence proxy)",
+      "activity_video/game/reading (task config)"
+    ],
+    "approximated": [
+      "tense_scene (max of visual/audio confidence proxy)",
+      "recency_norm / utterance_load_10m / embodied_ready / evidence_duplicate / budget_ok (simulated state loop)"
+    ],
+    "missing_defaulted_0": [
+      "scene_transition",
+      "occ_intensity",
+      "occ_arousal",
+      "occ_valence_abs",
+      "expectation_gap",
+      "foreshadow_payoff",
+      "prediction_event",
+      "truth_correction",
+      "user_speaking"
+    ]
+  },
+  "part_a_independent_synthetic": {
+    "n": 2500,
+    "label_counts": {
+      "IGNORE": 1159,
+      "SILENT_EMBODIED": 921,
+      "SPEAK": 420
+    },
+    "note": "independent_eval.csv is author-independent synthetic scenarios (manifest synthetic=true; not device/human GT)",
+    "methods": {
+      "legacy": {
+        "accuracy": 0.5616,
+        "macro_f1": 0.4888,
+        "agree_with_expected": 0.5616,
+        "speak_rate": 0.5112,
+        "silent_rate": 0.0496,
+        "ignore_rate": 0.4392,
+        "unsafe_speak_rate": 0.034
+      },
+      "distilled_raw": {
+        "accuracy": 0.8356,
+        "macro_f1": 0.8325,
+        "agree_with_expected": 0.8356,
+        "speak_rate": 0.2428,
+        "silent_rate": 0.4008,
+        "ignore_rate": 0.3564,
+        "unsafe_speak_rate": 0.0
+      },
+      "distilled_guarded": {
+        "accuracy": 0.8356,
+        "macro_f1": 0.8325,
+        "agree_with_expected": 0.8356,
+        "speak_rate": 0.2428,
+        "silent_rate": 0.4008,
+        "ignore_rate": 0.3564,
+        "unsafe_speak_rate": 0.0
+      }
+    },
+    "per_category_guarded": {
+      "conflicting_emotion": {
+        "n": 500,
+        "accuracy": 0.756,
+        "macro_f1": 0.6682
+      },
+      "foreshadow_payoff": {
+        "n": 300,
+        "accuracy": 0.8,
+        "macro_f1": 0.7637
+      },
+      "game_comeback_win": {
+        "n": 300,
+        "accuracy": 0.7233,
+        "macro_f1": 0.6988
+      },
+      "long_quiet": {
+        "n": 900,
+        "accuracy": 0.9278,
+        "macro_f1": 0.6163
+      },
+      "unseen_scene": {
+        "n": 500,
+        "accuracy": 0.838,
+        "macro_f1": 0.8256
+      }
+    }
+  },
+  "part_b_timeline_mapping": {}
+}
