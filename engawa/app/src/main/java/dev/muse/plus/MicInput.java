@@ -41,6 +41,9 @@ final class MicInput {
     static void start(Context context) {
         synchronized (LOCK) {
             if (active) return;
+            // Fail closed before touching AudioRecord unless RECORD_AUDIO is actually granted to this app.
+            if (context == null || context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
             AudioRecord created = null;
             try {
                 int min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);

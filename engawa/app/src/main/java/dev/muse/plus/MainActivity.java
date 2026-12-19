@@ -319,8 +319,13 @@ public final class MainActivity extends Activity {
             dialogView.addView(box);
         }
         String mode() {
-            int idx = Math.max(0, Math.min(modeVals.length - 1, modeGroup.getCheckedRadioButtonId() - 100));
-            return modeVals[idx];
+            int id = modeGroup.getCheckedRadioButtonId();
+            if (id != android.view.View.NO_ID) {
+                android.view.View checked = modeGroup.findViewById(id);
+                for (int i = 0; i < modeGroup.getChildCount() && i < modeVals.length; i++)
+                    if (modeGroup.getChildAt(i) == checked) return modeVals[i];
+            }
+            return modeVals[1];
         }
     }
 
