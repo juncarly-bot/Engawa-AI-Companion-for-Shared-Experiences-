@@ -2755,6 +2755,7 @@ public final class MuseOverlay extends Service {
                 + (lastHgb7Shadow.isEmpty() ? "" : "\n" + lastHgb7Shadow)
                 + "\nHGB7 " + (ScreenAccess.active == null ? "inactive" : ScreenAccess.active.hgb7ShadowSummary())
                 + "\n判断v4 " + JudgementV4Gate.shadowSummary()
+                + "\n自発発話ゲート " + SpontaneousSpeechIntegration.mode(store) + " " + SpontaneousSpeechIntegration.shadowSummary()
                 + (embodied == null ? "" : "\n" + embodied.summary())
                 + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
@@ -2858,14 +2859,22 @@ public final class MuseOverlay extends Service {
         Appraisal.Feeling recurring = legacyReappearance(frame);
         if (recurring.present()) feel(recurring, frame.app(), "再登場");
         NarrativeMemory.Resume resume = legacyResume();
-        var modelGate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
+        boolean gateBudget = callBudget.allow(gateAt);
+        boolean gateQuiet = callBudget.quiet(fingerprint, gateAt);
+        var modelGate = CompanionPolicy.dispatchGate(situation, gateBudget, gateQuiet,
                 pastShared, store.number("frequency", 45), lively());
         // Device-only or offline: the same salience still drives expressions and gestures, without a model call.
         var dispatch = Ai.generative(store) ? modelGate : CompanionPolicy.deviceOnly(modelGate);
         // Resuming a work is always worth one remark; without a model call it is said from memory.
-        final var gate = resume != null && !dispatch.consult() && Ai.generative(store) && callBudget.allow(gateAt) && !situation.userSpeaking()
+        final var gate = resume != null && !dispatch.consult() && Ai.generative(store) && gateBudget && !situation.userSpeaking()
                 ? new CompanionPolicy.Gate(true, CompanionPolicy.Action.NONE, 100, dispatch.threshold(), java.util.List.of("作品の再開"))
                 : dispatch;
+        // Phase 13 spontaneous speech gate (feature/spontaneous-speech-policy-distillation): LEGACY by default;
+        // SHADOW is a debug-only developer pref that only increments shadowCalls/shadowAgree/shadowAvoidedApi.
+        // The result is diagnostic and never feeds back into gate, dispatch, resume or downstream handling.
+        SpontaneousSpeechIntegration.observe(store, situation, gate, gateBudget, gateQuiet, store.flag("preferSilent"),
+                SpontaneousSpeechIntegration.embodiedReady(embodiedEnabled(), embodied), mood,
+                worldModel != null ? worldModel.companion() : null, gateAt);
         if (resume != null && !gate.consult()) {
             sayFromMemory(Commentary.resumeLine(resume), frame.app(), "思い出");
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), gate.describe(),

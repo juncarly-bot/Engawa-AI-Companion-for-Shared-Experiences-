@@ -37,6 +37,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
+import dev.engawa.policy.SpontaneousSpeechGate;
 
 public final class MainActivity extends Activity {
     private static final int EXPORT = 41, IMPORT = 42, MIC = 43, NOTIFY = 44, IMPORT_CHARACTER = 46;
@@ -1092,6 +1093,17 @@ public final class MainActivity extends Activity {
                 "共通イベントIDの重複防止と競合調停のみ。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_B);
         addToggleTo(expCard, "B+D ハイブリッド身体表現（実験）",
                 "即時反応＋余韻・複合動作・視線/残響の並行チャネル。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_HYBRID);
+        // Phase 13 spontaneous-speech distilled gate: LEGACY by default; SHADOW compares counters only.
+        SpontaneousSpeechGate.Mode speechGateMode = SpontaneousSpeechIntegration.mode(store);
+        Ui.spaced(expCard, Ui.subtleRowButton(this,
+                "自発発話ゲート（実験）: " + (speechGateMode == SpontaneousSpeechGate.Mode.SHADOW ? "併記比較（SHADOW）" : "従来（LEGACY）")
+                        + " · " + SpontaneousSpeechIntegration.shadowSummary(),
+                () -> {
+                    SpontaneousSpeechGate.Mode current = SpontaneousSpeechIntegration.mode(store);
+                    SpontaneousSpeechIntegration.setDeveloperMode(store, current == SpontaneousSpeechGate.Mode.SHADOW
+                            ? SpontaneousSpeechGate.Mode.LEGACY : SpontaneousSpeechGate.Mode.SHADOW);
+                    developerSettings();
+                }), 8);
         Ui.spaced(root, expCard, 14);
     }
 

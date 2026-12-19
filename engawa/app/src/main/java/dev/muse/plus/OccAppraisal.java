@@ -127,6 +127,9 @@ final class OccAppraisal {
         return current;
     }
 
+    /** Read-only decayed view (does not mutate state; used by shadow telemetry/features). */
+    Reading peek(long now) { return current.decayed(now, HALF_LIFE_MS); }
+
     Reading previous() { return previous; }
 
     Reading appraise(Input in, long now) {
