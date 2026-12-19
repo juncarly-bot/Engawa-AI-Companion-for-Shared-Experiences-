@@ -1,0 +1,451 @@
+{
+  "schema": "engawa-spontaneous-gate-opportunity-loss-v1",
+  "note": "Offline synthetic labels; opportunity definition uses teacher reasons on original splits and authored important_opportunity flag on independent set.",
+  "splits": {
+    "test_clean": {
+      "important_n": 259,
+      "note": "Important = teacher reason in {speak_foreshadow_payoff, speak_prediction_outcome, speak_truth_correction} and label SPEAK.",
+      "models": {
+        "legacy_heuristic": {
+          "model": "legacy_heuristic",
+          "events": 2000,
+          "speak_count": 1045,
+          "speak_rate": 0.5225,
+          "false_speak_count": 774,
+          "false_speak_rate_of_speaks": 0.7407,
+          "important_total": 259,
+          "important_spoken": 253,
+          "missed_important": 6,
+          "missed_important_rate": 0.0232,
+          "missed_to_silent": 4,
+          "missed_to_ignore": 2,
+          "important_recall": 0.9768,
+          "missed_rate_from_comparison_report": 0.0232
+        },
+        "distilled_mlp_627p_raw": {
+          "model": "distilled_mlp_627p_raw",
+          "events": 2000,
+          "speak_count": 274,
+          "speak_rate": 0.137,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0511,
+          "important_total": 259,
+          "important_spoken": 249,
+          "missed_important": 10,
+          "missed_important_rate": 0.0386,
+          "missed_to_silent": 10,
+          "missed_to_ignore": 0,
+          "important_recall": 0.9614,
+          "missed_rate_from_comparison_report": 0.0386
+        },
+        "distilled_mlp_627p_guarded": {
+          "model": "distilled_mlp_627p_guarded",
+          "events": 2000,
+          "speak_count": 274,
+          "speak_rate": 0.137,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0511,
+          "important_total": 259,
+          "important_spoken": 249,
+          "missed_important": 10,
+          "missed_important_rate": 0.0386,
+          "missed_to_silent": 10,
+          "missed_to_ignore": 0,
+          "important_recall": 0.9614,
+          "missed_rate_from_comparison_report": 0.0386
+        },
+        "synthetic_oracle": {
+          "model": "synthetic_oracle",
+          "events": 2000,
+          "speak_count": 278,
+          "speak_rate": 0.139,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0,
+          "important_total": 259,
+          "important_spoken": 259,
+          "missed_important": 0,
+          "missed_important_rate": 0.0,
+          "missed_to_silent": 0,
+          "missed_to_ignore": 0,
+          "important_recall": 1.0,
+          "missed_rate_from_comparison_report": 0.0
+        },
+        "distilled_linear_69p": {
+          "model": "distilled_linear_69p",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 18,
+          "speak_rate": 0.009,
+          "important_total": 259,
+          "important_spoken": 9,
+          "missed_important": 250,
+          "missed_important_rate": 0.9653,
+          "important_recall": 0.0347
+        },
+        "decision_tree_cart": {
+          "model": "decision_tree_cart",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 280,
+          "speak_rate": 0.14,
+          "important_total": 259,
+          "important_spoken": 232,
+          "missed_important": 27,
+          "missed_important_rate": 0.1042,
+          "important_recall": 0.8958
+        },
+        "threshold_rule_list": {
+          "model": "threshold_rule_list",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 233,
+          "speak_rate": 0.1165,
+          "important_total": 259,
+          "important_spoken": 146,
+          "missed_important": 113,
+          "missed_important_rate": 0.4363,
+          "important_recall": 0.5637
+        }
+      }
+    },
+    "test_audio_dropout": {
+      "important_n": 283,
+      "note": "Important = teacher reason in {speak_foreshadow_payoff, speak_prediction_outcome, speak_truth_correction} and label SPEAK.",
+      "models": {
+        "legacy_heuristic": {
+          "model": "legacy_heuristic",
+          "events": 2000,
+          "speak_count": 1045,
+          "speak_rate": 0.5225,
+          "false_speak_count": 737,
+          "false_speak_rate_of_speaks": 0.7053,
+          "important_total": 283,
+          "important_spoken": 277,
+          "missed_important": 6,
+          "missed_important_rate": 0.0212,
+          "missed_to_silent": 4,
+          "missed_to_ignore": 2,
+          "important_recall": 0.9788,
+          "missed_rate_from_comparison_report": 0.0212
+        },
+        "distilled_mlp_627p_raw": {
+          "model": "distilled_mlp_627p_raw",
+          "events": 2000,
+          "speak_count": 312,
+          "speak_rate": 0.156,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0449,
+          "important_total": 283,
+          "important_spoken": 276,
+          "missed_important": 7,
+          "missed_important_rate": 0.0247,
+          "missed_to_silent": 7,
+          "missed_to_ignore": 0,
+          "important_recall": 0.9753,
+          "missed_rate_from_comparison_report": 0.0247
+        },
+        "distilled_mlp_627p_guarded": {
+          "model": "distilled_mlp_627p_guarded",
+          "events": 2000,
+          "speak_count": 312,
+          "speak_rate": 0.156,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0449,
+          "important_total": 283,
+          "important_spoken": 276,
+          "missed_important": 7,
+          "missed_important_rate": 0.0247,
+          "missed_to_silent": 7,
+          "missed_to_ignore": 0,
+          "important_recall": 0.9753,
+          "missed_rate_from_comparison_report": 0.0247
+        },
+        "synthetic_oracle": {
+          "model": "synthetic_oracle",
+          "events": 2000,
+          "speak_count": 319,
+          "speak_rate": 0.1595,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0,
+          "important_total": 283,
+          "important_spoken": 283,
+          "missed_important": 0,
+          "missed_important_rate": 0.0,
+          "missed_to_silent": 0,
+          "missed_to_ignore": 0,
+          "important_recall": 1.0,
+          "missed_rate_from_comparison_report": 0.0
+        },
+        "distilled_linear_69p": {
+          "model": "distilled_linear_69p",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 45,
+          "speak_rate": 0.0225,
+          "important_total": 283,
+          "important_spoken": 31,
+          "missed_important": 252,
+          "missed_important_rate": 0.8905,
+          "important_recall": 0.1095
+        },
+        "decision_tree_cart": {
+          "model": "decision_tree_cart",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 290,
+          "speak_rate": 0.145,
+          "important_total": 283,
+          "important_spoken": 254,
+          "missed_important": 29,
+          "missed_important_rate": 0.1025,
+          "important_recall": 0.8975
+        },
+        "threshold_rule_list": {
+          "model": "threshold_rule_list",
+          "source": "comparison_report.json",
+          "events": 2000,
+          "speak_count": 233,
+          "speak_rate": 0.1165,
+          "important_total": 283,
+          "important_spoken": 158,
+          "missed_important": 125,
+          "missed_important_rate": 0.4417,
+          "important_recall": 0.5583
+        }
+      }
+    }
+  },
+  "independent_authored": {
+    "important_total": 420,
+    "important_definition": "authored scenario with expected SPEAK in a clear window (unseen narrative, ambivalent payoff, foreshadow payoff, comeback win)",
+    "models": {
+      "synthetic_oracle": {
+        "model": "synthetic_oracle",
+        "events": 2500,
+        "speak_count": 659,
+        "speak_rate": 0.2636,
+        "false_speak_count": 239,
+        "false_speak_rate_of_speaks": 0.3627,
+        "important_total": 420,
+        "important_spoken": 420,
+        "missed_important": 0,
+        "missed_important_rate": 0.0,
+        "missed_to_silent": 0,
+        "missed_to_ignore": 0,
+        "important_recall": 1.0
+      },
+      "legacy_heuristic": {
+        "model": "legacy_heuristic",
+        "events": 2500,
+        "speak_count": 1278,
+        "speak_rate": 0.5112,
+        "false_speak_count": 858,
+        "false_speak_rate_of_speaks": 0.6714,
+        "important_total": 420,
+        "important_spoken": 420,
+        "missed_important": 0,
+        "missed_important_rate": 0.0,
+        "missed_to_silent": 0,
+        "missed_to_ignore": 0,
+        "important_recall": 1.0
+      },
+      "distilled_mlp_627p_raw": {
+        "model": "distilled_mlp_627p_raw",
+        "events": 2500,
+        "speak_count": 607,
+        "speak_rate": 0.2428,
+        "false_speak_count": 187,
+        "false_speak_rate_of_speaks": 0.3081,
+        "important_total": 420,
+        "important_spoken": 420,
+        "missed_important": 0,
+        "missed_important_rate": 0.0,
+        "missed_to_silent": 0,
+        "missed_to_ignore": 0,
+        "important_recall": 1.0
+      },
+      "distilled_mlp_627p_guarded": {
+        "model": "distilled_mlp_627p_guarded",
+        "events": 2500,
+        "speak_count": 607,
+        "speak_rate": 0.2428,
+        "false_speak_count": 187,
+        "false_speak_rate_of_speaks": 0.3081,
+        "important_total": 420,
+        "important_spoken": 420,
+        "missed_important": 0,
+        "missed_important_rate": 0.0,
+        "missed_to_silent": 0,
+        "missed_to_ignore": 0,
+        "important_recall": 1.0
+      },
+      "distilled_linear_69p": {
+        "model": "distilled_linear_69p",
+        "source": "comparison_report.json",
+        "important_total": 420,
+        "important_spoken": 9,
+        "missed_important": 411,
+        "missed_important_rate": 0.9786,
+        "important_recall": 0.0214,
+        "speak_count": 11,
+        "speak_rate": 0.0044
+      },
+      "decision_tree_cart": {
+        "model": "decision_tree_cart",
+        "source": "comparison_report.json",
+        "important_total": 420,
+        "important_spoken": 374,
+        "missed_important": 46,
+        "missed_important_rate": 0.1095,
+        "important_recall": 0.8905,
+        "speak_count": 426,
+        "speak_rate": 0.1704
+      },
+      "threshold_rule_list": {
+        "model": "threshold_rule_list",
+        "source": "comparison_report.json",
+        "important_total": 420,
+        "important_spoken": 192,
+        "missed_important": 228,
+        "missed_important_rate": 0.5429,
+        "important_recall": 0.4571,
+        "speak_count": 384,
+        "speak_rate": 0.1536
+      }
+    },
+    "speech_volume_change_mlp_vs_legacy": {
+      "independent_legacy_speak_count": 1278,
+      "independent_mlp_guarded_speak_count": 607,
+      "speech_reduction_vs_legacy_rate": 0.525,
+      "legacy_missed_important": 0,
+      "mlp_guarded_missed_important": 0,
+      "important_loss_change_absolute": 0.0
+    },
+    "by_category": {
+      "conflicting_emotion": {
+        "category": "conflicting_emotion",
+        "important_total": 100,
+        "models": {
+          "legacy_heuristic": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 425
+          },
+          "distilled_mlp_627p_guarded": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 135
+          },
+          "decision_tree_cart": {
+            "missed_rate": 0.04,
+            "missed_important": 4,
+            "speak_count_on_category": 101
+          },
+          "threshold_rule_list": {
+            "missed_rate": 0.44,
+            "missed_important": 44,
+            "speak_count_on_category": 90
+          },
+          "synthetic_oracle": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 189
+          }
+        }
+      },
+      "foreshadow_payoff": {
+        "category": "foreshadow_payoff",
+        "important_total": 140,
+        "models": {
+          "legacy_heuristic": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 230
+          },
+          "distilled_mlp_627p_guarded": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 181
+          },
+          "decision_tree_cart": {
+            "missed_rate": 0.1643,
+            "missed_important": 23,
+            "speak_count_on_category": 117
+          },
+          "threshold_rule_list": {
+            "missed_rate": 0.9143,
+            "missed_important": 128,
+            "speak_count_on_category": 18
+          },
+          "synthetic_oracle": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 175
+          }
+        }
+      },
+      "game_comeback_win": {
+        "category": "game_comeback_win",
+        "important_total": 80,
+        "models": {
+          "legacy_heuristic": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 200
+          },
+          "distilled_mlp_627p_guarded": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 130
+          },
+          "decision_tree_cart": {
+            "missed_rate": 0.025,
+            "missed_important": 2,
+            "speak_count_on_category": 125
+          },
+          "threshold_rule_list": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 232
+          },
+          "synthetic_oracle": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 134
+          }
+        }
+      },
+      "unseen_scene": {
+        "category": "unseen_scene",
+        "important_total": 100,
+        "models": {
+          "legacy_heuristic": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 400
+          },
+          "distilled_mlp_627p_guarded": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 127
+          },
+          "decision_tree_cart": {
+            "missed_rate": 0.17,
+            "missed_important": 17,
+            "speak_count_on_category": 83
+          },
+          "threshold_rule_list": {
+            "missed_rate": 0.56,
+            "missed_important": 56,
+            "speak_count_on_category": 44
+          },
+          "synthetic_oracle": {
+            "missed_rate": 0.0,
+            "missed_important": 0,
+            "speak_count_on_category": 158
+          }
+        }
+      }
+    }
+  }
+}

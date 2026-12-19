@@ -2,6 +2,8 @@
 
 DeepSeek API を呼ぶ**前**に、端末内（CPU・数µs・\$0）で以下 3 値を判定する超軽量ポリシーを知識蒸留（Knowledge Distillation）で構築・検証したモジュールです。既存の Android アプリ本体（`engawa/`）は直接変更していません。
 
+> **採用候補評価（2026-12-20 追加）:** 下記の元評価数値は同一生成分布（教師オラクル）に対するもので、独立作者評価では MLP が Accuracy 0.9750 / Macro-F1 0.9682 → **0.8356 / 0.8325** に低下しました。静穏時の誤発話・重要機会見逃しの小幅悪化・無言身体反応の過多/反復も確認済みです。**標準有効化は保留**（既定 LEGACY、SHADOW は開発者設定のみ、DISTILLED は実機/人手評価後）。追加評価・残存不具合・統合契約は [ADOPTION_EVALUATION_REPORT.md](ADOPTION_EVALUATION_REPORT.md)、[INTEGRATION_HANDOFF.md](INTEGRATION_HANDOFF.md)、[SHADOW_EVALUATION_SPEC.md](SHADOW_EVALUATION_SPEC.md)、[REPRODUCE.md](REPRODUCE.md) を参照。
+
 - **`IGNORE` (0)**: 静観（低注目・重複証拠・クールダウン）
 - **`SILENT_EMBODIED` (1)**: 無言の身体反応（API 0回・\$0・`EmbodiedBody` へ直送。緊迫場面・再生会話中・読書集中・予算枯渇時に「一緒に観ている気配」を維持）
 - **`SPEAK` (2)**: 自発発話（伏線回収・予想的中/外れ・訂正・明確な発話窓で DeepSeek へ相談）
@@ -66,3 +68,14 @@ javac -encoding UTF-8 -d spontaneous-speech-gate/android/.build spontaneous-spee
 java -Dfile.encoding=UTF-8 -cp spontaneous-speech-gate/android/.build dev.engawa.policy.DeepSeekContextBridgeTest
 java -Dfile.encoding=UTF-8 -cp spontaneous-speech-gate/android/.build dev.engawa.policy.SpontaneousSpeechGateTest spontaneous-speech-gate/java_parity_vectors.json
 ```
+
+## 追加評価（2026-12-20・採用候補）
+
+すべて CPU・オフライン・合成データ（有料 API 0 回・$0、GPU なし）。実機・人間評価は未実施です。
+
+- **独立作者評価 2,500 行**（未知場面/感情競合/長時間静穏/伏線回収/ゲーム逆転勝利、`evaluation/independent_eval.csv`）: MLP+Guard Accuracy 0.8356 / Macro-F1 0.8325（同一生成分布 0.9750 / 0.9682 から −13.9pt / −13.6pt）。生成規則・ラベル共有による過大推定を `evaluation/leakage_audit.json` に記録。
+- **ベースライン比較:** 独立評価 Macro-F1 は Oracle 0.8729、**MLP 0.8325**、CART 0.8338、ルールリスト 0.6651、Legacy 0.4888、線形 0.5246。MLP は重要機会見逃し 0%（CART 10.95%）・ECE 0.0912 だが、CART に独立 Macro-F1 でわずかに劣る。
+- **無言身体反応:** 生 SILENT は 40.1%（5 秒間隔換算 48.1 回/10 分）、同一ヒント 30 秒以内 94.5%。提示前フィルタ（20 秒/60 秒）で 6.82 回/10 分まで削減するシミュレーションを記録。ヒント整合率 91.6% だが読書/会話場面で偏りあり。
+- **重要機会喪失:** 独立評価の重要 420 件で MLP 見逃し 0%（Legacy も 0% だが発話量 1,278→607 で −52.5%）。`test_clean` では 3.86% vs Legacy 2.32% で **1.54pt 悪化**（隠さず記録）。
+- **API 費用推定:** ゲート対象は 24h 仮想で 12,178→2,051 回（−83.2%）。ゲート分推定削減 $1.47〜$1.63/peak（24h、仮定単価）。**非ゲート呼び出し（ユーザー会話等）は 0% 削減**、実請求は未検証。
+- **統合・SHADOW:** `INTEGRATION_HANDOFF.md`（Mode.LEGACY 既定 / SHADOW / DISTILLED、22 特徴マッピング、停止/スレッド/競合ファイル）、`SHADOW_EVALUATION_SPEC.md`（最小化スキーマ、生画面/音声なし、`evaluation/shadow_event_schema.json`・検証器）。詳細は `ADOPTION_EVALUATION_REPORT.md`、再現は `REPRODUCE.md`。
