@@ -76,6 +76,8 @@ public final class MainActivity extends Activity {
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         store = Store.get(this);
         SettingsMigration.migrate(store.prefs);
+        // Phase 10: start the shared memory store early (legacy archive + episodic DB migration run on its worker).
+        CompanionMemory.get(this);
         getWindow().setDecorFitsSystemWindows(false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
@@ -586,6 +588,14 @@ public final class MainActivity extends Activity {
             }
         }
         Ui.spaced(root, memCard, 14);
+
+        // 4b. Phase 10: same episodic memory store summary (preferences, promises, works) shared with chat/co-viewing.
+        LinearLayout memoryBookCard = Ui.card(this);
+        memoryBookCard.addView(Ui.title(this, "記憶に残った好み・約束", 16));
+        String rel = "";
+        try { rel = CompanionMemory.get(this).relationshipSummary(); } catch (RuntimeException ignored) {}
+        Ui.spaced(memoryBookCard, Ui.text(this, rel.isBlank() ? "まだ記憶がありません。チャットや思い出から一緒に育ちます。" : rel, 13, Ui.TEXT), 6);
+        Ui.spaced(root, memoryBookCard, 14);
 
         // 5. Gentle Character Customization Button
         LinearLayout editActions = Ui.row(this);
@@ -1143,6 +1153,47 @@ public final class MainActivity extends Activity {
         backupRow.addView(impBtn, new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1));
         Ui.spaced(searchCard, backupRow, 8);
         Ui.spaced(root, searchCard, 10);
+
+        // Phase 10: shared long-term memory engine (backend selectable: legacy default / episodic / shadow).
+        CompanionMemory companionMemory = CompanionMemory.get(this);
+        LinearLayout engineCard = Ui.card(this);
+        engineCard.addView(Ui.title(this, "長期記憶エンジン", 15));
+        String modeLabel = switch (companionMemory.searchMode()) {
+            case CompanionMemory.MODE_EPISODIC -> "新方式（episodic）";
+            case CompanionMemory.MODE_SHADOW -> "併記比較（shadow）";
+            default -> "従来方式（legacy）";
+        };
+        String engineLine = "検索方式: " + modeLabel + " · 状態: " + (companionMemory.isReady() ? "準備完了" : "準備中");
+        String err = companionMemory.lastError();
+        if (err != null && !err.isBlank()) engineLine += "\n" + err;
+        if (CompanionMemory.MODE_SHADOW.equals(companionMemory.searchMode()))
+            engineLine += "\n" + companionMemory.shadowSummary();
+        Ui.spaced(engineCard, Ui.text(this, engineLine, 12, Ui.MUTED), 4);
+        if (!query.isBlank()) {
+            try {
+                var result = companionMemory.search(query, ViewingSession.clean(store.text("workTitle", "")), "",
+                        System.currentTimeMillis(), 5);
+                if (result != null && !result.hits.isEmpty()) {
+                    for (var hit : result.hits) {
+                        String body = hit.record.text;
+                        if (body.length() > 110) body = body.substring(0, 110) + "…";
+                        Ui.spaced(engineCard, Ui.text(this, "・" + body, 13, Ui.TEXT), 4);
+                    }
+                } else if (result != null && result.abstained) {
+                    Ui.spaced(engineCard, Ui.text(this, "関連する記憶は見つかりませんでした（推測で補いません）", 12, Ui.MUTED), 4);
+                }
+            } catch (RuntimeException ignored) {}
+        }
+        Ui.spaced(engineCard, Ui.pillButton(this, "検索方式を切り替える", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+            String next = switch (companionMemory.searchMode()) {
+                case CompanionMemory.MODE_LEGACY -> CompanionMemory.MODE_EPISODIC;
+                case CompanionMemory.MODE_EPISODIC -> CompanionMemory.MODE_SHADOW;
+                default -> CompanionMemory.MODE_LEGACY;
+            };
+            companionMemory.setSearchMode(next);
+            showMemories(query);
+        }), 8);
+        Ui.spaced(root, engineCard, 10);
 
         List<String> shared = new ArrayList<>();
         store.prefs.getAll().forEach((key, value) -> {

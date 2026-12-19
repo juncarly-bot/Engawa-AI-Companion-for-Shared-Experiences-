@@ -44,6 +44,9 @@ final class AutonomyHost {
 
     private final Store store;
     private final Stage stage;
+    private final CompanionMemory memory;
+    private long lastMemoryRememberAt;
+    private String lastMemoryRememberText = "";
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "engawa-autonomy"));
     private final AtomicBoolean busy = new AtomicBoolean();
@@ -63,6 +66,7 @@ final class AutonomyHost {
     AutonomyHost(Context context, Store store, Stage stage) {
         this.store = store;
         this.stage = stage;
+        this.memory = CompanionMemory.get(context);
         AutonomyConfig config = config(context);
         // Android-only perception hygiene (Phase 2). Applied only to the running host so the shipped research config
         // returned by config(Context) stays bit-identical to v3_optimized_config.json and the 1,676-tick parity fixture.
@@ -143,6 +147,7 @@ final class AutonomyHost {
     /** Called when the user deletes a work: the engine forgets its memories of it too. */
     void forgetWork(String title) {
         if (closed) return;
+        memory.forgetWork(title, System.currentTimeMillis());
         worker.execute(() -> { if (engine != null && AutonomyState.forgetWork(engine, title) >= 0) save(); });
     }
 
@@ -187,8 +192,44 @@ final class AutonomyHost {
         worker.shutdown();
     }
 
+    /** Phase 10: co-viewing observations and shared moments feed the same episodic memory used by the tabs and chat. */
+    private void recordObservationMemory(AutonomyBridge.Observation o) {
+        if (o == null || !o.permitted()) return;
+        try {
+            long wall = o.wallMs() > 0 ? o.wallMs() : System.currentTimeMillis();
+            String work = o.work() == null ? "" : o.work();
+            String screen = clipMemory(o.screenText(), 180);
+            String sub = clipMemory(o.subtitle(), 120);
+            if (Rules.confidential(screen + " " + sub + " " + o.userText())) return;
+            if (o.userText() != null && !o.userText().isBlank()) {
+                memory.observeTurn("user", o.userText(), wall, work, "");
+                memory.remember("EPISODIC", o.userText(), dev.engawa.episodic.MemoryRecord.Provenance.USER_STATED, work,
+                        "", "", 60, 100, "", "", 0, wall, "turn:" + wall);
+            } else if (!screen.isBlank() || !sub.isBlank()) {
+                memory.observeTurn("scene", (screen + " " + sub).strip(), wall, work, "");
+            }
+            boolean outcome = PerceptionRules.outcome(screen + " " + sub) != PerceptionRules.Outcome.NONE;
+            boolean important = o.packet() != null && o.packet().importance() >= .7;
+            String text = (screen + (sub.isEmpty() ? "" : " / 字幕 " + sub)).strip();
+            if (!text.isBlank() && (outcome || important) && (wall - lastMemoryRememberAt >= 30_000 || !text.equals(lastMemoryRememberText))) {
+                lastMemoryRememberAt = wall;
+                lastMemoryRememberText = text;
+                memory.remember("SHARED_EXPERIENCE", clipMemory(text, 200),
+                        dev.engawa.episodic.MemoryRecord.Provenance.OBSERVED, work, "", "", outcome ? 70 : 55, 70,
+                        "", "", 0, wall, "observe:" + o.frameHash());
+            }
+        } catch (RuntimeException ignored) {}
+    }
+
+    private static String clipMemory(String text, int max) {
+        if (text == null) return "";
+        String s = text.strip();
+        return s.length() <= max ? s : s.substring(0, max);
+    }
+
     private void step(AutonomyBridge.Observation o) {
         if (engine == null) return;
+        recordObservationMemory(o);
         double now = Math.max(engine.lastT, o.wallMs() / 1000.0);
         String session = sessions.at(o.app(), o.work(), o.wallMs());
         PerceptionPacket.Packet packet = o.packet();
@@ -244,7 +285,22 @@ final class AutonomyHost {
                 var costDecision = costGate.decide(costInputs(current));
                 if (costDecision.saved()) return new Reply(null, false);
                 String picture = Ai.cloudImage(store) && store.flag("observeVision") ? image : "";
-                String raw = call(new Ai.Request("think", AutonomyBridge.canonical(context) + predictionNote, "", "", picture,
+                // Phase 10: recall from the shared memory store (backend follows memorySearchMode) right before the call.
+                String memoryNote = "";
+                try {
+                    var seen = current;
+                    if (seen != null && seen.permitted()) {
+                        String q = ((seen.userText() == null ? "" : seen.userText()) + " "
+                                + (seen.subtitle() == null ? "" : seen.subtitle()) + " "
+                                + clipMemory(seen.screenText(), 160)).strip();
+                        if (!q.isEmpty())
+                            memoryNote = memory.promptContext(q, seen.work() == null ? "" : seen.work(), "",
+                                    System.currentTimeMillis(), 4, null);
+                    }
+                } catch (RuntimeException ignored) {}
+                String prompt = AutonomyBridge.canonical(context) + predictionNote
+                        + (memoryNote == null || memoryNote.isBlank() ? "" : "\n記憶（参考・推測は未確認）:\n" + memoryNote);
+                String raw = call(new Ai.Request("think", prompt, "", "", picture,
                         picture.isEmpty() ? ApiUsage.SPONTANEOUS : ApiUsage.SCREEN));
                 var seen = current;
                 if (raw != null && seen != null && !predictionNote.isEmpty()) main.post(() -> { if (!closed) stage.thought(raw, seen); });

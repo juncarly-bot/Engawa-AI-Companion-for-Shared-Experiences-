@@ -531,6 +531,7 @@ public final class MuseOverlay extends Service {
     @Override public void onCreate() {
         super.onCreate();
         store = Store.get(this);
+        CompanionMemory.get(this);
         var power=getSystemService(PowerManager.class);
         new Thread(()->{
             try{
@@ -1937,9 +1938,53 @@ public final class MuseOverlay extends Service {
                 lastVoiced = nowElapsed;
                 autoVoice = voice.speak(text, store.localAudioOnly(), () -> autoVoice = false);
             }
+            try {
+                CompanionMemory.get(this).observeTurn("assistant", text, System.currentTimeMillis(),
+                        o.work() == null ? "" : o.work(), "");
+            } catch (RuntimeException ignored) {}
         }
         if (!event.isEmpty() && (speech || "BODY_GESTURE".equals(d.action()))) mood.event(event);
         express(d.animation(), speech ? .8f : .65f);
+        if (!speech && bubble.isEmpty() && (o.userText() == null || o.userText().isBlank())) maybeSpontaneousMemory(o);
+    }
+
+    private long lastSpontaneousMemoryAt;
+    private int spontaneousMemorySession;
+    private String spontaneousMemoryWork = "";
+
+    /**
+     * Phase 10: old memories can resurface spontaneously through the episodic engine's mention control (45 s gap,
+     * 3 per session, 7-day per-memory cooldown) with a fixed provenance template. Never interrupts dialogue, tense
+     * scenes, user speech or an active bubble; the engine only returns stored text.
+     */
+    private void maybeSpontaneousMemory(AutonomyBridge.Observation o) {
+        if (o == null || !o.permitted() || !store.prefs.getBoolean("episodicSpontaneous", true)) return;
+        long now = System.currentTimeMillis();
+        if (lastSpontaneousMemoryAt > 0 && now - lastSpontaneousMemoryAt < 45_000) return;
+        String work = o.work() == null ? "" : o.work();
+        if (!spontaneousMemoryWork.equals(work)) { spontaneousMemoryWork = work; spontaneousMemorySession = 0; }
+        if (spontaneousMemorySession >= 3) return;
+        long up = SystemClock.uptimeMillis();
+        if (!bubble.isEmpty() || speaking || expanded || awareness.userSpeaking(up) || awareness.mediaDialogue(up) || awareness.tense(up)) return;
+        try {
+            var memory = CompanionMemory.get(this);
+            var ctx = dev.engawa.episodic.ContextSignal.at(now)
+                    .screen(o.screenText() == null ? "" : o.screenText())
+                    .activity(o.activity()).scope(work, "", "")
+                    .session("overlay:" + (o.app() == null ? "" : o.app()) + ":" + work);
+            var suggestions = memory.topicCandidates(ctx, 1, now);
+            if (suggestions == null || suggestions.isEmpty()) return;
+            var s = suggestions.get(0);
+            if (s == null || s.displayText == null || s.displayText.isBlank()) return;
+            String line = AutonomyBridge.speakable(s.displayText);
+            if (line.isBlank() || Rules.duplicate(line, java.util.List.copyOf(recentSuggestions).isEmpty() ? "" : recentSuggestions.peekLast())) return;
+            lastSpontaneousMemoryAt = now;
+            spontaneousMemorySession++;
+            sayFromMemory(line, o.app(), "思い出");
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "EPISODIC_SPONTANEOUS",
+                    s.reason, "SPEAK（長期記憶からの自発的想起・端末内）",
+                    "episodic:" + (s.record == null ? 0 : s.record.id), 0, 0, "", 1));
+        } catch (RuntimeException ignored) {}
     }
 
     /** Plays one of the 53 clip ids, or the life behaviour it names (tea, rest). */
@@ -2083,14 +2128,18 @@ public final class MuseOverlay extends Service {
                 && Long.bitCount(frame.hash() ^ lastHash) >= 8 ? 4 : 3;
         attentionSignals.record(SystemClock.elapsedRealtime(), frame.app(), frame.hash() + ":" + textHash, significance);
         String recent = ContextData.recent(store);
-        String memories = ContextData.memories(relatedRows);
+        String title=ViewingSession.clean(store.text("workTitle",""));
+        String legacyMemories = ContextData.memories(relatedRows);
+        String memories = legacyMemories;
+        try {
+            memories = CompanionMemory.get(this).promptContext(query, title, "", System.currentTimeMillis(), 6, legacyMemories);
+        } catch (RuntimeException ignored) {}
         String facts = "許可アプリ: " + frame.app() + " / 変化後 " + ((SystemClock.elapsedRealtime() - changeAt) / 1000) + "秒"
                 + (relation.isEmpty() ? "" : " / " + relation);
         String feedback = store.rows("feedback", 5).stream().map(item -> item.optString("body"))
                 .collect(java.util.stream.Collectors.joining("、"));
         String mode = store.text("sharedMode", "自動");
         String history = recentScenes.context(SystemClock.uptimeMillis(), frame.capturedAt());
-        String title=ViewingSession.clean(store.text("workTitle",""));
         session.bind(frame.app(),title,frame.capturedAt());
         NarrativeMemory.Context story = null;
         if (narrative != null && narrative.current() != null && workRef() != null) {

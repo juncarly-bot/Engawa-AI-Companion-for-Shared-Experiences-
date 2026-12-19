@@ -224,6 +224,13 @@ final class ChatPanel {
         String diary = ContextData.diary(store, message);
         String context = moment + previous + "\n" + diary + related;
         boolean remember = save.isChecked();
+        if (remember) try {
+            var memory = CompanionMemory.get(store.context());
+            String work = ViewingSession.clean(store.text("workTitle", ""));
+            memory.observeTurn("user", message, System.currentTimeMillis(), work, "");
+            memory.remember("EPISODIC", message, dev.engawa.episodic.MemoryRecord.Provenance.USER_STATED, work, "", "",
+                    60, 100, "", "", 0, System.currentTimeMillis(), "chat:" + System.currentTimeMillis());
+        } catch (RuntimeException ignored) {}
         setInput("");
         addLine("あなた", message);
         pending = addLine(name(), "考え中…");
@@ -241,6 +248,10 @@ final class ChatPanel {
                     lastAnswer = answer;
                     reply(answer, true);
                     if (MuseOverlay.active != null) MuseOverlay.active.assistantReplied(answer);
+                    if (remember) try {
+                        CompanionMemory.get(store.context()).observeTurn("assistant", answer,
+                                System.currentTimeMillis(), ViewingSession.clean(store.text("workTitle", "")), "");
+                    } catch (RuntimeException ignored) {}
                     rememberForSession("あなた", message);
                     rememberForSession(name(), answer);
                     status.setText(label());

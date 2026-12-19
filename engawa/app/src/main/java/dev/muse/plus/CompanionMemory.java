@@ -1,0 +1,506 @@
+package dev.muse.plus;
+
+import android.content.Context;
+import dev.engawa.episodic.AndroidSqliteStore;
+import dev.engawa.episodic.ContextSignal;
+import dev.engawa.episodic.EngineConfig;
+import dev.engawa.episodic.EngineStats;
+import dev.engawa.episodic.EpisodicMemoryEngine;
+import dev.engawa.episodic.MemoryRecord;
+import dev.engawa.episodic.MemoryStore;
+import dev.engawa.episodic.RecallHit;
+import dev.engawa.episodic.RecallQuery;
+import dev.engawa.episodic.RecallResult;
+import dev.engawa.episodic.RelationshipProfile;
+import dev.engawa.episodic.RememberRequest;
+import dev.engawa.episodic.RememberResult;
+import dev.engawa.episodic.TopicSuggestion;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import org.json.JSONObject;
+
+/**
+ * Phase 10 unified memory facade. Owns one single-writer worker for the episodic memory engine over
+ * {@link AndroidSqliteStore}, mirrors existing Store memory rows into it (transactional, resumable migration and
+ * incremental changes), keeps the legacy {@link Store#memoryArchive()} path connected, and lets every surface
+ * (person tab, memories tab, chat, co-viewing) use the same store.
+ *
+ * Search backend is selectable: "legacy" (Phase 9 MemoryArchive + Store.related, default until independent
+ * evaluation passes), "episodic" (new engine), or "shadow" (returns legacy while recording comparison metrics).
+ */
+final class CompanionMemory {
+    static final String PREF_MODE = "memorySearchMode";
+    static final String MODE_LEGACY = "legacy", MODE_EPISODIC = "episodic", MODE_SHADOW = "shadow";
+
+    private static CompanionMemory instance;
+
+    static synchronized CompanionMemory get(Context context) {
+        if (instance == null) instance = new CompanionMemory(Store.get(context), AndroidSqliteStore.DEFAULT_DB);
+        return instance;
+    }
+
+    /** Test/recovery constructor; normal runtime uses {@link #get(Context)}. */
+    CompanionMemory(Store store, String dbName) {
+        this.store = store;
+        this.dbName = dbName;
+        this.worker = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "companion-memory");
+            t.setDaemon(true);
+            return t;
+        });
+        store.memorySink(new Store.MemorySink() {
+            @Override public void onEntryChanged(long id) { worker.execute(() -> mirrorEntry(id)); }
+            @Override public void onEntryDeleted(long id) { worker.execute(() -> removeEntry(id)); }
+            @Override public void onCleared() { worker.execute(CompanionMemory.this::eraseAllInternal); }
+        });
+        worker.execute(this::initIfNeeded);
+    }
+
+    private final Store store;
+    private final String dbName;
+    private final ExecutorService worker;
+    private final Object initLock = new Object();
+    private volatile AndroidSqliteStore episodicStore;
+    private volatile EpisodicMemoryEngine engine;
+    private volatile boolean ready;
+    private volatile String lastError = "";
+    private Map<Long, Long> entryMap = new LinkedHashMap<>();
+    private volatile String relationshipCache = "";
+    private volatile String engineCache = "";
+
+    // shadow comparison metrics (numbers only; no memory text)
+    private long shadowQueries, shadowEpisodicHits, shadowLegacyHits, shadowTopAgree, shadowEpisodicOnly;
+    private long shadowLastEpisodicNanos, shadowLastLegacyNanos;
+
+    // ------------------------------------------------------------------ backend selection
+
+    String searchMode() {
+        String raw = store.text(PREF_MODE, MODE_LEGACY);
+        return MODE_EPISODIC.equals(raw) || MODE_SHADOW.equals(raw) ? raw : MODE_LEGACY;
+    }
+
+    void setSearchMode(String mode) {
+        String value = MODE_EPISODIC.equals(mode) || MODE_SHADOW.equals(mode) ? mode : MODE_LEGACY;
+        store.prefs.edit().putString(PREF_MODE, value).apply();
+    }
+
+    // ------------------------------------------------------------------ engine lifecycle / migration
+
+    private void initIfNeeded() {
+        try { ensureEngine(); } catch (RuntimeException failed) { lastError = "init: " + failed.getMessage(); }
+    }
+
+    private EpisodicMemoryEngine ensureEngine() {
+        EpisodicMemoryEngine current = engine;
+        if (current != null && ready) return current;
+        synchronized (initLock) {
+            if (engine != null && ready) return engine;
+            AndroidSqliteStore st = episodicStore;
+            if (st == null) {
+                st = new AndroidSqliteStore(store.context(), dbName);
+                episodicStore = st;
+            }
+            // Connect the Phase 9 legacy archive to the live runtime at the same time (previously tests-only).
+            try { store.memoryArchive(); } catch (RuntimeException ignored) {}
+            EngineConfig cfg = new EngineConfig();
+            EpisodicMemoryEngine eng = new EpisodicMemoryEngine(st, cfg);
+            try {
+                LegacyMemoryMigrator.Result res = LegacyMemoryMigrator.migrate(st, eng,
+                        store.rows("memory", 10000), System.currentTimeMillis(), null);
+                entryMap = new LinkedHashMap<>(res.mapping());
+            } catch (Exception migrationFailed) {
+                // The transaction was rolled back. Discard the in-memory engine state created inside it and reload
+                // only committed rows so the next retry (restart or explicit retry) starts clean.
+                try { eng.close(); } catch (Exception ignored) {}
+                eng = new EpisodicMemoryEngine(st, cfg);
+                lastError = "migration: " + migrationFailed.getMessage();
+            }
+            engine = eng;
+            ready = true;
+            refreshCaches(eng, System.currentTimeMillis());
+            return eng;
+        }
+    }
+
+    /** Explicit retry after an interrupted migration, without restarting the process. */
+    void retryMigration() {
+        worker.execute(() -> {
+            try {
+                ensureEngine();
+                EpisodicMemoryEngine eng = engine;
+                if (eng == null) return;
+                MemoryStore ms = eng.store();
+                LegacyMemoryMigrator.Result res = LegacyMemoryMigrator.migrate(ms, eng,
+                        store.rows("memory", 10000), System.currentTimeMillis(), null);
+                entryMap = new LinkedHashMap<>(res.mapping());
+                lastError = "";
+                refreshCaches(eng, System.currentTimeMillis());
+            } catch (Exception failed) {
+                lastError = "migration: " + failed.getMessage();
+                try {
+                    EpisodicMemoryEngine old = engine;
+                    if (old != null) old.close();
+                    engine = new EpisodicMemoryEngine(episodicStore, new EngineConfig());
+                } catch (Exception ignored) {}
+            }
+        });
+    }
+
+    private void refreshCaches(EpisodicMemoryEngine eng, long now) {
+        try {
+            RelationshipProfile p = eng.relationship(now);
+            StringBuilder b = new StringBuilder();
+            int shown = 0;
+            for (var pref : p.preferences) {
+                if (shown++ >= 4) break;
+                if (pref.current != null) b.append("好み: ").append(pref.topic).append(" = ")
+                        .append(pref.liked ? "好き" : "苦手").append(pref.confirmed ? "（本人）" : "（推測）").append('\n');
+            }
+            for (var promise : p.openPromises) { if (shown++ >= 7) break; b.append("約束: ").append(clip(promise.text, 80)).append('\n'); }
+            for (var work : p.works.values()) {
+                if (shown++ >= 10) break;
+                b.append("作品: ").append(work.work).append("（記憶 ").append(work.memoryCount).append("）\n");
+            }
+            relationshipCache = b.toString().strip();
+            EngineStats st = eng.stats();
+            engineCache = st.toJson().toString();
+        } catch (RuntimeException ignored) {}
+    }
+
+    private static String clip(String text, int max) {
+        if (text == null) return "";
+        return text.length() <= max ? text : text.substring(0, max) + "…";
+    }
+
+    void awaitReady(long timeoutMs) throws InterruptedException {
+        long deadline = System.currentTimeMillis() + Math.max(0, timeoutMs);
+        while (!ready && System.currentTimeMillis() < deadline) Thread.sleep(10);
+        // Drain any queued mirror work so callers observe a consistent state.
+        try { worker.submit(() -> { }).get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS); }
+        catch (Exception ignored) {}
+    }
+
+    private <T> T sync(Callable<T> task, T fallback, long timeoutMs) {
+        try {
+            Future<T> f = worker.submit(task);
+            return f.get(Math.max(1, timeoutMs), TimeUnit.MILLISECONDS);
+        } catch (Exception busyOrFailed) {
+            return fallback;
+        }
+    }
+
+    // ------------------------------------------------------------------ Store mirror (incremental)
+
+    private void mirrorEntry(long entryId) {
+        try {
+            EpisodicMemoryEngine eng = ensureEngine();
+            JSONObject row = store.memoryRow(entryId);
+            if (row == null) { removeEntry(entryId); return; }
+            Map<Long, Long> map = LegacyMemoryMigrator.loadMapping(eng.store());
+            entryMap = map;
+            Long existing = map.get(entryId);
+            boolean disabled = row.optLong("disabled", 0) != 0 || row.optString("body", "").isBlank();
+            if (disabled) {
+                if (existing != null) deleteMapped(eng, existing);
+                map.remove(entryId);
+                saveLedgers(eng, map, entryId);
+                return;
+            }
+            long now = System.currentTimeMillis();
+            RememberRequest req = LegacyMemoryMigrator.toRequest(row, now);
+            MemoryStore ms = eng.store();
+            ms.begin();
+            boolean ok = false;
+            try {
+                RememberResult res;
+                if (existing != null) {
+                    res = eng.correct(existing, req, now);
+                } else {
+                    res = eng.remember(req, now);
+                }
+                if (res != null && res.id > 0) map.put(entryId, res.id);
+                else if (res != null && res.merged && res.mergedFromId > 0) map.put(entryId, res.mergedFromId);
+                else map.remove(entryId);
+                ms.putMeta(LegacyMemoryMigrator.META_MAP, LegacyMemoryMigrator.mappingJson(map));
+                long upto = Math.max(LegacyMemoryMigrator.parseLong(ms.getMeta(LegacyMemoryMigrator.META_UPTOD), 0), entryId);
+                ms.putMeta(LegacyMemoryMigrator.META_UPTOD, Long.toString(upto));
+                ms.commit();
+                ok = true;
+                entryMap = map;
+            } finally {
+                if (!ok) {
+                    ms.rollback();
+                    // Recreate engine so hot in-memory state matches the rolled-back store.
+                    reloadEngine();
+                }
+            }
+            refreshCaches(engine, now);
+        } catch (RuntimeException failed) {
+            lastError = "mirror: " + failed.getMessage();
+        }
+    }
+
+    private void removeEntry(long entryId) {
+        try {
+            EpisodicMemoryEngine eng = ensureEngine();
+            Map<Long, Long> map = LegacyMemoryMigrator.loadMapping(eng.store());
+            Long existing = map.remove(entryId);
+            entryMap = map;
+            if (existing == null) return;
+            deleteMapped(eng, existing);
+            eng.store().putMeta(LegacyMemoryMigrator.META_MAP, LegacyMemoryMigrator.mappingJson(map));
+            refreshCaches(eng, System.currentTimeMillis());
+        } catch (RuntimeException failed) {
+            lastError = "delete: " + failed.getMessage();
+        }
+    }
+
+    private void deleteMapped(EpisodicMemoryEngine eng, long episodicId) {
+        MemoryStore ms = eng.store();
+        ms.begin();
+        boolean ok = false;
+        try {
+            eng.delete(episodicId, System.currentTimeMillis());
+            ms.commit();
+            ok = true;
+        } finally {
+            if (!ok) { ms.rollback(); reloadEngine(); }
+        }
+    }
+
+    private void saveLedgers(EpisodicMemoryEngine eng, Map<Long, Long> map, long entryId) {
+        MemoryStore ms = eng.store();
+        ms.begin();
+        try {
+            ms.putMeta(LegacyMemoryMigrator.META_MAP, LegacyMemoryMigrator.mappingJson(map));
+            long upto = Math.max(LegacyMemoryMigrator.parseLong(ms.getMeta(LegacyMemoryMigrator.META_UPTOD), 0), entryId);
+            ms.putMeta(LegacyMemoryMigrator.META_UPTOD, Long.toString(upto));
+            ms.commit();
+        } catch (RuntimeException failed) {
+            ms.rollback();
+            reloadEngine();
+            throw failed;
+        }
+    }
+
+    private void reloadEngine() {
+        try {
+            EpisodicMemoryEngine old = engine;
+            if (old != null) old.close();
+            if (episodicStore != null) engine = new EpisodicMemoryEngine(episodicStore, new EngineConfig());
+        } catch (RuntimeException failed) {
+            lastError = "reload: " + failed.getMessage();
+        }
+    }
+
+    private void eraseAllInternal() {
+        try {
+            EpisodicMemoryEngine eng = ensureEngine();
+            eng.eraseAll();
+            entryMap = new LinkedHashMap<>();
+            relationshipCache = "";
+            refreshCaches(eng, System.currentTimeMillis());
+        } catch (RuntimeException failed) {
+            lastError = "erase: " + failed.getMessage();
+        }
+    }
+
+    // ------------------------------------------------------------------ writes from runtime paths
+
+    void observeTurn(String speaker, String text, long at, String work, String personId) {
+        worker.execute(() -> {
+            try {
+                EpisodicMemoryEngine eng = ensureEngine();
+                eng.observeTurn(speaker, text, at, work, personId);
+                eng.noteWorking("turn", text, at);
+            } catch (RuntimeException failed) { lastError = "turn: " + failed.getMessage(); }
+        });
+    }
+
+    /** Durable memory recorded directly by a runtime path (co-viewing, chat, user feedback). */
+    long remember(String layer, String text, MemoryRecord.Provenance provenance, String work, String person, String personId,
+                  int importance, int confidence, String slotKey, String slotValue, long mediaMs, long now,
+                  String sourceRef) {
+        try {
+            return worker.submit(() -> {
+                EpisodicMemoryEngine eng = ensureEngine();
+                RememberRequest req = RememberRequest.of(toLayer(layer), text, provenance)
+                        .importance(importance).confidence(confidence).work(work).person(person, personId)
+                        .slot(slotKey, slotValue).mediaMs(mediaMs).sourceRef(sourceRef).allowMerge(true);
+                RememberResult res = eng.remember(req, now);
+                refreshCaches(eng, now);
+                return res == null ? -1L : res.id;
+            }).get(250, TimeUnit.MILLISECONDS);
+        } catch (Exception failed) {
+            lastError = "remember: " + failed.getMessage();
+            return -1;
+        }
+    }
+
+    private static MemoryRecord.Layer toLayer(String layer) {
+        if (layer == null) return MemoryRecord.Layer.EPISODIC;
+        try { return MemoryRecord.Layer.valueOf(layer.toUpperCase(java.util.Locale.ROOT)); }
+        catch (RuntimeException unknown) { return MemoryRecord.Layer.EPISODIC; }
+    }
+
+    void focusWorking(long memoryId, long at) {
+        worker.execute(() -> { try { ensureEngine().focusWorking(memoryId, at); } catch (RuntimeException ignored) {} });
+    }
+
+    void flush() {
+        worker.execute(() -> { try { ensureEngine().flush(); } catch (RuntimeException ignored) {} });
+    }
+
+    void maintain(long now) {
+        worker.execute(() -> {
+            try { EpisodicMemoryEngine eng = ensureEngine(); eng.maintain(now); eng.flush(); refreshCaches(eng, now); }
+            catch (RuntimeException ignored) {}
+        });
+    }
+
+    void forgetWork(String work, long now) {
+        if (work == null || work.isBlank()) return;
+        worker.execute(() -> {
+            try {
+                EpisodicMemoryEngine eng = ensureEngine();
+                eng.deleteWork(work, now);
+                refreshCaches(eng, now);
+            } catch (RuntimeException failed) { lastError = "forgetWork: " + failed.getMessage(); }
+        });
+    }
+
+    void deleteMemory(long episodicId, long now) {
+        worker.execute(() -> {
+            try {
+                EpisodicMemoryEngine eng = ensureEngine();
+                eng.delete(episodicId, now);
+                refreshCaches(eng, now);
+            } catch (RuntimeException failed) { lastError = "deleteMemory: " + failed.getMessage(); }
+        });
+    }
+
+    // ------------------------------------------------------------------ recall / prompt / spontaneous
+
+    RecallResult search(String query, String work, String personId, long now, int limit) {
+        return sync(() -> {
+            EpisodicMemoryEngine eng = ensureEngine();
+            RecallQuery q = RecallQuery.of(query == null ? "" : query, now).scope(work == null ? "" : work, "", personId == null ? "" : personId)
+                    .limit(limit > 0 ? limit : 6).allowBrowse(query == null || query.isBlank());
+            return eng.recall(q);
+        }, null, 250);
+    }
+
+    /** Context string for prompts. Backend selectable (legacy default, episodic, shadow) with legacy fallback. */
+    String promptContext(String query, String work, String personId, long now, int limit, String legacyFallback) {
+        String mode = searchMode();
+        String legacy = legacyFallback != null ? legacyFallback : legacyPrompt(query, work, now, limit);
+        if (MODE_LEGACY.equals(mode)) return legacy;
+        long t0 = System.nanoTime();
+        RecallResult res = search(query, work, personId, now, limit);
+        long episodicNanos = System.nanoTime() - t0;
+        if (res == null) return legacy;
+        if (MODE_SHADOW.equals(mode)) {
+            recordShadow(res, legacy, episodicNanos);
+            return legacy;
+        }
+        EpisodicMemoryEngine eng = engine;
+        if (eng == null) return legacy;
+        if (res.abstained) return "関連する記憶は見つからなかった（推測で補わない）";
+        return eng.renderForPrompt(res);
+    }
+
+    private String legacyPrompt(String query, String work, long now, int limit) {
+        try {
+            var archive = store.memoryArchive();
+            List<MemoryArchive.Hit> hits = archive.search(query == null ? "" : query,
+                    new MemoryArchive.Filter(work == null ? "" : work, "", now, Long.MAX_VALUE, false),
+                    Math.max(1, limit));
+            StringBuilder b = new StringBuilder();
+            for (var h : hits) {
+                var item = h.item();
+                b.append('#').append("mem").append(item.id()).append(' ').append(item.kind()).append(" / ")
+                        .append("user".equals(item.source()) ? "利用者の記憶" : "Engawaの推測（未確認）").append(" / ")
+                        .append(item.source()).append(": ").append(clip(item.body(), 450)).append('\n');
+            }
+            return b.toString();
+        } catch (RuntimeException failed) {
+            return "";
+        }
+    }
+
+    private void recordShadow(RecallResult res, String legacy, long episodicNanos) {
+        shadowQueries++;
+        shadowLastEpisodicNanos = episodicNanos;
+        if (!res.hits.isEmpty()) shadowEpisodicHits++;
+        if (legacy != null && !legacy.isBlank()) shadowLegacyHits++;
+        String topEpisodic = res.hits.isEmpty() ? "" : clip(res.hits.get(0).record.text, 40);
+        boolean agree = topEpisodic.isEmpty() ? legacy == null || legacy.isBlank() : legacy != null && legacy.contains(topEpisodic);
+        if (agree) shadowTopAgree++;
+        if (!res.hits.isEmpty() && (legacy == null || legacy.isBlank())) shadowEpisodicOnly++;
+    }
+
+    String shadowSummary() {
+        return "shadow queries=" + shadowQueries + " episodicHits=" + shadowEpisodicHits + " legacyHits=" + shadowLegacyHits
+                + " topAgree=" + shadowTopAgree + " episodicOnly=" + shadowEpisodicOnly
+                + " lastEpisodicMs=" + String.format(java.util.Locale.ROOT, "%.2f", shadowLastEpisodicNanos / 1_000_000.0);
+    }
+
+    RecallResult spontaneous(ContextSignal ctx, int limit, long now) {
+        final ContextSignal signal = ctx == null ? ContextSignal.at(now) : ctx;
+        if (signal.now == 0) signal.now = now;
+        return sync(() -> ensureEngine().spontaneous(signal, limit > 0 ? limit : 2), null, 250);
+    }
+
+    List<TopicSuggestion> topicCandidates(ContextSignal ctx, int limit, long now) {
+        final ContextSignal signal = ctx == null ? ContextSignal.at(now) : ctx;
+        if (signal.now == 0) signal.now = now;
+        return sync(() -> ensureEngine().topicCandidates(signal, limit > 0 ? limit : 3, now), List.of(), 250);
+    }
+
+    // ------------------------------------------------------------------ relationship / UI
+
+    RelationshipProfile relationship(long now) {
+        return sync(() -> {
+            EpisodicMemoryEngine eng = ensureEngine();
+            RelationshipProfile p = eng.relationship(now);
+            refreshCaches(eng, now);
+            return p;
+        }, null, 250);
+    }
+
+    String relationshipSummary() { return relationshipCache; }
+
+    String engineStatsJson() { return engineCache; }
+
+    String lastError() { return lastError; }
+
+    boolean isReady() { return ready; }
+
+    String shadowModeLabel() { return searchMode(); }
+
+    /** Legacy archive hits for UI surfaces that still use the Phase 9 search path. */
+    List<MemoryArchive.Hit> legacySearch(String query, String work, String person, long now, int limit) {
+        try {
+            return store.memoryArchive().search(query == null ? "" : query,
+                    new MemoryArchive.Filter(work == null ? "" : work, person == null ? "" : person, now, Long.MAX_VALUE, false),
+                    Math.max(1, limit));
+        } catch (RuntimeException failed) {
+            return List.of();
+        }
+    }
+
+    void close() {
+        worker.execute(() -> {
+            try { if (engine != null) { engine.flush(); engine.close(); } } catch (Exception ignored) {}
+            try { if (episodicStore != null) episodicStore.close(); } catch (Exception ignored) {}
+        });
+        worker.shutdown();
+    }
+}

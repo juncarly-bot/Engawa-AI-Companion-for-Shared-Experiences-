@@ -18,6 +18,17 @@ final class Store extends SQLiteOpenHelper {
     private final Context appContext;
     /** Phase 9: lazily created Stage 4/5 memory archive over the existing narrative table (no new DB schema). */
     private MemoryArchive archive;
+    /** Phase 10: optional listener mirroring entry changes into the episodic memory DB (never blocks). */
+    interface MemorySink {
+        void onEntryChanged(long id);
+        void onEntryDeleted(long id);
+        void onCleared();
+    }
+    private volatile MemorySink memorySink;
+    void memorySink(MemorySink sink) { memorySink = sink; }
+    private static boolean memoryKind(String kind) {
+        return !"chat".equals(kind) && !"log".equals(kind) && !"feedback".equals(kind);
+    }
     /** Phase 10 privacy audit: bumped whenever a permission/consent preference changes so caches fail closed. */
     private final java.util.concurrent.atomic.AtomicLong privacyGeneration = new java.util.concurrent.atomic.AtomicLong();
     static final java.util.Set<String> PRIVACY_KEYS = java.util.Set.of("allow", "deny", "ordinaryApps", "observe",
@@ -90,7 +101,19 @@ final class Store extends SQLiteOpenHelper {
     }
     /** confidence is the model's own score for AI-inferred entries; user-entered rows use 100. */
     synchronized long add(String kind, String body, String source, int weight, int confidence) {
-        return write(getWritableDatabase(), kind, body, source, weight, System.currentTimeMillis(), confidence);
+        long id = write(getWritableDatabase(), kind, body, source, weight, System.currentTimeMillis(), confidence);
+        if (id > 0 && memoryKind(kind)) {
+            MemorySink sink = memorySink;
+            if (sink != null) sink.onEntryChanged(id);
+            if (archive != null) {
+                try {
+                    archive.add(new MemoryArchive.Item(id, kind, body.strip(), source, "", "", System.currentTimeMillis(),
+                            weight, confidence, System.currentTimeMillis(), weight * 20, false, 0));
+                    archive.flush();
+                } catch (RuntimeException ignored) {}
+            }
+        }
+        return id;
     }
     private long write(SQLiteDatabase db, String kind, String body, String source, int weight, long updated, int confidence) {
         String normalized = body.strip().replaceAll("\\s+", " ");
@@ -167,6 +190,19 @@ final class Store extends SQLiteOpenHelper {
         matches.sort(Comparator.comparingInt((JSONObject row) -> scores.get(row.optLong("id"))).reversed());
         return matches.subList(0, Math.min(matches.size(), MemoryRank.RECALL_LIMIT));
     }
+    /** One memory row by id (null for missing/non-memory rows), used by the episodic mirror. */
+    synchronized JSONObject memoryRow(long id) {
+        try (Cursor c = getReadableDatabase().query("entries", COLUMNS, "id=? AND kind NOT IN ('chat','log','feedback')",
+                new String[]{Long.toString(id)}, null, null, null)) {
+            if (!c.moveToFirst()) return null;
+            JSONObject row = new JSONObject();
+            try {
+                for (int i = 0; i < COLUMNS.length; i++)
+                    row.put(COLUMNS[i], i == 0 || i >= 4 ? c.getLong(i) : c.getString(i));
+            } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+            return row;
+        }
+    }
     /** Disabled memories stay visible and exportable but are never retrieved for the model. */
     /** Durable rows of NarrativeMemory. Raw screen text, images and audio are never written here. */
     NarrativeMemory.Persistence narrative() {
@@ -240,6 +276,8 @@ final class Store extends SQLiteOpenHelper {
                 long rowId = row.optLong("id");
                 getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(rowId)});
                 if (archive != null) archive.delete(rowId); else MemoryArchive.markDeleted(narrative(), rowId);
+                MemorySink sink = memorySink;
+                if (sink != null) sink.onEntryDeleted(rowId);
                 refs.add("entry:" + rowId);
             }
         }
@@ -257,6 +295,8 @@ final class Store extends SQLiteOpenHelper {
     synchronized void delete(long id) {
         getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(id)});
         if (archive != null) archive.delete(id); else MemoryArchive.markDeleted(narrative(), id);
+        MemorySink sink = memorySink;
+        if (sink != null) sink.onEntryDeleted(id);
         // Deleting a memory removes the diary sentence written from it.
         new Diary.Book(narrative()).forgetSource("entry:" + id, null);
     }
@@ -267,6 +307,17 @@ final class Store extends SQLiteOpenHelper {
         values.put("weight", Math.max(1, Math.min(5, weight)));
         values.put("updated", System.currentTimeMillis());
         getWritableDatabase().update("entries", values, "id=?", new String[]{Long.toString(id)});
+        if (archive != null) {
+            MemoryArchive.Item old = archive.get(id);
+            if (old != null) {
+                archive.add(new MemoryArchive.Item(id, old.kind(), body.strip(), old.source(), old.work(), old.person(),
+                        System.currentTimeMillis(), Math.max(1, Math.min(5, weight)), old.confidence(), old.mediaMs(),
+                        old.importance(), false, old.validTo()));
+                archive.flush();
+            }
+        }
+        MemorySink sink = memorySink;
+        if (sink != null) sink.onEntryChanged(id);
     }
     String exportMemories() { return new JSONArray(rows("memory", 10000)).toString(); }
     synchronized void importMemories(String raw) throws Exception {
@@ -288,9 +339,19 @@ final class Store extends SQLiteOpenHelper {
                     off.put("disabled", 1);
                     db.update("entries", off, "id=?", new String[]{Long.toString(id)});
                 }
+                if (id > 0) {
+                    MemorySink sink = memorySink;
+                    if (sink != null) sink.onEntryChanged(id);
+                }
             }
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
+        if (archive != null) {
+            try {
+                archive.migrate(rows("memory", 10000), System.currentTimeMillis());
+                archive.flush();
+            } catch (RuntimeException ignored) {}
+        }
     }
     @android.annotation.SuppressLint("ApplySharedPref") // Erasure must persist before reporting completion.
     synchronized void clearAll() {
@@ -302,6 +363,8 @@ final class Store extends SQLiteOpenHelper {
         db.delete("api_usage", null, null);
         db.execSQL("VACUUM");
         archive = null;
+        MemorySink sink = memorySink;
+        if (sink != null) sink.onCleared();
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
     }
 

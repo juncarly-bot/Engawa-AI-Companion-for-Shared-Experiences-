@@ -16,7 +16,17 @@ final class ContextData {
         }
         return result.toString();
     }
-    static String memories(Store store, String query) { return memories(store.related(query)); }
+    static String memories(Store store, String query) {
+        String legacy = memories(store.related(query));
+        // Phase 10: chat shares the same memory store as the person/memories tabs and co-viewing. The search backend is
+        // selectable (legacy default, episodic, shadow); shadow returns legacy while recording comparison metrics.
+        try {
+            String work = ViewingSession.clean(store.text("workTitle", ""));
+            return CompanionMemory.get(store.context()).promptContext(query, work, "", System.currentTimeMillis(), 6, legacy);
+        } catch (RuntimeException unavailable) {
+            return legacy;
+        }
+    }
 
     // Use the diary's 04:00 boundary. A missing day is never replaced with the most recent one.
     static String diary(Store store, String message) {
