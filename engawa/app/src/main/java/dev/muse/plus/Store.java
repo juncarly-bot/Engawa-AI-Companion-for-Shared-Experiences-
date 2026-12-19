@@ -67,9 +67,19 @@ final class Store extends SQLiteOpenHelper {
     /** Migrates existing memory rows once, flushes the gzip archive and returns the shared archive. */
     synchronized MemoryArchive memoryArchive() {
         if (archive == null) {
-            archive = new MemoryArchive(narrative());
-            archive.migrate(rows("memory", 10000), System.currentTimeMillis());
-            archive.flush();
+            List<JSONObject> rows = rows("memory", 10000);
+            MemoryArchive loaded = new MemoryArchive(narrative());
+            archive = loaded;
+            // PS-03: an empty/wiped store must not materialize empty archive rows. A stale startup worker that
+            // reaches this after delete-all used to recreate archive:meta/archive:blob keys in the cleared table.
+            boolean emptyFresh = rows.isEmpty()
+                    && narrative().read(MemoryArchive.BLOB) == null
+                    && narrative().read(MemoryArchive.META) == null
+                    && narrative().read(MemoryArchive.TOMBS) == null;
+            if (!emptyFresh) {
+                loaded.migrate(rows, System.currentTimeMillis());
+                loaded.flush();
+            }
         }
         return archive;
     }
