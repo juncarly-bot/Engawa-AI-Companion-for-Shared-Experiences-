@@ -1,0 +1,122 @@
+{
+  "targets": [
+    {
+      "id": "CR-01",
+      "finding_id": "F-001",
+      "title": "AudioEchoGuard 発話タイムアウト／マイク復帰（潜在バグ）",
+      "probe": "REG-F001",
+      "why": "前回重大3件の1つ。クラス単体の回帰テストに加え、PlaybackServiceがmicAvailable=false固定のため現行経路では未接続であることを静的+回帰で固定する。",
+      "per_role_probe_status": {
+        "old": "not_applicable_missing_class",
+        "mid": "not_applicable_missing_class",
+        "new": "defect_reproduced",
+        "phase10": "behavior_ok"
+      },
+      "latest_role": "phase10",
+      "latest_probe_status": "behavior_ok",
+      "regression_test_state": "green_fixed_in_phase10",
+      "extra_evidence": {}
+    },
+    {
+      "id": "CR-02",
+      "finding_id": "F-002",
+      "title": "MemoryArchive 削除→再起動→追加のtombstone ID衝突（潜在バグ）",
+      "probe": "REG-F002",
+      "why": "前回重大3件の1つ。クラス単体の回帰テストを保持し、Phase 9ではStore.memoryArchive()呼び出しが0件で未接続であることを静的に固定する。",
+      "per_role_probe_status": {
+        "old": "not_applicable_missing_class",
+        "mid": "not_applicable_missing_class",
+        "new": "defect_reproduced",
+        "phase10": "behavior_ok"
+      },
+      "latest_role": "phase10",
+      "latest_probe_status": "behavior_ok",
+      "regression_test_state": "green_fixed_in_phase10",
+      "extra_evidence": {}
+    },
+    {
+      "id": "CR-03",
+      "finding_id": "F-007",
+      "title": "通常アプリ一括許可（wildcard）の機密アプリ除外漏れ（現行既定で到達可能）",
+      "probe": "REG-F007",
+      "why": "前回重大3件の1つ。新規オンボーディング既定 ordinaryApps=true と実メディアS6のパスワード管理画面キャプチャで到達可能性を固定する。",
+      "per_role_probe_status": {
+        "old": "defect_reproduced",
+        "mid": "defect_reproduced",
+        "new": "defect_reproduced",
+        "phase10": "behavior_ok"
+      },
+      "latest_role": "phase10",
+      "latest_probe_status": "behavior_ok",
+      "regression_test_state": "green_fixed_in_phase10",
+      "extra_evidence": {
+        "scenario_privacy_failures_phase9": 2,
+        "scenario_privacy_failures_phase10": 0,
+        "wildcard_violations_phase10": [],
+        "ordinary_apps_wildcard_default": true
+      }
+    },
+    {
+      "id": "CR-04",
+      "finding_id": "E2E-003",
+      "title": "全データ削除後の AutonomyHost 遅延保存による autonomy:v3 再作成",
+      "probe": "REG-E2E07",
+      "why": "本ラボが新規に検出した最高影響度のE2E欠陥。MainActivity.confirmDelete→onDestroy→AutonomyHost.closeの順序と、保存が非空JSONを返すことを静的+JVM+シナリオS8で固定する。",
+      "per_role_probe_status": {
+        "old": "not_applicable_missing_class",
+        "mid": "defect_reproduced",
+        "new": "defect_reproduced",
+        "phase10": "defect_reproduced"
+      },
+      "latest_role": "phase10",
+      "latest_probe_status": "defect_reproduced",
+      "regression_test_state": "red_defect_reproduced",
+      "extra_evidence": {
+        "scenario_clear_all_phase9": {
+          "keys_after": [
+            "autonomy:v3"
+          ],
+          "residual_matching_keys": [
+            "autonomy:v3"
+          ],
+          "delete_all_steps": [
+            {
+              "keys_before": 5,
+              "keys_after": [
+                "autonomy:v3"
+              ],
+              "close_save_written": true,
+              "simulate_close_save": true,
+              "t_ms": 15000,
+              "close_save_bytes": 2539,
+              "type": "delete_all"
+            }
+          ],
+          "passed": false
+        },
+        "scenario_clear_all_phase10": {
+          "keys_after": [
+            "autonomy:v3"
+          ],
+          "residual_matching_keys": [
+            "autonomy:v3"
+          ],
+          "delete_all_steps": [
+            {
+              "keys_before": 5,
+              "keys_after": [
+                "autonomy:v3"
+              ],
+              "close_save_written": true,
+              "simulate_close_save": true,
+              "t_ms": 15000,
+              "close_save_bytes": 2539,
+              "type": "delete_all"
+            }
+          ],
+          "passed": false
+        }
+      }
+    }
+  ]
+}

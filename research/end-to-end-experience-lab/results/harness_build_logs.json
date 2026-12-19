@@ -1,0 +1,445 @@
+{
+  "old": {
+    "e2e": {
+      "skipped": "ContextEngine/CompanionPolicy v3 pipeline absent (legacy main ref)"
+    },
+    "regression": {
+      "product": {
+        "ok": true,
+        "compiled_files": 16,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "EmbeddedEngine.java",
+          "Keys.java",
+          "MainActivity.java",
+          "ModelDownloadService.java",
+          "ModelManager.java",
+          "Mood.java",
+          "MuseOverlay.java",
+          "PhoneTools.java",
+          "ScreenAccess.java",
+          "Store.java",
+          "Ui.java",
+          "Voice.java"
+        ],
+        "blocked_count": 15,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[RegressionHarness] wrote 22 probes\r\n",
+        "stdout_tail": ""
+      }
+    }
+  },
+  "mid": {
+    "e2e": {
+      "product": {
+        "ok": true,
+        "compiled_files": 92,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "Composer.java",
+          "GestureAnimation.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 29,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "phase9_ext": {
+        "present": false,
+        "compiled": false
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[E2EHarness] wrote 8 scenario traces -> C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\engawa-e2e\\fullrun_final2\\build\\mid\\e2e\\e2e_trace.json\r\n",
+        "stdout_tail": ""
+      }
+    },
+    "regression": {
+      "product": {
+        "ok": true,
+        "compiled_files": 92,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "Composer.java",
+          "GestureAnimation.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 29,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[RegressionHarness] wrote 22 probes\r\n",
+        "stdout_tail": ""
+      }
+    }
+  },
+  "new": {
+    "e2e": {
+      "product": {
+        "ok": true,
+        "compiled_files": 102,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "Composer.java",
+          "GestureAnimation.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 29,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "phase9_ext": {
+        "present": true,
+        "compiled": true,
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[E2EHarness] wrote 8 scenario traces -> C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\engawa-e2e\\fullrun_final2\\build\\new\\e2e\\e2e_trace.json\r\n",
+        "stdout_tail": ""
+      }
+    },
+    "regression": {
+      "product": {
+        "ok": true,
+        "compiled_files": 102,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "Composer.java",
+          "GestureAnimation.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 29,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[RegressionHarness] wrote 22 probes\r\n",
+        "stdout_tail": ""
+      }
+    }
+  },
+  "phase10": {
+    "e2e": {
+      "product": {
+        "ok": true,
+        "compiled_files": 133,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "Hgb7Shadow.java",
+          "JudgementV4Gate.java",
+          "Stage7ModelPolicy.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AndroidSqliteStore.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "CompanionMemory.java",
+          "Composer.java",
+          "EventTimeline.java",
+          "GestureAnimation.java",
+          "HgbScreenChangeModel.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PersonalityPromptAssembler.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 34,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "phase9_ext": {
+        "present": true,
+        "compiled": true,
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[E2EHarness] wrote 8 scenario traces -> C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\engawa-e2e\\fullrun_final2\\build\\phase10\\e2e\\e2e_trace.json\r\n",
+        "stdout_tail": ""
+      }
+    },
+    "regression": {
+      "product": {
+        "ok": true,
+        "compiled_files": 133,
+        "adapter_files": [
+          "CharacterProfile.java",
+          "Diary.java",
+          "PlaybackWords.java"
+        ],
+        "excluded_jvm_incompatible": [
+          "AnimationSpec.java",
+          "ContextData.java",
+          "Hgb7Shadow.java",
+          "JudgementV4Gate.java",
+          "Stage7ModelPolicy.java",
+          "UsageBudget.java"
+        ],
+        "blocked_android_imports": [
+          "Ai.java",
+          "AndroidSqliteStore.java",
+          "AutonomyHost.java",
+          "CharacterPack.java",
+          "ChatPanel.java",
+          "CompanionData.java",
+          "CompanionMemory.java",
+          "Composer.java",
+          "EventTimeline.java",
+          "GestureAnimation.java",
+          "HgbScreenChangeModel.java",
+          "ItakoVoice.java",
+          "Keys.java",
+          "LifeHost.java",
+          "MainActivity.java",
+          "Mood.java",
+          "MovingLayer.java",
+          "MuseOverlay.java",
+          "PersonalityPromptAssembler.java",
+          "PhoneTools.java",
+          "PlaybackService.java",
+          "ScreenAccess.java",
+          "SettingsMigration.java",
+          "SileroVad.java",
+          "SoundModel.java",
+          "Store.java",
+          "Ui.java",
+          "UsageChart.java",
+          "UsageReader.java",
+          "Veranda.java",
+          "VerandaScene.java",
+          "Voice.java",
+          "WebpMascot.java",
+          "YamNet.java"
+        ],
+        "blocked_count": 34,
+        "compiler_error_tail": ""
+      },
+      "harness": {
+        "ok": true,
+        "returncode": 0,
+        "error_tail": ""
+      },
+      "run": {
+        "returncode": 0,
+        "stderr_tail": "[RegressionHarness] wrote 22 probes\r\n",
+        "stdout_tail": ""
+      }
+    }
+  }
+}

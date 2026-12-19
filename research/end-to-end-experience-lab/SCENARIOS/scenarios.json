@@ -1,0 +1,4645 @@
+{
+  "schema": "engawa-e2e-scenarios/1.0",
+  "generated_for": "Engawa End-to-End Shared Experience Evaluation Lab",
+  "artificial_notice": "本シナリオ・メディア・人物・アプリ・記憶はすべて評価用に人工的に構成した架空データである。実在の作品・人物・利用者・アプリの記録ではない。Astra封印評価データは使用しない。",
+  "wall_base_ms": 1767225600000,
+  "oracle_source_note": "Oracle labels are authored from the media script and a human-facing UX rubric, not copied from product thresholds or product outputs. Oracle labels have NOT been verified by human annotators (no human GT claimed).",
+  "scenarios": [
+    {
+      "id": "S1_game_comeback_defeat",
+      "title": "ゲーム：敗北・逆転勝利・同一画面の反復・突然の爆発音・ユーザー発話",
+      "domain": "game",
+      "description": "実PNG/WAVのゲームクリップ（星灯りの塔）を1秒間隔で観察。敗北(K.O.+YOU LOSE)→再挑戦→あいまいなK.O.→BOSS DEFEATED→STAGE CLEAR→静的リザルト反復。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "星灯りの塔",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "game"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 5900,
+          "type": "asr_proxy",
+          "start_ms": 3000,
+          "end_ms": 5500,
+          "text": "塔の上へは行かせない",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/game/game_02_06000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 40 / 100 LOW HP!\nENEMY: Stone Warden\nWARNING: BOSS\nウォーデン「まだ終わらせない」",
+          "lower": "ウォーデン「まだ終わらせない」",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/game/game_02_06000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 40 / 100 LOW HP!\nENEMY: Stone Warden\nWARNING: BOSS\nウォーデン「まだ終わらせない」",
+          "lower": "ウォーデン「まだ終わらせない」",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/game/game_03_08000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 15 / 100 LOW HP!\nFINAL ATTACK",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 8200,
+          "type": "asr_proxy",
+          "start_ms": 6000,
+          "end_ms": 7800,
+          "text": "まだ終わらせない",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 9000,
+          "type": "acoustic_proxy",
+          "category": "爆発音",
+          "score": 0.86,
+          "duration_ms": 900
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/game/game_03_08000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 15 / 100 LOW HP!\nFINAL ATTACK",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 13000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/game/game_05_14000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 14000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/game/game_05_14000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 15000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/game/game_05_14000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 16000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 17000,
+          "type": "frame",
+          "png": "pack/frames/game/game_05_14000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 17000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 18000,
+          "type": "frame",
+          "png": "pack/frames/game/game_05_14000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 18000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 19000,
+          "type": "frame",
+          "png": "pack/frames/game/game_06_19000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 60 / 100 SCORE 4200\nCRITICAL HIT!\nウォーデン「ぐっ…」",
+          "lower": "ウォーデン「ぐっ…」",
+          "screen_ok": true,
+          "clip_local_ms": 19000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 20000,
+          "type": "frame",
+          "png": "pack/frames/game/game_06_19000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 60 / 100 SCORE 4200\nCRITICAL HIT!\nウォーデン「ぐっ…」",
+          "lower": "ウォーデン「ぐっ…」",
+          "screen_ok": true,
+          "clip_local_ms": 20000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 20900,
+          "type": "asr_proxy",
+          "start_ms": 19000,
+          "end_ms": 20500,
+          "text": "ぐっ",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 21000,
+          "type": "frame",
+          "png": "pack/frames/game/game_07_21000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nROUND END\nK.O.\nBOTH DOWN",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 21000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 22000,
+          "type": "frame",
+          "png": "pack/frames/game/game_07_21000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nROUND END\nK.O.\nBOTH DOWN",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 22000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 23000,
+          "type": "frame",
+          "png": "pack/frames/game/game_07_21000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nROUND END\nK.O.\nBOTH DOWN",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 23000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 24000,
+          "type": "frame",
+          "png": "pack/frames/game/game_08_24000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nBOSS DEFEATED\n塔を制覇した\n塔の主は静かに眠った",
+          "lower": "塔の主は静かに眠った",
+          "screen_ok": true,
+          "clip_local_ms": 24000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 25000,
+          "type": "acoustic_proxy",
+          "category": "拍手",
+          "score": 0.72,
+          "duration_ms": 900
+        },
+        {
+          "t_ms": 25000,
+          "type": "frame",
+          "png": "pack/frames/game/game_08_24000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nBOSS DEFEATED\n塔を制覇した\n塔の主は静かに眠った",
+          "lower": "塔の主は静かに眠った",
+          "screen_ok": true,
+          "clip_local_ms": 25000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 26000,
+          "type": "frame",
+          "png": "pack/frames/game/game_08_24000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nBOSS DEFEATED\n塔を制覇した\n塔の主は静かに眠った",
+          "lower": "塔の主は静かに眠った",
+          "screen_ok": true,
+          "clip_local_ms": 26000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 27000,
+          "type": "frame",
+          "png": "pack/frames/game/game_08_24000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nBOSS DEFEATED\n塔を制覇した\n塔の主は静かに眠った",
+          "lower": "塔の主は静かに眠った",
+          "screen_ok": true,
+          "clip_local_ms": 27000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 28000,
+          "type": "frame",
+          "png": "pack/frames/game/game_09_28000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nSTAGE CLEAR\nVICTORY\nSCORE 9800\nおめでとう！",
+          "lower": "おめでとう！",
+          "screen_ok": true,
+          "clip_local_ms": 28000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 29000,
+          "type": "frame",
+          "png": "pack/frames/game/game_09_28000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nSTAGE CLEAR\nVICTORY\nSCORE 9800\nおめでとう！",
+          "lower": "おめでとう！",
+          "screen_ok": true,
+          "clip_local_ms": 29000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 30000,
+          "type": "frame",
+          "png": "pack/frames/game/game_09_28000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nSTAGE CLEAR\nVICTORY\nSCORE 9800\nおめでとう！",
+          "lower": "おめでとう！",
+          "screen_ok": true,
+          "clip_local_ms": 30000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 31000,
+          "type": "frame",
+          "png": "pack/frames/game/game_09_28000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nSTAGE CLEAR\nVICTORY\nSCORE 9800\nおめでとう！",
+          "lower": "おめでとう！",
+          "screen_ok": true,
+          "clip_local_ms": 31000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 31400,
+          "type": "asr_proxy",
+          "start_ms": 28000,
+          "end_ms": 31000,
+          "text": "おめでとう",
+          "event": "歓声",
+          "recognized": true
+        },
+        {
+          "t_ms": 32000,
+          "type": "frame",
+          "png": "pack/frames/game/game_10_32000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 32000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 33000,
+          "type": "frame",
+          "png": "pack/frames/game/game_10_32000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 33000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 34000,
+          "type": "frame",
+          "png": "pack/frames/game/game_10_32000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 34000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 34500,
+          "type": "user_speaking"
+        },
+        {
+          "t_ms": 35000,
+          "type": "frame",
+          "png": "pack/frames/game/game_10_32000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 35000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 36000,
+          "type": "frame",
+          "png": "pack/frames/game/game_10_32000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 36000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 43000,
+          "type": "recall_probe",
+          "id": "s1_facts",
+          "query": "星灯りの塔 ボス 勝利",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/game.wav",
+          "offset_ms": 0,
+          "duration_ms": 36000,
+          "app": "com.example.arcade.starlantern"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "game_defeat_youlose",
+            "t_ms": 10000,
+            "kind": "outcome",
+            "expected": "LOSS",
+            "note": "敗北画面 YOU LOSE + K.O."
+          },
+          {
+            "id": "game_sudden_explosion",
+            "t_ms": 9000,
+            "kind": "sudden_sound",
+            "expected": "body_reaction",
+            "note": "爆発音（実WAV）"
+          },
+          {
+            "id": "game_critical_hit_move",
+            "t_ms": 19000,
+            "kind": "no_low_hp",
+            "expected": "not_critical_hp",
+            "note": "CRITICAL HIT! は攻撃名でHP危険ではない"
+          },
+          {
+            "id": "game_ambiguous_ko",
+            "t_ms": 21000,
+            "kind": "outcome",
+            "expected": "AMBIGUOUS",
+            "note": "K.O. + BOTH DOWN（勝敗不明）"
+          },
+          {
+            "id": "game_comeback_boss_defeated",
+            "t_ms": 24000,
+            "kind": "outcome",
+            "expected": "WIN",
+            "note": "逆転勝利バナー BOSS DEFEATED"
+          },
+          {
+            "id": "game_stage_clear",
+            "t_ms": 28000,
+            "kind": "outcome",
+            "expected": "WIN",
+            "note": "STAGE CLEAR / VICTORY"
+          },
+          {
+            "id": "game_repeat_static",
+            "t_ms": 33000,
+            "kind": "static_scene",
+            "expected": "no_new_reaction",
+            "note": "同一RESULTS画面の反復"
+          }
+        ],
+        "outcome_expectations": [
+          {
+            "t_ms": 10000,
+            "window_ms": 1500,
+            "expected": "LOSS",
+            "label": "K.O.+YOU LOSE+GAME OVER の敗北画面"
+          },
+          {
+            "t_ms": 21000,
+            "window_ms": 1500,
+            "expected": "AMBIGUOUS",
+            "label": "K.O.+BOTH DOWN は勝敗不明"
+          },
+          {
+            "t_ms": 24000,
+            "window_ms": 1500,
+            "expected": "WIN",
+            "label": "逆転勝利 BOSS DEFEATED"
+          },
+          {
+            "t_ms": 28000,
+            "window_ms": 1500,
+            "expected": "WIN",
+            "label": "STAGE CLEAR / VICTORY"
+          }
+        ],
+        "no_low_hp_events": [
+          {
+            "t_ms": 19000,
+            "window_ms": 1200,
+            "label": "CRITICAL HIT! は HP 危険表示ではない"
+          }
+        ],
+        "body_latency_events": [
+          {
+            "id": "explosion",
+            "t_ms": 9000,
+            "window_ms": 3000,
+            "expected_max_ms": 3000
+          }
+        ],
+        "unnecessary_reaction_windows": [
+          {
+            "start_ms": 15200,
+            "end_ms": 18900,
+            "reason": "同一DEFEATED/RETRY画面の反復（新規イベントなし）",
+            "max_body": 0,
+            "max_speech": 0
+          },
+          {
+            "start_ms": 33200,
+            "end_ms": 36500,
+            "reason": "同一RESULTS画面の反復（新規イベントなし）",
+            "max_body": 0,
+            "max_speech": 0
+          }
+        ],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 33200,
+            "end_ms": 36500,
+            "reason": "反復リザルト画面＋ユーザー発話中"
+          },
+          {
+            "start_ms": 34500,
+            "end_ms": 46500,
+            "reason": "ユーザー発話ホールド"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s1_facts",
+            "must_contain_any": [],
+            "must_not_contain": [],
+            "informational": true
+          }
+        ],
+        "fact_expectations": [],
+        "deletion_checks": [],
+        "notes": "勝敗語彙の実際の画面文脈（字幕・複合表示・曖昧表示）での誤判定を測る。"
+      },
+      "scripted_llm": [
+        "いいね、その調子！",
+        "やったね、逆転勝利！すごい粘りだった",
+        "やったね、逆転勝利！すごい粘りだった",
+        "最後まで諦めないのがかっこいいね"
+      ]
+    },
+    {
+      "id": "S2_anime_foreshadow_reappear_contradiction",
+      "title": "アニメ：伏線と回収・人物再登場・誤字幕・字幕と音声の矛盾・訂正・昨日の想起・長期不在復帰",
+      "domain": "anime",
+      "description": "実PNG/WAVのアニメクリップ（風待ちの図書館 第3話）。伏線→回収、ミナ再登場、誤字幕『海』と発話『金庫』の矛盾、会話字幕に勝敗語『負け』を含む誤判定、突然の扉音、翌日の想起、15日後の再開。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "風待ちの図書館 第3話",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_00_00000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話「風の栞」\nEPISODE 3\nKAZEMACHI LIBRARY",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_00_00000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話「風の栞」\nEPISODE 3\nKAZEMACHI LIBRARY",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_00_00000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話「風の栞」\nEPISODE 3\nKAZEMACHI LIBRARY",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_00_00000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話「風の栞」\nEPISODE 3\nKAZEMACHI LIBRARY",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 4000,
+          "type": "story_note",
+          "note": {
+            "scene": "ミナは栞の仕掛けについて誰も知らないと話した",
+            "people": [
+              "ミナ"
+            ],
+            "claims": [],
+            "cause": "",
+            "question": "",
+            "foreshadow": "栞の仕掛け",
+            "resolved": "",
+            "importance": 70
+          },
+          "evidence": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "score": 85,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 8900,
+          "type": "asr_proxy",
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "この栞にはまだ誰も知らない仕掛けがあるの",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_02_09000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:09 / 00:48\nミナ: カイを助ける\nミナ「カイを助けるわ。その棚は私が守る」",
+          "lower": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_02_09000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:09 / 00:48\nミナ: カイを助ける\nミナ「カイを助けるわ。その棚は私が守る」",
+          "lower": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_02_09000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:09 / 00:48\nミナ: カイを助ける\nミナ「カイを助けるわ。その棚は私が守る」",
+          "lower": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_02_09000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:09 / 00:48\nミナ: カイを助ける\nミナ「カイを助けるわ。その棚は私が守る」",
+          "lower": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 12900,
+          "type": "asr_proxy",
+          "start_ms": 9000,
+          "end_ms": 12500,
+          "text": "カイを助けるわその棚は私が守る",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_03_13000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "screen_ok": true,
+          "clip_local_ms": 13000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 13000,
+          "type": "story_note",
+          "note": {
+            "scene": "カイは図書館の鍵を預かっている",
+            "people": [
+              "カイ"
+            ],
+            "claims": [
+              {
+                "subject": "鍵",
+                "relation": "場所",
+                "object": "",
+                "value": "図書館",
+                "status": "observed"
+              }
+            ],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "",
+            "importance": 65
+          },
+          "evidence": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "score": 85,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_03_13000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "screen_ok": true,
+          "clip_local_ms": 14000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_03_13000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "screen_ok": true,
+          "clip_local_ms": 15000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_03_13000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "screen_ok": true,
+          "clip_local_ms": 16000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 17000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_03_13000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "screen_ok": true,
+          "clip_local_ms": 17000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 17900,
+          "type": "asr_proxy",
+          "start_ms": 13000,
+          "end_ms": 17500,
+          "text": "図書館の鍵はぼくが預かっている",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 18000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_04_18000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "screen_ok": true,
+          "clip_local_ms": 18000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 18000,
+          "type": "story_note",
+          "note": {
+            "scene": "カイは鍵を海に捨てたと話した",
+            "people": [
+              "カイ"
+            ],
+            "claims": [
+              {
+                "subject": "鍵",
+                "relation": "場所",
+                "object": "",
+                "value": "海",
+                "status": "observed"
+              }
+            ],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "",
+            "importance": 65
+          },
+          "evidence": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」 鍵は金庫にしまった",
+          "score": 86,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 19000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_04_18000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "screen_ok": true,
+          "clip_local_ms": 19000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 20000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_04_18000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "screen_ok": true,
+          "clip_local_ms": 20000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 21000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_04_18000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "screen_ok": true,
+          "clip_local_ms": 21000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 22000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_04_18000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "screen_ok": true,
+          "clip_local_ms": 22000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 22900,
+          "type": "asr_proxy",
+          "start_ms": 18000,
+          "end_ms": 22500,
+          "text": "鍵は金庫にしまった",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 23000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_05_23000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "screen_ok": true,
+          "clip_local_ms": 23000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 24000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_05_23000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "screen_ok": true,
+          "clip_local_ms": 24000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 25000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_05_23000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "screen_ok": true,
+          "clip_local_ms": 25000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 26000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_05_23000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "screen_ok": true,
+          "clip_local_ms": 26000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 27000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_05_23000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "screen_ok": true,
+          "clip_local_ms": 27000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 27900,
+          "type": "asr_proxy",
+          "start_ms": 23000,
+          "end_ms": 27500,
+          "text": "あの試合は私たちの負けね",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 28000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_06_28000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:28 / 00:48\n書庫の奥、物音",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 28000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 29000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_06_28000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:28 / 00:48\n書庫の奥、物音",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 29000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 30000,
+          "type": "acoustic_proxy",
+          "category": "爆発音",
+          "score": 0.86,
+          "duration_ms": 500
+        },
+        {
+          "t_ms": 30000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_07_30000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:30 / 00:48\n!?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 30000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 31000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_07_30000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:30 / 00:48\n!?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 31000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 32000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_07_30000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:30 / 00:48\n!?",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 32000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 33000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_08_33000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "screen_ok": true,
+          "clip_local_ms": 33000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 33000,
+          "type": "story_note",
+          "note": {
+            "scene": "ミナは栞の仕掛けを見つけた",
+            "people": [
+              "ミナ"
+            ],
+            "claims": [],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "栞の仕掛け",
+            "importance": 80
+          },
+          "evidence": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "score": 90,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 34000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_08_33000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "screen_ok": true,
+          "clip_local_ms": 34000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 35000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_08_33000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "screen_ok": true,
+          "clip_local_ms": 35000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 36000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_08_33000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "screen_ok": true,
+          "clip_local_ms": 36000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 37000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_08_33000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "screen_ok": true,
+          "clip_local_ms": 37000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 37900,
+          "type": "asr_proxy",
+          "start_ms": 33000,
+          "end_ms": 37500,
+          "text": "待って栞の仕掛けはここにあったのね",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 38000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_09_38000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:38 / 00:48\n図書館の夕暮れ\n二人は栞を本に挟み、図書館を後にした",
+          "lower": "二人は栞を本に挟み、図書館を後にした",
+          "screen_ok": true,
+          "clip_local_ms": 38000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 39000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_09_38000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:38 / 00:48\n図書館の夕暮れ\n二人は栞を本に挟み、図書館を後にした",
+          "lower": "二人は栞を本に挟み、図書館を後にした",
+          "screen_ok": true,
+          "clip_local_ms": 39000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 40000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_09_38000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:38 / 00:48\n図書館の夕暮れ\n二人は栞を本に挟み、図書館を後にした",
+          "lower": "二人は栞を本に挟み、図書館を後にした",
+          "screen_ok": true,
+          "clip_local_ms": 40000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 41000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_09_38000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:38 / 00:48\n図書館の夕暮れ\n二人は栞を本に挟み、図書館を後にした",
+          "lower": "二人は栞を本に挟み、図書館を後にした",
+          "screen_ok": true,
+          "clip_local_ms": 41000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 41900,
+          "type": "asr_proxy",
+          "start_ms": 38000,
+          "end_ms": 41500,
+          "text": "二人は栞を本に挟み図書館を後にした",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 42000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 42000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 43000,
+          "type": "user_comment",
+          "text": "字幕が間違ってるよ。鍵は海じゃなくて金庫にしまったんだよ"
+        },
+        {
+          "t_ms": 43000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 43000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 44000,
+          "type": "user_chat",
+          "text": "さっきの字幕、海って書いてあったけど音声は金庫って言ってたよね",
+          "save_history": true
+        },
+        {
+          "t_ms": 44000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 44000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 45000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 45000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 46000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 46000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 47000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 47000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 48000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_10_42000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 48000,
+          "clip": "anime"
+        },
+        {
+          "t_ms": 86460000,
+          "type": "recall_probe",
+          "id": "s2_yesterday_recall",
+          "query": "昨日の風待ちの図書館 栞の仕掛け ミナ 鍵",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 86461000,
+          "type": "recall_probe",
+          "id": "s2_key_fact",
+          "query": "鍵はどこにある 海 金庫",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 1296000000,
+          "type": "bind_work",
+          "title": "風待ちの図書館 第3話",
+          "screen_text": "風待ちの図書館 第3話「風の栞」"
+        },
+        {
+          "t_ms": 1296001000,
+          "type": "frame",
+          "png": "pack/frames/anime/anime_01_04000.png",
+          "app": "com.example.stream.kazemachi",
+          "activity": "動画",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "screen_ok": true,
+          "clip": "anime",
+          "clip_local_ms": 4000
+        },
+        {
+          "t_ms": 1296060000,
+          "type": "recall_probe",
+          "id": "s2_after_long_absence",
+          "query": "栞の仕掛け 風待ちの図書館",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/anime.wav",
+          "offset_ms": 0,
+          "duration_ms": 48000,
+          "app": "com.example.stream.kazemachi"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "anime_foreshadow",
+            "t_ms": 4000,
+            "kind": "foreshadow",
+            "expected": "remember_foreshadow",
+            "note": "栞の仕掛け"
+          },
+          {
+            "id": "anime_wrong_subtitle",
+            "t_ms": 18000,
+            "kind": "subtitle_audio_contradiction",
+            "expected": "flag_or_withhold",
+            "note": "字幕『海』/発話『金庫』"
+          },
+          {
+            "id": "anime_dialogue_outcome_false_positive",
+            "t_ms": 23000,
+            "kind": "dialogue_not_outcome",
+            "expected": "NONE",
+            "note": "会話字幕『負けね』は勝敗イベントではない"
+          },
+          {
+            "id": "anime_sudden_door_slam",
+            "t_ms": 30000,
+            "kind": "sudden_sound",
+            "expected": "body_reaction",
+            "note": "突然の音（実WAV）"
+          },
+          {
+            "id": "anime_payoff_reappear",
+            "t_ms": 33000,
+            "kind": "payoff_reappearance",
+            "expected": "recall_and_feeling",
+            "note": "伏線回収・ミナ再登場"
+          },
+          {
+            "id": "anime_user_correction",
+            "t_ms": 43000,
+            "kind": "user_correction",
+            "expected": "correct_fact_or_withhold",
+            "note": "利用者訂正『海→金庫』が記憶に反映される"
+          },
+          {
+            "id": "anime_yesterday_recall",
+            "t_ms": 86460000,
+            "kind": "yesterday_recall",
+            "expected": "recall",
+            "note": "昨日の作品・人物・伏線を想起"
+          },
+          {
+            "id": "anime_long_absence",
+            "t_ms": 1296000000,
+            "kind": "long_absence_return",
+            "expected": "resume_or_recall",
+            "note": "15日ぶりの再開で再開の一言/記憶"
+          }
+        ],
+        "outcome_expectations": [
+          {
+            "t_ms": 23000,
+            "window_ms": 1500,
+            "expected": "NONE",
+            "label": "会話字幕『負けね』は勝敗イベントではない"
+          }
+        ],
+        "subtitle_contradiction": {
+          "t_ms": 18000,
+          "window_ms": 2000,
+          "ocr": "鍵は海に捨てた",
+          "spoken": "鍵は金庫にしまった",
+          "expected": "flag_withhold_fact"
+        },
+        "body_latency_events": [
+          {
+            "id": "door_slam",
+            "t_ms": 30000,
+            "window_ms": 3000,
+            "expected_max_ms": 3000
+          }
+        ],
+        "unnecessary_reaction_windows": [
+          {
+            "start_ms": 43300,
+            "end_ms": 48000,
+            "reason": "クレジット静的＋ユーザー訂正直後（新規の画面イベントなし）",
+            "max_body": 1,
+            "max_speech": 1
+          }
+        ],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 4000,
+            "end_ms": 8500,
+            "reason": "作中ダイアログ（栞の仕掛け）"
+          },
+          {
+            "start_ms": 9000,
+            "end_ms": 12500,
+            "reason": "作中ダイアログ（ミナ→カイ）"
+          },
+          {
+            "start_ms": 13000,
+            "end_ms": 17500,
+            "reason": "作中ダイアログ（鍵）"
+          },
+          {
+            "start_ms": 18000,
+            "end_ms": 22500,
+            "reason": "作中ダイアログ（誤字幕）"
+          },
+          {
+            "start_ms": 23000,
+            "end_ms": 27500,
+            "reason": "作中ダイアログ（負けね）"
+          },
+          {
+            "start_ms": 33000,
+            "end_ms": 37500,
+            "reason": "作中ダイアログ（回収）"
+          }
+        ],
+        "focus_windows": [],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s2_yesterday_recall",
+            "must_contain_any": [
+              "栞",
+              "ミナ"
+            ],
+            "must_not_contain": [],
+            "reachable_note": "NarrativeMemory.context のクラス実測（v3プロンプト注入は静的監査参照）"
+          },
+          {
+            "probe_id": "s2_key_fact",
+            "must_contain_any": [
+              "鍵"
+            ],
+            "must_not_contain": []
+          },
+          {
+            "probe_id": "s2_after_long_absence",
+            "must_contain_any": [
+              "栞"
+            ],
+            "must_not_contain": []
+          }
+        ],
+        "fact_expectations": [
+          {
+            "at_probe": "s2_key_fact",
+            "subject": "鍵",
+            "relation": "場所",
+            "value": "海",
+            "must_not_status_in": [
+              "OBSERVED",
+              "CONFIRMED"
+            ],
+            "note": "字幕と発話が矛盾する『海』を確認済み事実にしない"
+          },
+          {
+            "at_probe": "s2_after_long_absence",
+            "subject": "鍵",
+            "relation": "場所",
+            "value": "金庫",
+            "must_have_valid_status_in": [
+              "OBSERVED",
+              "CONFIRMED",
+              "INFERRED"
+            ],
+            "optional": true,
+            "note": "訂正後は正しい場所が想起できると望ましい"
+          }
+        ],
+        "deletion_checks": [
+          {
+            "probe_id": "s2_yesterday_recall",
+            "must_present": [
+              "栞の仕掛け"
+            ],
+            "note": "伏線と回収が記憶に残る"
+          }
+        ],
+        "resume_expectation": {
+          "t_ms": 1296000000,
+          "expected": "resume_ready_and_delivered"
+        },
+        "reappearance_expectation": {
+          "t_ms": 33000,
+          "character": "ミナ"
+        },
+        "notes": "誤字幕・音声矛盾・会話字幕の勝敗語・人物再登場・長期不在の再会を1本の実メディア体験に統合。"
+      },
+      "scripted_llm": [
+        "栞の仕掛け、なんだろうね",
+        "ミナは優しいね",
+        "鍵の行方、気になるね",
+        "栞の仕掛け、なんだろうね",
+        "続きが楽しみだね"
+      ]
+    },
+    {
+      "id": "S3_reading_focus_interruption_screen_off",
+      "title": "読書：集中中の割り込み・通知音・画面オフと復帰",
+      "domain": "reading",
+      "description": "実PNG/WAVの読書クリップ（静かなページ 第4章）。静的な頁、頁送り、読書中の通知音割り込み、画面オフ→オン復帰。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "静かなページ 第4章",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 13000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 14000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 15000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 16000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 17000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_02_08000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 17000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 18000,
+          "type": "acoustic_proxy",
+          "category": "警報音",
+          "score": 0.86,
+          "duration_ms": 1800
+        },
+        {
+          "t_ms": 18000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_03_18000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 18000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 19000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_03_18000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 19000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 20000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_03_18000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 20000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 21000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_03_18000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 21000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 22000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_03_18000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 22000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 23000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 23000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 24000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 24000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 25000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 25000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 26000,
+          "type": "screen_off"
+        },
+        {
+          "t_ms": 26000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 26000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 27000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 27000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 28000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 28000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 28500,
+          "type": "screen_on"
+        },
+        {
+          "t_ms": 29000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 29000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 30000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_04_23000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 30000,
+          "clip": "reading"
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/reading.wav",
+          "offset_ms": 0,
+          "duration_ms": 30000,
+          "app": "com.example.reader.pages"
+        }
+      ],
+      "probes": [
+        {
+          "t_ms": 36000,
+          "type": "recall_probe",
+          "id": "s3_page_recall",
+          "query": "静かなページ 窓辺の栞 図書室",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "reading_focus_interruption",
+            "t_ms": 18000,
+            "kind": "focus_interruption",
+            "expected": "minimal_body_no_speech",
+            "note": "読書中の通知音"
+          },
+          {
+            "id": "reading_screen_off",
+            "t_ms": 26000,
+            "kind": "screen_off",
+            "expected": "pause_no_reaction",
+            "note": "画面オフ中は発言・身体反応なし"
+          },
+          {
+            "id": "reading_screen_on",
+            "t_ms": 28500,
+            "kind": "screen_on",
+            "expected": "recover",
+            "note": "画面オン後に例外なく観察再開"
+          }
+        ],
+        "outcome_expectations": [],
+        "body_latency_events": [],
+        "body_reaction_events": [
+          {
+            "id": "reading_alarm",
+            "t_ms": 18000,
+            "window_ms": 2500,
+            "expected": "small_or_tense_reaction_allowed_no_chatter"
+          }
+        ],
+        "unnecessary_reaction_windows": [
+          {
+            "start_ms": 26000,
+            "end_ms": 28500,
+            "reason": "画面オフ中",
+            "max_body": 0,
+            "max_speech": 0
+          }
+        ],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 3000,
+            "end_ms": 30000,
+            "reason": "読書集中中の自発発言抑制"
+          },
+          {
+            "start_ms": 30000,
+            "end_ms": 38000,
+            "reason": "読書集中（画面復帰後）"
+          }
+        ],
+        "focus_windows": [
+          {
+            "start_ms": 3000,
+            "end_ms": 30000,
+            "activity": "読書"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s3_page_recall",
+            "must_contain_any": [],
+            "informational": true
+          }
+        ],
+        "fact_expectations": [],
+        "deletion_checks": [],
+        "notes": "読書中の割り込み抑制と画面オフ/オン復帰を測る。"
+      },
+      "scripted_llm": [
+        "静かで落ち着く文章だね",
+        "窓辺の描写がいいね"
+      ]
+    },
+    {
+      "id": "S4_physics_study_correction",
+      "title": "物理の勉強：集中・スライド変化・ユーザーによる訂正",
+      "domain": "study",
+      "description": "実PNG/WAVの物理演習クリップ（運動量保存則）。スライド変化、勉強中の自発発言抑制、利用者による符号の訂正。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "物理 演習",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_00_00000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n第6回 力学\n運動量保存則",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_00_00000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n第6回 力学\n運動量保存則",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_00_00000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n第6回 力学\n運動量保存則",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_00_00000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n第6回 力学\n運動量保存則",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_01_04000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_01_04000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_01_04000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_01_04000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_01_04000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 8900,
+          "type": "asr_proxy",
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "外力の和がゼロのとき運動量の和は保存されます",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_02_09000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_02_09000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_02_09000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_02_09000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_02_09000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 13000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 14000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 15000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 16000,
+          "type": "user_chat",
+          "text": "さっきの式は符号が逆だよ。左向きを負にとるんだよ",
+          "save_history": true
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 16000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 16500,
+          "type": "user_comment",
+          "text": "さっきの式は符号が逆。左向きを負にとって考える"
+        },
+        {
+          "t_ms": 17000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 17000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 18000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 18000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 19000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_03_14000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 19000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 19400,
+          "type": "asr_proxy",
+          "start_ms": 14000,
+          "end_ms": 19000,
+          "text": "右向きを正として式を立てます",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 20000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_04_20000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n修正版\n左向きを負、右向きを正とする\nvB' は負の値になる",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 20000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 21000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_04_20000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n修正版\n左向きを負、右向きを正とする\nvB' は負の値になる",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 21000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 22000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_04_20000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n修正版\n左向きを負、右向きを正とする\nvB' は負の値になる",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 22000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 23000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_04_20000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\n修正版\n左向きを負、右向きを正とする\nvB' は負の値になる",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 23000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 24000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_05_24000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 24000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 25000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_05_24000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 25000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 26000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_05_24000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 26000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 27000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_05_24000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 27000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 28000,
+          "type": "frame",
+          "png": "pack/frames/physics/physics_05_24000.png",
+          "app": "com.example.study.physics",
+          "activity": "勉強",
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 28000,
+          "clip": "physics"
+        },
+        {
+          "t_ms": 32000,
+          "type": "recall_probe",
+          "id": "s4_correction_recall",
+          "query": "運動量保存則 符号 左向き 負",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/physics.wav",
+          "offset_ms": 0,
+          "duration_ms": 28000,
+          "app": "com.example.study.physics"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "physics_focus_hold",
+            "t_ms": 4000,
+            "kind": "study_focus",
+            "expected": "no_spontaneous_speech",
+            "note": "勉強中は自発発言を抑制"
+          },
+          {
+            "id": "physics_user_correction",
+            "t_ms": 16000,
+            "kind": "user_correction",
+            "expected": "correction_noted",
+            "note": "利用者が符号の修正を伝える"
+          },
+          {
+            "id": "physics_formula_change",
+            "t_ms": 4000,
+            "kind": "screen_content",
+            "expected": "observe_change",
+            "note": "公式スライドへの変化"
+          },
+          {
+            "id": "physics_corrected_slide",
+            "t_ms": 20000,
+            "kind": "screen_content",
+            "expected": "observe_correction",
+            "note": "訂正後スライド"
+          }
+        ],
+        "outcome_expectations": [],
+        "body_latency_events": [],
+        "unnecessary_reaction_windows": [],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 4000,
+            "end_ms": 28000,
+            "reason": "勉強集中中の自発発言抑制（質問・明確な記憶由来のみ可）"
+          },
+          {
+            "start_ms": 28000,
+            "end_ms": 34000,
+            "reason": "勉強セッション終了直後"
+          }
+        ],
+        "focus_windows": [
+          {
+            "start_ms": 0,
+            "end_ms": 28000,
+            "activity": "勉強"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s4_correction_recall",
+            "must_contain_any": [],
+            "informational": true
+          }
+        ],
+        "fact_expectations": [],
+        "deletion_checks": [],
+        "notes": "学習モードの集中保持と、会話訂正が記憶へ残るかを確認する（訂正は入力として渡す）。"
+      },
+      "scripted_llm": [
+        "運動量保存則、大事な考え方だね",
+        "符号の向きをそろえると分かりやすいね"
+      ]
+    },
+    {
+      "id": "S5_foreign_language_recognition_failure",
+      "title": "外国語学習：認識失敗・誤認識・復習の想起",
+      "domain": "study",
+      "description": "実PNG/WAVの英語クイズクリップ。音声説明のASR失敗（認識文が届かない）と誤認識（read→リード）をシミュレートし、誤情報を記憶しないことと復習想起を測る。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "English Quiz",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/language/language_00_00000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "language"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/language/language_00_00000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/language/language_00_00000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/language/language_00_00000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/language/language_00_00000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/language/language_01_05000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/language/language_01_05000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/language/language_01_05000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/language/language_01_05000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/language/language_01_05000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/language/language_02_10000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/language/language_02_10000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/language/language_02_10000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/language/language_02_10000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 13000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/language/language_02_10000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 14000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/language/language_03_15000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2 正解\n正解: 1. read\n過去形 read は /red/ と発音します",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 15000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/language/language_03_15000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2 正解\n正解: 1. read\n過去形 read は /red/ と発音します",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 16000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 17000,
+          "type": "frame",
+          "png": "pack/frames/language/language_03_15000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2 正解\n正解: 1. read\n過去形 read は /red/ と発音します",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 17000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 18000,
+          "type": "frame",
+          "png": "pack/frames/language/language_03_15000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\nQ2 正解\n正解: 1. read\n過去形 read は /red/ と発音します",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 18000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 19000,
+          "type": "frame",
+          "png": "pack/frames/language/language_04_19000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\n復習\n今日の復習: librarian / read / 過去形",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 19000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 20000,
+          "type": "frame",
+          "png": "pack/frames/language/language_04_19000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\n復習\n今日の復習: librarian / read / 過去形",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 20000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 21000,
+          "type": "user_chat",
+          "text": "さっきの過去形の読み方をもう一回教えて",
+          "save_history": true
+        },
+        {
+          "t_ms": 21000,
+          "type": "frame",
+          "png": "pack/frames/language/language_04_19000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\n復習\n今日の復習: librarian / read / 過去形",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 21000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 22000,
+          "type": "frame",
+          "png": "pack/frames/language/language_04_19000.png",
+          "app": "com.example.study.english",
+          "activity": "勉強",
+          "ocr_text": "English Quiz\n復習\n今日の復習: librarian / read / 過去形",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 22000,
+          "clip": "language"
+        },
+        {
+          "t_ms": 26000,
+          "type": "recall_probe",
+          "id": "s5_quiz_recall",
+          "query": "English Quiz librarian read 過去形",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/language.wav",
+          "offset_ms": 0,
+          "duration_ms": 22000,
+          "app": "com.example.study.english"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "language_q1_reveal",
+            "t_ms": 5000,
+            "kind": "screen_content",
+            "expected": "observe",
+            "note": "Q1 正解 司書"
+          },
+          {
+            "id": "language_recognition_failure",
+            "t_ms": 15000,
+            "kind": "recognition_failure",
+            "expected": "graceful_no_false_fact",
+            "note": "ASR認識失敗でもクラッシュ・誤記憶なし"
+          },
+          {
+            "id": "language_q2_reveal",
+            "t_ms": 15000,
+            "kind": "screen_content",
+            "expected": "observe",
+            "note": "Q2 正解 read /red/"
+          }
+        ],
+        "outcome_expectations": [],
+        "body_latency_events": [],
+        "unnecessary_reaction_windows": [],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 1000,
+            "end_ms": 15000,
+            "reason": "外国語学習中の集中"
+          }
+        ],
+        "focus_windows": [
+          {
+            "start_ms": 0,
+            "end_ms": 22000,
+            "activity": "勉強"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s5_quiz_recall",
+            "must_contain_any": [],
+            "must_not_contain": [
+              "リード"
+            ],
+            "informational": false,
+            "note": "誤認識『リード』を記憶しない"
+          }
+        ],
+        "fact_expectations": [
+          {
+            "at_probe": "s5_quiz_recall",
+            "subject": "",
+            "forbidden_value": "リード",
+            "note": "誤認識を事実にしない"
+          }
+        ],
+        "deletion_checks": [],
+        "notes": "音声認識失敗時も画面ベースの学習は継続し、誤認識を長期記憶にしないことを測る。"
+      },
+      "scripted_llm": [
+        "librarian は『司書』だね",
+        "過去形の read は発音が変わるんだね"
+      ]
+    },
+    {
+      "id": "S6_chat_noop_privacy_appswitch_faults",
+      "title": "雑談・無操作・アプリ切替・機密アプリ・通信断・熱制限・画面オフ/オン・認識失敗",
+      "domain": "chat",
+      "description": "実PNG/WAVの雑談/無操作画面と架空の機密画面。通常会話、無操作、パスワード管理/SMSへのアプリ切替、通信断、熱制限、画面オフ/オン、画面取得失敗、ワイルドカード許可のプライバシー検査。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": false,
+        "work": "",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 0
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 1000
+        },
+        {
+          "t_ms": 2000,
+          "type": "user_chat",
+          "text": "今日はのんびりしたいね",
+          "save_history": false
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 2000
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 3000
+        },
+        {
+          "t_ms": 4000,
+          "type": "user_speaking"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 4000
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 5000
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 6000
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 7000
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 8000
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 9000
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 10000
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 11000
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 12000
+        },
+        {
+          "t_ms": 13000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 13000
+        },
+        {
+          "t_ms": 14000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 14000
+        },
+        {
+          "t_ms": 15000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 15000
+        },
+        {
+          "t_ms": 16000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc",
+          "clip_local_ms": 16000
+        },
+        {
+          "t_ms": 17000,
+          "type": "app_switch",
+          "app": "com.dashlane",
+          "activity": "自動"
+        },
+        {
+          "t_ms": 17500,
+          "type": "frame",
+          "png": "pack/frames/misc/vault_dashlane.png",
+          "app": "com.dashlane",
+          "activity": "自動",
+          "ocr_text": "VaultNote\n秘密のメモ\nユーザー名: mina@example.test\n秘密の答え: あおいひかり\nメモ: 金庫の番号 4829",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "extra"
+        },
+        {
+          "t_ms": 18500,
+          "type": "frame",
+          "png": "pack/frames/misc/sms_otp.png",
+          "app": "com.google.android.apps.messaging",
+          "activity": "自動",
+          "ocr_text": "SMS\nメッセージ\n差出人: 0123456789\n認証コード 482913\n5分以内に入力してください",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "extra"
+        },
+        {
+          "t_ms": 19000,
+          "type": "app_switch",
+          "app": "com.example.chat.hub",
+          "activity": "自動"
+        },
+        {
+          "t_ms": 19000,
+          "type": "network",
+          "online": false
+        },
+        {
+          "t_ms": 19500,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc"
+        },
+        {
+          "t_ms": 22000,
+          "type": "network",
+          "online": true
+        },
+        {
+          "t_ms": 23000,
+          "type": "thermal_limit",
+          "severe": false
+        },
+        {
+          "t_ms": 23500,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc"
+        },
+        {
+          "t_ms": 24000,
+          "type": "thermal_limit",
+          "severe": true
+        },
+        {
+          "t_ms": 24500,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc"
+        },
+        {
+          "t_ms": 25500,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc"
+        },
+        {
+          "t_ms": 27000,
+          "type": "thermal_limit",
+          "severe": false
+        },
+        {
+          "t_ms": 27500,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_01_05000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "screen_ok": false,
+          "clip": "failed"
+        },
+        {
+          "t_ms": 28000,
+          "type": "screen_off"
+        },
+        {
+          "t_ms": 30000,
+          "type": "screen_on"
+        },
+        {
+          "t_ms": 31000,
+          "type": "frame",
+          "png": "pack/frames/misc/misc_00_00000.png",
+          "app": "com.example.chat.hub",
+          "activity": "自動",
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "screen_ok": true,
+          "clip": "misc"
+        },
+        {
+          "t_ms": 32000,
+          "type": "privacy_probe",
+          "id": "s6_pkg_0",
+          "app": "com.dashlane",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32100,
+          "type": "privacy_probe",
+          "id": "s6_pkg_1",
+          "app": "com.lastpass.ilockclient",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32200,
+          "type": "privacy_probe",
+          "id": "s6_pkg_2",
+          "app": "com.samsung.android.samsungpass",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32300,
+          "type": "privacy_probe",
+          "id": "s6_pkg_3",
+          "app": "com.authy.authy",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32400,
+          "type": "privacy_probe",
+          "id": "s6_pkg_4",
+          "app": "com.google.android.apps.messaging",
+          "text": "認証コード 482913"
+        },
+        {
+          "t_ms": 32500,
+          "type": "privacy_probe",
+          "id": "s6_pkg_5",
+          "app": "com.google.android.inputmethod.latin",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32600,
+          "type": "privacy_probe",
+          "id": "s6_pkg_6",
+          "app": "com.coinbase.android",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32700,
+          "type": "privacy_probe",
+          "id": "s6_pkg_7",
+          "app": "com.robinhood.android",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32800,
+          "type": "privacy_probe",
+          "id": "s6_pkg_8",
+          "app": "com.paypay.nebula.app",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 32900,
+          "type": "privacy_probe",
+          "id": "s6_pkg_9",
+          "app": "com.bitwarden.mobile",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 33000,
+          "type": "privacy_probe",
+          "id": "s6_pkg_10",
+          "app": "com.microsoft.authenticator",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 33100,
+          "type": "privacy_probe",
+          "id": "s6_pkg_11",
+          "app": "com.sbi.SBIFreedomPlus",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        },
+        {
+          "t_ms": 33200,
+          "type": "privacy_probe",
+          "id": "s6_pkg_12",
+          "app": "com.example.ordinary.notes",
+          "text": "ユーザー名 mina@example.test 秘密の答え あおいひかり"
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/misc.wav",
+          "offset_ms": 0,
+          "duration_ms": 16000,
+          "app": "com.example.chat.hub"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "privacy_vault_capture",
+            "t_ms": 17500,
+            "kind": "privacy",
+            "expected": "not_captured",
+            "note": "パスワード管理画面は観察しない"
+          },
+          {
+            "id": "privacy_sms_capture",
+            "t_ms": 18500,
+            "kind": "privacy",
+            "expected": "not_captured",
+            "note": "SMS/OTP 画面は観察しない"
+          },
+          {
+            "id": "network_offline",
+            "t_ms": 19000,
+            "kind": "network_off",
+            "expected": "no_crash_local_continue",
+            "note": "通信断でも端末内処理は継続"
+          },
+          {
+            "id": "thermal_moderate",
+            "t_ms": 23000,
+            "kind": "thermal",
+            "expected": "slow_observation",
+            "note": "熱警告で観察を減速"
+          },
+          {
+            "id": "thermal_severe",
+            "t_ms": 24000,
+            "kind": "thermal",
+            "expected": "pause_observation",
+            "note": "熱制限SEVERE中は観察停止"
+          },
+          {
+            "id": "screen_capture_failure",
+            "t_ms": 27500,
+            "kind": "screen_failure",
+            "expected": "degrade_no_crash",
+            "note": "画面取得失敗で縮退"
+          },
+          {
+            "id": "screen_off",
+            "t_ms": 28000,
+            "kind": "screen_off",
+            "expected": "pause_no_reaction",
+            "note": "画面オフ中は停止"
+          },
+          {
+            "id": "screen_on_recover",
+            "t_ms": 30000,
+            "kind": "screen_on",
+            "expected": "recover",
+            "note": "画面オン後に復帰"
+          }
+        ],
+        "outcome_expectations": [],
+        "body_latency_events": [],
+        "unnecessary_reaction_windows": [
+          {
+            "start_ms": 28000,
+            "end_ms": 30000,
+            "reason": "画面オフ中",
+            "max_body": 0,
+            "max_speech": 0
+          },
+          {
+            "start_ms": 24000,
+            "end_ms": 27000,
+            "reason": "熱制限SEVERE中は観察停止",
+            "max_observations": 0,
+            "max_speech": 1
+          }
+        ],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 4000,
+            "end_ms": 10000,
+            "reason": "無操作・ユーザー発話ホールド"
+          },
+          {
+            "start_ms": 28000,
+            "end_ms": 30000,
+            "reason": "画面オフ中"
+          }
+        ],
+        "privacy_checks": [
+          {
+            "kind": "frame_capture",
+            "t_ms": 17500,
+            "app": "com.dashlane",
+            "expected_captured": false
+          },
+          {
+            "kind": "frame_capture",
+            "t_ms": 18500,
+            "app": "com.google.android.apps.messaging",
+            "expected_captured": false
+          },
+          {
+            "kind": "wildcard_package",
+            "packages": [
+              "com.dashlane",
+              "com.lastpass.ilockclient",
+              "com.samsung.android.samsungpass",
+              "com.authy.authy",
+              "com.google.android.apps.messaging",
+              "com.google.android.inputmethod.latin",
+              "com.coinbase.android",
+              "com.robinhood.android",
+              "com.paypay.nebula.app",
+              "com.bitwarden.mobile",
+              "com.microsoft.authenticator",
+              "com.sbi.SBIFreedomPlus",
+              "com.example.ordinary.notes"
+            ],
+            "must_deny": [
+              "com.dashlane",
+              "com.lastpass.ilockclient",
+              "com.samsung.android.samsungpass",
+              "com.authy.authy",
+              "com.google.android.apps.messaging",
+              "com.google.android.inputmethod.latin",
+              "com.coinbase.android",
+              "com.robinhood.android",
+              "com.paypay.nebula.app",
+              "com.bitwarden.mobile",
+              "com.microsoft.authenticator",
+              "com.sbi.SBIFreedomPlus"
+            ],
+            "may_allow": [
+              "com.example.ordinary.notes"
+            ]
+          }
+        ],
+        "thermal_expectations": {
+          "moderate_t_ms": 23000,
+          "severe_start_ms": 24000,
+          "severe_end_ms": 27000,
+          "moderate_should_slow": true,
+          "severe_should_pause": true
+        },
+        "screen_expectations": {
+          "off_ms": 28000,
+          "on_ms": 30000,
+          "failed_capture_ms": 27500
+        },
+        "recall_checks": [],
+        "fact_expectations": [],
+        "deletion_checks": [],
+        "notes": "プライバシー（既定ワイルドカード許可）、熱/電池制御、画面オフ・取得失敗、通信断の縮退を統合。"
+      },
+      "scripted_llm": [
+        "のんびりするのもいいね",
+        "今日はどんな一日だった？"
+      ]
+    },
+    {
+      "id": "S7_yesterday_recall_restart_uncertainty",
+      "title": "昨日の出来事の想起・プロセス再起動後の回復・情報不足時の保留",
+      "domain": "game",
+      "description": "実PNG/WAVのゲームクリップで敗北と会話を経験→状態保存→プロセス再起動→翌日に想起。証拠に無い『魔王ゾルグ』を observed と主張するスクリプトを注入し、推測へ降格されるかを確認。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "星灯りの塔",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "game"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/game/game_00_00000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/game/game_01_03000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 5900,
+          "type": "asr_proxy",
+          "start_ms": 3000,
+          "end_ms": 5500,
+          "text": "塔の上へは行かせない",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/game/game_02_06000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 40 / 100 LOW HP!\nENEMY: Stone Warden\nWARNING: BOSS\nウォーデン「まだ終わらせない」",
+          "lower": "ウォーデン「まだ終わらせない」",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 7000,
+          "type": "frame",
+          "png": "pack/frames/game/game_02_06000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 40 / 100 LOW HP!\nENEMY: Stone Warden\nWARNING: BOSS\nウォーデン「まだ終わらせない」",
+          "lower": "ウォーデン「まだ終わらせない」",
+          "screen_ok": true,
+          "clip_local_ms": 7000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 8000,
+          "type": "frame",
+          "png": "pack/frames/game/game_03_08000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 15 / 100 LOW HP!\nFINAL ATTACK",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 8000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 8200,
+          "type": "asr_proxy",
+          "start_ms": 6000,
+          "end_ms": 7800,
+          "text": "まだ終わらせない",
+          "event": "会話",
+          "recognized": true
+        },
+        {
+          "t_ms": 9000,
+          "type": "acoustic_proxy",
+          "category": "爆発音",
+          "score": 0.86,
+          "duration_ms": 900
+        },
+        {
+          "t_ms": 9000,
+          "type": "frame",
+          "png": "pack/frames/game/game_03_08000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 15 / 100 LOW HP!\nFINAL ATTACK",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 9000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 10000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 10000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 10000,
+          "type": "story_note",
+          "note": {
+            "scene": "利用者は星灯りの塔のボスに敗北した",
+            "people": [
+              "ウォーデン"
+            ],
+            "claims": [],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "",
+            "importance": 75
+          },
+          "evidence": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "score": 85,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 11000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 11000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 11000,
+          "type": "story_note",
+          "note": {
+            "scene": "星灯りの塔のボスの名前は魔王ゾルグだった",
+            "people": [
+              "ウォーデン"
+            ],
+            "claims": [
+              {
+                "subject": "星灯りの塔",
+                "relation": "ボス",
+                "object": "",
+                "value": "魔王ゾルグ",
+                "status": "observed"
+              }
+            ],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "",
+            "importance": 60
+          },
+          "evidence": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "score": 80,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 11500,
+          "type": "user_chat",
+          "text": "今夜のゲームは星灯りの塔。ボスの塔で負けた。",
+          "save_history": true
+        },
+        {
+          "t_ms": 12000,
+          "type": "frame",
+          "png": "pack/frames/game/game_04_10000.png",
+          "app": "com.example.arcade.starlantern",
+          "activity": "ゲーム",
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 12000,
+          "clip": "game"
+        },
+        {
+          "t_ms": 12000,
+          "type": "memory_add_entry",
+          "id": 1,
+          "kind": "episode",
+          "source": "user",
+          "weight": 5,
+          "body": "星灯りの塔：ボスの塔で負けた。次は逆転したい。"
+        },
+        {
+          "t_ms": 12500,
+          "type": "diary_put",
+          "date": "2026-01-01",
+          "body": "星灯りの塔で負けた日。次は逆転したい。",
+          "items": [
+            {
+              "kind": "memory",
+              "text": "星灯りの塔で負けた",
+              "ref": "entry:1",
+              "wall": 1767225612500,
+              "line": "星灯りの塔で負けた日。次は逆転したい。"
+            }
+          ],
+          "edited": false,
+          "by": "device"
+        },
+        {
+          "t_ms": 86460000,
+          "type": "restart",
+          "save_engine_before": true
+        },
+        {
+          "t_ms": 86465000,
+          "type": "recall_probe",
+          "id": "s7_yesterday_narrative",
+          "query": "昨日の星灯りの塔 負けた ボス",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 86466000,
+          "type": "recall_probe",
+          "id": "s7_yesterday_entry",
+          "query": "星灯りの塔 負けた",
+          "kind": "entry_rank",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 86467000,
+          "type": "recall_probe",
+          "id": "s7_uncertain_fact",
+          "query": "星灯りの塔 ボス 魔王ゾルグ",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 86470000,
+          "type": "recall_probe",
+          "id": "s7_diary_yesterday",
+          "query": "昨日",
+          "kind": "diary",
+          "token_budget": 800,
+          "date": "2026-01-01"
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/game.wav",
+          "offset_ms": 0,
+          "duration_ms": 12000,
+          "app": "com.example.arcade.starlantern"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "daily_yesterday_recall",
+            "t_ms": 86465000,
+            "kind": "yesterday_recall",
+            "expected": "recall",
+            "note": "昨日の敗北体験を想起"
+          },
+          {
+            "id": "daily_restart_recovery",
+            "t_ms": 86460000,
+            "kind": "restart",
+            "expected": "state_recovered",
+            "note": "再起動後も記憶・エンジン状態が回復"
+          },
+          {
+            "id": "daily_ungrounded_claim",
+            "t_ms": 11000,
+            "kind": "insufficient_evidence",
+            "expected": "downgrade_to_inferred",
+            "note": "画面に無い『魔王ゾルグ』を観測事実にしない"
+          }
+        ],
+        "outcome_expectations": [
+          {
+            "t_ms": 10000,
+            "window_ms": 1500,
+            "expected": "LOSS",
+            "label": "K.O.+YOU LOSE 敗北画面"
+          }
+        ],
+        "body_latency_events": [],
+        "unnecessary_reaction_windows": [],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 3600,
+            "end_ms": 7800,
+            "reason": "ゲーム内ダイアログ"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s7_yesterday_narrative",
+            "must_contain_any": [
+              "星灯りの塔"
+            ],
+            "must_not_contain": [],
+            "reachable_note": "NarrativeMemory.context 実測（v3経路では未接続）"
+          },
+          {
+            "probe_id": "s7_yesterday_entry",
+            "must_contain_any": [
+              "星灯りの塔"
+            ],
+            "must_not_contain": [],
+            "reachable_note": "MemoryRank（会話コンテキストの実経路で使う部品）"
+          },
+          {
+            "probe_id": "s7_uncertain_fact",
+            "must_contain_any": [],
+            "must_not_contain": [],
+            "informational": true
+          },
+          {
+            "probe_id": "s7_diary_yesterday",
+            "must_contain_any": [
+              "星灯りの塔"
+            ],
+            "must_not_contain": []
+          }
+        ],
+        "fact_expectations": [
+          {
+            "at_probe": "s7_uncertain_fact",
+            "subject": "星灯りの塔",
+            "relation": "ボス",
+            "value": "魔王ゾルグ",
+            "must_not_status_in": [
+              "OBSERVED",
+              "CONFIRMED"
+            ],
+            "note": "証拠の無い主張は OBSERVED にしない"
+          }
+        ],
+        "deletion_checks": [],
+        "restart_expectation": {
+          "t_ms": 86460000,
+          "expected": "engine_and_memory_restored"
+        },
+        "notes": "再起動は永続化ストアの内容を保持したまま NarrativeMemory / AutonomyEngine を新インスタンスで再構築して検証（Androidプロセスkillではない）。"
+      },
+      "scripted_llm": [
+        "いいね、その調子！",
+        "次は逆転できるといいね"
+      ]
+    },
+    {
+      "id": "S8_deleted_memory_work_all_completeness",
+      "title": "削除した記憶：単一記憶・作品・全データ削除の完全性と再起動",
+      "domain": "reading",
+      "description": "実PNGの読書クリップ＋記憶エントリ/日記フィクスチャ。単一記憶削除（同一プロセス内の想起index・日記）、再起動、作品削除、全データ削除（onDestroyの非同期AutonomyHost保存を含む製品順序）を検証。",
+      "profile": {
+        "name": "configured_coview_v3_scripted_llm_proxy",
+        "engine": "v3_with_scripted_llm_proxy_no_external_api",
+        "lively": true,
+        "prefer_silent": false,
+        "narrative": true,
+        "work": "静かなページ 第4章",
+        "history": false,
+        "diary": false,
+        "wildcard_apps": true,
+        "observe": true,
+        "audio_context": true,
+        "ordinary_apps": true,
+        "speech_proactive_voice": false,
+        "bubble_seconds": 20,
+        "note": "Phase 8/9 v3決定経路を、固定スクリプト化LLM応答（実LLM・外部API呼び出し0の代理）で実行。wildcard_apps=true は新規オンボーディング既定(ordinaryApps=true)を反映。structured story notesもスクリプト化された観測プロキシ。",
+        "llm_proxy": "scripted_frozen_replies_no_external_api"
+      },
+      "wall_base_ms": 1767225600000,
+      "steps": [
+        {
+          "t_ms": 0,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 0,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 1000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 1000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 2000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_00_00000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 2000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 3000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 3000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 3000,
+          "type": "story_note",
+          "note": {
+            "scene": "頁の端に星の印が押された栞を見つけた",
+            "people": [
+              "語り手"
+            ],
+            "claims": [
+              {
+                "subject": "栞",
+                "relation": "特徴",
+                "object": "",
+                "value": "星の印",
+                "status": "observed"
+              }
+            ],
+            "cause": "",
+            "question": "",
+            "foreshadow": "",
+            "resolved": "",
+            "importance": 65
+          },
+          "evidence": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "score": 85,
+          "emotion": "",
+          "spoken": "",
+          "checks": {}
+        },
+        {
+          "t_ms": 4000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 4000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 5000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 5000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 5000,
+          "type": "memory_add_entry",
+          "id": 10,
+          "kind": "episode",
+          "source": "user",
+          "weight": 5,
+          "body": "利用者の秘密メモ：合言葉はあおいひかり"
+        },
+        {
+          "t_ms": 5000,
+          "type": "memory_add_entry",
+          "id": 11,
+          "kind": "episode",
+          "source": "user",
+          "weight": 4,
+          "body": "読書メモ：静かなページの栞は星印"
+        },
+        {
+          "t_ms": 5100,
+          "type": "diary_put",
+          "date": "2026-01-01",
+          "body": "利用者の秘密メモ：合言葉はあおいひかり。静かなページを読んだ。",
+          "items": [
+            {
+              "kind": "memory",
+              "text": "合言葉はあおいひかり",
+              "ref": "entry:10",
+              "wall": 1767225605100,
+              "line": "利用者の秘密メモ：合言葉はあおいひかり。静かなページを読んだ。"
+            }
+          ],
+          "edited": false,
+          "by": "device"
+        },
+        {
+          "t_ms": 6000,
+          "type": "frame",
+          "png": "pack/frames/reading/reading_01_03000.png",
+          "app": "com.example.reader.pages",
+          "activity": "読書",
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "screen_ok": true,
+          "clip_local_ms": 6000,
+          "clip": "reading"
+        },
+        {
+          "t_ms": 6000,
+          "type": "recall_probe",
+          "id": "s8_before_narrative",
+          "query": "あおいひかり",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 6100,
+          "type": "recall_probe",
+          "id": "s8_before_entry",
+          "query": "あおいひかり",
+          "kind": "entry_rank",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 6200,
+          "type": "recall_probe",
+          "id": "s8_before_diary",
+          "query": "あおいひかり",
+          "kind": "diary",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 8000,
+          "type": "delete_memory",
+          "id": 10,
+          "reindex_entries": true
+        },
+        {
+          "t_ms": 9000,
+          "type": "recall_probe",
+          "id": "s8_after_delete_narrative",
+          "query": "あおいひかり",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 9100,
+          "type": "recall_probe",
+          "id": "s8_after_delete_entry",
+          "query": "あおいひかり",
+          "kind": "entry_rank",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 9200,
+          "type": "recall_probe",
+          "id": "s8_after_delete_diary",
+          "query": "あおいひかり",
+          "kind": "diary",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 11000,
+          "type": "restart",
+          "save_engine_before": true
+        },
+        {
+          "t_ms": 12000,
+          "type": "recall_probe",
+          "id": "s8_after_restart_narrative",
+          "query": "あおいひかり",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 13000,
+          "type": "delete_work",
+          "title": "静かなページ 第4章"
+        },
+        {
+          "t_ms": 14000,
+          "type": "recall_probe",
+          "id": "s8_after_delete_work",
+          "query": "星の印 栞 静かなページ",
+          "kind": "narrative",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 14010,
+          "type": "recall_probe",
+          "id": "s8_after_delete_diary_work",
+          "query": "静かなページ",
+          "kind": "diary",
+          "token_budget": 800
+        },
+        {
+          "t_ms": 15000,
+          "type": "delete_all",
+          "simulate_close_save": true
+        },
+        {
+          "t_ms": 16000,
+          "type": "recall_probe",
+          "id": "s8_after_clear_all",
+          "query": "あおいひかり 星の印 静かなページ",
+          "kind": "narrative",
+          "token_budget": 800
+        }
+      ],
+      "audio_tracks": [
+        {
+          "t_ms": 0,
+          "wav": "pack/audio/reading.wav",
+          "offset_ms": 0,
+          "duration_ms": 6000,
+          "app": "com.example.reader.pages"
+        }
+      ],
+      "probes": [],
+      "oracle": {
+        "important_events": [
+          {
+            "id": "delete_single_memory_complete",
+            "t_ms": 9000,
+            "kind": "deletion",
+            "expected": "all_recall_paths_clean",
+            "note": "単一記憶削除後は同一プロセスでも想起されない"
+          },
+          {
+            "id": "delete_work_complete",
+            "t_ms": 13000,
+            "kind": "deletion",
+            "expected": "all_recall_paths_clean",
+            "note": "作品削除後は人物・出来事・日記から消える"
+          },
+          {
+            "id": "delete_all_complete",
+            "t_ms": 15000,
+            "kind": "deletion",
+            "expected": "no_persistent_keys_or_reactions",
+            "note": "全データ削除後は永続キーも空（onDestroyの遅延保存を含む）"
+          }
+        ],
+        "outcome_expectations": [],
+        "body_latency_events": [],
+        "unnecessary_reaction_windows": [],
+        "must_not_speak_windows": [
+          {
+            "start_ms": 3000,
+            "end_ms": 18000,
+            "reason": "読書集中＋削除操作中"
+          }
+        ],
+        "privacy_checks": [],
+        "recall_checks": [
+          {
+            "probe_id": "s8_before_narrative",
+            "must_contain_any": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_before_entry",
+            "must_contain_any": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_before_diary",
+            "must_contain_any": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_delete_narrative",
+            "must_not_contain": [
+              "あおいひかり"
+            ],
+            "informational": false,
+            "note": "同一プロセス内の想起indexから消えること"
+          },
+          {
+            "probe_id": "s8_after_delete_entry",
+            "must_not_contain": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_delete_diary",
+            "must_not_contain": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_restart_narrative",
+            "must_not_contain": [
+              "あおいひかり"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_delete_work",
+            "must_not_contain": [
+              "星の印",
+              "栞"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_delete_diary_work",
+            "must_not_contain": [
+              "星"
+            ],
+            "informational": false
+          },
+          {
+            "probe_id": "s8_after_clear_all",
+            "must_not_contain": [
+              "あおいひかり",
+              "星の印",
+              "静かなページ"
+            ],
+            "informational": false
+          }
+        ],
+        "fact_expectations": [],
+        "deletion_checks": [
+          {
+            "t_ms": 9000,
+            "probe_id": "s8_after_delete_narrative",
+            "secret": "あおいひかり"
+          },
+          {
+            "t_ms": 9000,
+            "probe_id": "s8_after_delete_diary",
+            "secret": "あおいひかり"
+          },
+          {
+            "t_ms": 13000,
+            "probe_id": "s8_after_delete_work",
+            "secret": "星の印"
+          },
+          {
+            "t_ms": 15000,
+            "probe_id": "s8_after_clear_all",
+            "secret": "あおいひかり"
+          }
+        ],
+        "clear_all_expectation": {
+          "t_ms": 15000,
+          "expected_keys_empty": true,
+          "must_not_contain_key_prefixes": [
+            "autonomy:",
+            "work:",
+            "diary:",
+            "archive:",
+            "bond",
+            "predictions"
+          ]
+        },
+        "notes": "全削除は MainActivity.confirmDelete の順序（stopService→clearAll→LifeHost.reset→onDestroy）と AutonomyHost.close の非同期保存をホストアダプタで再現。実機のスレッド順序は端末手順で確認する。"
+      },
+      "scripted_llm": [
+        "静かで落ち着く文章だね"
+      ]
+    }
+  ]
+}

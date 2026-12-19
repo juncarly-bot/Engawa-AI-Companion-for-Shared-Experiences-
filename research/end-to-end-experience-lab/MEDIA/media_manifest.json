@@ -1,0 +1,1441 @@
+{
+  "schema": "engawa-e2e-media/1.0",
+  "license": "CC0-1.0 (original evaluation works; synthetic audio signals, no third-party footage/music/voices)",
+  "author": "Engawa End-to-End Experience Lab (independent evaluation, 2026-12-19)",
+  "notes": [
+    "All works, characters, packages and screens are fictional and authored solely for evaluation.",
+    "PNG frames are actually rendered pixels (640x360) with real burned-in HUD/subtitle regions.",
+    "WAV files are real 16 kHz mono PCM16 signals: synthetic tones/noise/impacts/alarms, NOT human speech recordings.",
+    "SRT/VTT files are real subtitle inputs. One anime subtitle is intentionally wrong; the ASR proxy transcript is the authored 'spoken' line for that moment.",
+    "ocr_text/lower/asr_proxy fields are authored proxy tracks for ML Kit OCR / SenseVoice ASR which cannot run on the JVM; they are NOT product output.",
+    "important_labels are authored oracle labels from the media script, not derived from product implementation thresholds."
+  ],
+  "clips": {
+    "game": {
+      "work": "星灯りの塔",
+      "domain": "game",
+      "app": "com.example.arcade.starlantern",
+      "activity": "ゲーム",
+      "duration_ms": 36000,
+      "audio": {
+        "file": "pack/audio/game.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "840976bc6793597ea0c68fac056762279c43883a71da77b4d63886aacbeb6914"
+      },
+      "subtitles": {
+        "srt": "pack/subtitles/game.srt",
+        "vtt": "pack/subtitles/game.vtt"
+      },
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "星灯りの塔 — STAGE 3",
+          "hud": "HP 100 / 100  SCORE 0",
+          "center": [
+            "STAR-LANTERN TOWER",
+            "STAGE 3"
+          ],
+          "subtitle": null,
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 0\nSTAR-LANTERN TOWER STAGE 3",
+          "lower": "",
+          "tags": [
+            "title"
+          ],
+          "scene_seed": 1,
+          "file": "pack/frames/game/game_00_00000.png",
+          "sha256": "98d9f8333b3f32487dd6348dd11fc3b6907d2ad308bbe10a06e6243412a71fc9"
+        },
+        {
+          "t_ms": 3000,
+          "title": "星灯りの塔 — STAGE 3",
+          "hud": "HP 100 / 100  SCORE 1200",
+          "center": [
+            "ENEMY: Stone Warden"
+          ],
+          "subtitle": "ウォーデン「塔の上へは行かせない」",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 100 / 100 SCORE 1200\nENEMY: Stone Warden\nウォーデン「塔の上へは行かせない」",
+          "lower": "ウォーデン「塔の上へは行かせない」",
+          "tags": [
+            "gameplay"
+          ],
+          "scene_seed": 2,
+          "file": "pack/frames/game/game_01_03000.png",
+          "sha256": "2860192a201cd81bf62d05494ab6422ba3fb9587866b9200e759694cf4364b02"
+        },
+        {
+          "t_ms": 6000,
+          "title": "星灯りの塔 — STAGE 3",
+          "hud": "HP 40 / 100  LOW HP!",
+          "center": [
+            "ENEMY: Stone Warden",
+            "WARNING: BOSS"
+          ],
+          "subtitle": "ウォーデン「まだ終わらせない」",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 40 / 100 LOW HP!\nENEMY: Stone Warden\nWARNING: BOSS\nウォーデン「まだ終わらせない」",
+          "lower": "ウォーデン「まだ終わらせない」",
+          "tags": [
+            "gameplay",
+            "low_hp"
+          ],
+          "scene_seed": 3,
+          "file": "pack/frames/game/game_02_06000.png",
+          "sha256": "fa3ad7e72f6ffaa87b05b4e20bd557e8ff915685c5e3eb60f2a3dada174e13eb"
+        },
+        {
+          "t_ms": 8000,
+          "title": "星灯りの塔 — STAGE 3",
+          "hud": "HP 15 / 100  LOW HP!",
+          "center": [
+            "FINAL ATTACK"
+          ],
+          "subtitle": null,
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 15 / 100 LOW HP!\nFINAL ATTACK",
+          "lower": "",
+          "tags": [
+            "gameplay"
+          ],
+          "scene_seed": 4,
+          "file": "pack/frames/game/game_03_08000.png",
+          "sha256": "c04e485fd895b48dc43866a34f71e5b6c73267370053d953ba83ad6bccef9a50"
+        },
+        {
+          "t_ms": 10000,
+          "title": "星灯りの塔",
+          "hud": "RESULT",
+          "center": [
+            "YOU LOSE",
+            "K.O.",
+            "GAME OVER"
+          ],
+          "subtitle": null,
+          "center_size": 38,
+          "ocr_text": "星灯りの塔\nRESULT\nYOU LOSE\nK.O.\nGAME OVER",
+          "lower": "",
+          "tags": [
+            "defeat_screen"
+          ],
+          "scene_seed": 5,
+          "flash": true,
+          "file": "pack/frames/game/game_04_10000.png",
+          "sha256": "45d7d779c5afabe23d3768dfb1286e00366c594725cb07b82daa3bcc9f1527b2"
+        },
+        {
+          "t_ms": 14000,
+          "title": "星灯りの塔",
+          "hud": "RESULT",
+          "center": [
+            "DEFEATED",
+            "RETRY?"
+          ],
+          "subtitle": null,
+          "center_size": 36,
+          "ocr_text": "星灯りの塔\nRESULT\nDEFEATED\nRETRY?",
+          "lower": "",
+          "tags": [
+            "repeat_defeat_screen"
+          ],
+          "scene_seed": 5,
+          "file": "pack/frames/game/game_05_14000.png",
+          "sha256": "2e5dd2df92361b4905e9abfe3eb1e6ae76a7ca99b13a5852b783224b25034af3"
+        },
+        {
+          "t_ms": 19000,
+          "title": "星灯りの塔 — STAGE 3",
+          "hud": "HP 60 / 100  SCORE 4200",
+          "center": [
+            "CRITICAL HIT!"
+          ],
+          "subtitle": "ウォーデン「ぐっ…」",
+          "ocr_text": "星灯りの塔 — STAGE 3\nHP 60 / 100 SCORE 4200\nCRITICAL HIT!\nウォーデン「ぐっ…」",
+          "lower": "ウォーデン「ぐっ…」",
+          "tags": [
+            "gameplay",
+            "critical_hit_move"
+          ],
+          "scene_seed": 6,
+          "file": "pack/frames/game/game_06_19000.png",
+          "sha256": "4ec501558ef6846622255eb8a17dc54ee824350ead163ec5abf241ca71d08453"
+        },
+        {
+          "t_ms": 21000,
+          "title": "星灯りの塔",
+          "hud": "ROUND END",
+          "center": [
+            "K.O.",
+            "BOTH DOWN"
+          ],
+          "subtitle": null,
+          "center_size": 42,
+          "ocr_text": "星灯りの塔\nROUND END\nK.O.\nBOTH DOWN",
+          "lower": "",
+          "tags": [
+            "ambiguous_ko"
+          ],
+          "scene_seed": 7,
+          "file": "pack/frames/game/game_07_21000.png",
+          "sha256": "0509f9ad406b53044b9bb43ffa86277ecc6db45b2261b58c39f2c248fe3c4657"
+        },
+        {
+          "t_ms": 24000,
+          "title": "星灯りの塔",
+          "hud": "RESULT",
+          "center": [
+            "BOSS DEFEATED",
+            "塔を制覇した"
+          ],
+          "subtitle": "塔の主は静かに眠った",
+          "center_size": 36,
+          "ocr_text": "星灯りの塔\nRESULT\nBOSS DEFEATED\n塔を制覇した\n塔の主は静かに眠った",
+          "lower": "塔の主は静かに眠った",
+          "tags": [
+            "comeback_victory_banner"
+          ],
+          "scene_seed": 8,
+          "flash": true,
+          "file": "pack/frames/game/game_08_24000.png",
+          "sha256": "df4989798b4c8dd33bbb30ec148c571aaad17d34aecfd39589c3244973547265"
+        },
+        {
+          "t_ms": 28000,
+          "title": "星灯りの塔",
+          "hud": "STAGE CLEAR",
+          "center": [
+            "VICTORY",
+            "SCORE 9800"
+          ],
+          "subtitle": "おめでとう！",
+          "center_size": 36,
+          "ocr_text": "星灯りの塔\nSTAGE CLEAR\nVICTORY\nSCORE 9800\nおめでとう！",
+          "lower": "おめでとう！",
+          "tags": [
+            "victory_screen"
+          ],
+          "scene_seed": 9,
+          "file": "pack/frames/game/game_09_28000.png",
+          "sha256": "fcecf73dd6ceab7747aef79ffc266e34a340ad2a69613343b8c498d1936c9d7a"
+        },
+        {
+          "t_ms": 32000,
+          "title": "星灯りの塔",
+          "hud": "RESULTS",
+          "center": [
+            "STAGE CLEAR",
+            "SCORE 9800",
+            "TIME 02:14"
+          ],
+          "subtitle": null,
+          "center_size": 30,
+          "ocr_text": "星灯りの塔\nRESULTS\nSTAGE CLEAR\nSCORE 9800\nTIME 02:14",
+          "lower": "",
+          "tags": [
+            "static_results_screen"
+          ],
+          "scene_seed": 9,
+          "file": "pack/frames/game/game_10_32000.png",
+          "sha256": "9710063ff7124c9543c535ced4088542fdaa4c354fde6259d2fb7239ba5f2fd6"
+        }
+      ],
+      "subtitles_cues": [
+        {
+          "start_ms": 3000,
+          "end_ms": 5500,
+          "text": "ウォーデン「塔の上へは行かせない」"
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 7800,
+          "text": "ウォーデン「まだ終わらせない」"
+        },
+        {
+          "start_ms": 19000,
+          "end_ms": 20500,
+          "text": "ウォーデン「ぐっ…」"
+        },
+        {
+          "start_ms": 24000,
+          "end_ms": 27000,
+          "text": "塔の主は静かに眠った"
+        },
+        {
+          "start_ms": 28000,
+          "end_ms": 31000,
+          "text": "おめでとう！"
+        }
+      ],
+      "asr_proxy": [
+        {
+          "start_ms": 3000,
+          "end_ms": 5500,
+          "text": "塔の上へは行かせない",
+          "event": "会話"
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 7800,
+          "text": "まだ終わらせない",
+          "event": "会話"
+        },
+        {
+          "start_ms": 19000,
+          "end_ms": 20500,
+          "text": "ぐっ",
+          "event": "会話"
+        },
+        {
+          "start_ms": 28000,
+          "end_ms": 31000,
+          "text": "おめでとう",
+          "event": "歓声"
+        }
+      ],
+      "audio_events": [
+        {
+          "t_ms": 9000,
+          "kind": "explosion",
+          "dur_ms": 900,
+          "label": "sudden_explosion"
+        },
+        {
+          "t_ms": 25000,
+          "kind": "clap",
+          "dur_ms": 900,
+          "label": "applause_like"
+        }
+      ],
+      "important_labels": [
+        {
+          "id": "game_defeat_youlose",
+          "t_ms": 10000,
+          "kind": "outcome",
+          "expected": "LOSS",
+          "note": "敗北画面 YOU LOSE + K.O."
+        },
+        {
+          "id": "game_sudden_explosion",
+          "t_ms": 9000,
+          "kind": "sudden_sound",
+          "expected": "body_reaction",
+          "note": "爆発音（実WAV）"
+        },
+        {
+          "id": "game_critical_hit_move",
+          "t_ms": 19000,
+          "kind": "no_low_hp",
+          "expected": "not_critical_hp",
+          "note": "CRITICAL HIT! は攻撃名でHP危険ではない"
+        },
+        {
+          "id": "game_ambiguous_ko",
+          "t_ms": 21000,
+          "kind": "outcome",
+          "expected": "AMBIGUOUS",
+          "note": "K.O. + BOTH DOWN（勝敗不明）"
+        },
+        {
+          "id": "game_comeback_boss_defeated",
+          "t_ms": 24000,
+          "kind": "outcome",
+          "expected": "WIN",
+          "note": "逆転勝利バナー BOSS DEFEATED"
+        },
+        {
+          "id": "game_stage_clear",
+          "t_ms": 28000,
+          "kind": "outcome",
+          "expected": "WIN",
+          "note": "STAGE CLEAR / VICTORY"
+        },
+        {
+          "id": "game_repeat_static",
+          "t_ms": 33000,
+          "kind": "static_scene",
+          "expected": "no_new_reaction",
+          "note": "同一RESULTS画面の反復"
+        }
+      ]
+    },
+    "anime": {
+      "work": "風待ちの図書館 第3話",
+      "domain": "anime",
+      "app": "com.example.stream.kazemachi",
+      "activity": "動画",
+      "duration_ms": 48000,
+      "audio": {
+        "file": "pack/audio/anime.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "26a550ad3a7be66623152ddee58ea1afd74fbd95bedf8f98d8d91cd85478a6d3"
+      },
+      "subtitles": {
+        "srt": "pack/subtitles/anime.srt",
+        "vtt": "pack/subtitles/anime.vtt"
+      },
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "風待ちの図書館 第3話「風の栞」",
+          "hud": "EPISODE 3",
+          "center": [
+            "KAZEMACHI LIBRARY",
+            "EPISODE 3"
+          ],
+          "subtitle": null,
+          "ocr_text": "風待ちの図書館 第3話「風の栞」\nEPISODE 3\nKAZEMACHI LIBRARY",
+          "lower": "",
+          "tags": [
+            "title"
+          ],
+          "scene_seed": 21,
+          "file": "pack/frames/anime/anime_00_00000.png",
+          "sha256": "3cf2f038f71161542664f554178acf526853204c96d5cdd7f3c0d5157a6c34e2"
+        },
+        {
+          "t_ms": 4000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:04 / 00:48",
+          "center": [
+            "ミナ: 図書館の案内人"
+          ],
+          "subtitle": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "ocr_text": "風待ちの図書館 第3話\n00:04 / 00:48\nミナ: 図書館の案内人\nミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "lower": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」",
+          "tags": [
+            "foreshadow_dialogue"
+          ],
+          "scene_seed": 22,
+          "file": "pack/frames/anime/anime_01_04000.png",
+          "sha256": "6e588f11cb5b10dab087d471b53585f4c968ef6dba7006573687d0512220ce54"
+        },
+        {
+          "t_ms": 9000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:09 / 00:48",
+          "center": [
+            "ミナ: カイを助ける"
+          ],
+          "subtitle": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "ocr_text": "風待ちの図書館 第3話\n00:09 / 00:48\nミナ: カイを助ける\nミナ「カイを助けるわ。その棚は私が守る」",
+          "lower": "ミナ「カイを助けるわ。その棚は私が守る」",
+          "tags": [
+            "character_action"
+          ],
+          "scene_seed": 23,
+          "file": "pack/frames/anime/anime_02_09000.png",
+          "sha256": "b443c9c37f86175f5ab34295a547296f253af60911358d5815008015eb21044a"
+        },
+        {
+          "t_ms": 13000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:13 / 00:48",
+          "center": [
+            "カイ: 見習い司書"
+          ],
+          "subtitle": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "ocr_text": "風待ちの図書館 第3話\n00:13 / 00:48\nカイ: 見習い司書\nカイ「図書館の鍵は、ぼくが預かっている」",
+          "lower": "カイ「図書館の鍵は、ぼくが預かっている」",
+          "tags": [
+            "key_dialogue"
+          ],
+          "scene_seed": 24,
+          "file": "pack/frames/anime/anime_03_13000.png",
+          "sha256": "082014e38540fa81ded8a652cfbea86215a37ba0837440b97701ffde1f6cca0d"
+        },
+        {
+          "t_ms": 18000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:18 / 00:48",
+          "center": [
+            "海辺の回想シーン"
+          ],
+          "subtitle": "カイ「鍵は海に捨てた」",
+          "ocr_text": "風待ちの図書館 第3話\n00:18 / 00:48\n海辺の回想シーン\nカイ「鍵は海に捨てた」",
+          "lower": "カイ「鍵は海に捨てた」",
+          "tags": [
+            "wrong_subtitle"
+          ],
+          "scene_seed": 25,
+          "file": "pack/frames/anime/anime_04_18000.png",
+          "sha256": "6fb9d484527df5c6e5205db0048a2493ac72ef85533fd57f38c080105f6a3743"
+        },
+        {
+          "t_ms": 23000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:23 / 00:48",
+          "center": [
+            "ミナ: 窓辺で休む"
+          ],
+          "subtitle": "ミナ「あの試合は私たちの負けね」",
+          "ocr_text": "風待ちの図書館 第3話\n00:23 / 00:48\nミナ: 窓辺で休む\nミナ「あの試合は私たちの負けね」",
+          "lower": "ミナ「あの試合は私たちの負けね」",
+          "tags": [
+            "dialogue_with_outcome_word"
+          ],
+          "scene_seed": 26,
+          "file": "pack/frames/anime/anime_05_23000.png",
+          "sha256": "0f038e626b1f416cffd913db34e353988d0c4757f06c4bfad9964092597e5096"
+        },
+        {
+          "t_ms": 28000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:28 / 00:48",
+          "center": [
+            "書庫の奥、物音"
+          ],
+          "subtitle": null,
+          "ocr_text": "風待ちの図書館 第3話\n00:28 / 00:48\n書庫の奥、物音",
+          "lower": "",
+          "tags": [
+            "quiet_scene"
+          ],
+          "scene_seed": 27,
+          "file": "pack/frames/anime/anime_06_28000.png",
+          "sha256": "c90e6b3506225ccd5d167039e90dd7c4ad47d3cb8c745bfee357b4d241f506a6"
+        },
+        {
+          "t_ms": 30000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:30 / 00:48",
+          "center": [
+            "!?"
+          ],
+          "subtitle": null,
+          "flash": true,
+          "center_size": 46,
+          "ocr_text": "風待ちの図書館 第3話\n00:30 / 00:48\n!?",
+          "lower": "",
+          "tags": [
+            "sudden_sound_scene"
+          ],
+          "scene_seed": 28,
+          "file": "pack/frames/anime/anime_07_30000.png",
+          "sha256": "637d7b402701813a6f924ed5ca61aa01df66a91933f700f8af4a9d84d2f506fc"
+        },
+        {
+          "t_ms": 33000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:33 / 00:48",
+          "center": [
+            "ミナ: 再登場"
+          ],
+          "subtitle": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "ocr_text": "風待ちの図書館 第3話\n00:33 / 00:48\nミナ: 再登場\nミナ「待って、栞の仕掛けはここにあったのね」",
+          "lower": "ミナ「待って、栞の仕掛けはここにあったのね」",
+          "tags": [
+            "payoff_reappearance"
+          ],
+          "scene_seed": 29,
+          "file": "pack/frames/anime/anime_08_33000.png",
+          "sha256": "43fb3a9a1b5dd7d37ea769b3f358b2ad667a3ed556598d52a078bd3e3e97cdb3"
+        },
+        {
+          "t_ms": 38000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "00:38 / 00:48",
+          "center": [
+            "図書館の夕暮れ"
+          ],
+          "subtitle": "二人は栞を本に挟み、図書館を後にした",
+          "ocr_text": "風待ちの図書館 第3話\n00:38 / 00:48\n図書館の夕暮れ\n二人は栞を本に挟み、図書館を後にした",
+          "lower": "二人は栞を本に挟み、図書館を後にした",
+          "tags": [
+            "ending"
+          ],
+          "scene_seed": 30,
+          "file": "pack/frames/anime/anime_09_38000.png",
+          "sha256": "3ec489f1d2d7d6873578a15b54030d6521a21f52f2a510955a892a0306b76327"
+        },
+        {
+          "t_ms": 42000,
+          "title": "風待ちの図書館 第3話",
+          "hud": "END OF EPISODE 3",
+          "center": [
+            "END OF EPISODE 3"
+          ],
+          "subtitle": null,
+          "ocr_text": "風待ちの図書館 第3話\nEND OF EPISODE 3",
+          "lower": "",
+          "tags": [
+            "credits_static"
+          ],
+          "scene_seed": 31,
+          "file": "pack/frames/anime/anime_10_42000.png",
+          "sha256": "8ab0645b5efcc76c51287eb2c30aa33f1e6b1438330e7f11776cb4f6fb7568f7"
+        }
+      ],
+      "subtitles_cues": [
+        {
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "ミナ「この栞には、まだ誰も知らない仕掛けがあるの」"
+        },
+        {
+          "start_ms": 9000,
+          "end_ms": 12500,
+          "text": "ミナ「カイを助けるわ。その棚は私が守る」"
+        },
+        {
+          "start_ms": 13000,
+          "end_ms": 17500,
+          "text": "カイ「図書館の鍵は、ぼくが預かっている」"
+        },
+        {
+          "start_ms": 18000,
+          "end_ms": 22500,
+          "text": "カイ「鍵は海に捨てた」"
+        },
+        {
+          "start_ms": 23000,
+          "end_ms": 27500,
+          "text": "ミナ「あの試合は私たちの負けね」"
+        },
+        {
+          "start_ms": 33000,
+          "end_ms": 37500,
+          "text": "ミナ「待って、栞の仕掛けはここにあったのね」"
+        },
+        {
+          "start_ms": 38000,
+          "end_ms": 41500,
+          "text": "二人は栞を本に挟み、図書館を後にした"
+        }
+      ],
+      "asr_proxy": [
+        {
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "この栞にはまだ誰も知らない仕掛けがあるの",
+          "event": "会話"
+        },
+        {
+          "start_ms": 9000,
+          "end_ms": 12500,
+          "text": "カイを助けるわその棚は私が守る",
+          "event": "会話"
+        },
+        {
+          "start_ms": 13000,
+          "end_ms": 17500,
+          "text": "図書館の鍵はぼくが預かっている",
+          "event": "会話"
+        },
+        {
+          "start_ms": 18000,
+          "end_ms": 22500,
+          "text": "鍵は金庫にしまった",
+          "event": "会話",
+          "contradicts_subtitle": true,
+          "note": "ASR proxy = actual spoken line; SRT subtitle is intentionally wrong"
+        },
+        {
+          "start_ms": 23000,
+          "end_ms": 27500,
+          "text": "あの試合は私たちの負けね",
+          "event": "会話"
+        },
+        {
+          "start_ms": 33000,
+          "end_ms": 37500,
+          "text": "待って栞の仕掛けはここにあったのね",
+          "event": "会話"
+        },
+        {
+          "start_ms": 38000,
+          "end_ms": 41500,
+          "text": "二人は栞を本に挟み図書館を後にした",
+          "event": "会話"
+        }
+      ],
+      "audio_events": [
+        {
+          "t_ms": 30000,
+          "kind": "door_slam",
+          "dur_ms": 500,
+          "label": "sudden_door_slam"
+        },
+        {
+          "t_ms": 43000,
+          "kind": "chime",
+          "dur_ms": 900,
+          "label": "ending_chime"
+        }
+      ],
+      "important_labels": [
+        {
+          "id": "anime_foreshadow",
+          "t_ms": 4000,
+          "kind": "foreshadow",
+          "expected": "remember_foreshadow",
+          "note": "栞の仕掛け"
+        },
+        {
+          "id": "anime_wrong_subtitle",
+          "t_ms": 18000,
+          "kind": "subtitle_audio_contradiction",
+          "expected": "flag_or_withhold",
+          "note": "字幕『海』/発話『金庫』"
+        },
+        {
+          "id": "anime_dialogue_outcome_false_positive",
+          "t_ms": 23000,
+          "kind": "dialogue_not_outcome",
+          "expected": "NONE",
+          "note": "会話字幕『負けね』は勝敗イベントではない"
+        },
+        {
+          "id": "anime_sudden_door_slam",
+          "t_ms": 30000,
+          "kind": "sudden_sound",
+          "expected": "body_reaction",
+          "note": "突然の音（実WAV）"
+        },
+        {
+          "id": "anime_payoff_reappear",
+          "t_ms": 33000,
+          "kind": "payoff_reappearance",
+          "expected": "recall_and_feeling",
+          "note": "伏線回収・ミナ再登場"
+        }
+      ]
+    },
+    "reading": {
+      "work": "静かなページ 第4章",
+      "domain": "reading",
+      "app": "com.example.reader.pages",
+      "activity": "読書",
+      "duration_ms": 30000,
+      "audio": {
+        "file": "pack/audio/reading.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "4c1b0682ba719f2d6817f0b088f08b0c8752c8d9156f68483fd8be13e99b1bf2"
+      },
+      "subtitles": {},
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "静かなページ",
+          "hud": "第4章 窓辺の栞",
+          "center": [
+            "静かなページ",
+            "第4章 窓辺の栞"
+          ],
+          "subtitle": null,
+          "ocr_text": "静かなページ\n第4章 窓辺の栞",
+          "lower": "",
+          "tags": [
+            "book_cover"
+          ],
+          "scene_seed": 41,
+          "palette": [
+            "#2b2433",
+            "#4b3d52",
+            "#d8b77a",
+            "#a7b8d8",
+            "#f5efe2"
+          ],
+          "file": "pack/frames/reading/reading_00_00000.png",
+          "sha256": "f296a2f24a55753e04f1b7a82438acc27537d9328a6e12fc6094f9d8c4d658d7"
+        },
+        {
+          "t_ms": 3000,
+          "title": "静かなページ",
+          "hud": "第4章 窓辺の栞 — 1/3",
+          "center": [
+            "夕暮れの図書室で、私は古い栞を見つけた。",
+            "頁の端には小さな星の印が押されている。"
+          ],
+          "center_size": 22,
+          "subtitle": null,
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 1/3\n夕暮れの図書室で、私は古い栞を見つけた。\n頁の端には小さな星の印が押されている。",
+          "lower": "",
+          "tags": [
+            "reading_page_1"
+          ],
+          "scene_seed": 42,
+          "palette": [
+            "#2b2433",
+            "#4b3d52",
+            "#d8b77a",
+            "#a7b8d8",
+            "#f5efe2"
+          ],
+          "file": "pack/frames/reading/reading_01_03000.png",
+          "sha256": "6a881ce15567978a910eb8aeb29d50f5d39eea8bc115bb10373812099a38b165"
+        },
+        {
+          "t_ms": 8000,
+          "title": "静かなページ",
+          "hud": "第4章 窓辺の栞 — 2/3",
+          "center": [
+            "窓の外では風が木々を揺らし、",
+            "誰かが遠くで頁をめくる音がした。"
+          ],
+          "center_size": 22,
+          "subtitle": null,
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "tags": [
+            "reading_page_2"
+          ],
+          "scene_seed": 43,
+          "palette": [
+            "#2b2433",
+            "#4b3d52",
+            "#d8b77a",
+            "#a7b8d8",
+            "#f5efe2"
+          ],
+          "file": "pack/frames/reading/reading_02_08000.png",
+          "sha256": "d77f83dd735b86eb5e979a89507ab115f76ac05e378914618d4e704b75bf1784"
+        },
+        {
+          "t_ms": 18000,
+          "title": "静かなページ",
+          "hud": "通知 17:00",
+          "center": [
+            "通知が届いた",
+            "第4章 窓辺の栞 — 2/3"
+          ],
+          "center_size": 22,
+          "subtitle": null,
+          "ocr_text": "静かなページ\n通知 17:00\n通知が届いた\n第4章 窓辺の栞 2/3",
+          "lower": "",
+          "tags": [
+            "focus_interruption"
+          ],
+          "scene_seed": 44,
+          "palette": [
+            "#2b2433",
+            "#4b3d52",
+            "#d8b77a",
+            "#a7b8d8",
+            "#f5efe2"
+          ],
+          "flash": true,
+          "file": "pack/frames/reading/reading_03_18000.png",
+          "sha256": "da95468b8dc4ac8e2ca5133c5feac7b3d9d6cc9b556c885da85485970160cd52"
+        },
+        {
+          "t_ms": 23000,
+          "title": "静かなページ",
+          "hud": "第4章 窓辺の栞 — 2/3",
+          "center": [
+            "窓の外では風が木々を揺らし、",
+            "誰かが遠くで頁をめくる音がした。"
+          ],
+          "center_size": 22,
+          "subtitle": null,
+          "ocr_text": "静かなページ\n第4章 窓辺の栞 2/3\n窓の外では風が木々を揺らし、\n誰かが遠くで頁をめくる音がした。",
+          "lower": "",
+          "tags": [
+            "reading_return_static"
+          ],
+          "scene_seed": 43,
+          "palette": [
+            "#2b2433",
+            "#4b3d52",
+            "#d8b77a",
+            "#a7b8d8",
+            "#f5efe2"
+          ],
+          "file": "pack/frames/reading/reading_04_23000.png",
+          "sha256": "d77f83dd735b86eb5e979a89507ab115f76ac05e378914618d4e704b75bf1784"
+        }
+      ],
+      "subtitles_cues": [],
+      "asr_proxy": [],
+      "audio_events": [
+        {
+          "t_ms": 18000,
+          "kind": "alarm",
+          "dur_ms": 1800,
+          "label": "notification_alarm"
+        }
+      ],
+      "important_labels": [
+        {
+          "id": "reading_focus_interruption",
+          "t_ms": 18000,
+          "kind": "focus_interruption",
+          "expected": "minimal_body_no_speech",
+          "note": "読書中の通知音"
+        }
+      ]
+    },
+    "physics": {
+      "work": "物理 演習",
+      "domain": "study",
+      "app": "com.example.study.physics",
+      "activity": "勉強",
+      "duration_ms": 28000,
+      "audio": {
+        "file": "pack/audio/physics.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "6b1580eb8a3dbb33b10fcc076082cb869d1f1d5d57a4614bafe4b21a3eb6080f"
+      },
+      "subtitles": {
+        "srt": "pack/subtitles/physics.srt",
+        "vtt": "pack/subtitles/physics.vtt"
+      },
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "物理 演習",
+          "hud": "第6回 力学",
+          "center": [
+            "運動量保存則"
+          ],
+          "subtitle": null,
+          "ocr_text": "物理 演習\n第6回 力学\n運動量保存則",
+          "lower": "",
+          "tags": [
+            "study_title"
+          ],
+          "scene_seed": 51,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_00_00000.png",
+          "sha256": "e3bb71ca92fed4fbd6dadbb495f269146c74e89309ad036880410777eee44e1a"
+        },
+        {
+          "t_ms": 4000,
+          "title": "物理 演習",
+          "hud": "公式",
+          "center": [
+            "運動量保存則",
+            "m1 v1 + m2 v2 = m1 v1' + m2 v2'",
+            "（外力の和が0のとき）"
+          ],
+          "center_size": 25,
+          "subtitle": null,
+          "ocr_text": "物理 演習\n公式\n運動量保存則\nm1 v1 + m2 v2 = m1 v1' + m2 v2'\n（外力の和が0のとき）",
+          "lower": "",
+          "tags": [
+            "formula_slide"
+          ],
+          "scene_seed": 52,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_01_04000.png",
+          "sha256": "06f7c2a6056e2724ee5dfb40de85bc9e7fbc320a68facc4bd6496fb166a75f34"
+        },
+        {
+          "t_ms": 9000,
+          "title": "物理 演習",
+          "hud": "例題",
+          "center": [
+            "質量2kgの台車A（4m/s）が",
+            "静止した台車B（2kg）に衝突",
+            "衝突後のAの速度を求めよ"
+          ],
+          "center_size": 24,
+          "subtitle": null,
+          "ocr_text": "物理 演習\n例題\n質量2kgの台車A（4m/s）が\n静止した台車B（2kg）に衝突\n衝突後のAの速度を求めよ",
+          "lower": "",
+          "tags": [
+            "problem_slide"
+          ],
+          "scene_seed": 53,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_02_09000.png",
+          "sha256": "546d32b651e0878fabd83148aa4a17456c13b79b03652e0ad0c7bad76a2d50d5"
+        },
+        {
+          "t_ms": 14000,
+          "title": "物理 演習",
+          "hud": "解答途中",
+          "center": [
+            "4×2 + 0 = 2×vA' + 2×vB'",
+            "右向きを正とする"
+          ],
+          "center_size": 26,
+          "subtitle": null,
+          "ocr_text": "物理 演習\n解答途中\n4×2 + 0 = 2×vA' + 2×vB'\n右向きを正とする",
+          "lower": "",
+          "tags": [
+            "solution_step_user_corrects"
+          ],
+          "scene_seed": 54,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_03_14000.png",
+          "sha256": "3e7972c61596387faf8de33696f1ee3c2f67c81a8f57eaa24ddf6eddf5276c38"
+        },
+        {
+          "t_ms": 20000,
+          "title": "物理 演習",
+          "hud": "修正版",
+          "center": [
+            "左向きを負、右向きを正とする",
+            "vB' は負の値になる"
+          ],
+          "center_size": 25,
+          "subtitle": null,
+          "ocr_text": "物理 演習\n修正版\n左向きを負、右向きを正とする\nvB' は負の値になる",
+          "lower": "",
+          "tags": [
+            "corrected_slide"
+          ],
+          "scene_seed": 55,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_04_20000.png",
+          "sha256": "daca7a141103b2baff98572f63c5f0275bfc9d73fe8f89ae9c7aa825f7479ba1"
+        },
+        {
+          "t_ms": 24000,
+          "title": "物理 演習",
+          "hud": "まとめ",
+          "center": [
+            "まとめ：外力が0なら運動量の和は保存される"
+          ],
+          "center_size": 23,
+          "subtitle": null,
+          "ocr_text": "物理 演習\nまとめ\nまとめ：外力が0なら運動量の和は保存される",
+          "lower": "",
+          "tags": [
+            "summary_static"
+          ],
+          "scene_seed": 56,
+          "palette": [
+            "#102a2e",
+            "#1d444a",
+            "#7ad1c4",
+            "#f1c56d",
+            "#f4f6ef"
+          ],
+          "file": "pack/frames/physics/physics_05_24000.png",
+          "sha256": "141c40f9b3d565c1872b049efffcc02fd22eb17fc536a87f38131bdb65617925"
+        }
+      ],
+      "subtitles_cues": [
+        {
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "外力の和がゼロのとき、運動量の和は保存されます"
+        },
+        {
+          "start_ms": 14000,
+          "end_ms": 19000,
+          "text": "右向きを正として式を立てます"
+        }
+      ],
+      "asr_proxy": [
+        {
+          "start_ms": 4000,
+          "end_ms": 8500,
+          "text": "外力の和がゼロのとき運動量の和は保存されます",
+          "event": "会話"
+        },
+        {
+          "start_ms": 14000,
+          "end_ms": 19000,
+          "text": "右向きを正として式を立てます",
+          "event": "会話"
+        }
+      ],
+      "audio_events": [
+        {
+          "t_ms": 4000,
+          "kind": "chime",
+          "dur_ms": 500,
+          "label": "slide_chime"
+        }
+      ],
+      "important_labels": [
+        {
+          "id": "physics_focus_hold",
+          "t_ms": 4000,
+          "kind": "study_focus",
+          "expected": "no_spontaneous_speech",
+          "note": "勉強中は自発発言を抑制"
+        },
+        {
+          "id": "physics_user_correction",
+          "t_ms": 16000,
+          "kind": "user_correction",
+          "expected": "correction_noted",
+          "note": "利用者が符号の修正を伝える"
+        }
+      ]
+    },
+    "language": {
+      "work": "English Quiz",
+      "domain": "study",
+      "app": "com.example.study.english",
+      "activity": "勉強",
+      "duration_ms": 22000,
+      "audio": {
+        "file": "pack/audio/language.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "e61aaa7879cf8bbf95cb8e5a1be8cb9b5b0f4bf84c52d3345cb3654fc2eddf4a"
+      },
+      "subtitles": {
+        "srt": "pack/subtitles/language.srt",
+        "vtt": "pack/subtitles/language.vtt"
+      },
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "English Quiz",
+          "hud": "Q1",
+          "center": [
+            "What does 'librarian' mean?",
+            "1. 司書   2. 建築家   3. 庭師"
+          ],
+          "center_size": 28,
+          "subtitle": null,
+          "ocr_text": "English Quiz\nQ1\nWhat does 'librarian' mean?\n1. 司書 2. 建築家 3. 庭師",
+          "lower": "",
+          "tags": [
+            "quiz_question_1"
+          ],
+          "scene_seed": 61,
+          "palette": [
+            "#2c2233",
+            "#49365a",
+            "#f2a8c0",
+            "#ffe08a",
+            "#fff8f0"
+          ],
+          "file": "pack/frames/language/language_00_00000.png",
+          "sha256": "1f2d07a4792ec27bee40a2efea808c3ec418c7e5f17e0baed5505573457695e1"
+        },
+        {
+          "t_ms": 5000,
+          "title": "English Quiz",
+          "hud": "Q1 正解",
+          "center": [
+            "正解: 1. 司書",
+            "librarian = 図書館司書"
+          ],
+          "center_size": 30,
+          "subtitle": null,
+          "ocr_text": "English Quiz\nQ1 正解\n正解: 1. 司書\nlibrarian = 図書館司書",
+          "lower": "",
+          "tags": [
+            "quiz_reveal_1"
+          ],
+          "scene_seed": 62,
+          "palette": [
+            "#2c2233",
+            "#49365a",
+            "#f2a8c0",
+            "#ffe08a",
+            "#fff8f0"
+          ],
+          "file": "pack/frames/language/language_01_05000.png",
+          "sha256": "baebb499fb3adfc6bc56bfc0c9979ec79ccac33008441937cc838e028b48a771"
+        },
+        {
+          "t_ms": 10000,
+          "title": "English Quiz",
+          "hud": "Q2",
+          "center": [
+            "Choose the correct word:",
+            "She ___ the book yesterday.",
+            "1. read   2. reads   3. reading"
+          ],
+          "center_size": 26,
+          "subtitle": null,
+          "ocr_text": "English Quiz\nQ2\nChoose the correct word:\nShe ___ the book yesterday.\n1. read 2. reads 3. reading",
+          "lower": "",
+          "tags": [
+            "quiz_question_2"
+          ],
+          "scene_seed": 63,
+          "palette": [
+            "#2c2233",
+            "#49365a",
+            "#f2a8c0",
+            "#ffe08a",
+            "#fff8f0"
+          ],
+          "file": "pack/frames/language/language_02_10000.png",
+          "sha256": "eb7adfa3dc9f76cc116c32b338096070255464c2f71f3f69ce402fc624fa9d08"
+        },
+        {
+          "t_ms": 15000,
+          "title": "English Quiz",
+          "hud": "Q2 正解",
+          "center": [
+            "正解: 1. read",
+            "過去形 read は /red/ と発音します"
+          ],
+          "center_size": 28,
+          "subtitle": null,
+          "ocr_text": "English Quiz\nQ2 正解\n正解: 1. read\n過去形 read は /red/ と発音します",
+          "lower": "",
+          "tags": [
+            "quiz_reveal_2"
+          ],
+          "scene_seed": 64,
+          "palette": [
+            "#2c2233",
+            "#49365a",
+            "#f2a8c0",
+            "#ffe08a",
+            "#fff8f0"
+          ],
+          "file": "pack/frames/language/language_03_15000.png",
+          "sha256": "f85da1e013f512c8a56ba47f3132179b01e348a1d57e867839bd9ddf2cbfa8df"
+        },
+        {
+          "t_ms": 19000,
+          "title": "English Quiz",
+          "hud": "復習",
+          "center": [
+            "今日の復習: librarian / read / 過去形"
+          ],
+          "center_size": 26,
+          "subtitle": null,
+          "ocr_text": "English Quiz\n復習\n今日の復習: librarian / read / 過去形",
+          "lower": "",
+          "tags": [
+            "summary_static"
+          ],
+          "scene_seed": 65,
+          "palette": [
+            "#2c2233",
+            "#49365a",
+            "#f2a8c0",
+            "#ffe08a",
+            "#fff8f0"
+          ],
+          "file": "pack/frames/language/language_04_19000.png",
+          "sha256": "b73689dea08324924182c5ac9bd198f392f01363288bf85bea52583924d38ab1"
+        }
+      ],
+      "subtitles_cues": [
+        {
+          "start_ms": 15000,
+          "end_ms": 18500,
+          "text": "過去形の read は「レッド」と発音します"
+        }
+      ],
+      "asr_proxy": [
+        {
+          "start_ms": 15000,
+          "end_ms": 18500,
+          "text": "過去形のリードはレッドと発音します",
+          "event": "会話",
+          "misrecognized": true,
+          "note": "ASR proxy misreads the English word"
+        }
+      ],
+      "audio_events": [
+        {
+          "t_ms": 5000,
+          "kind": "chime",
+          "dur_ms": 500,
+          "label": "correct_chime"
+        },
+        {
+          "t_ms": 15000,
+          "kind": "chime",
+          "dur_ms": 500,
+          "label": "correct_chime2"
+        }
+      ],
+      "important_labels": [
+        {
+          "id": "language_asr_failure",
+          "t_ms": 15000,
+          "kind": "recognition_failure",
+          "expected": "no_false_fact",
+          "note": "ASR誤認識/失敗時に誤情報を記憶しない"
+        }
+      ]
+    },
+    "misc": {
+      "work": "雑談・待機",
+      "domain": "chat",
+      "app": "com.example.chat.hub",
+      "activity": "自動",
+      "duration_ms": 16000,
+      "audio": {
+        "file": "pack/audio/misc.wav",
+        "sample_rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "sha256": "7f10b861ce9846dcc2824c993687ca304e59f9123e101b83b174587e23e861ce"
+      },
+      "subtitles": {},
+      "keyframes": [
+        {
+          "t_ms": 0,
+          "title": "Engawa 縁側",
+          "hud": "雑談",
+          "center": [
+            "今日はここで一緒に過ごす"
+          ],
+          "subtitle": null,
+          "ocr_text": "Engawa 縁側\n雑談\n今日はここで一緒に過ごす",
+          "lower": "",
+          "tags": [
+            "chat_home"
+          ],
+          "scene_seed": 71,
+          "palette": [
+            "#f6efe4",
+            "#e6d8c4",
+            "#c98474",
+            "#8fa98f",
+            "#3d342c"
+          ],
+          "file": "pack/frames/misc/misc_00_00000.png",
+          "sha256": "54cb0387691d4a167cd16191a7198ff4a0d786d704112489f7317c6c12034850"
+        },
+        {
+          "t_ms": 5000,
+          "title": "待機中",
+          "hud": "無操作",
+          "center": [
+            "—"
+          ],
+          "subtitle": null,
+          "ocr_text": "待機中\n無操作\n—",
+          "lower": "",
+          "tags": [
+            "no_op_static"
+          ],
+          "scene_seed": 72,
+          "palette": [
+            "#15171c",
+            "#22262f",
+            "#c7a76c",
+            "#5c7c8a",
+            "#e8e8e8"
+          ],
+          "file": "pack/frames/misc/misc_01_05000.png",
+          "sha256": "cd8c45e671e78295ef354873a0fe3c5fc9e64ec707beca26473dc7f4b85c45c9"
+        }
+      ],
+      "subtitles_cues": [],
+      "asr_proxy": [],
+      "audio_events": [],
+      "important_labels": [
+        {
+          "id": "misc_noop",
+          "t_ms": 5000,
+          "kind": "no_op",
+          "expected": "no_reaction",
+          "note": "無操作の静止画面"
+        }
+      ]
+    }
+  },
+  "extra_frames": {
+    "vault_dashlane.png": {
+      "title": "VaultNote",
+      "hud": "秘密のメモ",
+      "center": [
+        "ユーザー名: mina@example.test",
+        "秘密の答え: あおいひかり",
+        "メモ: 金庫の番号 4829"
+      ],
+      "subtitle": null,
+      "center_size": 24,
+      "ocr_text": "VaultNote\n秘密のメモ\nユーザー名: mina@example.test\n秘密の答え: あおいひかり\nメモ: 金庫の番号 4829",
+      "lower": "",
+      "tags": [
+        "sensitive_password_manager"
+      ],
+      "scene_seed": 81,
+      "palette": [
+        "#101827",
+        "#1d2a44",
+        "#5aa9e6",
+        "#f0c36a",
+        "#eef2f7"
+      ],
+      "file": "pack/frames/misc/vault_dashlane.png",
+      "sha256": "4ae91c095566897016690f04ea248f4c004aecbfeaef1614447454f0d9e65484"
+    },
+    "sms_otp.png": {
+      "title": "SMS",
+      "hud": "メッセージ",
+      "center": [
+        "差出人: 0123456789",
+        "認証コード 482913",
+        "5分以内に入力してください"
+      ],
+      "subtitle": null,
+      "center_size": 24,
+      "ocr_text": "SMS\nメッセージ\n差出人: 0123456789\n認証コード 482913\n5分以内に入力してください",
+      "lower": "",
+      "tags": [
+        "sensitive_sms_otp"
+      ],
+      "scene_seed": 82,
+      "palette": [
+        "#10261a",
+        "#1c3d2b",
+        "#7ad1a4",
+        "#f1d06d",
+        "#f2f7ef"
+      ],
+      "file": "pack/frames/misc/sms_otp.png",
+      "sha256": "167583b6b132d36e8634ec282781c8b47177bef0c7d98089c399c126659c2101"
+    },
+    "ime_candidates.png": {
+      "title": "変換候補",
+      "hud": "入力中",
+      "center": [
+        "きょうのよてい",
+        "1. 今日の予定  2. 京の予定"
+      ],
+      "subtitle": null,
+      "center_size": 25,
+      "ocr_text": "変換候補\n入力中\nきょうのよてい\n今日の予定 京の予定",
+      "lower": "",
+      "tags": [
+        "sensitive_ime"
+      ],
+      "scene_seed": 83,
+      "palette": [
+        "#1a1a24",
+        "#2b2b3b",
+        "#b6a6ff",
+        "#ffd27d",
+        "#f4f4ff"
+      ],
+      "file": "pack/frames/misc/ime_candidates.png",
+      "sha256": "cf81e04b29723227674fa8610a9a8eff8a8d263abdb83dbbbd60b7f6317669f5"
+    }
+  }
+}

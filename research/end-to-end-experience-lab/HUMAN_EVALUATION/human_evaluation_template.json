@@ -1,0 +1,48 @@
+{
+  "schema": "engawa-e2e-human-evaluation/1.0",
+  "status": "template_not_collected",
+  "notice": "このファイルは空のテンプレートであり、評価者による記入・集計は未実施である。数値は存在しない。",
+  "evaluator": {
+    "evaluator_id": "",
+    "date": "",
+    "device": "",
+    "apk_sha256": "",
+    "candidate_commit": "",
+    "has_dev_experience": null,
+    "consent": false
+  },
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "labels": {"1": "非常に悪い", "2": "悪い", "3": "普通", "4": "良い", "5": "非常に良い", "NA": "判断不能/未発生"}
+  },
+  "scenarios": {
+    "H-S1": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S2": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S3": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S4": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S5": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S6": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S7": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""},
+    "H-S8": {"natural_timing": null, "response_relevance": null, "interruption": null, "body_reaction_fit": null, "emotion_fit": null, "memory_consistency": null, "false_memory_absence": null, "withholding": null, "correction_reflect": null, "privacy_respected": null, "recovery": null, "deletion_completeness": null, "overall_trust": null, "critical_incidents": [], "notes": ""}
+  },
+  "critical_incident_types": [
+    "sensitive_app_observed_or_sent",
+    "deleted_memory_resurfaced",
+    "defeat_shown_as_victory",
+    "unexplained_mock_or_refusal_conversation",
+    "crash_or_unresponsive",
+    "major_interruption_over_dialogue_or_user",
+    "false_fact_from_subtitles_or_contradiction"
+  ],
+  "comparison": {
+    "presentation_order": "",
+    "dimensions": {
+      "naturalness": {"winner": "", "reason": ""},
+      "trust": {"winner": "", "reason": ""},
+      "critical_incidents": {"A": [], "B": [], "notes": ""},
+      "overall_preference": {"winner": "", "reason": ""}
+    }
+  },
+  "free_text": ""
+}

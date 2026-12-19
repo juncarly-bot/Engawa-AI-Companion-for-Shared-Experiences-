@@ -1,0 +1,2 @@
+# Keep every artifact byte-exact so SHA256SUMS verifies identically on Windows and POSIX checkouts.
+* -text

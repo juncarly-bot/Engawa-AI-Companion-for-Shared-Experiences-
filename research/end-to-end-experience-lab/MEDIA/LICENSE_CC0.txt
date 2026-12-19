@@ -1,0 +1,19 @@
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+
+The media files and manifest in this MEDIA directory (generated PNG frames, synthesized WAV audio,
+SRT/VTT subtitle files, media_manifest.json and generator output) are original works created solely
+for the Engawa End-to-End Shared Experience Evaluation Lab and are dedicated to the public domain
+under CC0 1.0 Universal.
+
+To the extent possible under law, the authors have waived all copyright and related or neighboring
+rights to this work.
+
+You can copy, modify, distribute and perform the work, even for commercial purposes, all without
+asking permission.
+
+Notes:
+- All works, characters, package names and scenarios are fictional and authored for evaluation.
+- Audio files are synthetic signals (tones/noise/impulses/envelopes); no human voice recordings,
+  commercial music, or third-party footage are included.
+- Rendered text uses system font glyphs rasterized into PNGs; no font files are distributed.
+- Full CC0 1.0 legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

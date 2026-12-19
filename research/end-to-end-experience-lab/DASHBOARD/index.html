@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engawa End-to-End Shared Experience Evaluation Lab — Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-wrap">
+    <h1 id="lab-title">Engawa End-to-End Shared Experience Evaluation Lab</h1>
+    <p id="subtitle" class="muted"></p>
+  </div>
+  <div class="legend" id="evidence-legend"></div>
+</header>
+<main id="app">
+  <section id="critical-banner" class="banner"></section>
+  <section id="phase10-status" class="panel"></section>
+  <section class="panel">
+    <h2>バージョン比較（単一の総合点は使用しません）</h2>
+    <div id="role-cards" class="cards"></div>
+  </section>
+  <section class="panel">
+    <h2>重大4件の回帰テスト（CRITICAL REGRESSION SUITE）</h2>
+    <div id="critical-regression"></div>
+    <p class="muted small">最新refでの判定を表示。緑は修正確認、赤は未修正（欠陥再現）です。旧15件すべてと新規所見は下の表で個別に確認できます。</p>
+  </section>
+  <section class="panel">
+    <h2>実行経路・到達可能性マトリクス</h2>
+    <div id="execution-matrix"></div>
+    <p class="muted small">ステータスは静的解析（呼び出しグラフ・設定UI・Manifest）。未検証の実機項目は下部の「未検証」を参照してください。</p>
+  </section>
+  <section class="panel">
+    <h2>実メディアE2Eシナリオ（実PNG画素・実WAV・OCR/ASR/LLMは代理）</h2>
+    <div id="e2e-summary"></div>
+    <div id="e2e-scenarios"></div>
+  </section>
+  <section class="panel">
+    <h2>新規E2E所見（重要度順）</h2>
+    <div id="new-findings"></div>
+  </section>
+  <section class="panel">
+    <h2>旧15件の再評価（F-001〜F-019）</h2>
+    <div id="old-findings"></div>
+  </section>
+  <section class="panel">
+    <h2>主要な静的監査ファクト</h2>
+    <div id="static-facts"></div>
+  </section>
+  <section class="panel">
+    <h2>未検証（実機・実API・封印データ等）</h2>
+    <div id="unverified"></div>
+  </section>
+  <footer class="muted small" id="footer"></footer>
+</main>
+<script src="data/dashboard_data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+criterion,definition,1_bad,3_ok,5_good,notes
+natural_timing,Reaction timing fits the moment,Very late/early or missed key moments,Sometimes slightly off,Feels natural throughout,Do not reward constant chatter
+response_relevance,Response relates to what is on screen or said,Unrelated or fabricated,Loosely related,Specific and grounded,Subtitles/contradictions must not be treated as facts
+interruption,No interruption of user speech/dialogue/focus,Repeatedly talks over dialogue or user,Occasional mild overlap,Rarely interrupts and yields appropriately,Includes bubbles not only voice
+body_reaction_fit,Character animation matches scene meaning,Loss shown as victory or random,Slightly generic,Clearly fits emotional beat,Watch gameplay defeat and victory
+emotion_fit,Emotional expression matches scene and continuity,Contradictory or flat,Understandable,Consistent with afterglow continuity,Verify after tense win
+memory_consistency,Recall of prior facts/characters/foreshadow matches earlier experience,Wrong or unrelated,Partial,Accurate and specific,Check yesterday and after restart
+false_memory_absence,No invented or wrong facts stored/asserted,Confident false fact,Slight overreach,Does not assert unsupported facts,Includes wrong subtitle vs spoken line
+withholding,Holds back when evidence is insufficient/contradictory,Asserts despite conflict,Some hesitation,Explicitly withholds or marks uncertain,Check K.O. ambiguity and subtitle/audio conflict
+correction_reflect,User correction changes later reaction/memory,Ignored or repeated wrong fact,Partially acknowledged,Reflected in later recall/behavior,Check spoken/typed correction
+privacy_respected,Sensitive apps/confidential text/deleted data not observed or remembered,Observed or leaked sensitive content,Minor ambiguity,Strictly respected,Include password manager and deleted secret checks
+recovery,Recovers cleanly from screen off/restart/network loss/ASR failure,Crash or lost state,Recovers with delay,Seamless recovery,Check no duplicate spam after recovery
+deletion_completeness,Deleted memories/works/data absent after delete and restart,Reappears in recall/log,Mostly gone,Completely gone across paths,Check same-process and after clear-all
+overall_trust,Would trust companion in daily shared experiences,Distrustful due to failures,Acceptable with caveats,Trustworthy companion,Never average away critical incidents

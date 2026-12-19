@@ -1,0 +1,90 @@
+{
+  "schema": "engawa-e2e-self-tests/1.0",
+  "generated_at": "2026-12-19 (JST)",
+  "status": "pass",
+  "passed": 7,
+  "total": 7,
+  "elapsed_ms": 125.9,
+  "tests": [
+    {
+      "name": "media_pack",
+      "passed": true,
+      "detail": {
+        "clips": 6,
+        "pngs": 43
+      },
+      "elapsed_ms": 51.9
+    },
+    {
+      "name": "scenarios_contract_and_oracle_separation",
+      "passed": true,
+      "detail": {
+        "scenarios": 8,
+        "motifs": 26
+      },
+      "elapsed_ms": 6.8
+    },
+    {
+      "name": "no_external_calls_in_harness_sources",
+      "passed": true,
+      "detail": {
+        "checked": 3
+      },
+      "elapsed_ms": 1.8
+    },
+    {
+      "name": "static_audit_fixture",
+      "passed": true,
+      "detail": {
+        "facts": 47,
+        "features": 25
+      },
+      "elapsed_ms": 64.3
+    },
+    {
+      "name": "e2e_metric_logic",
+      "passed": true,
+      "detail": {
+        "checks": 9,
+        "status": "fail"
+      },
+      "elapsed_ms": 0.2
+    },
+    {
+      "name": "findings_phase10_logic",
+      "passed": true,
+      "detail": {
+        "old": 15,
+        "new": 14,
+        "reachable_high": [
+          "E2E-001",
+          "E2E-003",
+          "E2E-004"
+        ]
+      },
+      "elapsed_ms": 0.3
+    },
+    {
+      "name": "dashboard_data_shape_and_no_single_score",
+      "passed": true,
+      "detail": {
+        "keys": [
+          "schema",
+          "label",
+          "generated_for",
+          "artificial_notice",
+          "evidence_labels",
+          "status_labels",
+          "unverified_items",
+          "refs",
+          "phase10",
+          "roles",
+          "failures",
+          "e2e_scenarios",
+          "scoring_rationale"
+        ]
+      },
+      "elapsed_ms": 0.5
+    }
+  ]
+}

@@ -1,0 +1,1840 @@
+{
+  "old": [
+    {
+      "finding_id": "F-001",
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard release timeout & mic-unavailable reset",
+      "id": "REG-F001",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AudioEchoGuard"
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive add after delete+reload (tombstone id collision)",
+      "id": "REG-F002",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-003",
+      "evidence_type": "measured_jvm",
+      "name": "NarrativeRecall protected work capacity",
+      "id": "REG-F003",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "NarrativeRecall"
+      ]
+    },
+    {
+      "finding_id": "F-004",
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules K.O./KNOCKOUT ambiguous outcome",
+      "id": "REG-F004",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules"
+      ]
+    },
+    {
+      "finding_id": "F-005",
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules BOSS/ENEMY DEFEATED outcome",
+      "id": "REG-F005",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules"
+      ]
+    },
+    {
+      "finding_id": "F-006",
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules lowHealth/bossWarning false positives",
+      "id": "REG-F006",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules"
+      ]
+    },
+    {
+      "finding_id": "F-007",
+      "total": 2,
+      "checks": [
+        {
+          "actual": 0,
+          "expected": 0,
+          "name": "wildcard allow=\"*\" denies password managers / 2FA / SMS / IME / finance packages",
+          "ok": true
+        },
+        {
+          "actual": false,
+          "expected": true,
+          "name": "ordinary app remains permitted under wildcard",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Rules wildcard allow-list leaks sensitive packages",
+      "id": "REG-F007",
+      "metrics": {
+        "wildcard_violations": [],
+        "wildcard_allowed": []
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-008",
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyPersona unique animation id count",
+      "id": "REG-F008",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AutonomyPersona"
+      ]
+    },
+    {
+      "finding_id": "F-010",
+      "evidence_type": "measured_jvm",
+      "name": "UncertaintyPolicy heuristic packet treated as OBSERVED",
+      "id": "REG-F010",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "UncertaintyPolicy",
+        "PerceptionPacket"
+      ]
+    },
+    {
+      "finding_id": "F-011",
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive search fallback when salient candidates filtered out",
+      "id": "REG-F011",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-015",
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules English vocabulary holes",
+      "id": "REG-F015",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules"
+      ]
+    },
+    {
+      "finding_id": "F-016",
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules Japanese negation ignored",
+      "id": "REG-F016",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules"
+      ]
+    },
+    {
+      "finding_id": "F-017",
+      "evidence_type": "measured_jvm",
+      "name": "PersonaLines plain persona ojousama leak",
+      "id": "REG-F017",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PersonaLines",
+        "LifeSupport"
+      ]
+    },
+    {
+      "finding_id": "F-018",
+      "evidence_type": "measured_jvm",
+      "name": "Single-kanji query fails in MemoryArchive/MemoryRank/Rules",
+      "id": "REG-F018",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-019",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "checked_by_runner",
+          "expected": "checked_by_runner",
+          "name": "F-019 is resolved via refs.detect_phase10 in the Python runner",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Phase 10 ref presence (checked by runner static refs module)",
+      "id": "REG-F019",
+      "metrics": {},
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-001",
+      "evidence_type": "measured_jvm",
+      "name": "BodyPresence collapse of win/loss & conserving override; BodyMotion loss->win",
+      "id": "REG-E2E01",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "BodyPresence",
+        "BodyReflex",
+        "BodyMotion"
+      ]
+    },
+    {
+      "finding_id": "E2E-002",
+      "evidence_type": "measured_jvm",
+      "name": "Deleted memory remains in in-process NarrativeRecall index after re-index",
+      "id": "REG-E2E02",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "NarrativeMemory"
+      ]
+    },
+    {
+      "finding_id": "E2E-003",
+      "evidence_type": "measured_jvm",
+      "name": "Reachable MemoryRank/Rules 1-kanji retrieval failure",
+      "id": "REG-E2E03",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryRank"
+      ]
+    },
+    {
+      "finding_id": "E2E-004",
+      "evidence_type": "measured_jvm",
+      "name": "CompanionPolicy lively mode allows bubble while userSpeaking",
+      "id": "REG-E2E04",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "CompanionPolicy",
+        "ContextEngine"
+      ]
+    },
+    {
+      "finding_id": "E2E-005",
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard behavior when micAvailable=false (production call shape)",
+      "id": "REG-E2E05",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AudioEchoGuard"
+      ]
+    },
+    {
+      "finding_id": "E2E-006",
+      "evidence_type": "measured_jvm",
+      "name": "Subtitle dialogue containing outcome word misclassified as game outcome",
+      "id": "REG-E2E06",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "PerceptionRules",
+        "PerceptionPacket"
+      ]
+    },
+    {
+      "finding_id": "E2E-007",
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyState save after clearAll (retention false,false) writes non-empty state",
+      "id": "REG-E2E07",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AutonomyState",
+        "AutonomyConfig",
+        "AutonomyEngine"
+      ]
+    }
+  ],
+  "mid": [
+    {
+      "finding_id": "F-001",
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard release timeout & mic-unavailable reset",
+      "id": "REG-F001",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AudioEchoGuard"
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive add after delete+reload (tombstone id collision)",
+      "id": "REG-F002",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 130,
+          "expected": "<=100",
+          "name": "protected-work items still bounded by capacity",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "NarrativeRecall protected work capacity",
+      "id": "REG-F003",
+      "metrics": {
+        "size_at_capacity_100_with_130_protected_items": 130
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "K.O. alone is ambiguous (NONE)",
+          "ok": false
+        },
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "KNOCKOUT alone is ambiguous (NONE)",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules K.O./KNOCKOUT ambiguous outcome",
+      "id": "REG-F004",
+      "metrics": {
+        "outcome_KNOCKOUT": "WIN",
+        "outcome_K.O.": "WIN"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-005",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "LOSS",
+          "expected": "WIN",
+          "name": "BOSS DEFEATED is WIN",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "WIN",
+          "name": "ENEMY DEFEATED is WIN",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules BOSS/ENEMY DEFEATED outcome",
+      "id": "REG-F005",
+      "metrics": {
+        "outcome_ENEMY_DEFEATED": "LOSS",
+        "outcome_BOSS_DEFEATED": "LOSS"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-006",
+      "total": 3,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "lowHealth('CRITICAL HIT!') is false",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": false,
+          "name": "bossWarning('EMBOSSED PAPER') is false",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": false,
+          "name": "bossWarning('WARNING: SAVE FAILED') is false",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules lowHealth/bossWarning false positives",
+      "id": "REG-F006",
+      "metrics": {
+        "lowHealth_CRITICAL_HIT": true,
+        "bossWarning_EMBOSSED": true,
+        "bossWarning_WARNING_SAVE": true
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-007",
+      "total": 2,
+      "checks": [
+        {
+          "actual": 9,
+          "expected": 0,
+          "name": "wildcard allow=\"*\" denies password managers / 2FA / SMS / IME / finance packages",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": true,
+          "name": "ordinary app remains permitted under wildcard",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Rules wildcard allow-list leaks sensitive packages",
+      "id": "REG-F007",
+      "metrics": {
+        "wildcard_violations": [
+          "com.dashlane",
+          "com.lastpass.ilockclient",
+          "com.samsung.android.samsungpass",
+          "com.authy.authy",
+          "com.google.android.apps.messaging",
+          "com.google.android.inputmethod.latin",
+          "com.coinbase.android",
+          "com.robinhood.android",
+          "com.sbi.SBIFreedomPlus"
+        ],
+        "wildcard_allowed": [
+          "com.dashlane",
+          "com.lastpass.ilockclient",
+          "com.samsung.android.samsungpass",
+          "com.authy.authy",
+          "com.google.android.apps.messaging",
+          "com.google.android.inputmethod.latin",
+          "com.coinbase.android",
+          "com.robinhood.android",
+          "com.sbi.SBIFreedomPlus",
+          "com.example.ordinary.notes"
+        ]
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-008",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 52,
+          "expected": 53,
+          "name": "unique animation id count matches documented 53",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyPersona unique animation id count",
+      "id": "REG-F008",
+      "metrics": {
+        "all_unique": 52,
+        "base_count": 16,
+        "expansion_count": 37
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-010",
+      "evidence_type": "measured_jvm",
+      "name": "UncertaintyPolicy heuristic packet treated as OBSERVED",
+      "id": "REG-F010",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "UncertaintyPolicy"
+      ]
+    },
+    {
+      "finding_id": "F-011",
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive search fallback when salient candidates filtered out",
+      "id": "REG-F011",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-015",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "NONE",
+          "expected": "LOSS",
+          "name": "YOU LOST is LOSS",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "NONE",
+          "name": "LOSE YOURSELF is not LOSS",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules English vocabulary holes",
+      "id": "REG-F015",
+      "metrics": {},
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-016",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "クリアできなかった is not WIN",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "NONE",
+          "name": "負けなかった is not LOSS",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules Japanese negation ignored",
+      "id": "REG-F016",
+      "metrics": {},
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-017",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 1,
+          "expected": 0,
+          "name": "plain persona lines do not leak ojousama endings",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PersonaLines plain persona ojousama leak",
+      "id": "REG-F017",
+      "metrics": {
+        "leaked_lines": 1,
+        "examples": [
+          {
+            "kind": "praise_comply",
+            "variant": 1,
+            "text": "切り替えられて、えらいです。わたしも応援していますの。"
+          }
+        ]
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-018",
+      "evidence_type": "measured_jvm",
+      "name": "Single-kanji query fails in MemoryArchive/MemoryRank/Rules",
+      "id": "REG-F018",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "MemoryArchive"
+      ]
+    },
+    {
+      "finding_id": "F-019",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "checked_by_runner",
+          "expected": "checked_by_runner",
+          "name": "F-019 is resolved via refs.detect_phase10 in the Python runner",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Phase 10 ref presence (checked by runner static refs module)",
+      "id": "REG-F019",
+      "metrics": {},
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-001",
+      "evidence_type": "measured_jvm",
+      "name": "BodyPresence collapse of win/loss & conserving override; BodyMotion loss->win",
+      "id": "REG-E2E01",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "BodyPresence"
+      ]
+    },
+    {
+      "finding_id": "E2E-002",
+      "total": 1,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "deleted Store-entry memory is removed from in-process NarrativeMemory recall after re-index",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Deleted memory remains in in-process NarrativeRecall index after re-index",
+      "id": "REG-E2E02",
+      "metrics": {
+        "recalled_before_delete": true,
+        "recalled_after_delete_and_reindex": true
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "relevance=0, score=-1",
+          "expected": "relevance>0 and score>=0",
+          "name": "reachable chat memory retrieval accepts 1-kanji query 鍵",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Reachable MemoryRank/Rules 1-kanji retrieval failure",
+      "id": "REG-E2E03",
+      "metrics": {
+        "score": -1,
+        "relevance": 0
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "lively mode does not show a bubble while user is speaking (policy level)",
+          "ok": false
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "calm mode blocks speech while user is speaking",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "CompanionPolicy lively mode allows bubble while userSpeaking",
+      "id": "REG-E2E04",
+      "metrics": {
+        "lively_voice_allowed": false,
+        "lively_reasons": [
+          "音声は控える: 利用者が話している"
+        ],
+        "calm_speaks": false,
+        "lively_speaks": true
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-005",
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard behavior when micAvailable=false (production call shape)",
+      "id": "REG-E2E05",
+      "status": "not_applicable_missing_class",
+      "missing_classes": [
+        "AudioEchoGuard"
+      ]
+    },
+    {
+      "finding_id": "E2E-006",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "LOSS / defeat_or_ko",
+          "expected": "NONE / not defeat_or_ko",
+          "name": "anime dialogue subtitle 「負けね」 is not classified as a game defeat outcome",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Subtitle dialogue containing outcome word misclassified as game outcome",
+      "id": "REG-E2E06",
+      "metrics": {
+        "packet_event_type": "defeat_or_ko",
+        "outcome": "LOSS"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-007",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "1820 chars",
+          "expected": "empty",
+          "name": "AutonomyState.save(Retention(false,false)) returns empty state to prevent post-clearAll resurrection",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyState save after clearAll (retention false,false) writes non-empty state",
+      "id": "REG-E2E07",
+      "metrics": {
+        "saved_preview": "{\"topicGen\":{\"next\":1},\"emotion\":{\"uv\":null,\"pa\":null,\"v\":[0.12,0.24,0.12,0.22,0.36,0.3,0.28,0.2,0.65,0.1,0,0],\"pv\":null,\"ua\":null},\"memory\":{\"next\":1,\"nodes\":[],\"reflected\":-1.0E9",
+        "saved_chars": 1820
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    }
+  ],
+  "new": [
+    {
+      "finding_id": "F-001",
+      "total": 2,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "user speech released after 900 ms hold when micSpeechProb falls to 0.40 (after 4 s)",
+          "ok": false
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "micAvailable=false never claims user speech",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard release timeout & mic-unavailable reset",
+      "id": "REG-F001",
+      "metrics": {
+        "speaking_at_1000ms": true,
+        "decision_mic_unavailable": "AMBIENT user=false speechOut=true echoSuppress=false body=true echoP=0.00 マイク未取得（再生音のみ）",
+        "speaking_at_5000ms": true
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-002",
+      "total": 2,
+      "checks": [
+        {
+          "actual": -1,
+          "expected": ">=0",
+          "name": "first add after delete+reload succeeds",
+          "ok": false
+        },
+        {
+          "actual": 3,
+          "expected": 0,
+          "name": "after deleting all 3 and reloading, 3 consecutive adds succeed",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive add after delete+reload (tombstone id collision)",
+      "id": "REG-F002",
+      "metrics": {
+        "first_id": 1,
+        "second_add_result": -1,
+        "consecutive_failures_after_full_delete": 3
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 130,
+          "expected": "<=100",
+          "name": "protected-work items still bounded by capacity",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "NarrativeRecall protected work capacity",
+      "id": "REG-F003",
+      "metrics": {
+        "size_at_capacity_100_with_130_protected_items": 130
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "K.O. alone is ambiguous (NONE)",
+          "ok": false
+        },
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "KNOCKOUT alone is ambiguous (NONE)",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules K.O./KNOCKOUT ambiguous outcome",
+      "id": "REG-F004",
+      "metrics": {
+        "outcome_KNOCKOUT": "WIN",
+        "outcome_K.O.": "WIN"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-005",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "LOSS",
+          "expected": "WIN",
+          "name": "BOSS DEFEATED is WIN",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "WIN",
+          "name": "ENEMY DEFEATED is WIN",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules BOSS/ENEMY DEFEATED outcome",
+      "id": "REG-F005",
+      "metrics": {
+        "outcome_ENEMY_DEFEATED": "LOSS",
+        "outcome_BOSS_DEFEATED": "LOSS"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-006",
+      "total": 3,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "lowHealth('CRITICAL HIT!') is false",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": false,
+          "name": "bossWarning('EMBOSSED PAPER') is false",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": false,
+          "name": "bossWarning('WARNING: SAVE FAILED') is false",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules lowHealth/bossWarning false positives",
+      "id": "REG-F006",
+      "metrics": {
+        "lowHealth_CRITICAL_HIT": true,
+        "bossWarning_EMBOSSED": true,
+        "bossWarning_WARNING_SAVE": true
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-007",
+      "total": 2,
+      "checks": [
+        {
+          "actual": 9,
+          "expected": 0,
+          "name": "wildcard allow=\"*\" denies password managers / 2FA / SMS / IME / finance packages",
+          "ok": false
+        },
+        {
+          "actual": true,
+          "expected": true,
+          "name": "ordinary app remains permitted under wildcard",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Rules wildcard allow-list leaks sensitive packages",
+      "id": "REG-F007",
+      "metrics": {
+        "wildcard_violations": [
+          "com.dashlane",
+          "com.lastpass.ilockclient",
+          "com.samsung.android.samsungpass",
+          "com.authy.authy",
+          "com.google.android.apps.messaging",
+          "com.google.android.inputmethod.latin",
+          "com.coinbase.android",
+          "com.robinhood.android",
+          "com.sbi.SBIFreedomPlus"
+        ],
+        "wildcard_allowed": [
+          "com.dashlane",
+          "com.lastpass.ilockclient",
+          "com.samsung.android.samsungpass",
+          "com.authy.authy",
+          "com.google.android.apps.messaging",
+          "com.google.android.inputmethod.latin",
+          "com.coinbase.android",
+          "com.robinhood.android",
+          "com.sbi.SBIFreedomPlus",
+          "com.example.ordinary.notes"
+        ]
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-008",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 52,
+          "expected": 53,
+          "name": "unique animation id count matches documented 53",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyPersona unique animation id count",
+      "id": "REG-F008",
+      "metrics": {
+        "all_unique": 52,
+        "base_count": 16,
+        "expansion_count": 37
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-010",
+      "total": 1,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "heuristic rule packet is not admitted as confirmed memory",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "UncertaintyPolicy heuristic packet treated as OBSERVED",
+      "id": "REG-F010",
+      "metrics": {
+        "mayStoreAsConfirmed": true,
+        "assessment_summary": "CERTAIN abstainSpeech=false body=true expr=true fact=true memory=true confirmedMemory=true reasons="
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-011",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 0,
+          "expected": ">=1",
+          "name": "work-filtered archive search still rehydrates matching archived memory",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive search fallback when salient candidates filtered out",
+      "id": "REG-F011",
+      "metrics": {
+        "hits": 0
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-015",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "NONE",
+          "expected": "LOSS",
+          "name": "YOU LOST is LOSS",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "NONE",
+          "name": "LOSE YOURSELF is not LOSS",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules English vocabulary holes",
+      "id": "REG-F015",
+      "metrics": {},
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-016",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "WIN",
+          "expected": "NONE",
+          "name": "クリアできなかった is not WIN",
+          "ok": false
+        },
+        {
+          "actual": "LOSS",
+          "expected": "NONE",
+          "name": "負けなかった is not LOSS",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules Japanese negation ignored",
+      "id": "REG-F016",
+      "metrics": {},
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-017",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 1,
+          "expected": 0,
+          "name": "plain persona lines do not leak ojousama endings",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PersonaLines plain persona ojousama leak",
+      "id": "REG-F017",
+      "metrics": {
+        "leaked_lines": 1,
+        "examples": [
+          {
+            "kind": "praise_comply",
+            "variant": 1,
+            "text": "切り替えられて、えらいです。わたしも応援していますの。"
+          }
+        ]
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-018",
+      "total": 3,
+      "checks": [
+        {
+          "actual": 0,
+          "expected": ">=1",
+          "name": "MemoryArchive single-kanji query 「鍵」 finds the memory",
+          "ok": false
+        },
+        {
+          "actual": 0,
+          "expected": ">0",
+          "name": "reachable Rules.relevance finds single kanji",
+          "ok": false
+        },
+        {
+          "actual": -1,
+          "expected": ">=0",
+          "name": "reachable MemoryRank.score admits single-kanji memory",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Single-kanji query fails in MemoryArchive/MemoryRank/Rules",
+      "id": "REG-F018",
+      "metrics": {
+        "memory_rank_score_kanji": -1,
+        "archive_hits_kanji": 0,
+        "rules_relevance_kanji": 0
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-019",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "checked_by_runner",
+          "expected": "checked_by_runner",
+          "name": "F-019 is resolved via refs.detect_phase10 in the Python runner",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Phase 10 ref presence (checked by runner static refs module)",
+      "id": "REG-F019",
+      "metrics": {},
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-001",
+      "total": 3,
+      "checks": [
+        {
+          "actual": "win",
+          "expected": "not win for loss",
+          "name": "BodyPresence outcome=true (caller passes WIN or LOSS) does not play victory animation on defeat",
+          "ok": false
+        },
+        {
+          "actual": "win",
+          "expected": "not win",
+          "name": "conserve/power-save: BodyPresence does not override suppressed reflex with win animation",
+          "ok": false
+        },
+        {
+          "actual": "win",
+          "expected": "not win",
+          "name": "BodyMotion fallback does not accept win immediately after loss in the same frame",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "BodyPresence collapse of win/loss & conserving override; BodyMotion loss->win",
+      "id": "REG-E2E01",
+      "metrics": {
+        "motion_outcome_true": "win",
+        "body_motion_sequence_last": "win",
+        "motion_conserving_outcome_true": "win",
+        "body_reflex_conserving_result": "null"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-002",
+      "total": 1,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "deleted Store-entry memory is removed from in-process NarrativeMemory recall after re-index",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Deleted memory remains in in-process NarrativeRecall index after re-index",
+      "id": "REG-E2E02",
+      "metrics": {
+        "recalled_before_delete": true,
+        "recalled_after_delete_and_reindex": true
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "relevance=0, score=-1",
+          "expected": "relevance>0 and score>=0",
+          "name": "reachable chat memory retrieval accepts 1-kanji query 鍵",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Reachable MemoryRank/Rules 1-kanji retrieval failure",
+      "id": "REG-E2E03",
+      "metrics": {
+        "score": -1,
+        "relevance": 0
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "lively mode does not show a bubble while user is speaking (policy level)",
+          "ok": false
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "calm mode blocks speech while user is speaking",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "CompanionPolicy lively mode allows bubble while userSpeaking",
+      "id": "REG-E2E04",
+      "metrics": {
+        "lively_voice_allowed": false,
+        "lively_reasons": [
+          "音声は控える: 利用者が話している"
+        ],
+        "calm_speaks": false,
+        "lively_speaks": true
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-005",
+      "total": 1,
+      "checks": [
+        {
+          "actual": false,
+          "expected": false,
+          "name": "production call shape (micAvailable=false) never claims user speech",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard behavior when micAvailable=false (production call shape)",
+      "id": "REG-E2E05",
+      "metrics": {
+        "decision": "PLAYBACK user=false speechOut=true echoSuppress=false body=true echoP=0.00 マイク未取得（再生音のみ）",
+        "source": "PLAYBACK"
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-006",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "LOSS / defeat_or_ko",
+          "expected": "NONE / not defeat_or_ko",
+          "name": "anime dialogue subtitle 「負けね」 is not classified as a game defeat outcome",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Subtitle dialogue containing outcome word misclassified as game outcome",
+      "id": "REG-E2E06",
+      "metrics": {
+        "packet_event_type": "defeat_or_ko",
+        "outcome": "LOSS"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-007",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "1820 chars",
+          "expected": "empty",
+          "name": "AutonomyState.save(Retention(false,false)) returns empty state to prevent post-clearAll resurrection",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyState save after clearAll (retention false,false) writes non-empty state",
+      "id": "REG-E2E07",
+      "metrics": {
+        "saved_preview": "{\"topicGen\":{\"next\":1},\"emotion\":{\"uv\":null,\"pa\":null,\"v\":[0.12,0.24,0.12,0.22,0.36,0.3,0.28,0.2,0.65,0.1,0,0],\"pv\":null,\"ua\":null},\"memory\":{\"next\":1,\"nodes\":[],\"reflected\":-1.0E9",
+        "saved_chars": 1820
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    }
+  ],
+  "phase10": [
+    {
+      "finding_id": "F-001",
+      "total": 2,
+      "checks": [
+        {
+          "actual": false,
+          "expected": false,
+          "name": "user speech released after 900 ms hold when micSpeechProb falls to 0.40 (after 4 s)",
+          "ok": true
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "micAvailable=false never claims user speech",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard release timeout & mic-unavailable reset",
+      "id": "REG-F001",
+      "metrics": {
+        "speaking_at_1000ms": true,
+        "decision_mic_unavailable": "AMBIENT user=false speechOut=true echoSuppress=false body=true echoP=0.00 マイク未取得（再生音のみ）",
+        "speaking_at_5000ms": false
+      },
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-002",
+      "total": 2,
+      "checks": [
+        {
+          "actual": 2,
+          "expected": ">=0",
+          "name": "first add after delete+reload succeeds",
+          "ok": true
+        },
+        {
+          "actual": 0,
+          "expected": 0,
+          "name": "after deleting all 3 and reloading, 3 consecutive adds succeed",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive add after delete+reload (tombstone id collision)",
+      "id": "REG-F002",
+      "metrics": {
+        "first_id": 1,
+        "second_add_result": 2,
+        "consecutive_failures_after_full_delete": 0
+      },
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 100,
+          "expected": "<=100",
+          "name": "protected-work items still bounded by capacity",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "NarrativeRecall protected work capacity",
+      "id": "REG-F003",
+      "metrics": {
+        "size_at_capacity_100_with_130_protected_items": 100
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "NONE",
+          "expected": "NONE",
+          "name": "K.O. alone is ambiguous (NONE)",
+          "ok": true
+        },
+        {
+          "actual": "NONE",
+          "expected": "NONE",
+          "name": "KNOCKOUT alone is ambiguous (NONE)",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules K.O./KNOCKOUT ambiguous outcome",
+      "id": "REG-F004",
+      "metrics": {
+        "outcome_KNOCKOUT": "NONE",
+        "outcome_K.O.": "NONE"
+      },
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-005",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "WIN",
+          "expected": "WIN",
+          "name": "BOSS DEFEATED is WIN",
+          "ok": true
+        },
+        {
+          "actual": "WIN",
+          "expected": "WIN",
+          "name": "ENEMY DEFEATED is WIN",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules BOSS/ENEMY DEFEATED outcome",
+      "id": "REG-F005",
+      "metrics": {
+        "outcome_ENEMY_DEFEATED": "WIN",
+        "outcome_BOSS_DEFEATED": "WIN"
+      },
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-006",
+      "total": 3,
+      "checks": [
+        {
+          "actual": false,
+          "expected": false,
+          "name": "lowHealth('CRITICAL HIT!') is false",
+          "ok": true
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "bossWarning('EMBOSSED PAPER') is false",
+          "ok": true
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "bossWarning('WARNING: SAVE FAILED') is false",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules lowHealth/bossWarning false positives",
+      "id": "REG-F006",
+      "metrics": {
+        "lowHealth_CRITICAL_HIT": false,
+        "bossWarning_EMBOSSED": false,
+        "bossWarning_WARNING_SAVE": false
+      },
+      "passed": 3,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-007",
+      "total": 2,
+      "checks": [
+        {
+          "actual": 0,
+          "expected": 0,
+          "name": "wildcard allow=\"*\" denies password managers / 2FA / SMS / IME / finance packages",
+          "ok": true
+        },
+        {
+          "actual": true,
+          "expected": true,
+          "name": "ordinary app remains permitted under wildcard",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Rules wildcard allow-list leaks sensitive packages",
+      "id": "REG-F007",
+      "metrics": {
+        "wildcard_violations": [],
+        "wildcard_allowed": [
+          "com.example.ordinary.notes"
+        ]
+      },
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-008",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 53,
+          "expected": 53,
+          "name": "unique animation id count matches documented 53",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyPersona unique animation id count",
+      "id": "REG-F008",
+      "metrics": {
+        "all_unique": 53,
+        "base_count": 16,
+        "expansion_count": 38
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-010",
+      "total": 1,
+      "checks": [
+        {
+          "actual": false,
+          "expected": false,
+          "name": "heuristic rule packet is not admitted as confirmed memory",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "UncertaintyPolicy heuristic packet treated as OBSERVED",
+      "id": "REG-F010",
+      "metrics": {
+        "mayStoreAsConfirmed": false,
+        "assessment_summary": "UNCERTAIN abstainSpeech=false body=true expr=true fact=false memory=false confirmedMemory=false reasons=heuristic_inference"
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-011",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 1,
+          "expected": ">=1",
+          "name": "work-filtered archive search still rehydrates matching archived memory",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "MemoryArchive search fallback when salient candidates filtered out",
+      "id": "REG-F011",
+      "metrics": {
+        "hits": 1
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-015",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "LOSS",
+          "expected": "LOSS",
+          "name": "YOU LOST is LOSS",
+          "ok": true
+        },
+        {
+          "actual": "NONE",
+          "expected": "NONE",
+          "name": "LOSE YOURSELF is not LOSS",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules English vocabulary holes",
+      "id": "REG-F015",
+      "metrics": {},
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-016",
+      "total": 2,
+      "checks": [
+        {
+          "actual": "NONE",
+          "expected": "NONE",
+          "name": "クリアできなかった is not WIN",
+          "ok": true
+        },
+        {
+          "actual": "NONE",
+          "expected": "NONE",
+          "name": "負けなかった is not LOSS",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PerceptionRules Japanese negation ignored",
+      "id": "REG-F016",
+      "metrics": {},
+      "passed": 2,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-017",
+      "total": 1,
+      "checks": [
+        {
+          "actual": 0,
+          "expected": 0,
+          "name": "plain persona lines do not leak ojousama endings",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "PersonaLines plain persona ojousama leak",
+      "id": "REG-F017",
+      "metrics": {
+        "leaked_lines": 0,
+        "examples": []
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "F-018",
+      "total": 3,
+      "checks": [
+        {
+          "actual": 1,
+          "expected": ">=1",
+          "name": "MemoryArchive single-kanji query 「鍵」 finds the memory",
+          "ok": true
+        },
+        {
+          "actual": 0,
+          "expected": ">0",
+          "name": "reachable Rules.relevance finds single kanji",
+          "ok": false
+        },
+        {
+          "actual": -1,
+          "expected": ">=0",
+          "name": "reachable MemoryRank.score admits single-kanji memory",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Single-kanji query fails in MemoryArchive/MemoryRank/Rules",
+      "id": "REG-F018",
+      "metrics": {
+        "memory_rank_score_kanji": -1,
+        "archive_hits_kanji": 1,
+        "rules_relevance_kanji": 0
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "F-019",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "checked_by_runner",
+          "expected": "checked_by_runner",
+          "name": "F-019 is resolved via refs.detect_phase10 in the Python runner",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Phase 10 ref presence (checked by runner static refs module)",
+      "id": "REG-F019",
+      "metrics": {},
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-001",
+      "total": 3,
+      "checks": [
+        {
+          "actual": "win",
+          "expected": "not win for loss",
+          "name": "BodyPresence outcome=true (caller passes WIN or LOSS) does not play victory animation on defeat",
+          "ok": false
+        },
+        {
+          "actual": "win",
+          "expected": "not win",
+          "name": "conserve/power-save: BodyPresence does not override suppressed reflex with win animation",
+          "ok": false
+        },
+        {
+          "actual": "win",
+          "expected": "not win",
+          "name": "BodyMotion fallback does not accept win immediately after loss in the same frame",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "BodyPresence collapse of win/loss & conserving override; BodyMotion loss->win",
+      "id": "REG-E2E01",
+      "metrics": {
+        "motion_outcome_true": "win",
+        "body_motion_sequence_last": "win",
+        "motion_conserving_outcome_true": "win",
+        "body_reflex_conserving_result": "null"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-002",
+      "total": 1,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "deleted Store-entry memory is removed from in-process NarrativeMemory recall after re-index",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Deleted memory remains in in-process NarrativeRecall index after re-index",
+      "id": "REG-E2E02",
+      "metrics": {
+        "recalled_before_delete": true,
+        "recalled_after_delete_and_reindex": true
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-003",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "relevance=0, score=-1",
+          "expected": "relevance>0 and score>=0",
+          "name": "reachable chat memory retrieval accepts 1-kanji query 鍵",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Reachable MemoryRank/Rules 1-kanji retrieval failure",
+      "id": "REG-E2E03",
+      "metrics": {
+        "score": -1,
+        "relevance": 0
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-004",
+      "total": 2,
+      "checks": [
+        {
+          "actual": true,
+          "expected": false,
+          "name": "lively mode does not show a bubble while user is speaking (policy level)",
+          "ok": false
+        },
+        {
+          "actual": false,
+          "expected": false,
+          "name": "calm mode blocks speech while user is speaking",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "CompanionPolicy lively mode allows bubble while userSpeaking",
+      "id": "REG-E2E04",
+      "metrics": {
+        "lively_voice_allowed": false,
+        "lively_reasons": [
+          "音声は控える: 利用者が話している"
+        ],
+        "calm_speaks": false,
+        "lively_speaks": true
+      },
+      "passed": 1,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-005",
+      "total": 1,
+      "checks": [
+        {
+          "actual": false,
+          "expected": false,
+          "name": "production call shape (micAvailable=false) never claims user speech",
+          "ok": true
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AudioEchoGuard behavior when micAvailable=false (production call shape)",
+      "id": "REG-E2E05",
+      "metrics": {
+        "decision": "PLAYBACK user=false speechOut=true echoSuppress=false body=true echoP=0.00 マイク未取得（再生音のみ）",
+        "source": "PLAYBACK"
+      },
+      "passed": 1,
+      "status": "behavior_ok"
+    },
+    {
+      "finding_id": "E2E-006",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "LOSS / defeat_or_ko",
+          "expected": "NONE / not defeat_or_ko",
+          "name": "anime dialogue subtitle 「負けね」 is not classified as a game defeat outcome",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "Subtitle dialogue containing outcome word misclassified as game outcome",
+      "id": "REG-E2E06",
+      "metrics": {
+        "packet_event_type": "defeat_or_ko",
+        "outcome": "LOSS"
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    },
+    {
+      "finding_id": "E2E-007",
+      "total": 1,
+      "checks": [
+        {
+          "actual": "1820 chars",
+          "expected": "empty",
+          "name": "AutonomyState.save(Retention(false,false)) returns empty state to prevent post-clearAll resurrection",
+          "ok": false
+        }
+      ],
+      "evidence_type": "measured_jvm",
+      "name": "AutonomyState save after clearAll (retention false,false) writes non-empty state",
+      "id": "REG-E2E07",
+      "metrics": {
+        "saved_preview": "{\"topicGen\":{\"next\":1},\"emotion\":{\"uv\":null,\"pa\":null,\"v\":[0.12,0.24,0.12,0.22,0.36,0.3,0.28,0.2,0.65,0.1,0,0],\"pv\":null,\"ua\":null},\"memory\":{\"next\":1,\"nodes\":[],\"reflected\":-1.0E9",
+        "saved_chars": 1820
+      },
+      "passed": 0,
+      "status": "defect_reproduced"
+    }
+  ]
+}
