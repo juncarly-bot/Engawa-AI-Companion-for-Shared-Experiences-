@@ -39,3 +39,86 @@
   - `coving_final`: `minutes=31 elapsedMs=1860000 frames=620 engineSteps=620 decisions=620 spoken=1 speechCandidates=1 bodyOnly=0 repeatSuppressed=0 interruptGuards=0 quietBody=0 memoryBackedKept=1 modelRequests=44 actualApiCalls=0 actualCostUsd=0.0 engineMeanMs=0.7119 engineMaxMs=5.572 engineBytes=43729 warmPssKb=35264 finalPssKb=36989 warmJavaKb=4084 finalJavaKb=4588 warmNativeKb=7565 finalNativeKb=7681`。
   - PSS は warmup 後 **+1,725 KB（+4.9%）**、Java heap +504 KB、native +116 KB。31 分間で 620 フレーム（3 秒間隔）・API 0 回・$0、エンジン平均 0.712 ms / 最大 5.572 ms、エンジン状態 43,729 bytes。成果物 artifact `Engawa-phase9-soak-results`（id 17256670192、28,903 bytes）に `coving_progress` 30 件（minute 1〜30）・`coving_final-1897085.txt`・test XML・logcat を収録。
   - 同じ `fcdd2f5` の Engawa APK CI（run 50355671315、success）も確認: 49 tests・0 failed・6 skipped、`AdaptiveTurboDeviceTest` 55.64 s、`Phase9DeviceTest` 0.303 s、upgrade-from-051 成功。アプリコードは `bb00ac9` から変更していない。
+
+---
+
+# Phase 10 追記: 統合後の端末・エミュレーター検証（2026-12-19）
+
+> 実機（Motorola edge 40 / Android 14+）は引き続き未接続・未検証。以下は Android 15 x86_64 エミュレーター
+> （ローカル Windows WHPX + SwiftShader の新規 AVD `MuseCI10`、320×640、および GitHub Actions `ubuntu-latest`）
+> と JVM の結果。**実機の性能・電池・発熱を保証しない。** 有料 API は 0 回・$0。
+
+## 5. ローカル Android 15 エミュレーター（新規 AVD `MuseCI10`、API 35 x86_64）
+
+- 新規 AVD を CI と同じ `system-images;android-35;default;x86_64` から作成（320×640 / density 160）。
+  既存の `EngawaP7`（1080×2400）ではフィクスチャの `controls` 画面がタイトルバーに重なるため、CI と同条件の
+  新規 AVD を使用した。
+- 全端末テスト（PCM なし、`rebindFixtureService=true`・`notClass UpgradeFrom051Test`）:
+  **56 テスト中 49 成功・7 スキップ・失敗 0**（`Time: 233.167`、`OK (56 tests)`）。
+  スキップは引数・モデル依存（`AsrRealDecodeDeviceTest`, `CoViewingProductDeviceTest`, `ContinuousSoakTest`,
+  `Phase10EndToEndTrialDeviceTest`, `PlaybackTest.japanesePcmWithoutMicrophone`, `SileroVadDeviceTest`,
+  `WalkTest.tenMinutes`）。追加テスト 2 クラス前のビルドでは 54 テスト中 48 成功・6 スキップ。
+- `ScreenObservationTest` 一式成功: `permittedReaderScreenReachesMockObservation`、
+  `periodicViewingReadsBothQuietCaptionsWithoutAnExtraAiEvaluation`（静かな映像の CAPTION ALPHA→BETA を
+  OCR 再利用キャッシュが取りこぼさないことの確認）、`oneTapSeesReaderAndConversationOperatesIt`（UI 操作・
+  確認ダイアログ・ページ送りの実証）、`autonomousEngineReactsOnTheDeviceWithoutAModel`。
+- `AdaptiveTurboDeviceTest.actualObservationIntervalsAndAudioBurst` 成功（旧 AVD 実測:
+  `staticSamples=5 staticIntervalsMs=[20170, 3151, 3155, 10194] minMs=3151 maxMs=20170 modeBefore=静止/10000
+  postTriggerIntervalsMs=[4289, 1336, 1360, 1375, 1337] postMinMs=1336 modeAfter=静止/20000`）。
+  CI 828cc70 では 37.778 s で成功。
+- `Phase10AutonomousDeviceTest` 成功: v3 自律経路（`mode=offline`）で音声キュー後にバーストから
+  基本/静止間隔へ復帰（初回実測 `cueToFirstMs=2767 postBurstIntervalsMs=[16520]`、修正後は
+  `modeAfter=静止/20000`）。共有記憶 ready、共通イベントタイムラインがランタイムイベントを受信（6 件）。
+  CI 828cc70 では 22.762 s で成功。
+- `Phase10MemoryDeviceTest` 4 件・`Phase10PersonalityDeviceTest`・`Phase10LongHorizonDeviceTest` 成功
+  （個別実行 5 テスト OK、3.819 s）。`Phase10LongHorizonDeviceTest` の実測:
+  `runtime8hSlots=9600 normal=74 burst=704 static=8150 slow=672 budgetSteps=4800 maxStepUs=3003.1
+  runtime8hMs=582 days=365 records=105 hot=64 cold=41 tombstones=1 coldChunks=11 blobBytes=8554
+  rawBytes=8529 anchorFound=true anchorAfterReopen=true coldRehydrated=true coldRecallMs=53
+  memory365Ms=1334 dbFilesBytes=184320 pssBeforeKb=35681 pssAfterKb=49609`。
+- PCM/Silero/SenseVoice/YAMNet モデルテスト（固定 SHA-256 の `/data/local/tmp/engawa-pcm` フィクスチャ）:
+  - `PlaybackTest`: 2 件成功（14.528 s）。実 PCM で YAMNet 音声スコア 0.988、SenseVoice が「弁当」「パン」を
+    含む発話を認識。TFLite XNNPACK の WHPX エミュレーター SIGSEGV は `YamNet.interpreterOptions()` の
+    エミュレーター向け XNNPACK 無効化で回避（実機は XNNPACK を維持）。
+  - `SileroVadDeviceTest`: `blocks=29 meanMs=3.88 p95Ms=4.71 maxMs=6.47 speechMsPeak=1.000 silentPeak=0.0283 onset=true`。
+  - `AsrRealDecodeDeviceTest`: `offered=8 delivered=8 dropped=0 maxDepth=1 decodeMeanMs=173.13
+    decodeMaxMs=246.00 latencyMeanMs=175.75 latencyMaxMs=248.00 spansOk=8 textReturned=8`。
+  - これらはエミュレーターの数値であり、実機速度ではない。
+
+## 6. 実時間トライアル（15 / 31 / 61 分、`Phase10EndToEndTrialDeviceTest`）
+
+実時間・オフライン計数モデル（API 0 回・$0）。v3 エンジン（`perception_hygiene=true` + `PersonalityLayer(true,true)`）、
+`NarrativeMemory`/`NarrativeLink`、`CoViewingDirector`、`CompanionMemory`（Android SQLite・episodic 検索）、
+`EventTimeline`（gzip JSONL）、`AdaptiveTurbo`、`RuntimeBudget` を 3 秒ごとに実行。
+
+| 分 | 実行環境 | 結果 | frames | memoryWrites / recallHits | timeline (reload) | adaptive burst/normal/static | engine mean/max ms | PSS warm→final (KB) | API |
+|---:|---|---|---:|---|---|---|---|---|---|
+| 15 | ローカル AVD | OK（`Time: 900.596 s`） | 300 | 15 / 53（14 回） | 300（300） | 24 / 66 / 210 | 2.766 / 35.395 | 37,127→39,378（+6.1%） | 0 回・$0 |
+| 31 | ローカル AVD | OK（`Time: 1,861.086 s`） | 620 | 31 / 117（30 回） | 620（620） | 48 / 138 / 434 | 2.541 / 37.950 | 37,330→38,517（+3.2%） | 0 回・$0 |
+| 61 | GitHub Actions Android 15 | OK（XML `time=3660.87 s`） | 1,220 | 61 / 237（60 回） | 1,220（1,220） | 94 / 272 / 854 | 0.931 / 10.041 | 36,082→39,442（+9.3%） | 0 回・$0 |
+
+- 15 分: `warmJavaKb=3364 finalJavaKb=4680 warmNativeKb=7079 finalNativeKb=7684 engineBytes=27227`。
+- 31 分: `warmJavaKb=3268 finalJavaKb=3472 warmNativeKb=7026 finalNativeKb=6746 engineBytes=48685`。
+- 61 分: `warmJavaKb=3272 finalJavaKb=4144 warmNativeKb=7021 finalNativeKb=6818 engineBytes=92235
+  memoryMeanMs=3.808 memoryMaxMs=10.687 recallMeanMs=0.833 recallMaxMs=1.452 timelinePersistedBytes=18480`
+  （run `50449448376`、commit `7eb2ffc`、artifact `Engawa-phase10-soak-results` id 17296441534、
+  `trial_progress` 60 件 + `trial_final` + test XML: `tests=1 failures=0 errors=0 skipped=0 time=3660.87`）。
+- 発話は 3 回とも 0（オフライン計数モデル）。Phase 9 の 31 分トライアルで `spoken=1` だった原因は
+  `END_TO_END_TEST_REPORT.md` §3 のとおり `AudioEchoGuard` ではなく、オフライン計数モデルのフォールバック発話。
+
+## 7. GitHub Actions（Phase 10 の検証済み実行）
+
+- **run `50445664649`（commit `10dacab`）: 全 4 ジョブ成功。** JVM 467 成功、Android 48 成功 / 6 スキップ、
+  `upgrade-from-051` 成功、`release-signed-apk` は `signed=false`（secrets 未登録）。
+- **run `50446253905`（commit `828cc70`）: 全 4 ジョブ成功。** JVM **471 成功**、Android **49 成功 / 7 スキップ /
+  失敗 0**（`Phase10LongHorizonDeviceTest` 0.652 s、`Phase10AutonomousDeviceTest` 22.762 s、
+  `AdaptiveTurboDeviceTest` 37.778 s）、`upgrade-from-051` 成功、APK artifact
+  `Engawa-0.6.0-dev-828cc70-debug`（108,261,032 bytes、SHA-256
+  `8726da4a6019bb5ac1b88fc773d6af0801738df048d13ffd399f80d4741b4916`、v2 デバッグ署名）。
+- **run `50449448237`（commit `7eb2ffc`、Phase 10 soak workflow 追加）: 全 4 ジョブ成功。**
+- **run `50449448376`（commit `7eb2ffc`、workflow `Engawa Phase 10 soak`）: success。** 実時間 61 分トライアル
+  `Phase10EndToEndTrialDeviceTest.integratedRealTimeTrial` 成功（1 test passed / 0 failed / 0 skipped、XML 3,660.87 s、
+  ジョブ 05:33:17Z〜06:37:10Z、artifact `Engawa-phase10-soak-results` id 17296441534、55,513 bytes）。
+- アップグレード（0.5.1-preview → 本ビルド）・別鍵拒否・再インストール/JSON 取り込みは CI の
+  `upgrade-from-051` で確認（ローカルは 0.5.1-preview APK が必要なため未実行）。
+- 実 DeepSeek API・実機・実データでの未検証事項は `PHASE10_ANDROID_REPORT.md` §7 を参照。

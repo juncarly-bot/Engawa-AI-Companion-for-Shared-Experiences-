@@ -510,3 +510,91 @@ DeepSeek直接画像同意、料金予約と使用量精算、操作候補確認
 - [x] 長時間試験：31 分共同鑑賞 trial を 2 回成功。初回 run 50347904255（commit `974aa93`）は 620 フレーム、spoken 1、memoryBackedKept 1、エンジン平均 1.1184 ms / 最大 9.350 ms、モデル要求 50・API 0 回・$0、PSS 35,264→37,285 KB（+5.7%）。修正後 再実行 run 50355671134（commit `fcdd2f5` = アプリコード `bb00ac9`）も成功し、620 フレーム、spoken 1、memoryBackedKept 1、エンジン平均 0.7119 ms / 最大 5.572 ms、モデル要求 44・API 0 回・$0、PSS 35,264→36,989 KB（+4.9%）。成果物 `Engawa-phase9-soak-results`（`coving_progress` 30 件（minute 1〜30）、`coving_final`、test XML）。
 - [x] APK 署名・整合性：run 50350908007 の `Engawa-0.6.0-dev-bb00ac9-debug.apk`（107,651,388 bytes、SHA-256 `66451802edc949947b415ffc966498522424dc78de2219a810faf601ab67b6c4`）は `.sha256` と一致し、apksigner で v2 署名検証成功（Android Debug 証明書 SHA-256 `fa3c24e4…2252e9`）。継続署名秘密鍵は未登録のため `release-signed-apk` は `signed=false` でリリース署名 APK は未生成。
 - [ ] 実機（Motorola edge 40）での実測、実 DeepSeek API 費用・品質、Stage 6 実モデル、実マイク/AEC の挙動は未検証（`DEVICE_TEST_REPORT.md`）。
+
+## Phase 10 Android：研究統合・品質修正・実行時最適化・E2E 検証（feature/phase10-integrated-companion）
+
+基準は Phase 9 最終 `19bef4615dfadc61d0ce61494bfcbe2c0b885066`。研究ブランチ全体のマージ・PC 連携 (#20)・
+VOICEVOX/端末内汎用 LLM/有料 API 依存・公開リリースは行っていない。参照研究 SHA はすべて一致確認済み
+（stage7 `3c7b114…`, episodic `49727d0…`, personality `251edd1…`, runtime `73e3a1c…`, quality `a355cb5…`,
+long-video `669436f…`）。詳細は [PHASE10_ANDROID_REPORT.md](PHASE10_ANDROID_REPORT.md) と各レポート。
+
+- [x] Phase 1 重大不具合 4 件 + 品質ラボ指摘（`31b7473`）：F-001 AudioEchoGuard 900 ms ホールド期限切れ・
+  マイク損失クリア、F-002 MemoryArchive の永続 `next_id` で墓標との ID 衝突解消、F-007 プライバシー fail-closed
+  （常時拒否: パスワード管理/2FA/SMS/IME/システム、ワイルドカード時拒否: 金融/決済/証券/暗号資産/メール/政府、
+  IME 検出・`observe` ゲート・`privacyGeneration` キャッシュ無効化・機密テキストの画面/音声/記憶/ログ防御）、
+  Runtime F1 `AudioPacing` 消費。F-003〜F-018（NarrativeRecall 容量、勝敗判定の曖昧語/否定/字幕、HP/ボス警告、
+  アニメーション一意 53 件、ヒューリスティック確定記憶禁止、カウンター制約/フォールバック走査、PersonaLines 口調、
+  単一漢字検索）。回帰テスト `Phase10RegressionTest` 14 件。→ [CRITICAL_BUG_FIXES.md](CRITICAL_BUG_FIXES.md), [PRIVACY_AUDIT.md](PRIVACY_AUDIT.md)
+- [x] Phase 2 長期記憶統合（`105a24c`）：`dev.engawa.episodic` 23 クラス移植（JDBC を除く）+ `AndroidSqliteStore`
+  （別 DB `episodic-memory.db`、gzip コールドチャンク、再水和、`eraseAll`）、`LegacyMemoryMigrator`
+  （トランザクション/ロールバック/チェックポイント再開）、`CompanionMemory` 単一ワーカー・ミラー・
+  検索モード `legacy`（既定）/`episodic`/`shadow`・関係サマリ・自発想起候補・削除整合性。
+  `MuseOverlay`/`ChatPanel`/`MainActivity`（人物・思い出タブ）/`AutonomyHost`/`Store.memoryArchive()` に配線。
+  JVM: `EpisodicEngineJVMTest` 11、`MemoryMigrationTest` 4。→ [MEMORY_INTEGRATION_REPORT.md](MEMORY_INTEGRATION_REPORT.md)
+- [x] Phase 3 人格・会話ガード（`f83b8e0`）：`ConversationGuard`/`PendingSpeechQueue`/`StanceLedger`/
+  `PersonalityLayer`、プロンプト 8 モジュール+7 スキーマ、`PersonalityPromptAssembler`（`base_persona` 先頭固定）。
+  `AutonomyHost` が実行時 v3 に既定接続（`personalityLabBudgets`/`PendingQueue`/`Silence`）、`Ai.java` の think/chat
+  プロンプト、`ChatPanel` のチャットガード・関係サマリ。パリティ経路は層未接続で不変。JVM `PersonalityGuardTest` 7。
+  → [PERSONALITY_INTEGRATION_REPORT.md](PERSONALITY_INTEGRATION_REPORT.md)
+- [x] Phase 4/5 Stage 7・長編動画（`aa70e5e`）：`JudgementV4` Java 移植 + `JudgementV4Gate`（既定 legacy/shadow/v4）、
+  `HgbScreenChangeModel`（40 件一致、誤差 < 5e-4）+ `Hgb7Shadow`（`hgb7Shadow` 既定 OFF の opt-in shadow）、
+  `CommonEvent` v1、`NarrativeEventProfile`（因果/伏線/予測を inferred 強制）、`EventTimeline`（gzip JSONL、
+  未来拒否、訂正・撤回、プロンプト重複除去・低信頼音響除外）、`Stage7ModelPolicy`（制限重み・静的 INT8 非同梱）。
+  JVM `Stage7JudgementHgbTest` 6、`TimelineProfileTest` 6、`Stage7AdoptionPolicyTest` 2。
+  → [STAGE7_INTEGRATION_REPORT.md](STAGE7_INTEGRATION_REPORT.md)
+- [x] Phase 6 実行時最適化（`aab8a46`、修正 `6091577`/`e0fd6e0`/`8363880`）：`RuntimeFlags` 14 フラグ。
+  `AdaptiveTurbo` preview/commit 分離、先端デバウンス、A11y 250 ms 合流（異なるパッケージを順序保持）、
+  `RuntimeBudget`（FULL/LIGHT/MODERATE/SEVERE、60 秒回復、描画上限、YAMNet 間隔、ASR priority/off）、
+  `WebpMascot` dirty/cadence、通知重複排除、OCR 静的再利用（フル解像度面積平均 32×18 シグネチャで字幕変化を検出）、
+  playbackSafe 1 秒キャッシュ、音声ブロックプール、VAD 無音ゲート、YAMNet/PlaybackWords バッファ再利用、
+  音声エンジン 300 秒保持、3 秒ポーリング + `kick()`、画面 ON 即時再開。画面バッファ再利用は実装済み・既定 OFF。
+  TFLite XNNPACK の WHPX エミュレーター SIGSEGV をエミュレーター限定無効化で回避。
+  JVM `RuntimeOptimizationTest` 4。**研究の 43% 削減は処理・描画負荷の削減率であり電池削減ではない。**
+  → [RUNTIME_OPTIMIZATION_REPORT.md](RUNTIME_OPTIMIZATION_REPORT.md)
+- [x] E2E ハードニング・Lint・CI 安定化（`c86d4e2`/`71587ab`/`28a58ee`/`8363880`/`10dacab`）：全削除・削除整合性、
+  v3 物語想起配線、明示 WIN/LOSS 身体反応、字幕内台詞の結果誤認防止、字幕発話と音声の矛盾検出、1 漢字検索、
+  lively 時の利用者発話中バブル保留、`MicInput`（プッシュ・トゥ・トーク時のみ、`RECORD_AUDIO` 明示確認で fail-closed）と
+  `echoAllowsSpeechOutput`、lint（`MissingPermission`/`ResourceType`）、画面取得の有界再試行・テスト待機の
+  ポーリング化（アサーション不変）、v3 定期キャプチャでの `AudioPacing` 消費。`Phase10E2ETest` 11。
+- [x] Phase 7 E2E・長期・実時間試験：JVM **471 テスト成功**（失敗 0、93 スイート。`Phase10CoViewingDiagnosticsTest` 1、
+  `Phase10LongHorizonTest` 3 追加）。端末（新規 AVD `MuseCI10`、Android 15 x86_64）**56 テスト中 49 成功・7 スキップ・
+  失敗 0**（`Time: 233.167`）。PCM/VAD/ASR モデルテスト 4 件成功（PlaybackTest 2、SileroVad 1、AsrRealDecode 1）。
+  - 仮想 8 時間（JVM）: `normal=73 burst=688 static=8107 slow=732 maxIntervalMs=20000 minBurstMs=1200
+    pausedBudgetSteps=0 yamnetSlowedSteps=456 asrPrioritySteps=40`。端末: `runtime8hSlots=9600 ... runtime8hMs=582`。
+  - 仮想 30 日（JVM）: 記憶 151 件（hot 96/cold 54）、関係 3 作品・好み 1、タイムライン 32 件、人格予算
+    質問 4,320/43,200・称賛 8,640。仮想 365 日: 105 件（hot 64/cold 41、gzip 11 チャンク）、アンカー想起・
+    削除維持・スナップショット復元成功。端末 SQLite: 105 件、DB 184,320 bytes、コールド再水和 53 ms、
+    再オープン後もアンカー/コールド想起・削除維持。
+  - Phase 9 の 31 分トライアル `spoken=1` の原因: オフライン計数モデル（テキストなし）の端末内フォールバックが
+    620 フレーム中 1 回（f=132、`CHAT_DELIVERED`）発話したもの。`AudioEchoGuard` はハーネス経路に存在しない
+    （`audioEchoGuardUses=0`）。`Phase10CoViewingDiagnosticsTest` で固定。
+  - 実時間 15 分トライアル（ローカル）: `Time: 900.596 s`、`frames=300 memoryWrites=15 recallHits=53
+    timelineEvents=300 timelineReloaded=300 adaptiveBurst=24 adaptiveNormal=66 adaptiveStatic=210
+    engineMeanMs=2.7659 engineMaxMs=35.395 warmPssKb=37127 finalPssKb=39378 actualApiCalls=0`。
+  - 実時間 31 分トライアル（ローカル）: `Time: 1,861.086 s`、`frames=620 memoryWrites=31 recallRuns=30
+    recallHits=117 timelineEvents=620 timelineReloaded=620 adaptiveBurst=48 adaptiveNormal=138 adaptiveStatic=434
+    engineMeanMs=2.5413 engineMaxMs=37.950 warmPssKb=37330 finalPssKb=38517（+3.2%） actualApiCalls=0`。
+  - 実時間 61 分トライアル（GitHub Actions run `50449448376`、commit `7eb2ffc`、workflow `Engawa Phase 10 soak`、
+    05:33:17Z〜06:37:10Z success、XML 3,660.87 s、artifact `Engawa-phase10-soak-results` id 17296441534）:
+    `frames=1220 memoryWrites=61 recallRuns=60 recallHits=237 timelineEvents=1220 timelineReloaded=1220
+    adaptiveBurst=94 adaptiveNormal=272 adaptiveStatic=854 engineMeanMs=0.9314 engineMaxMs=10.041
+    engineBytes=92235 warmPssKb=36082 finalPssKb=39442（+9.3%） warmJavaKb=3272 finalJavaKb=4144
+    warmNativeKb=7021 finalNativeKb=6818 actualApiCalls=0`。ローカル 15 分（900.596 s）・31 分（1,861.086 s）と
+    合わせて 15/31/61 分の 3 トライアルすべて成功。
+  → [END_TO_END_TEST_REPORT.md](END_TO_END_TEST_REPORT.md), [DEVICE_TEST_REPORT.md](DEVICE_TEST_REPORT.md)
+- [x] 独立品質評価ラボ再実行（Phase 10 = `828cc70`、自己テスト 11/11、298 秒）：能力別 視覚 98.9 / 音声 100 /
+  時間同期 100 / 自発発話 100 / 長期記憶 100 / 人格 100 / 感情 100 / 非言語 99.7 / API 100 / プライバシー 99.3 /
+  安定性 100 / 会話（代理）83.0。561 シナリオ完了・例外 0・発話期待 540/540・保留遵守 164/164。
+  プローブ不一致 46 中 7（Phase 8 の 24 から減少）で、残りは金融アプリ明示許可のポリシー差 1 件と、
+  旧 1 引数 `BodyPresence.tick(Inputs)` が勝敗を推測しない E2E 修正による 6 件。品質ラボ指摘 F-003〜F-008/F-015/
+  F-016/F-017 のプローブは Phase 10 で通過。長期 365 日: 記憶 4,470・アクティブ 500・想起 2,190 回全ヒット。
+- [x] CI：run `50445664649`（`10dacab`）全 4 ジョブ成功（JVM 467、Android 48+6）。run `50446253905`（`828cc70`）全 4 ジョブ
+  成功（JVM 471、Android 49+7、`Phase10LongHorizonDeviceTest` 成功）。run `50449448237`（`7eb2ffc`、soak workflow 追加）
+  全 4 ジョブ成功。`release-signed-apk` は secrets 未登録のため `signed=false`（リリース署名 APK なし）。
+- [x] 検証済み APK（run `50446253905`、commit `828cc70`）: `Engawa-0.6.0-dev-828cc70-debug.apk`、
+  **108,261,032 bytes**、SHA-256 **`8726da4a6019bb5ac1b88fc773d6af0801738df048d13ffd399f80d4741b4916`**（`.sha256` 一致）、
+  apksigner v2 署名検証成功（Android Debug 証明書 SHA-256 `493533dd…8562b`、RSA 2048、実行ごとの一時デバッグ鍵）。
+  Phase 9 APK（107,651,388 bytes）比 +609,644 bytes（+0.57%）。最終文書コミットの CI 結果: <<FINAL_CI_PROGRESS>>
+- [ ] 実機（Motorola edge 40 / Android 14+）未検証：実機 OCR/ASR/VAD/YAMNet 速度、実マイク/AEC、`AudioPlaybackCapture`
+  のアプリ別可否、電池・発熱・FPS、実時間 30/60 分、実 SQLite 長期性能。実 DeepSeek API は 0 回・$0 で未検証。
+  HGB7/エピソード検索/JudgementV4 の実データ精度と継続署名鍵の登録も未実施。
