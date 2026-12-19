@@ -140,4 +140,12 @@ final class BodyReflex {
         if (outcomeCue) lastOutcomeCue = cue;
         return new Reaction(animation, motion, true, hold, peek, reason);
     }
+
+    /**
+     * Phase 12 embodied adoption (research patches/evidence.patch, d186021): shared-evidence overload.
+     * Existing callers are unchanged; returns null when the same evidence key is already in the gate.
+     */
+    Reaction choose(long now, Inputs in, BodyEvidenceGate gate, String key) {
+        return gate != null && gate.contains(now, key) ? null : choose(now, in);
+    }
 }

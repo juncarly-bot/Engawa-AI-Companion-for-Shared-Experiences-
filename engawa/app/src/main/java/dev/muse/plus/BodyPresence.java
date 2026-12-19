@@ -155,6 +155,13 @@ final class BodyPresence {
 
     Motion last() { return lastMotion; }
     int[] counts() { return new int[]{totalIdle, totalObserve, totalMajor}; }
+    /**
+     * Phase 12 embodied adoption (research patches/evidence.patch, d186021): shared-evidence overload.
+     * Existing callers are unchanged; returns null when the same evidence key is already in the gate.
+     */
+    Motion tick(Inputs in, Result result, BodyEvidenceGate gate, String key) {
+        return in == null || gate != null && gate.contains(in.nowMs(), key) ? null : tick(in, result);
+    }
     String summary() {
         return "presence idle=" + totalIdle + " observe=" + totalObserve + " major=" + totalMajor
                 + " recent=" + recent + (lastMotion == null ? "" : " last=" + lastMotion.describe());

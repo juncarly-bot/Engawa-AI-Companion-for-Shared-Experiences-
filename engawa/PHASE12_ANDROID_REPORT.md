@@ -139,3 +139,17 @@
 ## 7. 実機検証結果（Motorola edge 40）
 
 **未実施**（端末未接続）。実施時は `PHASE12_DEVICE_TEST_PROCEDURE.md` に従い、実施日・APK SHA-256・端末ビルド・数値・失敗/未実施項目をここへ追記する。未実施の項目を検証済みとして扱わない。
+
+---
+
+## 8. 追加受け入れ: 身体性・非言語知能（`research/embodied-intelligence-lab` 固定 `d186021`）
+
+詳細は `EMBODIED_INTELLIGENCE_INTEGRATION.md`。既存 Phase 12 の変更は保持し、研究ブランチ・`main` は未変更。
+
+- **実装:** `EmbodiedBody`（B 競合調停・B+D ハイブリッド: 即時ヘッド＋余韻/複合列、注意/視線、緊急割込み、RuntimeBudget、未確認推測の棄却）、`BodyEvidenceGate`（30 秒・64 件、表示受理後 commit）、`BodyReflex`/`BodyPresence` パッチ互換オーバーロード、`WebpMascot` afterglow 加算描画、`MuseOverlay` の勝敗明示・訂正・音響・世界モデル・予測・再登場・記憶再訪・個人適応・停止/削除フック、デバッグ開発者設定の 3 フラグ。
+- **フラグ:** `bodyLegacyExpression` 既定 ON、`bodyArbitration` / `bodyHybrid` 既定 OFF（新方式はデバッグ開発者設定からのみオプトイン。実機・人間評価前のため標準有効化は保留）。通常の設定項目は増やしていない。
+- **研究 30 場面（56 プローブ）:** B **54/56**（研究 B と同一、開始 63）、HYBRID **56/56**（開始 91、後続複合 21、研究 D は 93）。逆転 0・同一証拠再生 0・口形競合 0・連続反復 0・無効 ID 0。重要 15 件で HYBRID の初動 ≤ B、研究 D の遅延 4 件（4,883ms / 633ms / 633ms / 2,050ms）を 0ms に改善。
+- **仮想 24 時間（JVM 参考値）:** HYBRID 開始 24,220（B 17,100）、後続複合 9,000、event p95 12.9µs、キュー最大 4・ゲート最大 8、停止/再開プローブでの停止中発火 0。
+- **Android 15 エミュレーター:** 53 ID の実マニフェスト/WebP 受理、代表 13 の実 `WebpMascot.draw`（非透過）、発話中 `talk_small` 口形描画、開発者フラグ既定値、実 `MuseOverlay` サービスでのハイブリッド描画を確認。既存回帰含む 22/22 成功。実時間 30 分トライアルは **成功**（`OK (1 test)`、1,800.023 秒、`events=405 starts=461 seqClips=177 idle=8 duplicates=24 detectedDupes=32 conflicts=27 blocked=25 attemptsAfterStop=0 stopViolations=0 forbiddenViolations=0 probes=5 draws=15159 renderLoopFps=8.422 drawMeanMs=6.994 lipBodyCallsWhileSpeaking=0 lipDrawMisses=0 lipFramesWhileSpeaking=1259`、PSS 75,178〜103,256 kB、API 0 回）。初回はハーネス側 2 点で失敗しテストのみ修正（`8285aed`）して再実行。詳細は `EMBODIED_INTELLIGENCE_INTEGRATION.md` §6.2。
+- **CI/APK（追加分）:** CI run `50487361007`（`8cf33d5`、研究統合本体）と run `50494659321`（`8285aed`、トライアルハーネス修正）がいずれも全 4 ジョブ成功 — JVM 109 スイート / 553 テスト成功（失敗 0・エラー 0・スキップ 0）、lint 0 errors / 40 warnings、Android 15 エミュレーター 59 passed / 0 failed / 8 skipped（`thirtyMinuteEmbodiedRealtimeTrial` は CI では任意フラグ未指定のためスキップ）、upgrade-from-051 合格、`release-signed-apk` は `signed=false`。両 run とも初回に Maven Central の一時的 HTTP 429 で一部ジョブが失敗し `--failed` 再実行で成功（コード起因の失敗なし）。最終検証済み APK `Engawa-0.6.0-dev-8285aed-debug.apk`（108,720,745 bytes、SHA-256 `71eff5e725898cc80662cff5db011076000aea9d0e3f70f6d6ff7b2442d96520`、v2 デバッグ署名、証明書 SHA-256 `01f9bd5934cef0558812e4d4608a64fa2b7923229aad368414a726cf77f8a17f`、artifact id 17312373938）。参考: `8cf33d5` の APK は同サイズ・SHA-256 `fa67464c799d9deae60ece133d4c4ed9a8fce2294f407d787916e0f8c7c02e92`。端末トライアルは `8cf33d5` と同一 `app/src/main` の手元ビルド APK（110,329,578 bytes、SHA-256 `ba8f64ee1d6a1b165aad4311d3c8a3ff2fa178b8888f542c77f3558773e558d1`）＋修正版テスト APK（`8285aed`）で実施。固定タグ `phase12-embodied-eval-20261219` を文書コミット先頭に付与（既存 `phase12-eval-20261219` は不変）。
+- **未実施:** Motorola edge 40 実機（電池・発熱・GPU FPS・自然さの人間評価）は引き続き未実施。新フラグは既定 OFF のまま。

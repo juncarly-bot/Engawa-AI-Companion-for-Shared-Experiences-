@@ -148,11 +148,25 @@ runtime `73e3a1c…`, quality `a355cb5…`, long-video `669436f…`（フル SHA
 | 研究成果 | 分類 | 根拠・備考 |
 |---|---|---|
 | 根拠維持型世界モデル（JTMS/ATMS-lite / Event Calculus / prediction ledger） | **オプトイン（既定 OFF、cognitiveCompanion）** | TruthMaintenanceLayer。既存 WorldModel を置換せず同じ Ev/event_id を根拠 ID に使用。撤回・派生再評価・bi-temporal holdsAt・不変予測台帳。合成 JVM 6 tests、端末回帰で検証。実データ有効性は未検証のため既定 OFF |
-| 物語理解（伏線・謎・目的・対立・緊張・予測修正） | **オプトイン** | NarrativeUnderstanding。既存 StoryGraph/WorldModel.foresight と並行参照。未来 vailableMs > now は非表示。合成シナリオのみ |
+| 物語理解（伏線・謎・目的・対立・緊張・予測修正） | **オプトイン** | NarrativeUnderstanding。既存 StoryGraph/WorldModel.foresight と並行参照。未来 availableMs > now は非表示。合成シナリオのみ |
 | OCC/Appraisal 感情 | **オプトイン（shadow 的参照）** | OccAppraisal → 既存 Appraisal.Feeling/Mood/BodyMotion のみ。既存の身体反応 ID・素材・抑制ゲートは不変。人間評定なし |
-| Event-sourced 可逆個人適応 | **オプトイン（既存 daptationEnabled 配下）** | AdaptiveProfile journal + rollback + pause 永続化。既存 daptation:v1 互換。Phase 12 適応テスト・端末テスト成功 |
+| Event-sourced 可逆個人適応 | **オプトイン（既存 adaptationEnabled 配下）** | AdaptiveProfile journal + rollback + pause 永続化。既存 adaptation:v1 互換。Phase 12 適応テスト・端末テスト成功 |
 | 既存知識（5 層・出所・有効期間・防火壁・SQLite 軽量索引） | **オプトイン・試作（既定 OFF）** | KnowledgeCore/KnowledgeGateway。既存 Store DB に遅延テーブル。全量 KB 非同梱・無差別参照なし・未来/未設定 reveal は fail-closed。端末 SQLite テスト 2/2 |
 | Graph Memory（entity-passage PPR/SQLite graph） | **不採用（既定検索）** | 研究 100k で 150MB/p95 146ms と目標未達のため。既定検索は既存 CompanionMemory/NarrativeMemory を維持 |
 | 大規模事前学習モデル・LLM GraphRAG・有料 API | **不採用/未検証** | 有料 API 0 回。モデル重み・外部 KB 非同梱。研究ラボの Opt-in/Handoff 方針を維持 |
-| キャラクター・アニメーション素材の変更 | **なし** | ssets/ 未変更。既存 ID のみ。Astra 研究は待機 |
+| キャラクター・アニメーション素材の変更 | **なし** | assets/ 未変更。既存 ID のみ。Astra 研究は待機 |
 
+### 7.5 身体性・非言語知能（Embodied Intelligence Lab）
+
+参照: `research/embodied-intelligence-lab` 固定 `d186021`。`patches/evidence.patch` は重複防止のオーバーロードと `BodyEvidenceGate` のみで B〜D は未実装であることを監査確認。研究ブランチは未変更。
+
+| 研究成果 | 分類 | 根拠・備考 |
+|---|---|---|
+| 共通イベント ID 重複防止（`BodyEvidenceGate`、30 秒・64 件、表示受理後 commit） | **本番接続済み（オプトイン・既定 OFF）** | `BodyReflex.choose` / `BodyPresence.tick` の研究パッチ互換オーバーロード＋製品ゲート。同一証拠再生 0 を JVM/端末で確認。 |
+| B 方式の競合調停 | **本番接続済み（`bodyArbitration` オプトイン・既定 OFF）** | 優先度・最短 380ms・割込可否・クールダウン・連続同 ID 防止。研究 30 場面で 54/56 一致（研究 B と同一）、逆転 0、口形競合 0、重複 0。 |
+| B+D ハイブリッド（即時ヘッド＋余韻・複合系列・注意/視線・活動別アイドル） | **本番接続済み（`bodyHybrid` オプトイン・既定 OFF）** | 研究 30 場面 56/56 一致、開始 91（B 63、研究 D 93）、後続複合 21。重要 15 件で B より初動悪化なし、研究 D の遅延 4 件を 0ms に改善。24h 仮想で p95 12.9µs・キュー≤4。 |
+| 既存表現維持フラグ（`bodyLegacyExpression` 既定 ON） | 本番接続済み（安全側既定） | 両新フラグ OFF で既存経路と同一。デバッグビルドの開発者設定のみに表示。標準有効化は実機・人間評価まで保留。 |
+| 発話口形優先・RuntimeBudget・停止/削除後の遅延なし | 本番接続済み（オプトイン内） | 発話・ユーザー発話・省電力/熱で全身停止、注意/残響のみ並行。停止/訂正/削除/同意撤回/全削除でキュー・ゲート消去。 |
+| `WebpMascot` 実描画・既存 53 アセット | 本番接続済み | 53 ID を実マニフェスト/WebP で `MascotTrack.perform` 検証、代表 13 を実 `Canvas` 描画、`talk_small` 口形経路、`MuseOverlay` サービス経由を Android 15 エミュレーターで確認。 |
+| 実機（Motorola edge 40）での電池・発熱・GPU FPS・自然さ | **未検証** | エミュレーターの実時間 30 分トライアルと JVM のみ。人間評価なし。手順 `PHASE12_DEVICE_TEST_PROCEDURE.md` §13。 |
+| 研究 C/D の全機能・学習モデル・模式プレビュー | 未採用（置換なし） | 製品向けに B/D 設計を再実装。研究全体の置換はしない。素材・台詞・有料 API・新規送信なし。 |

@@ -1084,6 +1084,14 @@ public final class MainActivity extends Activity {
         addToggleTo(expCard, "画面からの記憶候補を表示", null, "screenCandidates");
         addToggleTo(expCard, "吹き出しを淡い紫にする", null, "lightBubble");
         addToggleTo(expCard, "旧来の発話判断（0.5）を使う", "自律人格エンジン v3 を止めて以前の判断に戻します。常駐の再開後に反映", "legacyCompanion");
+        // Phase 12 embodied-intelligence-lab (d186021) adoption: opt-in flags; existing expression stays the default.
+        addToggleDefaultTo(expCard, "既存の身体表現（従来経路）",
+                "オフにすると従来の即時反応・気配を停止します（発話・口形・生活動作は維持）。新方式と併用時は新方式が身体動作を担当",
+                EmbodiedBody.PREF_LEGACY, true);
+        addToggleTo(expCard, "B方式の身体調停（実験）",
+                "共通イベントIDの重複防止と競合調停のみ。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_B);
+        addToggleTo(expCard, "B+D ハイブリッド身体表現（実験）",
+                "即時反応＋余韻・複合動作・視線/残響の並行チャネル。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_HYBRID);
         Ui.spaced(root, expCard, 14);
     }
 
@@ -1136,12 +1144,15 @@ public final class MainActivity extends Activity {
     // ==================== HELPER WIDGETS ====================
 
     private void addToggleTo(LinearLayout container, String title, String subtitle, String key) {
+        addToggleDefaultTo(container, title, subtitle, key, false);
+    }
+    private void addToggleDefaultTo(LinearLayout container, String title, String subtitle, String key, boolean defaultOn) {
         LinearLayout row = Ui.column(this);
         Switch view = new Switch(this);
         view.setText(title);
         view.setTextSize(14);
         view.setTextColor(Ui.TEXT);
-        view.setChecked(store.flag(key));
+        view.setChecked(store.prefs.getBoolean(key, defaultOn));
         view.setMinHeight(Ui.dp(this, 44));
         view.setOnCheckedChangeListener((item, checked) -> {
             if (key.equals("shareContext") && !checked) store.prefs.edit().putBoolean("deepseekImages", false).apply();
@@ -1163,6 +1174,8 @@ public final class MainActivity extends Activity {
             if (key.equals("disableBreathing") && MuseOverlay.active != null) MuseOverlay.active.refreshBreathing();
             if (key.equals("observe") || key.equals("sampleViewing") || key.equals("shareContext") || key.equals("offline")
                     || key.equals("observeVision") || key.equals("localVision") || key.equals("cloudVision")) refreshObservation();
+            if (key.equals(EmbodiedBody.PREF_LEGACY) || key.equals(EmbodiedBody.PREF_B) || key.equals(EmbodiedBody.PREF_HYBRID))
+                refreshObservation();
             if ((key.equals("tools") || key.equals("observe") || key.equals("shareContext")) && !checked
                     || key.equals("offline") && checked) PhoneTools.stop();
         });
