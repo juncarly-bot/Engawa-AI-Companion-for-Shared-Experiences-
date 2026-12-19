@@ -1,0 +1,185 @@
+{
+  "stage": "episodic-memory-stage2",
+  "status": "final evaluation complete; docs committed; checksums and push in progress",
+  "branch": "research/episodic-memory-stage2",
+  "worktree": "Engawa-episodic-memory-stage2",
+  "base_commit": "49727d0",
+  "base_branch": "research/episodic-memory-relationship",
+  "constraints": {
+    "paid_api_calls": 0,
+    "colab_or_cloud_gpu": false,
+    "astra_sealed_data": false,
+    "pc_companion_bridge": false,
+    "on_device_general_llm": false,
+    "raw_public_data_or_weights_committed": false,
+    "android_production_code_changed": false
+  },
+  "frozen_config": {
+    "library_defaults": "EngineConfig.java (see BENCHMARK_RESULTS.md §1)",
+    "datetime": "policy: only constructed dev (EN/JA) and LoCoMo dev conv-26/30 used for tuning/diagnostics; constructed test, LoCoMo 8 held-out conversations, LongMemEval, synthetic/capacity results disclosed separately",
+    "reranker_weights": "results/reranker/stage2_reranker_weights.json",
+    "reranker_training_data": "results/reranker/dev_features.jsonl (constructed dev only)"
+  },
+  "datasets": {
+    "constructed_dev": "IndependentSuiteGenerator build('dev', en/ja), seeds 7101/7102",
+    "constructed_test": "IndependentSuiteGenerator build('test', en/ja), seeds 9203/9204, run once after freeze + once after hiragana fallback bug fix",
+    "locomo_dev": [
+      "conv-26",
+      "conv-30"
+    ],
+    "locomo_heldout_once": [
+      "conv-41",
+      "conv-42",
+      "conv-43",
+      "conv-44",
+      "conv-47",
+      "conv-48",
+      "conv-49",
+      "conv-50"
+    ],
+    "longmemeval_oracle": "zero-shot, frozen config",
+    "longmemeval_s_cleaned": "zero-shot, frozen config (engine only; B0 baseline from prior run in results/public/longmemeval_s_cleaned_baseline.json)",
+    "stage7_v4_comparison": "pinned commit 3c7b11402918d754f870baec31c1290b8d9d4330; hold suite 212 items",
+    "synthetic_100k": "seed 42 (synthetic dev seed), defaults + chunk64 capacity profile override + chunk32 rejected probe"
+  },
+  "key_results": {
+    "independent_dev": {
+      "en": {
+        "evidence_hit@10": 1.0,
+        "over_abstention": 0.0,
+        "abstention_recall": 1.0,
+        "multi_all_sessions@10": 1.0,
+        "p95_ms": 20.56
+      },
+      "ja": {
+        "evidence_hit@10": 1.0,
+        "over_abstention": 0.0,
+        "abstention_recall": 1.0,
+        "multi_all_sessions@10": 1.0,
+        "p95_ms": 25.71
+      }
+    },
+    "independent_test": {
+      "en": {
+        "evidence_hit@10": 1.0,
+        "over_abstention": 0.0,
+        "abstention_recall": 0.95,
+        "multi_all_sessions@10": 1.0,
+        "p95_ms": 20.11
+      },
+      "ja": {
+        "evidence_hit@10": 1.0,
+        "over_abstention": 0.0,
+        "abstention_recall": 0.9,
+        "multi_all_sessions@10": 1.0,
+        "p95_ms": 24.35
+      }
+    },
+    "locomo_dev": {
+      "n": 304,
+      "exact_evidence_hit@10": 0.5322,
+      "neighbour_hit@10": 0.6738,
+      "session_hit@10": 0.71,
+      "multi_all_sessions@10": 0.2683,
+      "over_abstention": 0.2618,
+      "adversarial_abstention_recall": 0.4085,
+      "p95_ms": 20.16
+    },
+    "locomo_heldout": {
+      "n": 1682,
+      "exact_evidence_hit@10": 0.4736,
+      "neighbour_hit@10": 0.5853,
+      "session_hit@10": 0.6261,
+      "multi_all_sessions@10": 0.2292,
+      "over_abstention": 0.3282,
+      "adversarial_abstention_recall": 0.5627,
+      "p95_ms": 24.41
+    },
+    "longmemeval_oracle": {
+      "session_hit@10": 0.752,
+      "evidence_turn_hit@10": 0.718,
+      "abstention_recall": 0.8333,
+      "over_abstention": 0.2106,
+      "p95_ms": 14.93
+    },
+    "longmemeval_s_cleaned": {
+      "session_hit@10": 0.83,
+      "answerable_session_hit@10": 0.8617,
+      "all_answer_sessions_hit@10": 0.76,
+      "evidence_turn_hit@10": 0.788,
+      "abstention_recall": 0.6,
+      "over_abstention": 0.1213,
+      "knowledge_update_latest_session_hit@10": 0.859,
+      "knowledge_update_stale_only_rate": 0.0128,
+      "p50_ms": 15.0734,
+      "p95_ms": 37.7784
+    },
+    "stage7_hold": {
+      "stage2": {
+        "answerable_evidence": 1.0,
+        "reject_abstain_recall": 1.0
+      },
+      "stage7_v4": {
+        "answerable_evidence": 0.9773,
+        "reject_abstain_recall": 0.9919
+      }
+    },
+    "capacity_100k": {
+      "legacy_stage1_mb": 116.89,
+      "delta_memory_mb": 22.79,
+      "fts5_mb": 84.14,
+      "chunk32_mb": 32.8,
+      "chunk64_mb": 25.59,
+      "chunk128_mb": 24.29,
+      "deletion_reclaimed_bytes": 1515520,
+      "deleted_marker_bytes_in_db": 0,
+      "deleted_reappearance": 0
+    },
+    "synthetic_100k": {
+      "defaults": {
+        "important_recall@10": 1.0,
+        "false_memory": 0.0,
+        "stale": 0.0,
+        "deleted_reappear": 0,
+        "p95_ms": 252.22,
+        "db_mb": 40.88
+      },
+      "chunk64_profile": {
+        "important_recall@10": 1.0,
+        "p95_ms": 81.02,
+        "db_mb": 42.89
+      },
+      "chunk32_profile_rejected": {
+        "important_recall@10": 0.9948,
+        "p95_ms": 124.64
+      }
+    }
+  },
+  "known_gaps": [
+    "LoCoMo and LongMemEval remain below targets (real-conversation retrieval, over-abstention, adversarial subject swaps)",
+    "100k synthetic p95 252 ms with frozen defaults, 81 ms with chunk64 capacity profile (target 50 ms not met)",
+    "Japanese hiragana-only content nouns can evade grounding (test JA abstention recall 0.90)",
+    "No Android device benchmark; no human evaluation; no Stage1->Stage2 DB migration script"
+  ],
+  "artifacts": {
+    "java_library": "java/src/dev/engawa/episodic/",
+    "tests": "java/test/dev/engawa/episodic/Stage1TestSuite.java (24/24 passing)",
+    "benchmarks": "java/bench/dev/engawa/episodic/",
+    "scripts": "scripts/",
+    "results": "results/",
+    "tables": "results/RESULTS_TABLES.md + results/tables/*.csv",
+    "manifest": "data/DATA_MANIFEST.json",
+    "checksums": "SHA256SUMS.txt"
+  },
+  "commits": [
+    {
+      "hash": "e8631af",
+      "subject": "Add Stage 2 episodic memory library: semantic search, grounding, compact chunk storage"
+    },
+    {
+      "hash": "22e88cc",
+      "subject": "Add Stage 2 evaluation results, capacity tables and frozen reranker weights"
+    }
+  ],
+  "commits_note": "Documentation commit, COMMIT_METADATA.json and SHA256SUMS.txt are added after this state file; see COMMIT_METADATA.json for full hashes."
+}
