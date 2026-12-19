@@ -5,7 +5,7 @@
 ゲームで逆転した瞬間に、画面の片隅で一緒に喜ぶ。物語が進むと、前に立てた予想を思い出す。**Engawa は、スマートフォンでゲームや動画、読書、勉強を一緒に楽しむ Android 向け AI コンパニオンです。**
 
 **開発中・Android 14 以降対応**  
-一般向けの安定版はまだありません。以下は 2026 年 12 月 18 日時点の Phase 8 開発版を中心に紹介しています。
+公開試験版は **v0.5.1-preview** です。以下の機能紹介は開発版を対象としています。記憶と会話の改良を進めている [Phase 10](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/phase10-integrated-companion) は、まだ一般公開していません。
 
 ## 一緒に見ているとき、どう動く？
 
@@ -18,28 +18,32 @@
 | 目的 | 入手先 | 確認しておくこと |
 | --- | --- | --- |
 | 公開版を試す | [v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) | 旧デザイン・旧推論構成の試験版です。 |
-| Phase 8 の動作を試す | [検証済みデバッグ APK の取得先](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283897445) | **Artifacts** 欄の `Engawa-0.6.0-dev-11863f2-debug` を選びます。ログインが必要な場合や保存期限があります。 |
-| ソースから開発する | [Phase 8 開発ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/perception-integration) | [main の Android README](engawa/README.md) は旧構成向けです。 |
+| Phase 9 の動作を試す | [検証済みデバッグ APK の取得先](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50350908007) | **Artifacts** 欄の `Engawa-0.6.0-dev-bb00ac9-debug` を選びます。ログインが必要な場合や保存期限があります。 |
+| ソースから開発する | [Phase 10 開発ブランチ](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/phase10-integrated-companion) | [main の Android README](engawa/README.md) は旧構成向けです。 |
 
 **インストール前に**　署名が違う APK は上書きできません。記憶や設定を退避できない場合は、現在のアプリをアンインストールしないでください。[署名手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/SIGNING.md)
 
-**初めて使うときは**　共有してよい動画で、画面・再生音声の取得範囲とクラウド送信の設定を確認してください。銀行、パスワード管理、私的なメッセージは観察対象から外してください。DeepSeek API の利用には料金がかかる場合があります。
+**初めて使うときは**　観察対象は個別に許可し、共有してよい動画で、画面・再生音声の取得範囲とクラウド送信の設定を確認してください。銀行、パスワード管理、私的なメッセージは観察対象から外してください。DeepSeek API の利用には料金がかかる場合があります。
 
-## Phase 8 で確認できたこと
+## 開発状況（2026 年 12 月 19 日）
 
-Android 15 エミュレーターで **31 分間**の共同鑑賞試験を完走しました。620 回の判断のうち発言は 1 回で、過去の記憶が判断の根拠になりました。JVM テストは 364 件すべて合格しています。
+**Phase 10 で変わること**
 
-この試験では **有料 API の呼び出しは 0 回**です。日常利用での発言頻度や API 料金、スマートフォンでの発熱・電池消費は、実機での確認が残っています。
+- **思い出を共有する**　チャット、人物・思い出タブ、共同鑑賞から同じ記憶を参照できるよう、[Android の SQLite に記憶を統合](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/105a24c)しました。旧データの移行と検索方式の切り替えにも対応しています。
+- **話すタイミングを選ぶ**　[会話制御](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/f83b8e0)で質問や褒め言葉の繰り返しを抑えます。コメントを待つ間も、表情や動きで反応できます。
+- **観察と保存の不具合を修正**　[機密アプリの除外、発話後の抑制解除、記憶削除後の ID 衝突、高頻度観察からの復帰](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/31b7473)を修正しました。
 
-[Android 検証報告](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/6a40059/engawa/PHASE8_ANDROID_REPORT.md) · [31 分試験](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283304848) · [最終 CI](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50288876004)
+**検証状況**　[Phase 10 の CI（`f83b8e0`）](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50431047619) ではデバッグ APK のビルドと旧版からの更新試験が成功し、Android 15 の端末テストが失敗しました。実機での電池消費、発熱、会話の自然さは未確認です。
+
+**Phase 9 の検証範囲**　[Android 15 エミュレーターの 31 分試験](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50355671134)では、認知エンジンが 620 回判断し、発言は 1 回、有料 API の呼び出しは 0 回でした。画面取得からキャラクター描画までの一連の動作や、日常の発言頻度・料金はこの試験では分かりません。
 
 ## 研究で分かったこと
 
-「前に観た場面を正しく思い出せるか」を 6 作品・272 問で試しました。作品ごとに同じ重みで平均した成功率は、既存の Java 検索で **60.8%**、研究版の検索で **85.3%** でした。
+以下は個別の研究結果です。公開 APK の性能評価には使えません。
 
-作問者は 1 人で、未知の作品でも同じ結果が出るかは未確認です。Phase 8 の APK では研究モデルを有効にしていません。次の課題は、人物の再登場を追うこと、出来事の原因や伏線を理解すること、音声認識が遅れても会話を遮らないことです。
-
-[第二次研究の結果と失敗例](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/33580f3/research/continuous-cognition-lab/stage2/STAGE2_FINAL_REPORT_JA.md) · [第一次研究の独立監査](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/cfbade1/INDEPENDENT_RESEARCH_AUDIT.md)
+- [Stage 7](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3c7b114/research/real-world-cognition-lab/stage7/FINAL_REPORT.md)　日本語音声に同じ強さの BGM を重ねた試験で、SenseVoice の文字誤り率は 7.86% でした。一方、合成した重要な画面変化の検出では、種類別の再現率の平均が 43.9% にとどまりました。
+- [長編動画の理解](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/669436f/research/long-video-teacher-lab/FINAL_REPORT_JA.md)　45 問の比較で字幕が正答率を最大 17.8 ポイント引き上げました。誤りの多い音響タグを加えると成績が下がる条件もありました。
+- [長期記憶](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/49727d0/research/episodic-memory-relationship/FINAL_REPORT.md)　公開英語会話の検索では、新方式の検索時間（p95）が 39.27 ms から 4.44 ms に短縮しました。一方、上位 10 件に根拠の発言が入る割合は 88.1% から 81.1% に下がり、情報不足の 30 問で保留できたのは 0 問でした。
 
 <details>
 <summary>キャラクターの表現・UI 設計・これまでの研究</summary>
