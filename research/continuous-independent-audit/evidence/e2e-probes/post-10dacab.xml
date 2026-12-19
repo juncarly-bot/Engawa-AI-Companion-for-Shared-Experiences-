@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.muse.plus.AuditE2EProbeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T07:54:57" hostname="IMAMOTODEVICE" time="10.172">
+  <properties/>
+  <testcase name="e2e003_autonomyCloseAfterClearAllFailsClosedByEpoch" classname="dev.muse.plus.AuditE2EProbeTest" time="7.332"/>
+  <testcase name="e2e001_v3PathConsumesLongAbsenceResumeReappearanceAndRecall" classname="dev.muse.plus.AuditE2EProbeTest" time="2.331"/>
+  <testcase name="e2e003_fullWipeThenOverlayOnDestroyLeavesNoAutonomyState" classname="dev.muse.plus.AuditE2EProbeTest" time="0.445"/>
+  <testcase name="e2e003_narrativeClearAllDropsPendingResumeAndRecall" classname="dev.muse.plus.AuditE2EProbeTest" time="0.064"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

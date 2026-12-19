@@ -1,0 +1,132 @@
+{
+  "probe": "dev.muse.plus.AuditE2EProbeTest",
+  "probe_sha256": "1732b86eb464af56a42e87862e6974312ae011c6a2d0fdc3ccfee5eb4217442c",
+  "repo": "Engawa-AI-Companion-for-Shared-Experiences-",
+  "generated": "2026-12-19T16:59:40+0900",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "java_home": "C:\\Program Files\\Microsoft\\jdk-17.0.20.101-hotspot\\",
+  "robolectric": "4.14.1",
+  "runs": [
+    {
+      "label": "pre",
+      "ref": "6091577",
+      "sha": "609157750467456d7e07b75c0bb3b51ea02b38c2",
+      "report": "pre-6091577.xml",
+      "log": "pre-6091577.log",
+      "gradle_exit": 1,
+      "summary": {
+        "tests": 4,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "e2e003_autonomyCloseAfterClearAllFailsClosedByEpoch",
+            "time_s": 1383.708,
+            "status": "failure",
+            "message": "java.lang.AssertionError: E2E-003: close() after clearAll must fail closed instead of writing the old generation's state expected null, but was:<{\"version\":1,\"engine\":{\"session\":\"audit-probe\",\"t\":125,\"seq\":1,\"boredom\":0},\"perception\":{\"counts\":[0,0,0,0,0,0,0,0],\"head\":0,\"total\":0,\"lastSlot\":-1,\"fire\":null,\"frame\":\"\",\"score\":\"\",\"t\":null,\"user\":-1000000000,\"dialogue\":-1000000000,\"tense\":-1000000000,\"attention\":0.45,\"seen\":[],\"tokens\":[],\"templates\":[],\"fps\":[],\"emaImp\":0.22,\"emaMot\":0.18,\"cues\":[[\"none\",0.65]],\"n\":0},\"thought\":{\"incubation\":[],\"private\":[]},\"emotion\":{\"v\":[0.12,0.24,0.12,0.22,0.36,0.3,0.28,0.2,0.65,0.1,0,0],\"uv\":null,\"ua\":null,\"pv\":null,\"pa\":null},\"opinion\":{\"records\":[],\"active\":[],\"ledger\":{},\"next\":1},\"interest\":{\"interests\":[{\"topic\":\"お茶\",\"v\":[0.46,0.15,0,0,72,0],\"sessio"
+          },
+          {
+            "name": "e2e001_v3PathConsumesLongAbsenceResumeReappearanceAndRecall",
+            "time_s": 2.244,
+            "status": "failure",
+            "message": "java.lang.AssertionError: E2E-001: the v3 rememberFrame path must consume the long-absence resume; an unconsumed resume means the v3 path still bypasses v3StoryNote expected null, but was:<Resume[title=星降るアニメ, position=3000010000, awayMs=1296001829, lastScene=カイが海辺で過去を語った, question=, userOpinion=, feeling=, sessions=0]>"
+          },
+          {
+            "name": "e2e003_fullWipeThenOverlayOnDestroyLeavesNoAutonomyState",
+            "time_s": 0.464,
+            "status": "failure",
+            "message": "java.lang.AssertionError: E2E-003: a full wipe followed by the asynchronous overlay onDestroy must not recreate autonomy:v3 (delayed-save revival) expected null, but was:<{\"version\":1,\"engine\":{\"session\":\"audit-probe\",\"t\":125,\"seq\":1,\"boredom\":0},\"perception\":{\"counts\":[0,0,0,0,0,0,0,0],\"head\":0,\"total\":0,\"lastSlot\":-1,\"fire\":null,\"frame\":\"\",\"score\":\"\",\"t\":null,\"user\":-1000000000,\"dialogue\":-1000000000,\"tense\":-1000000000,\"attention\":0.45,\"seen\":[],\"tokens\":[],\"templates\":[],\"fps\":[],\"emaImp\":0.22,\"emaMot\":0.18,\"cues\":[[\"none\",0.65]],\"n\":0},\"thought\":{\"incubation\":[],\"private\":[]},\"emotion\":{\"v\":[0.12,0.24,0.12,0.22,0.36,0.3,0.28,0.2,0.65,0.1,0,0],\"uv\":null,\"ua\":null,\"pv\":null,\"pa\":null},\"opinion\":{\"records\":[],\"active\":[],\"ledger\":{},\"next\":1},\"interest\":{\"interests\":[{\"topic\":\"お茶\",\"v\":[0"
+          },
+          {
+            "name": "e2e003_narrativeClearAllDropsPendingResumeAndRecall",
+            "time_s": 0.09,
+            "status": "failure",
+            "message": "java.lang.AssertionError: E2E-003: clearAll must drop the pending resume that would revive deleted memory expected null, but was:<Resume[title=星降るアニメ, position=3000040000, awayMs=1296000000, lastScene=, question=, userOpinion=, feeling=, sessions=4]>"
+          }
+        ]
+      }
+    },
+    {
+      "label": "post",
+      "ref": "10dacab",
+      "sha": "10dacab1c21eeefdd93588145cfb9955988f88e0",
+      "report": "post-10dacab.xml",
+      "log": "post-10dacab.log",
+      "gradle_exit": 0,
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "e2e003_autonomyCloseAfterClearAllFailsClosedByEpoch",
+            "time_s": 7.332,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e001_v3PathConsumesLongAbsenceResumeReappearanceAndRecall",
+            "time_s": 2.331,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e003_fullWipeThenOverlayOnDestroyLeavesNoAutonomyState",
+            "time_s": 0.445,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e003_narrativeClearAllDropsPendingResumeAndRecall",
+            "time_s": 0.064,
+            "status": "pass",
+            "message": ""
+          }
+        ]
+      }
+    },
+    {
+      "label": "latest",
+      "ref": "7eb2ffc",
+      "sha": "7eb2ffcc5d624779d0073b30ad4cf8853ee1c6db",
+      "report": "latest-7eb2ffc.xml",
+      "log": "latest-7eb2ffc.log",
+      "gradle_exit": 0,
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "e2e003_autonomyCloseAfterClearAllFailsClosedByEpoch",
+            "time_s": 7.791,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e001_v3PathConsumesLongAbsenceResumeReappearanceAndRecall",
+            "time_s": 2.475,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e003_fullWipeThenOverlayOnDestroyLeavesNoAutonomyState",
+            "time_s": 0.476,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "e2e003_narrativeClearAllDropsPendingResumeAndRecall",
+            "time_s": 0.067,
+            "status": "pass",
+            "message": ""
+          }
+        ]
+      }
+    }
+  ]
+}

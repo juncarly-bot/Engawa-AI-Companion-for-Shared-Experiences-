@@ -66,8 +66,70 @@ The frozen harness was not edited to remove or bypass the hardcoded checks.
 
 ## A2. Independent probes for E2E-001 and E2E-003
 
-Status: in progress. Probe sources, commands, and pre-fix/post-fix outputs will be recorded here and under
-`probes/` / `evidence/`.
+Status: **done — both items independently verified through product execution paths.**
+
+### Method
+
+The frozen lab was left untouched. A separate, versioned Robolectric probe
+([`probes/AuditE2EProbeTest.java`](probes/AuditE2EProbeTest.java)) was added only to throw-away
+`git archive` extractions of `engawa/` from clean refs, using `probes/run_e2e_probes.py` (see
+[`probes/README.md`](probes/README.md)). Product code, the frozen harness and other research branches
+were not modified. Robolectric 4.14.1 / SDK 35 ran offline; no network or paid API was used.
+
+All four probe tests compile unchanged against pre-fix and post-fix. The probe calls the real
+`MuseOverlay.onCreate` / `render(false)` / private `rememberFrame(frame)` (E2E-001) and the real
+`AutonomyHost`, `Store.clearAll()`, `LifeHost.reset()`, `MuseOverlay.onDestroy()` and
+`NarrativeMemory.clearAll()` paths (E2E-003) — not the frozen adapter.
+
+### Results (JUnit XML, reproduced by the runner)
+
+| Ref | SHA | Tests | Result |
+| --- | --- | --- | --- |
+| pre-fix | `6091577` | 4 | **4 failures**, 0 errors |
+| post-fix | `10dacab` | 4 | **4 pass**, 0 failures |
+| latest Phase 10 / Phase 11 candidate | `7eb2ffc` | 4 | **4 pass**, 0 failures |
+
+Evidence: [`evidence/e2e-probes/SUMMARY.json`](evidence/e2e-probes/SUMMARY.json),
+`pre-6091577.xml`, `post-10dacab.xml`, `latest-7eb2ffc.xml` and the matching Gradle logs.
+
+### E2E-001 — v3 long-absence resume + narrative recall
+
+- Scenario: a synthetic work graph (`星降るアニメ 第3話`) with an entity, an event, an impression and an
+  indexed memory row is seeded as last observed 15 days earlier; `rememberFrame` receives a frame from a
+  permitted app while observation is eligible.
+- Pre-fix (`6091577`): **fails**. `rememberFrame` leaves the pending resume unconsumed
+  (`takeResume()` returns `Resume[title=星降るアニメ, awayMs=1296001770, …]`); the v3 path never calls
+  `v3StoryNote`, so there is no resume bubble, no reappearance decision and no recalled story block.
+- Post-fix (`10dacab`, `7eb2ffc`): **passes**. `takeResume()` is null; a non-blank memory-based bubble
+  (e.g. `おかえりなさい。前回 第3話 0:10、「カイが海辺で過去を語った」のところまででしたね。…`) is delivered;
+  decision trace contains `再登場（v3経路）` and `再開（v3経路）`; `v3StoryNote` contains
+  `関連する物語記憶（v3想起・推測は未確認）` and the seeded event `カイが海辺で過去を語った`.
+- Verdict: **E2E-001 independently verified fixed** at `10dacab` and still passing at `7eb2ffc`.
+
+### E2E-003 — delayed save after delete-all + memory revival
+
+- Scenario A (actual overlay destroy path): a real `AutonomyHost` loads a non-empty saved engine state;
+  then `Store.clearAll()` → `LifeHost.reset()` → `MuseOverlay.onDestroy()` runs (the
+  `MainActivity.confirmDelete` order), and the worker is drained.
+- Scenario B (epoch guard): `AutonomyHost` with a loaded engine → `Store.clearAll()` → `close()`.
+- Scenario C (narrative in-process state): `NarrativeMemory` binds across long gaps, queues a resume,
+  indexes a synthetic row, then calls `clearAll()`.
+- Pre-fix (`6091577`): **all three fail**:
+  - `onDestroy` recreates `autonomy:v3` (full `{"version":1,…}` state, same `session=audit-probe`);
+  - `close()` after `clearAll()` writes the old generation's state;
+  - `clearAll()` leaves the pending resume (`Resume[title=星降るアニメ, …]`) alive.
+- Post-fix (`10dacab`, `7eb2ffc`): **all three pass**:
+  - no `autonomy:v3` row exists after wipe + `onDestroy`, and memory rows stay deleted;
+  - `close()` fails closed by `Store.clearEpoch()`;
+  - `clearAll()` drops the pending resume, works and recall index.
+- Verdict: **E2E-003 independently verified fixed** at `10dacab` and still passing at `7eb2ffc`.
+
+### Overall E2E verdict
+
+Both remaining Phase 10 E2E items are fixed in product code; the two reds in the frozen lab at
+`aab28ba` are adapter artifacts, not product regressions. The frozen harness was not modified and no
+hardcoded check was removed. Residual concerns found during this audit (e.g. narrative save scheduling
+after wipe, episodic DB erasure window) are tracked separately in the privacy audit (A3).
 
 ## Verification status legend
 
