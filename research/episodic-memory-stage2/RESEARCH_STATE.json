@@ -1,6 +1,6 @@
 {
   "stage": "episodic-memory-stage2",
-  "status": "final evaluation complete; docs committed; checksums and push in progress",
+  "status": "complete: results, docs, checksums and commit metadata committed on research/episodic-memory-stage2; pushed to origin",
   "branch": "research/episodic-memory-stage2",
   "worktree": "Engawa-episodic-memory-stage2",
   "base_commit": "49727d0",
@@ -179,7 +179,11 @@
     {
       "hash": "22e88cc",
       "subject": "Add Stage 2 evaluation results, capacity tables and frozen reranker weights"
+    },
+    {
+      "hash": "3679a1a",
+      "subject": "Add Stage 2 research reports, Android porting spec, audits and checksums"
     }
   ],
-  "commits_note": "Documentation commit, COMMIT_METADATA.json and SHA256SUMS.txt are added after this state file; see COMMIT_METADATA.json for full hashes."
+  "commits_note": "COMMIT_METADATA.json and regenerated SHA256SUMS.txt are added in a follow-up commit; full hashes are in COMMIT_METADATA.json."
 }

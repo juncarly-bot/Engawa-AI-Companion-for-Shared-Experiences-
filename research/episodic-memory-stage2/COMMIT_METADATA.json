@@ -1,0 +1,53 @@
+{
+  "study": "episodic-memory-stage2",
+  "branch": "research/episodic-memory-stage2",
+  "base_branch": "research/episodic-memory-relationship",
+  "base_commit": "49727d063c391e9380001a82e5bafce1df8152a2",
+  "worktree": "Engawa-episodic-memory-stage2",
+  "scope": "research/episodic-memory-stage2/ only; main, existing research and Android production code untouched",
+  "constraints": {
+    "paid_api_calls": 0,
+    "colab_or_cloud_gpu": false,
+    "astra_sealed_data": false,
+    "pc_companion_bridge": false,
+    "on_device_general_llm": false,
+    "raw_data_or_model_weights_committed": false
+  },
+  "commits": [
+    {
+      "hash": "e8631afecfc5035c2eddf96170aaa8672b783a86",
+      "short": "e8631af",
+      "date": "2026-12-19T12:32:08+09:00",
+      "subject": "Add Stage 2 episodic memory library: semantic search, grounding, compact chunk storage",
+      "contents": "java/src (34 classes), java/test (Stage1TestSuite, 24 tests), java/bench (11 harnesses), scripts (9 Python scripts)"
+    },
+    {
+      "hash": "22e88cc6f5364a092a9bf77b4177f72f6866de03",
+      "short": "22e88cc",
+      "date": "2026-12-19T12:39:54+09:00",
+      "subject": "Add Stage 2 evaluation results, capacity tables and frozen reranker weights",
+      "contents": "results/ (independent dev/test + ablations, LoCoMo dev/held-out + ablations, LongMemEval oracle/S-cleaned + baseline ref, Stage 7 v4 comparison, capacity 100k, synthetic 100k defaults + capacity profiles, reranker weights/features, tables, logs), data/DATA_MANIFEST.json"
+    },
+    {
+      "hash": "3679a1a10790ca5e8a1d0d604dccaf20296d9b27",
+      "short": "3679a1a",
+      "date": "2026-12-19T12:40:20+09:00",
+      "subject": "Add Stage 2 research reports, Android porting spec, audits and checksums",
+      "contents": "README, RESEARCH_PLAN, FINAL_REPORT, BENCHMARK_RESULTS, FAILURE_ANALYSIS, ANDROID_INTEGRATION_SPEC, REPRODUCE, LICENSE_AUDIT, DATA_LEAKAGE_AUDIT, HUMAN_EVALUATION_PROTOCOL, PROGRESS, RESEARCH_STATE, SHA256SUMS"
+    }
+  ],
+  "final_metadata_commit_note": "This COMMIT_METADATA.json is added in a follow-up commit with regenerated SHA256SUMS.txt (which lists every file except SHA256SUMS.txt itself).",
+  "evaluation": {
+    "kind": "machine evaluation only (no human evaluation)",
+    "frozen_config": "EngineConfig defaults + results/reranker/stage2_reranker_weights.json (trained on constructed dev only)",
+    "primary_targets_met_on": "constructed independent suite dev/test (EN+JA), except p95 at 100k synthetic scale",
+    "disclosed_gaps": [
+      "LoCoMo held-out exact evidence .474 / neighbour .585 / session .626 / over-abstention .328 / adversarial abstention recall .563",
+      "LongMemEval-cleaned S: session .830 / evidence .788 / abstention recall .600 / over-abstention .121 (B0 session .960 / evidence .842 / over-abst .004); oracle session .752 / evidence .718 / abstention recall .833 / over-abst .211",
+      "Synthetic 100k seed 42 p95 252 ms with frozen defaults (capacity profile chunk64 override 81 ms) vs 50 ms target",
+      "Constructed test abstention recall EN .950 / JA .900 (hiragana-only absent entity limitation)"
+    ]
+  },
+  "reproduce": "See research/episodic-memory-stage2/REPRODUCE.md; 24/24 Stage1TestSuite passing (results/logs/stage1_tests.log).",
+  "checksums": "research/episodic-memory-stage2/SHA256SUMS.txt"
+}
