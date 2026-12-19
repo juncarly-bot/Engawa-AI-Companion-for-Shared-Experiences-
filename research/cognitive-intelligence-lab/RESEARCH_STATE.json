@@ -248,8 +248,16 @@
       "subject": "Add final reports, model/ablation tables, audits, reproduction guide and checksum manifest"
     },
     {
-      "hash": "metadata-commit",
-      "subject": "Record final commit metadata and refresh SHA-256 manifest (see COMMIT_METADATA.json / git log)"
+      "hash": "6b18f76188d28f4b48adbb2d1f74da5944669165",
+      "subject": "Record core lab final commit metadata and refresh SHA-256 manifest"
+    },
+    {
+      "hash": "76f2fd16ac2715cc2b401ee5304d653a9d430785",
+      "subject": "Add external tech adoption and existing-knowledge integration (priorities 1-6)"
+    },
+    {
+      "hash": "metadata-commit-extension",
+      "subject": "Record extension commit metadata and refresh SHA-256 manifest (final branch HEAD)"
     }
   ],
   "deliverables": [
@@ -544,6 +552,7 @@
       "WikiANN license is unknown on HF card; evaluation only, not redistributed.",
       "No end-to-end paid LLM RAG/generation, no Android device testing, and no human evaluation were performed."
     ],
-    "commit_note": "The extension commit hash is recorded in COMMIT_METADATA.json by the following metadata commit."
+    "commit_note": "Recorded in COMMIT_METADATA.json and the final metadata commit that refreshes SHA256SUMS.txt.",
+    "commit": "76f2fd16ac2715cc2b401ee5304d653a9d430785"
   }
 }

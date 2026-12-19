@@ -30,7 +30,16 @@
     {
       "hash": "393585690c4383e086c9a21146e7e673635a3391",
       "subject": "Add final reports, model/ablation tables, audits, reproduction guide and checksum manifest"
+    },
+    {
+      "hash": "6b18f76188d28f4b48adbb2d1f74da5944669165",
+      "subject": "Record core lab final commit metadata and refresh SHA-256 manifest"
+    },
+    {
+      "hash": "76f2fd16ac2715cc2b401ee5304d653a9d430785",
+      "subject": "Add external tech adoption and existing-knowledge integration (priorities 1-6)"
     }
   ],
-  "metadata_commit_note": "This COMMIT_METADATA.json and refreshed SHA256SUMS.txt are committed in the following metadata commit; the branch HEAD after that commit is the final state. Push to origin validates the branch."
+  "metadata_commit_note": "The core lab metadata commit and the extension commit are listed above; this COMMIT_METADATA.json and refreshed SHA256SUMS.txt are committed in the final metadata commit. Push to origin validates the branch.",
+  "extension_commit_note": "Extension reports, code, results and documentation are in 76f2fd1; the following metadata commit records hashes and refreshes SHA256SUMS.txt."
 }
