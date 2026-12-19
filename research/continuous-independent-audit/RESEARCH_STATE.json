@@ -52,13 +52,17 @@
       "artifact": "AUDIT_REPORT.md; FAILURE_CASES.json (PS-01..08 + SRC-01..05); evidence/jvm-tests/",
       "result": "All requested source-audit categories covered with file:line/repro/fix. Product JVM suite on clean 7eb2ffc extraction: 471/471 pass (93 classes, 0 failures/errors/skipped, 1m46s) = claimed 467 at 10dacab plus 4 tests added by 828cc70. CI run 50449448237 at 7eb2ffc: 4/4 jobs success. New source findings: SRC-01 AI-extracted confidence hardcoded 100 (Medium); SRC-02 narrative save debounce starvation/process-kill loss (Medium); SRC-03 non-transactional multi-step deletion (Medium); SRC-04 PhoneTools Activity leak (Low); SRC-05 Ai.current latent thread safety (Low). Verified no unbounded loops/static growth, secret logging, duplicate-response or emotion/animation allowlist defect."
     },
-    "A5": {"status": "in_progress"},
-    "A6": {"status": "pending"},
+    "A5": {
+      "status": "done",
+      "artifact": "RESEARCH_ADOPTION_MATRIX.csv; RESEARCH_SURVEY.md",
+      "result": "29-row matrix (25 research branches + Phase 10/11/12 baselines + independent cognition audit) x 23 fields covering all requested cross-research fields and comparison conditions. Origin branches fetched; newest tips include active-perception-stage8 89138cc (WIP, verdict E pending), cognitive-intelligence-lab 7f4e7ff (B; EMA opt-in adopted, graph memory D 100k 150.36MB/p95 146.58ms, full knowledge expansion D, other modules C synthetic-only), context-compiler 6fe3699 (C; 30% input reduction miss; proxy E +47.16% vs A), embodied d186021 (B conflict arbitration, synthetic-only), character-visual-consistency lab/stage2/3 (C static-only), episodic stage2 (B), dynamic world (A structured core), multimodal stage7 (A contracts / D models), runtime efficiency (A), personality (A), quality/E2E labs (A evaluation infra), long-video teacher (B contracts adopted/model not runtime). Phase 12 7389280 pending/implemented per report; Phase 13 worktree untouched."
+    },
+    "A6": {"status": "in_progress"},
     "A7": {"status": "pending"},
     "A8": {"status": "pending"}
   },
-  "completed_items": ["A0", "A1", "A2", "A3", "A4"],
-  "next_item": "A5",
+  "completed_items": ["A0", "A1", "A2", "A3", "A4", "A5"],
+  "next_item": "A6",
   "notes": [
     "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
     "Stage 8 research branch is paused and untouched by this audit session.",

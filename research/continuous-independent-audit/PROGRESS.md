@@ -21,8 +21,8 @@
 | A2 | Independent probes for E2E-001 (v3 long-absence resume + narrative recall) and E2E-003 (delayed save after delete-all) | done | `REGRESSION_REPORT.md`, `probes/`, `evidence/e2e-probes/` |
 | A3 | Critical privacy/safety re-verification with synthetic data | done | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`, `probes/AuditPrivacyProbeTest.java`, `probes/run_privacy_probes.py`, `evidence/privacy-probes/` |
 | A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | done | `AUDIT_REPORT.md`, `FAILURE_CASES.json`, `evidence/jvm-tests/` |
-| A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | in_progress | `RESEARCH_ADOPTION_MATRIX.csv` |
-| A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | pending | `API_COST_AUDIT.md` |
+| A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | done | `RESEARCH_ADOPTION_MATRIX.csv`, `RESEARCH_SURVEY.md` |
+| A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | in_progress | `API_COST_AUDIT.md` |
 | A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | pending | `DEVICE_TEST_PROTOCOL.md` |
 | A8 | Final state, reproduction instructions, review pass | pending | `RESEARCH_STATE.json`, `REPRODUCE.md` |
 
@@ -61,8 +61,20 @@
   latent thread-safety (Low). No unbounded loops/static growth, secret logging, duplicate-response or
   emotion/animation allowlist defect found.
 
+- A5 done: `RESEARCH_ADOPTION_MATRIX.csv` (29 rows x 23 columns: 25 research branches + Phase 10/11/12 baselines +
+  independent cognition audit; required fields incl. real/synthetic accuracy, generalization, speed, RAM, model size,
+  license, reproducibility, Android portability, overlap, risk, API-cost reduction, measurement conditions, caveats)
+  and `RESEARCH_SURVEY.md`. Fetched origin; newest remote tips recorded incl. `research/active-perception-stage8`
+  `89138cc` (WIP), `research/cognitive-intelligence-lab` `7f4e7ff`, new character-visual-consistency-lab/stage2/3,
+  `research/cognitive-context-compiler`, `research/embodied-intelligence-lab`, Phase 12 `7389280`/Phase 11 `1c91ef1`.
+  Key matrix calls: cognitive-intelligence-lab = B (EMA adaptation adopted opt-in; graph memory D due 100k
+  150.36MB/146.58ms; full knowledge expansion D; other modules C synthetic-only); Stage 8 = E pending (WIP) with
+  components C/D; context compiler = C (30% input-reduction target missed, proxy cost +47.16%); embodied =
+  B (conflict arbitration first candidate, synthetic-only); character visual consistency = C (static-only, 0 humans);
+  Stage 2 episodic = B; dynamic world = A structured core; Stage 7 = A contracts / D models; runtime efficiency = A;
+  personality = A; quality/E2E labs = A evaluation infra; long-video teacher = B (contracts adopted, model not runtime).
+
 ## Next action
 
-1. A5 research adoption matrix (`RESEARCH_ADOPTION_MATRIX.csv`), including `research/cognitive-intelligence-lab`
-   @ `7f4e7ff` and Phase 12 `7389280` plus all listed research branches; then A6 API cost audit (`API_COST_AUDIT.md`),
-   A7 `DEVICE_TEST_PROTOCOL.md`, A8 `REPRODUCE.md` + final reconciliation.
+1. A6 API cost audit (`API_COST_AUDIT.md`): code + logs, measured vs estimated, monthly estimates for 1h/3h/6h daily
+   use, no quality-ignoring cuts. Then A7 `DEVICE_TEST_PROTOCOL.md`, A8 `REPRODUCE.md` + final reconciliation.
