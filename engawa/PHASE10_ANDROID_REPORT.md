@@ -187,25 +187,43 @@ Phase 10 新規 JVM テスト: `Phase10RegressionTest`(14), `EpisodicEngineJVMTe
     `Phase10LongHorizonDeviceTest` は CI でも成功（0.652 s）、`Phase10AutonomousDeviceTest` 22.762 s、
     `AdaptiveTurboDeviceTest` 37.778 s、`ScreenObservationTest` 一式成功。
   - `upgrade-from-051`: 成功。`release-signed-apk`: `signed=false`（secrets 未登録、リリース署名 artifact なし）。
-- 文書コミット（本レポート追加）後の最終コミット CI: <<FINAL_CI>>
+- **run `50459194868`（commit `c04b6fd` = 本レポート群を追加したコミット、2026-12-19T07:20:13Z〜07:25:48Z）:
+  全 4 ジョブ成功。** `debug-apk`・`android-tests`・`upgrade-from-051`・`release-signed-apk`（`signed=false`）すべて
+  success。artifact `Engawa-0.6.0-dev-c04b6fd-debug`（id 17298690190、zip 47,693,438 bytes、2026-12-19T07:22:43Z）、
+  `Engawa-unit-test-results`（id 17298042859）、`Engawa-Android-test-results`（id 17298287311）。
+  このコミットと `828cc70` の差分は CI スクリプト・workflow・Markdown のみで、アプリ・テストコードは同一
+  （JVM 471 テスト・端末 56 テスト中 49 成功 + 7 スキップは 828cc70 と同条件）。
+  **c04b6fd の APK もダウンロード・検証済み**: `Engawa-0.6.0-dev-c04b6fd-debug.apk`、108,261,032 bytes、
+  SHA-256 `2db6568000c61e1f1e5d5ab2e72aa10a4c28eecd1fd8df81139e05e9db2ebe62`（同梱 `.sha256` 一致）、
+  apksigner v2 署名検証成功（署名者 DN `C=US, O=Android, CN=Android Debug`、証明書 SHA-256
+  `177036945fa51b026ea471ae0a10cf2117e1f8d112bea97503bf1b70384394c0`、RSA 2048）。
+  本レポートの最終調整コミット（文書のみ）は `c04b6fd` の子で、アプリコードは同じ。
 
 ## 5. 検証済み APK
 
-- **run `50446253905`（commit `828cc70`）の artifact `Engawa-0.6.0-dev-828cc70-debug`**
-  （artifact id 17292073812、zip 47,693,440 bytes、2026-12-19T05:01:47Z 作成）
-  - ファイル: `Engawa-0.6.0-dev-828cc70-debug.apk`、**108,261,032 bytes**
-  - SHA-256: **`8726da4a6019bb5ac1b88fc773d6af0801738df048d13ffd399f80d4741b4916`**
+- **最終検証済み APK: run `50459194868`（commit `c04b6fd`、本レポート群を含む）の artifact
+  `Engawa-0.6.0-dev-c04b6fd-debug`**（artifact id 17298690190、zip 47,693,438 bytes、2026-12-19T07:22:43Z 作成）
+  - ファイル: `Engawa-0.6.0-dev-c04b6fd-debug.apk`、**108,261,032 bytes**
+  - SHA-256: **`2db6568000c61e1f1e5d5ab2e72aa10a4c28eecd1fd8df81139e05e9db2ebe62`**
     （同梱 `.sha256` と一致）
-  - 参考: 1 つ前のコードコミット `10dacab` の CI artifact（run 50445664649、同サイズ 108,261,032 bytes、
-    SHA-256 `74d6813de74035c56178b9b55101e7bf47eecb0833a42c2f72cb095aa47853a8`、署名証明書
-    SHA-256 `ca45280519f1415b8591244dc95085312b9479fbd65334bdc75a281ad5af6f3d`）。
-  - Phase 9 APK（107,651,388 bytes、SHA-256 `66451802…b6c4`）との差: **+609,644 bytes（+0.57%）**。
   - `apksigner verify --verbose --print-certs`（build-tools 35.0.0）: 検証成功、**APK Signature Scheme v2: true**
     （v1/v3/v3.1/v4: false）、署名者 1、DN `C=US, O=Android, CN=Android Debug`、証明書 SHA-256
-    `493533ddbb5cd1b61113acb3bc9d24bbfeb736d21a83593bf05c94899248562b`、RSA 2048。
-  - これは **CI 実行ごとの一時デバッグ鍵** によるデバッグ署名であり、継続署名の本番鍵ではない
-    （将来の継続署名 APK との上書き更新不可）。リリース署名 APK は secrets 未登録のため未生成（`SIGNING.md`）。
-- 最終文書コミットの CI artifact と検証: <<FINAL_APK>>
+    `177036945fa51b026ea471ae0a10cf2117e1f8d112bea97503bf1b70384394c0`、RSA 2048。
+  - Phase 9 APK（107,651,388 bytes、SHA-256 `66451802…b6c4`）との差: **+609,644 bytes（+0.57%）**。
+- **先行検証済み APK（同一アプリコード・別 CI 実行）:**
+  - run `50446253905`（commit `828cc70`、artifact id 17292073812、zip 47,693,440 bytes、2026-12-19T05:01:47Z）:
+    `Engawa-0.6.0-dev-828cc70-debug.apk`、108,261,032 bytes、SHA-256
+    `8726da4a6019bb5ac1b88fc773d6af0801738df048d13ffd399f80d4741b4916`、v2 署名検証成功、証明書
+    `493533ddbb5cd1b61113acb3bc9d24bbfeb736d21a83593bf05c94899248562b`。
+  - run `50445664649`（commit `10dacab`、artifact id 17292965347）: `Engawa-0.6.0-dev-10dacab-debug.apk`、
+    108,261,032 bytes、SHA-256 `74d6813de74035c56178b9b55101e7bf47eecb0833a42c2f72cb095aa47853a8`、
+    v2 署名検証成功、証明書 `ca45280519f1415b8591244dc95085312b9479fbd65334bdc75a281ad5af6f3d`。
+  - 3 つとも APK サイズは 108,261,032 bytes で一致（差分は CI 実行ごとのデバッグ署名鍵・タイムスタンプ・
+    テスト同梱物のみ）。
+- これらは **CI 実行ごとの一時デバッグ鍵** によるデバッグ署名であり、継続署名の本番鍵ではない
+  （将来の継続署名 APK との上書き更新不可）。`release-signed-apk` ジョブは secrets 未登録のため
+  `signed=false` で、リリース署名 APK は未生成（`SIGNING.md`）。
+- 本レポートの最終調整（文書のみの commit）は `c04b6fd` の子であり、アプリコードは `c04b6fd` と同一。
 
 ## 6. 研究成果の採用分類（要約）
 

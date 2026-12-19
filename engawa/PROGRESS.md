@@ -594,7 +594,11 @@ long-video `669436f…`）。詳細は [PHASE10_ANDROID_REPORT.md](PHASE10_ANDRO
 - [x] 検証済み APK（run `50446253905`、commit `828cc70`）: `Engawa-0.6.0-dev-828cc70-debug.apk`、
   **108,261,032 bytes**、SHA-256 **`8726da4a6019bb5ac1b88fc773d6af0801738df048d13ffd399f80d4741b4916`**（`.sha256` 一致）、
   apksigner v2 署名検証成功（Android Debug 証明書 SHA-256 `493533dd…8562b`、RSA 2048、実行ごとの一時デバッグ鍵）。
-  Phase 9 APK（107,651,388 bytes）比 +609,644 bytes（+0.57%）。最終文書コミットの CI 結果: <<FINAL_CI_PROGRESS>>
+  Phase 9 APK（107,651,388 bytes）比 +609,644 bytes（+0.57%）。文書コミット `c04b6fd` の CI run `50459194868`
+  （2026-12-19T07:20:13Z〜07:25:48Z）は全 4 ジョブ成功、artifact `Engawa-0.6.0-dev-c04b6fd-debug.apk`
+  （id 17298690190、zip 47,693,438 bytes）は **108,261,032 bytes、SHA-256
+  `2db6568000c61e1f1e5d5ab2e72aa10a4c28eecd1fd8df81139e05e9db2ebe62`**（`.sha256` 一致）、apksigner v2 署名検証成功
+  （デバッグ証明書 SHA-256 `17703694…94c0`、RSA 2048）。文書・検証記録・採用分類は各レポートに記載。
 - [ ] 実機（Motorola edge 40 / Android 14+）未検証：実機 OCR/ASR/VAD/YAMNet 速度、実マイク/AEC、`AudioPlaybackCapture`
   のアプリ別可否、電池・発熱・FPS、実時間 30/60 分、実 SQLite 長期性能。実 DeepSeek API は 0 回・$0 で未検証。
   HGB7/エピソード検索/JudgementV4 の実データ精度と継続署名鍵の登録も未実施。
