@@ -1,0 +1,59 @@
+name: Engawa Phase 10 soak
+# Phase 10 real-time integrated companion trial on Android 15 (v3 engine + PersonalityLayer + CompanionMemory over
+# Android SQLite + EventTimeline gzip JSONL + AdaptiveTurbo + RuntimeBudget; offline counting model, no paid API).
+# workflow_dispatch can choose 15/31/61 minutes. While the branch is unmerged, pushing this workflow file starts the
+# 61-minute trial on feature/phase10-integrated-companion; results are recorded in engawa/END_TO_END_TEST_REPORT.md.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Integrated trial minutes (15/31/61)'
+        required: true
+        default: '61'
+  push:
+    branches: ['feature/phase10-integrated-companion']
+    paths: ['.github/workflows/engawa-phase10-soak.yml']
+permissions:
+  contents: read
+# Never cancel a running real-time trial; queue a newer run instead.
+concurrency:
+  group: engawa-phase10-soak-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  phase10-soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: engawa
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android 15 emulator packages
+        run: bash ci/setup-android.sh 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - name: Build debug APK and test APK
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Run Phase 10 real-time integrated trial on Android 15
+        env:
+          TRIAL_MINUTES: ${{ inputs.minutes || '61' }}
+          MUSE_EMULATOR_MEMORY: '3072'
+        run: bash ci/run-android-tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Engawa-phase10-soak-results
+          path: |
+            engawa/build/phase7/
+            engawa/app/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Engawa-phase10-soak-diagnostics
+          path: ${{ runner.temp }}/muse-android/
+          if-no-files-found: ignore
