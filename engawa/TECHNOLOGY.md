@@ -28,10 +28,12 @@ flowchart TD
 
 | 入力 | 技術 | 役割と限界 |
 | --- | --- | --- |
-| 画面 | Android アクセシビリティ、画面差分、ML Kit 日本語・中国語 OCR | 変化や字幕を抽出。読めた文字だけで人物や因果関係は確定しない |
+| 画面 | Android アクセシビリティ、画面差分、ML Kit OCR（日本語モードは日本語＋英語等のラテン文字、中国語モードは中国語＋英語等のラテン文字） | 変化や字幕を抽出。読めた文字だけで人物や因果関係は確定しない |
 | 再生中の言葉 | PCM、音声区間検出（VAD）、sherpa-onnx、SenseVoiceSmall int8 | 話し声の部分を選んで文字にする。音楽や重なり発話では誤認識が起こり得る |
 | 言葉以外の音 | YAMNet（TensorFlow Lite） | 環境音の候補を出す。音だけで人物の気持ちを断定しない |
 | 処理負荷 | RuntimeBudget | FULL、LIGHT、MODERATE、SEVERE の4段階で OCR 再利用、音響判定間隔、音声認識、描画頻度を調整。画面消灯時は SEVERE、負荷制限の解除には60秒待つ |
+
+英語は両モードで認識可能です。ただし、英語だけの専用モードは実装しておらず、Engawa 上での英語 OCR 精度は未測定です。[ML Kit 日本語モード](https://developers.google.com/android/reference/com/google/mlkit/vision/text/japanese/JapaneseTextRecognizerOptions) · [中国語モード](https://developers.google.com/android/reference/com/google/mlkit/vision/text/chinese/ChineseTextRecognizerOptions)
 
 [Android 依存関係](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/4e840575fdbb6b5bd3e72ede9ccd37a805daac21/engawa/app/build.gradle) · [既存経路と追加案の比較](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/71f58dffa4d2f5cd8f6394070f66847debb4702e/engawa/STAGE8_ANDROID_INTEGRATION_SPEC.md)
 
