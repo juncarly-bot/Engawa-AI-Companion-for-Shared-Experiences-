@@ -1623,9 +1623,10 @@ public final class MuseOverlay extends Service {
     private void schedule(String pkg) {
         if (!eligible() || PhoneTools.running()) return;
         if (!store.permitted(pkg)) {
-            // F-007: a permission change or switch to a protected app invalidates every cache immediately. Do not keep
-            // observing the previously permitted app through a stale schedule.
-            if (!packageHint.isEmpty()) {
+            // F-007: a permission change or switch to a protected app invalidates every cache immediately. A transient
+            // accessibility event from a non-permitted package (system bars, IME, toasts) must NOT reset the scene while
+            // the previously observed permitted app is still the real foreground window.
+            if (!packageHint.isEmpty() && (ScreenAccess.active == null || !ScreenAccess.active.stillOn(packageHint))) {
                 cancelObservation();
                 resetScene();
                 lastEvaluatedPackage = "";

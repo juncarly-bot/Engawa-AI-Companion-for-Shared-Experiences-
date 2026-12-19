@@ -70,19 +70,22 @@ public final class ScreenAccess extends AccessibilityService {
     private long hgb7Comparisons, hgb7Agreements, hgb7LegacyPositive, hgb7ModelPositive;
     // Runtime optimization A: coalesce accessibility event bursts to at most one schedule() evaluation per 250 ms.
     static final long FORWARD_WINDOW_MS = 250;
-    private volatile String pendingForeground;
+    // Distinct packages seen inside one window are forwarded in order: last-event-wins would drop a permitted app
+    // event when a transient system-bar/IME event follows it within 250 ms.
+    private final java.util.LinkedHashSet<String> pendingForegrounds = new java.util.LinkedHashSet<>();
     private long lastForegroundNotify;
     private boolean coalescingScheduled;
     private final Runnable foregroundNotify = new Runnable() {
         @Override public void run() {
             coalescingScheduled = false;
-            String pkg = pendingForeground;
-            if (pkg == null) return;
+            if (pendingForegrounds.isEmpty()) return;
             long now = SystemClock.uptimeMillis();
             long wait = FORWARD_WINDOW_MS - (now - lastForegroundNotify);
             if (wait > 0) { coalescingScheduled = true; main.postDelayed(this, wait); return; }
             lastForegroundNotify = now;
-            MuseOverlay.screenChanged(pkg);
+            var batch = new java.util.ArrayList<>(pendingForegrounds);
+            pendingForegrounds.clear();
+            for (String pkg : batch) MuseOverlay.screenChanged(pkg);
         }
     };
     // Runtime optimization C: reuse last OCR result on visually unchanged frames with bounded staleness.
@@ -90,7 +93,8 @@ public final class ScreenAccess extends AccessibilityService {
     static final long OCR_REUSE_MAX_AGE_MS = 60_000L;
     private boolean haveOcrCache;
     private long lastOcrHash;
-    private ScreenChangeAnalyzer.Grid lastOcrGrid = ScreenChangeAnalyzer.Grid.EMPTY;
+    private float[] lastOcrSignature;
+    private int[] signaturePixels = new int[0];
     private String lastOcrText = "";
     private String lastOcrLower = null;
     private long lastOcrAt;
@@ -110,7 +114,7 @@ public final class ScreenAccess extends AccessibilityService {
     private final Rect dstRect = new Rect();
     private final Handler main = new Handler(Looper.getMainLooper());
 
-    void invalidateOcrCache() { haveOcrCache = false; ocrSkipsInRow = 0; }
+    void invalidateOcrCache() { haveOcrCache = false; lastOcrSignature = null; ocrSkipsInRow = 0; }
 
     /** Phase 10 privacy audit: called whenever permissions/consent change or the foreground app switches. */
     void invalidatePrivacyCaches() {
@@ -181,6 +185,7 @@ public final class ScreenAccess extends AccessibilityService {
     @Override public void onDestroy() {
         if (active == this) active = null;
         main.removeCallbacks(foregroundNotify);
+        pendingForegrounds.clear();
         coalescingScheduled = false;
         MuseOverlay.screenInterrupted();
         if (ocr != null) ocr.close();
@@ -201,7 +206,7 @@ public final class ScreenAccess extends AccessibilityService {
             MuseOverlay.screenChanged(pkg.toString());
             return;
         }
-        pendingForeground = pkg.toString();
+        if (pendingForegrounds.size() < 16) pendingForegrounds.add(pkg.toString());
         long wait = Math.max(0, FORWARD_WINDOW_MS - (SystemClock.uptimeMillis() - lastForegroundNotify));
         if (!coalescingScheduled) {
             coalescingScheduled = true;
@@ -334,7 +339,6 @@ public final class ScreenAccess extends AccessibilityService {
             privacyGenerationSeen = generation;
             invalidatePrivacyCaches();
         }
-        if (!store.flag("observe")) return null;
         var windows = getWindows();
         // A display capture can include the IME and its private suggestions.
         for (var window : windows) if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null;
@@ -437,9 +441,11 @@ public final class ScreenAccess extends AccessibilityService {
                 boolean ocrReuse = Store.get(ScreenAccess.this).prefs.getBoolean(RuntimeFlags.OCR_REUSE, true)
                         && Store.get(ScreenAccess.this).prefs.getBoolean("ocrStaticReuse", true)
                         && MuseOverlay.active != null && MuseOverlay.active.ocrReuseAllowed();
-                boolean visualChanged = !haveOcrCache || Long.bitCount(hash ^ lastOcrHash) >= 8
-                        || (lastOcrGrid.usable() && grid.usable()
-                            && ScreenChangeAnalyzer.analyze(lastOcrGrid, grid).changed());
+                // The coarse 32x18 bilinear grid and 9x8 dHash miss small text changes (e.g. "CAPTION ALPHA" ->
+                // "CAPTION BETA" both produce an identical coarse grid/dHash), so OCR reuse uses a full-resolution
+                // area-averaged 32x18 luminance signature computed directly from the scaled frame.
+                float[] signature = ocrReuse ? ocrSignature(scaled) : null;
+                boolean visualChanged = !haveOcrCache || hash != lastOcrHash || !sameAsLastOcr(signature);
                 boolean reuseOcr = ocrReuse && !visualChanged && ocrSkipsInRow < OCR_REUSE_MAX_STREAK
                         && SystemClock.uptimeMillis() - lastOcrAt < OCR_REUSE_MAX_AGE_MS;
                 if (reuseOcr) {
@@ -478,11 +484,13 @@ public final class ScreenAccess extends AccessibilityService {
                                     lines.add(line.getText().replaceAll("\\s+",""));
                             }
                         String lower = result.isSuccessful() ? String.join(" ", lines) : null;
-                        if (result.isSuccessful()) {
-                            lastOcrText = recognized; lastOcrLower = lower; lastOcrHash = hash; lastOcrGrid = grid;
+                        if (result.isSuccessful() && signature != null) {
+                            lastOcrText = recognized; lastOcrLower = lower; lastOcrHash = hash;
+                            lastOcrSignature = signature;
                             lastOcrAt = SystemClock.uptimeMillis(); haveOcrCache = true;
                         } else {
                             haveOcrCache = false;
+                            lastOcrSignature = null;
                         }
                         completeFrame(started, timeout, target, structure, recognized, lower, hash, image, stats, grid,
                                 success, failure);
@@ -498,6 +506,50 @@ public final class ScreenAccess extends AccessibilityService {
             finish(timeout);
             failure.accept("画面参照の権限を確認してください");
         }
+    }
+
+    /**
+     * Full-resolution area-averaged 32x18 luminance signature (0..255). Unlike the 32x18 bilinear-filtered grid used by
+     * ScreenChangeAnalyzer (which samples single points and can miss thin text), every source pixel contributes.
+     */
+    private float[] ocrSignature(Bitmap bitmap) {
+        int w = bitmap.getWidth(), h = bitmap.getHeight();
+        if (w < 32 || h < 18) return null;
+        if (signaturePixels.length < w * h) signaturePixels = new int[w * h];
+        bitmap.getPixels(signaturePixels, 0, w, 0, 0, w, h);
+        final int gw = 32, gh = 18;
+        float[] out = new float[gw * gh];
+        for (int gy = 0; gy < gh; gy++) {
+            int y0 = gy * h / gh, y1 = Math.max(y0 + 1, (gy + 1) * h / gh);
+            for (int gx = 0; gx < gw; gx++) {
+                int x0 = gx * w / gw, x1 = Math.max(x0 + 1, (gx + 1) * w / gw);
+                long sum = 0;
+                int count = 0;
+                for (int y = y0; y < y1; y++) {
+                    int row = y * w;
+                    for (int x = x0; x < x1; x++) {
+                        int p = signaturePixels[row + x];
+                        sum += ((p >> 16) & 255) * 77 + ((p >> 8) & 255) * 150 + (p & 255) * 29;
+                        count++;
+                    }
+                }
+                out[gy * gw + gx] = count == 0 ? 0 : (float) (sum / (256.0 * count));
+            }
+        }
+        return out;
+    }
+
+    /** OCR reuse is safe only when the coarse dHash matches AND no area cell changed by more than 2/255 (mean 0.1). */
+    private boolean sameAsLastOcr(float[] signature) {
+        float[] prev = lastOcrSignature;
+        if (prev == null || signature == null || prev.length != signature.length) return false;
+        double total = 0, max = 0;
+        for (int i = 0; i < prev.length; i++) {
+            double d = Math.abs(prev[i] - signature[i]);
+            total += d;
+            if (d > max) max = d;
+        }
+        return max <= 2.0 && total / prev.length <= 0.1;
     }
 
     /** Filters source into a reused ARGB_8888 target of the requested size (buffer reuse flag only). */
