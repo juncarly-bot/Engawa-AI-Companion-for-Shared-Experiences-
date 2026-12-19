@@ -25,6 +25,20 @@ final class YamNet implements AutoCloseable {
     private Interpreter engine;
     private volatile boolean closed;
     YamNet(File model){this.model=model;}
+    /**
+     * TFLite 2.16.1's default XNNPACK delegate SIGSEGVs on x86_64 emulators (observed on WHPX; the reference kernels
+     * run the same model correctly). Real devices keep the accelerator.
+     */
+    static boolean xnnpackSupported() {
+        return !(android.os.Build.FINGERPRINT.contains("generic") || android.os.Build.FINGERPRINT.startsWith("unknown")
+                || android.os.Build.HARDWARE.contains("goldfish") || android.os.Build.HARDWARE.contains("ranchu")
+                || android.os.Build.PRODUCT.matches(".*sdk.*") || android.os.Build.MODEL.contains("Android SDK built for"));
+    }
+    static Interpreter.Options interpreterOptions() {
+        Interpreter.Options options = new Interpreter.Options().setNumThreads(1);
+        if (!xnnpackSupported()) options.setUseXNNPACK(false);
+        return options;
+    }
     void push(short[] block,long at,boolean active,boolean game,Consumer<List<AcousticEvents.Hit>> deliver){
         push(block,at,active,game?1500:1000,deliver);
     }
@@ -43,7 +57,7 @@ final class YamNet implements AutoCloseable {
         worker.execute(()->{
             try{
                 if(closed||SystemClock.uptimeMillis()-at>2000)return;
-                if(engine==null)engine=new Interpreter(model,new Interpreter.Options().setNumThreads(1));
+                if(engine==null)engine=new Interpreter(model,interpreterOptions());
                 engine.run(audio,scores);
                 var hits=events.accept(scores[0],at);
                 main.post(()->{if(!closed && SystemClock.uptimeMillis()-at<2500)deliver.accept(hits);});

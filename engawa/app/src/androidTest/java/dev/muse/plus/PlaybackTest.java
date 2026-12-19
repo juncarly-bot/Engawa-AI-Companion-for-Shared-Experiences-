@@ -32,7 +32,7 @@ public class PlaybackTest {
             assertEquals(230444,wav.length);
             var pcm=new short[115200];
             ByteBuffer.wrap(wav,44,wav.length-44).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(pcm);
-            try(var engine=new org.tensorflow.lite.Interpreter(new File(folder,"yamnet.tflite"))){
+            try(var engine=new org.tensorflow.lite.Interpreter(new File(folder,"yamnet.tflite"), YamNet.interpreterOptions())){
                 float[] frame=new float[15600];
                 float[][] scores=new float[1][521];
                 float peak=0;
