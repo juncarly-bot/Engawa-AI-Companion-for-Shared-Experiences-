@@ -1,0 +1,36 @@
+{
+  "branch": "research/cognitive-intelligence-lab",
+  "base_commit": "785f42f",
+  "base_branch": "research/episodic-memory-stage2",
+  "commits": [
+    {
+      "hash": "d91009ec92bd44179e9d740dc5b5d09f1c1592d3",
+      "subject": "Add Stage 3 long-term memory engine, compact segment stores, benchmarks and tests"
+    },
+    {
+      "hash": "c302f754eca59c8079cd740320c8fe96790aa8ad",
+      "subject": "Integrate and extend dynamic world model lab with raw multimodal extraction evaluation"
+    },
+    {
+      "hash": "3c5596adca6bd380ce080b58cd48d106622b9171",
+      "subject": "Add personal adaptation library with Bayesian/EMA/decay/ADWIN/bandit strategies and contract tests"
+    },
+    {
+      "hash": "0e0b1dee8a50026318df459e26e4f75745689208",
+      "subject": "Add personality and spontaneous-thought engine with stance ledger, timing and memory gating"
+    },
+    {
+      "hash": "15c73af1bfb5dcfe4e2ffe9342cf343070c9645d",
+      "subject": "Add adaptive learning companion module: BKT, IRT, SM-2, FSRS-style scheduler, concept graph, misconceptions and staged hints"
+    },
+    {
+      "hash": "43e4e3b09c7c0d8d9196976d70bd6346e7028bc8",
+      "subject": "Add integrated cognitive architecture, ablations, virtual horizons, restart checks and final Stage 3 reruns"
+    },
+    {
+      "hash": "393585690c4383e086c9a21146e7e673635a3391",
+      "subject": "Add final reports, model/ablation tables, audits, reproduction guide and checksum manifest"
+    }
+  ],
+  "metadata_commit_note": "This COMMIT_METADATA.json and refreshed SHA256SUMS.txt are committed in the following metadata commit; the branch HEAD after that commit is the final state. Push to origin validates the branch."
+}

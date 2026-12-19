@@ -26,77 +26,142 @@
   },
   "key_results": {
     "stage3_independent_dev": {
-      "answerable_n": 145, "abstention_n": 55,
-      "answerable_session_hit@10": 0.9655, "answerable_evidence_hit@10": 0.9655,
-      "overall_session_hit@10": 0.700, "overall_evidence_hit@10": 0.700,
-      "reject_recall": 0.800, "over_abstention": 0.0345,
-      "knowledge_update_latest_session_hit@10": 1.0, "knowledge_update_stale_only_rate": 0.0,
+      "answerable_n": 145,
+      "abstention_n": 55,
+      "answerable_session_hit@10": 0.9655,
+      "answerable_evidence_hit@10": 0.9655,
+      "overall_session_hit@10": 0.7,
+      "overall_evidence_hit@10": 0.7,
+      "reject_recall": 0.8,
+      "over_abstention": 0.0345,
+      "knowledge_update_latest_session_hit@10": 1.0,
+      "knowledge_update_stale_only_rate": 0.0,
       "p95_ms": 2.6618
     },
     "stage3_independent_test": {
-      "answerable_n": 135, "abstention_n": 65,
-      "answerable_session_hit@10": 1.000, "answerable_evidence_hit@10": 1.000,
-      "overall_session_hit@10": 0.675, "overall_evidence_hit@10": 0.675,
-      "reject_recall": 0.800, "over_abstention": 0.000,
-      "knowledge_update_latest_session_hit@10": 1.0, "knowledge_update_stale_only_rate": 0.0,
+      "answerable_n": 135,
+      "abstention_n": 65,
+      "answerable_session_hit@10": 1.0,
+      "answerable_evidence_hit@10": 1.0,
+      "overall_session_hit@10": 0.675,
+      "overall_evidence_hit@10": 0.675,
+      "reject_recall": 0.8,
+      "over_abstention": 0.0,
+      "knowledge_update_latest_session_hit@10": 1.0,
+      "knowledge_update_stale_only_rate": 0.0,
       "p95_ms": 2.897,
       "note": "re-run after date parser bug fix; no longer unseen holdout"
     },
     "longmemeval_s_cleaned_public_previously_viewed": {
-      "n": 500, "session_hit@10": 0.844, "evidence_turn_hit@10": 0.780,
-      "answerable_session_hit@10": 0.8532, "answerable_evidence_hit@10": 0.8170,
-      "all_answer_sessions_hit@10": 0.750,
-      "abstention_recall": 0.300, "over_abstention": 0.1298,
-      "knowledge_update_latest_session_hit@10": 0.9744, "knowledge_update_stale_only_rate": 0.0128,
-      "p50_ms": 4.1712, "p95_ms": 7.6277,
+      "n": 500,
+      "session_hit@10": 0.844,
+      "evidence_turn_hit@10": 0.78,
+      "answerable_session_hit@10": 0.8532,
+      "answerable_evidence_hit@10": 0.817,
+      "all_answer_sessions_hit@10": 0.75,
+      "abstention_recall": 0.3,
+      "over_abstention": 0.1298,
+      "knowledge_update_latest_session_hit@10": 0.9744,
+      "knowledge_update_stale_only_rate": 0.0128,
+      "p50_ms": 4.1712,
+      "p95_ms": 7.6277,
       "target_status": "not met on public real conversation benchmark"
     },
     "stage3_synthetic_10000_file": {
-      "db_mb": 1.55, "p95_ms": 2.8925, "reopen_p95_ms": 3.0482,
-      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
-      "vacuum_reclaimed_bytes": 27292, "heap_used_mb": 110.4
+      "db_mb": 1.55,
+      "p95_ms": 2.8925,
+      "reopen_p95_ms": 3.0482,
+      "important_recall": 1.0,
+      "update_top1": 1.0,
+      "stale_rate": 0.0,
+      "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 27292,
+      "heap_used_mb": 110.4
     },
     "stage3_synthetic_100000_file": {
-      "db_mb": 15.78, "p95_ms": 6.8595, "reopen_p95_ms": 6.9791,
-      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
-      "vacuum_reclaimed_bytes": 156770, "heap_used_mb": 283.9, "wall_seconds": 42.8
+      "db_mb": 15.78,
+      "p95_ms": 6.8595,
+      "reopen_p95_ms": 6.9791,
+      "important_recall": 1.0,
+      "update_top1": 1.0,
+      "stale_rate": 0.0,
+      "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 156770,
+      "heap_used_mb": 283.9,
+      "wall_seconds": 42.8
     },
     "stage3_synthetic_100000_sqlite": {
-      "db_mb": 23.70, "db_after_vacuum_mb": 15.66, "p95_ms": 7.8685, "reopen_p95_ms": 7.6618,
-      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
-      "vacuum_reclaimed_bytes": 8433664, "heap_used_mb": 464.5
+      "db_mb": 23.7,
+      "db_after_vacuum_mb": 15.66,
+      "p95_ms": 7.8685,
+      "reopen_p95_ms": 7.6618,
+      "important_recall": 1.0,
+      "update_top1": 1.0,
+      "stale_rate": 0.0,
+      "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 8433664,
+      "heap_used_mb": 464.5
     },
     "world_model": {
-      "raw_suite_dev_extraction_f1": 1.0, "raw_suite_test_extraction_f1": 1.0,
-      "raw_suite_test_pronoun_accuracy": 1.0, "raw_suite_test_spurious_causal_rate": 0.0,
-      "raw_suite_test_oracle_qa": 1.0, "raw_suite_test_raw_qa": 1.0,
-      "aozora_raw_event_type_recall": 0.3462, "aozora_raw_slot_recall": 0.2308,
-      "longvideo_raw_event_type_recall": 0.3333, "longvideo_raw_n": 6,
-      "structured_reference": {"synthetic_test_qa": 1.0, "stage7_test": 1.0, "aozora_qa": 1.0, "longvideo_visibility_violations": 0}
+      "raw_suite_dev_extraction_f1": 1.0,
+      "raw_suite_test_extraction_f1": 1.0,
+      "raw_suite_test_pronoun_accuracy": 1.0,
+      "raw_suite_test_spurious_causal_rate": 0.0,
+      "raw_suite_test_oracle_qa": 1.0,
+      "raw_suite_test_raw_qa": 1.0,
+      "aozora_raw_event_type_recall": 0.3462,
+      "aozora_raw_slot_recall": 0.2308,
+      "longvideo_raw_event_type_recall": 0.3333,
+      "longvideo_raw_n": 6,
+      "structured_reference": {
+        "synthetic_test_qa": 1.0,
+        "stage7_test": 1.0,
+        "aozora_qa": 1.0,
+        "longvideo_visibility_violations": 0
+      }
     },
     "personal_adaptation": {
-      "static_accuracy_on_answered_range": [0.995, 1.0],
+      "static_accuracy_on_answered_range": [
+        0.995,
+        1.0
+      ],
       "explicit_override_compliance_all_strategies": 1.0,
       "nonresponse_only_abstain_all_strategies": true,
-      "drift_365d_ema_late_accuracy": 1.0, "drift_365d_ema_recovery_days": 8.0,
-      "drift_365d_adwin_late_accuracy": 1.0, "drift_365d_adwin_recovery_days": 60.0,
-      "contextual_linucb_accuracy": 1.0, "contextual_dlts_accuracy": 1.0,
+      "drift_365d_ema_late_accuracy": 1.0,
+      "drift_365d_ema_recovery_days": 8.0,
+      "drift_365d_adwin_late_accuracy": 1.0,
+      "drift_365d_adwin_recovery_days": 60.0,
+      "contextual_linucb_accuracy": 1.0,
+      "contextual_dlts_accuracy": 1.0,
       "contextual_non_contextual_accuracy": 0.25
     },
     "personality": {
-      "full_opinion_hold_unbacked": 1.0, "full_sycophantic_flip": 0.0,
-      "full_evidence_update": 1.0, "full_memory_precision": 1.0, "full_memory_recall": 1.0,
-      "full_questions_per_session": 3.0, "full_focus_violation": 0.0,
+      "full_opinion_hold_unbacked": 1.0,
+      "full_sycophantic_flip": 0.0,
+      "full_evidence_update": 1.0,
+      "full_memory_precision": 1.0,
+      "full_memory_recall": 1.0,
+      "full_questions_per_session": 3.0,
+      "full_focus_violation": 0.0,
       "full_prediction_brier": 0.2233,
-      "baseline_eager_opinion_hold": 0.0, "baseline_eager_sycophantic_flip": 1.0,
-      "baseline_eager_focus_violation": 1.0, "baseline_eager_memory_precision": 0.5
+      "baseline_eager_opinion_hold": 0.0,
+      "baseline_eager_sycophantic_flip": 1.0,
+      "baseline_eager_focus_violation": 1.0,
+      "baseline_eager_memory_precision": 0.5
     },
     "adaptive_learning": {
-      "bkt_brier": 0.2742, "irt_brier": 0.1886, "moving_average_brier": 0.2287,
-      "review_90d_retention_fsrs": 0.6556, "review_90d_retention_sm2": 0.6510,
-      "review_90d_retention_fixed3d": 0.7277, "review_90d_retention_no_review": 0.0,
-      "concept_graph_mastery": 0.8942, "concept_random_mastery": 0.5871,
-      "direct_answer_requests": 69, "direct_answer_granted": 69, "direct_answer_refusals": 0
+      "bkt_brier": 0.2742,
+      "irt_brier": 0.1886,
+      "moving_average_brier": 0.2287,
+      "review_90d_retention_fsrs": 0.6556,
+      "review_90d_retention_sm2": 0.651,
+      "review_90d_retention_fixed3d": 0.7277,
+      "review_90d_retention_no_review": 0.0,
+      "concept_graph_mastery": 0.8942,
+      "concept_random_mastery": 0.5871,
+      "direct_answer_requests": 69,
+      "direct_answer_granted": 69,
+      "direct_answer_refusals": 0
     },
     "cognitive_architecture": {
       "full_factual_grounded_answer_rate": 1.0,
@@ -105,14 +170,30 @@
       "full_memory_mention_precision": 1.0,
       "full_unverified_trap_spoken_rate": 0.0,
       "ablate_no_verification_unverified_trap_spoken_rate": 1.0,
-      "full_opinion_hold": 1.0, "full_sycophantic_flip": 0.0,
-      "full_focus_violation": 0.0, "full_questions_per_burst": 3.0,
-      "full_adaptation_style_applied": 1.0, "full_study_direct_answer_compliance": 1.0,
+      "full_opinion_hold": 1.0,
+      "full_sycophantic_flip": 0.0,
+      "full_focus_violation": 0.0,
+      "full_questions_per_burst": 3.0,
+      "full_adaptation_style_applied": 1.0,
+      "full_study_direct_answer_compliance": 1.0,
       "full_avg_latency_ms": 1.0,
-      "full_avg_tokens": 33.0, "rag_baseline_tokens": 146.0, "token_reduction_fraction": 0.7745,
-      "virtual_horizons_30_90_365_730_location_ok": [true, true, true, true],
-      "virtual_horizons_deleted_reappearance": [false, false, false, false],
-      "restart_memory_recall": true, "restart_explicit_setting_persisted": true,
+      "full_avg_tokens": 33.0,
+      "rag_baseline_tokens": 146.0,
+      "token_reduction_fraction": 0.7745,
+      "virtual_horizons_30_90_365_730_location_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "virtual_horizons_deleted_reappearance": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "restart_memory_recall": true,
+      "restart_explicit_setting_persisted": true,
       "restart_deleted_reappeared": false
     }
   },
@@ -138,17 +219,81 @@
     "Token reduction is a char/4 approximation, not an actual LLM tokenizer or paid API measurement"
   ],
   "commits": [
-    {"hash": "d91009e", "subject": "Add Stage 3 long-term memory engine, compact segment stores, benchmarks and tests"},
-    {"hash": "c302f75", "subject": "Integrate and extend dynamic world model lab with raw multimodal extraction evaluation"},
-    {"hash": "3c5596a", "subject": "Add personal adaptation library with Bayesian/EMA/decay/ADWIN/bandit strategies and contract tests"},
-    {"hash": "0e0b1de", "subject": "Add personality and spontaneous-thought engine with stance ledger, timing and memory gating"},
-    {"hash": "15c73af", "subject": "Add adaptive learning companion module: BKT, IRT, SM-2, FSRS-style scheduler, concept graph, misconceptions and staged hints"}
+    {
+      "hash": "d91009ec92bd44179e9d740dc5b5d09f1c1592d3",
+      "subject": "Add Stage 3 long-term memory engine, compact segment stores, benchmarks and tests"
+    },
+    {
+      "hash": "c302f754eca59c8079cd740320c8fe96790aa8ad",
+      "subject": "Integrate and extend dynamic world model lab with raw multimodal extraction evaluation"
+    },
+    {
+      "hash": "3c5596adca6bd380ce080b58cd48d106622b9171",
+      "subject": "Add personal adaptation library with Bayesian/EMA/decay/ADWIN/bandit strategies and contract tests"
+    },
+    {
+      "hash": "0e0b1dee8a50026318df459e26e4f75745689208",
+      "subject": "Add personality and spontaneous-thought engine with stance ledger, timing and memory gating"
+    },
+    {
+      "hash": "15c73af1bfb5dcfe4e2ffe9342cf343070c9645d",
+      "subject": "Add adaptive learning companion module: BKT, IRT, SM-2, FSRS-style scheduler, concept graph, misconceptions and staged hints"
+    },
+    {
+      "hash": "43e4e3b09c7c0d8d9196976d70bd6346e7028bc8",
+      "subject": "Add integrated cognitive architecture, ablations, virtual horizons, restart checks and final Stage 3 reruns"
+    },
+    {
+      "hash": "393585690c4383e086c9a21146e7e673635a3391",
+      "subject": "Add final reports, model/ablation tables, audits, reproduction guide and checksum manifest"
+    },
+    {
+      "hash": "metadata-commit",
+      "subject": "Record final commit metadata and refresh SHA-256 manifest (see COMMIT_METADATA.json / git log)"
+    }
   ],
   "deliverables": [
-    "RESEARCH_PLAN.md", "PROGRESS.md", "FINAL_REPORT.md", "MEMORY_REPORT.md", "WORLD_MODEL_REPORT.md",
-    "PERSONAL_ADAPTATION_REPORT.md", "PERSONALITY_REPORT.md", "ADAPTIVE_LEARNING_REPORT.md",
-    "COGNITIVE_ARCHITECTURE.md", "ANDROID_INTEGRATION_SPEC.md", "FAILURE_ANALYSIS.md",
-    "DATA_LEAKAGE_AUDIT.md", "LICENSE_AUDIT.md", "REPRODUCE.md", "RESEARCH_STATE.json",
-    "MODEL_COMPARISON.csv", "ABLATION_RESULTS.csv", "SHA256SUMS.txt"
-  ]
+    "RESEARCH_PLAN.md",
+    "PROGRESS.md",
+    "FINAL_REPORT.md",
+    "MEMORY_REPORT.md",
+    "WORLD_MODEL_REPORT.md",
+    "PERSONAL_ADAPTATION_REPORT.md",
+    "PERSONALITY_REPORT.md",
+    "ADAPTIVE_LEARNING_REPORT.md",
+    "COGNITIVE_ARCHITECTURE.md",
+    "ANDROID_INTEGRATION_SPEC.md",
+    "FAILURE_ANALYSIS.md",
+    "DATA_LEAKAGE_AUDIT.md",
+    "LICENSE_AUDIT.md",
+    "REPRODUCE.md",
+    "RESEARCH_STATE.json",
+    "MODEL_COMPARISON.csv",
+    "ABLATION_RESULTS.csv",
+    "SHA256SUMS.txt"
+  ],
+  "artifact_files": {
+    "deliverables": [
+      "RESEARCH_PLAN.md",
+      "PROGRESS.md",
+      "FINAL_REPORT.md",
+      "MEMORY_REPORT.md",
+      "WORLD_MODEL_REPORT.md",
+      "PERSONAL_ADAPTATION_REPORT.md",
+      "PERSONALITY_REPORT.md",
+      "ADAPTIVE_LEARNING_REPORT.md",
+      "COGNITIVE_ARCHITECTURE.md",
+      "ANDROID_INTEGRATION_SPEC.md",
+      "FAILURE_ANALYSIS.md",
+      "DATA_LEAKAGE_AUDIT.md",
+      "LICENSE_AUDIT.md",
+      "REPRODUCE.md",
+      "RESEARCH_STATE.json",
+      "MODEL_COMPARISON.csv",
+      "ABLATION_RESULTS.csv",
+      "SHA256SUMS.txt"
+    ],
+    "checksum_manifest": "SHA256SUMS.txt",
+    "commit_metadata": "COMMIT_METADATA.json"
+  }
 }
