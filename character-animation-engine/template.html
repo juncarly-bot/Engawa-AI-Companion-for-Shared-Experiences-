@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engawa キャラクター表現エンジン — リアルタイムプレビュー & 36秒共同鑑賞デモ</title>
+<style>
+  :root {
+    --bg: #15141c;
+    --panel: #1f1e2b;
+    --border: #323044;
+    --text: #f3eff8;
+    --muted: #a69eb8;
+    --accent: #e879a0;
+    --accent2: #7dd3fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+    display: grid;
+    grid-template-columns: minmax(360px, 560px) 1fr;
+    min-height: 100vh;
+  }
+  @media (max-width: 960px) {
+    body { grid-template-columns: 1fr; }
+  }
+  .stage-col {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border-right: 1px solid var(--border);
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 512px;
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 35%, #2b273c 0%, #191724 72%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+  .subtitle-bar {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 12px;
+    background: rgba(15, 13, 22, 0.84);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .subtitle-scene {
+    font-size: 11px;
+    color: var(--accent2);
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .demo-bar {
+    width: 100%;
+    max-width: 512px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  button {
+    background: #2c293d;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary {
+    background: var(--accent);
+    color: #180c14;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .progress {
+    flex: 1;
+    height: 8px;
+    background: #272536;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress > div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .telemetry {
+    width: 100%;
+    max-width: 512px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 10px;
+  }
+  .controls-col {
+    padding: 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h1 { margin: 0; font-size: 18px; }
+  .lead { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--accent2);
+    letter-spacing: 0.03em;
+  }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; }
+  .row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+  .row label { display: flex; justify-content: space-between; color: var(--muted); }
+  select, input[type=range] { width: 100%; }
+  select {
+    background: #171622;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #272536;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #190c14; border-color: var(--accent); font-weight: 700; }
+  .footer { font-size: 11px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="stage-col">
+    <div class="stage-wrap">
+      <canvas id="stage" width="512" height="512"></canvas>
+      <div class="subtitle-bar">
+        <div class="subtitle-scene">
+          <span id="sceneLabel">待機中（手動操作 / 53動作テスト）</span>
+          <span id="fpsLabel">-- fps</span>
+        </div>
+        <div id="subtitleText">「36秒共同鑑賞デモ」を押すと、感情・瞬き・口パク・視線・眉・耳・髪・身体が独立して連続動作します。</div>
+      </div>
+    </div>
+
+    <div class="demo-bar">
+      <button id="btnDemo" class="primary">▶ 36秒 共同鑑賞デモ</button>
+      <button id="btnBlink">瞬き</button>
+      <button id="btnTalk">自動口パク: OFF</button>
+      <div class="progress"><div id="demoProgress"></div></div>
+      <span id="demoClock" style="font-size:12px;color:var(--muted);min-width:64px;text-align:right;">0.0 / 36s</span>
+    </div>
+
+    <div class="telemetry" id="telemetry"></div>
+  </div>
+
+  <div class="controls-col">
+    <div>
+      <h1>Engawa キャラクター表現エンジン</h1>
+      <p class="lead">Stage 1 顔同一性 + Stage 3 原画質感 / 8チャンネル独立連続制御 / 既存53動作ブリッジ</p>
+    </div>
+
+    <div class="card">
+      <h2>1. 表情（原画切替なし・連続補間）</h2>
+      <div class="grid2">
+        <div class="row">
+          <label><span>表情スタイル (27種)</span><span id="valEmotion">idle</span></label>
+          <select id="selEmotion"></select>
+        </div>
+        <div class="row">
+          <label><span>強度</span><span id="valPower">1.00</span></label>
+          <input id="rngPower" type="range" min="0" max="1" step="0.01" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. 独立チャンネル（瞬き・口パク・視線・眉・耳・身体）</h2>
+      <div class="grid2">
+        <div class="row">
+          <label><span>口パク開度</span><span id="valMouth">0.00</span></label>
+          <input id="rngMouth" type="range" min="0" max="1" step="0.01" value="0">
+        </div>
+        <div class="row">
+          <label><span>手動閉眼</span><span id="valBlink">0.00</span></label>
+          <input id="rngBlink" type="range" min="0" max="1" step="0.01" value="0">
+        </div>
+        <div class="row">
+          <label><span>視線 X</span><span id="valGazeX">0</span></label>
+          <input id="rngGazeX" type="range" min="-6" max="6" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>視線 Y</span><span id="valGazeY">0</span></label>
+          <input id="rngGazeY" type="range" min="-4" max="4" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>眉 上下</span><span id="valBrowLift">0</span></label>
+          <input id="rngBrowLift" type="range" min="-6" max="6" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>眉 角度</span><span id="valBrowAngle">0</span></label>
+          <input id="rngBrowAngle" type="range" min="-8" max="8" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>耳・装飾ムード</span><span id="valEar">0.0</span></label>
+          <input id="rngEar" type="range" min="-1" max="1" step="0.05" value="0">
+        </div>
+        <div class="row">
+          <label><span>振り向き (Head Turn)</span><span id="valTurn">0</span></label>
+          <input id="rngTurn" type="range" min="-12" max="12" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>うなずき (Head Nod)</span><span id="valNod">0</span></label>
+          <input id="rngNod" type="range" min="-10" max="10" step="0.5" value="0">
+        </div>
+        <div class="row">
+          <label><span>身体の傾き (Body Tilt)</span><span id="valTilt">0</span></label>
+          <input id="rngTilt" type="range" min="-10" max="10" step="0.5" value="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. 既存53動作ブリッジ（全54定義を維持）</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <label><span>動作を選択してトリガー</span><span id="valActionMode">mode: rig</span></label>
+        <select id="selAction"></select>
+      </div>
+      <div class="chips" id="quickActions"></div>
+    </div>
+
+    <div class="footer">
+      東北イタコ © 株式会社SSS LLC。非公式・非商用の研究実装。リポジトリの ASSET_LICENSE.md 条件を維持しています。
+    </div>
+  </div>
+
+<script>
+const PACK = __PACK_JSON__;
+</script>
+<script>
+__ENGINE_JS__
+</script>
+<script>
+(async function boot() {
+  const { STYLES, ACTIONS_53, CharacterAnimationEngine } = window.EngawaEngine;
+  const art = {};
+  await Promise.all(Object.keys(PACK).map(async k => {
+    const img = new Image();
+    img.src = PACK[k];
+    await img.decode();
+    art[k] = img;
+  }));
+
+  const engine = new CharacterAnimationEngine(art);
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  // Populate 27 emotions
+  const selEmotion = document.getElementById('selEmotion');
+  Object.keys(STYLES).forEach(k => {
+    const opt = document.createElement('option');
+    opt.value = k;
+    opt.textContent = k;
+    selEmotion.appendChild(opt);
+  });
+
+  // Populate 53 actions (54 definitions)
+  const selAction = document.getElementById('selAction');
+  ACTIONS_53.forEach(a => {
+    const opt = document.createElement('option');
+    opt.value = a.id;
+    opt.textContent = `${a.id} (${a.pack}) — ${a.note} [${a.mode}]`;
+    selAction.appendChild(opt);
+  });
+
+  // Quick action chips
+  const quickIds = ['idle_alive', 'curious_lean', 'startled', 'laugh_shoulder', 'frustrated', 'moved', 'nod', 'look_around', 'tea', 'read'];
+  const quickWrap = document.getElementById('quickActions');
+  quickIds.forEach(id => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = id;
+    btn.onclick = () => {
+      engine.stopDemo();
+      updateDemoButton();
+      const act = engine.triggerAction53(id);
+      if (act) {
+        selAction.value = act.id;
+        selEmotion.value = act.emotion;
+        document.getElementById('valActionMode').textContent = 'mode: ' + act.mode;
+        document.getElementById('sceneLabel').textContent = `53動作: ${act.id} (${act.note})`;
+      }
+    };
+    quickWrap.appendChild(btn);
+  });
+
+  // Wire controls
+  const bindRange = (id, labelId, fn) => {
+    const el = document.getElementById(id);
+    const lbl = document.getElementById(labelId);
+    el.addEventListener('input', () => {
+      const v = parseFloat(el.value);
+      lbl.textContent = el.step.includes('.') ? v.toFixed(2) : String(v);
+      fn(v);
+    });
+  };
+
+  selEmotion.addEventListener('change', () => {
+    engine.stopDemo();
+    updateDemoButton();
+    document.getElementById('valEmotion').textContent = selEmotion.value;
+    engine.setEmotion(selEmotion.value, parseFloat(document.getElementById('rngPower').value));
+  });
+  selAction.addEventListener('change', () => {
+    engine.stopDemo();
+    updateDemoButton();
+    const act = engine.triggerAction53(selAction.value);
+    if (act) {
+      selEmotion.value = act.emotion;
+      document.getElementById('valActionMode').textContent = 'mode: ' + act.mode;
+      document.getElementById('sceneLabel').textContent = `53動作: ${act.id} (${act.note})`;
+    }
+  });
+
+  bindRange('rngPower', 'valPower', v => engine.setEmotion(engine.emotion, v));
+  bindRange('rngMouth', 'valMouth', v => { engine.talkAuto = false; engine.talkLevel = v; });
+  bindRange('rngBlink', 'valBlink', v => { engine.manualBlink = v; });
+  bindRange('rngGazeX', 'valGazeX', v => { engine.gazeOffsetX.target = v; });
+  bindRange('rngGazeY', 'valGazeY', v => { engine.gazeOffsetY.target = v; });
+  bindRange('rngBrowLift', 'valBrowLift', v => { engine.browLiftOffset.target = v; });
+  bindRange('rngBrowAngle', 'valBrowAngle', v => { engine.browAngleOffset.target = v; });
+  bindRange('rngEar', 'valEar', v => { engine.earMood.target = v; engine.earTwitch = 0.6; });
+  bindRange('rngTurn', 'valTurn', v => { engine.headTurnX.target = v; });
+  bindRange('rngNod', 'valNod', v => { engine.headNodY.target = v; });
+  bindRange('rngTilt', 'valTilt', v => { engine.bodyTilt.target = v; });
+
+  const btnDemo = document.getElementById('btnDemo');
+  const updateDemoButton = () => {
+    btnDemo.textContent = engine.demoPlaying ? '■ デモ停止' : '▶ 36秒 共同鑑賞デモ';
+  };
+  btnDemo.onclick = () => {
+    if (engine.demoPlaying) engine.stopDemo();
+    else engine.startDemo();
+    updateDemoButton();
+  };
+  document.getElementById('btnBlink').onclick = () => { engine.blinkProgress = 1.0; };
+  const btnTalk = document.getElementById('btnTalk');
+  btnTalk.onclick = () => {
+    engine.talkAuto = !engine.talkAuto;
+    if (!engine.talkAuto) engine.talkLevel = 0;
+    btnTalk.textContent = '自動口パク: ' + (engine.talkAuto ? 'ON' : 'OFF');
+  };
+
+  // Main real-time loop
+  let last = performance.now(), frames = 0, fpsAcc = 0;
+  function tick(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+    frames++;
+    fpsAcc += dt;
+    if (fpsAcc >= 0.5) {
+      document.getElementById('fpsLabel').textContent = Math.round(frames / fpsAcc) + ' fps';
+      frames = 0; fpsAcc = 0;
+    }
+
+    engine.update(dt);
+    engine.render(ctx, canvas.width, canvas.height);
+
+    if (engine.demoPlaying) {
+      document.getElementById('sceneLabel').textContent = engine.demoSceneLabel;
+      document.getElementById('subtitleText').textContent = engine.demoSubtitle;
+      document.getElementById('demoProgress').style.width = ((engine.demoTime / engine.demoDuration) * 100).toFixed(1) + '%';
+      document.getElementById('demoClock').textContent = `${engine.demoTime.toFixed(1)} / ${engine.demoDuration}s`;
+    }
+
+    const t = engine.getTelemetry();
+    document.getElementById('telemetry').innerHTML =
+      `<div>emotion: ${t.emotion}</div><div>blink: ${t.blink}</div><div>mouth: ${t.mouth}</div>` +
+      `<div>gaze: ${t.gazeX},${t.gazeY}</div><div>brow: ${t.browLift}</div><div>ear: ${t.ear}</div>` +
+      `<div>hair: ${t.hairSway}</div><div>turn: ${t.headTurn}</div><div>tilt: ${t.bodyTilt}</div>`;
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

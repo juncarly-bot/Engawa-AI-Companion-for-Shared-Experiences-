@@ -1,0 +1,40 @@
+--- a/engawa/app/src/main/java/dev/muse/plus/BodyPresence.java
++++ b/engawa/app/src/main/java/dev/muse/plus/BodyPresence.java
+@@ -159,4 +159,7 @@
+         return "presence idle=" + totalIdle + " observe=" + totalObserve + " major=" + totalMajor
+                 + " recent=" + recent + (lastMotion == null ? "" : " last=" + lastMotion.describe());
+     }
++    Motion tick(Inputs in, Result result, BodyEvidenceGate gate, String key) {
++        return in == null || gate.contains(in.nowMs(), key) ? null : tick(in, result);
++    }
+ }
+--- a/engawa/app/src/main/java/dev/muse/plus/BodyReflex.java
++++ b/engawa/app/src/main/java/dev/muse/plus/BodyReflex.java
+@@ -140,4 +140,7 @@
+         if (outcomeCue) lastOutcomeCue = cue;
+         return new Reaction(animation, motion, true, hold, peek, reason);
+     }
++    Reaction choose(long now, Inputs in, BodyEvidenceGate gate, String key) {
++        return gate.contains(now, key) ? null : choose(now, in);
++    }
+ }
+--- /dev/null
++++ b/engawa/app/src/main/java/dev/muse/plus/BodyEvidenceGate.java
+@@ -0,0 +1,17 @@
++package dev.muse.plus;
++
++/** Overlay-thread only. Record after display acceptance, never on proposal. */
++final class BodyEvidenceGate {
++    private final java.util.LinkedHashMap<String,Long> accepted = new java.util.LinkedHashMap<>();
++    boolean contains(long now, String key) {
++        Long t = accepted.get(key);
++        return t != null && now >= t && now - t < 30000;
++    }
++    void commit(long now, String key) {
++        if (key == null || key.isEmpty()) return;
++        accepted.remove(key);
++        accepted.put(key, now);
++        if (accepted.size() > 64) accepted.remove(accepted.keySet().iterator().next());
++    }
++    void reset() { accepted.clear(); }
++}

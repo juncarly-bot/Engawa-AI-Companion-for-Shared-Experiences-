@@ -1,0 +1,4 @@
+frequency,seconds,starts,blinks,drawRequests
+0.45,3600,160,806,30927
+1.0,3600,303,792,38724
+1.45,3600,394,767,41123

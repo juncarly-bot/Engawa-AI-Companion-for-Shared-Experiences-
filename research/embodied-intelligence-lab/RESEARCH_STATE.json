@@ -1,0 +1,11 @@
+{
+  "base":"1c91ef1b55f419402c7b66565f73e26776ba2bbd",
+  "branch":"research/embodied-intelligence-lab",
+  "status":"prototype_tested",
+  "definitions":54,"uniqueIds":53,"frameReferences":190,
+  "syntheticScenes":30,"checksPerVariant":56,"matches":{"A":49,"B":54,"C":54,"D":56},
+  "simulatedHours":[1,8,24],"previewTest":true,"patchCopyTest":true,
+  "humanRatings":0,"actualDeviceRuns":0,"characterPixelsReviewed":false,
+  "productionChanged":false,"gpuTraining":false,"sealedDataUsed":false,
+  "next":["shadow arbitration","correction safety","real-device profiling","blind human study"]
+}

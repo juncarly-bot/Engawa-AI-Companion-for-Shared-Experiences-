@@ -1,0 +1,108 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src blob:; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Engawa • 身体表現スタジオ</title>
+<style>
+body{background:#101727;color:#e5eef9;font:15px system-ui;max-width:1100px;margin:3vh auto;padding:1em}
+header,nav,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:23px;margin-right:auto}
+small,b{color:#79e4cc;letter-spacing:1px}button,select,input{accent-color:#70ebcf;background:#253552;color:white;border:1px solid #456085;padding:8px;border-radius:7px;max-width:100%}
+button{cursor:pointer}article{flex:1;min-width:260px;background:#19253b;border-radius:18px;padding:16px;margin:1em 0}canvas{width:100%;display:block}p{color:#bdcce0;min-height:2em}#seek{width:97%}summary{cursor:pointer}details{margin-top:20px}label{display:inline-block;margin:4px}
+</style>
+<small>ENGAWA　 /　 MOTION LAB　 01</small><header><h1>共同体験の動きを比べる</h1><select id=scene></select><button id=blind>匿名で比較</button></header>
+<nav><button id=play>再生</button><button id=reset>先頭へ</button><b id=clock></b>
+<select id=speed><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select>倍
+<label>表示強度 <input id=gain type=range min=0 max=1.4 step=.1 value=1></label><label><input type=checkbox checked id=smooth>補間・画像遷移</label></nav>
+<input type=range id=seek min=0 max=23999 value=0><div id=events></div><section id=panes></section>
+<small>緑　表現強度　　青　口形　　橙　余韻　　白線　現在時刻</small>
+<details><summary>素材を手元で照合する（任意）</summary>使用権のある WebP フォルダのみ選択。未解決時は幾何モデル。送信・保存なし。
+<input type=file id=files webkitdirectory multiple><button id=clear>解除</button></details>
+<form hidden id=judge><h3>自然さの比較</h3>1 低い 〜 5 高い
+<label>左 <select required id=l></select></label><label>右 <select required id=r></select></label>
+<select required id=choice><option value="">総合</option><option>左</option><option>同等</option><option>右</option></select><button>評価を保存して終了</button></form>
+<p>独自モデルによる動きの模式表示です。音声・実機描画は含みません。表示強度は模式表示の動きだけを変えます。</p>
+<script src=preview-data.js></script>
+<script>
+const $=id=>document.getElementById(id),opts=(a,x)=>x.forEach((v,i)=>$(a).add(new Option(v,v)))
+scenes.forEach((s,i)=>$('scene').add(new Option((i+1)+'　'+s.name,i)))
+for(let id of ['l','r'])opts(id,['',1,2,3,4,5])
+let panels=[0,1].map(i=>{
+ let el=document.createElement('article');$('panes').append(el)
+ el.innerHTML='<select id=m'+i+'></select><b></b><canvas width=500 height=320></canvas><p></p><canvas width=500 height=72></canvas>'
+ opts('m'+i,['A','B','C','D']);$('m'+i).value=i?'D':'A'
+ return el
+})
+let t=0,last=0,running=false,pair=null,images=new Map()
+$('clear').onclick=()=>{for(let im of images.values())URL.revokeObjectURL(im.src);images.clear();$('files').value=''}
+$('files').onchange=e=>{
+ let files=Array.from(e.target.files);$('clear').click()
+ for(let f of files)if(/\.webp$/i.test(f.name)){
+ let im=new Image();im.src=URL.createObjectURL(f);images.set(f.webkitRelativePath,im)}
+}
+function img(path){for(let [k,v] of images)if(k.endsWith('/'+path+'.webp')&&v.naturalWidth)return v}
+function draw(el,i,s){
+ let m=pair?pair[i]:$('m'+i).value,F=s[m].frames,n=Math.floor(t/100),a=F[n],z=F[Math.min(239,n+1)],u=t/100-n
+ let mix=j=>a[j]+($('smooth').checked?(z[j]-a[j])*u:0)
+ let [c,g]=Array.from(el.querySelectorAll('canvas'),x=>x.getContext('2d'))
+ c.clearRect(0,0,500,320)
+ function oval(x,y,w,h,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()}
+ function box(x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ let k=+$('gain').value,h=Math.min(1,k*mix(8)),mint='#81eed0',snow='#dae8ff',ink='#122139',x=mix(3),y=mix(4)
+ oval(250,286,95,9,ink);c.save();c.translate(250,286-Math.min(22,k*mix(5)));c.rotate(k*mix(6)*Math.PI/180)
+ let pic=img(a[2])
+ if(pic){
+ let j=n;while(j>0&&F[j-1][2]==a[2])j--
+ let prev=j&&img(F[j-1][2]),f=prev&&$('smooth').checked?Math.min(1,(t-j*100)/140):1
+ function stamp(p,opacity){let q=Math.min(350/p.naturalWidth,240/p.naturalHeight);c.globalAlpha=opacity;c.drawImage(p,-p.naturalWidth*q/2,-p.naturalHeight*q,p.naturalWidth*q,p.naturalHeight*q)}
+ if(f<1)stamp(prev,1-f);stamp(pic,f)
+ }else{
+ for(let d of [-1,1]){
+ box(d*33-22,-30,44,30,13,snow)
+ c.save();c.translate(51*d,-92);c.rotate(-d*(.25+h*(/win|victory|clap/.test(a[1])?2.5:.78)))
+ box(-13,-10,26,75,13,'#7f9cc1');oval(0,57,18,21,mint);c.restore()}
+ c.translate(x*.38,k*mix(14)*2);box(-57,-126,114,105,39,snow);oval(0,-65,18,18,ink);oval(0,-65,7+h*6,7+h*6,mint)
+ c.translate(x*.45,y*8);c.rotate(k*mix(7)*.014)
+ box(-5,-211,10,36,4,snow);oval(0,-211,10,10,a[9]?'#ffbf7c':mint)
+ box(-83,-192,166,99,41,snow);box(-72+x*.34,-181,144,77,32,ink)
+ let down=/lose|sad|silence|nervous/.test(a[1]),joy=/win|victory|laugh|clap/.test(a[1]),shock=/surprise|startled|scared/.test(a[1])
+ for(let d of [-1,1]){
+ c.save();c.translate(x*.78+29*d,-148+y*10);c.rotate(d*(down?.32:/angry/.test(a[1])?-.36:0))
+ if(joy&&!a[10]){c.beginPath();c.arc(0,4,10,Math.PI,2*Math.PI);c.strokeStyle=mint;c.lineWidth=5;c.stroke()}
+ else oval(0,0,shock?12:8,a[10]||a[16]=='sleep'?1:down?4:10+h*6,mint)
+ if(down||/angry/.test(a[1]))box(-12,-16,24,4,2,mint)
+ c.restore()}
+ if((joy||down)&&!mix(11)){
+ c.strokeStyle='#ffb590';c.lineWidth=4;c.beginPath();c.moveTo(x*.78-12,-126);c.quadraticCurveTo(x*.78,-126+(joy?14:-11),x*.78+12,-126);c.stroke()
+ }else
+ oval(x*.78,-126,9,(shock?8:2)+mix(11)*9,'#ffb590')
+ }
+ c.restore()
+ el.querySelector('b').textContent=pair?(i?'右':'左'):'　'+(a[1]||a[16]||'待機')+'　'+a[12]
+ el.querySelector('p').textContent=(pic?'WebP':'模式表示')+(pair?'':'　'+a[2]+'　根拠 '+a[13]+(a[15]?'　節電':''))
+ g.clearRect(0,0,500,72)
+ if(!pair)F.forEach((v,j)=>{for(let [idx,b,col] of [[8,39,mint],[11,54,'#88acff'],[9,70,'#ffba78']]){g.fillStyle=col;g.fillRect(j*500/240,b,2.2,-v[idx]*(idx==11?12:32))}})
+ g.fillStyle='white';g.fillRect(t/48,0,2,72)
+}
+function pause(){running=false;$('play').textContent='再生'}
+$('play').onclick=()=>{if(running)return pause();if(t>=23999)t=0;running=true;$('play').textContent='停止'}
+$('seek').oninput=e=>t=+e.target.value
+$('reset').onclick=$('scene').onchange=()=>{pause();t=0}
+$('blind').onclick=()=>{
+ let v=panels.map((_,i)=>$('m'+i).value)
+ if(!pair&&v[0]==v[1])return alert('異なる方式を選択してください')
+ pair=pair?null:(Math.random()<.5?v:v.reverse())
+ for(let id of ['m0','m1','scene'])$(id).hidden=!!pair
+ $('judge').hidden=!pair;$('judge').reset();$('blind').textContent=pair?'比較を中止':'匿名で比較';$('reset').click()
+}
+$('judge').onsubmit=e=>{
+ e.preventDefault();let link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({scene:$('scene').value,pair,ratings:[+$('l').value,+$('r').value],choice:$('choice').value,speed:$('speed').value,gain:$('gain').value,smooth:$('smooth').checked})]))
+ link.download='rating.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);$('blind').click()
+}
+function loop(now){
+ if(running)t=Math.min(23999,t+(now-last)*$('speed').value)
+ last=now;if(t>=23999)pause()
+ $('seek').value=t;$('clock').textContent=(t/1000).toFixed(2)+' / 24 s'
+ let s=scenes[$('scene').value];$('events').textContent=s.events.map(e=>(t>=e[0]?'● ':'○ ')+e[0]/1000+'s '+e[1]).join('　')
+ panels.forEach((el,i)=>draw(el,i,s));requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+</script></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang=ja><meta charset=utf-8><title>Engawa｜表情の静止画校正</title>
+<style>body{background:#202332;color:#f9ebee;font:16px system-ui;max-width:1050px;margin:2em auto}select,button,label{font:inherit;margin:5px;padding:5px;border-radius:5px}button{background:#f7b8cb}section{display:flex;justify-content:space-around}canvas{width:48%;background:#ced6de}p{color:#e1ceda}</style>
+<h1>表情の静止画校正</h1><p>左は既存素材、右は固定輪郭での組み合わせです。設定を選んで静止画を作成してください。</p>
+<select id=face></select><select id=voice><option value="">元の口</option><option>talk_small</option><option>talk_large</option></select><label><input id=shut type=checkbox>閉眼</label><select id=fx><option value="">効果なし</option><option>blush_cheeks</option><option>tear_drops</option></select>
+<select id=gaze><option value="0">正面</option><option value="-1">左 1px</option><option value="1">右 1px</option></select>
+<button disabled id=printProof>静止画を作成</button><section></section><p id=result>読込中</p>
+<small>非公式・非商用の研究用校正　東北イタコ © SSS LLC　/　製品への適用前</small>
+<script src=compose.js></script>
+<script>
+const el=k=>document.getElementById(k)
+for(let n of ['idle',...names])el('face').add(new Option(n,n))
+function proof(){
+ let s=el('face').value,v=el('voice').value,f=el('fx').value,closed=el('shut').checked,g=+el('gaze').value
+ let original=make();original.drawImage(src[s],0,0)
+ document.querySelector('section').replaceChildren(original.canvas,compose(s,closed,v,g,f).out.canvas)
+ el('result').textContent=[s,v,closed?'閉眼':'',f,'視線 '+g].filter(Boolean).join('　')
+}
+load().then(()=>{el('printProof').disabled=false;el('printProof').onclick=proof;proof()})
+</script></html>

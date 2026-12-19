@@ -1,0 +1,5 @@
+model,samples,pathChanges,poseSamples,blinkSamples,mouthSamples,blinkAndMouth,previousPathWithin200ms
+A,7200,241,1311,246,72,0,35
+B,7200,250,1264,258,72,0,62
+C,7200,296,1374,229,72,0,62
+D,7200,322,1515,224,72,0,62

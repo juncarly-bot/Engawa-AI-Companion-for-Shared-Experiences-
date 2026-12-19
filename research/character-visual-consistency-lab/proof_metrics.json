@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "n": "curious",
+      "originalOutside": 39436,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "angry",
+      "originalOutside": 49837,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "blink",
+      "originalOutside": 48661,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "confused",
+      "originalOutside": 53513,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "pout",
+      "originalOutside": 49524,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "smug",
+      "originalOutside": 48402,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "talk_large",
+      "originalOutside": 64469,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    },
+    {
+      "n": "talk_small",
+      "originalOutside": 44520,
+      "body": 0,
+      "err": 0,
+      "blink": 0,
+      "fringeErr": 0
+    }
+  ],
+  "p50": 8.100000000093132,
+  "p95": 11.100000000093132,
+  "calls": 48,
+  "costs": {
+    "fixed": [
+      0.5,
+      1
+    ],
+    "cached": [
+      0.7000000001862645,
+      0.8000000002793968
+    ],
+    "mesh": [
+      0.5,
+      0.6000000000931323
+    ]
+  }
+}
