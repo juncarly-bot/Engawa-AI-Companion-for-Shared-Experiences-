@@ -202,20 +202,23 @@ public final class Tokens {
                 if (value == null) continue;
                 addMax(out, "num:" + value, 2.0);
                 addMax(out, "raw:" + raw, 1.5);
-                // Japanese single-character counter immediately after the number.
-                if (i < s.length() && COUNTERS.indexOf(s.charAt(i)) >= 0) {
-                    char counter = s.charAt(i);
+                // Phase 11: QueryAnalysis skips whitespace before a following counter ("0 分目"), so the document
+                // side must do the same; otherwise the query's counter group can never match (grounding abstains).
+                int ci = i;
+                while (ci < s.length() && (s.charAt(ci) == ' ' || s.charAt(ci) == '\u3000')) ci++;
+                // Japanese single-character counter after the number (with optional whitespace).
+                if (ci < s.length() && COUNTERS.indexOf(s.charAt(ci)) >= 0) {
+                    char counter = s.charAt(ci);
                     addMax(out, "counter:" + value + "|" + counter, 2.5);
                     addMax(out, "raw:" + raw + counter, 1.8);
-                    i++;
-                } else if (s.startsWith(MULTI_COUNTERS, i)) {
+                    i = ci + 1;
+                } else if (s.startsWith(MULTI_COUNTERS, ci)) {
                     addMax(out, "counter:" + value + "|page", 2.5);
                     addMax(out, "raw:" + raw + MULTI_COUNTERS, 1.8);
-                    i += MULTI_COUNTERS.length();
+                    i = ci + MULTI_COUNTERS.length();
                 } else if (isDigit(raw.charAt(0))) {
                     // English counter words after digits (e.g. "3 people", "25 minutes").
-                    int j = i;
-                    while (j < s.length() && s.charAt(j) == ' ') j++;
+                    int j = ci;
                     int ws = j;
                     while (j < s.length() && s.charAt(j) >= 'a' && s.charAt(j) <= 'z') j++;
                     if (j > ws) {

@@ -141,6 +141,21 @@ public class Stage2FeaturesJVMTest {
         assertTrue(reranker.weights().containsKey("bias"));
     }
 
+    @Test public void spacedCounterQueriesMatchObservedSharedExperienceMemories() {
+        // Regression for the 30/60/120-minute trial probes ("共同体験 0 分目"): QueryAnalysis skips whitespace before
+        // the Japanese counter, so Tokens.salient on the document side must do the same or grounding over-abstains.
+        EpisodicMemoryEngine engine = new EpisodicMemoryEngine(new InMemoryStore(), new EngineConfig());
+        long at = NOW;
+        engine.remember(RememberRequest.of(MemoryRecord.Layer.EPISODIC,
+                        "第1話 共同体験 0 分目 灯火の島 で ミナと 2 人で見た場面", MemoryRecord.Provenance.OBSERVED)
+                .work("灯火の島").person("ミナ", "p:灯火の島:ミナ").importance(70).confidence(95)
+                .at(at, at).allowMerge(true).sourceRef("trial:0"), at);
+        RecallResult res = engine.recall("灯火の島 共同体験 0 分目 ミナ", at + 60_000);
+        assertFalse("observed shared-experience probe is grounded: " + res.abstainReason, res.abstained);
+        assertTrue(res.hits.stream().anyMatch(h -> h.record.text.contains("共同体験 0 分目")));
+        engine.close();
+    }
+
     @Test public void japaneseQueryAnalysisCarriesMorphologyAndNumberTerms() {
         EngineConfig cfg = new EngineConfig();
         QueryAnalysis qa = QueryAnalysis.analyze("灯台の物語 123 は？", new ArrayList<>(), new ArrayList<>(), cfg.textConfig(), cfg);
