@@ -2111,6 +2111,7 @@ public final class MainActivity extends Activity {
         toast("アプリ内データを削除しました");
     }
 
+    @android.annotation.SuppressLint("ApplySharedPref") // Consent withdrawal must persist before wipe work proceeds.
     private void stopAll() {
         if (recognizer != null) recognizer.cancel();
         stopVoiceInput();
