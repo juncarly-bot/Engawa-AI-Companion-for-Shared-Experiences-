@@ -15,7 +15,8 @@
   "gpu_cu_spent_by_lab": 0.0,
   "cpu_colab_cu_spent": 0.0,
   "balance_start_cu": 94.65,
-  "balance_end_cu": 92.59,
+  "balance_end_cu": 92.13,
+  "balance_end_utc": "2026-12-19T17:20:50Z",
   "balance_note": "decrease concurrent with Stage 9 L4 usage (~2.73 CU/hr); exact attribution not separable in CLI; all lab sessions stopped"
  },
  "real_device_verified": false,
