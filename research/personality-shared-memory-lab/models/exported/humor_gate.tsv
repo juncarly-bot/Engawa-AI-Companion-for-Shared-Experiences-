@@ -1,0 +1,6 @@
+name	humor_gate
+bias	-0.818501737
+scale	0.0106831196272
+features	user_humor_pref,user_distress,tense,media_dialogue,relationship_distance,humor_allowed,persona_humor_averse,act_ゲーム,act_動画,act_読書,act_勉強,act_雑談,act_映画,act_混合
+weights	1.35392339,-1.15348695,-0.94995916,-0.253634653,0.30246408,1.35675619,0,0.239700102,-0.028637419,-0.286682132,-0.250884063,-0.068557616,0.394773847,0
+weights_int8	127,-108,-89,-24,28,127,0,22,-3,-27,-23,-6,37,0

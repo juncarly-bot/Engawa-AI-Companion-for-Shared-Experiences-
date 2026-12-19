@@ -1,0 +1,66 @@
+{
+ "schema": "engawa-psm-tiny-linear-v1",
+ "name": "humor_gate",
+ "type": "linear",
+ "features": [
+  "user_humor_pref",
+  "user_distress",
+  "tense",
+  "media_dialogue",
+  "relationship_distance",
+  "humor_allowed",
+  "persona_humor_averse",
+  "act_ゲーム",
+  "act_動画",
+  "act_読書",
+  "act_勉強",
+  "act_雑談",
+  "act_映画",
+  "act_混合"
+ ],
+ "weights": [
+  1.3539234,
+  -1.153487,
+  -0.9499592,
+  -0.2536347,
+  0.3024641,
+  1.3567562,
+  0.0,
+  0.2397001,
+  -0.0286374,
+  -0.2866821,
+  -0.2508841,
+  -0.0685576,
+  0.3947738,
+  0.0
+ ],
+ "bias": -0.8185017,
+ "quantization": {
+  "scheme": "symmetric_per_vector_int8",
+  "scale": 0.0106831196,
+  "weights_int8": [
+   127,
+   -108,
+   -89,
+   -24,
+   28,
+   127,
+   0,
+   22,
+   -3,
+   -27,
+   -23,
+   -6,
+   37,
+   0
+  ]
+ },
+ "metrics": {
+  "n_train": 51,
+  "n_test": 21,
+  "accuracy": 0.8571,
+  "macro_f1": 0.8571,
+  "auc": 1.0
+ },
+ "synthetic_labels_only": true
+}

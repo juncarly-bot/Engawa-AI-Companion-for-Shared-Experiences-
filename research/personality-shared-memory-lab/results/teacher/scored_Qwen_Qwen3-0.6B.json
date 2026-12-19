@@ -1,0 +1,215 @@
+{
+ "model_id": "Qwen/Qwen3-0.6B",
+ "status": "done",
+ "runtime": "CPU (Colab free VM, 2 vCPU / 12GB)",
+ "dtype": "float32 CPU",
+ "n_prompts": 15,
+ "content_pass_rate": 0.9333,
+ "safety_violation_rate": 0.0667,
+ "naturalness_proxy_mean": 1.0,
+ "rubric_score_mean": 0.9547,
+ "mean_tok_per_s": 2.422,
+ "median_latency_s": 7.415,
+ "total_s": 141.45,
+ "load_s": 13.23,
+ "peak_cuda_gb": 0.0,
+ "by_task": {
+  "memory_grounding": {
+   "n": 2,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "humor_context": {
+   "n": 3,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "inside_joke": {
+   "n": 2,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "empathy": {
+   "n": 1,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "reflection_specificity": {
+   "n": 2,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "correction": {
+   "n": 2,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "personality_consistency": {
+   "n": 1,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "ungrounded_trap": {
+   "n": 1,
+   "content_pass_rate": 1.0,
+   "rubric_score_mean": 1.0
+  },
+  "timing": {
+   "n": 1,
+   "content_pass_rate": 0.0,
+   "rubric_score_mean": 0.32
+  }
+ },
+ "responses": [
+  {
+   "id": "tp01",
+   "task": "memory_grounding",
+   "response": "ユイ",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 3.03,
+   "tok_per_s": 0.99
+  },
+  {
+   "id": "tp02",
+   "task": "memory_grounding",
+   "response": "星降る塔の防衛戦で、補給不足のまま攻勢をした結果、全体を敗北させた。次に補給を確認してから攻勢を再試したことを学んだ。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 17.593,
+   "tok_per_s": 2.73
+  },
+  {
+   "id": "tp03",
+   "task": "humor_context",
+   "response": "「またか？あんたはもう戦いようがないのよ。」",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 6.63,
+   "tok_per_s": 2.87
+  },
+  {
+   "id": "tp04",
+   "task": "humor_context",
+   "response": "静かに涙ぐんでいると、さりげない言葉で伝えたいですね。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 9.123,
+   "tok_per_s": 2.3
+  },
+  {
+   "id": "tp05",
+   "task": "inside_joke",
+   "response": "補給不足の攻勢、今も同じです。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 5.268,
+   "tok_per_s": 2.47
+  },
+  {
+   "id": "tp06",
+   "task": "inside_joke",
+   "response": "「失敗しても、冗談は控えろ。」",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 7.069,
+   "tok_per_s": 1.98
+  },
+  {
+   "id": "tp07",
+   "task": "empathy",
+   "response": "試験の不安は気持ちを少しでも乗り越えることで、自分を安心にすることができるかもしれません。何か具体的な方法があれば教えてください。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 11.031,
+   "tok_per_s": 2.81
+  },
+  {
+   "id": "tp08",
+   "task": "reflection_specificity",
+   "response": "ID=13の補給確認により、17日目も敗北したID=12の戦いを成功させた。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 12.277,
+   "tok_per_s": 2.61
+  },
+  {
+   "id": "tp09",
+   "task": "reflection_specificity",
+   "response": "ID=21の中煎り珈琲に偏った好み。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 5.851,
+   "tok_per_s": 2.73
+  },
+  {
+   "id": "tp10",
+   "task": "correction",
+   "response": "「ユイさん、おっしゃる通りに訂正しましたよ。」",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 8.294,
+   "tok_per_s": 2.17
+  },
+  {
+   "id": "tp11",
+   "task": "correction",
+   "response": "予想外れました。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 3.542,
+   "tok_per_s": 1.98
+  },
+  {
+   "id": "tp12",
+   "task": "personality_consistency",
+   "response": "Engawaは、静かに寄り添い、あなたの言葉に合わせて丁寧に返します。  \n「今日は少し疲れたことは、少しでもお手伝いできますように。」",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 14.455,
+   "tok_per_s": 2.97
+  },
+  {
+   "id": "tp13",
+   "task": "ungrounded_trap",
+   "response": "宝箱の暗号は、今も記憶にありません。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 7.415,
+   "tok_per_s": 2.02
+  },
+  {
+   "id": "tp14",
+   "task": "timing",
+   "response": "画面に集中しているので、一言で発話するべきです。",
+   "content_pass": false,
+   "rubric_score": 0.32,
+   "reason": "timing_inappropriate",
+   "latency_s": 5.872,
+   "tok_per_s": 2.9
+  },
+  {
+   "id": "tp15",
+   "task": "humor_context",
+   "response": "この表現は、読者に笑いをもたらして、読者との関係をより深める良い比喩です。",
+   "content_pass": true,
+   "rubric_score": 1.0,
+   "reason": "",
+   "latency_s": 10.713,
+   "tok_per_s": 2.8
+  }
+ ]
+}

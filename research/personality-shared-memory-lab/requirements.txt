@@ -1,0 +1,7 @@
+# Local CPU research extras (standard library otherwise)
+numpy>=2.0
+scikit-learn>=1.5
+scipy>=1.12
+# Optional, only for reproducing model2vec semantic retrieval baseline (512MB model downloaded from HF, not committed):
+model2vec>=0.13
+huggingface_hub>=0.30

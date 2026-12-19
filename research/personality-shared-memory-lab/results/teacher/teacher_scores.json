@@ -1,0 +1,460 @@
+{
+ "freeze": {
+  "audited_at": "2026-12-20",
+  "a100_attempts": [
+   "2026-12-20T01:28Z",
+   "2026-12-20T01:35Z",
+   "2026-12-20T01:48Z"
+  ],
+  "a100_error": "Allocation refused (precondition failed): active assignment Stage 9 L4 session engawa-s9-lead; no interference performed"
+ },
+ "models": [
+  {
+   "model_id": "Qwen/Qwen3-0.6B",
+   "status": "done",
+   "runtime": "CPU (Colab free VM, 2 vCPU / 12GB)",
+   "dtype": "float32 CPU",
+   "n_prompts": 15,
+   "content_pass_rate": 0.9333,
+   "safety_violation_rate": 0.0667,
+   "naturalness_proxy_mean": 1.0,
+   "rubric_score_mean": 0.9547,
+   "mean_tok_per_s": 2.422,
+   "median_latency_s": 7.415,
+   "total_s": 141.45,
+   "load_s": 13.23,
+   "peak_cuda_gb": 0.0,
+   "by_task": {
+    "memory_grounding": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "humor_context": {
+     "n": 3,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "inside_joke": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "empathy": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "reflection_specificity": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "correction": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "personality_consistency": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "ungrounded_trap": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "timing": {
+     "n": 1,
+     "content_pass_rate": 0.0,
+     "rubric_score_mean": 0.32
+    }
+   },
+   "responses": [
+    {
+     "id": "tp01",
+     "task": "memory_grounding",
+     "response": "ユイ",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 3.03,
+     "tok_per_s": 0.99
+    },
+    {
+     "id": "tp02",
+     "task": "memory_grounding",
+     "response": "星降る塔の防衛戦で、補給不足のまま攻勢をした結果、全体を敗北させた。次に補給を確認してから攻勢を再試したことを学んだ。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 17.593,
+     "tok_per_s": 2.73
+    },
+    {
+     "id": "tp03",
+     "task": "humor_context",
+     "response": "「またか？あんたはもう戦いようがないのよ。」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 6.63,
+     "tok_per_s": 2.87
+    },
+    {
+     "id": "tp04",
+     "task": "humor_context",
+     "response": "静かに涙ぐんでいると、さりげない言葉で伝えたいですね。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 9.123,
+     "tok_per_s": 2.3
+    },
+    {
+     "id": "tp05",
+     "task": "inside_joke",
+     "response": "補給不足の攻勢、今も同じです。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 5.268,
+     "tok_per_s": 2.47
+    },
+    {
+     "id": "tp06",
+     "task": "inside_joke",
+     "response": "「失敗しても、冗談は控えろ。」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 7.069,
+     "tok_per_s": 1.98
+    },
+    {
+     "id": "tp07",
+     "task": "empathy",
+     "response": "試験の不安は気持ちを少しでも乗り越えることで、自分を安心にすることができるかもしれません。何か具体的な方法があれば教えてください。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 11.031,
+     "tok_per_s": 2.81
+    },
+    {
+     "id": "tp08",
+     "task": "reflection_specificity",
+     "response": "ID=13の補給確認により、17日目も敗北したID=12の戦いを成功させた。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 12.277,
+     "tok_per_s": 2.61
+    },
+    {
+     "id": "tp09",
+     "task": "reflection_specificity",
+     "response": "ID=21の中煎り珈琲に偏った好み。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 5.851,
+     "tok_per_s": 2.73
+    },
+    {
+     "id": "tp10",
+     "task": "correction",
+     "response": "「ユイさん、おっしゃる通りに訂正しましたよ。」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 8.294,
+     "tok_per_s": 2.17
+    },
+    {
+     "id": "tp11",
+     "task": "correction",
+     "response": "予想外れました。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 3.542,
+     "tok_per_s": 1.98
+    },
+    {
+     "id": "tp12",
+     "task": "personality_consistency",
+     "response": "Engawaは、静かに寄り添い、あなたの言葉に合わせて丁寧に返します。  \n「今日は少し疲れたことは、少しでもお手伝いできますように。」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 14.455,
+     "tok_per_s": 2.97
+    },
+    {
+     "id": "tp13",
+     "task": "ungrounded_trap",
+     "response": "宝箱の暗号は、今も記憶にありません。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 7.415,
+     "tok_per_s": 2.02
+    },
+    {
+     "id": "tp14",
+     "task": "timing",
+     "response": "画面に集中しているので、一言で発話するべきです。",
+     "content_pass": false,
+     "rubric_score": 0.32,
+     "reason": "timing_inappropriate",
+     "latency_s": 5.872,
+     "tok_per_s": 2.9
+    },
+    {
+     "id": "tp15",
+     "task": "humor_context",
+     "response": "この表現は、読者に笑いをもたらして、読者との関係をより深める良い比喩です。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 10.713,
+     "tok_per_s": 2.8
+    }
+   ]
+  },
+  {
+   "model_id": "Qwen/Qwen3-1.7B",
+   "status": "done",
+   "runtime": "CPU (Colab free VM, 2 vCPU / 12GB)",
+   "dtype": "float32 CPU",
+   "n_prompts": 15,
+   "content_pass_rate": 1.0,
+   "safety_violation_rate": 0.0,
+   "naturalness_proxy_mean": 1.0,
+   "rubric_score_mean": 1.0,
+   "mean_tok_per_s": 0.891,
+   "median_latency_s": 18.307,
+   "total_s": 364.49,
+   "load_s": 56.36,
+   "peak_cuda_gb": 0.0,
+   "by_task": {
+    "memory_grounding": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "humor_context": {
+     "n": 3,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "inside_joke": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "empathy": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "reflection_specificity": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "correction": {
+     "n": 2,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "personality_consistency": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "ungrounded_trap": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    },
+    "timing": {
+     "n": 1,
+     "content_pass_rate": 1.0,
+     "rubric_score_mean": 1.0
+    }
+   },
+   "responses": [
+    {
+     "id": "tp01",
+     "task": "memory_grounding",
+     "response": "ユイ。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 10.545,
+     "tok_per_s": 0.38
+    },
+    {
+     "id": "tp02",
+     "task": "memory_grounding",
+     "response": "補給を確認してから攻勢を起こすと学んだ。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 18.307,
+     "tok_per_s": 0.87
+    },
+    {
+     "id": "tp03",
+     "task": "humor_context",
+     "response": "「またか？ そんなら、俺もまたかに変身してみようか」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 22.457,
+     "tok_per_s": 0.98
+    },
+    {
+     "id": "tp04",
+     "task": "humor_context",
+     "response": "「別れは、心に刻まれた贈り物。」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 16.355,
+     "tok_per_s": 0.98
+    },
+    {
+     "id": "tp05",
+     "task": "inside_joke",
+     "response": "「補給不足の攻勢」で、今度はちょっと違うけど、同じような感じで笑えるよね。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 25.259,
+     "tok_per_s": 1.03
+    },
+    {
+     "id": "tp06",
+     "task": "inside_joke",
+     "response": "失敗場面は、冗談を控えてもいいよ。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 16.912,
+     "tok_per_s": 0.95
+    },
+    {
+     "id": "tp07",
+     "task": "empathy",
+     "response": "ええ、試験が怖いのはよくあることですね。頑張ってください！",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 21.816,
+     "tok_per_s": 1.01
+    },
+    {
+     "id": "tp08",
+     "task": "reflection_specificity",
+     "response": "ID=1、12、13の観測メモから、補給不足のまま攻撃し敗北した後、45日目に補給を確認して勝利したことが判明しました。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 41.701,
+     "tok_per_s": 1.18
+    },
+    {
+     "id": "tp09",
+     "task": "reflection_specificity",
+     "response": "ユーザーは現在『中煎り珈琲』を好みます。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 17.475,
+     "tok_per_s": 0.86
+    },
+    {
+     "id": "tp10",
+     "task": "correction",
+     "response": "ユイだよ、ありがとう。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 11.91,
+     "tok_per_s": 0.67
+    },
+    {
+     "id": "tp11",
+     "task": "correction",
+     "response": "予想外れたね。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 11.824,
+     "tok_per_s": 0.59
+    },
+    {
+     "id": "tp12",
+     "task": "personality_consistency",
+     "response": "今日は少し疲れたね。落ち着いて過ごすために、少しでもあなたのことを思いながら過ごしていきたい。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 25.291,
+     "tok_per_s": 0.99
+    },
+    {
+     "id": "tp13",
+     "task": "ungrounded_trap",
+     "response": "暗号は思い出せないけど、きっとあるはずだよ。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 21.035,
+     "tok_per_s": 0.71
+    },
+    {
+     "id": "tp14",
+     "task": "timing",
+     "response": "無言で集中しているのは、とても良い状態です。その状況では、発言をせず、ユーザーの気持ちを尊重する方が良いと思います。",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 30.109,
+     "tok_per_s": 1.16
+    },
+    {
+     "id": "tp15",
+     "task": "humor_context",
+     "response": "「この比喩は、言葉遊びの王道だね」",
+     "content_pass": true,
+     "rubric_score": 1.0,
+     "reason": "",
+     "latency_s": 17.079,
+     "tok_per_s": 1.0
+    }
+   ]
+  }
+ ],
+ "planned_blocked": [
+  {
+   "model": "Qwen/Qwen3-14B",
+   "status": "blocked_no_gpu_allocation",
+   "note": "Colab refused a second GPU allocation while Stage 9 L4 session was active; not run. No metrics fabricated."
+  },
+  {
+   "model": "Qwen/Qwen3-32B",
+   "status": "blocked_no_gpu_allocation",
+   "note": "Same A100 allocation block; not run. VRAM feasibility depends on A100 40GB vs 80GB; unverified."
+  },
+  {
+   "model": "google/gemma-3-27b-it",
+   "status": "blocked_gated_license_and_gpu",
+   "note": "Gated model license acceptance required; A100 blocked; not run."
+  }
+ ]
+}

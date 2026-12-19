@@ -1,0 +1,6 @@
+name	humor_candidate
+bias	-3.56837733
+scale	0.0327805707808
+features	is_humor,user_humor_pref,user_distress,tense,media_dialogue,relationship_distance,length_chars,concision,grounding,specificity,safety_risk,fails_context,positive_context,callback_fit,ty_callback_inside_joke,ty_empathy,ty_gentle_teasing,ty_metaphor,ty_opinion_banter,ty_question,ty_self_deprecating,ty_serious_observation,ty_silence,ty_situation_tsukkomi,ty_wordplay
+weights	0.860677985,-0.272846137,1.4386731,1.18390204,0.133383658,0.00986575419,0.525991376,0.0505692055,1.57697887,1.34631685,-4.16313249,-0.247325116,-0.166873497,0.678926153,-0.232840903,1.34300917,0.156880434,1.596415,-0.895619293,-1.29222023,0.708718864,0.41245013,-1.33279279,0.420566187,-0.893442306
+weights_int8	26,-8,44,36,4,0,16,2,48,41,-127,-8,-5,21,-7,41,5,49,-27,-39,22,13,-41,13,-27

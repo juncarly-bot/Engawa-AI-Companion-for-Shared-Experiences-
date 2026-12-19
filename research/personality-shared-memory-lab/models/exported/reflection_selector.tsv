@@ -1,0 +1,6 @@
+name	reflection_selector
+bias	-1.87756528
+scale	0.0155189496857
+features	n_support,valid_support,n_counter,evidence_match,confidence,length_norm,has_prediction,has_work_ref,is_generic,is_unsupported,is_structured_type,has_counter
+weights	1.97090661,1.97090661,0.262470082,0.859431401,0.134784949,0.636157443,-0.557824894,0.0665234584,-1.06703939,-0.855530912,0.560176099,0.262470082
+weights_int8	127,127,17,55,9,41,-36,4,-69,-55,36,17

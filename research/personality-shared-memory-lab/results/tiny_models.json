@@ -1,0 +1,72 @@
+{
+ "models": [
+  {
+   "name": "humor_gate",
+   "json_bytes": 930,
+   "tsv_bytes": 472,
+   "n_weights": 14,
+   "int8_quantization_max_abs_score_err": 0.00341255,
+   "sha256_json": "402b5562c0ac9d63609a97a1a0c426dab74ba3610c96d8ed19e73551cf6e078d",
+   "metrics": {
+    "n_train": 51,
+    "n_test": 21,
+    "accuracy": 0.8571,
+    "macro_f1": 0.8571,
+    "auc": 1.0
+   }
+  },
+  {
+   "name": "humor_candidate",
+   "json_bytes": 1438,
+   "tsv_bytes": 832,
+   "n_weights": 25,
+   "int8_quantization_max_abs_score_err": 0.02756091,
+   "sha256_json": "8c262dae3ecefd8453df50d6e9e480954b65fd6d4fdb759ce657bdfcc2ffbe6f",
+   "metrics": {
+    "n_train_scenarios": 51,
+    "n_test_scenarios": 21,
+    "mean_score_ratio_to_oracle": 0.9624,
+    "unsafe_humor_rate_after_guard": 0.0
+   }
+  },
+  {
+   "name": "memory_reranker",
+   "json_bytes": 1073,
+   "tsv_bytes": 477,
+   "n_weights": 16,
+   "int8_quantization_max_abs_score_err": 0.18794086,
+   "sha256_json": "f6e95f723ed56dbc17dd7fef158a3cf8a0791048685f052449d9c7c85f2aab41",
+   "metrics": {
+    "n_train_candidates": 1404,
+    "positive_rate_train": 0.0641,
+    "test_answerable_session_hit@10": 0.9844,
+    "test_answerable_evidence_hit@10": 0.9531,
+    "test_p95_ms": 5.916,
+    "test_forbidden_leak_rate": 0.0
+   }
+  },
+  {
+   "name": "reflection_selector",
+   "json_bytes": 827,
+   "tsv_bytes": 435,
+   "n_weights": 12,
+   "int8_quantization_max_abs_score_err": 0.00567921,
+   "sha256_json": "1fa6bc0a056a49260080b25f232281a5010dac534aa8eaa66507d35ee8313299",
+   "metrics": {
+    "n_train_candidates": 180,
+    "train_accuracy": 1.0
+   }
+  }
+ ],
+ "out_dir": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\psm-gpu-lab\\research\\personality-shared-memory-lab\\models\\exported",
+ "mlp_comparator": {
+  "hidden": [
+   8
+  ],
+  "n_params": 217,
+  "mean_score_ratio_to_oracle": 0.989,
+  "unsafe_humor_rate_after_guard": 0.0
+ },
+ "total_json_bytes": 4268,
+ "note": "Linear models trained on synthetic proxy labels; size ~KB; Java parity checked separately."
+}

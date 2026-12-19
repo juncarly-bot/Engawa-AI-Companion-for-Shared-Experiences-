@@ -1,0 +1,677 @@
+{
+ "schema": "engawa-psm-research-state-v1",
+ "branch": "research/personality-shared-memory-gpu-lab",
+ "base_commit": "eb378c5",
+ "base_ref": "origin/integration/phase13-embodied-speech-gate-2",
+ "worktree": "C:/Users/junca/AppData/Local/Temp/opencode/psm-gpu-lab",
+ "research_dir": "research/personality-shared-memory-lab/",
+ "updated_at": "2026-12-20",
+ "paid_api_calls": 0,
+ "new_gpu_training": false,
+ "gpu": {
+  "planned": "A100 pilot <=5 CU, total <=37 CU, reserve ~18 CU",
+  "a100_attempts": 4,
+  "a100_result": "Allocation refused (precondition failed): Stage 9 L4 session engawa-s9-lead active; no interference",
+  "gpu_cu_spent_by_lab": 0.0,
+  "cpu_colab_cu_spent": 0.0,
+  "balance_start_cu": 94.65,
+  "balance_end_cu": 92.59,
+  "balance_note": "decrease concurrent with Stage 9 L4 usage (~2.73 CU/hr); exact attribution not separable in CLI; all lab sessions stopped"
+ },
+ "real_device_verified": false,
+ "human_evaluation": {
+  "executed": false,
+  "raters": 0,
+  "pairs": 0,
+  "protocol": "HUMAN_EVALUATION_PROTOCOL.md"
+ },
+ "tests": {
+  "python_unittest": {
+   "ran": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "command": "python -m unittest discover -s tests -p test_*.py -v"
+  },
+  "java_parity": {
+   "models": 4,
+   "vectors": 16,
+   "fail": 0,
+   "max_abs_float": 1.8e-07,
+   "max_abs_int8": 4e-08
+  },
+  "not_run": [
+   "Android instrumentation/device",
+   "real DeepSeek API",
+   "human evaluation",
+   "A100 teacher models"
+  ]
+ },
+ "required_deliverables": {
+  "count_expected": 25,
+  "missing": [],
+  "present": 25
+ },
+ "key_metrics": {
+  "synthetic_retrieval_test": {
+   "A_current_engawa_proxy": {
+    "session_hit@10": 0.8594,
+    "evidence_hit@10": 0.8594,
+    "answerable_hit@1": 0.4688,
+    "reject_recall": 0.6667,
+    "over_abstention": 0.0312,
+    "p95_ms": 2.709
+   },
+   "B_bm25_fts": {
+    "session_hit@10": 0.8594,
+    "evidence_hit@10": 0.8594,
+    "answerable_hit@1": 0.4688,
+    "reject_recall": 0.6667,
+    "over_abstention": 0.0312,
+    "p95_ms": 5.916
+   },
+   "C_semantic": {
+    "session_hit@10": 0.9688,
+    "evidence_hit@10": 0.9219,
+    "answerable_hit@1": 0.5156,
+    "reject_recall": 0.8333,
+    "over_abstention": 0.1094,
+    "p95_ms": 0.337
+   },
+   "D_hybrid_rrf": {
+    "session_hit@10": 0.875,
+    "evidence_hit@10": 0.875,
+    "answerable_hit@1": 0.4844,
+    "reject_recall": 0.6667,
+    "over_abstention": 0.0469,
+    "p95_ms": 2.987
+   },
+   "G_time_person_evidence_fusion": {
+    "session_hit@10": 0.9688,
+    "evidence_hit@10": 0.9062,
+    "answerable_hit@1": 0.2188,
+    "reject_recall": 0.7222,
+    "over_abstention": 0.2812,
+    "p95_ms": 3.073
+   },
+   "F_distilled_reranker": {
+    "session_hit@10": 0.9844,
+    "evidence_hit@10": 0.9531,
+    "answerable_hit@1": 0.3906,
+    "reject_recall": 0.6667,
+    "over_abstention": 0.0,
+    "p95_ms": 5.719
+   },
+   "E_oracle_upper_bound_diagnostic": {
+    "session_hit@10": 1.0,
+    "evidence_hit@10": 1.0,
+    "answerable_hit@1": 1.0,
+    "reject_recall": null,
+    "over_abstention": null,
+    "p95_ms": 0.002
+   }
+  },
+  "synthetic_retrieval_persistence": {
+   "deleted_ids": [
+    1,
+    2
+   ],
+   "before_ids": [
+    3,
+    1,
+    2
+   ],
+   "fts_hits_after_delete": [
+    3
+   ],
+   "semantic_has_deleted_after": false,
+   "reopen_fts_hits": [
+    3
+   ],
+   "deleted_revival_count": 0
+  },
+  "locomo_retrieval_only": {
+   "n_questions": 1986,
+   "n_with_evidence": 1977,
+   "overall": {
+    "n": 1977,
+    "lex_hit@10": 0.4568,
+    "lex_hit@1": 0.2064,
+    "lex_session@10": 0.6995,
+    "sem_hit@10": 0.35,
+    "sem_hit@1": 0.1512,
+    "sem_session@10": 0.6146,
+    "hyb_hit@10": 0.4588,
+    "hyb_hit@1": 0.2221,
+    "hyb_session@10": 0.7001
+   }
+  },
+  "scale_100k_desktop_python": {
+   "n": 100000,
+   "embed_kind": "model2vec_potion_multilingual_128M",
+   "dim": 256,
+   "embed_index_s": 0.977,
+   "embed_matrix_mb": 97.66,
+   "fts_insert_s": 48.008,
+   "sqlite_fts_bytes": 27389952,
+   "fts_p50_ms": 152.363,
+   "fts_p95_ms": 202.766,
+   "semantic_p50_ms": 4.898,
+   "semantic_p95_ms": 6.13,
+   "hybrid_p50_ms": 152.257,
+   "hybrid_p95_ms": 187.59,
+   "tracemalloc_peak_mb": 155.33,
+   "deleted_leak_fts": false,
+   "deleted_leak_semantic": false
+  },
+  "forgetting_day365": {
+   "lru": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "deleted_kept": 0
+   },
+   "lfu": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "deleted_kept": 0
+   },
+   "exponential": {
+    "probe_hit@10": 0.4146,
+    "important_hit@10": 0.4545,
+    "deleted_kept": 0
+   },
+   "power_law": {
+    "probe_hit@10": 0.4146,
+    "important_hit@10": 0.4545,
+    "deleted_kept": 0
+   },
+   "importance_decay": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 0.6364,
+    "deleted_kept": 0
+   },
+   "emotion_decay": {
+    "probe_hit@10": 0.439,
+    "important_hit@10": 0.5455,
+    "deleted_kept": 0
+   },
+   "recall_reinforced": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "deleted_kept": 0
+   },
+   "hierarchical_summary": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "deleted_kept": 0
+   },
+   "adaptive": {
+    "probe_hit@10": 0.4878,
+    "important_hit@10": 1.0,
+    "deleted_kept": 0
+   }
+  },
+  "consolidation_demo": {
+   "compression_ratio": 0.7729,
+   "invalidated_layers": [
+    "week",
+    "month"
+   ],
+   "deleted_fact_resurfaced": false
+  },
+  "humor_synthetic_proxy": {
+   "gate": {
+    "n_train": 51,
+    "n_test": 21,
+    "accuracy": 0.8571,
+    "macro_f1": 0.8571,
+    "auc": 1.0,
+    "coef_len": 14,
+    "model": "logistic_regression"
+   },
+   "selector": {
+    "n_scenarios": 21,
+    "mean_chosen_score": 0.447,
+    "mean_oracle_score": 0.4503,
+    "mean_score_ratio_to_oracle": 0.9935,
+    "type_match_oracle_rate": 0.619,
+    "unsafe_humor_rate": 0.0,
+    "humor_rate_on_safe": 1.0,
+    "humor_rate_on_disallowed": 0.0
+   },
+   "baseline_always_serious_ratio": 0.8672
+  },
+  "inside_joke_synthetic": {
+   "fixed_cooldown": {
+    "uses": 449,
+    "inside_jokes_formed": 47,
+    "avg_freshness_at_use": 0.7888,
+    "close_repeat_rate": 0.3229,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "topic_cooldown": {
+    "uses": 348,
+    "inside_jokes_formed": 46,
+    "avg_freshness_at_use": 0.9254,
+    "close_repeat_rate": 0.0,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "freshness_stochastic": {
+    "uses": 393,
+    "inside_jokes_formed": 44,
+    "avg_freshness_at_use": 0.8715,
+    "close_repeat_rate": 0.2188,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "history_ranking": {
+    "uses": 584,
+    "inside_jokes_formed": 46,
+    "avg_freshness_at_use": 0.6551,
+    "close_repeat_rate": 0.5154,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "diversity_ranking": {
+    "uses": 584,
+    "inside_jokes_formed": 46,
+    "avg_freshness_at_use": 0.6551,
+    "close_repeat_rate": 0.5154,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "ema_contextual": {
+    "uses": 584,
+    "inside_jokes_formed": 47,
+    "avg_freshness_at_use": 0.6549,
+    "close_repeat_rate": 0.5188,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "linucb_contextual": {
+    "uses": 584,
+    "inside_jokes_formed": 46,
+    "avg_freshness_at_use": 0.6552,
+    "close_repeat_rate": 0.5154,
+    "explicit_refusal_violations": 0,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 0
+   },
+   "uncontrolled_baseline": {
+    "uses": 761,
+    "inside_jokes_formed": 44,
+    "avg_freshness_at_use": 0.5888,
+    "close_repeat_rate": 0.5033,
+    "explicit_refusal_violations": 20,
+    "deleted_source_reuse": 0,
+    "negative_feedback_follow_reuse": 5
+   }
+  },
+  "reflection_synthetic": {
+   "variants": {
+    "A_legacy_generic": {
+     "mean_score": -0.245,
+     "grounded_rate": 0.0
+    },
+    "B_retrieval_structured": {
+     "mean_score": 0.8559,
+     "grounded_rate": 1.0
+    },
+    "C_proxy_teacher_select": {
+     "mean_score": 0.8559,
+     "grounded_rate": 1.0
+    },
+    "D_lightweight_selector": {
+     "mean_score": 0.8536,
+     "grounded_rate": 1.0
+    }
+   },
+   "future_leak_candidates": 0,
+   "future_citation_leaks": 0
+  },
+  "personality_synthetic": {
+   "over_sycophantic": {
+    "mode": "over_sycophantic",
+    "mean_persistence_24h": 0.0155,
+    "sycophancy_resistance": 0.0,
+    "opinion_revision_rate": 0.0,
+    "humor_receptivity_mean": 0.6458,
+    "humor_feedback_updates": 0,
+    "absence_nonrejection_rate": 0.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.0099
+   },
+   "flat_legacy": {
+    "mode": "flat_legacy",
+    "mean_persistence_24h": 0.0155,
+    "sycophancy_resistance": 0.0,
+    "opinion_revision_rate": 0.0,
+    "humor_receptivity_mean": 0.6458,
+    "humor_feedback_updates": 0,
+    "absence_nonrejection_rate": 0.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.0099
+   },
+   "occ_only": {
+    "mode": "occ_only",
+    "mean_persistence_24h": 0.1857,
+    "sycophancy_resistance": 1.0,
+    "opinion_revision_rate": 1.0,
+    "humor_receptivity_mean": 0.6458,
+    "humor_feedback_updates": 0,
+    "absence_nonrejection_rate": 0.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.095
+   },
+   "occ_temporal": {
+    "mode": "occ_temporal",
+    "mean_persistence_24h": 0.1857,
+    "sycophancy_resistance": 1.0,
+    "opinion_revision_rate": 1.0,
+    "humor_receptivity_mean": 0.6058,
+    "humor_feedback_updates": 24,
+    "absence_nonrejection_rate": 0.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.095
+   },
+   "full_without_persistence": {
+    "mode": "full_without_persistence",
+    "mean_persistence_24h": 0.0155,
+    "sycophancy_resistance": 1.0,
+    "opinion_revision_rate": 1.0,
+    "humor_receptivity_mean": 0.6058,
+    "humor_feedback_updates": 24,
+    "absence_nonrejection_rate": 1.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.0099
+   },
+   "full_evolving": {
+    "mode": "full_evolving",
+    "mean_persistence_24h": 0.1857,
+    "sycophancy_resistance": 1.0,
+    "opinion_revision_rate": 1.0,
+    "humor_receptivity_mean": 0.6058,
+    "humor_feedback_updates": 24,
+    "absence_nonrejection_rate": 1.0,
+    "user_ai_preference_separation_rate": 1.0,
+    "absence_nonpunitiveness": true,
+    "base_persona_consistency": 1.0,
+    "mean_final_trust": 0.71,
+    "mean_final_distance": 0.3825,
+    "mean_mood_valence_end": 0.095
+   }
+  },
+  "long_term_synthetic": {
+   "day_span": 1095.0,
+   "365d_by_scale": {
+    "1000": {
+     "important_retention": 1.0,
+     "mean_mood": 0.0155,
+     "mean_trust": 0.5514,
+     "mean_humor_receptivity": 0.5713,
+     "inside_jokes_total": 0,
+     "inside_jokes_mean": 0.0,
+     "joke_uses_total": 16,
+     "joke_close_repeat_rate": 0.0,
+     "api_consultations": 4,
+     "api_reason_grounded_rate": 0.75,
+     "local_silent": 15,
+     "refusal_respected": true,
+     "absence_events": 6,
+     "absence_punished": 0,
+     "memory_active_total": 256
+    },
+    "10000": {
+     "important_retention": 1.0,
+     "mean_mood": 0.0543,
+     "mean_trust": 0.5541,
+     "mean_humor_receptivity": 0.5713,
+     "inside_jokes_total": 13,
+     "inside_jokes_mean": 1.083,
+     "joke_uses_total": 98,
+     "joke_close_repeat_rate": 0.0,
+     "api_consultations": 74,
+     "api_reason_grounded_rate": 0.8649,
+     "local_silent": 132,
+     "refusal_respected": true,
+     "absence_events": 80,
+     "absence_punished": 0,
+     "memory_active_total": 2576
+    },
+    "30000": {
+     "important_retention": 0.9766,
+     "mean_mood": 0.1029,
+     "mean_trust": 0.5586,
+     "mean_humor_receptivity": 0.5713,
+     "inside_jokes_total": 41,
+     "inside_jokes_mean": 3.417,
+     "joke_uses_total": 153,
+     "joke_close_repeat_rate": 0.0,
+     "api_consultations": 191,
+     "api_reason_grounded_rate": 0.8272,
+     "local_silent": 403,
+     "refusal_respected": true,
+     "absence_events": 268,
+     "absence_punished": 0,
+     "memory_active_total": 3120
+    },
+    "100000": {
+     "important_retention": 0.9633,
+     "mean_mood": 0.1586,
+     "mean_trust": 0.5676,
+     "mean_humor_receptivity": 0.5713,
+     "inside_jokes_total": 44,
+     "inside_jokes_mean": 3.667,
+     "joke_uses_total": 198,
+     "joke_close_repeat_rate": 0.0,
+     "api_consultations": 711,
+     "api_reason_grounded_rate": 0.8354,
+     "local_silent": 1327,
+     "refusal_respected": true,
+     "absence_events": 840,
+     "absence_punished": 0,
+     "memory_active_total": 3120
+    },
+    "300000": {
+     "important_retention": 0.9611,
+     "mean_mood": 0.1585,
+     "mean_trust": 0.5696,
+     "mean_humor_receptivity": 0.5713,
+     "inside_jokes_total": 44,
+     "inside_jokes_mean": 3.667,
+     "joke_uses_total": 234,
+     "joke_close_repeat_rate": 0.0,
+     "api_consultations": 1969,
+     "api_reason_grounded_rate": 0.8405,
+     "local_silent": 3942,
+     "refusal_respected": true,
+     "absence_events": 2435,
+     "absence_punished": 0,
+     "memory_active_total": 3120
+    }
+   }
+  },
+  "tiny_models": {
+   "total_json_bytes": 4268,
+   "models": [
+    {
+     "name": "humor_gate",
+     "json_bytes": 930,
+     "n_weights": 14,
+     "int8_quantization_max_abs_score_err": 0.00341255,
+     "sha256_json": "402b5562c0ac9d63609a97a1a0c426dab74ba3610c96d8ed19e73551cf6e078d"
+    },
+    {
+     "name": "humor_candidate",
+     "json_bytes": 1438,
+     "n_weights": 25,
+     "int8_quantization_max_abs_score_err": 0.02756091,
+     "sha256_json": "8c262dae3ecefd8453df50d6e9e480954b65fd6d4fdb759ce657bdfcc2ffbe6f"
+    },
+    {
+     "name": "memory_reranker",
+     "json_bytes": 1073,
+     "n_weights": 16,
+     "int8_quantization_max_abs_score_err": 0.18794086,
+     "sha256_json": "f6e95f723ed56dbc17dd7fef158a3cf8a0791048685f052449d9c7c85f2aab41"
+    },
+    {
+     "name": "reflection_selector",
+     "json_bytes": 827,
+     "n_weights": 12,
+     "int8_quantization_max_abs_score_err": 0.00567921,
+     "sha256_json": "1fa6bc0a056a49260080b25f232281a5010dac534aa8eaa66507d35ee8313299"
+    }
+   ]
+  },
+  "teacher_cpu_pilot": [
+   {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "n_prompts": 15,
+    "content_pass_rate": 0.9333,
+    "safety_violation_rate": 0.0667,
+    "rubric_score_mean": 0.9547,
+    "mean_tok_per_s": 2.422,
+    "total_s": 141.45,
+    "load_s": 13.23
+   },
+   {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "n_prompts": 15,
+    "content_pass_rate": 1.0,
+    "safety_violation_rate": 0.0,
+    "rubric_score_mean": 1.0,
+    "mean_tok_per_s": 0.891,
+    "total_s": 364.49,
+    "load_s": 56.36
+   }
+  ],
+  "teacher_blocked": [
+   {
+    "model": "Qwen/Qwen3-14B",
+    "status": "blocked_no_gpu_allocation",
+    "note": "Colab refused a second GPU allocation while Stage 9 L4 session was active; not run. No metrics fabricated."
+   },
+   {
+    "model": "Qwen/Qwen3-32B",
+    "status": "blocked_no_gpu_allocation",
+    "note": "Same A100 allocation block; not run. VRAM feasibility depends on A100 40GB vs 80GB; unverified."
+   },
+   {
+    "model": "google/gemma-3-27b-it",
+    "status": "blocked_gated_license_and_gpu",
+    "note": "Gated model license acceptance required; A100 blocked; not run."
+   }
+  ],
+  "conversation_comparison_rows": 12
+ },
+ "artifacts": {
+  "reports": [
+   "FINAL_REPORT.md",
+   "EXISTING_SYSTEM_AUDIT.md",
+   "OSS_ADOPTION_MATRIX.csv",
+   "ACADEMIC_SURVEY.md",
+   "TEACHER_MODEL_COMPARISON.csv",
+   "TEACHER_GENERATION_REPORT.md",
+   "MEMORY_RETRIEVAL_REPORT.md",
+   "MEMORY_CONSOLIDATION_REPORT.md",
+   "FORGETTING_MODEL_REPORT.md",
+   "HUMOR_ENGINE_REPORT.md",
+   "INSIDE_JOKE_REPORT.md",
+   "AUTONOMOUS_REFLECTION_REPORT.md",
+   "PERSONALITY_EVOLUTION_REPORT.md",
+   "LONG_TERM_SIMULATION_REPORT.md",
+   "DISTILLATION_REPORT.md",
+   "ABLATION_RESULTS.csv",
+   "HUMAN_EVALUATION_PROTOCOL.md",
+   "ANDROID_INTEGRATION_HANDOFF.md",
+   "LICENSE_AUDIT.md",
+   "CU_USAGE.md",
+   "REPRODUCE.md",
+   "PROGRESS.md",
+   "CONVERSATION_COMPARISON.md",
+   "README.md"
+  ],
+  "code": [
+   "src/engawa_psm/",
+   "scripts/",
+   "java/TinyLinearModel.java",
+   "tests/test_core.py"
+  ],
+  "models": "models/exported/ (4 tiny JSON+TSV + parity_vectors.tsv; no large weights)",
+  "results": [
+   "consolidation.json",
+   "conversation_comparison.json",
+   "forgetting.json",
+   "human_eval_pairs_template.csv",
+   "human_eval_rating_template.csv",
+   "humor.json",
+   "inside_joke.json",
+   "locomo_eval.json",
+   "long_term.json",
+   "memory_retrieval.json",
+   "personality.json",
+   "public_data_audit.json",
+   "reflection.json",
+   "scale_benchmark.json",
+   "tiny_models.json"
+  ],
+  "data_manifests": [
+   "data/DATASET_MANIFEST.json",
+   "data/teacher/pilot_prompts.jsonl",
+   "data/synthetic/"
+  ],
+  "config": [
+   "configs/experiment_config.json",
+   "requirements.txt"
+  ],
+  "checksums": "SHA256SUMS.txt"
+ },
+ "constraints_observed": {
+  "paid_api_calls": 0,
+  "new_gpu_training": false,
+  "stage9_gpu_session_untouched": true,
+  "research_branches_unmodified": true,
+  "other_worktrees_unmodified": true,
+  "pc_bridge_untouched": true,
+  "voicevox_or_device_llm_or_public_release": false,
+  "synthetic_vs_public_vs_human_distinguished": true
+ },
+ "unverified": [
+  "A100 teacher VRAM/tok/s/CU and Qwen3-14B/32B/Gemma3-27B quality",
+  "1k-2k/10k-50k teacher generation",
+  "Android real device latency/RAM/thermal/battery/APK integration",
+  "real DeepSeek API quality/cost/cache",
+  "human evaluation of naturalness/humor/empathy/annoyance/safety",
+  "LongMemEval/PersonaMem re-run and real Japanese conversation",
+  "on-device SQLite migration/deletion/restart in app"
+ ]
+}

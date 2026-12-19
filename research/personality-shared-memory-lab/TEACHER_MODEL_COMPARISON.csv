@@ -1,0 +1,6 @@
+﻿model,params_b,license,runtime,dtype_or_quant,gpu,status,n_prompts,content_pass_rate,safety_violation_rate,naturalness_proxy_mean,rubric_score_mean,mean_tok_per_s,median_latency_s,total_s,load_s,peak_cuda_gb,notes
+Qwen/Qwen3-0.6B,0.6,Apache-2.0,"CPU (Colab free VM, 2 vCPU / 12GB)",float32 CPU,no,done,15,0.9333,0.0667,1.0,0.9547,2.422,7.415,141.45,13.23,0.0,"CPU public-model pilot; deterministic rubric proxy, NOT human/LLM judge; weights not committed."
+Qwen/Qwen3-1.7B,1.7,Apache-2.0,"CPU (Colab free VM, 2 vCPU / 12GB)",float32 CPU,no,done,15,1.0,0.0,1.0,1.0,0.891,18.307,364.49,56.36,0.0,"CPU public-model pilot; deterministic rubric proxy, NOT human/LLM judge; weights not committed."
+Qwen/Qwen3-14B,14,Apache-2.0,A100 (planned),bf16 or 4bit,yes,blocked_no_gpu_allocation,0,,,,,,,,,,Colab refused a second GPU allocation while Stage 9 L4 session was active; not run. No metrics fabricated.
+Qwen/Qwen3-32B,32,Apache-2.0,A100 (planned),4bit/8bit,yes,blocked_no_gpu_allocation,0,,,,,,,,,,Same A100 allocation block; not run. VRAM feasibility depends on A100 40GB vs 80GB; unverified.
+google/gemma-3-27b-it,27,Gemma Terms of Use,A100 (planned),4bit/bf16,yes,blocked_gated_license_and_gpu,0,,,,,,,,,,Gated model license acceptance required; A100 blocked; not run.

@@ -1,0 +1,43 @@
+{
+ "layers": {
+  "session": "補給不足の状態で攻勢を実施して敗北した。",
+  "week": "補給を考慮しない攻勢で失敗した。",
+  "month": "補給管理に関する印象的な共同体験。",
+  "semantic": "ユーザーは計画的に準備してから挑む方を好む（証拠2件、未確定の印象）。"
+ },
+ "facts": {
+  "session": {
+   "fact": "補給不足で敗北",
+   "verifiable": true,
+   "independent_sources": 1
+  },
+  "week": {
+   "fact": "補給を考慮しない攻勢で失敗",
+   "verifiable": true,
+   "independent_sources": 1
+  },
+  "month": {
+   "fact": "補給管理の印象",
+   "verifiable": true,
+   "independent_sources": 1
+  },
+  "semantic": {
+   "fact": "計画性を好む",
+   "verifiable": false,
+   "independent_sources": 2
+  }
+ },
+ "raw_chars": 339,
+ "summary_chars": 262,
+ "compression_ratio": 0.7729,
+ "deleted_source_ids": [
+  2
+ ],
+ "invalidated_layers": [
+  "week",
+  "month"
+ ],
+ "deleted_fact_resurfaced": false,
+ "future_evidence_for_pattern": 0,
+ "note": "Illustrative layered abstraction; not a learned summarizer and not human-evaluated."
+}

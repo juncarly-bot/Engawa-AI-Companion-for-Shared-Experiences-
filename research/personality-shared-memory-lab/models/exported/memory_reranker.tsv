@@ -1,0 +1,6 @@
+name	memory_reranker
+bias	-5.84900469
+scale	0.0291034669972
+features	lex_score,sem_score,overlap,jaccard,work_match,entity_match,importance,confidence,recency,is_user_source,pinned,is_correction,is_preference,is_joke,is_superseded,rrf
+weights	-0.0339420715,3.58573887,3.17845936,1.55199815,1.333773,-0.0330433049,2.86449565,0.00217460056,-3.69614031,0.555231548,0,-0.533381839,1.08861339,0.591279827,0,0.0577359629
+weights_int8	-1,123,109,53,46,-1,98,0,-127,19,0,-18,37,20,0,2

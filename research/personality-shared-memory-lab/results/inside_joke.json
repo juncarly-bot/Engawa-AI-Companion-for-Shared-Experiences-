@@ -1,0 +1,583 @@
+{
+ "events": 876,
+ "personas": 12,
+ "policies": {
+  "fixed_cooldown": {
+   "policy": "fixed_cooldown",
+   "uses": 449,
+   "inside_jokes_formed": 47,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.7888,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.3229,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 2,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 40.24,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 0.676,
+     "usage_count": 3,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "topic_cooldown": {
+   "policy": "topic_cooldown",
+   "uses": 348,
+   "inside_jokes_formed": 46,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.9254,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.0,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 1,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 48.67,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "freshness_stochastic": {
+   "policy": "freshness_stochastic",
+   "uses": 393,
+   "inside_jokes_formed": 44,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.8715,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.2188,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "history_ranking": {
+   "policy": "history_ranking",
+   "uses": 584,
+   "inside_jokes_formed": 46,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.6551,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.5154,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "diversity_ranking": {
+   "policy": "diversity_ranking",
+   "uses": 584,
+   "inside_jokes_formed": 46,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.6551,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.5154,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "ema_contextual": {
+   "policy": "ema_contextual",
+   "uses": 584,
+   "inside_jokes_formed": 47,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.6549,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.5188,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "linucb_contextual": {
+   "policy": "linucb_contextual",
+   "uses": 584,
+   "inside_jokes_formed": 46,
+   "unique_jokes_used": 51,
+   "avg_freshness_at_use": 0.6552,
+   "context_relevant_rate": 1.0,
+   "close_repeat_rate": 0.5154,
+   "explicit_refusal_violations": 0,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 0,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  },
+  "uncontrolled_baseline": {
+   "policy": "uncontrolled_baseline",
+   "uses": 761,
+   "inside_jokes_formed": 44,
+   "unique_jokes_used": 48,
+   "avg_freshness_at_use": 0.5888,
+   "context_relevant_rate": 0.2418,
+   "close_repeat_rate": 0.5033,
+   "explicit_refusal_violations": 20,
+   "deleted_source_reuse": 0,
+   "negative_feedback_follow_reuse": 5,
+   "explicit_positive_events": 4,
+   "explicit_negative_events": 4,
+   "mean_distinct_types_per_persona": 4.0,
+   "usage_rows_sample": [
+    {
+     "day": 8.84,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 13.61,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_supply_8",
+     "type": "situation_tsukkomi",
+     "relevant": true,
+     "freshness_before": 0.609,
+     "usage_count": 3,
+     "explicit_positive": true,
+     "explicit_negative": false
+    },
+    {
+     "day": 18.31,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_lighthouse_18",
+     "type": "callback_inside_joke",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 29.76,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_sunset_29",
+     "type": "self_deprecating",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    },
+    {
+     "day": 35.27,
+     "persona_id": "p01_game",
+     "joke_id": "p01_game_t_tree_35",
+     "type": "gentle_teasing",
+     "relevant": true,
+     "freshness_before": 1.0,
+     "usage_count": 2,
+     "explicit_positive": false,
+     "explicit_negative": false
+    }
+   ]
+  }
+ },
+ "note": "Synthetic stream; only explicit feedback is a reward. Uncontrolled baseline violates refusal by design as a negative control."
+}

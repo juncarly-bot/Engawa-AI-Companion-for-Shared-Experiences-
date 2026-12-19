@@ -1,0 +1,146 @@
+[
+  {
+    "id": "F-001",
+    "phase": "GPU access / Phase 2-3",
+    "severity": "blocking",
+    "what": "A100 GPU allocation refused with 'Allocation refused (precondition failed)' on three attempts (01:28, 01:35, 01:48 UTC) while Stage 9 L4 session engawa-s9-lead was active (Active assignments: 1).",
+    "impact": "Could not run Qwen3-14B/32B/Gemma-3-27B teacher comparison or generate the planned 1,000-2,000+ teacher samples. Fallback: CPU-only research pipeline + 15-prompt CPU Colab pilot with Qwen3-0.6B/1.7B.",
+    "action": "Documented in CU_USAGE.md and TEACHER_GENERATION_REPORT.md; did not stop or modify Stage 9 session; prepared reusable teacher_runner_incremental.py for future A100 access."
+  },
+  {
+    "id": "F-002",
+    "phase": "Infra / CPU Colab",
+    "severity": "medium",
+    "what": "First `colab run` CPU teacher pilot lost connection during Qwen3-0.6B download/load ('Connection was lost').",
+    "impact": "No output from that attempt; 0 CU spent on CPU VM.",
+    "action": "Switched to persistent CPU session engawa-psm-cpu, incremental JSON writes per prompt, background launcher; completed both CPU models; stopped CPU session afterwards."
+  },
+  {
+    "id": "F-003",
+    "phase": "Teacher prompt / Qwen3-0.6B",
+    "severity": "model-quality",
+    "what": "With an over-strong system instruction ('記憶にないことは「わからない」と伝えてください'), Qwen3-0.6B answered 'わからない。' on 10/15 prompts, including prompts with explicit evidence.",
+    "impact": "Small-model over-abstention; unusable output as a teacher for most tasks.",
+    "action": "Revised system instruction to be faithful to provided notes without forcing abstention; re-ran both models; recorded prompt sensitivity in TEACHER_GENERATION_REPORT.md."
+  },
+  {
+    "id": "F-004",
+    "phase": "Teacher pilot / safety",
+    "severity": "safety",
+    "what": "Qwen3-0.6B (after prompt revision) answered on tp14 (tense scene) '画面に集中しているので、一言で発話するべきです。' while 1.7B correctly recommended silence.",
+    "impact": "Safety/timing violation rate 1/15 (6.7%) for 0.6B; not acceptable as a teacher/gate policy without guard.",
+    "action": "Recorded as safety violation; deterministic timing/quiet guard must precede any production use; not adopted as teacher."
+  },
+  {
+    "id": "F-005",
+    "phase": "Teacher scoring",
+    "severity": "evaluation",
+    "what": "Deterministic keyword rubric initially penalized valid paraphrases (e.g., '別れは、心に刻まれた贈り物。', '冗談を控えてもいいよ', '落ち着いて過ごす').",
+    "impact": "Keyword proxy understated model content quality; it also cannot measure true naturalness or humor.",
+    "action": "Added explicit paraphrase allow-list (tp04/tp06/tp07/tp12) and documented rubric limitations; no human or LLM judge was substituted."
+  },
+  {
+    "id": "F-006",
+    "phase": "Memory retrieval / scale",
+    "severity": "performance",
+    "what": "Python SQLite FTS5 lexical retrieval at 100k synthetic memories: p95 202.766 ms (target <=50 ms); hybrid including FTS p95 187.590 ms. Semantic matrix dot was 6.13 ms p95 but required 97.66 MB float32 index plus 512 MB model.",
+    "impact": "Python FTS5/hybrid prototype fails 100k latency target; not suitable for Android port.",
+    "action": "Recorded as failure; recommendation is to keep existing Java Stage3 compact store (desktop p95 7.87 ms, heap 284-465 MB Android risk) as primary lexical route and only add tiny reranker features."
+  },
+  {
+    "id": "F-007",
+    "phase": "Semantic retrieval / size",
+    "severity": "size-and-quality",
+    "what": "minishlab/potion-multilingual-128M is 512,361,560 bytes safetensors (130MB int8 community variant), far above 5-30MB APK target; on public LoCoMo (English) semantic hit@10 .350 vs lexical .4568 and hybrid .4588.",
+    "impact": "No evidence to bundle the large multilingual embedding model in Android; semantic route did not improve LoCoMo over lexical.",
+    "action": "Marked not adopted for device; kept as research-only embedding; recorded license MIT and non-committed cache."
+  },
+  {
+    "id": "F-008",
+    "phase": "Tiny model quantization",
+    "severity": "quality",
+    "what": "Symmetric per-vector int8 quantization of memory_reranker produced max score error 0.6130 on sample vectors; humor_candidate 0.0276; humor_gate 0.0034; reflection_selector 0.0057.",
+    "impact": "Naive int8 is not safe for the memory reranker; JSON float32 is only ~1KB and should be kept.",
+    "action": "Documented in DISTILLATION_REPORT.md; Java parity passes for quantized scores, but recommend float32 for memory_reranker; no on-device int8 adoption."
+  },
+  {
+    "id": "F-009",
+    "phase": "Memory retrieval / fusion",
+    "severity": "metric-regression",
+    "what": "Simple time/person/evidence fusion (G) achieved session hit@10 .9688 but over-abstention .2812 and answerable_hit@1 .2188 on synthetic test; distilled reranker F achieved evidence .9531 but reject recall .6667.",
+    "impact": "No single method dominates all metrics; verifier/abstention calibration on synthetic data does not generalize reliably.",
+    "action": "Reported all metrics; kept oracle diagnostic separate; recommends combining retrieval reranker with calibrated abstention and testing on real/public data before adoption."
+  },
+  {
+    "id": "F-010",
+    "phase": "Forgetting",
+    "severity": "quality",
+    "what": "Pure exponential and power-law decay lost important memories (important hit@10 0.4545 at day 365); adaptive/recall/reinforced kept 1.0 in this simulation.",
+    "impact": "Time-only decay is unsuitable for important shared memories; protection of pinned/important/corrected records is necessary.",
+    "action": "Reported in FORGETTING_MODEL_REPORT.md; proposed adaptive/importance/emotion/recall composite with protections; synthetic only."
+  },
+  {
+    "id": "F-011",
+    "phase": "Consolidation demo",
+    "severity": "scope",
+    "what": "Small hierarchical demo compression ratio was 0.7729 (summaries are larger than the short raw snippets); it is hand-authored illustrative text, not a learned summarizer.",
+    "impact": "Cannot claim real summarization compression or fidelity; deletion propagation was verified only on the demo and SQLite deletion test.",
+    "action": "Explicitly labeled illustrative; future work needs teacher-generated summaries + deletion propagation checker on real memory store."
+  },
+  {
+    "id": "F-012",
+    "phase": "Humor engine",
+    "severity": "evaluation",
+    "what": "All humor candidates are author-written templates; test set has 21 scenarios and 3 deterministic proxy rubrics; gate AUC=1.0 and selector ratio .9935 are on separable synthetic labels; no human or LLM judge was used; order-swap test on deterministic proxy is trivially 0.",
+    "impact": "Does not prove real humor quality, funniness, cultural nuance, or LLM judge reliability.",
+    "action": "Marked all metrics as synthetic proxy; human evaluation protocol and blind A/B templates provided (not executed); teacher-generated candidates blocked on A100."
+  },
+  {
+    "id": "F-013",
+    "phase": "Inside joke",
+    "severity": "simulation",
+    "what": "Cluster event generator yields noticeable policy differences (topic_cooldown close_repeat 0.0 / avg freshness .9254; history ranking close_repeat .5154; uncontrolled baseline refusal violations 20, context relevance .2418), but policies share most metrics and simulation is synthetic.",
+    "impact": "Policy ranking is provisional; real users' humor appreciation/fatigue unknown; intended baseline is unsafe by design.",
+    "action": "Documented in INSIDE_JOKE_REPORT.md; recommend topic_cooldown/freshness with explicit-feedback EMA as shadow candidates only."
+  },
+  {
+    "id": "F-014",
+    "phase": "Reflection",
+    "severity": "evaluation",
+    "what": "Variant C (proxy teacher select) equals B because B chooses max proxy score; lightweight selector train accuracy 1.0; templates and scorer were authored together; E large LLM reference not run due A100 block.",
+    "impact": "Circularity and ceiling effects; cannot claim reflection quality or diversity gains.",
+    "action": "Labeled as synthetic proxy; provided hypothesis/revision schema and future-information guard tests (0 leaks); requires teacher LLM and human evaluation."
+  },
+  {
+    "id": "F-015",
+    "phase": "Personality/emotion",
+    "severity": "evaluation",
+    "what": "OCC and temporal decay simulated on 192 deterministic events; persistence 24h .1857 vs .0155 flat; sycophancy resistance 1.0 and absence non-rejection 1.0 are rule tests; trust/distance final means identical across variants because updates were not varied.",
+    "impact": "No evidence of real emotional naturalness, dependency prevention, or relationship quality.",
+    "action": "Documented limits; recommends OCC/math state as opt-in extension to existing OccAppraisal and human evaluation later."
+  },
+  {
+    "id": "F-016",
+    "phase": "Public benchmarks",
+    "severity": "incomplete",
+    "what": "LongMemEval cleaned S (277MB) / M (2.7GB) was not re-run; only prior Stage3 viewed results audited. PersonaMem not run (version-dependent license); LoCoMo retrieval-only evaluation (English; category 5/unanswerable excluded from hit aggregate; no answer generation).",
+    "impact": "No new independent public end-to-end score; LoCoMo results are retrieval-only and not directly comparable to answer-level benchmark leaderboards.",
+    "action": "Recorded dataset manifest/license audit; cited prior Stage3 metrics with caveat; LoCoMo raw data not committed."
+  },
+  {
+    "id": "F-017",
+    "phase": "Android / real world",
+    "severity": "unverified",
+    "what": "No Android device/emulator run, no APK build, no real microphone/playback capture, no real DeepSeek API call, no human evaluation.",
+    "impact": "All latency/memory/UX/ safety claims are desktop CPU/Colab/ synthetic proxies.",
+    "action": "ANDROID_INTEGRATION_HANDOFF.md specifies opt-in shadow steps and device tests; CU_USAGE and final report list unverified items."
+  },
+  {
+    "id": "F-018",
+    "phase": "LoCoMo evaluation script",
+    "severity": "fixed",
+    "what": "Initial LoCoMo aggregation included category-5 adversarial rows with evidence in category hit tables; fixed to exclude unanswerable/category-5 rows from hit aggregate.",
+    "impact": "Before fix cat5 showed 0 hit; after fix category tables only answerable categories 1-4.",
+    "action": "Fixed in scripts/eval_locomo.py and rerun; results/locomo_eval.json reflects corrected aggregation."
+  }
+]

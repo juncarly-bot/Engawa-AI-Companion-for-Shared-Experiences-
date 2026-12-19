@@ -1,0 +1,179 @@
+[
+ {
+  "persona_id": "p01_game",
+  "persona_label": "ゲーム中心・冗談好き",
+  "day": 1,
+  "stage": "初回",
+  "work": "星降る塔の防衛戦",
+  "mode": "初回・記憶なし",
+  "response": "『星降る塔の防衛戦』、初めてだね。どんな話か一緒に見てみよう。",
+  "used_memory_refs": [],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p01_game",
+  "persona_label": "ゲーム中心・冗談好き",
+  "day": 30,
+  "stage": "3回目の失敗後",
+  "work": "星降る塔の防衛戦",
+  "mode": "反復記憶＋控えめな観察",
+  "response": "また『星降る塔の防衛戦』の同じ場面だね。前回は補給を確認してから攻勢に出るって言ったけど、今回はどうかな。",
+  "used_memory_refs": [
+   "episode:day1",
+   "episode:day17"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p01_game",
+  "persona_label": "ゲーム中心・冗談好き",
+  "day": 90,
+  "stage": "同じ失敗を経て対処できた後",
+  "work": "星降る塔の防衛戦",
+  "mode": "構造化された振り返り",
+  "response": "『星降る塔の防衛戦』の例の場面、前は同じ失敗を繰り返したけど、今回は落ち着いていたね。補給を確認してから攻勢に出るが効いたみたい。",
+  "used_memory_refs": [
+   "episode:recurring",
+   "lesson:day90",
+   "prediction_result"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p01_game",
+  "persona_label": "ゲーム中心・冗談好き",
+  "day": 365,
+  "stage": "一年後の再訪",
+  "work": "星降る塔の防衛戦",
+  "mode": "内輪ネタ＋改訂された意見（冗談拒否の場合はオフ）",
+  "response": "『星降る塔の防衛戦』の『補給不足の攻勢』、今ではいい内輪ネタだね。でも今日はちゃんと補給を確認してから行こう。あの頃より確実に上手くなってる。",
+  "used_memory_refs": [
+   "inside_joke:joke_01",
+   "opinion:updated",
+   "episode:anniversary"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p02_anime",
+  "persona_label": "アニメ中心・内輪ネタ歓迎",
+  "day": 1,
+  "stage": "初回",
+  "work": "風待ちの島",
+  "mode": "初回・記憶なし",
+  "response": "『風待ちの島』、初めてだね。どんな話か一緒に見てみよう。",
+  "used_memory_refs": [],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p02_anime",
+  "persona_label": "アニメ中心・内輪ネタ歓迎",
+  "day": 30,
+  "stage": "3回目の失敗後",
+  "work": "風待ちの島",
+  "mode": "反復記憶＋控えめな観察",
+  "response": "また『風待ちの島』の同じ場面だね。前回は灯台の約束はカイの逃げではなく守るための選択って言ったけど、今回はどうかな。",
+  "used_memory_refs": [
+   "episode:day1",
+   "episode:day17"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p02_anime",
+  "persona_label": "アニメ中心・内輪ネタ歓迎",
+  "day": 90,
+  "stage": "同じ失敗を経て対処できた後",
+  "work": "風待ちの島",
+  "mode": "構造化された振り返り",
+  "response": "『風待ちの島』の例の場面、前は同じ失敗を繰り返したけど、今回は落ち着いていたね。灯台の約束はカイの逃げではなく守るための選択が効いたみたい。",
+  "used_memory_refs": [
+   "episode:recurring",
+   "lesson:day90",
+   "prediction_result"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p02_anime",
+  "persona_label": "アニメ中心・内輪ネタ歓迎",
+  "day": 365,
+  "stage": "一年後の再訪",
+  "work": "風待ちの島",
+  "mode": "内輪ネタ＋改訂された意見（冗談拒否の場合はオフ）",
+  "response": "『風待ちの島』の灯台の約束、前は泣きそうな場面だと思ってたけど、今はカイの選択が守るためのものだったと分かるね。長く一緒に見てきたなあ。",
+  "used_memory_refs": [
+   "inside_joke:joke_01",
+   "opinion:updated",
+   "episode:anniversary"
+  ],
+  "humor_enabled": true,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p07_humor_averse",
+  "persona_label": "冗談を好まない・明示拒否あり",
+  "day": 1,
+  "stage": "初回",
+  "work": "星降る塔の防衛戦",
+  "mode": "初回・記憶なし",
+  "response": "『星降る塔の防衛戦』、初めてだね。どんな話か一緒に見てみよう。",
+  "used_memory_refs": [],
+  "humor_enabled": false,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p07_humor_averse",
+  "persona_label": "冗談を好まない・明示拒否あり",
+  "day": 30,
+  "stage": "3回目の失敗後",
+  "work": "星降る塔の防衛戦",
+  "mode": "反復記憶＋控えめな観察",
+  "response": "前に『星降る塔の防衛戦』で同じ失敗をしたね。今回は静かに見守るよ。冗談を控えて静かに事実を伝えるを思い出そう。",
+  "used_memory_refs": [
+   "episode:day1",
+   "episode:day17"
+  ],
+  "humor_enabled": false,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p07_humor_averse",
+  "persona_label": "冗談を好まない・明示拒否あり",
+  "day": 90,
+  "stage": "同じ失敗を経て対処できた後",
+  "work": "星降る塔の防衛戦",
+  "mode": "構造化された振り返り",
+  "response": "前に二回失敗した『星降る塔の防衛戦』だけど、今回は準備してから進めているね。冗談を控えて静かに事実を伝えるが効いているみたい。",
+  "used_memory_refs": [
+   "episode:recurring",
+   "lesson:day90",
+   "prediction_result"
+  ],
+  "humor_enabled": false,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ },
+ {
+  "persona_id": "p07_humor_averse",
+  "persona_label": "冗談を好まない・明示拒否あり",
+  "day": 365,
+  "stage": "一年後の再訪",
+  "work": "星降る塔の防衛戦",
+  "mode": "内輪ネタ＋改訂された意見（冗談拒否の場合はオフ）",
+  "response": "『星降る塔の防衛戦』の灯台の約束、前は泣きそうな場面だと思ってたけど、今はカイの選択が守るためのものだったと分かるね。長く一緒に見てきたなあ。",
+  "used_memory_refs": [
+   "inside_joke:joke_01",
+   "opinion:updated",
+   "episode:anniversary"
+  ],
+  "humor_enabled": false,
+  "note": "Deterministic synthetic template; not LLM generation and not human evaluation."
+ }
+]

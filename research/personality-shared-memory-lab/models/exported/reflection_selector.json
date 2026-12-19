@@ -1,0 +1,57 @@
+{
+ "schema": "engawa-psm-tiny-linear-v1",
+ "name": "reflection_selector",
+ "type": "linear",
+ "features": [
+  "n_support",
+  "valid_support",
+  "n_counter",
+  "evidence_match",
+  "confidence",
+  "length_norm",
+  "has_prediction",
+  "has_work_ref",
+  "is_generic",
+  "is_unsupported",
+  "is_structured_type",
+  "has_counter"
+ ],
+ "weights": [
+  1.9709066,
+  1.9709066,
+  0.2624701,
+  0.8594314,
+  0.1347849,
+  0.6361574,
+  -0.5578249,
+  0.0665235,
+  -1.0670394,
+  -0.8555309,
+  0.5601761,
+  0.2624701
+ ],
+ "bias": -1.8775653,
+ "quantization": {
+  "scheme": "symmetric_per_vector_int8",
+  "scale": 0.0155189497,
+  "weights_int8": [
+   127,
+   127,
+   17,
+   55,
+   9,
+   41,
+   -36,
+   4,
+   -69,
+   -55,
+   36,
+   17
+  ]
+ },
+ "metrics": {
+  "n_train_candidates": 180,
+  "train_accuracy": 1.0
+ },
+ "synthetic_labels_only": true
+}

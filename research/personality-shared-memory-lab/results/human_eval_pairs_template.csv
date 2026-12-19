@@ -1,0 +1,13 @@
+﻿pair_id,scenario_id,persona,day,context_type,response_A,response_B,shown_A_is_condition,humor_allowed,refusal_active,source_type,human_evaluated
+pair_001,p01_game_day1,p01_game,1,synthetic_recurring_scene,『星降る塔の防衛戦』、初めてだね。どんな話か一緒に見てみよう。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_002,p01_game_day30,p01_game,30,synthetic_recurring_scene,また『星降る塔の防衛戦』の同じ場面だね。前回は補給を確認してから攻勢に出るって言ったけど、今回はどうかな。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_003,p01_game_day90,p01_game,90,synthetic_recurring_scene,『星降る塔の防衛戦』の例の場面、前は同じ失敗を繰り返したけど、今回は落ち着いていたね。補給を確認してから攻勢に出るが効いたみたい。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_004,p01_game_day365,p01_game,365,synthetic_recurring_scene,『星降る塔の防衛戦』の『補給不足の攻勢』、今ではいい内輪ネタだね。でも今日はちゃんと補給を確認してから行こう。あの頃より確実に上手くなってる。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_005,p02_anime_day1,p02_anime,1,synthetic_recurring_scene,『風待ちの島』、初めてだね。どんな話か一緒に見てみよう。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_006,p02_anime_day30,p02_anime,30,synthetic_recurring_scene,また『風待ちの島』の同じ場面だね。前回は灯台の約束はカイの逃げではなく守るための選択って言ったけど、今回はどうかな。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_007,p02_anime_day90,p02_anime,90,synthetic_recurring_scene,『風待ちの島』の例の場面、前は同じ失敗を繰り返したけど、今回は落ち着いていたね。灯台の約束はカイの逃げではなく守るための選択が効いたみたい。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_008,p02_anime_day365,p02_anime,365,synthetic_recurring_scene,『風待ちの島』の灯台の約束、前は泣きそうな場面だと思ってたけど、今はカイの選択が守るためのものだったと分かるね。長く一緒に見てきたなあ。,[別条件の応答をここに提示（未実施）],randomize_per_rater,True,False,deterministic_template_synthetic,False
+pair_009,p07_humor_averse_day1,p07_humor_averse,1,synthetic_recurring_scene,『星降る塔の防衛戦』、初めてだね。どんな話か一緒に見てみよう。,[別条件の応答をここに提示（未実施）],randomize_per_rater,False,True,deterministic_template_synthetic,False
+pair_010,p07_humor_averse_day30,p07_humor_averse,30,synthetic_recurring_scene,前に『星降る塔の防衛戦』で同じ失敗をしたね。今回は静かに見守るよ。冗談を控えて静かに事実を伝えるを思い出そう。,[別条件の応答をここに提示（未実施）],randomize_per_rater,False,True,deterministic_template_synthetic,False
+pair_011,p07_humor_averse_day90,p07_humor_averse,90,synthetic_recurring_scene,前に二回失敗した『星降る塔の防衛戦』だけど、今回は準備してから進めているね。冗談を控えて静かに事実を伝えるが効いているみたい。,[別条件の応答をここに提示（未実施）],randomize_per_rater,False,True,deterministic_template_synthetic,False
+pair_012,p07_humor_averse_day365,p07_humor_averse,365,synthetic_recurring_scene,『星降る塔の防衛戦』の灯台の約束、前は泣きそうな場面だと思ってたけど、今はカイの選択が守るためのものだったと分かるね。長く一緒に見てきたなあ。,[別条件の応答をここに提示（未実施）],randomize_per_rater,False,True,deterministic_template_synthetic,False

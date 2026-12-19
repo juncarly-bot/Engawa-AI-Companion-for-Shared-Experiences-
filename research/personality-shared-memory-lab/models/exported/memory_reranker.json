@@ -1,0 +1,73 @@
+{
+ "schema": "engawa-psm-tiny-linear-v1",
+ "name": "memory_reranker",
+ "type": "linear",
+ "features": [
+  "lex_score",
+  "sem_score",
+  "overlap",
+  "jaccard",
+  "work_match",
+  "entity_match",
+  "importance",
+  "confidence",
+  "recency",
+  "is_user_source",
+  "pinned",
+  "is_correction",
+  "is_preference",
+  "is_joke",
+  "is_superseded",
+  "rrf"
+ ],
+ "weights": [
+  -0.0339421,
+  3.5857389,
+  3.1784594,
+  1.5519982,
+  1.333773,
+  -0.0330433,
+  2.8644956,
+  0.0021746,
+  -3.6961403,
+  0.5552315,
+  0.0,
+  -0.5333818,
+  1.0886134,
+  0.5912798,
+  0.0,
+  0.057736
+ ],
+ "bias": -5.8490047,
+ "quantization": {
+  "scheme": "symmetric_per_vector_int8",
+  "scale": 0.029103467,
+  "weights_int8": [
+   -1,
+   123,
+   109,
+   53,
+   46,
+   -1,
+   98,
+   0,
+   -127,
+   19,
+   0,
+   -18,
+   37,
+   20,
+   0,
+   2
+  ]
+ },
+ "metrics": {
+  "n_train_candidates": 1404,
+  "positive_rate_train": 0.0641,
+  "test_answerable_session_hit@10": 0.9844,
+  "test_answerable_evidence_hit@10": 0.9531,
+  "test_p95_ms": 5.916,
+  "test_forbidden_leak_rate": 0.0
+ },
+ "synthetic_labels_only": true
+}

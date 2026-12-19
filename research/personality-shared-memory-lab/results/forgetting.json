@@ -1,0 +1,291 @@
+{
+ "stream_events": 1620,
+ "personas": 12,
+ "checkpoints_days": [
+  30.0,
+  90.0,
+  365.0
+ ],
+ "policies": {
+  "lru": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 130336,
+    "personas": 12
+   },
+   "policy": "lru"
+  },
+  "lfu": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 130743,
+    "personas": 12
+   },
+   "policy": "lfu"
+  },
+  "exponential": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.4146,
+    "important_hit@10": 0.4545,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 129345,
+    "personas": 12
+   },
+   "policy": "exponential"
+  },
+  "power_law": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.4146,
+    "important_hit@10": 0.4545,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 129345,
+    "personas": 12
+   },
+   "policy": "power_law"
+  },
+  "importance_decay": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 0.6364,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 129742,
+    "personas": 12
+   },
+   "policy": "importance_decay"
+  },
+  "emotion_decay": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.439,
+    "important_hit@10": 0.5455,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 129612,
+    "personas": 12
+   },
+   "policy": "emotion_decay"
+  },
+  "recall_reinforced": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 130987,
+    "personas": 12
+   },
+   "policy": "recall_reinforced"
+  },
+  "hierarchical_summary": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 201.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 414.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.5122,
+    "important_hit@10": 1.0,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 805.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 157713,
+    "personas": 12
+   },
+   "policy": "hierarchical_summary"
+  },
+  "adaptive": {
+   "30": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 14.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "90": {
+    "probe_hit@10": 1.0,
+    "important_hit@10": 1.0,
+    "kept_mean": 37.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "365": {
+    "probe_hit@10": 0.4878,
+    "important_hit@10": 1.0,
+    "kept_mean": 55.0,
+    "summary_chars_mean": 0.0,
+    "deleted_kept": 0,
+    "stale_top_fact": 0
+   },
+   "final": {
+    "bytes_total_est": 130966,
+    "personas": 12
+   },
+   "policy": "adaptive"
+  }
+ },
+ "note": "Synthetic labels; retrieval is token-overlap proxy, not production Android store."
+}

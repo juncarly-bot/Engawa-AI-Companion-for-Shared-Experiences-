@@ -1,0 +1,281 @@
+﻿experiment,setting,metric,value,dataset,source,note
+memory_retrieval,A_current_engawa_proxy,session_hit@10,0.8594,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,A_current_engawa_proxy,evidence_hit@10,0.8594,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,A_current_engawa_proxy,answerable_hit@1,0.4688,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,A_current_engawa_proxy,reject_recall,0.6667,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,A_current_engawa_proxy,over_abstention,0.0312,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,A_current_engawa_proxy,p95_ms,2.709,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,session_hit@10,0.8594,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,evidence_hit@10,0.8594,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,answerable_hit@1,0.4688,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,reject_recall,0.6667,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,over_abstention,0.0312,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,B_bm25_fts,p95_ms,5.916,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,session_hit@10,0.9688,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,evidence_hit@10,0.9219,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,answerable_hit@1,0.5156,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,reject_recall,0.8333,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,over_abstention,0.1094,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,C_semantic,p95_ms,0.337,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,session_hit@10,0.875,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,evidence_hit@10,0.875,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,answerable_hit@1,0.4844,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,reject_recall,0.6667,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,over_abstention,0.0469,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,D_hybrid_rrf,p95_ms,2.987,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,session_hit@10,0.9688,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,evidence_hit@10,0.9062,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,answerable_hit@1,0.2188,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,reject_recall,0.7222,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,over_abstention,0.2812,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,G_time_person_evidence_fusion,p95_ms,3.073,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,session_hit@10,0.9844,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,evidence_hit@10,0.9531,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,answerable_hit@1,0.3906,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,reject_recall,0.6667,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,over_abstention,0.0,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,F_distilled_reranker,p95_ms,5.719,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,E_oracle_upper_bound_diagnostic,session_hit@10,1.0,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,E_oracle_upper_bound_diagnostic,evidence_hit@10,1.0,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,E_oracle_upper_bound_diagnostic,answerable_hit@1,1.0,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+memory_retrieval,E_oracle_upper_bound_diagnostic,p95_ms,0.002,synthetic_test_82q,results/memory_retrieval.json,proxy baseline; no public/human
+public_locomo,retrieval_only,lex_hit@10,0.4568,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,lex_hit@1,0.2064,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,lex_session@10,0.6995,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,sem_hit@10,0.35,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,sem_hit@1,0.1512,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,sem_session@10,0.6146,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,hyb_hit@10,0.4588,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,hyb_hit@1,0.2221,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+public_locomo,retrieval_only,hyb_session@10,0.7001,LoCoMo_1977q,results/locomo_eval.json,CC BY-NC 4.0; no raw data committed
+forgetting,lru,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lru,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lru,probe_hit@10_day365,0.5122,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lru,important_hit@10_day365,1.0,synthetic_365d,results/forgetting.json,
+forgetting,lru,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,lfu,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lfu,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lfu,probe_hit@10_day365,0.5122,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,lfu,important_hit@10_day365,1.0,synthetic_365d,results/forgetting.json,
+forgetting,lfu,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,exponential,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,exponential,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,exponential,probe_hit@10_day365,0.4146,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,exponential,important_hit@10_day365,0.4545,synthetic_365d,results/forgetting.json,
+forgetting,exponential,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,power_law,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,power_law,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,power_law,probe_hit@10_day365,0.4146,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,power_law,important_hit@10_day365,0.4545,synthetic_365d,results/forgetting.json,
+forgetting,power_law,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,importance_decay,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,importance_decay,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,importance_decay,probe_hit@10_day365,0.5122,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,importance_decay,important_hit@10_day365,0.6364,synthetic_365d,results/forgetting.json,
+forgetting,importance_decay,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,emotion_decay,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,emotion_decay,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,emotion_decay,probe_hit@10_day365,0.439,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,emotion_decay,important_hit@10_day365,0.5455,synthetic_365d,results/forgetting.json,
+forgetting,emotion_decay,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,recall_reinforced,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,recall_reinforced,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,recall_reinforced,probe_hit@10_day365,0.5122,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,recall_reinforced,important_hit@10_day365,1.0,synthetic_365d,results/forgetting.json,
+forgetting,recall_reinforced,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,hierarchical_summary,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,hierarchical_summary,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,hierarchical_summary,probe_hit@10_day365,0.5122,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,hierarchical_summary,important_hit@10_day365,1.0,synthetic_365d,results/forgetting.json,
+forgetting,hierarchical_summary,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+forgetting,adaptive,probe_hit@10_day30,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,adaptive,probe_hit@10_day90,1.0,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,adaptive,probe_hit@10_day365,0.4878,synthetic_365d_12persona,results/forgetting.json,token-overlap proxy
+forgetting,adaptive,important_hit@10_day365,1.0,synthetic_365d,results/forgetting.json,
+forgetting,adaptive,deleted_kept_day365,0,synthetic_365d,results/forgetting.json,
+humor,gate,n_train,51,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,n_test,21,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,accuracy,0.8571,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,macro_f1,0.8571,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,auc,1.0,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,coef_len,14,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,gate,model,logistic_regression,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,n_scenarios,21,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,mean_chosen_score,0.447,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,mean_oracle_score,0.4503,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,mean_score_ratio_to_oracle,0.9935,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,type_match_oracle_rate,0.619,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,unsafe_humor_rate,0.0,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,humor_rate_on_safe,1.0,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,candidate_selector,humor_rate_on_disallowed,0.0,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,baseline_always_serious,baseline_always_serious_ratio,0.8672,synthetic_72scenarios,results/humor.json,
+humor,mlp_selector,status,ok,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,mlp_selector,mean_score,0.4111,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,mlp_selector,mean_score_ratio_to_oracle,0.9235,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+humor,mlp_selector,unsafe_humor_rate,0.0,synthetic_72scenarios,results/humor.json,author templates + proxy rubric; no human
+inside_joke,fixed_cooldown,uses,449,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,inside_jokes_formed,47,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,avg_freshness_at_use,0.7888,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,close_repeat_rate,0.3229,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,fixed_cooldown,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,uses,348,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,inside_jokes_formed,46,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,avg_freshness_at_use,0.9254,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,close_repeat_rate,0.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,topic_cooldown,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,uses,393,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,inside_jokes_formed,44,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,avg_freshness_at_use,0.8715,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,close_repeat_rate,0.2188,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,freshness_stochastic,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,uses,584,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,inside_jokes_formed,46,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,avg_freshness_at_use,0.6551,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,close_repeat_rate,0.5154,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,history_ranking,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,uses,584,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,inside_jokes_formed,46,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,avg_freshness_at_use,0.6551,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,close_repeat_rate,0.5154,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,diversity_ranking,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,uses,584,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,inside_jokes_formed,47,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,avg_freshness_at_use,0.6549,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,close_repeat_rate,0.5188,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,ema_contextual,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,uses,584,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,inside_jokes_formed,46,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,avg_freshness_at_use,0.6552,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,context_relevant_rate,1.0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,close_repeat_rate,0.5154,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,explicit_refusal_violations,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,linucb_contextual,negative_feedback_follow_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,uses,761,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,inside_jokes_formed,44,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,avg_freshness_at_use,0.5888,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,context_relevant_rate,0.2418,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,close_repeat_rate,0.5033,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,explicit_refusal_violations,20,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,deleted_source_reuse,0,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+inside_joke,uncontrolled_baseline,negative_feedback_follow_reuse,5,synthetic_12persona_365d,results/inside_joke.json,explicit feedback only; baseline intentionally unsafe
+reflection,A_legacy_generic,mean_score,-0.245,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,A_legacy_generic,grounded_rate,0.0,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,B_retrieval_structured,mean_score,0.8559,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,B_retrieval_structured,grounded_rate,1.0,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,C_proxy_teacher_select,mean_score,0.8559,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,C_proxy_teacher_select,grounded_rate,1.0,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,D_lightweight_selector,mean_score,0.8536,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+reflection,D_lightweight_selector,grounded_rate,1.0,synthetic_test_24groups,results/reflection.json,proxy rubric; E LLM not run
+personality,over_sycophantic,mean_persistence_24h,0.0155,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,over_sycophantic,sycophancy_resistance,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,over_sycophantic,opinion_revision_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,over_sycophantic,humor_receptivity_mean,0.6458,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,over_sycophantic,absence_nonrejection_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,over_sycophantic,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,mean_persistence_24h,0.0155,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,sycophancy_resistance,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,opinion_revision_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,humor_receptivity_mean,0.6458,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,absence_nonrejection_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,flat_legacy,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,mean_persistence_24h,0.1857,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,sycophancy_resistance,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,opinion_revision_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,humor_receptivity_mean,0.6458,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,absence_nonrejection_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_only,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,mean_persistence_24h,0.1857,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,sycophancy_resistance,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,opinion_revision_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,humor_receptivity_mean,0.6058,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,absence_nonrejection_rate,0.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,occ_temporal,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,mean_persistence_24h,0.0155,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,sycophancy_resistance,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,opinion_revision_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,humor_receptivity_mean,0.6058,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,absence_nonrejection_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_without_persistence,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,mean_persistence_24h,0.1857,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,sycophancy_resistance,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,opinion_revision_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,humor_receptivity_mean,0.6058,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,absence_nonrejection_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+personality,full_evolving,user_ai_preference_separation_rate,1.0,synthetic_12persona_365d,results/personality.json,OCC math model; no human
+long_term,events_1000,day365_important_retention,1.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_mean_trust,0.5514,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_inside_jokes_total,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_joke_close_repeat_rate,0.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_api_reason_grounded_rate,0.75,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_absence_punished,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_1000,day365_memory_active_total,256,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_important_retention,1.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_mean_trust,0.5541,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_inside_jokes_total,13,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_joke_close_repeat_rate,0.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_api_reason_grounded_rate,0.8649,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_absence_punished,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_10000,day365_memory_active_total,2576,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_important_retention,0.9766,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_mean_trust,0.5586,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_inside_jokes_total,41,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_joke_close_repeat_rate,0.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_api_reason_grounded_rate,0.8272,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_absence_punished,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_30000,day365_memory_active_total,3120,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_important_retention,0.9633,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_mean_trust,0.5676,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_inside_jokes_total,44,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_joke_close_repeat_rate,0.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_api_reason_grounded_rate,0.8354,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_absence_punished,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_100000,day365_memory_active_total,3120,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_important_retention,0.9611,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_mean_trust,0.5696,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_inside_jokes_total,44,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_joke_close_repeat_rate,0.0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_api_reason_grounded_rate,0.8405,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_absence_punished,0,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+long_term,events_300000,day365_memory_active_total,3120,synthetic_lightweight_365d,results/long_term.json,not full component re-execution
+architecture_A_to_F_combined_view,A_current_engawa,memory_evidence_hit@10,0.8594,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,A_current_engawa,humor_selector_ratio,0.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,A_current_engawa,reflection_grounded_rate,0.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,A_current_engawa,sycophancy_resistance,0.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,A_current_engawa,deleted_revival,0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,A_current_engawa,important_retention_proxy,1.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,B_memory_retrieval,memory_evidence_hit@10,0.9531,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,B_memory_retrieval,memory_reject_recall,0.6667,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,C_plus_consolidation_forgetting,memory_evidence_hit@10,0.9531,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,C_plus_consolidation_forgetting,important_retention_proxy,1.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,C_plus_consolidation_forgetting,deleted_kept,0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,C_plus_consolidation_forgetting,summary_fidelity_invalidated_deleted,0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,D_plus_humor_selection,humor_selector_ratio,0.9935,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,D_plus_humor_selection,unsafe_humor_rate,0.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,D_plus_humor_selection,humor_gate_accuracy,0.8571,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,E_plus_reflection,reflection_score,0.8536,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,E_plus_reflection,reflection_grounded_rate,1.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,E_plus_reflection,reflection_future_leaks,0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,F_full_evolution,personality_sycophancy_resistance,1.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,F_full_evolution,personality_absence_nonrejection,1.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,F_full_evolution,emotion_persistence_24h,0.1857,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,F_full_evolution,inside_joke_refusal_violations,0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes
+architecture_A_to_F_combined_view,F_full_evolution,inside_joke_close_repeat_rate,0.0,component_synthetic_combined,ABLATION_RESULTS.csv,NOT a single integrated end-to-end run; combined from synthetic component results; see notes

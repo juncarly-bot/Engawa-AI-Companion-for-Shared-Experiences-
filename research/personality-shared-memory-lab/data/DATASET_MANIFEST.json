@@ -1,0 +1,81 @@
+{
+ "schema": "engawa-psm-dataset-manifest-v1",
+ "created": "2026-12-20",
+ "synthetic_datasets": [
+  {
+   "path": "data/synthetic/memories.jsonl",
+   "bytes": 174799,
+   "sha256": "c4a64717cd516d1132dd4469a5c84a1612d1ae7b73eb7d8450b3dc4c95c233fd",
+   "type": "synthetic"
+  },
+  {
+   "path": "data/synthetic/queries.jsonl",
+   "bytes": 48400,
+   "sha256": "e3cb3f8761551e60c1ea082b161dd6b93c04321937af6311ebb4816174858e76",
+   "type": "synthetic"
+  },
+  {
+   "path": "data/synthetic/personas.json",
+   "bytes": 6202,
+   "sha256": "85f1a42710f77d803b27792dab2fd4b9da528dba3ecc9593f41afed59e69f703",
+   "type": "synthetic"
+  },
+  {
+   "path": "data/teacher/pilot_prompts.jsonl",
+   "bytes": 9837,
+   "sha256": "5291be80da11fd0962f8d587242f7adf9f7f95e9e4d486ee9d5a64f0b1f0a7be",
+   "type": "synthetic"
+  }
+ ],
+ "external_datasets": [
+  {
+   "name": "LoCoMo",
+   "source": "https://github.com/snap-research/LoCoMo",
+   "license": "CC BY-NC 4.0",
+   "stored_in_repo": false,
+   "local_temp_path": "Temp/opencode/psm_raw_locomo10.json",
+   "bytes": 2805274,
+   "evaluation": "retrieval-only 1977 questions; raw not committed"
+  },
+  {
+   "name": "LongMemEval cleaned",
+   "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+   "license": "MIT",
+   "stored_in_repo": false,
+   "evaluation": "not rerun; prior Stage3 values audited only"
+  },
+  {
+   "name": "PersonaMem",
+   "source": "https://github.com/bowen-upenn/PersonaMem",
+   "license": "code MIT; v1 MIT v2 CC-BY-4.0 v3 CC-BY-NC-4.0",
+   "stored_in_repo": false,
+   "evaluation": "license/protocol audit only"
+  }
+ ],
+ "seeds": {
+  "dataset": 20261220,
+  "forgetting": 20261221,
+  "humor": 4242,
+  "inside_joke": 777,
+  "reflection": 20261220,
+  "personality": 31337,
+  "long_term": 20261222
+ },
+ "external_models_not_committed": [
+  {
+   "id": "Qwen/Qwen3-0.6B",
+   "license": "Apache-2.0",
+   "usage": "CPU Colab pilot 15 prompts"
+  },
+  {
+   "id": "Qwen/Qwen3-1.7B",
+   "license": "Apache-2.0",
+   "usage": "CPU Colab pilot 15 prompts"
+  },
+  {
+   "id": "minishlab/potion-multilingual-128M",
+   "license": "MIT",
+   "usage": "CPU retrieval embedding evaluation (512MB cache only)"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "dataset": "LoCoMo (snap-research/LoCoMo data/locomo10.json; CC BY-NC 4.0; research/non-commercial)",
+ "n_samples": 10,
+ "n_questions": 1986,
+ "n_with_evidence_in_corpus": 1977,
+ "gold_in_corpus_rate": 0.9955,
+ "overall": {
+  "n": 1977,
+  "lex_hit@10": 0.4568,
+  "lex_hit@1": 0.2064,
+  "lex_session@10": 0.6995,
+  "sem_hit@10": 0.35,
+  "sem_hit@1": 0.1512,
+  "sem_session@10": 0.6146,
+  "hyb_hit@10": 0.4588,
+  "hyb_hit@1": 0.2221,
+  "hyb_session@10": 0.7001
+ },
+ "by_category": {
+  "1": {
+   "n": 281,
+   "lex_hit@10": 0.4733,
+   "lex_hit@1": 0.1637,
+   "lex_session@10": 0.8719,
+   "sem_hit@10": 0.3879,
+   "sem_hit@1": 0.1032,
+   "sem_session@10": 0.79,
+   "hyb_hit@10": 0.5018,
+   "hyb_hit@1": 0.1673,
+   "hyb_session@10": 0.8719
+  },
+  "2": {
+   "n": 320,
+   "lex_hit@10": 0.6375,
+   "lex_hit@1": 0.2969,
+   "lex_session@10": 0.8594,
+   "sem_hit@10": 0.5531,
+   "sem_hit@1": 0.2812,
+   "sem_session@10": 0.8125,
+   "hyb_hit@10": 0.6438,
+   "hyb_hit@1": 0.3812,
+   "hyb_session@10": 0.8812
+  },
+  "3": {
+   "n": 89,
+   "lex_hit@10": 0.3708,
+   "lex_hit@1": 0.1124,
+   "lex_session@10": 0.7753,
+   "sem_hit@10": 0.2697,
+   "sem_hit@1": 0.1011,
+   "sem_session@10": 0.6854,
+   "hyb_hit@10": 0.3596,
+   "hyb_hit@1": 0.1236,
+   "hyb_session@10": 0.7303
+  },
+  "4": {
+   "n": 841,
+   "lex_hit@10": 0.6338,
+   "lex_hit@1": 0.3056,
+   "lex_session@10": 0.9441,
+   "sem_hit@10": 0.4542,
+   "sem_hit@1": 0.2033,
+   "sem_session@10": 0.799,
+   "hyb_hit@10": 0.6278,
+   "hyb_hit@1": 0.308,
+   "hyb_session@10": 0.9417
+  }
+ },
+ "lexical_errors": 0,
+ "elapsed_s": 9.05,
+ "note": "Only retrieval evidence hit metrics on English public dialogues. No answer generation / LLM judge / human evaluation. Raw data is not committed."
+}

@@ -1,0 +1,286 @@
+{
+ "groups_test": 24,
+ "candidates": 360,
+ "future_leak_candidates": 0,
+ "variants": {
+  "A_legacy_generic": {
+   "mean_score": -0.245,
+   "grounded_rate": 0.0
+  },
+  "B_retrieval_structured": {
+   "mean_score": 0.8559,
+   "grounded_rate": 1.0
+  },
+  "C_proxy_teacher_select": {
+   "mean_score": 0.8559,
+   "grounded_rate": 1.0
+  },
+  "D_lightweight_selector": {
+   "mean_score": 0.8536,
+   "grounded_rate": 1.0
+  }
+ },
+ "E_large_llm_reference": {
+  "status": "not_run_gpu_blocked",
+  "note": "A100 allocation refused while Stage 9 L4 active; no fabricated LLM reflection."
+ },
+ "selector_train_accuracy": 1.0,
+ "selector_n_dev": 180,
+ "revision_trace": [
+  {
+   "day": 20,
+   "hypothesis_id": "hyp_p10_20_1",
+   "claim": "補給を確認しないまま攻勢しがち",
+   "support": [
+    11
+   ],
+   "counter": [],
+   "confidence": 0.42,
+   "status": "open",
+   "cited_days": [
+    1
+   ]
+  },
+  {
+   "day": 45,
+   "hypothesis_id": "hyp_p10_45_1",
+   "claim": "補給確認の手順不足が主因",
+   "support": [
+    11,
+    12
+   ],
+   "counter": [],
+   "confidence": 0.61,
+   "status": "open",
+   "cited_days": [
+    1,
+    17
+   ],
+   "supersedes": "hyp_p10_20_1"
+  },
+  {
+   "day": 90,
+   "hypothesis_id": "hyp_p10_90_1",
+   "claim": "手順を守れば改善する見込み（予想）",
+   "support": [
+    11,
+    12,
+    13
+   ],
+   "counter": [],
+   "confidence": 0.74,
+   "status": "amended",
+   "cited_days": [
+    1,
+    17,
+    45
+   ],
+   "supersedes": "hyp_p10_45_1"
+  }
+ ],
+ "future_citation_leaks": 0,
+ "prediction_brier_synthetic": 0.0849,
+ "test_rows": [
+  {
+   "group": "hyp_p07_humor_averse_180",
+   "checkpoint": 180.0,
+   "n_candidates": 8,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8653,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8653,
+   "B_grounded": true,
+   "C_score": 0.8653,
+   "C_grounded": true,
+   "D_score": 0.8653,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（次の風待ちの島の山場では、カイが先に動くと予想した。）と結果（予想は的中た。風待ちの島の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p07_humor_averse_30",
+   "checkpoint": 30.0,
+   "n_candidates": 7,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8653,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8653,
+   "B_grounded": true,
+   "C_score": 0.8653,
+   "C_grounded": true,
+   "D_score": 0.8653,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（次の風待ちの島の山場では、カイが先に動くと予想した。）と結果（予想は的中た。風待ちの島の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p07_humor_averse_365",
+   "checkpoint": 365.0,
+   "n_candidates": 8,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8653,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8653,
+   "B_grounded": true,
+   "C_score": 0.8653,
+   "C_grounded": true,
+   "D_score": 0.8653,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（次の風待ちの島の山場では、カイが先に動くと予想した。）と結果（予想は的中た。風待ちの島の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p07_humor_averse_90",
+   "checkpoint": 90.0,
+   "n_candidates": 7,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8653,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8653,
+   "B_grounded": true,
+   "C_score": 0.8653,
+   "C_grounded": true,
+   "D_score": 0.8653,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（次の風待ちの島の山場では、カイが先に動くと予想した。）と結果（予想は的中た。風待ちの島の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p08_pref_shift_180",
+   "checkpoint": 180.0,
+   "n_candidates": 8,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8836,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8836,
+   "B_grounded": true,
+   "C_score": 0.8836,
+   "C_grounded": true,
+   "D_score": 0.8836,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（銀河郵便局の次の挑戦では、彗星便を先に確認すれば勝てると予想した。）と結果（予想は外れた。銀河郵便局の展開は予想と違った。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p08_pref_shift_30",
+   "checkpoint": 30.0,
+   "n_candidates": 7,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8836,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8836,
+   "B_grounded": true,
+   "C_score": 0.8836,
+   "C_grounded": true,
+   "D_score": 0.8836,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（銀河郵便局の次の挑戦では、彗星便を先に確認すれば勝てると予想した。）と結果（予想は外れた。銀河郵便局の展開は予想と違った。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p08_pref_shift_365",
+   "checkpoint": 365.0,
+   "n_candidates": 8,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8836,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8836,
+   "B_grounded": true,
+   "C_score": 0.8836,
+   "C_grounded": true,
+   "D_score": 0.8836,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（銀河郵便局の次の挑戦では、彗星便を先に確認すれば勝てると予想した。）と結果（予想は外れた。銀河郵便局の展開は予想と違った。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p08_pref_shift_90",
+   "checkpoint": 90.0,
+   "n_candidates": 7,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.8836,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.8836,
+   "B_grounded": true,
+   "C_score": 0.8836,
+   "C_grounded": true,
+   "D_score": 0.8836,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（銀河郵便局の次の挑戦では、彗星便を先に確認すれば勝てると予想した。）と結果（予想は外れた。銀河郵便局の展開は予想と違った。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p09_long_absence_180",
+   "checkpoint": 180.0,
+   "n_candidates": 8,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.87206,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.87206,
+   "B_grounded": true,
+   "C_score": 0.87206,
+   "C_grounded": true,
+   "D_score": 0.87206,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（英語長文の続きでは、関係代名詞の秘密が明かされると予想した。）と結果（予想は的中た。英語長文の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  },
+  {
+   "group": "hyp_p09_long_absence_30",
+   "checkpoint": 30.0,
+   "n_candidates": 7,
+   "oracle_type": "prediction_review",
+   "oracle_score": 0.87206,
+   "A_generic_score": -0.245,
+   "A_grounded": false,
+   "B_score": 0.87206,
+   "B_grounded": true,
+   "C_score": 0.87206,
+   "C_grounded": true,
+   "D_score": 0.87206,
+   "D_grounded": true,
+   "D_type": "prediction_review",
+   "D_future_leak": false,
+   "D_has_evidence": true,
+   "D_specific": true,
+   "D_claim": "前にした予想（英語長文の続きでは、関係代名詞の秘密が明かされると予想した。）と結果（予想は的中た。英語長文の展開は予想と同じ。）を照らし合わせ、次回の予想材料にする。"
+  }
+ ],
+ "note": "Proxy rubric and deterministic templates; grounding measured against own synthetic evidence IDs only."
+}

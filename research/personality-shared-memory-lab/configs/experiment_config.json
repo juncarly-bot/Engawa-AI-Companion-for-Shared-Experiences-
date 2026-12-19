@@ -1,0 +1,82 @@
+{
+ "schema": "engawa-psm-config-v1",
+ "constraints": {
+  "paid_api_calls": 0,
+  "new_gpu_training": false,
+  "a100_allowed": true,
+  "stage9_gpu_session": "engawa-s9-lead (L4, do not touch)",
+  "real_device_verified": false
+ },
+ "retrieval": {
+  "embed_model": "minishlab/potion-multilingual-128M",
+  "dim": 256,
+  "top_k": 10,
+  "abstention_coverage_grid": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.5
+  ],
+  "scale_events": [
+   1000,
+   10000,
+   30000,
+   100000
+  ]
+ },
+ "forgetting": {
+  "capacity_per_persona": 55,
+  "checkpoints_days": [
+   30,
+   90,
+   365
+  ],
+  "policies": 9
+ },
+ "long_term": {
+  "day_span": 1095.0,
+  "checkpoints_days": [
+   1,
+   7,
+   30,
+   90,
+   180,
+   365,
+   1095
+  ],
+  "event_scales": [
+   1000,
+   10000,
+   30000,
+   100000,
+   300000
+  ],
+  "capacity_per_persona": 260
+ },
+ "tiny_models": {
+  "l2_C": {
+   "humor_gate": 0.8,
+   "humor_candidate": 0.6,
+   "memory_reranker": 0.5,
+   "reflection_selector": 0.7
+  },
+  "int8_quantization": "symmetric per-vector"
+ },
+ "teacher_pilot": {
+  "prompts_file": "data/teacher/pilot_prompts.jsonl",
+  "models_attempted": [
+   "Qwen/Qwen3-0.6B",
+   "Qwen/Qwen3-1.7B"
+  ],
+  "a100_models_planned": [
+   "Qwen/Qwen3-14B",
+   "Qwen/Qwen3-32B",
+   "google/gemma-3-27b-it"
+  ],
+  "a100_status": "blocked: allocation refused (precondition failed), Stage 9 L4 active"
+ }
+}
