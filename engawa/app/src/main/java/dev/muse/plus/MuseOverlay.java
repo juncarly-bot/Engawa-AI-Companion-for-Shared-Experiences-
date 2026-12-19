@@ -1825,14 +1825,20 @@ public final class MuseOverlay extends Service {
             }
             else {
                 rememberFrame(frame);
+                // Runtime F1: this periodic observation (no model evaluation) still consumes the salient-audio trigger
+                // it was sampled for. Otherwise AdaptiveTurbo preview keeps seeing audioTrigger=true and re-arms the
+                // 5 s burst on every frame forever in v3 when evaluate() is throttled to the observe interval.
+                audioPacing.reset();
                 state("観察待機中");
             }
             // If evaluate() just started a legacy model call (observationJob != null), that call's response/error
             // callback owns the next scheduleReplay; scheduling here would observe a transient backpressure=true and
             // wrongly jump to the 20 s slow cadence (CI AdaptiveTurbo/periodicViewing root cause).
-            if(attempt==generation && sampleInterval>0 && observationJob==null && !main.hasCallbacks(observe))
-                main.postDelayed(observe,turboEnabled()?nextTurboDelayAfterCapture(configuredMs,SystemClock.uptimeMillis())
-                        :cognition.interval(10000,SystemClock.uptimeMillis()));
+            if(attempt==generation && sampleInterval>0 && observationJob==null){
+                long next=turboEnabled()?nextTurboDelayAfterCapture(configuredMs,SystemClock.uptimeMillis())
+                        :cognition.interval(10000,SystemClock.uptimeMillis());
+                if(!main.hasCallbacks(observe))main.postDelayed(observe,next);
+            }
         }, failure -> {
             if (attempt != generation) return;
             if (store.flag("logs")) store.add("log", "画面取得 / " + failure, "observation", 1);
