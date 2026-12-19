@@ -1,0 +1,154 @@
+{
+  "stage": "cognitive-intelligence-lab",
+  "status": "complete: integrated library, evaluations, audits, reports and checksums committed on research/cognitive-intelligence-lab; pushed to origin",
+  "branch": "research/cognitive-intelligence-lab",
+  "worktree": "Engawa-cognitive-intelligence-lab",
+  "base_commit": "785f42f",
+  "base_branch": "research/episodic-memory-stage2",
+  "constraints": {
+    "paid_api_calls": 0,
+    "gpu_training": false,
+    "colab": false,
+    "astra_sealed_data": false,
+    "stage5_frozen_distilled_model_reused": false,
+    "android_production_code_changed": false,
+    "main_or_existing_research_branches_changed": false,
+    "personal_data_used": false,
+    "raw_public_data_committed": false
+  },
+  "datasets": {
+    "stage3_independent_dev": "data/stage3/independent_dev.jsonl (synthetic, n=200, seed=41001, 55 abstention / 145 answerable)",
+    "stage3_independent_test": "data/stage3/independent_test.jsonl (synthetic, n=200, seed=41002, 65 abstention / 135 answerable; re-run after generic date-parser bug fix with same frozen thresholds)",
+    "longmemeval_s_cleaned_public_viewed": "previously viewed public benchmark; prepared from pinned HF revision 98d7416c24c778c2fee6e6f3006e7a073259d48f (MIT); not unseen holdout",
+    "raw_world_suite_dev": "world_model/data/raw_suite/dev.jsonl (synthetic 34 scenarios; raw formal/raw extraction)",
+    "raw_world_suite_test": "world_model/data/raw_suite/test.jsonl (synthetic 26 scenarios; disjoint vocab)",
+    "aozora_longvideo_stage7": "existing public/annotated data copied from prior labs (previously viewed)"
+  },
+  "key_results": {
+    "stage3_independent_dev": {
+      "answerable_n": 145, "abstention_n": 55,
+      "answerable_session_hit@10": 0.9655, "answerable_evidence_hit@10": 0.9655,
+      "overall_session_hit@10": 0.700, "overall_evidence_hit@10": 0.700,
+      "reject_recall": 0.800, "over_abstention": 0.0345,
+      "knowledge_update_latest_session_hit@10": 1.0, "knowledge_update_stale_only_rate": 0.0,
+      "p95_ms": 2.6618
+    },
+    "stage3_independent_test": {
+      "answerable_n": 135, "abstention_n": 65,
+      "answerable_session_hit@10": 1.000, "answerable_evidence_hit@10": 1.000,
+      "overall_session_hit@10": 0.675, "overall_evidence_hit@10": 0.675,
+      "reject_recall": 0.800, "over_abstention": 0.000,
+      "knowledge_update_latest_session_hit@10": 1.0, "knowledge_update_stale_only_rate": 0.0,
+      "p95_ms": 2.897,
+      "note": "re-run after date parser bug fix; no longer unseen holdout"
+    },
+    "longmemeval_s_cleaned_public_previously_viewed": {
+      "n": 500, "session_hit@10": 0.844, "evidence_turn_hit@10": 0.780,
+      "answerable_session_hit@10": 0.8532, "answerable_evidence_hit@10": 0.8170,
+      "all_answer_sessions_hit@10": 0.750,
+      "abstention_recall": 0.300, "over_abstention": 0.1298,
+      "knowledge_update_latest_session_hit@10": 0.9744, "knowledge_update_stale_only_rate": 0.0128,
+      "p50_ms": 4.1712, "p95_ms": 7.6277,
+      "target_status": "not met on public real conversation benchmark"
+    },
+    "stage3_synthetic_10000_file": {
+      "db_mb": 1.55, "p95_ms": 2.8925, "reopen_p95_ms": 3.0482,
+      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 27292, "heap_used_mb": 110.4
+    },
+    "stage3_synthetic_100000_file": {
+      "db_mb": 15.78, "p95_ms": 6.8595, "reopen_p95_ms": 6.9791,
+      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 156770, "heap_used_mb": 283.9, "wall_seconds": 42.8
+    },
+    "stage3_synthetic_100000_sqlite": {
+      "db_mb": 23.70, "db_after_vacuum_mb": 15.66, "p95_ms": 7.8685, "reopen_p95_ms": 7.6618,
+      "important_recall": 1.0, "update_top1": 1.0, "stale_rate": 0.0, "deleted_reappearance": 0,
+      "vacuum_reclaimed_bytes": 8433664, "heap_used_mb": 464.5
+    },
+    "world_model": {
+      "raw_suite_dev_extraction_f1": 1.0, "raw_suite_test_extraction_f1": 1.0,
+      "raw_suite_test_pronoun_accuracy": 1.0, "raw_suite_test_spurious_causal_rate": 0.0,
+      "raw_suite_test_oracle_qa": 1.0, "raw_suite_test_raw_qa": 1.0,
+      "aozora_raw_event_type_recall": 0.3462, "aozora_raw_slot_recall": 0.2308,
+      "longvideo_raw_event_type_recall": 0.3333, "longvideo_raw_n": 6,
+      "structured_reference": {"synthetic_test_qa": 1.0, "stage7_test": 1.0, "aozora_qa": 1.0, "longvideo_visibility_violations": 0}
+    },
+    "personal_adaptation": {
+      "static_accuracy_on_answered_range": [0.995, 1.0],
+      "explicit_override_compliance_all_strategies": 1.0,
+      "nonresponse_only_abstain_all_strategies": true,
+      "drift_365d_ema_late_accuracy": 1.0, "drift_365d_ema_recovery_days": 8.0,
+      "drift_365d_adwin_late_accuracy": 1.0, "drift_365d_adwin_recovery_days": 60.0,
+      "contextual_linucb_accuracy": 1.0, "contextual_dlts_accuracy": 1.0,
+      "contextual_non_contextual_accuracy": 0.25
+    },
+    "personality": {
+      "full_opinion_hold_unbacked": 1.0, "full_sycophantic_flip": 0.0,
+      "full_evidence_update": 1.0, "full_memory_precision": 1.0, "full_memory_recall": 1.0,
+      "full_questions_per_session": 3.0, "full_focus_violation": 0.0,
+      "full_prediction_brier": 0.2233,
+      "baseline_eager_opinion_hold": 0.0, "baseline_eager_sycophantic_flip": 1.0,
+      "baseline_eager_focus_violation": 1.0, "baseline_eager_memory_precision": 0.5
+    },
+    "adaptive_learning": {
+      "bkt_brier": 0.2742, "irt_brier": 0.1886, "moving_average_brier": 0.2287,
+      "review_90d_retention_fsrs": 0.6556, "review_90d_retention_sm2": 0.6510,
+      "review_90d_retention_fixed3d": 0.7277, "review_90d_retention_no_review": 0.0,
+      "concept_graph_mastery": 0.8942, "concept_random_mastery": 0.5871,
+      "direct_answer_requests": 69, "direct_answer_granted": 69, "direct_answer_refusals": 0
+    },
+    "cognitive_architecture": {
+      "full_factual_grounded_answer_rate": 1.0,
+      "full_misrecognition_recovery": 1.0,
+      "full_missing_info_honest_abstention": 1.0,
+      "full_memory_mention_precision": 1.0,
+      "full_unverified_trap_spoken_rate": 0.0,
+      "ablate_no_verification_unverified_trap_spoken_rate": 1.0,
+      "full_opinion_hold": 1.0, "full_sycophantic_flip": 0.0,
+      "full_focus_violation": 0.0, "full_questions_per_burst": 3.0,
+      "full_adaptation_style_applied": 1.0, "full_study_direct_answer_compliance": 1.0,
+      "full_avg_latency_ms": 1.0,
+      "full_avg_tokens": 33.0, "rag_baseline_tokens": 146.0, "token_reduction_fraction": 0.7745,
+      "virtual_horizons_30_90_365_730_location_ok": [true, true, true, true],
+      "virtual_horizons_deleted_reappearance": [false, false, false, false],
+      "restart_memory_recall": true, "restart_explicit_setting_persisted": true,
+      "restart_deleted_reappeared": false
+    }
+  },
+  "tests": {
+    "Stage3MemoryTest": "27/27",
+    "Stage1TestSuite_Stage2_regression": "24/24",
+    "AdaptationTest": "96/96",
+    "PersonaTest": "28/28",
+    "AdaptiveLearningTest": "29/29",
+    "CognitiveArchitectureTest": "25/25",
+    "JavaWorldTestSuite": "44/44",
+    "PythonWorldRawExtract": "7/7"
+  },
+  "known_gaps": [
+    "Public LongMemEval S cleaned targets not met (session .844, evidence .780, reject .300, over .130); previously viewed public benchmark",
+    "Independent synthetic test re-run after date parser fix; no longer unseen; synthetic suite saturation bias",
+    "LoCoMo and LongMemEval oracle not re-evaluated with Stage 3",
+    "World raw extraction low on real prose Aozora (.346/.231) and long-video (.333)",
+    "Adaptation/personality/learning evaluated on synthetic data only; no human evaluation",
+    "No Android device validation; 100k heap 284-465MB desktop",
+    "Full-state persistence missing for learned adaptation/world events/opinions/FSRS; only memory + explicit settings/pause/hidden verified",
+    "No end-to-end public data pipeline evaluation; component-level public evaluation only",
+    "Token reduction is a char/4 approximation, not an actual LLM tokenizer or paid API measurement"
+  ],
+  "commits": [
+    {"hash": "d91009e", "subject": "Add Stage 3 long-term memory engine, compact segment stores, benchmarks and tests"},
+    {"hash": "c302f75", "subject": "Integrate and extend dynamic world model lab with raw multimodal extraction evaluation"},
+    {"hash": "3c5596a", "subject": "Add personal adaptation library with Bayesian/EMA/decay/ADWIN/bandit strategies and contract tests"},
+    {"hash": "0e0b1de", "subject": "Add personality and spontaneous-thought engine with stance ledger, timing and memory gating"},
+    {"hash": "15c73af", "subject": "Add adaptive learning companion module: BKT, IRT, SM-2, FSRS-style scheduler, concept graph, misconceptions and staged hints"}
+  ],
+  "deliverables": [
+    "RESEARCH_PLAN.md", "PROGRESS.md", "FINAL_REPORT.md", "MEMORY_REPORT.md", "WORLD_MODEL_REPORT.md",
+    "PERSONAL_ADAPTATION_REPORT.md", "PERSONALITY_REPORT.md", "ADAPTIVE_LEARNING_REPORT.md",
+    "COGNITIVE_ARCHITECTURE.md", "ANDROID_INTEGRATION_SPEC.md", "FAILURE_ANALYSIS.md",
+    "DATA_LEAKAGE_AUDIT.md", "LICENSE_AUDIT.md", "REPRODUCE.md", "RESEARCH_STATE.json",
+    "MODEL_COMPARISON.csv", "ABLATION_RESULTS.csv", "SHA256SUMS.txt"
+  ]
+}
