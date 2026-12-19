@@ -17,7 +17,7 @@
 | ID | Scope | Status | Deliverable |
 | --- | --- | --- | --- |
 | A0 | Branch bootstrap, state tracking, baseline inventory | done | `PROGRESS.md`, `RESEARCH_STATE.json` |
-| A1 | Reconcile Phase 10 report discrepancy (41/43 vs frozen 34/43) and capture baseline evidence | pending | `REGRESSION_REPORT.md` |
+| A1 | Reconcile Phase 10 report discrepancy (41/43 vs frozen 34/43) and capture baseline evidence | done | `REGRESSION_REPORT.md`, `evidence/frozen-lab-rerun-10dacab/` |
 | A2 | Independent probes for E2E-001 (v3 long-absence resume + narrative recall) and E2E-003 (delayed save after delete-all) | pending | `REGRESSION_REPORT.md`, probes/tests |
 | A3 | Critical privacy/safety re-verification with synthetic data | pending | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json` |
 | A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | pending | `AUDIT_REPORT.md`, `FAILURE_CASES.json` |
@@ -30,12 +30,12 @@
 
 - Baseline Phase 10 SHA: `10dacab1c21eeefdd93588145cfb9955988f88e0`.
 - Latest Phase 10 / Phase 11 research-integration SHA observed: `7eb2ffc` (commits `828cc70`, `7eb2ffc` after baseline).
-- Frozen E2E lab (`research/end-to-end-experience-lab` @ `aab28ba`) committed report says Phase 10 checks are 34/43; a dirty worktree run by another division shows 41/43. This discrepancy must be reproduced from clean frozen inputs/outputs, not resolved by trusting either report.
-- Fixed candidates: E2E-001 and E2E-003 were addressed after `6091577` in `c86d4e2` and `71587ab`.
+- Frozen E2E lab (`research/end-to-end-experience-lab` @ `aab28ba`) committed report says Phase 10 checks are 34/43 at `aa70e5e`; clean rerun at `10dacab` gives 41/43. The 2 remaining reds are caused by frozen-adapter hardcodes (`resume_delivered_by_v3_path=false`; simulated old `AutonomyState.save` on delete-all), so separate product-path probes are needed. Evidence: `evidence/frozen-lab-rerun-10dacab/`.
+- Fixed candidates: E2E-001 and E2E-003 were addressed after `6091577` in `c86d4e2`; `71587ab` addressed E2E-010.
 - Prior Stage 8 branch `research/active-perception-stage8` is paused and untouched.
 
 ## Next action
 
-1. Inspect the frozen E2E lab runner and Phase 10 tests for E2E-001/E2E-003.
-2. Re-run the frozen lab cleanly against fixed SHAs and record the exact discrepancy.
-3. Build separate audit-only probes that exercise product execution paths and prove red on pre-fix vs green on post-fix.
+1. Build separate audit-only probes that exercise product execution paths for E2E-001 and E2E-003.
+2. Prove red on pre-fix `6091577` and green on post-fix `10dacab`/`7eb2ffc`.
+3. Record outputs under `probes/` and `evidence/`, then finish `REGRESSION_REPORT.md` and commit/push A2.

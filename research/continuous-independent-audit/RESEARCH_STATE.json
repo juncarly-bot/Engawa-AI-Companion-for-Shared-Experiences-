@@ -32,8 +32,12 @@
   },
   "items": {
     "A0": {"status": "done", "artifact": "PROGRESS.md"},
-    "A1": {"status": "pending"},
-    "A2": {"status": "pending"},
+    "A1": {
+      "status": "done",
+      "artifact": "REGRESSION_REPORT.md; evidence/frozen-lab-rerun-10dacab/",
+      "result": "Frozen harness aab28ba committed report = 34/43 at aa70e5e; clean rerun at 10dacab = 41/43. Remaining 2 reds are frozen-adapter hardcodes (resume flag false, simulated old close-save); separate product-path probes required."
+    },
+    "A2": {"status": "in_progress"},
     "A3": {"status": "pending"},
     "A4": {"status": "pending"},
     "A5": {"status": "pending"},
@@ -41,8 +45,8 @@
     "A7": {"status": "pending"},
     "A8": {"status": "pending"}
   },
-  "completed_items": ["A0"],
-  "next_item": "A1",
+  "completed_items": ["A0", "A1"],
+  "next_item": "A2",
   "notes": [
     "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
     "Stage 8 research branch is paused and untouched by this audit session."
