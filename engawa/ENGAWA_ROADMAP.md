@@ -1,98 +1,16 @@
 # Engawa 開発ロードマップ
 
-更新：2026-12-16
+[開発状況](DEVELOPMENT_STATUS.md) · [技術ガイド](TECHNOLOGY.md) · [過去の計画](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/4a61653882805e7526fa840fd94554c04d16cf7c/engawa/ENGAWA_ROADMAP.md)
 
-日常の共同体験、自然な自発反応、豊かな身体表現を優先する。操作代行は補助機能。軽量な端末内人格エンジンと利用者が許可した DeepSeek API を組み合わせる（Phase 8 の開発方針）。
+2026年12月20日。以下は統合版の検証結果を踏まえた推奨順です。
 
-## 現在地
-
-[開発状況・PR・ブランチ索引](DEVELOPMENT_STATUS.md) を現在の入口とする。公開APKは [v0.5.1-preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview)、最新開発版は [PR #16](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/16)（下書き・未マージ）。main は旧基盤。実装・模擬試験・実API・実機を区別する。
-
-## 次の優先事項（整理上の提案。新規実装やマージの承認ではない）
-
-- P0: #16 の差分、依存PR、main の文書更新との競合を確認し、統合順を決める。自動マージしない。
-- P0: 継続署名鍵を安全に登録し、0.5.1 のバックアップ・移行・復元を実機で確認する。秘密鍵をリポジトリへ保存しない。
-- P0: Motorola edge 40 等で共同鑑賞・自律発話・オフライン反応・電池・発熱・権限・予算を計測する。
-- P1: [動画アニメーション](VIDEO_ANIMATION_HANDOFF.md) の待機・ジャンプ・笑いの変換PoC、既存53動作との接続、割り込み・フォールバック・実機負荷評価。素材の権利確認を先行する。
-- P1: 実動画・実ゲーム・読書で誤認、反復、割り込み、記憶・予想の品質を評価する。
-- P2: API費用の実測と予算の妥当性、音声・長期記憶・表現の改善。
-
-## 運用・完了条件
-
-- 既存PR・研究成果・バックアップ・署名互換性を保持する。実験ブランチは統合と参照確認後に整理する。
-- CI成功だけで実機確認済みとしない。失敗・スキップ・未確認を [PROGRESS.md](PROGRESS.md) に記録する。
-- 配布前に [権利・配布](../RIGHTS_AND_DISTRIBUTION.md) を確認する。
-
-## 旧ロードマップ（2026-12-12、歴史資料）
-
-以下は当時の方針・旧リンクを保存したもの。現在の採用方針や実装状況ではない。
-
-
-更新：2026-12-12
-
-### 開発方針
-
-Engawa は日常を共有する Android AI コンパニオンです。知性・状況理解と、発話に依存しない豊かな身体表現を優先します。通常の端末内処理を軽量に保ち、追加のクラウド推論は利用者の許可と予算に従います。
-
-### 現在地
-
-| 段階 | 状況 | 根拠 |
+| 順番 | 作業 | 次へ進む判断材料 |
 | --- | --- | --- |
-| Android 常駐・会話・基本的な記憶 | main に基盤あり | [導入ガイド](README.md) |
-| キャラクター生活・共同鑑賞 | 基盤実装済み | [生活](LIFE_SYSTEM.md) / [共同鑑賞](CO_VIEWING_SYSTEM.md) |
-| 音声・音響・統合認知 | 開発ブランチで実装・試験済み、一部未検証 | [統合版の記録](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/blob/feature/integrated-cognition/muse-plus/PROGRESS.md) |
-| 名称の統一 | main に反映済み | [PR #1](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/pull/1) |
-| 完成キャラクター素材の統合 | 作業中、完成 APK の確認待ち | 512px WebP を標準とする方針 |
-| 実機での日常利用 | 未検証 | Android 15 エミュレーター試験と区別する |
+| 1 | [独立監査](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/505e3eb48a43009d98877da9b41d97902bb932ca/research/continuous-independent-audit/PRIVACY_AUDIT.md) の High 3件を修正 | 元のプローブと新しい回帰試験で、保存・送信・再起動・古い書き込みを確認 |
+| 2 | [Stage 8](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/20198ca56bd0b8b09fb4507a07b44ff3a95b390a/research/real-world-cognition-lab/stage8/END_TO_END_REPORT.md) の実時間表とログを照合 | 15・30・60分ごとの遅延、処理落ち、誤反応が追跡可能 |
+| 3 | [Android 統合仕様](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/71f58dffa4d2f5cd8f6394070f66847debb4702e/engawa/STAGE8_ANDROID_INTEGRATION_SPEC.md) に沿い既存経路と候補を比較 | 未知の作品での見逃し・誤反応、音声欠落、処理負荷、配布条件を確認。改善がないモデルは外す |
+| 4 | 発話と身体反応を比較 | 同一場面で LEGACY と SHADOW の実動作が一致。人の評価で重要な発話機会の損失、割り込み、動作の反復を記録 |
+| 5 | Motorola edge 40 で長時間試験 | ゲーム・アニメ・勉強・待機で30/60/120分。電池、熱、メモリ、動作中の描画、音声の回り込み、好みを比較 |
+| 6 | 配布候補を確認 | 署名・移行・削除・権利・戻し方を確認。許可を得た実 API 試験で用途別の回数と請求額を測る |
 
-統合版 `301c1c4` の [CI](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/48965017566) では JVM 101件、Android 15 エミュレーター20件成功・失敗0件・スキップ1件が開発記録に記載されています。LiteRT-LM は Linux 上での比較実験段階であり、Android 上の優位性は未確認です。現時点の標準推論は llama.cpp を維持します。
-
-### 次の優先事項
-
-- [ ] P0：完成素材（512px WebP）と既存感情・身体動作・生活行動の接続。素材と制御コードを再利用し、重複実装を避ける。
-- [ ] P0：名称変更済み main と統合開発ブランチの差分を整理し、機能・設定・記憶・権限管理を維持して統合試験を行う。
-- [ ] P0：署名済みの開発 APK を生成し、実機で画面表示、権限、発話、非言語反応を確認する。
-- [ ] P1：実ゲーム・実動画・再生音で誤反応や認識精度を評価し、発熱、電池、描画性能を測定する。
-- [ ] P1：実際の使用感から注意・発話・身体表現の閾値を調整する。
-- [ ] P2：作品内の人物・出来事の継続理解、長期記憶、音楽の拍との同期を改善する。
-- [ ] 後続：VOICEVOX の追加統合。現段階では既存 TTS を維持する。
-
-### ブランチ運用
-
-- `main`：統合済みの基盤と案内文書。
-- `feature/integrated-cognition`：音響・認知・身体表現の統合開発。
-- `feature/companion-intelligence`：[PR #2](https://github.com/juncarly-bot/Engawa-AI-Companion-for-Shared-Experiences-/pull/2) の認知・記憶改善。主要成果は統合開発版へ取り込み済みと記録されている。
-- `feature/shared-audio` / `feature/character-life`：先行開発と履歴。
-
-名称変更は各開発ブランチへの統合時に取り込む。進行中の未コミット変更や他担当のブランチを上書きしない。試験を通したうえで PR によって統合する。旧内部識別子は設定・記憶との互換性維持のため残す。
-
-開発担当 AI とアプリ内の実行時モデルは別物です。モデル名の変更だけでは機能の実装や検証を意味しません。
-
-### 完了判定
-
-- 実装済み、模擬試験済み、実モデル試験済み、実機検証済みを分けて記録する。
-- 失敗・スキップ・未検証事項を [PROGRESS.md](PROGRESS.md) に記載する。
-- 素材とモデルの利用条件、プライバシー、配布条件は [権利・配布](../RIGHTS_AND_DISTRIBUTION.md) を確認する。
-- 完成素材の再配布許諾が未確認の場合はローカルインポートを優先する。
-
-### 初期移行時の記録（履歴）
-
-以下は当初の計画を保存したものです。現在の状態は上の表を参照してください。
-
-2026-12-12 方針：共同鑑賞（ゲーム・動画）および共同体験の記憶を GPT-6.3 Astra に開発担当として委ねる予定。実行時のモデルを変更する意味ではない。Astra の利用可能性や実行は別途確認し、現時点では未着手。
-
-#### Astra に引き継ぐ範囲
-- 映像・字幕・許可された再生音声の時系列統合。場面・登場人物・出来事の継続的理解、未視聴範囲のネタバレ防止。
-- ゲームの状況・勝敗・重要イベントの認識、無言反応と発言の適切な選択。操作代行は対象外。
-- エピソード記憶の抽出・根拠・確信度・承認・保存・検索・再利用。未観察の出来事を捏造しない。
-- 実API・実画面・端末負荷・プライバシーを検証。模擬試験と実機試験を区別する。
-
-#### その他の開発
-- キャラクター素材・生活行動・人格・話し方・独立レイヤーの演出。既存OSS基盤を維持。
-- 実行時は既存の DeepSeek / 対応視覚モデルを維持し、API課金・観察許可を尊重する。
-
-#### 移行
-元の OSS 統合版: `978ee819fd45f3c5895059867d8e4d096775c60c`。
-この準備ブランチは旧 backend と旧ルート README を作業ツリーから除外したが、親コミットには旧履歴がある。新規リポジトリへはこのブランチのスナップショットを git archive 等で取り出し、新規 Git 履歴として初回コミットする。旧リポジトリの履歴や Issue は移さない。既存 OSS の著作権・ライセンス・出典は保持する。新リポジトリのビルドとインストールを確認するまで旧リポジトリは削除しない。
-
-移行準備段階での変更はアプリ表示名・資料・CI名称。内部ディレクトリや package/applicationId は互換性のため維持。署名互換性と実機動作は未検証。
+[実機試験手順](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/505e3eb48a43009d98877da9b41d97902bb932ca/research/continuous-independent-audit/DEVICE_TEST_PROTOCOL.md) · [権利と配布](../RIGHTS_AND_DISTRIBUTION.md)
