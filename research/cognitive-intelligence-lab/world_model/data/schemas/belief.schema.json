@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/dwb-belief-state-v1.json",
+  "title": "Engawa Belief State, Contradiction and Revision v1",
+  "$defs": {
+    "status": {"type": "string", "enum": ["confirmed_fact", "observed", "inferred", "predicted", "misrecognition", "unresolved", "retracted"]},
+    "belief": {
+      "type": "object",
+      "required": ["variable", "value", "map_value", "posterior", "confidence", "status", "hypotheses", "evidence_ids", "independent_evidence_ids", "duplicate_evidence_ids", "root_count"],
+      "properties": {
+        "variable": {"type": "string", "pattern": "^(location|possession|emotion|relation|member_of|topic):"},
+        "kind": {"type": "string"}, "subject": {"type": "string"},
+        "value": {"type": ["string", "null"], "description": "Asserted value; null when held/unresolved. Abstain when null."},
+        "map_value": {"type": ["string", "null"]},
+        "posterior": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1, "description": "Posterior probability of the MAP value (raw). Calibrated confidence is reported by Answer.confidence."},
+        "status": {"$ref": "#/$defs/status"},
+        "hypotheses": {"type": "array", "items": {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "number"}]}, "minItems": 2, "maxItems": 2}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "independent_evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "duplicate_evidence_ids": {"type": "array", "items": {"type": "string"}, "description": "Evidence dropped before summing log-likelihoods because its root set overlaps a stronger accepted item."},
+        "root_count": {"type": "integer", "minimum": 0},
+        "transition_time": {"type": ["integer", "null"]},
+        "contested": {"type": "boolean"},
+        "conflict_values": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": "string"}
+      }
+    },
+    "contradiction": {
+      "type": "object",
+      "required": ["contradiction_id", "variable", "existing_value", "new_value", "new_evidence_id", "detected_ms", "resolution"],
+      "properties": {
+        "contradiction_id": {"type": "string"}, "variable": {"type": "string"},
+        "existing_value": {"type": "string"}, "existing_confidence": {"type": "number"},
+        "new_value": {"type": "string"}, "new_evidence_id": {"type": "string"}, "new_source": {"type": "string"},
+        "detected_ms": {"type": "integer"},
+        "resolution": {"type": "string", "enum": ["pending", "revised_to_new", "kept_existing_rejected_new", "unresolved_hold", "retracted_claim", "third_value"]},
+        "resolved_ms": {"type": ["integer", "null"]}
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": ["variable", "prev_value", "new_value", "prev_status", "new_status", "cause_event_id", "at_ms", "revision_kind"],
+      "properties": {
+        "variable": {"type": "string"}, "prev_value": {"type": ["string", "null"]}, "new_value": {"type": ["string", "null"]},
+        "prev_status": {"$ref": "#/$defs/status"}, "new_status": {"$ref": "#/$defs/status"},
+        "cause_event_id": {"type": "string"}, "at_ms": {"type": "integer"},
+        "revision_kind": {"type": "string", "enum": ["state_change", "belief_update", "retraction", "inference_state_change", "inference_belief_update"]}
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "now_ms": {"type": "integer"},
+    "beliefs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/belief"}},
+    "contradictions": {"type": "array", "items": {"$ref": "#/$defs/contradiction"}},
+    "revisions": {"type": "array", "items": {"$ref": "#/$defs/revision"}},
+    "retracted_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

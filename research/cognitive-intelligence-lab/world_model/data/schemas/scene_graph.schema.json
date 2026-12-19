@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/dwb-scene-graph-v1.json",
+  "title": "Engawa Dynamic Scene Graph v1",
+  "type": "object",
+  "required": ["now_ms", "nodes", "relations"],
+  "properties": {
+    "now_ms": {"type": "integer"},
+    "legend": {"type": "object"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^(person|object|place|organization|event|concept|entity):"},
+          "type": {"type": "string", "enum": ["person", "object", "place", "organization", "event", "concept", "entity"]},
+          "name": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "first_event_ms": {"type": "integer"}, "first_available_ms": {"type": "integer"},
+          "last_event_ms": {"type": "integer"}, "last_available_ms": {"type": "integer"},
+          "mention_count": {"type": "integer", "minimum": 0},
+          "evidence_event_ids": {"type": "array", "items": {"type": "string"}},
+          "attributes": {"type": "object"}
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rel_id", "type", "src", "dst", "valid_from_ms", "observed_at_ms", "available_ms", "confidence", "source", "evidence_event_ids", "status"],
+        "properties": {
+          "rel_id": {"type": "string"},
+          "type": {"type": "string", "enum": ["owns", "located_at", "near", "moves_to", "talks_to", "cooperates_with", "conflicts_with", "member_of", "state_change", "agent", "patient", "before", "after", "causal_candidate", "confounded_by", "indirect_causal_candidate", "necessary_for", "sufficient_for"]},
+          "label_ja": {"type": "string"},
+          "src": {"type": "string"}, "dst": {"type": "string"},
+          "valid_from_ms": {"type": "integer"},
+          "valid_to_ms": {"type": ["integer", "null"], "description": "null = still valid at now_ms."},
+          "observed_at_ms": {"type": "integer"},
+          "available_ms": {"type": "integer"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "source": {"type": "string"},
+          "evidence_event_ids": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["active", "ended", "candidate", "supported", "refuted", "unknown", "stated_goal", "superseded", "retracted"]},
+          "attributes": {"type": "object"}
+        }
+      }
+    }
+  }
+}

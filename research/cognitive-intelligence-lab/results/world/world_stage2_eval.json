@@ -1,0 +1,1749 @@
+{
+  "synthetic_raw_suite": {
+    "note": "synthetic artificial observations; dev/test disjoint vocabularies; oracle structured events vs raw extraction strictly separated",
+    "dev": {
+      "split": "dev",
+      "scenarios": 34,
+      "target_events_extracted": 442,
+      "extraction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 442,
+        "fp": 0,
+        "fn": 0,
+        "by_type": {
+          "causal_claim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "emotion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "foreshadow_hint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "location": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 170,
+            "fp": 0,
+            "fn": 0
+          },
+          "payoff": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "possession": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 68,
+            "fp": 0,
+            "fn": 0
+          },
+          "prediction": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "relation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "by_modality": {
+          "asr": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 62,
+            "fp": 0,
+            "fn": 0
+          },
+          "ocr": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 46,
+            "fp": 0,
+            "fn": 0
+          },
+          "subtitle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 56,
+            "fp": 0,
+            "fn": 0
+          },
+          "text": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 278,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "pronoun_resolution": {
+        "n": 34,
+        "correct": 34,
+        "accuracy": 1.0
+      },
+      "causal_vs_correlation": {
+        "correlation_trap_sentences": 34,
+        "false_causal_on_traps": 0,
+        "spurious_causal_rate": 0.0
+      },
+      "downstream_qa": {
+        "oracle_structured": {
+          "n": 204,
+          "accuracy": 1.0,
+          "abstain_gold_n": 34,
+          "abstain_recall": 1.0,
+          "over_abstention": 0.0,
+          "per_kind": {
+            "abstain_location": {
+              "n": 34,
+              "accuracy": 1.0
+            },
+            "emotion": {
+              "n": 34,
+              "accuracy": 1.0
+            },
+            "location": {
+              "n": 68,
+              "accuracy": 1.0
+            },
+            "possession_owner": {
+              "n": 68,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "raw_pipeline": {
+          "n": 204,
+          "accuracy": 1.0,
+          "abstain_gold_n": 34,
+          "abstain_recall": 1.0,
+          "over_abstention": 0.0,
+          "per_kind": {
+            "abstain_location": {
+              "n": 34,
+              "accuracy": 1.0
+            },
+            "emotion": {
+              "n": 34,
+              "accuracy": 1.0
+            },
+            "location": {
+              "n": 68,
+              "accuracy": 1.0
+            },
+            "possession_owner": {
+              "n": 68,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "gap_accuracy": 0.0
+      },
+      "raw_qa_error_samples": [],
+      "cpu_time_s": 0.828,
+      "per_scenario_extraction_sample": [
+        {
+          "scenario_id": "dev_0000",
+          "events_total": 14,
+          "target_events": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "type_breakdown": {
+            "location": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "possession": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "emotion": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "relation": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "causal_claim": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "prediction": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "foreshadow_hint": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "payoff": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "modality_breakdown": {
+            "subtitle": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "ocr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "text": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "asr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pronoun_total": 1,
+          "pronoun_correct": 1,
+          "trap_false_causal": 0,
+          "trap_sentences": 1,
+          "pronoun_log": [
+            {
+              "obs_id": "dev_0000_pos1",
+              "token": "She",
+              "resolved": "Mio",
+              "candidates": [
+                "Mio"
+              ],
+              "ambiguous": false,
+              "method": "recency"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev_0001",
+          "events_total": 14,
+          "target_events": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "type_breakdown": {
+            "location": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "possession": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "emotion": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "relation": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "causal_claim": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "prediction": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "foreshadow_hint": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "payoff": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "modality_breakdown": {
+            "text": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "subtitle": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "ocr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "asr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pronoun_total": 1,
+          "pronoun_correct": 1,
+          "trap_false_causal": 0,
+          "trap_sentences": 1,
+          "pronoun_log": [
+            {
+              "obs_id": "dev_0001_pos1",
+              "token": "He",
+              "resolved": "Sora",
+              "candidates": [
+                "Sora"
+              ],
+              "ambiguous": false,
+              "method": "recency"
+            }
+          ]
+        }
+      ]
+    },
+    "test": {
+      "split": "test",
+      "scenarios": 26,
+      "target_events_extracted": 338,
+      "extraction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 338,
+        "fp": 0,
+        "fn": 0,
+        "by_type": {
+          "causal_claim": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "emotion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "foreshadow_hint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "location": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 130,
+            "fp": 0,
+            "fn": 0
+          },
+          "payoff": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "possession": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 52,
+            "fp": 0,
+            "fn": 0
+          },
+          "prediction": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "relation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "by_modality": {
+          "asr": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 48,
+            "fp": 0,
+            "fn": 0
+          },
+          "ocr": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 34,
+            "fp": 0,
+            "fn": 0
+          },
+          "subtitle": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 44,
+            "fp": 0,
+            "fn": 0
+          },
+          "text": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 212,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "pronoun_resolution": {
+        "n": 26,
+        "correct": 26,
+        "accuracy": 1.0
+      },
+      "causal_vs_correlation": {
+        "correlation_trap_sentences": 26,
+        "false_causal_on_traps": 0,
+        "spurious_causal_rate": 0.0
+      },
+      "downstream_qa": {
+        "oracle_structured": {
+          "n": 156,
+          "accuracy": 1.0,
+          "abstain_gold_n": 26,
+          "abstain_recall": 1.0,
+          "over_abstention": 0.0,
+          "per_kind": {
+            "abstain_location": {
+              "n": 26,
+              "accuracy": 1.0
+            },
+            "emotion": {
+              "n": 26,
+              "accuracy": 1.0
+            },
+            "location": {
+              "n": 52,
+              "accuracy": 1.0
+            },
+            "possession_owner": {
+              "n": 52,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "raw_pipeline": {
+          "n": 156,
+          "accuracy": 1.0,
+          "abstain_gold_n": 26,
+          "abstain_recall": 1.0,
+          "over_abstention": 0.0,
+          "per_kind": {
+            "abstain_location": {
+              "n": 26,
+              "accuracy": 1.0
+            },
+            "emotion": {
+              "n": 26,
+              "accuracy": 1.0
+            },
+            "location": {
+              "n": 52,
+              "accuracy": 1.0
+            },
+            "possession_owner": {
+              "n": 52,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "gap_accuracy": 0.0
+      },
+      "raw_qa_error_samples": [],
+      "cpu_time_s": 0.609,
+      "per_scenario_extraction_sample": [
+        {
+          "scenario_id": "test_0000",
+          "events_total": 14,
+          "target_events": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "type_breakdown": {
+            "location": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "possession": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "emotion": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "relation": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "causal_claim": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "prediction": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "foreshadow_hint": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "payoff": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "modality_breakdown": {
+            "subtitle": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "ocr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "text": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "asr": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pronoun_total": 1,
+          "pronoun_correct": 1,
+          "trap_false_causal": 0,
+          "trap_sentences": 1,
+          "pronoun_log": [
+            {
+              "obs_id": "test_0000_pos1",
+              "token": "He",
+              "resolved": "Nagi",
+              "candidates": [
+                "Nagi"
+              ],
+              "ambiguous": false,
+              "method": "recency"
+            }
+          ]
+        },
+        {
+          "scenario_id": "test_0001",
+          "events_total": 14,
+          "target_events": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "type_breakdown": {
+            "location": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "possession": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "emotion": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "relation": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "causal_claim": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "prediction": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "foreshadow_hint": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "payoff": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "modality_breakdown": {
+            "text": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "subtitle": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "ocr": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "asr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pronoun_total": 1,
+          "pronoun_correct": 1,
+          "trap_false_causal": 0,
+          "trap_sentences": 1,
+          "pronoun_log": [
+            {
+              "obs_id": "test_0001_pos1",
+              "token": "She",
+              "resolved": "Kenta",
+              "candidates": [
+                "Kenta"
+              ],
+              "ambiguous": false,
+              "method": "recency"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "aozora_raw_probe": {
+    "source": "Aozora Bunko structured annotations (single annotator) -> raw sentence probe",
+    "state_events": 26,
+    "event_type_recall": 0.3462,
+    "slot_match_recall": 0.2308,
+    "by_type_recall": {
+      "emotion": {
+        "n": 5,
+        "type_recall": 0.0
+      },
+      "location": {
+        "n": 19,
+        "type_recall": 0.4211
+      },
+      "possession": {
+        "n": 1,
+        "type_recall": 1.0
+      },
+      "relation": {
+        "n": 1,
+        "type_recall": 0.0
+      }
+    },
+    "samples": [
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_loc_buddha0",
+        "type": "location",
+        "text": "御釈迦様は極楽の蓮池のほとりにいる。",
+        "type_hit": true,
+        "slot_hit": false
+      },
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_poss1",
+        "type": "possession",
+        "text": "御釈迦様は蜘蛛の糸を持っている。",
+        "type_hit": true,
+        "slot_hit": true
+      },
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_loc_kandata0",
+        "type": "location",
+        "text": "陀多は地獄の血の池にいる。",
+        "type_hit": true,
+        "slot_hit": false
+      },
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_emo_k0",
+        "type": "emotion",
+        "text": "陀多の気分は苦しみである。",
+        "type_hit": false,
+        "slot_hit": false
+      },
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_emo_k1",
+        "type": "emotion",
+        "text": "陀多の気分は喜びに変わった。",
+        "type_hit": false,
+        "slot_hit": false
+      },
+      {
+        "work": "kumo_no_ito",
+        "event_id": "kumo_no_ito_loc_kandata1",
+        "type": "location",
+        "text": "陀多は血の池の底へまっさかさまに落ちた。",
+        "type_hit": false,
+        "slot_hit": false
+      },
+      {
+        "work": "yabu_no_naka",
+        "event_id": "yabu_no_naka_loc_takehiro",
+        "type": "location",
+        "text": "武弘の死骸は山科の藪にある。",
+        "type_hit": true,
+        "slot_hit": false
+      },
+      {
+        "work": "hashire_melos",
+        "event_id": "hashire_melos_loc_melos0",
+        "type": "location",
+        "text": "メロスは村にいる。",
+        "type_hit": true,
+        "slot_hit": true
+      },
+      {
+        "work": "hashire_melos",
+        "event_id": "hashire_melos_loc_melos1",
+        "type": "location",
+        "text": "メロスはシラクスの市に着いた。",
+        "type_hit": true,
+        "slot_hit": true
+      },
+      {
+        "work": "hashire_melos",
+        "event_id": "hashire_melos_loc_melos2",
+        "type": "location",
+        "text": "メロスは短剣を懐に王城へ乗り込んだ。",
+        "type_hit": false,
+        "slot_hit": false
+      },
+      {
+        "work": "hashire_melos",
+        "event_id": "hashire_melos_rel_friends",
+        "type": "relation",
+        "text": "メロスとセリヌンティウスは固い友情で結ばれている。",
+        "type_hit": false,
+        "slot_hit": false
+      },
+      {
+        "work": "hashire_melos",
+        "event_id": "hashire_melos_loc_selin0",
+        "type": "location",
+        "text": "セリヌンティウスは王城に残った。",
+        "type_hit": false,
+        "slot_hit": false
+      }
+    ]
+  },
+  "longvideo_raw_probe": {
+    "source": "Long-Video Teacher Lab narrative events evidence_quote (teacher labels = weak proxy)",
+    "quotes": 215,
+    "extracted_events": 340,
+    "state_relevant_teacher_events": 6,
+    "event_type_recall": 0.3333,
+    "by_type": {
+      "causal_claim": {
+        "n": 4,
+        "type_hit": 2
+      },
+      "foreshadow_hint": {
+        "n": 1,
+        "type_hit": 0
+      },
+      "prediction": {
+        "n": 1,
+        "type_hit": 0
+      }
+    },
+    "samples": []
+  },
+  "structured_reference": {
+    "synthetic_test_full_structured": {
+      "qa": {
+        "n": 1620,
+        "correct": 1620,
+        "accuracy": 1.0,
+        "answerable_n": 1380,
+        "answerable_accuracy": 1.0,
+        "answered_n": 1380,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 240,
+        "abstain_gold_correct": 240,
+        "abstain_recall": 1.0,
+        "false_abstention_n": 0,
+        "false_abstention_rate": 0.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0,
+        "paraphrase_accuracy": 1.0,
+        "paraphrase_n": 1620,
+        "by_qtype": {
+          "causal_common": 1.0,
+          "causal_goal": 1.0,
+          "causal_indirect": 1.0,
+          "causal_necessary": 1.0,
+          "causal_pair": 1.0,
+          "causal_pair_decoy": 1.0,
+          "causal_pair_held": 1.0,
+          "causal_pair_refuted": 1.0,
+          "causal_sufficient": 1.0,
+          "causal_sufficient_refuted": 1.0,
+          "causal_why": 1.0,
+          "emotion_current": 1.0,
+          "foreshadow_payoff": 1.0,
+          "issue_open": 1.0,
+          "issue_resolution": 1.0,
+          "location_current": 1.0,
+          "location_delayed_after": 1.0,
+          "location_delayed_before": 1.0,
+          "location_expired_missing": 1.0,
+          "location_future_after": 1.0,
+          "location_future_missing": 1.0,
+          "location_initial": 1.0,
+          "member_of": 1.0,
+          "order_earlier": 1.0,
+          "order_later": 1.0,
+          "possession_initial": 1.0,
+          "possession_object_current": 1.0,
+          "possession_owner_current": 1.0,
+          "prediction_initial": 1.0,
+          "prediction_latest": 1.0,
+          "prediction_outcome": 1.0,
+          "relation_category": 1.0,
+          "relation_yes": 1.0,
+          "retracted_content": 1.0,
+          "topic_status": 1.0,
+          "topic_value_action": 1.0,
+          "topic_value_confirmed": 1.0,
+          "topic_value_dedup": 1.0,
+          "topic_value_inferred": 1.0,
+          "topic_value_observation": 1.0,
+          "topic_value_observed": 1.0,
+          "topic_value_retracted": 1.0,
+          "topic_value_tie": 1.0
+        },
+        "by_genre": {
+          "fantasy": 1.0,
+          "historical": 1.0,
+          "mystery": 1.0,
+          "scifi": 1.0,
+          "slice_of_life": 1.0
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "common_cause": 1.0,
+          "condition": 1.0,
+          "contradiction": 1.0,
+          "delayed": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "indirect": 1.0,
+          "noise_probe": 1.0,
+          "prediction": 1.0,
+          "refuted": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "calibration": {
+        "state_n": 1050,
+        "state_ece": 0.1686,
+        "state_brier_conf": 0.039,
+        "state_reliability": [
+          {
+            "bin": 0,
+            "lo": 0.0,
+            "hi": 0.1,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 1,
+            "lo": 0.1,
+            "hi": 0.2,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 2,
+            "lo": 0.2,
+            "hi": 0.3,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 3,
+            "lo": 0.3,
+            "hi": 0.4,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 4,
+            "lo": 0.4,
+            "hi": 0.5,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 5,
+            "lo": 0.5,
+            "hi": 0.6,
+            "count": 30,
+            "mean_conf": 0.5,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 6,
+            "lo": 0.6,
+            "hi": 0.7,
+            "count": 60,
+            "mean_conf": 0.6349631050669895,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 7,
+            "lo": 0.7,
+            "hi": 0.8,
+            "count": 180,
+            "mean_conf": 0.7316842280298548,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 8,
+            "lo": 0.8,
+            "hi": 0.9,
+            "count": 390,
+            "mean_conf": 0.845574811199345,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 9,
+            "lo": 0.9,
+            "hi": 1.0,
+            "count": 390,
+            "mean_conf": 0.9189263842306769,
+            "accuracy": 1.0
+          }
+        ],
+        "prediction_n": 120,
+        "prediction_ece": 0.0835,
+        "prediction_brier": 0.14836,
+        "prediction_brier_raw": 0.14836,
+        "prediction_brier_prior_baseline": 0.26632,
+        "prediction_brier_half_baseline": 0.25,
+        "prediction_bss_vs_prior": 0.4429,
+        "prediction_bss_vs_half": 0.4066,
+        "prediction_reliability": [
+          {
+            "bin": 0,
+            "lo": 0.0,
+            "hi": 0.1,
+            "count": 8,
+            "mean_conf": 0.07297751187457086,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 1,
+            "lo": 0.1,
+            "hi": 0.2,
+            "count": 14,
+            "mean_conf": 0.16227232713422043,
+            "accuracy": 0.07142857142857142
+          },
+          {
+            "bin": 2,
+            "lo": 0.2,
+            "hi": 0.3,
+            "count": 9,
+            "mean_conf": 0.24437853781657232,
+            "accuracy": 0.1111111111111111
+          },
+          {
+            "bin": 3,
+            "lo": 0.3,
+            "hi": 0.4,
+            "count": 15,
+            "mean_conf": 0.3360970820830389,
+            "accuracy": 0.26666666666666666
+          },
+          {
+            "bin": 4,
+            "lo": 0.4,
+            "hi": 0.5,
+            "count": 18,
+            "mean_conf": 0.4439943483033419,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "bin": 5,
+            "lo": 0.5,
+            "hi": 0.6,
+            "count": 12,
+            "mean_conf": 0.5399425337019649,
+            "accuracy": 0.5833333333333334
+          },
+          {
+            "bin": 6,
+            "lo": 0.6,
+            "hi": 0.7,
+            "count": 11,
+            "mean_conf": 0.6346719222521886,
+            "accuracy": 0.8181818181818182
+          },
+          {
+            "bin": 7,
+            "lo": 0.7,
+            "hi": 0.8,
+            "count": 8,
+            "mean_conf": 0.7497074929440302,
+            "accuracy": 0.75
+          },
+          {
+            "bin": 8,
+            "lo": 0.8,
+            "hi": 0.9,
+            "count": 14,
+            "mean_conf": 0.8518176730633523,
+            "accuracy": 0.9285714285714286
+          },
+          {
+            "bin": 9,
+            "lo": 0.9,
+            "hi": 1.0,
+            "count": 11,
+            "mean_conf": 0.9374160986567565,
+            "accuracy": 0.9090909090909091
+          }
+        ],
+        "causal_n": 390,
+        "causal_ece": 0.1597,
+        "causal_reliability": [
+          {
+            "bin": 0,
+            "lo": 0.0,
+            "hi": 0.1,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 1,
+            "lo": 0.1,
+            "hi": 0.2,
+            "count": 30,
+            "mean_conf": 0.11101,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 2,
+            "lo": 0.2,
+            "hi": 0.3,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 3,
+            "lo": 0.3,
+            "hi": 0.4,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 4,
+            "lo": 0.4,
+            "hi": 0.5,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 5,
+            "lo": 0.5,
+            "hi": 0.6,
+            "count": 30,
+            "mean_conf": 0.502296,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 6,
+            "lo": 0.6,
+            "hi": 0.7,
+            "count": 30,
+            "mean_conf": 0.618723,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 7,
+            "lo": 0.7,
+            "hi": 0.8,
+            "count": 30,
+            "mean_conf": 0.796556,
+            "accuracy": 1.0
+          },
+          {
+            "bin": 8,
+            "lo": 0.8,
+            "hi": 0.9,
+            "count": 0,
+            "mean_conf": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "bin": 9,
+            "lo": 0.9,
+            "hi": 1.0,
+            "count": 270,
+            "mean_conf": 0.9288885555555556,
+            "accuracy": 1.0
+          }
+        ]
+      },
+      "forecast": {
+        "n": 120,
+        "brier": 0.14836,
+        "brier_raw": 0.14836,
+        "ece": 0.0835,
+        "by_stress": {
+          "misleading_echo": {
+            "n": 30,
+            "brier": 0.15623,
+            "brier_raw": 0.15623,
+            "mean_prob": 0.479,
+            "mean_y": 0.4
+          },
+          "none": {
+            "n": 30,
+            "brier": 0.12692,
+            "brier_raw": 0.12692,
+            "mean_prob": 0.56,
+            "mean_y": 0.5333
+          },
+          "stale_noise": {
+            "n": 30,
+            "brier": 0.16032,
+            "brier_raw": 0.16032,
+            "mean_prob": 0.5102,
+            "mean_y": 0.5333
+          },
+          "true_echo": {
+            "n": 30,
+            "brier": 0.14998,
+            "brier_raw": 0.14998,
+            "mean_prob": 0.4435,
+            "mean_y": 0.4333
+          }
+        }
+      },
+      "causal": {
+        "true_edges": 300,
+        "asserted": 300,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "held_decoy_abstention_rate": 1.0,
+        "refuted_correct_rate": 1.0,
+        "causal_ece": 0.1597
+      },
+      "retrieval": {
+        "n": 60,
+        "recall@10": 1.0,
+        "mrr": 0.75,
+        "by_kind": {
+          "entity_link": {
+            "n": 30,
+            "recall@10": 1.0,
+            "mrr": 0.5
+          },
+          "lexical": {
+            "n": 30,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "all_visible": true
+      },
+      "contradiction": {
+        "planted": 90,
+        "detected": 90,
+        "detection_rate": 1.0,
+        "legit_transitions": 210,
+        "false_alarm_count": 0,
+        "false_alarm_rate": 0.0,
+        "extra_records": 30,
+        "extra_examples": [
+          {
+            "scenario_id": "test000",
+            "variable": "topic:青い栞の本当の持ち主",
+            "existing": "灯台",
+            "new": "開放中",
+            "resolution": "revised_to_new"
+          },
+          {
+            "scenario_id": "test001",
+            "variable": "topic:青色の発光体の本当の持ち主",
+            "existing": "承認",
+            "new": "ドック",
+            "resolution": "revised_to_new"
+          },
+          {
+            "scenario_id": "test002",
+            "variable": "topic:星の羅針盤の本当の持ち主",
+            "existing": "森の砦",
+            "new": "味方",
+            "resolution": "revised_to_new"
+          },
+          {
+            "scenario_id": "test003",
+            "variable": "topic:文庫本の本当の持ち主",
+            "existing": "反対",
+            "new": "賛成",
+            "resolution": "revised_to_new"
+          },
+          {
+            "scenario_id": "test004",
+            "variable": "topic:算盤の本当の持ち主",
+            "existing": "城下町",
+            "new": "許可",
+            "resolution": "revised_to_new"
+          }
+        ]
+      },
+      "duplicate_evidence": {
+        "n": 30,
+        "mean_p_wrong_inflation": -0.00132,
+        "max_inflation": -0.00132,
+        "examples": [
+          {
+            "qid": "test000_dup_probe",
+            "p_wrong_before": 0.65303,
+            "p_wrong_after": 0.65172,
+            "inflation": -0.00132
+          },
+          {
+            "qid": "test001_dup_probe",
+            "p_wrong_before": 0.65303,
+            "p_wrong_after": 0.65172,
+            "inflation": -0.00132
+          },
+          {
+            "qid": "test002_dup_probe",
+            "p_wrong_before": 0.65303,
+            "p_wrong_after": 0.65172,
+            "inflation": -0.00132
+          }
+        ]
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 60,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "deliberation": {
+        "labels": 180,
+        "matched": 180,
+        "recall": 1.0,
+        "emitted": 210,
+        "matched_emitted": 180,
+        "legit_extra_allowed": 30,
+        "precision_strict": 0.8571,
+        "precision_lenient": 1.0,
+        "by_type": {
+          "cannot_judge_yet": {
+            "labels": 60,
+            "matched": 60,
+            "recall": 1.0
+          },
+          "earlier_prediction_wrong": {
+            "labels": 30,
+            "matched": 30,
+            "recall": 1.0
+          },
+          "possible_concealment": {
+            "labels": 30,
+            "matched": 30,
+            "recall": 1.0
+          },
+          "related_to_previous_event": {
+            "labels": 30,
+            "matched": 30,
+            "recall": 1.0
+          },
+          "statement_action_contradiction": {
+            "labels": 30,
+            "matched": 30,
+            "recall": 1.0
+          }
+        },
+        "channel_completeness": 1.0,
+        "spoiler_unsafe": 0,
+        "mean_candidates": 7.0,
+        "scenarios": [
+          {
+            "scenario_id": "test000",
+            "candidates": 7,
+            "labels_hit": 6,
+            "labels_total": 6,
+            "extra": 1,
+            "raw": [
+              {
+                "type": "statement_action_contradiction",
+                "target": "stmt_action|アキ|美術館の門の状態|開催|灯台"
+              },
+              {
+                "type": "earlier_prediction_wrong",
+                "target": "prediction_error|test000_predB0"
+              },
+              {
+                "type": "possible_concealment",
+                "target": "conceal|ヒナ|美術館友の会の会合の可否|海岸|神社"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_causal|causal-155c02bd5f2b"
+              },
+              {
+                "type": "related_to_previous_event",
+                "target": "related|test000_hint1|test000_related_new"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge|topic:旧港の橋の点検結果"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_hint|q:test000_hint1"
+              }
+            ]
+          },
+          {
+            "scenario_id": "test001",
+            "candidates": 7,
+            "labels_hit": 6,
+            "labels_total": 6,
+            "extra": 1,
+            "raw": [
+              {
+                "type": "statement_action_contradiction",
+                "target": "stmt_action|イオ|実験棟の門の状態|承認|危険"
+              },
+              {
+                "type": "earlier_prediction_wrong",
+                "target": "prediction_error|test001_predB0"
+              },
+              {
+                "type": "possible_concealment",
+                "target": "conceal|ノア|科学班の会合の可否|ドック|観測デッキ"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_causal|causal-fb70dfda1c0b"
+              },
+              {
+                "type": "related_to_previous_event",
+                "target": "related|test001_hint1|test001_related_new"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge|topic:地下プラントの橋の点検結果"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_hint|q:test001_hint1"
+              }
+            ]
+          },
+          {
+            "scenario_id": "test002",
+            "candidates": 7,
+            "labels_hit": 6,
+            "labels_total": 6,
+            "extra": 1,
+            "raw": [
+              {
+                "type": "statement_action_contradiction",
+                "target": "stmt_action|アル|魔法学院の門の状態|鉱山町|古戦場"
+              },
+              {
+                "type": "earlier_prediction_wrong",
+                "target": "prediction_error|test002_predB0"
+              },
+              {
+                "type": "possible_concealment",
+                "target": "conceal|ソラ|森の守り手の会合の可否|敵|味方"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_causal|causal-1819111932ad"
+              },
+              {
+                "type": "related_to_previous_event",
+                "target": "related|test002_hint1|test002_related_new"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge|topic:鉱山町の橋の点検結果"
+              },
+              {
+                "type": "cannot_judge_yet",
+                "target": "cannot_judge_hint|q:test002_hint1"
+              }
+            ]
+          }
+        ]
+      },
+      "recovery": {
+        "n_probes": 60,
+        "wrong_onset_n": 60,
+        "recovered_n": 60,
+        "recovery_rate_among_wrong": 1.0,
+        "never_wrong_n": 0,
+        "mean_recovery_ms": 38000.0,
+        "median_recovery_ms": 38000.0,
+        "mean_recovery_steps": 3.0,
+        "final_correct_rate_all": 1.0,
+        "by_kind": {
+          "duplicate_echo": {
+            "n": 30,
+            "wrong_onset": 30,
+            "recovered": 30,
+            "final_correct": 30
+          },
+          "retraction": {
+            "n": 30,
+            "wrong_onset": 30,
+            "recovered": 30,
+            "final_correct": 30
+          }
+        }
+      }
+    },
+    "stage7_full_structured": {
+      "dev": {
+        "accuracy": 1.0,
+        "paraphrase_accuracy": 1.0,
+        "ece": 0.1293,
+        "future_leak_count": 0
+      },
+      "test": {
+        "accuracy": 1.0,
+        "paraphrase_accuracy": 1.0,
+        "ece": 0.1293,
+        "future_leak_count": 0,
+        "guard_audit_n": 240,
+        "guard_audit_failures": 0
+      }
+    },
+    "aozora_full_structured": {
+      "qa": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "answerable_n": 50,
+        "answerable_accuracy": 1.0,
+        "answered_n": 50,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 1.0,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 1.0
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 1.0
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 1.0
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1562,
+        "cpu_ms_per_qa": 2.6042,
+        "snapshot_json_bytes_total": 514450,
+        "snapshot_gzip_bytes_total": 45077,
+        "peak_rss_mb": 68.9
+      }
+    },
+    "longvideo_full_structured": {
+      "variant": "full",
+      "fixtures": 12,
+      "events": 215,
+      "teacher_causal_events": 4,
+      "teacher_causal_covered": 2,
+      "teacher_causal_coverage": 0.5,
+      "causal_edges_total": 4,
+      "causal_asserted_total": 0,
+      "causal_candidate_held_total": 0,
+      "teacher_anchored_edges": 2,
+      "teacher_anchored_edges_supported_or_candidate": 0,
+      "cue_derived_edges": 2,
+      "cue_derived_asserted": 0,
+      "teacher_anchored_asserted": 0,
+      "hints_registered": 1,
+      "teacher_hints": 1,
+      "predictions_registered": 1,
+      "teacher_predictions": 1,
+      "open_questions_total": 1,
+      "deliberation_candidates_total": 1,
+      "deliberation_types": {
+        "cannot_judge_yet": 1
+      },
+      "nodes_by_type": {
+        "entity": 242,
+        "event": 215,
+        "person": 86
+      },
+      "relations_by_type": {
+        "agent": 130,
+        "before": 317,
+        "talks_to": 166
+      },
+      "relations_total": 613,
+      "visibility_violations": 0,
+      "chunked": {
+        "fixtures": 6,
+        "events": 139,
+        "relations": 417,
+        "teacher_covered": 2,
+        "teacher_causal": 4,
+        "causal_edges": 4
+      },
+      "single": {
+        "fixtures": 6,
+        "events": 76,
+        "relations": 196,
+        "teacher_covered": 0,
+        "teacher_causal": 0,
+        "causal_edges": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.5625,
+        "cpu_ms_per_event": 2.6163,
+        "events_per_sec": 382.2,
+        "snapshot_json_bytes_total": 769851,
+        "snapshot_gzip_bytes_total": 71563
+      }
+    }
+  },
+  "wall_seconds": 42.12
+}

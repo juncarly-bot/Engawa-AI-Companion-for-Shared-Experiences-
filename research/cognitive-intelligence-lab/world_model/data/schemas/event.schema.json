@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/dwb-observation-event-v1.json",
+  "title": "Engawa Dynamic World Model — Normalised Observation Event v1",
+  "description": "Unified input event for the scene graph, belief store, causal engine, prediction ledger and deliberation. media_ms is the event time in the story/media timeline; available_ms is the replay time at which the information became knowable. Inference may only use events with available_ms <= now_ms and media_ms <= cap_ms.",
+  "type": "object",
+  "required": ["event_id", "event_type", "media_ms"],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {
+      "type": "string",
+      "enum": ["location", "possession", "emotion", "relation", "member_of", "action", "dialogue", "appearance", "scene", "past_reference", "summary", "causal_goal", "causal_claim", "causal_evidence", "foreshadow_hint", "payoff", "prediction", "prediction_revision", "prediction_evidence", "issue", "resolution", "observation", "confirmation", "statement", "claim", "retraction", "temporal", "other"]
+    },
+    "text": {"type": "string"},
+    "media_ms": {"type": "integer", "minimum": 0},
+    "available_ms": {"type": ["integer", "null"], "minimum": 0, "description": "Defaults to media_ms. Must be >= media_ms (delayed observations are legal)."},
+    "source": {"type": "string", "description": "Source identifier, e.g. sensor:cam_a, doc:archive1, witness:多襄丸, teacher:session, inference:analyst."},
+    "source_type": {"type": "string", "enum": ["sensor", "document", "direct", "teacher", "testimony", "witness", "rumor", "inference", "system", "unknown"]},
+    "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "state": {"type": "string", "enum": ["observed", "inferred", "uncertain", "retracted", "confirmed", "misrecognition", "predicted"], "description": "Input claim status. 'uncertain' becomes weak non-transition evidence; 'retracted'/'misrecognition' are never ingested as evidence. Internal belief statuses are confirmed_fact/observed/inferred/predicted/misrecognition/unresolved/retracted."},
+    "supersedes_event_id": {"type": ["string", "null"], "description": "Explicit state revision (legitimate state change; not counted as a contradiction)."},
+    "retracts_event_id": {"type": ["string", "null"], "description": "Withdraws/corrects an earlier claim (processed only when contradiction handling is enabled)."},
+    "expires_at": {"type": ["integer", "null"], "minimum": 0, "description": "Validity end in media time; expired evidence is excluded from current beliefs but kept for history."},
+    "entity_ids": {"type": "array", "items": {"type": "string"}},
+    "attrs": {
+      "type": "object",
+      "description": "Structured payload. Known keys by event type: location{person,place}; possession{owner,object}; emotion{person,emotion}; relation{a,b,relation∈cooperates|conflicts|talks_to|near}; member_of{person,organization}; statement/claim/observation/confirmation{topic,value,speaker?}; action{person,topic?,value?,speaker?}; causal_goal{person,cause,place?,effect?,effect_event_id?}; causal_claim{cause,effect,cause_event_id?,effect_event_id?,claim_type∈cause|mechanism|necessity|sufficiency,polarity∈support|refute,implicit?}; causal_evidence{cause,effect,kind∈covariation|counterevidence|cause_without_effect|effect_without_cause|cooccurrence|absence|mechanism|temporal,counts?,blocking?}; foreshadow_hint{hint}; payoff{hint,outcome,kind?,proposition_id?,occurs?,resolves_prediction?}; issue{issue}; resolution{resolves,resolution}; prediction/prediction_revision{person|predictor,proposition,proposition_id?,probability,target_ms?,supersedes_event_id?}; prediction_evidence{proposition,proposition_id?,direction∈support|oppose,strength,base_rate?,target_ms?}; retraction{target via retracts_event_id}.",
+      "additionalProperties": true
+    },
+    "derived_from": {"type": "array", "items": {"type": "string"}, "description": "Evidence ids this event was derived from. Derived evidence shares root observations and is not counted as independent corroboration."},
+    "lineage_roots": {"type": "array", "items": {"type": "string"}, "description": "Explicit root-observation set (e.g. retellings of the same underlying source)."},
+    "independence_key": {"type": ["string", "null"], "description": "Optional explicit lineage group key."},
+    "origin": {"type": "string", "description": "synthetic | stage7 | long_video | aozora | user | engine"}
+  }
+}

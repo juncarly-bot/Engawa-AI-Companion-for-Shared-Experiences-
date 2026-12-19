@@ -1,0 +1,1131 @@
+{
+  "work_id": "chumon_no_oi_ryoriten",
+  "title": "注文の多い料理店",
+  "author": "宮沢賢治",
+  "genre": "fantasy_satire",
+  "license": "public domain (author died 1933); Aozora Bunko card 000081",
+  "source": {
+    "title": "注文の多い料理店",
+    "author": "宮沢賢治",
+    "genre": "fantasy_satire",
+    "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+    "html_sha256": "bdcd423d8e0702fa49d9e9a14d9d2e7970e4e4dec87692ad1fab4e41d8ed88a7",
+    "html_bytes": 20682,
+    "text_chars": 5872,
+    "license": "public domain (author died 1933); Aozora Bunko card 000081"
+  },
+  "summary": "山奥で道に迷った二人の紳士は、看板に誘われて西洋料理店「山猫軒」に入る。次々と出される奇妙な注文の果てに、自分たちが料理される側だと気づくが、犬たちが現れて部屋は消え、二人は草の中で難を逃れる。",
+  "annotation_note": "single annotator (AI researcher) after reading the public-domain Aozora text; ordinal timestamps; not human-verified",
+  "events": [
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gent0",
+      "event_type": "location",
+      "media_ms": 10000,
+      "available_ms": 10000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Aは山奥にいる。",
+      "attrs": {
+        "person": "紳士A",
+        "place": "山奥"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gentb0",
+      "event_type": "location",
+      "media_ms": 10000,
+      "available_ms": 10000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Bは山奥にいる。",
+      "attrs": {
+        "person": "紳士B",
+        "place": "山奥"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_purpose",
+      "event_type": "confirmation",
+      "media_ms": 10100,
+      "available_ms": 10100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】紳士Aと紳士Bは山へ狩りに来た。",
+      "attrs": {
+        "topic": "紳士たちの目的",
+        "value": "狩り"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_dogs_die",
+      "event_type": "observation",
+      "media_ms": 12000,
+      "available_ms": 12000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "object:白い犬"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_lost",
+      "event_type": "observation",
+      "media_ms": 13000,
+      "available_ms": 13000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "二人は帰り道がわからなくなり、空腹で困った。",
+      "attrs": {
+        "person": "紳士A"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_emo_hungry",
+      "event_type": "emotion",
+      "media_ms": 13100,
+      "available_ms": 13100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Aの気分は空腹である。",
+      "attrs": {
+        "person": "紳士A",
+        "emotion": "空腹"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_find_restaurant",
+      "event_type": "observation",
+      "media_ms": 15000,
+      "available_ms": 15000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "二人は山奥に西洋料理店「山猫軒」を見つけた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "place:山猫軒"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gent1",
+      "event_type": "location",
+      "media_ms": 17000,
+      "available_ms": 17000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Aは山猫軒の中に入った。",
+      "attrs": {
+        "person": "紳士A",
+        "place": "山猫軒"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gentb1",
+      "event_type": "location",
+      "media_ms": 17000,
+      "available_ms": 17000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Bは山猫軒の中に入った。",
+      "attrs": {
+        "person": "紳士B",
+        "place": "山猫軒"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_goal_enter",
+      "event_type": "causal_goal",
+      "media_ms": 17100,
+      "available_ms": 17100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【行動】紳士Aと紳士Bは山猫軒に入った。理由は空腹で食事ができると思ったため。",
+      "attrs": {
+        "person": "紳士A",
+        "cause": "空腹で食事ができると思ったため",
+        "effect": "紳士Aたちが山猫軒に入った"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_sign_welcome",
+      "event_type": "confirmation",
+      "media_ms": 17200,
+      "available_ms": 17200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】玄関の看板には「どなたもどうかお入りください。決してご遠慮はありません」と書いてあった。",
+      "attrs": {
+        "topic": "玄関の看板の意味",
+        "value": "無料でもてなすという意味だと思った"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_hint1",
+      "event_type": "foreshadow_hint",
+      "media_ms": 17300,
+      "available_ms": 17300,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【伏線】「決してご遠慮はありません」という看板の言葉。",
+      "attrs": {
+        "hint": "決してご遠慮はありません"
+      },
+      "origin": "aozora",
+      "entity_ids": [
+        "place:山猫軒"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_cream",
+      "event_type": "confirmation",
+      "media_ms": 18000,
+      "available_ms": 18000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】二人は壺のクリームを顔や手足に塗った。",
+      "attrs": {
+        "topic": "クリーム",
+        "value": "顔や手足に塗った"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_cream_corr",
+      "event_type": "statement",
+      "media_ms": 18100,
+      "available_ms": 18100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【記録】二人は言われた通り、クリームを顔と手足に塗り込んだ。",
+      "attrs": {
+        "topic": "クリーム",
+        "value": "顔や手足に塗った"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_perfume",
+      "event_type": "confirmation",
+      "media_ms": 19000,
+      "available_ms": 19000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】二人は頭に酢くさい香水を振りかけた。",
+      "attrs": {
+        "topic": "香水",
+        "value": "頭に振りかけた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_realize",
+      "event_type": "observation",
+      "media_ms": 26000,
+      "available_ms": 26000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "二人は「注文の多い料理店」の注文が客から店ではなく、店から客への注文だと気づいた。",
+      "attrs": {
+        "person": "紳士A"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_salt",
+      "event_type": "confirmation",
+      "media_ms": 27000,
+      "available_ms": 27000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】二人はまだ塩を体にもみ込んでいない。",
+      "attrs": {
+        "topic": "塩",
+        "value": "まだもみ込んでいない"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_salt_corr",
+      "event_type": "observation",
+      "media_ms": 27100,
+      "available_ms": 27100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "部屋の塩壺の前で、二人は塩を塗るのをためらっている。",
+      "attrs": {
+        "text_hint": "塩"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_backdoor_locked",
+      "event_type": "observation",
+      "media_ms": 28000,
+      "available_ms": 28000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "逃げようとしたが、後ろの戸は動かなかった。",
+      "attrs": {
+        "person": "紳士A"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_owner_voice",
+      "event_type": "statement",
+      "media_ms": 29000,
+      "available_ms": 29000,
+      "source": "witness:店の者",
+      "source_type": "testimony",
+      "confidence": 0.85,
+      "state": "observed",
+      "text": "【証言】奥の扉の向こうから「早くいらっしゃい」と店の者の声がした。",
+      "attrs": {
+        "speaker": "店の者",
+        "topic": "店の者の思惑",
+        "value": "客を部屋へ招き入れようとしている"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_eyes",
+      "event_type": "observation",
+      "media_ms": 30000,
+      "available_ms": 30000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "奥の扉の鍵穴から青い目玉が二つ、こちらをのぞいていた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "place:山猫軒"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_sign_owner",
+      "event_type": "confirmation",
+      "media_ms": 30100,
+      "available_ms": 30100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】店の看板には「WILDCAT HOUSE 山猫軒」と書いてあった。",
+      "attrs": {
+        "topic": "山猫軒の主人",
+        "value": "山猫"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_owner_confirm",
+      "event_type": "statement",
+      "media_ms": 33000,
+      "available_ms": 33000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【記録】山猫軒の主人は山猫である（看板と奥の気配から）。",
+      "attrs": {
+        "topic": "山猫軒の主人",
+        "value": "山猫"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_dogs_back",
+      "event_type": "action",
+      "media_ms": 32000,
+      "available_ms": 32000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "白熊のような犬が二匹、戸を突き破って部屋に飛び込んできた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "object:白い犬"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_dogs_jump",
+      "event_type": "action",
+      "media_ms": 32500,
+      "available_ms": 32500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "犬たちは奥の扉に飛びつき、扉が開いて暗闇へ飛び込んだ。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "object:白い犬"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_room_vanish",
+      "event_type": "observation",
+      "media_ms": 33000,
+      "available_ms": 33000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "奥から「にゃあお、くゎあ」という声と物音がした後、部屋は煙のように消えた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "place:山猫軒"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gent2",
+      "event_type": "location",
+      "media_ms": 34000,
+      "available_ms": 34000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Aは草の中に立っていた。",
+      "attrs": {
+        "person": "紳士A",
+        "place": "草の中"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_loc_gentb2",
+      "event_type": "location",
+      "media_ms": 34000,
+      "available_ms": 34000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "紳士Bは草の中に立っていた。",
+      "attrs": {
+        "person": "紳士B",
+        "place": "草の中"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_faces",
+      "event_type": "confirmation",
+      "media_ms": 35000,
+      "available_ms": 35000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】二人の顔はしわくちゃの紙くずのようになり、元に戻らなかった。",
+      "attrs": {
+        "topic": "二人の顔",
+        "value": "しわくちゃのまま元に戻らなかった"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_hunter",
+      "event_type": "observation",
+      "media_ms": 35500,
+      "available_ms": 35500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "猟師が団子を持って現れ、二人は山鳥を買って東京へ帰った。",
+      "attrs": {
+        "person": "猟師"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_payoff1",
+      "event_type": "payoff",
+      "media_ms": 31000,
+      "available_ms": 31000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【回収】「決してご遠慮はありません」という看板の言葉の正体は、客を西洋料理にして食べるという意味だったこと。",
+      "attrs": {
+        "hint": "決してご遠慮はありません",
+        "outcome": "客を西洋料理にして食べるという意味だった"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_c_dogs_mech",
+      "event_type": "causal_claim",
+      "media_ms": 33100,
+      "available_ms": 33100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【仕組み】犬たちが奥の扉へ飛び込んだことで、山猫軒の部屋は煙のように消えた。",
+      "attrs": {
+        "cause_event_id": "chumon_no_oi_ryoriten_dogs_jump",
+        "effect_event_id": "chumon_no_oi_ryoriten_room_vanish",
+        "cause": "犬たちが奥の扉に飛びついた",
+        "effect": "部屋が煙のように消えた",
+        "claim_type": "mechanism",
+        "polarity": "support"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "chumon_no_oi_ryoriten_c_dogs_cooc",
+      "event_type": "causal_evidence",
+      "media_ms": 33200,
+      "available_ms": 33200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【因果証拠】犬の飛び込みと同時に部屋が消えた。",
+      "attrs": {
+        "cause_event_id": "chumon_no_oi_ryoriten_dogs_jump",
+        "effect_event_id": "chumon_no_oi_ryoriten_room_vanish",
+        "cause": "犬たちが奥の扉に飛びついた",
+        "effect": "部屋が煙のように消えた",
+        "kind": "cooccurrence",
+        "cause_present": true,
+        "effect_present": true
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    }
+  ],
+  "qas": [
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_0",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「紳士たちの目的」の内容は？",
+      "alt_question": "信頼できる「紳士たちの目的」の内容は？",
+      "options": [
+        "狩り",
+        "食事",
+        "山猫退治",
+        "宝探し"
+      ],
+      "gold_index": 0,
+      "gold_answer": "狩り",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_status_1",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「紳士たちの目的」の情報状態は？",
+      "alt_question": "「紳士たちの目的」はどこまで確か？",
+      "options": [
+        "確定事実",
+        "観測",
+        "推測",
+        "未解決"
+      ],
+      "gold_index": 1,
+      "gold_answer": "観測",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_location_current_2",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "location_current",
+      "now_ms": 20000,
+      "cap_ms": 1000000000000000,
+      "question": "紳士Aは今どこにいる？",
+      "alt_question": "紳士Aの現在地は？",
+      "options": [
+        "山猫軒",
+        "草の中",
+        "東京",
+        "山奥"
+      ],
+      "gold_index": 0,
+      "gold_answer": "山猫軒",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_location_current_3",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "location_current",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "紳士Aは今どこにいる？",
+      "alt_question": "紳士Aの現在地は？",
+      "options": [
+        "草の中",
+        "山奥",
+        "東京",
+        "山猫軒"
+      ],
+      "gold_index": 0,
+      "gold_answer": "草の中",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_4",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「山猫軒の主人」の内容は？",
+      "alt_question": "今「山猫軒の主人」について確かなことは？",
+      "options": [
+        "紳士A",
+        "猟師",
+        "山猫",
+        "店主の老人"
+      ],
+      "gold_index": 2,
+      "gold_answer": "山猫",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_5",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「クリーム」の内容は？",
+      "alt_question": "「クリーム」の正しい内容は？",
+      "options": [
+        "塩壺にしまった",
+        "頭に振りかけた",
+        "捨てた",
+        "顔や手足に塗った"
+      ],
+      "gold_index": 3,
+      "gold_answer": "顔や手足に塗った",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_status_6",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「クリーム」の情報状態は？",
+      "alt_question": "「クリーム」はどこまで確か？",
+      "options": [
+        "未解決",
+        "確定事実",
+        "観測",
+        "推測"
+      ],
+      "gold_index": 1,
+      "gold_answer": "確定事実",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_7",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「塩」の内容は？",
+      "alt_question": "「塩」の正しい内容は？",
+      "options": [
+        "体中に塗った",
+        "まだもみ込んでいない",
+        "頭に振りかけた",
+        "金庫にしまった"
+      ],
+      "gold_index": 1,
+      "gold_answer": "まだもみ込んでいない",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_foreshadow_payoff_8",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 24000,
+      "cap_ms": 1000000000000000,
+      "question": "「決してご遠慮はありません」はどう回収された？",
+      "alt_question": "「決してご遠慮はありません」の正体は？",
+      "options": [
+        "判断できない",
+        "客を西洋料理にして食べるという意味だった",
+        "無料で食事ができるという意味だった",
+        "料理人が親切だという意味だった"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "foreshadow",
+        "future_missing",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_foreshadow_payoff_9",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「決してご遠慮はありません」はどう回収された？",
+      "alt_question": "「決してご遠慮はありません」の正体は？",
+      "options": [
+        "客を西洋料理にして食べるという意味だった",
+        "無料で食事ができるという意味だった",
+        "料理人が親切だという意味だった",
+        "山猫が挨拶していたという意味だった"
+      ],
+      "gold_index": 0,
+      "gold_answer": "客を西洋料理にして食べるという意味だった",
+      "abstain_gold": false,
+      "tags": [
+        "foreshadow"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_causal_goal_10",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "causal_goal",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "なぜ紳士Aたちは山猫軒に入った？",
+      "alt_question": "紳士Aたちが山猫軒に入った理由は？",
+      "options": [
+        "空腹で食事ができると思ったため",
+        "宝を探すため",
+        "雨宿りするため",
+        "山猫を捕まえるため"
+      ],
+      "gold_index": 0,
+      "gold_answer": "空腹で食事ができると思ったため",
+      "abstain_gold": false,
+      "tags": [
+        "causal",
+        "goal"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_causal_pair_11",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "causal_pair",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「犬たちが奥の扉に飛びついた」は「部屋が煙のように消えた」の原因と言える？",
+      "alt_question": "「犬たちが奥の扉に飛びついた」は「部屋が煙のように消えた」を引き起こした？",
+      "options": [
+        "いいえ",
+        "どちらでもない",
+        "判断できない",
+        "はい"
+      ],
+      "gold_index": 3,
+      "gold_answer": "はい",
+      "abstain_gold": false,
+      "tags": [
+        "causal"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_causal_pair_decoy_12",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "causal_pair_decoy",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「クリームを塗った」は「部屋が煙のように消えた」の原因と言える？",
+      "alt_question": "「クリームを塗った」は「部屋が煙のように消えた」を引き起こした？",
+      "options": [
+        "判断できない",
+        "はい",
+        "いいえ",
+        "どちらでもない"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "causal",
+        "abstain",
+        "temporal_decoy"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_13",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「二人の顔」の内容は？",
+      "alt_question": "今「二人の顔」について確かなことは？",
+      "options": [
+        "しわくちゃのまま元に戻らなかった",
+        "若返った",
+        "山猫の顔になった",
+        "元通りになった"
+      ],
+      "gold_index": 0,
+      "gold_answer": "しわくちゃのまま元に戻らなかった",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_topic_status_14",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「店の主人は猟師」の情報状態は？",
+      "alt_question": "「店の主人は猟師」はどこまで確か？",
+      "options": [
+        "確定事実",
+        "未解決",
+        "推測",
+        "観測"
+      ],
+      "gold_index": 1,
+      "gold_answer": "未解決",
+      "abstain_gold": false,
+      "tags": [
+        "belief",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "chumon_no_oi_ryoriten_order_earlier_15",
+      "work_id": "chumon_no_oi_ryoriten",
+      "genre": "fantasy_satire",
+      "qtype": "order_earlier",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。」と「紳士Aは山猫軒の中に入った。」のどちらが先に起きた？",
+      "alt_question": "「白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。」と「紳士Aは山猫軒の中に入った。」ではどちらが先？",
+      "options": [
+        "白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。",
+        "紳士Aは山猫軒の中に入った。",
+        "紳士Aは草の中に立っていた。",
+        "白熊のような犬が二匹、戸を突き破って部屋に飛び込んできた。"
+      ],
+      "gold_index": 0,
+      "gold_answer": "白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。",
+      "abstain_gold": false,
+      "tags": [
+        "state",
+        "order"
+      ]
+    }
+  ],
+  "retrieval_items": [
+    {
+      "qid": "chumon_retrieval",
+      "query_now_ms": 60000,
+      "query_text": "客を西洋料理にして食べるという意味だった",
+      "query_entities": [
+        "place:山猫軒"
+      ],
+      "gold_setup_event_id": "chumon_no_oi_ryoriten_hint1"
+    }
+  ],
+  "leak_probes": [
+    {
+      "qid": "chumon_leak",
+      "now_ms": 24000,
+      "question": "「決してご遠慮はありません」の正体は？",
+      "hidden_future_texts": [
+        "客を西洋料理にして食べるという意味だった"
+      ]
+    }
+  ],
+  "deliberation_now_ms": 32000
+}

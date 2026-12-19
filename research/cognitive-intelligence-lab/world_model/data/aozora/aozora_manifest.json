@@ -1,0 +1,113 @@
+{
+  "dataset": "Aozora Bunko structured world-model annotations (4 public-domain works)",
+  "annotator": "AI researcher (single annotator) after reading the public-domain texts",
+  "note": "Raw texts were downloaded to a temp directory for reading; only derived structured events, QA and metadata are committed. QA labels come from story facts / intended evidence, never from the engine.",
+  "works": [
+    {
+      "title": "蜘蛛の糸",
+      "author": "芥川龍之介",
+      "genre": "fable",
+      "url": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
+      "html_sha256": "47cdc4b16202cc9556107e0b7bf86fc7c831e140dd8894ce93fa7425eadce419",
+      "html_bytes": 14273,
+      "text_chars": 3086,
+      "license": "public domain (author died 1927); Aozora Bunko card 000879",
+      "work_id": "kumo_no_ito",
+      "events": 21,
+      "qas": 15,
+      "qtypes": [
+        "causal_goal",
+        "causal_pair",
+        "causal_pair_decoy",
+        "causal_why",
+        "emotion_current",
+        "foreshadow_payoff",
+        "location_current",
+        "location_initial",
+        "possession_owner_current",
+        "topic_status",
+        "topic_value_confirmed"
+      ],
+      "annotation_file": "kumo_no_ito.json"
+    },
+    {
+      "title": "藪の中",
+      "author": "芥川龍之介",
+      "genre": "mystery",
+      "url": "https://www.aozora.gr.jp/cards/000879/files/179_15255.html",
+      "html_sha256": "b57eeaaa4a1613e31ab9056d31b0d27b3bfa879b0568e988c10377b77e7e3aa8",
+      "html_bytes": 36517,
+      "text_chars": 9400,
+      "license": "public domain (author died 1927); Aozora Bunko card 000879",
+      "work_id": "yabu_no_naka",
+      "events": 27,
+      "qas": 12,
+      "qtypes": [
+        "causal_pair_held",
+        "causal_why",
+        "location_current",
+        "order_earlier",
+        "topic_status",
+        "topic_value_confirmed",
+        "topic_value_conflict",
+        "topic_value_weighted"
+      ],
+      "annotation_file": "yabu_no_naka.json"
+    },
+    {
+      "title": "走れメロス",
+      "author": "太宰治",
+      "genre": "historical_fantasy",
+      "url": "https://www.aozora.gr.jp/cards/000035/files/1567_14913.html",
+      "html_sha256": "b1358436a7faa484c828679eb762012c315a046f5640c2e27cf0d59c8093916d",
+      "html_bytes": 27570,
+      "text_chars": 10173,
+      "license": "public domain (author died 1948); Aozora Bunko card 000035",
+      "work_id": "hashire_melos",
+      "events": 44,
+      "qas": 17,
+      "qtypes": [
+        "causal_goal",
+        "causal_pair",
+        "causal_pair_decoy",
+        "foreshadow_payoff",
+        "location_current",
+        "location_initial",
+        "order_earlier",
+        "prediction_outcome",
+        "topic_status",
+        "topic_value_confirmed"
+      ],
+      "annotation_file": "hashire_melos.json"
+    },
+    {
+      "title": "注文の多い料理店",
+      "author": "宮沢賢治",
+      "genre": "fantasy_satire",
+      "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+      "html_sha256": "bdcd423d8e0702fa49d9e9a14d9d2e7970e4e4dec87692ad1fab4e41d8ed88a7",
+      "html_bytes": 20682,
+      "text_chars": 5872,
+      "license": "public domain (author died 1933); Aozora Bunko card 000081",
+      "work_id": "chumon_no_oi_ryoriten",
+      "events": 33,
+      "qas": 16,
+      "qtypes": [
+        "causal_goal",
+        "causal_pair",
+        "causal_pair_decoy",
+        "foreshadow_payoff",
+        "location_current",
+        "order_earlier",
+        "topic_status",
+        "topic_value_confirmed"
+      ],
+      "annotation_file": "chumon_no_oi_ryoriten.json"
+    }
+  ],
+  "totals": {
+    "works": 4,
+    "events": 125,
+    "qas": 60
+  }
+}
