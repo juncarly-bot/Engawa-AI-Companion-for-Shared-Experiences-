@@ -27,6 +27,8 @@ final class Ai {
 
     /** Mode without any generative model (the successor of the retired on-device Qwen). Nothing leaves the device. */
     static final String DEVICE = "device";
+    /** E2E-004: honest first-run default: on-device nonverbal companion (no canned demo, no cloud, no on-device LLM). */
+    static final String DEFAULT_MODE = DEVICE;
     static final String DEVICE_ONLY = "端末内のみで過ごしています。AI との会話には設定で DeepSeek などを選んでください";
     static final String OFFLINE_ONLY = "オフライン中は AI との会話を使えません。生活・表情・記憶は端末内で続きます";
 
@@ -93,7 +95,7 @@ final class Ai {
      * the persona, life, feelings, memory and body keep running on the device in both cases.
      */
     static boolean generative(Store s) {
-        String mode = s.text("mode", "mock");
+        String mode = s.text("mode", DEFAULT_MODE);
         if (DEVICE.equals(mode)) return false;
         return !(flash(s) && s.flag("offline"));
     }
@@ -102,13 +104,13 @@ final class Ai {
 
     private static String execute(Store store, Request request, Job job, Consumer<String> progress) throws Exception {
         if (job.cancelled) throw new IOException("停止");
-        if (DEVICE.equals(store.text("mode", "mock"))) throw new IllegalArgumentException(DEVICE_ONLY);
+        if (DEVICE.equals(store.text("mode", DEFAULT_MODE))) throw new IllegalArgumentException(DEVICE_ONLY);
         if (flash(store) && store.flag("offline")) throw new IllegalArgumentException(OFFLINE_ONLY);
         return online(store, request, job, progress);
     }
 
     private static String online(Store store,Request request,Job job,Consumer<String> progress)throws Exception{
-        String mode = store.text("mode", "mock");
+        String mode = store.text("mode", DEFAULT_MODE);
         if (mode.equals("mock")) return mock(request);
         if (store.flag("offline")) mode = "local";
         if (mode.equals("auto")) mode = request.task.equals("observe") || request.user.length() < 100

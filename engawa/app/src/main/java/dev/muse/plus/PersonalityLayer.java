@@ -78,6 +78,12 @@ final class PersonalityLayer {
         if (item != null) pending.markSpoken(item);
     }
 
+    /** Deletion integrity: forget work-bound held speech and any stale scene-bound held remarks. */
+    void forgetWork(String work) {
+        pending.purgeWork(work);
+        pending.clearSceneBound();
+    }
+
     /** Speech stays suppressed this tick, but the nonverbal reaction keeps the character expressive. */
     AutonomyActions.Selection suppressSelection(AutonomyActions.Selection sel, AutonomyTypes.Packet p,
                                                 AutonomyTypes.DriveState e, String fallbackEmotion, boolean revised,

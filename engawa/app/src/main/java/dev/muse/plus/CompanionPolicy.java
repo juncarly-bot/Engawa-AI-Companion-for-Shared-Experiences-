@@ -210,9 +210,10 @@ final class CompanionPolicy {
         boolean silentPreferred = Rules.preferSilent(settings.preferSilent(), s.activity(), p.act());
         List<String> blockers = new ArrayList<>(), voiceBlockers = new ArrayList<>();
         if (p.frameAge() >= 12000) blockers.add("観察が古い");
-        // Lively: user speech, dialogue in the media and tense moments silence the voice, not the bubble.
+        // E2E-012: while the user is speaking, lively mode must hold the bubble too (voice AND bubble); media dialogue
+        // and tense scenes keep silencing only the voice in lively mode.
+        if (s.userSpeaking()) blockers.add("利用者が話している");
         List<String> interrupt = lively ? voiceBlockers : blockers;
-        if (s.userSpeaking()) interrupt.add("利用者が話している");
         if (s.mediaDialogue()) interrupt.add("再生音の会話中");
         if (s.tense()) interrupt.add("緊迫した場面の直後");
         if (!p.paceReady()) blockers.add("前回の発言から間もない");

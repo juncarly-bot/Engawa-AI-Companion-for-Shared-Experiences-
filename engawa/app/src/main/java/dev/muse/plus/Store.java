@@ -31,6 +31,9 @@ final class Store extends SQLiteOpenHelper {
     }
     /** Phase 10 privacy audit: bumped whenever a permission/consent preference changes so caches fail closed. */
     private final java.util.concurrent.atomic.AtomicLong privacyGeneration = new java.util.concurrent.atomic.AtomicLong();
+    /** E2E-003: bumped by clearAll so queued/delayed writers from the previous generation fail closed. */
+    private final java.util.concurrent.atomic.AtomicLong clearEpoch = new java.util.concurrent.atomic.AtomicLong();
+    long clearEpoch() { return clearEpoch.get(); }
     static final java.util.Set<String> PRIVACY_KEYS = java.util.Set.of("allow", "deny", "ordinaryApps", "observe",
             "audioContext", "playbackWords", "yamnet", "shareContext", "observeVision", "cloudVision", "localVision",
             "ocrStaticReuse", "ocrChinese");
@@ -48,7 +51,7 @@ final class Store extends SQLiteOpenHelper {
     }
 
     boolean localAudioOnly() {
-        return flag("offline") || text("mode", "mock").equals(Ai.DEVICE);
+        return flag("offline") || text("mode", Ai.DEFAULT_MODE).equals(Ai.DEVICE);
     }
     private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
     static final int VERSION = 4;
@@ -355,6 +358,8 @@ final class Store extends SQLiteOpenHelper {
     }
     @android.annotation.SuppressLint("ApplySharedPref") // Erasure must persist before reporting completion.
     synchronized void clearAll() {
+        // Invalidate every queued/delayed writer (AutonomyHost close/60 s save, forgetWork threads) before erasing.
+        clearEpoch.incrementAndGet();
         SQLiteDatabase db = getWritableDatabase();
         // This PRAGMA returns a row, which execSQL rejects on Android ("Queries can be performed using ... rawQuery").
         try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }
@@ -365,6 +370,7 @@ final class Store extends SQLiteOpenHelper {
         archive = null;
         MemorySink sink = memorySink;
         if (sink != null) sink.onCleared();
+        try { EventTimeline.onStoreCleared(); } catch (RuntimeException ignored) {}
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
     }
 

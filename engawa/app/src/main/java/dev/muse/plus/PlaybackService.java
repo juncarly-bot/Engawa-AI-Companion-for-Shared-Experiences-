@@ -28,7 +28,7 @@ public final class PlaybackService extends Service {
     private long pausedAt;
     private static final long ENGINE_IDLE_UNLOAD_MS=300_000L;
     private static final long POLL_MS=3_000L;
-    private static volatile PlaybackService active;
+    static volatile PlaybackService active;
     private boolean pollScheduled;
     private final Runnable pollRunnable=()->{pollScheduled=false;pollOnce();};
     /** Phase 9 item 4: route/AEC aware echo guard. Current capture is playback-only (no microphone path). */
@@ -218,8 +218,15 @@ public final class PlaybackService extends Service {
                     vad=vadSilenceGate.onBlock(peak/32768f)?SileroVadGate.State.quiet():vadGate.accept(block);
                 }else vad=vadGate.accept(block);
                 boolean active=vad.available()?vad.active():cue.busy();
-                echoDecision=echoGuard.observe(blockStart,new AudioEchoGuard.Inputs(false,aecAvailable,echoRoute,
-                        active,vad.available()?vad.probability():(cue.busy()?.5:0),cue.db(),0,-90,false,0,vad.onset()));
+                // E2E-005: playback capture stays playback-only. A separate push-to-talk microphone probe (MicInput)
+                // reports its own level and onset only while the user holds the voice button, so AudioEchoGuard can
+                // tell USER_MIC from PLAYBACK/echo instead of receiving a hard-coded micAvailable=false.
+                boolean micOn = MicInput.active();
+                double micProb = micOn ? MicInput.probability() : 0;
+                double micDb = micOn ? MicInput.rmsDb() : -90;
+                boolean micOnset = micOn && MicInput.consumeOnset();
+                echoDecision=echoGuard.observe(blockStart,new AudioEchoGuard.Inputs(micOn,aecAvailable || MicInput.aecAvailable(),echoRoute,
+                        active,vad.available()?vad.probability():(cue.busy()?.5:0),cue.db(),micProb,micDb,false,0,micOnset));
                 priority|=cue.salient()||vad.onset();
                 short[] sample=phrases.push(block,active,loaded);
                 boolean important=priority;

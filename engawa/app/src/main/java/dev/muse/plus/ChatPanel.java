@@ -95,7 +95,7 @@ final class ChatPanel {
     private String name() { return store.text("name", CharacterProfile.ITAKO.name()); }
 
     private String label() {
-        return switch (store.text("mode", "mock")) {
+        return switch (store.text("mode", Ai.DEFAULT_MODE)) {
             case "mock" -> "お試しモード";
             case "device" -> "端末内のみ";
             case "local" -> "ローカル AI";
@@ -193,7 +193,7 @@ final class ChatPanel {
         ScreenAccess access = ScreenAccess.active;
         if (access == null) { status.setText("ユーザー補助で Engawa をオンにしてください"); reply(status.getText().toString(),false); return; }
         status.setText("画面を確認中…");
-        String mode = store.text("mode", "mock");
+        String mode = store.text("mode", Ai.DEFAULT_MODE);
         boolean vision = switch (mode) {
             case "local" -> store.flag("localVision");
             case "cloud" -> store.flag("offline") ? store.flag("localVision")
@@ -277,7 +277,7 @@ final class ChatPanel {
                         store.add("chat", message, "user", 2);
                         store.add("chat", frame == null ? answer : "画面を参照した回答（本文は保存しません）", "assistant", 2);
                     }
-                    if (remember && frame == null && store.flag("extract") && !store.text("mode", "mock").equals("mock") && Ai.generative(store)) {
+                    if (remember && frame == null && store.flag("extract") && !store.text("mode", Ai.DEFAULT_MODE).equals("mock") && Ai.generative(store)) {
                         extract(message, answer, attempt);
                     }
                 }, error -> {

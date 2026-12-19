@@ -71,6 +71,12 @@ final class AutonomyState {
     static String save(AutonomyEngine e) { return save(e, Retention.FULL); }
 
     static String save(AutonomyEngine e, Retention r) {
+        if (e == null) return "";
+        if (r == null) r = Retention.FULL;
+        // E2E-003: an untouched engine with neither work-memory nor chat retention has nothing worth persisting.
+        // Returning the empty state keeps a queued post-clearAll save from resurrecting "autonomy:v3"; live hosts also
+        // drop close-time saves through Store.clearEpoch()/discard() (AutonomyHost/MuseOverlay).
+        if (!r.screenText() && !r.chat() && e.lastT <= -1e9 + 1 && (e.lastSession == null || e.lastSession.isEmpty())) return "";
         try { return toJson(e, r).toString(); } catch (JSONException impossible) { throw new IllegalStateException(impossible); }
     }
 
@@ -373,6 +379,38 @@ final class AutonomyState {
         for (var t : e.topicBuffer.topics) if ("STAGED".equals(t.status) && work.equals(t.work)) t.status = "DROPPED";
         e.memory.viewingCap.remove(work);
         return removed;
+    }
+
+    /**
+     * Deletion integrity for a Store memory row: remove engine memory nodes whose text repeats the deleted body and
+     * drop staged topics quoting it, so stored rows/prompt candidates cannot outlive the deleted row.
+     */
+    static int forgetText(AutonomyEngine e, String deleted) {
+        if (e == null || deleted == null || deleted.isBlank()) return 0;
+        String needle = deleted.replaceAll("\\s+", " ").strip();
+        int removed = 0;
+        for (var it = e.memory.nodes.iterator(); it.hasNext(); ) {
+            var n = it.next();
+            String text = n.text == null ? "" : n.text.replaceAll("\\s+", " ").strip();
+            if (text.isEmpty()) continue;
+            if (text.contains(needle) || needle.contains(text) || sharesFragment(text, needle)) {
+                it.remove();
+                e.memory.byId.remove(n.id); e.memory.tokens.remove(n.id); e.memory.embeddings.remove(n.id); e.memory.access.remove(n.id);
+                removed++;
+            }
+        }
+        for (var t : e.topicBuffer.topics) {
+            if (!"STAGED".equals(t.status)) continue;
+            String text = t.text == null ? "" : t.text;
+            if (text.contains(needle) || needle.contains(text) || sharesFragment(text, needle)) { t.status = "DROPPED"; removed++; }
+        }
+        return removed;
+    }
+
+    private static boolean sharesFragment(String a, String b) {
+        if (a.length() < 4 || b.length() < 4) return false;
+        for (int i = 0; i + 4 <= a.length(); i++) if (b.contains(a.substring(i, i + 4))) return true;
+        return false;
     }
 
     private AutonomyState() {}

@@ -25,7 +25,7 @@ final class PerceptionRules {
             "達成", "合格", "完全勝利");
     private static final List<String> WIN_SHORT = List.of("WIN", "WINS");
     private static final List<String> LOSS_STRONG = List.of("LOSER", "YOULOSE", "YOULOST", "GAMEOVER",
-            "YOUDIED", "FAILED", "FAILURE", "KNOCKEDOUT", "敗北", "ゲームオーバー", "失敗", "やられた", "全滅", "敗退", "負け");
+            "YOUDIED", "FAILED", "FAILURE", "KNOCKEDOUT", "敗北", "ゲームオーバー", "失敗", "やられた", "全滅", "敗退");
     private static final List<String> LOSS_SHORT = List.of("LOSE");
     private static final List<String> VICTORY_TARGETS = List.of("BOSS", "ENEMY", "FOE", "MONSTER", "RIVAL");
 
@@ -91,7 +91,10 @@ final class PerceptionRules {
         return false;
     }
 
-    static boolean lossMarker(String text) {
+    /** Broad loss marker for speech checks; "負け" inside a conversational sentence still counts here. */
+    static boolean lossMarker(String text) { return lossMarker(text, true); }
+
+    private static boolean lossMarker(String text, boolean conversational) {
         if (text == null || text.isEmpty()) return false;
         String c = compact(text);
         for (String w : LOSS_STRONG) {
@@ -100,6 +103,10 @@ final class PerceptionRules {
             } else if (c.contains(w)) return true;
         }
         String s = spaced(text);
+        // E2E: a sentence such as 「あの試合は私たちの負けね」 is dialogue, not a result screen marker. For outcome
+        // detection 「負け」 counts only as a standalone token (「負け」 / 「RESULT 負け」), never glued into a sentence;
+        // speech checks keep the broader substring form so "ああ、負けた…" can still conflict with a win screen.
+        if (conversational ? c.contains("負け") : token(s, "負け")) return true;
         // F-005: "DEFEATED" is a loss only when it is not describing a defeated enemy/boss (a victory banner).
         List<String> tokens = List.of(s.split(" "));
         for (int i = 0; i < tokens.size(); i++) {
@@ -144,7 +151,7 @@ final class PerceptionRules {
 
     /** Ambiguous screens (both a win and a loss marker on the same frame) return NONE. */
     static Outcome outcome(String text) {
-        boolean win = winMarker(text), loss = lossMarker(text);
+        boolean win = winMarker(text), loss = lossMarker(text, false);
         if (win == loss) return Outcome.NONE;
         return win ? Outcome.WIN : Outcome.LOSS;
     }
@@ -182,11 +189,78 @@ final class PerceptionRules {
      * suppressing the reaction entirely.
      */
     static boolean conflict(String text, String speechText) {
-        boolean win = winMarker(text), loss = lossMarker(text);
+        boolean win = winMarker(text), loss = lossMarker(text, false);
         if (win && loss) return true;
         if (speechText != null && !speechText.isBlank()) {
-            if (win && lossMarker(speechText)) return true;
+            if (win && lossMarker(speechText, true)) return true;
             if (loss && winMarker(speechText)) return true;
+            // E2E-007: general OCR subtitle vs recognized speech statements about the same subject with a different
+            // concrete predicate (location / possession) contradict each other even without win-loss words.
+            if (factualConflict(text, speechText)) return true;
+        }
+        return false;
+    }
+
+    private record Statement(String subject, String predicate) {}
+
+    private static List<Statement> statements(String raw) {
+        List<Statement> out = new java.util.ArrayList<>();
+        if (raw == null) return out;
+        String norm = Normalizer.normalize(raw, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
+        for (String clause : norm.split("[。．.!！?？\\n/]+")) {
+            for (int ha = clause.indexOf('は'); ha > 0; ha = clause.indexOf('は', ha + 1)) {
+                String subject = subjectBefore(clause.substring(0, ha));
+                String predicate = predicateAfter(clause.substring(ha + 1));
+                if (!subject.isEmpty() && !predicate.isEmpty()) out.add(new Statement(subject, predicate));
+            }
+        }
+        return out;
+    }
+
+    private static String subjectBefore(String prefix) {
+        String s = prefix.strip();
+        int start = s.length();
+        while (start > 0 && Character.isLetterOrDigit(s.charAt(start - 1))) start--;
+        s = s.substring(start).strip();
+        while (s.endsWith("に") || s.endsWith("で") || s.endsWith("へ") || s.endsWith("を") || s.endsWith("が") || s.endsWith("も"))
+            s = s.substring(0, s.length() - 1);
+        int no = s.lastIndexOf('の');
+        if (no >= 0 && no + 1 < s.length()) s = s.substring(no + 1);
+        for (String lead : new String[]{"この", "その", "あの", "どの"}) if (s.startsWith(lead) && s.length() > lead.length()) s = s.substring(lead.length());
+        return s.length() > 16 ? s.substring(s.length() - 16) : s;
+    }
+
+    private static String predicateAfter(String rest) {
+        String s = rest.strip();
+        int start = 0;
+        while (start < s.length() && !Character.isLetterOrDigit(s.charAt(start))) start++;
+        s = s.substring(start).strip();
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (Character.isLetterOrDigit(ch)) out.append(ch);
+        }
+        return out.length() > 48 ? out.substring(0, 48) : out.toString();
+    }
+
+    private static boolean concretePredicate(String predicate) {
+        if (predicate.indexOf('に') >= 0 || predicate.indexOf('へ') >= 0 || predicate.indexOf('で') >= 0
+                || predicate.indexOf('を') >= 0 || predicate.indexOf('が') >= 0) return true;
+        for (String verb : new String[]{"預か", "持っ", "保管", "捨て", "しま", "置", "入れ", "隠", "見つ", "なく",
+                "落と", "盗", "売", "渡", "行", "向か", "帰", "消", "死", "生き", "守", "助", "奪", "返", "届"})
+            if (predicate.contains(verb)) return true;
+        return false;
+    }
+
+    private static boolean factualConflict(String text, String speech) {
+        List<Statement> left = statements(text), right = statements(speech);
+        for (Statement a : left) for (Statement b : right) {
+            boolean sameSubject = a.subject().equals(b.subject())
+                    || a.subject().endsWith(b.subject()) || b.subject().endsWith(a.subject());
+            if (!sameSubject) continue;
+            String x = a.predicate(), y = b.predicate();
+            if (x.equals(y) || x.contains(y) || y.contains(x)) continue;
+            if (concretePredicate(x) && concretePredicate(y)) return true;
         }
         return false;
     }
@@ -198,7 +272,7 @@ final class PerceptionRules {
      */
     static boolean tearsOfJoy(String text, List<String> audioCategories) {
         if (audioCategories == null || audioCategories.isEmpty()) return false;
-        boolean win = winMarker(text), loss = lossMarker(text);
+        boolean win = winMarker(text), loss = lossMarker(text, false);
         if (!win || loss) return false;
         boolean crying = audioCategories.contains("泣き声");
         boolean cheering = audioCategories.contains("歓声") || audioCategories.contains("拍手");

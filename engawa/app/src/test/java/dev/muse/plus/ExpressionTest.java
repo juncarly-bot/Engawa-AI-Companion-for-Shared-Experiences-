@@ -100,8 +100,9 @@ public class ExpressionTest {
         assertEquals("sad", live.emotion());
         assertFalse(CompanionPolicy.decide(s, p, calm).speaks());
         engine.userSpeech(600);
+        // E2E-012: while the user is speaking, lively mode holds both the bubble and the voice.
         var talking = CompanionPolicy.decide(engine.snapshot(700), p, lively);
-        assertTrue(talking.speaks());
+        assertFalse(talking.speaks());
         assertFalse(talking.voice());
     }
 

@@ -17,15 +17,19 @@ public class BodyPresenceTest {
 
     @Test public void majorObserveAndIdleTiersUseOnlyShippedAnimations() {
         var p = new BodyPresence();
-        var major = p.tick(in(0, "ゲーム", "", false, false, false, false, false, false, false, true, false, false, false, false));
+        var major = p.tick(in(0, "ゲーム", "", false, false, false, false, false, false, false, true, false, false, false, false),
+                BodyPresence.Result.WIN);
         assertNotNull(major);
         assertEquals(BodyPresence.Tier.MAJOR, major.tier());
         assertEquals("win", major.animation());
         assertTrue(AutonomyPersona.ALL_ANIMATIONS.contains(major.animation()));
-        assertNull("speaking stops body cues", p.tick(in(1000, "ゲーム", "", true, false, false, false, false, false, false, true, false, false, false, false)));
-        assertNull("sleeping stops body cues", p.tick(in(1000, "ゲーム", "", false, true, false, false, false, false, false, true, false, false, false, false)));
+        assertNull("speaking stops body cues", p.tick(in(1000, "ゲーム", "", true, false, false, false, false, false, false, true, false, false, false, false),
+                BodyPresence.Result.WIN));
+        assertNull("sleeping stops body cues", p.tick(in(1000, "ゲーム", "", false, true, false, false, false, false, false, true, false, false, false, false),
+                BodyPresence.Result.WIN));
         var reading = new BodyPresence();
-        var book = reading.tick(in(0, "読書", "", false, false, false, false, false, false, false, true, false, false, false, false));
+        var book = reading.tick(in(0, "読書", "", false, false, false, false, false, false, false, true, false, false, false, false),
+                BodyPresence.Result.WIN);
         assertEquals("book_react", book.animation());
         var observe = new BodyPresence();
         var obs = observe.tick(in(1000, "ゲーム", "", false, false, false, false, false, false, false, false, false, false, false, true));
@@ -58,7 +62,8 @@ public class BodyPresenceTest {
         assertTrue("idle gap must respect the minimum " + minGap, minGap >= BodyPresence.IDLE_MIN_MS);
 
         var glow = new BodyPresence();
-        glow.tick(in(0, "動画", "", false, false, false, false, false, false, false, true, false, false, false, false));
+        glow.tick(in(0, "動画", "", false, false, false, false, false, false, false, true, false, false, false, false),
+                BodyPresence.Result.WIN);
         BodyPresence.Motion idle = null;
         for (long t = 1000; t <= 12000; t += 500) {
             idle = glow.tick(in(t, "動画", "", false, false, false, true, false, false, false, false, false, false, false, false));
@@ -69,5 +74,26 @@ public class BodyPresenceTest {
         var c = glow.counts();
         assertEquals(1, c[2]);
         assertTrue(glow.summary().contains("presence"));
+    }
+
+    @Test public void explicitLossAndLegacyBooleanNeverPlayVictoryAndConservingStaysCalm() {
+        // E2E-002: defeat must play a loss reaction, never win.
+        var loss = new BodyPresence().tick(in(0, "ゲーム", "", false, false, false, false, false, false, false, true,
+                false, false, false, false), BodyPresence.Result.LOSS);
+        assertNotNull(loss);
+        assertEquals("lose", loss.animation());
+        assertNotEquals("win", loss.animation());
+        // Legacy boolean-only caller (e.g. E2E extension/host with outcome boolean) cannot distinguish win/loss: no win.
+        var legacy = new BodyPresence().tick(in(0, "ゲーム", "", false, false, false, false, false, false, false, true,
+                false, false, false, false));
+        assertTrue("ambiguous boolean outcome must not guess win", legacy == null || !"win".equals(legacy.animation()));
+        // Conserving/power-save/thermal: no large win/lose animation even for a concrete result.
+        var conserving = new BodyPresence();
+        var calmWin = conserving.tick(in(0, "ゲーム", "", false, false, true, false, false, false, false, true, false,
+                false, false, false), BodyPresence.Result.WIN);
+        assertTrue("conserving suppresses win", calmWin == null || !"win".equals(calmWin.animation()));
+        var calmLoss = new BodyPresence().tick(in(0, "ゲーム", "", false, false, true, false, false, false, false, true,
+                false, false, false, false), BodyPresence.Result.LOSS);
+        assertTrue("conserving suppresses lose", calmLoss == null || !"lose".equals(calmLoss.animation()));
     }
 }

@@ -124,9 +124,15 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (chat != null) chat.stop();
+        stopVoiceInput();
         if (recognizer != null) recognizer.destroy();
         voice.close();
         super.onDestroy();
+    }
+
+    private void stopVoiceInput() {
+        ui.removeCallbacks(micHold);
+        MicInput.stop();
     }
 
     @Override public void onTrimMemory(int level) {
@@ -246,7 +252,7 @@ public final class MainActivity extends Activity {
         if(!store.flag("observe"))return "画面の観察はオフです";
         if(ScreenAccess.active==null)return "ユーザー補助で Engawa をオンにしてください";
         if(!store.flag("ordinaryApps") && store.text("allow","").isBlank())return "対象を広げるには設定で再同意してください";
-        String mode=store.text("mode","mock");
+        String mode=store.text("mode", Ai.DEFAULT_MODE);
         if("mock".equals(mode))return "お試し中 · 実際の感想にはAIを選んでください";
         if(Ai.DEVICE.equals(mode))return "端末内のみ · 表情と生活で一緒に過ごします";
         if("cloud".equals(mode)){
@@ -269,25 +275,81 @@ public final class MainActivity extends Activity {
         toast(hint.isEmpty()?"一緒に見るアプリを開いてください":hint+"（設定）");
         if(store.flag("observe") && ScreenAccess.active!=null && store.flag("audioContext"))startPlayback();
     }
+    /** First-run setup: one clear choice between demo, on-device (default) and DeepSeek-connected modes. */
+    private static final class OnboardingSetup {
+        final ScrollView dialogView;
+        final android.widget.RadioGroup modeGroup;
+        final android.widget.CheckBox[] checks = new android.widget.CheckBox[3];
+        final String[] modeVals = {"mock", Ai.DEVICE, "cloud"};
+        OnboardingSetup(android.content.Context context, boolean[] choices) {
+            LinearLayout box = Ui.column(context);
+            Ui.padding(box, 20, 8);
+            box.addView(Ui.text(context, "過ごし方（あとで設定から変更できます）", 13, Ui.MUTED));
+            modeGroup = new android.widget.RadioGroup(context);
+            modeGroup.setOrientation(LinearLayout.VERTICAL);
+            String[] labels = {"デモ（お試し）", "端末内（おすすめ）", "DeepSeek接続"};
+            String[] help = {"固定文のデモ応答。実際の会話の品質は評価できません。",
+                    "AI会話なし。表情・生活・記憶は端末内で豊かに動きます。",
+                    "クラウドAIと会話します。APIキーと送信の許可が必要です。"};
+            String current = Store.get(context).text("mode", Ai.DEFAULT_MODE);
+            int checked = "mock".equals(current) ? 0 : ("cloud".equals(current) || "local".equals(current) || "auto".equals(current)) ? 2 : 1;
+            for (int i = 0; i < labels.length; i++) {
+                android.widget.RadioButton radio = new android.widget.RadioButton(context);
+                radio.setId(100 + i);
+                radio.setText(labels[i] + "\n" + help[i]);
+                radio.setTextSize(13);
+                modeGroup.addView(radio);
+                if (i == checked) modeGroup.check(100 + i);
+            }
+            box.addView(modeGroup);
+            box.addView(Ui.text(context, "デモ=固定文 / 端末内=AI会話なし・非言語反応と記憶は動作 / DeepSeek接続=クラウド会話", 12, Ui.MUTED));
+            box.addView(Ui.text(context, "許可すること", 13, Ui.MUTED));
+            String[] consent = {"画面を読み、感想を吹き出しで表示",
+                    "前面の再生音を分析（常時のマイク入力なし・音声ボタン押下時のみOS音声入力）",
+                    "会話で頼んだ操作を許可"};
+            for (int i = 0; i < consent.length; i++) {
+                android.widget.CheckBox check = new android.widget.CheckBox(context);
+                check.setText(consent[i]);
+                check.setTextSize(13);
+                check.setChecked(choices[i]);
+                checks[i] = check;
+                box.addView(check);
+            }
+            dialogView = new ScrollView(context);
+            dialogView.addView(box);
+        }
+        String mode() {
+            int idx = Math.max(0, Math.min(modeVals.length - 1, modeGroup.getCheckedRadioButtonId() - 100));
+            return modeVals[idx];
+        }
+    }
+
+    private OnboardingSetup onboardingSetup(boolean[] choices) {
+        return new OnboardingSetup(this, choices);
+    }
+
     private void startOverlay() {
         if (starting || awaitingOverlay) return;
         if (!store.flag("joinedV1")) {
             boolean[] choices = {store.prefs.getBoolean("observe", true),
                     store.prefs.getBoolean("audioContext", true), store.prefs.getBoolean("tools", true)};
             boolean legacy=store.prefs.contains("allow") || store.prefs.contains("ordinaryApps");
+            var setup = onboardingSetup(choices);
             new AlertDialog.Builder(this).setTitle(legacy?"以前の対象範囲で一緒に過ごす":"一緒に過ごす · 機密・除外アプリを除く")
-                    .setMultiChoiceItems(new String[]{
-                        "画面を読み、感想を吹き出しで表示",
-                        "前面の再生音を分析（マイク不使用・送信許可時は認識文も共有）",
-                        "会話で頼んだ操作を許可"
-                    }, choices, (d,i,v)->choices[i]=v)
+                    .setView(setup.dialogView)
                     .setPositiveButton("同意して開始", (d,w)->{
+                        String mode = setup.mode();
                         var edit=store.prefs.edit().putBoolean("joinedV1",true)
-                            .putBoolean("observe",choices[0]).putBoolean("audioContext",choices[0] && choices[1])
-                            .putBoolean("tools",choices[2]).putBoolean("ordinaryApps",store.prefs.getBoolean("ordinaryApps",!legacy));
+                            .putBoolean("observe",setup.checks[0].isChecked())
+                            .putBoolean("audioContext",setup.checks[0].isChecked() && setup.checks[1].isChecked())
+                            .putBoolean("tools",setup.checks[2].isChecked())
+                            .putString("mode",mode)
+                            .putBoolean("ordinaryApps",store.prefs.getBoolean("ordinaryApps",!legacy));
+                        if("cloud".equals(mode) && store.text("provider","").isBlank())edit.putString("provider","deepseek");
+                        boolean screen=setup.checks[0].isChecked();
                         for(String key:new String[]{"sampleViewing","observeVision","yamnet","playbackWords"})
                             if(!store.prefs.contains(key))edit.putBoolean(key,key.equals("observeVision")
-                                    ? choices[0] && !store.flag("cloudVision") : true);
+                                    ? screen && !store.flag("cloudVision") : true);
                         edit.apply();
                         startOverlay();
                     }).setNegativeButton("やめる",null).show();
@@ -738,10 +800,11 @@ public final class MainActivity extends Activity {
         // ---- CARD 3: AIの利用 ----
         LinearLayout aiCard = Ui.card(this);
         aiCard.addView(Ui.title(this, "AIの利用", 17));
-        String mode = store.text("mode", "mock");
+        String mode = store.text("mode", Ai.DEFAULT_MODE);
+        Ui.spaced(aiCard, Ui.text(this, "デモ（お試し）: 固定文のみ / 端末内: AI会話なし・表情と生活と記憶は端末内で動作 / クラウド: DeepSeek等のAPIキーと送信許可が必要", 12, Ui.MUTED), 4);
         if(Ai.flash(store) || "mock".equals(mode) && store.text("encryptedKey","").isEmpty())
             Ui.spaced(aiCard,Ui.pillButton(this,Ai.flash(store)?"DeepSeek Flash · 送信範囲と利用額":"DeepSeek Flash を設定",Ui.LAVENDER_SOFT,Ui.LAVENDER_TEXT,0,this::flashSettings),8);
-        String[] modeLabels = {"お試し（モック）", "端末内のみ（AI なし）", "クラウドAI", "外部ローカル"};
+        String[] modeLabels = {"デモ（お試し・固定文）", "端末内（AI会話なし・非言語反応）", "クラウドAI（DeepSeek接続）", "外部ローカル"};
         String[] modeVals = {"mock", Ai.DEVICE, "cloud", "local"};
         int modeIdx = Math.max(0, java.util.Arrays.asList(modeVals).indexOf(mode.equals("auto") ? "cloud" : mode));
         Ui.spaced(aiCard, Ui.subtleRowButton(this, "AIの接続先 · " + modeLabels[modeIdx], () -> new AlertDialog.Builder(this)
@@ -754,8 +817,10 @@ public final class MainActivity extends Activity {
                     settings();
                 }).setNegativeButton("取消", null).show()), 8);
 
-        if (Ai.DEVICE.equals(mode)) {
-            Ui.spaced(aiCard, Ui.text(this, "AI へは何も送りません。生活・表情・記憶は端末内で続きます。会話には DeepSeek などを選んでください。", 12, Ui.MUTED), 6);
+        if ("mock".equals(mode)) {
+            Ui.spaced(aiCard, Ui.text(this, "デモ表示中: 固定文の応答です。実際の会話の品質は評価できません。", 12, Ui.MUTED), 6);
+        } else if (Ai.DEVICE.equals(mode)) {
+            Ui.spaced(aiCard, Ui.text(this, "端末内モード: AI へは何も送りません。会話は行わず、表情・生活・記憶などの豊かな非言語反応を端末内で続けます。会話には DeepSeek 接続などを選んでください。", 12, Ui.MUTED), 6);
         } else if ("cloud".equals(mode) || "auto".equals(mode)) {
             String[] provLabels = {"OpenAI 互換", "Gemini", "DeepSeek"};
             String[] provVals = {"openai", "gemini", "deepseek"};
@@ -818,7 +883,10 @@ public final class MainActivity extends Activity {
         privacyCard.addView(Ui.divider(this));
         addToggleTo(privacyCard, "クラウドへのデータ送信を許可", "画面の文字・許可した再生音の認識文・履歴・関連記憶を共有", "shareContext");
         addToggleTo(privacyCard, "会話を端末に保存する", null, "history");
+        addToggleTo(privacyCard, "保存した会話から記憶候補を作る", "会話を保存しているときだけ候補を作ります", "extract");
+        addToggleTo(privacyCard, "画面から記憶候補を作る", "確認した候補だけを記憶に保存します", "screenCandidates");
         addToggleTo(privacyCard, "作品ごとの物語記憶を保存する", "人物・関係・予想を端末内SQLiteに記録", "narrativeMemory");
+        addFieldTo(privacyCard, "鑑賞中の作品名（任意）", "workTitle", "");
 
         privacyCard.addView(Ui.divider(this));
         Ui.spaced(privacyCard, Ui.subtleRowButton(this, "記憶の管理・バックアップ（JSON）", this::memories), 6);
@@ -1257,7 +1325,9 @@ public final class MainActivity extends Activity {
                 });
         if (row != null) {
             dialog.setNeutralButton("削除", (d, w) -> {
+                String deleted = row.optString("body");
                 store.delete(row.optLong("id"));
+                if (MuseOverlay.active != null) MuseOverlay.active.memoryDeleted(deleted);
                 if ("memories".equals(page)) memories(); else journal();
             });
             boolean off = row.optLong("disabled") != 0;
@@ -1447,6 +1517,8 @@ public final class MainActivity extends Activity {
                 .setPositiveButton("削除", (d, w) -> {
                     memory.deleteWork(g.key);
                     int removed = store.deleteWorkEntries(g.title, g.key).size();
+                    CompanionMemory.get(this).forgetWork(g.title, System.currentTimeMillis());
+                    try { EventTimeline.get(this).forgetWork(g.title); } catch (RuntimeException ignored) {}
                     AutonomyHost.forget(this, store, g.title);
                     if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
                     toast("削除しました（共同体験 " + removed + " 件を含む）");
@@ -1823,6 +1895,10 @@ public final class MainActivity extends Activity {
 
     private void stopAll() {
         if (recognizer != null) recognizer.cancel();
+        stopVoiceInput();
+        // E2E-013: stopping must also turn the observation/audio consent flags off so settings, ScreenAccess and
+        // PlaybackService stay consistent with the stopped state (the user re-enables them explicitly).
+        store.prefs.edit().putBoolean("observe", false).putBoolean("audioContext", false).apply();
         PhoneTools.stop();
         Ai.cancelAll();
         starting=false; awaitingOverlay=false; waiting=0; stopService(new Intent(this, PlaybackService.class));
@@ -1830,6 +1906,15 @@ public final class MainActivity extends Activity {
         voice.stop();
         toast("常駐・観察・操作を停止しました");
     }
+
+    /** E2E-005: mic probe runs only while push-to-talk speech recognition is listening. */
+    private final Runnable micHold = new Runnable() {
+        @Override public void run() {
+            if (!MicInput.active()) return;
+            if (MicInput.speech() && MuseOverlay.active != null) MuseOverlay.active.userSpeaking();
+            ui.postDelayed(this, 500);
+        }
+    };
 
     private void startSpeech() {
         if (MuseOverlay.active != null) MuseOverlay.active.userSpeaking();
@@ -1853,6 +1938,7 @@ public final class MainActivity extends Activity {
             return;
         }
         if (recognizer != null) recognizer.destroy();
+        stopVoiceInput();
         recognizer = onDevice ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
                 : SpeechRecognizer.createSpeechRecognizer(this);
         recognizer.setRecognitionListener(new RecognitionListener() {
@@ -1860,11 +1946,12 @@ public final class MainActivity extends Activity {
             @Override public void onBeginningOfSpeech() {}
             @Override public void onRmsChanged(float value) {}
             @Override public void onBufferReceived(byte[] data) {}
-            @Override public void onEndOfSpeech() {}
-            @Override public void onError(int error) { toast("音声を認識できませんでした (" + error + ")"); }
+            @Override public void onEndOfSpeech() { stopVoiceInput(); }
+            @Override public void onError(int error) { stopVoiceInput(); toast("音声を認識できませんでした (" + error + ")"); }
             @Override public void onPartialResults(Bundle result) {}
             @Override public void onEvent(int type, Bundle data) {}
             @Override public void onResults(Bundle values) {
+                stopVoiceInput();
                 var matches = values.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (matches == null || matches.isEmpty()) return;
                 if (overlayVoice && MuseOverlay.active != null) {
@@ -1876,6 +1963,9 @@ public final class MainActivity extends Activity {
         recognizer.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP").putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, onDevice));
+        MicInput.start(this);
+        ui.removeCallbacks(micHold);
+        ui.postDelayed(micHold, 500);
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {

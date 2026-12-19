@@ -104,6 +104,8 @@ final class NarrativeMemory {
     private final NarrativeRecall recall = new NarrativeRecall();
     private final Map<String, Long> ids = new HashMap<>();
     private final Map<Long, String> labels = new HashMap<>();
+    /** E2E-010: keys of the Store rows currently indexed into {@link #recall}; absent rows are removed on re-index. */
+    private final Set<String> entryKeys = new HashSet<>();
     private Bond bond;
     private Predictions predictions;
     /** Results of the last apply(), read once by the caller for feelings and the next prompt. */
@@ -138,9 +140,11 @@ final class NarrativeMemory {
 
     /** Approved Store rows (semantic and relational memories) join the same retrieval. */
     void indexEntries(List<org.json.JSONObject> rows) {
+        Set<String> present = new HashSet<>();
         for (var row : rows) {
             String key = "entry/" + row.optLong("id");
-            if (row.optLong("disabled") != 0) { Long old = ids.get(key); if (old != null) recall.remove(old); continue; }
+            if (row.optLong("disabled") != 0) { dropEntry(key); continue; }
+            present.add(key);
             String body = row.optString("body");
             String work = "";
             for (StoryGraph g : works.values()) if (tagged(g.title, body)) work = g.key;
@@ -150,6 +154,17 @@ final class NarrativeMemory {
                     "ai".equals(row.optString("source")) ? "ai" : "user", 0));
             labels.put(id(key), MemoryRank.label(row.optString("kind"), row.optString("source"), row.optInt("confidence", 100)));
         }
+        // Deletion integrity: rows removed from the Store (or filtered out by a re-index) must disappear from the
+        // in-process recall index immediately, not only after a process restart.
+        for (String key : new ArrayList<>(entryKeys)) if (!present.contains(key)) dropEntry(key);
+        entryKeys.clear();
+        entryKeys.addAll(present);
+    }
+
+    private void dropEntry(String key) {
+        Long old = ids.get(key);
+        if (old != null) { recall.remove(old); labels.remove(old); }
+        entryKeys.remove(key);
     }
 
     /** ViewingSession tags carry the whole setting ("作品A 第3話"); match the title with or without the episode. */
@@ -369,7 +384,8 @@ final class NarrativeMemory {
             }
             boolean verified = "observed".equals(c.status()) && seen.contains(StoryGraph.normalize(c.subject()))
                     && (c.value().isEmpty() || seen.contains(StoryGraph.normalize(c.value())))
-                    && (c.object().isEmpty() || seen.contains(StoryGraph.normalize(c.object())));
+                    && (c.object().isEmpty() || seen.contains(StoryGraph.normalize(c.object())))
+                    && !claimContested(c.subject(), c.value(), evidence);
             StoryGraph.Status status = verified ? StoryGraph.Status.OBSERVED : StoryGraph.Status.INFERRED;
             int confidence = verified ? score : Math.round(score * .8f);
             var outcome = g.assertFact(c.subject(), c.relation(), c.object(), c.value(), status, confidence, pos, wall,
@@ -445,6 +461,79 @@ final class NarrativeMemory {
         return new Applied(ops, felt.event(), felt.present() ? felt.valence() : 0, stored, felt);
     }
 
+    /**
+     * E2E-007: an "observed" claim is not verified when the evidence itself states a different value for the same
+     * subject (e.g. OCR subtitle 「鍵は海に捨てた」 together with a conflicting 「鍵は金庫にしまった」).
+     */
+    private static boolean claimContested(String subject, String value, String evidence) {
+        String subjectN = StoryGraph.normalize(subject), valueN = StoryGraph.normalize(value);
+        if (subjectN.isEmpty() || valueN.isEmpty() || evidence == null) return false;
+        String text = java.text.Normalizer.normalize(evidence, java.text.Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
+        for (String clause : text.split("[。．.!！?？\\n/]+")) {
+            String c = clause.replaceAll("[\\s「」『』\\[\\]（）()、,：:]+", "");
+            for (int at = c.indexOf(subjectN + "は"); at >= 0; at = c.indexOf(subjectN + "は", at + 1)) {
+                String candidate = leadingNoun(c.substring(at + subjectN.length() + 1));
+                if (!candidate.isEmpty() && !candidate.equals(valueN) && !valueN.contains(candidate) && !candidate.contains(valueN))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    private static String leadingNoun(String rest) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < rest.length(); ) {
+            int cp = rest.codePointAt(i);
+            if (!Character.isLetterOrDigit(cp) || Character.UnicodeScript.of(cp) == Character.UnicodeScript.HIRAGANA) break;
+            out.appendCodePoint(cp);
+            i += Character.charCount(cp);
+        }
+        return out.toString();
+    }
+
+    /**
+     * E2E-007 correction: 「字幕が間違っている。鍵は海じゃなくて金庫にしまった」 retracts the old observed value and
+     * records the user-confirmed replacement in the same relation. Returns true when a stored fact was corrected.
+     */
+    private static final Pattern CORRECTION = Pattern.compile(
+            "([\\p{L}\\p{N}_]{1,12})は(.{1,16}?)(?:じゃなくて|じゃなく|ではなく|でなく)(.{1,30})");
+
+    private boolean applyUserCorrection(StoryGraph g, String message, long wall) {
+        if (message == null || message.isBlank()) return false;
+        String norm = java.text.Normalizer.normalize(message, java.text.Normalizer.Form.NFKC);
+        boolean changed = false;
+        for (String clause : norm.split("[。．.!！?？\\n]+")) {
+            Matcher m = CORRECTION.matcher(clause.strip());
+            if (!m.find()) continue;
+            String subject = m.group(1).strip(), oldValue = leadingNoun(m.group(2).strip()), newValue = leadingNoun(m.group(3).strip());
+            if (subject.isEmpty() || oldValue.isEmpty() || newValue.isEmpty() || oldValue.equals(newValue)) continue;
+            StoryGraph.Entity entity = g.lookup(subject);
+            if (entity == null) continue;
+            String oldNorm = StoryGraph.normalize(oldValue);
+            List<StoryGraph.Fact> targets = new ArrayList<>();
+            for (StoryGraph.Fact f : g.facts()) {
+                if (f.subject == entity.id && !f.retracted && !f.disabled && f.validFrom <= g.cap()
+                        && StoryGraph.normalize(f.value).equals(oldNorm)) targets.add(f);
+            }
+            if (targets.isEmpty()) continue;
+            String relation = targets.get(0).relation;
+            long pos = g.cap();
+            for (StoryGraph.Fact f : targets) {
+                f.retracted = true;
+                f.invalidAt = Math.min(f.invalidAt, pos);
+                f.expiredAt = wall;
+                f.contested = false;
+            }
+            StoryGraph.Outcome outcome = g.assertFact(entity.name, relation, "", newValue, StoryGraph.Status.CONFIRMED,
+                    100, pos, wall, 0, "user");
+            if (outcome.fact() != null) {
+                for (StoryGraph.Fact f : targets) f.supersededBy = outcome.fact().id;
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
     private static long causeOf(StoryGraph g, String cause, long self, long pos) {
         long best = 0;
         int bestScore = 1;
@@ -484,8 +573,14 @@ final class NarrativeMemory {
             bond.signal("user", label, polarity, wall, g.key);
             bond.mention("user", label, wall);
         }
+        if (applyUserCorrection(g, text, wall)) scheduleNarrativeEvent(g, "利用者の訂正", wall);
         reindexWork(g);
         dirty = true;
+    }
+
+    private void scheduleNarrativeEvent(StoryGraph g, String text, long wall) {
+        var e = g.event("opinion", text + "（記憶の訂正）", List.of(), 60, 100, "", g.cap(), wall, 0, "user");
+        if (e != null) labels.put(id(g.key + "/e/" + e.id), "利用者の訂正");
     }
 
     static List<String> mentioned(StoryGraph g, String text) {
@@ -714,8 +809,12 @@ final class NarrativeMemory {
     void deleteWork(String key) {
         StoryGraph g = works.remove(key);
         if (g == null) return;
-        if (current == g) current = null;
+        if (current == g) { current = null; pendingResume = null; }
+        // Entries tagged with the work carry work=key too and are removed by removeWork; any remaining Store rows are
+        // reconciled by the next indexEntries(rows) call (stale entryKeys are dropped).
         recall.removeWork(key);
+        lastReappearance.clear();
+        settled.clear();
         bond.forgetWork(key, g.title);
         predictions.forgetScope(key);
         store.delete("work:" + key);
@@ -740,6 +839,13 @@ final class NarrativeMemory {
         store.delete("bond");
         store.delete("predictions");
         current = null;
+        pendingResume = null;
+        lastReappearance.clear();
+        settled.clear();
+        entryKeys.clear();
+        ids.clear();
+        labels.clear();
+        dirty = false;
     }
 
     String summary() {

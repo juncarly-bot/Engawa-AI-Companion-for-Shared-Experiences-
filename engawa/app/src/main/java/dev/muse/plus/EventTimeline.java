@@ -41,6 +41,15 @@ final class EventTimeline {
         return instance;
     }
 
+    /** E2E-003/E2E-010: clear the process singleton when the Store is wiped so a later onDestroy flush cannot refill it. */
+    static synchronized void onStoreCleared() {
+        if (instance != null) {
+            instance.events.clear();
+            instance.supersededBy.clear();
+            instance.dirty = false;
+        }
+    }
+
     private final NarrativeMemory.Persistence store;
     private final LinkedHashMap<String, CommonEvent> events = new LinkedHashMap<>();
     private final Map<String, String> supersededBy = new HashMap<>();

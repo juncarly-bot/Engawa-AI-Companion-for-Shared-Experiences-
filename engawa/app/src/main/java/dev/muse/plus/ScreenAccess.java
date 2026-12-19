@@ -339,6 +339,9 @@ public final class ScreenAccess extends AccessibilityService {
             privacyGenerationSeen = generation;
             invalidatePrivacyCaches();
         }
+        // Privacy fail-closed: without explicit observation consent no screen capture/tool target is produced at all.
+        // (The instrumented screen-observation tests set observe=true before binding the fixture reader.)
+        if (!store.flag("observe")) return null;
         var windows = getWindows();
         // A display capture can include the IME and its private suggestions.
         for (var window : windows) if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null;

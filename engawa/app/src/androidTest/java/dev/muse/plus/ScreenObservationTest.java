@@ -32,11 +32,16 @@ public class ScreenObservationTest {
         connectScreenService(fixtureMode);
         String oldMode = store.prefs.getString("mode", null), oldAllow = store.prefs.getString("allow", null);
         String oldDeny = store.prefs.getString("deny", null);
+        boolean hadObserve = store.prefs.contains("observe"), oldObserve = store.flag("observe");
         try {
-            store.prefs.edit().putString("mode", "mock").putString("allow", "dev.muse.fixture").putString("deny", "").commit();
+            // Since the Phase 10 privacy fail-closed guard (F-007), ScreenAccess.target() requires observe=true.
+            store.prefs.edit().putString("mode", "mock").putString("allow", "dev.muse.fixture").putString("deny", "")
+                    .putBoolean("observe", true).commit();
             assertMockDecision(instrumentation, context, store, fixtureMode);
         } finally {
-            store.prefs.edit().putString("mode", oldMode).putString("allow", oldAllow).putString("deny", oldDeny).commit();
+            var restore = store.prefs.edit().putString("mode", oldMode).putString("allow", oldAllow).putString("deny", oldDeny);
+            if (hadObserve) restore.putBoolean("observe", oldObserve); else restore.remove("observe");
+            restore.commit();
         }
     }
 

@@ -131,7 +131,15 @@ final class Rules {
     static int relevance(String query, String body) {
         Set<String> shared = tokens(query);
         shared.retainAll(tokens(body));
-        return Math.min(12, shared.size());
+        int overlap = Math.min(12, shared.size());
+        // F-018/E2E-011: a one-character (kanji/kana) query such as 「鍵」 has no bigram in the shared fragment index,
+        // so fall back to a direct containment check (returns 1, below the >=2 phrase-match thresholds).
+        if (overlap == 0 && query != null && body != null) {
+            String q = Normalizer.normalize(query, Normalizer.Form.NFKC).strip();
+            if (q.codePointCount(0, q.length()) == 1 && !Character.isDigit(q.codePointAt(0))
+                    && Character.isLetter(q.codePointAt(0)) && body.contains(q)) return 1;
+        }
+        return overlap;
     }
     static int sharedAppBonus(String query, String body) {
         String first = query.strip().split("\\s+", 2)[0];

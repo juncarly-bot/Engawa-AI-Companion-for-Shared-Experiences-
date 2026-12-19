@@ -18,8 +18,10 @@ final class BodyReflex {
 
     private long lastAt = Long.MIN_VALUE, lastPeek = Long.MIN_VALUE;
     private String lastAnimation = "";
+    /** E2E-009: remember the last outcome cue so an unchanged static result screen does not re-fire win/lose. */
+    private String lastOutcomeCue = "";
 
-    void reset() { lastAt = Long.MIN_VALUE; lastPeek = Long.MIN_VALUE; lastAnimation = ""; }
+    void reset() { lastAt = Long.MIN_VALUE; lastPeek = Long.MIN_VALUE; lastAnimation = ""; lastOutcomeCue = ""; }
 
     private static String clean(String value) { return value == null ? "" : value; }
     private static boolean reading(String activity) { return "読書".equals(activity) || "勉強".equals(activity); }
@@ -32,6 +34,14 @@ final class BodyReflex {
         String animation = "", motion = "", reason = "";
         long hold = 1200;
         boolean peek = false;
+        boolean outcomeCue = "win".equals(cue) || "victory".equals(cue) || "loss".equals(cue) || "defeat".equals(cue);
+        if (outcomeCue) {
+            boolean fresh = !cue.equals(lastOutcomeCue) || in.sceneChanged() || in.numberChanged();
+            // Do not consume the edge until the reaction is actually accepted below (cooldown rejections may retry).
+            if (!fresh) return null;
+        } else {
+            lastOutcomeCue = "";
+        }
 
         // 1. Outcome on the screen: visible before any semantic interpretation.
         if ("win".equals(cue) || "victory".equals(cue)) {
@@ -127,6 +137,7 @@ final class BodyReflex {
         }
         lastAt = now;
         lastAnimation = animation;
+        if (outcomeCue) lastOutcomeCue = cue;
         return new Reaction(animation, motion, true, hold, peek, reason);
     }
 }

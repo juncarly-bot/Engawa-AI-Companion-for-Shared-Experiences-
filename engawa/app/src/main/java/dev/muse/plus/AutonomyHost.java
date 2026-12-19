@@ -59,6 +59,9 @@ final class AutonomyHost {
     private int seq;
     private long lastSave;
     private volatile boolean closed;
+    /** E2E-003: deletion generation captured at start; a clearAll (or discard) makes every pending save fail closed. */
+    private final long openedEpoch;
+    private volatile boolean discarded;
     private volatile String image = "", predictionNote = "";
     private volatile AutonomyBridge.Observation current;
     private volatile boolean userTurn;
@@ -66,6 +69,7 @@ final class AutonomyHost {
     AutonomyHost(Context context, Store store, Stage stage) {
         this.store = store;
         this.stage = stage;
+        this.openedEpoch = store.clearEpoch();
         this.memory = CompanionMemory.get(context);
         AutonomyConfig config = config(context);
         // Android-only perception hygiene (Phase 2). Applied only to the running host so the shipped research config
@@ -107,7 +111,7 @@ final class AutonomyHost {
     static boolean enabled(Store store) { return !store.flag("legacyCompanion"); }
 
     static boolean cloudAllowed(Store store) {
-        String mode = store.text("mode", "mock");
+        String mode = store.text("mode", Ai.DEFAULT_MODE);
         return CloudConsent.allowed(new CloudConsent.Policy(Ai.generative(store), mode, Ai.DEVICE.equals(mode),
                 store.flag("offline"), store.flag("shareContext"), Ai.flash(store), store.text("keyEndpoint", ""),
                 !store.text("encryptedKey", "").isBlank()));
@@ -120,10 +124,13 @@ final class AutonomyHost {
      * {@code note}: the prediction instructions and open predictions (NarrativeLink.prompt), appended to a think request
      * after the canonical context so the persona prefix and context stay those of the research engine.
      */
+    private boolean stale() { return discarded || store.clearEpoch() != openedEpoch; }
+
     void observe(AutonomyBridge.Observation o, String frameImage, String note) {
-        if (closed || !busy.compareAndSet(false, true)) return;
+        if (closed || stale() || !busy.compareAndSet(false, true)) return;
         worker.execute(() -> {
             try {
+                if (stale()) return;
                 image = frameImage == null ? "" : frameImage;
                 predictionNote = note == null ? "" : note;
                 current = o;
@@ -134,8 +141,9 @@ final class AutonomyHost {
 
     /** What the user typed. The reply itself comes from the existing conversation panel; the engine only learns. */
     void userSaid(AutonomyBridge.Observation o) {
-        if (closed) return;
+        if (closed || stale()) return;
         worker.execute(() -> {
+            if (stale()) return;
             userTurn = true;
             try { step(o); } finally { userTurn = false; }
         });
@@ -143,7 +151,7 @@ final class AutonomyHost {
 
     /** The conversation panel's reply, so that the arc, repetition checks and topic turns know it. */
     void replied(String text) {
-        if (closed || text == null || text.isBlank()) return;
+        if (closed || stale() || text == null || text.isBlank()) return;
         worker.execute(() -> {
             if (engine == null) return;
             engine.conversation.recordEmitted(Math.max(engine.lastT, System.currentTimeMillis() / 1000.0), AutonomyBridge.speakable(text), "chat", false);
@@ -153,9 +161,31 @@ final class AutonomyHost {
 
     /** Called when the user deletes a work: the engine forgets its memories of it too. */
     void forgetWork(String title) {
-        if (closed) return;
+        if (closed || stale()) return;
         memory.forgetWork(title, System.currentTimeMillis());
-        worker.execute(() -> { if (engine != null && AutonomyState.forgetWork(engine, title) >= 0) save(); });
+        worker.execute(() -> {
+            if (stale()) return;
+            if (engine != null) {
+                int removed = AutonomyState.forgetWork(engine, title);
+                if (engine.personality != null) engine.personality.forgetWork(title);
+                if (removed >= 0) save(false);
+            }
+        });
+    }
+
+    /**
+     * Deletion integrity for a single memory row: drop held speech and in-engine memory nodes that repeat the deleted
+     * text, then persist the cleaned state. The Store row and CompanionMemory mirror are removed by the caller.
+     */
+    void onMemoryDeleted(String deletedText) {
+        if (closed || stale() || deletedText == null || deletedText.isBlank()) return;
+        worker.execute(() -> {
+            if (stale()) return;
+            if (engine == null) return;
+            if (engine.personality != null) engine.personality.pending.purgeRelated(deletedText);
+            int removed = AutonomyState.forgetText(engine, deletedText);
+            if (removed > 0) save(false);
+        });
     }
 
     /** Forgets a deleted work in the running engine, or in the saved state when the overlay is not running. */
@@ -163,12 +193,15 @@ final class AutonomyHost {
         var overlay = MuseOverlay.active;
         if (overlay != null && overlay.autonomy() != null) { overlay.autonomy().forgetWork(title); return; }
         Context app = context.getApplicationContext();
+        long epoch = store.clearEpoch();
         new Thread(() -> {
             try {
+                if (store.clearEpoch() != epoch) return;
                 String saved = store.narrative().read(KEY);
                 if (saved == null) return;
                 var engine = AutonomyState.load(config(app), null, saved);
-                if (AutonomyState.forgetWork(engine, title) > 0) store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
+                if (AutonomyState.forgetWork(engine, title) > 0 && store.clearEpoch() == epoch)
+                    store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
             } catch (RuntimeException ignored) { /* nothing saved to change */ }
         }, "engawa-autonomy-forget").start();
     }
@@ -194,9 +227,21 @@ final class AutonomyHost {
     boolean busy() { return busy.get(); }
 
     void close() {
+        if (closed) return;
         closed = true;
-        worker.execute(this::save);
+        long epoch = openedEpoch;
+        worker.execute(() -> { if (!discarded && store.clearEpoch() == epoch) save(true); });
         worker.shutdown();
+    }
+
+    /**
+     * E2E-003: stop without writing anything. Queued/in-flight workers fail closed through {@link #closed} and
+     * {@link #stale()}, so a full wipe followed by the asynchronous onDestroy cannot recreate autonomy:v3.
+     */
+    void discard() {
+        discarded = true;
+        closed = true;
+        worker.shutdownNow();
     }
 
     /** Phase 10: co-viewing observations and shared moments feed the same episodic memory used by the tabs and chat. */
@@ -235,7 +280,7 @@ final class AutonomyHost {
     }
 
     private void step(AutonomyBridge.Observation o) {
-        if (engine == null) return;
+        if (engine == null || stale() || closed) return;
         recordObservationMemory(o);
         double now = Math.max(engine.lastT, o.wallMs() / 1000.0);
         String session = sessions.at(o.app(), o.work(), o.wallMs());
@@ -255,9 +300,9 @@ final class AutonomyHost {
             }
         }
         final AutonomyTypes.Decision reviewed = coViewingReview(o, decision);
-        main.post(() -> { if (!closed) stage.perform(reviewed, o); });
+        main.post(() -> { if (!closed && !stale()) stage.perform(reviewed, o); });
         long wall = System.currentTimeMillis();
-        if (wall - lastSave >= SAVE_EVERY_MS) save();
+        if (wall - lastSave >= SAVE_EVERY_MS) save(false);
     }
 
     /** Phase 8 item 4: co-viewing review after the engine decision; user replies are never modified. */
@@ -275,10 +320,13 @@ final class AutonomyHost {
         return d;
     }
 
-    private void save() {
-        if (engine == null) return;
+    private void save(boolean closing) {
+        if (engine == null || discarded || stale() || (!closing && closed)) return;
         try {
-            store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
+            String state = AutonomyState.save(engine, retention(store));
+            if (state == null || state.isEmpty()) return;
+            if (stale()) return;
+            store.narrative().write(KEY, state);
             lastSave = System.currentTimeMillis();
         } catch (RuntimeException storage) { /* next save retries */ }
     }

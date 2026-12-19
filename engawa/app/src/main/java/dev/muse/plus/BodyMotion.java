@@ -40,6 +40,9 @@ final class BodyMotion {
         if(!Double.isFinite(arousal)||!Float.isFinite(weight)||weight<=0||amplitude<=0 || expression<=0 || (reflex && frequency<=0))return null;
         long age=last==null?Long.MAX_VALUE:now-last.start;
         boolean repeat=last!=null&&last.event.equals(event)&&age<15000;
+        // E2E-002 regression (REG-E2E01): a non-reflex win fallback must not overwrite a same-frame loss cue.
+        if (last != null && !reflex && age <= 350 && "win".equals(event)
+                && (last.event.equals("loss") || last.event.equals("sad") || last.event.equals("disappointed"))) return null;
         if(last!=null && (reflex && (age<last.duration || age<(11000-96*frequency)*(repeat?2:1))
                 || !reflex && repeat && age<550))return null;
         float activation=(float)Math.max(0,Math.min(1,arousal));

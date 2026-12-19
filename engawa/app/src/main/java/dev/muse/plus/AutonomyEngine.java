@@ -337,14 +337,19 @@ final class AutonomyEngine {
             }
         }
 
-        if (sessionChanged || hasUser || packet.salience() >= .32 || packet.outcome() || packet.privacyBlocked()) boredom = 0;
+        // E2E-009: a static result screen (win/loss banner/picture) is not "nothing happening"; boredom idle gestures
+        // such as rest must not fire over it even when the perception window's novelty has decayed.
+        String screenEvidence = (pub.screenText() == null ? "" : pub.screenText()) + " "
+                + (pub.subtitle() == null ? "" : pub.subtitle());
+        boolean visibleOutcome = PerceptionRules.outcome(screenEvidence) != PerceptionRules.Outcome.NONE;
+        if (sessionChanged || hasUser || packet.salience() >= .32 || packet.outcome() || visibleOutcome || packet.privacyBlocked()) boredom = 0;
         else boredom++;
 
         double top = ranked.isEmpty() ? 0.0 : ranked.get(0).score();
         var exprs = AutonomyActions.expressions(packet, emo, top, emits(sel.action()), c.speak_threshold, c.defer_threshold,
                 conversation.s.focus, boredom, revised, fallback);
         String action = sel.action(), anim = sel.animation(), override = "";
-        if ("SILENCE".equals(action) && !packet.privacyBlocked() && boredom >= 3 && conversation.s.focus < .72
+        if ("SILENCE".equals(action) && !packet.privacyBlocked() && !visibleOutcome && boredom >= 3 && conversation.s.focus < .72
                 && !conversation.inQuiet(pub.tSec()) && !"CLOSED".equals(conversation.s.closure)) {
             for (var x : exprs) {
                 if ("BORED_SHIFT".equals(x.kind())) {

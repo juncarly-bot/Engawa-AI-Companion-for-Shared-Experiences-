@@ -321,7 +321,7 @@ public final class MuseOverlay extends Service {
     private final NarrativeLink storyLink = new NarrativeLink();
     AutonomyHost autonomy() { return autonomy; }
     /** The mock mode keeps the 0.5 path and its canned replies for demonstrations and the device tests. */
-    private boolean autonomous() { return autonomy != null && !"mock".equals(store.text("mode", "mock")); }
+    private boolean autonomous() { return autonomy != null && !"mock".equals(store.text("mode", Ai.DEFAULT_MODE)); }
     // Strong sound events heard since the last engine tick (categories only, no audio).
     private final java.util.List<AutonomyTypes.AudioEvent> heard = new java.util.ArrayList<>();
     private PersonaLines lines() { return new PersonaLines(CharacterProfile.configured(store)); }
@@ -428,7 +428,7 @@ public final class MuseOverlay extends Service {
 
     /** One optional model rewrite a day, only when memory may reach the model, and kept only if grounded. */
     private void polishDiary(Diary.Entry entry) {
-        String mode = store.text("mode", "mock");
+        String mode = store.text("mode", Ai.DEFAULT_MODE);
         boolean allowed = "local".equals(mode)
                 || ("cloud".equals(mode) || "auto".equals(mode)) && store.flag("shareContext") && !store.flag("offline");
         if (!allowed || observationJob != null || !callBudget.allow(SystemClock.uptimeMillis())) return;
@@ -730,12 +730,14 @@ public final class MuseOverlay extends Service {
     private void presenceTick(boolean sceneChanged,boolean textChanged,boolean numberChanged,PerceptionRules.Outcome outcome){
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive())return;
         long now=SystemClock.uptimeMillis();
+        BodyPresence.Result result = outcome == PerceptionRules.Outcome.WIN ? BodyPresence.Result.WIN
+                : outcome == PerceptionRules.Outcome.LOSS ? BodyPresence.Result.LOSS : BodyPresence.Result.NONE;
         var motion=presence.tick(new BodyPresence.Inputs(now,viewingStatus(),mood.expression(),
                 speaking || autoVoice || !bubble.isEmpty(),life.action()==LifeEngine.Action.SLEEP,
                 conserveObservationPower(),!atHome,screenChange.kind()==ScreenChangeAnalyzer.Kind.STATIC,
                 awareness.mediaDialogue(now),awareness.tense(now),awareness.userSpeaking(now),
                 outcome!=PerceptionRules.Outcome.NONE,audioPacing.salient() || (vadState.available() && vadState.speech()),
-                sceneChanged,textChanged,numberChanged));
+                sceneChanged,textChanged,numberChanged), result);
         if(motion==null)return;
         if(motion.peek())posture.peek(SystemClock.elapsedRealtime());
         lastBodyRequest=motion.animation();
@@ -1255,7 +1257,8 @@ public final class MuseOverlay extends Service {
     private void timeVoice(String line,String app,long at,int score,String mode,int attempt){
         long now=SystemClock.uptimeMillis();
         if(active!=this || !eligible() || attempt!=generation || !line.equals(bubble) || !voiceAllowed
-                || !ScreenAccess.active.stillOn(app) || !store.flag("speakProactive") || now-userAt<12000)return;
+                || !ScreenAccess.active.stillOn(app) || !store.flag("speakProactive") || now-userAt<12000
+                || !echoAllowsSpeechOutput())return;
         boolean muted=store.flag("muteViewingVoice") && ("ゲーム".equals(mode)||"動画".equals(mode)||"音楽".equals(mode));
         var choice=SpeechTiming.choose(now-at,now-soundAt,now<tenseUntil||awareness.mediaDialogue(now)||awareness.userSpeaking(now),muted||"勉強".equals(mode),score,mood.curiosity(),mood.energy());
         if(choice==SpeechTiming.Choice.WAIT){
@@ -1413,14 +1416,15 @@ public final class MuseOverlay extends Service {
     }
 
     /** AdaptiveTurbo inputs for one decision; reads device state once per call. */
-    private AdaptiveTurbo.Signals turboSignals(long at){
+    private AdaptiveTurbo.Signals turboSignals(long at){ return turboSignals(at, false); }
+    private AdaptiveTurbo.Signals turboSignals(long at, boolean ignoreTransientBackpressure){
         PowerManager power=getSystemService(PowerManager.class);
         android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
         int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
         boolean batteryLow=charge>=0 && charge<=20;
         boolean conserve=power.isPowerSaveMode() || batteryLow;
         boolean thermal=power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_MODERATE;
-        boolean backpressure=observationJob!=null || (autonomy!=null && autonomy.busy());
+        boolean backpressure=!ignoreTransientBackpressure && (observationJob!=null || (autonomy!=null && autonomy.busy()));
         boolean audio=audioPacing.trigger(cognition.salientRecently(at), vadState.available() && vadState.speech());
         boolean visual=(cognition.lastCut() && at-lastScreenSample<2500) || (screenChangeValid && screenChange.visualTrigger());
         boolean important=cognition.highlighted(at) || (screenChangeValid && screenChange.important());
@@ -1457,6 +1461,18 @@ public final class MuseOverlay extends Service {
     private long nextTurboDelay(long configured, long at){
         if (!turboEnabled()) return 0;
         return RuntimeFlags.defaultOn(store, RuntimeFlags.TURBO_PREVIEW) ? turboDelayPreview(configured, at) : turboDelay(configured, at);
+    }
+    /**
+     * Delay after a capture/evaluation. The just-started observation or model call is not sustained backpressure, so
+     * it must not bump the next wake to the 20 s slow cadence; the actual cadence still commits on the next capture.
+     */
+    private long nextTurboDelayAfterCapture(long configured, long at){
+        if(!turboEnabled())return 0;
+        var signals=turboSignals(at, true);
+        long next=turbo.preview(configured,signals,at);
+        adaptiveMode=AdaptiveTurbo.mode(signals,next);
+        adaptiveInterval=next;
+        return next;
     }
     /** PerceptionPacket v1 for one frame: facts, uncertain emotion hypothesis and the conflict abstention flag. */
     private PerceptionPacket.Packet packetFor(ScreenAccess.Frame frame,AutonomyBridge.Observation obs,java.util.Set<String> cats,
@@ -1694,6 +1710,24 @@ public final class MuseOverlay extends Service {
         hideBubble();
         if (store.flag("observe")) state("観察待機中");
     }
+
+    /**
+     * E2E-010 deletion consistency for a single Store row: re-index NarrativeMemory immediately (removing the
+     * deleted entry from the in-process recall index), drop cached prompt candidates and purge the v3 engine's
+     * pending speech / memory nodes that repeat the deleted text.
+     */
+    void memoryDeleted(String deletedText) {
+        if (narrative != null) {
+            narrative.indexEntries(store.rows("memory", 2000));
+            narrative.save();
+        }
+        if (autonomy != null) autonomy.onMemoryDeleted(deletedText);
+        recentSuggestions.clear();
+        memoryCandidate = "";
+        if (deletedText != null && !deletedText.isBlank() && bubble.contains(deletedText.strip())) hideBubble();
+        decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), packageHint, "", "", mood == null ? "" : mood.label(),
+                "記憶の削除", "", "想起index・候補・保留発話から除外", "", 0, 0, "", 1));
+    }
     private void cancelObservation() {
         generation++;
         main.removeCallbacks(observe);
@@ -1793,8 +1827,11 @@ public final class MuseOverlay extends Service {
                 rememberFrame(frame);
                 state("観察待機中");
             }
-            if(attempt==generation && sampleInterval>0 && !main.hasCallbacks(observe))
-                main.postDelayed(observe,turboEnabled()?nextTurboDelay(configuredMs,SystemClock.uptimeMillis())
+            // If evaluate() just started a legacy model call (observationJob != null), that call's response/error
+            // callback owns the next scheduleReplay; scheduling here would observe a transient backpressure=true and
+            // wrongly jump to the 20 s slow cadence (CI AdaptiveTurbo/periodicViewing root cause).
+            if(attempt==generation && sampleInterval>0 && observationJob==null && !main.hasCallbacks(observe))
+                main.postDelayed(observe,turboEnabled()?nextTurboDelayAfterCapture(configuredMs,SystemClock.uptimeMillis())
                         :cognition.interval(10000,SystemClock.uptimeMillis()));
         }, failure -> {
             if (attempt != generation) return;
@@ -1900,7 +1937,9 @@ public final class MuseOverlay extends Service {
             var packetEvent=CognitionEvent.fromPacket(packet,eventSession,eventNow);
             if(packetEvent!=null)cognitionEvents.offer(packetEvent,eventNow,frame.capturedAt());
             cognitionEvents.expire(eventNow);
-            autonomy.observe(obs.withPacket(packet),frame.image(),narrative==null||conflict?"":NarrativeLink.prompt(narrative,frame.app()));
+            String storyNote = narrative == null || conflict ? "" : NarrativeLink.prompt(narrative, frame.app());
+            if (narrative != null && !conflict) storyNote += v3StoryNote(frame);
+            autonomy.observe(obs.withPacket(packet),frame.image(),storyNote);
         }
         if(atHome && store.number("lifeFrequency",45)>0){
             long now=SystemClock.elapsedRealtime();
@@ -1952,7 +1991,7 @@ public final class MuseOverlay extends Service {
     private void scheduleReplay(String activity, long fallback) {
         if (main.hasCallbacks(observe)) return;
         long replay = samplePeriod(activity,conserveObservationPower(),20000);
-        main.postDelayed(observe, replay > 0 ? (turboEnabled()?nextTurboDelay(0,SystemClock.uptimeMillis())
+        main.postDelayed(observe, replay > 0 ? (turboEnabled()?nextTurboDelayAfterCapture(0,SystemClock.uptimeMillis())
                 :cognition.interval(replay,SystemClock.uptimeMillis())) : fallback);
     }
     /** Long quiet stretches in a game or study build shared concentration instead of chatter. */
@@ -1977,7 +2016,7 @@ public final class MuseOverlay extends Service {
 
     /** A bubble built on the device from memory, used when no model call is possible. */
     private void sayFromMemory(String text, String app, String style) {
-        if (text.isBlank() || !bubble.isEmpty()) return;
+        if (text.isBlank() || !bubble.isEmpty() || !echoAllowsSpeechOutput()) return;
         lastSpoken = SystemClock.elapsedRealtime();
         awareness.spoke(SystemClock.uptimeMillis());
         recentSuggestions.addLast(text);
@@ -2086,6 +2125,11 @@ public final class MuseOverlay extends Service {
             speech = false;
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "答え合わせ前の断定",
                     "発言を表示しない", "未決の予想の結果を AI が断定した", "", 0, 0, "", 1));
+        }
+        if (speech && !echoAllowsSpeechOutput()) {
+            speech = false;
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "エコーガード",
+                    "発言を身体表現へ", "マイク発話または再生音の回り込みを検出した", "", 0, 0, "", 1));
         }
         if (speech && bubble.isEmpty()) {
             String text = AutonomyBridge.speakable(d.text());
@@ -2214,6 +2258,49 @@ public final class MuseOverlay extends Service {
                 + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
+
+    // ---- E2E-001 story recall helpers (raw calls live here, before evaluate(); legacy and v3 paths never run together) ----
+    /** v3 autonomous path: reappearance feeling, long-absence resume line and recalled story block for the engine prompt. */
+    private String v3StoryNote(ScreenAccess.Frame frame) {
+        if (narrative == null || narrative.current() == null) return "";
+        long wall = System.currentTimeMillis();
+        Appraisal.Feeling recurring = narrative.reappearance(frame.text(), wall);
+        if (recurring.present()) {
+            feel(recurring, frame.app(), "再登場");
+            decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "再登場（v3経路）",
+                    recurring.label(), "EXPRESSION（記憶に基づく感情）", "", 0, 0, "", 1));
+        }
+        long up = SystemClock.uptimeMillis();
+        if (!awareness.userSpeaking(up) && !awareness.mediaDialogue(up) && !speaking && bubble.isEmpty()) {
+            NarrativeMemory.Resume resume = narrative.takeResume();
+            if (resume != null) {
+                sayFromMemory(Commentary.resumeLine(resume), frame.app(), "思い出");
+                decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "再開（v3経路）",
+                        resume.title(), "SPEAK（記憶からの再開の挨拶・AI を呼ばない）", "", 0, 0, "", 1));
+            }
+        }
+        NarrativeMemory.Context story = legacyStoryContext(frame.text());
+        return story == null || story.text().isBlank() ? "" : "\n関連する物語記憶（v3想起・推測は未確認）:\n" + story.text();
+    }
+    private Appraisal.Feeling legacyReappearance(ScreenAccess.Frame frame) {
+        return narrative != null && narrative.current() != null
+                ? narrative.reappearance(frame.text(), System.currentTimeMillis()) : Appraisal.Feeling.NONE;
+    }
+    private NarrativeMemory.Resume legacyResume() { return narrative == null ? null : narrative.takeResume(); }
+    private NarrativeMemory.Context legacyStoryContext(String query) {
+        if (narrative == null || narrative.current() == null || workRef() == null) return null;
+        return narrative.context(query, System.currentTimeMillis(), store.number("narrativeTokens", 700));
+    }
+    private static String proposedWorkTitle(String raw) { return ObservationDecision.workTitle(raw); }
+
+    /** E2E-005/E2E-007 delivery safety: consult AudioEchoGuard's latest decision before speaking/showing a bubble. */
+    private boolean echoAllowsSpeechOutput() {
+        PlaybackService playback = PlaybackService.active;
+        if (playback == null) return true;
+        var decision = playback.echoDecision();
+        return decision == null || decision.allowSpeechOutput();
+    }
+
     private void evaluate(ScreenAccess.Frame frame, int attempt) {
         rememberFrame(frame);
         if (autonomous()) {
@@ -2258,10 +2345,9 @@ public final class MuseOverlay extends Service {
         String fingerprint = frame.app() + ":" + textHash + ":" + (frame.hash() >>> 40);
         callBudget.limit(store.number("observeCallsPerHour", lively() ? 60 : 40));
         var situation = awareness.snapshot(gateAt);
-        Appraisal.Feeling recurring = narrative != null && narrative.current() != null
-                ? narrative.reappearance(frame.text(), System.currentTimeMillis()) : Appraisal.Feeling.NONE;
+        Appraisal.Feeling recurring = legacyReappearance(frame);
         if (recurring.present()) feel(recurring, frame.app(), "再登場");
-        NarrativeMemory.Resume resume = narrative == null ? null : narrative.takeResume();
+        NarrativeMemory.Resume resume = legacyResume();
         var modelGate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
                 pastShared, store.number("frequency", 45), lively());
         // Device-only or offline: the same salience still drives expressions and gestures, without a model call.
@@ -2307,7 +2393,7 @@ public final class MuseOverlay extends Service {
         boolean direct=Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
                 && !conserveObservationPower();
         if ((!sameScreen || audioPacing.salient()) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : audioPacing.salient() && !sameScreen ? 45000 : 120000))
-                && (direct || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
+                && (direct || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", Ai.DEFAULT_MODE),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
                 store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"),
                 frame.text().strip().length()))) {
@@ -2341,11 +2427,8 @@ public final class MuseOverlay extends Service {
         String mode = store.text("sharedMode", "自動");
         String history = recentScenes.context(SystemClock.uptimeMillis(), frame.capturedAt());
         session.bind(frame.app(),title,frame.capturedAt());
-        NarrativeMemory.Context story = null;
-        if (narrative != null && narrative.current() != null && workRef() != null) {
-            // Recalling is separate from speaking: the context only informs the model and the trace.
-            story = narrative.context(frame.text() + " " + evidence, System.currentTimeMillis(), store.number("narrativeTokens", 700));
-        }
+        // Recalling is separate from speaking: the context only informs the model and the trace.
+        NarrativeMemory.Context story = legacyStoryContext(frame.text() + " " + evidence);
         final boolean storyMode = story != null;
         String sessionSummary = session.recall(frame.capturedAt(), evidence);
         String summary = storyMode && !story.text().isEmpty() ? story.text() : sessionSummary;
@@ -2405,7 +2488,7 @@ public final class MuseOverlay extends Service {
                         String text = lively ? Commentary.trim(Commentary.tame(decision.text(), java.util.List.copyOf(recentSuggestions),
                                 CharacterProfile.configured(store).voiceStyle())) : decision.text();
                         if (narrative != null && workRef() == null) {
-                            String proposed = ObservationDecision.workTitle(raw);
+                            String proposed = proposedWorkTitle(raw);
                             if (!proposed.isEmpty()) pendingWork = proposed;
                         }
                         lastApp = frame.app();
@@ -2605,8 +2688,15 @@ public final class MuseOverlay extends Service {
         destroyed=true;
         if (active == this) active = null;
         cancelObservation();
-        try { EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
-        if (autonomy != null) autonomy.close();
+        // stopService is asynchronous. A full wipe may already have replaced this session (LifeHost.reset).
+        boolean ownsState = LifeHost.owns(life);
+        if (autonomy != null) {
+            // E2E-003: after a full wipe the queued close-time save must be discarded, never written back.
+            if (ownsState) autonomy.close(); else autonomy.discard();
+        }
+        if (ownsState) {
+            try { EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
+        }
         main.removeCallbacksAndMessages(null);
         PhoneTools.stop();
         closeEditor();
@@ -2615,11 +2705,10 @@ public final class MuseOverlay extends Service {
         answering=false;
         if (chat != null) chat.stop();
         removeSurface();
-        unregisterReceiver(display);
+        try { unregisterReceiver(display); } catch (RuntimeException ignored) {}
         store.prefs.unregisterOnSharedPreferenceChangeListener(dailySettings);
         voice.close();
-        // stopService is asynchronous. A full wipe may already have replaced this session.
-        if (LifeHost.owns(life)) {
+        if (ownsState) {
             saveLife();
             mood.save();
             saveNarrative.run();

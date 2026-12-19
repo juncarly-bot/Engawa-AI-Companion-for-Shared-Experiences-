@@ -209,4 +209,38 @@ public final class PendingSpeechQueue {
     }
 
     public void clear() { items.clear(); }
+
+    /** Deletion integrity: drop every held remark that belongs to a deleted work. */
+    public int purgeWork(String work) {
+        if (work == null || work.isBlank()) return 0;
+        int n = 0;
+        Iterator<Map.Entry<String, Pending>> it = items.entrySet().iterator();
+        while (it.hasNext()) {
+            Pending p = it.next().getValue();
+            if (work.equals(p.work) || p.text.contains(work) || p.topicKey.contains(work)) { it.remove(); n++; }
+        }
+        return n;
+    }
+
+    /** Deletion integrity: drop held remarks that may quote a deleted memory body. */
+    public int purgeRelated(String deletedText) {
+        if (deletedText == null || deletedText.isBlank()) return 0;
+        String needle = deletedText.strip();
+        int n = 0;
+        Iterator<Map.Entry<String, Pending>> it = items.entrySet().iterator();
+        while (it.hasNext()) {
+            Pending p = it.next().getValue();
+            if (p.text.contains(needle) || needle.contains(p.text.strip()) || sharesLongFragment(p.text, needle)) {
+                it.remove(); n++;
+            }
+        }
+        return n;
+    }
+
+    private static boolean sharesLongFragment(String a, String b) {
+        String x = a == null ? "" : a.strip(), y = b == null ? "" : b.strip();
+        if (x.length() < 4 || y.length() < 4) return false;
+        for (int i = 0; i + 4 <= x.length(); i++) if (y.contains(x.substring(i, i + 4))) return true;
+        return false;
+    }
 }

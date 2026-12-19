@@ -10,6 +10,8 @@ import java.util.List;
  */
 final class BodyPresence {
     enum Tier { IDLE, OBSERVE, MAJOR }
+    /** Explicit win/loss result. The legacy boolean {@link Inputs#outcome()} cannot tell them apart and is never guessed. */
+    enum Result { NONE, WIN, LOSS }
 
     record Inputs(long nowMs, String activity, String emotion, boolean speaking, boolean sleeping, boolean conserving,
                   boolean coViewing, boolean staticScreen, boolean dialogue, boolean tense, boolean userSpeaking,
@@ -42,22 +44,38 @@ final class BodyPresence {
     private static String clean(String value) { return value == null ? "" : value; }
     private static boolean reading(String activity) { return "読書".equals(activity) || "勉強".equals(activity); }
 
-    Motion tick(Inputs in) {
+    /** Legacy call shape: a boolean outcome cannot distinguish win from loss, so it never plays a victory animation. */
+    Motion tick(Inputs in) { return tick(in, Result.NONE); }
+
+    /** Production call shape with an explicit result kind (WIN/LOSS). */
+    Motion tick(Inputs in, Result result) {
         if (in == null) return null;
+        if (result == null) result = Result.NONE;
         long now = in.nowMs();
         if (now < lastInputAt) reset();
         lastInputAt = now;
         if (in.speaking() || in.userSpeaking() || in.sleeping()) return null;
         String activity = clean(in.activity()), emotion = clean(in.emotion());
         boolean read = reading(activity), quiet = in.dialogue() || in.tense() || in.conserving();
+        boolean legacyAmbiguous = in.outcome() && result == Result.NONE;
 
         // High tier: concrete outcome or a strong feeling. Do not cut through dialogue/tension unless it is the outcome.
-        if (!quiet || in.outcome()) {
+        if (!quiet || result != Result.NONE) {
             String major = "";
-            double intensity = .85;
-            if (in.outcome()) { major = read ? "book_react" : "win"; intensity = 1.0; }
-            else if ("win".equals(emotion) || "happy".equals(emotion)) {
-                major = read ? "nod" : (in.audioSalient() ? "victory_comeback" : "win"); intensity = .72;
+            double intensity = .85, positive = 0;
+            if (result == Result.WIN) {
+                // Power-save / conserving suppresses the big victory animation; a small idle movement may remain.
+                if (!in.conserving()) {
+                    major = read ? "book_react" : "win"; intensity = 1.0; positive = 1;
+                }
+            } else if (result == Result.LOSS) {
+                if (!in.conserving()) {
+                    major = read ? "book_sad" : "lose"; intensity = .9;
+                }
+            } else if (legacyAmbiguous) {
+                // Boolean-only callers do not reveal which result occurred: never guess "win" on a possible defeat.
+            } else if ("win".equals(emotion) || "happy".equals(emotion)) {
+                major = read ? "nod" : (in.audioSalient() ? "victory_comeback" : "win"); intensity = .72; positive = 1;
             } else if ("surprise".equals(emotion) || in.audioSalient()) {
                 major = read ? "book_react" : in.audioSalient() ? "startled" : "surprise"; intensity = .78;
             } else if ("moved".equals(emotion) || "sad".equals(emotion)) {
@@ -67,14 +85,16 @@ final class BodyPresence {
             } else if ("scared".equals(emotion) || "worry".equals(emotion) || "tense".equals(emotion)) {
                 major = read ? "tense" : "nervous"; intensity = .62;
             }
-            if (!major.isEmpty() && (!quiet || in.outcome()) && eligible(now, major, MAJOR_GAP_MS) && allowed(major)) {
+            boolean allowMajor = result != Result.NONE || !quiet;
+            if (!major.isEmpty() && allowMajor && eligible(now, major, MAJOR_GAP_MS) && allowed(major)) {
                 record(major);
                 lastMajorAt = now;
-                lastMajorPositive = in.outcome() || "happy".equals(emotion) || "win".equals(emotion);
+                lastMajorPositive = positive > 0;
                 totalMajor++;
                 lastAt = now;
                 return lastMotion = new Motion(major, Tier.MAJOR, 1700, false, intensity,
-                        in.outcome() ? "結果への大きな反応" : "強い感情への反応");
+                        result == Result.WIN ? "勝利への大きな反応" : result == Result.LOSS ? "敗北への反応"
+                                : "強い感情への反応");
             }
         }
         // Medium tier: observation reactions on new text, numbers, scene changes and acoustic cues.
