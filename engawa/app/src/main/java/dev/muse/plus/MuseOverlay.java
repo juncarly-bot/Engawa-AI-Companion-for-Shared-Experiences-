@@ -23,6 +23,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import dev.engawa.policy.SpontaneousSpeechGate;
 import java.time.LocalTime;
 import org.json.JSONObject;
 
@@ -960,6 +961,13 @@ public final class MuseOverlay extends Service {
         String kind=embodiedKindForAnimation(semantic);
         embodiedEvent(kind, semantic, "express:"+semantic+":"+(SystemClock.uptimeMillis()/400L),
                 embodiedEmotionFor(kind, semantic), true);
+    }
+    /** DISTILLED-only hook: map a SILENT_EMBODIED gate hint to an existing EmbodiedBody clip. */
+    private void embodiedFromSpontaneousHint(SpontaneousSpeechGate.EmbodiedHint hint, String evidence) {
+        if (!embodiedEnabled() || !store.flag("observe")) return;
+        SpontaneousSpeechGateBridge.EmbodiedMapping mapping = SpontaneousSpeechGateBridge.embodiedMapping(hint);
+        if (mapping == null) return;
+        embodiedEvent(mapping.kind(), mapping.semantic(), evidence, mapping.emotion(), true);
     }
     private void embodiedFromReflexInputs(BodyReflex.Inputs in, String evidence) {
         if (in == null || !embodiedEnabled()) return;
@@ -2755,6 +2763,7 @@ public final class MuseOverlay extends Service {
                 + (lastHgb7Shadow.isEmpty() ? "" : "\n" + lastHgb7Shadow)
                 + "\nHGB7 " + (ScreenAccess.active == null ? "inactive" : ScreenAccess.active.hgb7ShadowSummary())
                 + "\n判断v4 " + JudgementV4Gate.shadowSummary()
+                + "\n" + SpontaneousSpeechGateBridge.summary(store)
                 + (embodied == null ? "" : "\n" + embodied.summary())
                 + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
@@ -2858,10 +2867,31 @@ public final class MuseOverlay extends Service {
         Appraisal.Feeling recurring = legacyReappearance(frame);
         if (recurring.present()) feel(recurring, frame.app(), "再登場");
         NarrativeMemory.Resume resume = legacyResume();
-        var modelGate = CompanionPolicy.dispatchGate(situation, callBudget.allow(gateAt), callBudget.quiet(fingerprint, gateAt),
+        boolean budgetOk = callBudget.allow(gateAt);
+        boolean quietCached = callBudget.quiet(fingerprint, gateAt);
+        OccAppraisal.Reading occReading = null;
+        try {
+            if (CognitiveCompanionFlags.enabled(store) && worldModel != null) {
+                CognitiveCompanion cog = worldModel.companion();
+                if (cog != null) occReading = cog.lastReading(System.currentTimeMillis());
+            }
+        } catch (RuntimeException ignored) {}
+        SpontaneousSpeechGate.Features spontaneousFeatures = SpontaneousSpeechGateBridge.features(
+                situation, occReading, embodiedEnabled(), quietCached, budgetOk);
+        var modelGate = CompanionPolicy.dispatchGate(situation, budgetOk, quietCached,
                 pastShared, store.number("frequency", 45), lively());
+        // SpontaneousSpeechGate rollout at the CompanionPolicy.gate boundary: LEGACY (default) / SHADOW
+        // (developer build only). Both return the exact legacy Gate above unchanged; SHADOW only increments the
+        // numeric shadow counters. DISTILLED is intentionally not selectable from product preferences.
+        long spontaneousAt = SystemClock.uptimeMillis();
+        SpontaneousSpeechGateBridge.Result spontaneous = SpontaneousSpeechGateBridge.apply(store, spontaneousFeatures, modelGate);
+        if (SpontaneousSpeechGateBridge.shouldUseEmbodied(spontaneous.outcome())) {
+            embodiedFromSpontaneousHint(spontaneous.outcome().embodiedHint(),
+                    "spontaneous:" + (spontaneousAt / 400L) + ":" + spontaneous.outcome().embodiedHint().name());
+        }
+        var effectiveGate = spontaneous.gate();
         // Device-only or offline: the same salience still drives expressions and gestures, without a model call.
-        var dispatch = Ai.generative(store) ? modelGate : CompanionPolicy.deviceOnly(modelGate);
+        var dispatch = Ai.generative(store) ? effectiveGate : CompanionPolicy.deviceOnly(effectiveGate);
         // Resuming a work is always worth one remark; without a model call it is said from memory.
         final var gate = resume != null && !dispatch.consult() && Ai.generative(store) && callBudget.allow(gateAt) && !situation.userSpeaking()
                 ? new CompanionPolicy.Gate(true, CompanionPolicy.Action.NONE, 100, dispatch.threshold(), java.util.List.of("作品の再開"))

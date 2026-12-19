@@ -1092,6 +1092,10 @@ public final class MainActivity extends Activity {
                 "共通イベントIDの重複防止と競合調停のみ。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_B);
         addToggleTo(expCard, "B+D ハイブリッド身体表現（実験）",
                 "即時反応＋余韻・複合動作・視線/残響の並行チャネル。実機・人間評価前のため既定オフ", EmbodiedBody.PREF_HYBRID);
+        // Spontaneous speech gate: SHADOW is developer-build-only and never changes existing decisions or body.
+        addToggleTo(expCard, "自発発話ゲート SHADOW（実験）",
+                "既存の判断・身体表現は変更せず、判定一致数とAPI回避可能数（数値カウンタ）のみ記録します。既定オフ（LEGACY）",
+                SpontaneousSpeechGateBridge.PREF_SHADOW);
         Ui.spaced(root, expCard, 14);
     }
 
