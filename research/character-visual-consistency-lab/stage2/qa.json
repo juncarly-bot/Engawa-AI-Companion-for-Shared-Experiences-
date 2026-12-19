@@ -1,0 +1,359 @@
+{
+  "checks": {
+    "outside": 0,
+    "mouth": 0,
+    "lids": 0,
+    "zero": 0,
+    "duplicate": 0
+  },
+  "rows": [
+    {
+      "name": "idle",
+      "displacement": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nearest": "talk_small",
+      "distance": 42.1
+    },
+    {
+      "name": "curious",
+      "displacement": [
+        0,
+        36.7,
+        66.4,
+        87.7,
+        102.3
+      ],
+      "nearest": "surprise_mild",
+      "distance": 74.4
+    },
+    {
+      "name": "angry",
+      "displacement": [
+        0,
+        33.6,
+        57,
+        77.5,
+        92.5
+      ],
+      "nearest": "focus",
+      "distance": 62.8
+    },
+    {
+      "name": "confused",
+      "displacement": [
+        0,
+        28.5,
+        48.3,
+        72.8,
+        84.6
+      ],
+      "nearest": "worry",
+      "distance": 80.3
+    },
+    {
+      "name": "pout",
+      "displacement": [
+        0,
+        27.4,
+        44.2,
+        64.5,
+        91.9
+      ],
+      "nearest": "shy",
+      "distance": 73.9
+    },
+    {
+      "name": "smug",
+      "displacement": [
+        0,
+        35.4,
+        62.7,
+        85.1,
+        99.4
+      ],
+      "nearest": "focus",
+      "distance": 70.6
+    },
+    {
+      "name": "blink",
+      "displacement": [
+        0,
+        53,
+        98.8,
+        132.7,
+        147
+      ],
+      "nearest": "relaxed",
+      "distance": 1.4
+    },
+    {
+      "name": "blush",
+      "displacement": [
+        0,
+        12.5,
+        50.8,
+        72.3,
+        83.1
+      ],
+      "nearest": "tear",
+      "distance": 51.5
+    },
+    {
+      "name": "cry",
+      "displacement": [
+        0,
+        36.2,
+        74.8,
+        112.2,
+        133.1
+      ],
+      "nearest": "tear",
+      "distance": 108.1
+    },
+    {
+      "name": "excited",
+      "displacement": [
+        0,
+        44.1,
+        96,
+        128.1,
+        154
+      ],
+      "nearest": "talk_large",
+      "distance": 125.8
+    },
+    {
+      "name": "focus",
+      "displacement": [
+        0,
+        31.8,
+        50.4,
+        65.5,
+        83.4
+      ],
+      "nearest": "serious",
+      "distance": 58.2
+    },
+    {
+      "name": "happy",
+      "displacement": [
+        0,
+        53.7,
+        93,
+        127.2,
+        146
+      ],
+      "nearest": "blink",
+      "distance": 43.4
+    },
+    {
+      "name": "laugh",
+      "displacement": [
+        0,
+        59.6,
+        103.1,
+        140.1,
+        168.3
+      ],
+      "nearest": "happy",
+      "distance": 83.1
+    },
+    {
+      "name": "laugh_big",
+      "displacement": [
+        0,
+        63.1,
+        115.1,
+        160.2,
+        188
+      ],
+      "nearest": "laugh",
+      "distance": 92.7
+    },
+    {
+      "name": "relaxed",
+      "displacement": [
+        0,
+        53,
+        98.8,
+        132.7,
+        147
+      ],
+      "nearest": "blink",
+      "distance": 1.4
+    },
+    {
+      "name": "sad",
+      "displacement": [
+        0,
+        29.7,
+        47.9,
+        67.1,
+        83.5
+      ],
+      "nearest": "idle",
+      "distance": 83.5
+    },
+    {
+      "name": "serious",
+      "displacement": [
+        0,
+        14.1,
+        29.6,
+        37.4,
+        48.4
+      ],
+      "nearest": "idle",
+      "distance": 48.4
+    },
+    {
+      "name": "shy",
+      "displacement": [
+        0,
+        19.1,
+        52.3,
+        83.3,
+        100.8
+      ],
+      "nearest": "blush",
+      "distance": 68.1
+    },
+    {
+      "name": "sleep",
+      "displacement": [
+        0,
+        52.9,
+        110.1,
+        133.5,
+        160.8
+      ],
+      "nearest": "sleepy",
+      "distance": 55.4
+    },
+    {
+      "name": "sleepy",
+      "displacement": [
+        0,
+        50.2,
+        95.7,
+        131.2,
+        155.3
+      ],
+      "nearest": "sleep",
+      "distance": 55.4
+    },
+    {
+      "name": "surprise",
+      "displacement": [
+        0,
+        61.4,
+        139.3,
+        155.5,
+        159.2
+      ],
+      "nearest": "sleepy",
+      "distance": 102.1
+    },
+    {
+      "name": "surprise_mild",
+      "displacement": [
+        0,
+        23.5,
+        42.3,
+        60.7,
+        71.2
+      ],
+      "nearest": "worry",
+      "distance": 52
+    },
+    {
+      "name": "talk_large",
+      "displacement": [
+        0,
+        29.3,
+        49,
+        65,
+        84.1
+      ],
+      "nearest": "talk_small",
+      "distance": 68.4
+    },
+    {
+      "name": "talk_small",
+      "displacement": [
+        0,
+        13.8,
+        26.9,
+        36.4,
+        42.1
+      ],
+      "nearest": "idle",
+      "distance": 42.1
+    },
+    {
+      "name": "tear",
+      "displacement": [
+        0,
+        15.5,
+        23.2,
+        61.8,
+        75.5
+      ],
+      "nearest": "blush",
+      "distance": 51.5
+    },
+    {
+      "name": "think",
+      "displacement": [
+        0,
+        25.1,
+        46.2,
+        63.2,
+        79.4
+      ],
+      "nearest": "idle",
+      "distance": 79.4
+    },
+    {
+      "name": "worry",
+      "displacement": [
+        0,
+        15.3,
+        22.8,
+        33.4,
+        42.6
+      ],
+      "nearest": "idle",
+      "distance": 42.6
+    }
+  ],
+  "stage1": {
+    "strength": [
+      25.67099530598687,
+      59.9666574022598,
+      18.708286933869708,
+      75.40557008603542,
+      98.62555449780751
+    ],
+    "meanPair": 69.44396094396797,
+    "minPair": 29.13760456866693
+  },
+  "stage2": {
+    "strength": [
+      102.26436329435587,
+      92.48783703817492,
+      84.61678320522472,
+      91.92932067626738,
+      99.3529063490344
+    ],
+    "meanPair": 118.66325360154403,
+    "minPair": 95.65040512198576
+  },
+  "p95ms": 6.5,
+  "conditions": 1215
+}

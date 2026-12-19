@@ -7,7 +7,7 @@ curious:[1.38,-1,-3,7,1.14,3,-1,0,5,8,.14,0,3],
 angry:[.9,8,11,-8,.97,0,0,-2,21,0,.38,0,0],
 confused:[1.17,-3,-10,1,1.05,-3,0,-2,15,0,.08,0,6],
 pout:[.78,1,5,-3,1.07,-3,1,-8,10,0,.58,0,1],
-smug:[.60,2,2,2,.94,2,0,7,18,0,.05,0,6],
+smug:[.57,2,1,2,1.04,3,0,7,19,0,.18,0,8],
 blink:[0,0,0,0,1,0,0,3,9,0,0,0,0],
 blush:[1.06,0,-2,2,1.05,0,0,4,11,0,1,0,0],
 cry:[.73,-5,-8,0,1.15,0,2,-4,19,10,.9,1,0],
@@ -61,7 +61,7 @@ function face(name,power=1,close='auto',speech=0){
   cheek.addColorStop(0,'rgba(245,75,112,'+flush*.64+')');cheek.addColorStop(1,'rgba(245,75,112,0)')
   ellipse(0,16,16,7,cheek)
   for(let k=-1;k<=1;k++)stroke('M'+(k*5-2)+' 15 l2 2',1,'#c0687388')
-  const a=open*(1+d*asym*.018), top=-10*a, bottom=10*a
+  const a=open*(1+d*asym*(name==="smug"?.035:.018)), top=-10*a, bottom=10*a
   const end=18, rise=(smile?10:['sleep','sleepy'].includes(name)&&close==='auto'?-4:4)*(1-Math.min(1,a))*((close==='auto')?t:1)
   const outer=-slant*Math.min(1,a*2),inner=slant*Math.min(1,a*2)
   const upper='M-19 '+(outer+top*.6)+' Q-5 '+(top*1.45-rise)+' '+end+' '+(inner+top*.55)
@@ -104,7 +104,7 @@ function face(name,power=1,close='auto',speech=0){
  // Mouth-only edit. The corners keep the emotional curvature.
  c.save();c.translate(313,253)
  let w=mix(width,14,s*.72),h=mix(gap,14,s)
- let skew=name==='smug'?4*t:0
+ let skew=name==='smug'?5*t:0
  const wave=['angry','confused','cry','worry','sad','tear'].includes(name)?t*3.6:0
  function edge(q,back){
   let path=''
