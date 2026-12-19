@@ -1,0 +1,2655 @@
+{
+  "schema": "engawa-phase14-speech-policy-eval-v1",
+  "note": "All datasets are synthetic/offline; no paid API or GPU. Tuning used only new tuning_eval and teacher seeds 7001/7101. Final/locked sets were evaluated after freezing parameters.",
+  "tuned_params": {
+    "qv": 0.24,
+    "qi": 0.22,
+    "qr": 0.2,
+    "qe": 0.14,
+    "qd": 0.3,
+    "qt": 0.25,
+    "nt": 0.45,
+    "nd": 0.65,
+    "ci": 0.65,
+    "cv": 0.55,
+    "ca": 0.58
+  },
+  "tuning_objective": 0.8001,
+  "tuning_stages": [
+    {
+      "stage": "quiet",
+      "best_objective": 0.7926,
+      "params": {
+        "qv": 0.24,
+        "qi": 0.22,
+        "qr": 0.2,
+        "qe": 0.14,
+        "qd": 0.3,
+        "qt": 0.25,
+        "nt": 0.55,
+        "nd": 0.55,
+        "ci": 0.65,
+        "cv": 0.65,
+        "ca": 0.48
+      }
+    },
+    {
+      "stage": "narrative",
+      "best_objective": 0.7972,
+      "params": {
+        "qv": 0.24,
+        "qi": 0.22,
+        "qr": 0.2,
+        "qe": 0.14,
+        "qd": 0.3,
+        "qt": 0.25,
+        "nt": 0.45,
+        "nd": 0.65,
+        "ci": 0.65,
+        "cv": 0.65,
+        "ca": 0.48
+      }
+    },
+    {
+      "stage": "conflict",
+      "best_objective": 0.8001,
+      "params": {
+        "qv": 0.24,
+        "qi": 0.22,
+        "qr": 0.2,
+        "qe": 0.14,
+        "qd": 0.3,
+        "qt": 0.25,
+        "nt": 0.45,
+        "nd": 0.65,
+        "ci": 0.65,
+        "cv": 0.55,
+        "ca": 0.58
+      }
+    }
+  ],
+  "tuning_baseline": {
+    "csv": {
+      "n": 2500,
+      "accuracy": 0.858,
+      "macro_f1": 0.8544,
+      "ece": null,
+      "speak_count": 584,
+      "speak_rate": 0.2336,
+      "silent_rate": 0.4072,
+      "unsafe_speak_rate": 0.0,
+      "wasted_api_calls": 164,
+      "per_class": {
+        "IGNORE": {
+          "precision": 0.9755,
+          "recall": 0.7835,
+          "f1": 0.869,
+          "support": 1118
+        },
+        "SILENT_EMBODIED": {
+          "precision": 0.834,
+          "recall": 0.8825,
+          "f1": 0.8576,
+          "support": 962
+        },
+        "SPEAK": {
+          "precision": 0.7192,
+          "recall": 1.0,
+          "f1": 0.8367,
+          "support": 420
+        }
+      },
+      "important_total": 420,
+      "important_missed": 0,
+      "important_miss_rate": 0.0,
+      "quiet_stream_n": 720,
+      "quiet_stream_false_speak": 19,
+      "quiet_stream_false_speak_rate": 0.0264,
+      "false_speak_count": 164,
+      "false_speak_rate_of_speaks": 0.2808
+    },
+    "teacher": {
+      "n": 4000,
+      "accuracy": 0.9798,
+      "macro_f1": 0.9762,
+      "ece": null,
+      "speak_count": 565,
+      "speak_rate": 0.1412,
+      "silent_rate": 0.5018,
+      "unsafe_speak_rate": 0.0,
+      "wasted_api_calls": 20,
+      "per_class": {
+        "IGNORE": {
+          "precision": 0.9797,
+          "recall": 0.9936,
+          "f1": 0.9866,
+          "support": 1408
+        },
+        "SILENT_EMBODIED": {
+          "precision": 0.9841,
+          "recall": 0.9758,
+          "f1": 0.9799,
+          "support": 2024
+        },
+        "SPEAK": {
+          "precision": 0.9646,
+          "recall": 0.9595,
+          "f1": 0.962,
+          "support": 568
+        }
+      },
+      "important_total": 537,
+      "important_missed": 14,
+      "important_miss_rate": 0.0261,
+      "quiet_stream_n": 0,
+      "quiet_stream_false_speak": 0,
+      "quiet_stream_false_speak_rate": null,
+      "false_speak_count": 20,
+      "false_speak_rate_of_speaks": 0.0354
+    }
+  },
+  "datasets": {
+    "tuning_eval": {
+      "n": 2500,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2500,
+          "accuracy": 0.5592,
+          "macro_f1": 0.4892,
+          "ece": null,
+          "speak_count": 1274,
+          "speak_rate": 0.5096,
+          "silent_rate": 0.0484,
+          "unsafe_speak_rate": 0.2471,
+          "wasted_api_calls": 854,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.7973,
+              "recall": 0.788,
+              "f1": 0.7926,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8017,
+              "recall": 0.1008,
+              "f1": 0.1791,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.3297,
+              "recall": 1.0,
+              "f1": 0.4959,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 854,
+          "false_speak_rate_of_speaks": 0.6703
+        },
+        "synthetic_oracle": {
+          "n": 2500,
+          "accuracy": 0.9088,
+          "macro_f1": 0.8933,
+          "ece": null,
+          "speak_count": 614,
+          "speak_rate": 0.2456,
+          "silent_rate": 0.352,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 194,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9881,
+              "recall": 0.8891,
+              "f1": 0.936,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.975,
+              "recall": 0.8919,
+              "f1": 0.9316,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.684,
+              "recall": 1.0,
+              "f1": 0.8124,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 194,
+          "false_speak_rate_of_speaks": 0.316
+        },
+        "decision_tree_cart": {
+          "n": 2500,
+          "accuracy": 0.8324,
+          "macro_f1": 0.8381,
+          "ece": 0.1007,
+          "speak_count": 457,
+          "speak_rate": 0.1828,
+          "silent_rate": 0.4024,
+          "unsafe_speak_rate": 0.0349,
+          "wasted_api_calls": 77,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8862,
+              "recall": 0.822,
+              "f1": 0.8529,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7773,
+              "recall": 0.8129,
+              "f1": 0.7947,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.8315,
+              "recall": 0.9048,
+              "f1": 0.8666,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 40,
+          "important_miss_rate": 0.0952,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 77,
+          "false_speak_rate_of_speaks": 0.1685
+        },
+        "distilled_mlp_raw": {
+          "n": 2500,
+          "accuracy": 0.858,
+          "macro_f1": 0.8544,
+          "ece": 0.0709,
+          "speak_count": 584,
+          "speak_rate": 0.2336,
+          "silent_rate": 0.4072,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 164,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9755,
+              "recall": 0.7835,
+              "f1": 0.869,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.834,
+              "recall": 0.8825,
+              "f1": 0.8576,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.7192,
+              "recall": 1.0,
+              "f1": 0.8367,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 19,
+          "quiet_stream_false_speak_rate": 0.0264,
+          "false_speak_count": 164,
+          "false_speak_rate_of_speaks": 0.2808
+        },
+        "distilled_mlp_guarded": {
+          "n": 2500,
+          "accuracy": 0.858,
+          "macro_f1": 0.8544,
+          "ece": 0.0709,
+          "speak_count": 584,
+          "speak_rate": 0.2336,
+          "silent_rate": 0.4072,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 164,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9755,
+              "recall": 0.7835,
+              "f1": 0.869,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.834,
+              "recall": 0.8825,
+              "f1": 0.8576,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.7192,
+              "recall": 1.0,
+              "f1": 0.8367,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 19,
+          "quiet_stream_false_speak_rate": 0.0264,
+          "false_speak_count": 164,
+          "false_speak_rate_of_speaks": 0.2808
+        },
+        "rule_mlp_hybrid": {
+          "n": 2500,
+          "accuracy": 0.8788,
+          "macro_f1": 0.8791,
+          "ece": null,
+          "speak_count": 533,
+          "speak_rate": 0.2132,
+          "silent_rate": 0.4124,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 113,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9765,
+              "recall": 0.8175,
+              "f1": 0.89,
+              "support": 1118
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8371,
+              "recall": 0.8971,
+              "f1": 0.866,
+              "support": 962
+            },
+            "SPEAK": {
+              "precision": 0.788,
+              "recall": 1.0,
+              "f1": 0.8814,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 113,
+          "false_speak_rate_of_speaks": 0.212,
+          "rule_counts": {
+            "quiet_suppress": 822,
+            "base": 1653,
+            "narrative_preserve": 1,
+            "ambivalent_downgrade": 24
+          }
+        }
+      },
+      "by_category": {
+        "comeback": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.4467,
+            "speak_count": 200
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.7933,
+            "speak_count": 133
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7333,
+            "speak_count": 127
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.74,
+            "speak_count": 129
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.7367,
+            "speak_count": 130
+          }
+        },
+        "conflict": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.298,
+            "speak_count": 425
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.87,
+            "speak_count": 154
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.808,
+            "speak_count": 95
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.816,
+            "speak_count": 124
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.864,
+            "speak_count": 100
+          }
+        },
+        "narrative": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.5567,
+            "speak_count": 230
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.88,
+            "speak_count": 174
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.8133,
+            "speak_count": 152
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.8467,
+            "speak_count": 173
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.8467,
+            "speak_count": 173
+          }
+        },
+        "quiet": {
+          "legacy_heuristic": {
+            "n": 900,
+            "accuracy": 0.8289,
+            "speak_count": 21
+          },
+          "synthetic_oracle": {
+            "n": 900,
+            "accuracy": 0.9856,
+            "speak_count": 1
+          },
+          "decision_tree_cart": {
+            "n": 900,
+            "accuracy": 0.8789,
+            "speak_count": 0
+          },
+          "distilled_mlp_guarded": {
+            "n": 900,
+            "accuracy": 0.9311,
+            "speak_count": 24
+          },
+          "rule_mlp_hybrid": {
+            "n": 900,
+            "accuracy": 0.9533,
+            "speak_count": 5
+          }
+        },
+        "unseen": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.404,
+            "speak_count": 398
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.896,
+            "speak_count": 152
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.844,
+            "speak_count": 83
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.846,
+            "speak_count": 134
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.864,
+            "speak_count": 125
+          }
+        }
+      }
+    },
+    "final_eval": {
+      "n": 2500,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2500,
+          "accuracy": 0.5672,
+          "macro_f1": 0.5008,
+          "ece": null,
+          "speak_count": 1277,
+          "speak_rate": 0.5108,
+          "silent_rate": 0.0524,
+          "unsafe_speak_rate": 0.2471,
+          "wasted_api_calls": 857,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8077,
+              "recall": 0.7764,
+              "f1": 0.7917,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8855,
+              "recall": 0.1229,
+              "f1": 0.2158,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.3289,
+              "recall": 1.0,
+              "f1": 0.495,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 857,
+          "false_speak_rate_of_speaks": 0.6711
+        },
+        "synthetic_oracle": {
+          "n": 2500,
+          "accuracy": 0.9024,
+          "macro_f1": 0.8871,
+          "ece": null,
+          "speak_count": 626,
+          "speak_rate": 0.2504,
+          "silent_rate": 0.3464,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 206,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9821,
+              "recall": 0.8715,
+              "f1": 0.9235,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9769,
+              "recall": 0.8962,
+              "f1": 0.9348,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.6709,
+              "recall": 1.0,
+              "f1": 0.8031,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 206,
+          "false_speak_rate_of_speaks": 0.3291
+        },
+        "decision_tree_cart": {
+          "n": 2500,
+          "accuracy": 0.8236,
+          "macro_f1": 0.8277,
+          "ece": 0.1095,
+          "speak_count": 444,
+          "speak_rate": 0.1776,
+          "silent_rate": 0.4132,
+          "unsafe_speak_rate": 0.0262,
+          "wasted_api_calls": 77,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8964,
+              "recall": 0.8072,
+              "f1": 0.8495,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7502,
+              "recall": 0.821,
+              "f1": 0.784,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.8266,
+              "recall": 0.8738,
+              "f1": 0.8495,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 53,
+          "important_miss_rate": 0.1262,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 77,
+          "false_speak_rate_of_speaks": 0.1734
+        },
+        "distilled_mlp_raw": {
+          "n": 2500,
+          "accuracy": 0.854,
+          "macro_f1": 0.852,
+          "ece": 0.0741,
+          "speak_count": 577,
+          "speak_rate": 0.2308,
+          "silent_rate": 0.408,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 157,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9723,
+              "recall": 0.7729,
+              "f1": 0.8612,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8206,
+              "recall": 0.8867,
+              "f1": 0.8523,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.7279,
+              "recall": 1.0,
+              "f1": 0.8425,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 17,
+          "quiet_stream_false_speak_rate": 0.0236,
+          "false_speak_count": 157,
+          "false_speak_rate_of_speaks": 0.2721
+        },
+        "distilled_mlp_guarded": {
+          "n": 2500,
+          "accuracy": 0.854,
+          "macro_f1": 0.852,
+          "ece": 0.0741,
+          "speak_count": 577,
+          "speak_rate": 0.2308,
+          "silent_rate": 0.408,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 157,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9723,
+              "recall": 0.7729,
+              "f1": 0.8612,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8206,
+              "recall": 0.8867,
+              "f1": 0.8523,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.7279,
+              "recall": 1.0,
+              "f1": 0.8425,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 17,
+          "quiet_stream_false_speak_rate": 0.0236,
+          "false_speak_count": 157,
+          "false_speak_rate_of_speaks": 0.2721
+        },
+        "rule_mlp_hybrid": {
+          "n": 2500,
+          "accuracy": 0.8724,
+          "macro_f1": 0.8741,
+          "ece": null,
+          "speak_count": 531,
+          "speak_rate": 0.2124,
+          "silent_rate": 0.4112,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 111,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9734,
+              "recall": 0.8063,
+              "f1": 0.882,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.822,
+              "recall": 0.8951,
+              "f1": 0.857,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.791,
+              "recall": 1.0,
+              "f1": 0.8833,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 111,
+          "false_speak_rate_of_speaks": 0.209,
+          "rule_counts": {
+            "quiet_suppress": 822,
+            "base": 1659,
+            "ambivalent_downgrade": 19
+          }
+        }
+      },
+      "by_category": {
+        "comeback": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.4333,
+            "speak_count": 200
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.78,
+            "speak_count": 138
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7467,
+            "speak_count": 129
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.75,
+            "speak_count": 130
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.75,
+            "speak_count": 130
+          }
+        },
+        "conflict": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.298,
+            "speak_count": 425
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.854,
+            "speak_count": 162
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.786,
+            "speak_count": 93
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.794,
+            "speak_count": 119
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.832,
+            "speak_count": 100
+          }
+        },
+        "narrative": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.59,
+            "speak_count": 230
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.8933,
+            "speak_count": 172
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7767,
+            "speak_count": 145
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.85,
+            "speak_count": 169
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.85,
+            "speak_count": 169
+          }
+        },
+        "quiet": {
+          "legacy_heuristic": {
+            "n": 900,
+            "accuracy": 0.8444,
+            "speak_count": 24
+          },
+          "synthetic_oracle": {
+            "n": 900,
+            "accuracy": 0.9767,
+            "speak_count": 3
+          },
+          "decision_tree_cart": {
+            "n": 900,
+            "accuracy": 0.88,
+            "speak_count": 0
+          },
+          "distilled_mlp_guarded": {
+            "n": 900,
+            "accuracy": 0.9278,
+            "speak_count": 22
+          },
+          "rule_mlp_hybrid": {
+            "n": 900,
+            "accuracy": 0.9467,
+            "speak_count": 5
+          }
+        },
+        "unseen": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.404,
+            "speak_count": 398
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.896,
+            "speak_count": 151
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.834,
+            "speak_count": 77
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.846,
+            "speak_count": 137
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.866,
+            "speak_count": 127
+          }
+        }
+      }
+    },
+    "final_eval_audio_dropped": {
+      "n": 2500,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2500,
+          "accuracy": 0.5672,
+          "macro_f1": 0.5008,
+          "ece": null,
+          "speak_count": 1277,
+          "speak_rate": 0.5108,
+          "silent_rate": 0.0524,
+          "unsafe_speak_rate": 0.2471,
+          "wasted_api_calls": 857,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8077,
+              "recall": 0.7764,
+              "f1": 0.7917,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8855,
+              "recall": 0.1229,
+              "f1": 0.2158,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.3289,
+              "recall": 1.0,
+              "f1": 0.495,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 857,
+          "false_speak_rate_of_speaks": 0.6711
+        },
+        "synthetic_oracle": {
+          "n": 2500,
+          "accuracy": 0.8812,
+          "macro_f1": 0.8629,
+          "ece": null,
+          "speak_count": 688,
+          "speak_rate": 0.2752,
+          "silent_rate": 0.3244,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 268,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.987,
+              "recall": 0.8697,
+              "f1": 0.9247,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9803,
+              "recall": 0.8422,
+              "f1": 0.906,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.6105,
+              "recall": 1.0,
+              "f1": 0.7581,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 268,
+          "false_speak_rate_of_speaks": 0.3895
+        },
+        "decision_tree_cart": {
+          "n": 2500,
+          "accuracy": 0.8224,
+          "macro_f1": 0.8259,
+          "ece": 0.1111,
+          "speak_count": 448,
+          "speak_rate": 0.1792,
+          "silent_rate": 0.4116,
+          "unsafe_speak_rate": 0.0262,
+          "wasted_api_calls": 81,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8964,
+              "recall": 0.8072,
+              "f1": 0.8495,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7502,
+              "recall": 0.8178,
+              "f1": 0.7826,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.8192,
+              "recall": 0.8738,
+              "f1": 0.8456,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 53,
+          "important_miss_rate": 0.1262,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 81,
+          "false_speak_rate_of_speaks": 0.1808
+        },
+        "distilled_mlp_raw": {
+          "n": 2500,
+          "accuracy": 0.8312,
+          "macro_f1": 0.8237,
+          "ece": 0.0886,
+          "speak_count": 650,
+          "speak_rate": 0.26,
+          "silent_rate": 0.378,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 230,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9702,
+              "recall": 0.7729,
+              "f1": 0.8604,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8254,
+              "recall": 0.8263,
+              "f1": 0.8258,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.6462,
+              "recall": 1.0,
+              "f1": 0.785,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 17,
+          "quiet_stream_false_speak_rate": 0.0236,
+          "false_speak_count": 230,
+          "false_speak_rate_of_speaks": 0.3538
+        },
+        "distilled_mlp_guarded": {
+          "n": 2500,
+          "accuracy": 0.8312,
+          "macro_f1": 0.8237,
+          "ece": 0.0886,
+          "speak_count": 650,
+          "speak_rate": 0.26,
+          "silent_rate": 0.378,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 230,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9702,
+              "recall": 0.7729,
+              "f1": 0.8604,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8254,
+              "recall": 0.8263,
+              "f1": 0.8258,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.6462,
+              "recall": 1.0,
+              "f1": 0.785,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 17,
+          "quiet_stream_false_speak_rate": 0.0236,
+          "false_speak_count": 230,
+          "false_speak_rate_of_speaks": 0.3538
+        },
+        "rule_mlp_hybrid": {
+          "n": 2500,
+          "accuracy": 0.8576,
+          "macro_f1": 0.8535,
+          "ece": null,
+          "speak_count": 584,
+          "speak_rate": 0.2336,
+          "silent_rate": 0.3876,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 164,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9715,
+              "recall": 0.8099,
+              "f1": 0.8833,
+              "support": 1136
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8297,
+              "recall": 0.8517,
+              "f1": 0.8406,
+              "support": 944
+            },
+            "SPEAK": {
+              "precision": 0.7192,
+              "recall": 1.0,
+              "f1": 0.8367,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 164,
+          "false_speak_rate_of_speaks": 0.2808,
+          "rule_counts": {
+            "quiet_suppress": 822,
+            "base": 1639,
+            "ambivalent_downgrade": 39
+          }
+        }
+      },
+      "by_category": {
+        "comeback": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.4333,
+            "speak_count": 200
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.76,
+            "speak_count": 144
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7467,
+            "speak_count": 129
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.7067,
+            "speak_count": 148
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.7067,
+            "speak_count": 148
+          }
+        },
+        "conflict": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.298,
+            "speak_count": 425
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.806,
+            "speak_count": 189
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.786,
+            "speak_count": 93
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.754,
+            "speak_count": 144
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.832,
+            "speak_count": 105
+          }
+        },
+        "narrative": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.59,
+            "speak_count": 230
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.8367,
+            "speak_count": 189
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7667,
+            "speak_count": 149
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.79,
+            "speak_count": 191
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.79,
+            "speak_count": 191
+          }
+        },
+        "quiet": {
+          "legacy_heuristic": {
+            "n": 900,
+            "accuracy": 0.8444,
+            "speak_count": 24
+          },
+          "synthetic_oracle": {
+            "n": 900,
+            "accuracy": 0.98,
+            "speak_count": 5
+          },
+          "decision_tree_cart": {
+            "n": 900,
+            "accuracy": 0.88,
+            "speak_count": 0
+          },
+          "distilled_mlp_guarded": {
+            "n": 900,
+            "accuracy": 0.9244,
+            "speak_count": 25
+          },
+          "rule_mlp_hybrid": {
+            "n": 900,
+            "accuracy": 0.9433,
+            "speak_count": 8
+          }
+        },
+        "unseen": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.404,
+            "speak_count": 398
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.878,
+            "speak_count": 161
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.834,
+            "speak_count": 77
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.84,
+            "speak_count": 142
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.86,
+            "speak_count": 132
+          }
+        }
+      }
+    },
+    "teacher_tuning": {
+      "n": 4000,
+      "models": {
+        "legacy_heuristic": {
+          "n": 4000,
+          "accuracy": 0.502,
+          "macro_f1": 0.4731,
+          "ece": null,
+          "speak_count": 2019,
+          "speak_rate": 0.5048,
+          "silent_rate": 0.0698,
+          "unsafe_speak_rate": 0.1934,
+          "wasted_api_calls": 1469,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.7092,
+              "recall": 0.8572,
+              "f1": 0.7762,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8996,
+              "recall": 0.124,
+              "f1": 0.218,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 0.2724,
+              "recall": 0.9683,
+              "f1": 0.4252,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 15,
+          "important_miss_rate": 0.0279,
+          "false_speak_count": 1469,
+          "false_speak_rate_of_speaks": 0.7276
+        },
+        "synthetic_oracle": {
+          "n": 4000,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "ece": null,
+          "speak_count": 568,
+          "speak_rate": 0.142,
+          "silent_rate": 0.506,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 0,
+          "per_class": {
+            "IGNORE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0
+        },
+        "decision_tree_cart": {
+          "n": 4000,
+          "accuracy": 0.9113,
+          "macro_f1": 0.8928,
+          "ece": 0.0136,
+          "speak_count": 623,
+          "speak_rate": 0.1557,
+          "silent_rate": 0.4853,
+          "unsafe_speak_rate": 0.0107,
+          "wasted_api_calls": 137,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9415,
+              "recall": 0.9602,
+              "f1": 0.9508,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.931,
+              "recall": 0.8928,
+              "f1": 0.9115,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 0.7801,
+              "recall": 0.8556,
+              "f1": 0.8161,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 51,
+          "important_miss_rate": 0.095,
+          "false_speak_count": 137,
+          "false_speak_rate_of_speaks": 0.2199
+        },
+        "distilled_mlp_raw": {
+          "n": 4000,
+          "accuracy": 0.9798,
+          "macro_f1": 0.9762,
+          "ece": 0.0592,
+          "speak_count": 565,
+          "speak_rate": 0.1412,
+          "silent_rate": 0.5018,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 20,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9797,
+              "recall": 0.9936,
+              "f1": 0.9866,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9841,
+              "recall": 0.9758,
+              "f1": 0.9799,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 0.9646,
+              "recall": 0.9595,
+              "f1": 0.962,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 14,
+          "important_miss_rate": 0.0261,
+          "false_speak_count": 20,
+          "false_speak_rate_of_speaks": 0.0354
+        },
+        "distilled_mlp_guarded": {
+          "n": 4000,
+          "accuracy": 0.9798,
+          "macro_f1": 0.9762,
+          "ece": 0.0592,
+          "speak_count": 565,
+          "speak_rate": 0.1412,
+          "silent_rate": 0.5018,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 20,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9797,
+              "recall": 0.9936,
+              "f1": 0.9866,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9841,
+              "recall": 0.9758,
+              "f1": 0.9799,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 0.9646,
+              "recall": 0.9595,
+              "f1": 0.962,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 14,
+          "important_miss_rate": 0.0261,
+          "false_speak_count": 20,
+          "false_speak_rate_of_speaks": 0.0354
+        },
+        "rule_mlp_hybrid": {
+          "n": 4000,
+          "accuracy": 0.9607,
+          "macro_f1": 0.9499,
+          "ece": null,
+          "speak_count": 659,
+          "speak_rate": 0.1648,
+          "silent_rate": 0.4783,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 105,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9797,
+              "recall": 0.9936,
+              "f1": 0.9866,
+              "support": 1408
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.988,
+              "recall": 0.9338,
+              "f1": 0.9601,
+              "support": 2024
+            },
+            "SPEAK": {
+              "precision": 0.8407,
+              "recall": 0.9754,
+              "f1": 0.903,
+              "support": 568
+            }
+          },
+          "important_total": 537,
+          "important_missed": 3,
+          "important_miss_rate": 0.0056,
+          "false_speak_count": 105,
+          "false_speak_rate_of_speaks": 0.1593,
+          "rule_counts": {
+            "base": 3470,
+            "quiet_suppress": 432,
+            "narrative_preserve": 96,
+            "ambivalent_downgrade": 2
+          }
+        }
+      },
+      "by_category": {
+        "teacher_session": {
+          "legacy_heuristic": {
+            "n": 4000,
+            "accuracy": 0.502,
+            "speak_count": 2019
+          },
+          "synthetic_oracle": {
+            "n": 4000,
+            "accuracy": 1.0,
+            "speak_count": 568
+          },
+          "decision_tree_cart": {
+            "n": 4000,
+            "accuracy": 0.9113,
+            "speak_count": 623
+          },
+          "distilled_mlp_guarded": {
+            "n": 4000,
+            "accuracy": 0.9798,
+            "speak_count": 565
+          },
+          "rule_mlp_hybrid": {
+            "n": 4000,
+            "accuracy": 0.9607,
+            "speak_count": 659
+          }
+        }
+      }
+    },
+    "teacher_final": {
+      "n": 2000,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2000,
+          "accuracy": 0.485,
+          "macro_f1": 0.4543,
+          "ece": null,
+          "speak_count": 1002,
+          "speak_rate": 0.501,
+          "silent_rate": 0.0655,
+          "unsafe_speak_rate": 0.2058,
+          "wasted_api_calls": 757,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.7013,
+              "recall": 0.8636,
+              "f1": 0.774,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8931,
+              "recall": 0.1128,
+              "f1": 0.2003,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 0.2445,
+              "recall": 0.9459,
+              "f1": 0.3886,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 11,
+          "important_miss_rate": 0.0458,
+          "false_speak_count": 757,
+          "false_speak_rate_of_speaks": 0.7555
+        },
+        "synthetic_oracle": {
+          "n": 2000,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "ece": null,
+          "speak_count": 259,
+          "speak_rate": 0.1295,
+          "silent_rate": 0.5185,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 0,
+          "per_class": {
+            "IGNORE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0
+        },
+        "decision_tree_cart": {
+          "n": 2000,
+          "accuracy": 0.9065,
+          "macro_f1": 0.8817,
+          "ece": 0.0184,
+          "speak_count": 282,
+          "speak_rate": 0.141,
+          "silent_rate": 0.502,
+          "unsafe_speak_rate": 0.0089,
+          "wasted_api_calls": 69,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9426,
+              "recall": 0.956,
+              "f1": 0.9492,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9233,
+              "recall": 0.8939,
+              "f1": 0.9084,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 0.7553,
+              "recall": 0.8224,
+              "f1": 0.7874,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 27,
+          "important_miss_rate": 0.1125,
+          "false_speak_count": 69,
+          "false_speak_rate_of_speaks": 0.2447
+        },
+        "distilled_mlp_raw": {
+          "n": 2000,
+          "accuracy": 0.9815,
+          "macro_f1": 0.977,
+          "ece": 0.0642,
+          "speak_count": 251,
+          "speak_rate": 0.1255,
+          "silent_rate": 0.52,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 6,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9845,
+              "recall": 0.9915,
+              "f1": 0.988,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9808,
+              "recall": 0.9836,
+              "f1": 0.9822,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 0.9761,
+              "recall": 0.9459,
+              "f1": 0.9608,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 9,
+          "important_miss_rate": 0.0375,
+          "false_speak_count": 6,
+          "false_speak_rate_of_speaks": 0.0239
+        },
+        "distilled_mlp_guarded": {
+          "n": 2000,
+          "accuracy": 0.9815,
+          "macro_f1": 0.977,
+          "ece": 0.0642,
+          "speak_count": 251,
+          "speak_rate": 0.1255,
+          "silent_rate": 0.52,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 6,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9845,
+              "recall": 0.9915,
+              "f1": 0.988,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9808,
+              "recall": 0.9836,
+              "f1": 0.9822,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 0.9761,
+              "recall": 0.9459,
+              "f1": 0.9608,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 9,
+          "important_miss_rate": 0.0375,
+          "false_speak_count": 6,
+          "false_speak_rate_of_speaks": 0.0239
+        },
+        "rule_mlp_hybrid": {
+          "n": 2000,
+          "accuracy": 0.9645,
+          "macro_f1": 0.9521,
+          "ece": null,
+          "speak_count": 299,
+          "speak_rate": 0.1495,
+          "silent_rate": 0.496,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 47,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9845,
+              "recall": 0.9915,
+              "f1": 0.988,
+              "support": 704
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9869,
+              "recall": 0.9441,
+              "f1": 0.965,
+              "support": 1037
+            },
+            "SPEAK": {
+              "precision": 0.8428,
+              "recall": 0.973,
+              "f1": 0.9032,
+              "support": 259
+            }
+          },
+          "important_total": 240,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 47,
+          "false_speak_rate_of_speaks": 0.1572,
+          "rule_counts": {
+            "base": 1742,
+            "quiet_suppress": 206,
+            "narrative_preserve": 50,
+            "ambivalent_downgrade": 2
+          }
+        }
+      },
+      "by_category": {
+        "teacher_session": {
+          "legacy_heuristic": {
+            "n": 2000,
+            "accuracy": 0.485,
+            "speak_count": 1002
+          },
+          "synthetic_oracle": {
+            "n": 2000,
+            "accuracy": 1.0,
+            "speak_count": 259
+          },
+          "decision_tree_cart": {
+            "n": 2000,
+            "accuracy": 0.9065,
+            "speak_count": 282
+          },
+          "distilled_mlp_guarded": {
+            "n": 2000,
+            "accuracy": 0.9815,
+            "speak_count": 251
+          },
+          "rule_mlp_hybrid": {
+            "n": 2000,
+            "accuracy": 0.9645,
+            "speak_count": 299
+          }
+        }
+      }
+    },
+    "locked_5f7_independent": {
+      "n": 2500,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2500,
+          "accuracy": 0.5616,
+          "macro_f1": 0.4888,
+          "ece": null,
+          "speak_count": 1278,
+          "speak_rate": 0.5112,
+          "silent_rate": 0.0496,
+          "unsafe_speak_rate": 0.25,
+          "wasted_api_calls": 858,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8078,
+              "recall": 0.7653,
+              "f1": 0.786,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7823,
+              "recall": 0.1053,
+              "f1": 0.1856,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.3286,
+              "recall": 1.0,
+              "f1": 0.4947,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 858,
+          "false_speak_rate_of_speaks": 0.6714
+        },
+        "synthetic_oracle": {
+          "n": 2500,
+          "accuracy": 0.8896,
+          "macro_f1": 0.8729,
+          "ece": null,
+          "speak_count": 659,
+          "speak_rate": 0.2636,
+          "silent_rate": 0.3324,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 239,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9881,
+              "recall": 0.8611,
+              "f1": 0.9202,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9699,
+              "recall": 0.8751,
+              "f1": 0.9201,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.6373,
+              "recall": 1.0,
+              "f1": 0.7785,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 239,
+          "false_speak_rate_of_speaks": 0.3627
+        },
+        "decision_tree_cart": {
+          "n": 2500,
+          "accuracy": 0.8228,
+          "macro_f1": 0.8338,
+          "ece": 0.1104,
+          "speak_count": 426,
+          "speak_rate": 0.1704,
+          "silent_rate": 0.4156,
+          "unsafe_speak_rate": 0.0147,
+          "wasted_api_calls": 52,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.8889,
+              "recall": 0.7938,
+              "f1": 0.8387,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7344,
+              "recall": 0.8284,
+              "f1": 0.7786,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.8779,
+              "recall": 0.8905,
+              "f1": 0.8842,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 46,
+          "important_miss_rate": 0.1095,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 52,
+          "false_speak_rate_of_speaks": 0.1221
+        },
+        "distilled_mlp_raw": {
+          "n": 2500,
+          "accuracy": 0.8356,
+          "macro_f1": 0.8325,
+          "ece": 0.0912,
+          "speak_count": 607,
+          "speak_rate": 0.2428,
+          "silent_rate": 0.4008,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 187,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9787,
+              "recall": 0.7524,
+              "f1": 0.8507,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7954,
+              "recall": 0.8654,
+              "f1": 0.8289,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.6919,
+              "recall": 1.0,
+              "f1": 0.8179,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 25,
+          "quiet_stream_false_speak_rate": 0.0347,
+          "false_speak_count": 187,
+          "false_speak_rate_of_speaks": 0.3081
+        },
+        "distilled_mlp_guarded": {
+          "n": 2500,
+          "accuracy": 0.8356,
+          "macro_f1": 0.8325,
+          "ece": 0.0912,
+          "speak_count": 607,
+          "speak_rate": 0.2428,
+          "silent_rate": 0.4008,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 187,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9787,
+              "recall": 0.7524,
+              "f1": 0.8507,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7954,
+              "recall": 0.8654,
+              "f1": 0.8289,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.6919,
+              "recall": 1.0,
+              "f1": 0.8179,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 25,
+          "quiet_stream_false_speak_rate": 0.0347,
+          "false_speak_count": 187,
+          "false_speak_rate_of_speaks": 0.3081
+        },
+        "rule_mlp_hybrid": {
+          "n": 2500,
+          "accuracy": 0.8628,
+          "macro_f1": 0.8646,
+          "ece": null,
+          "speak_count": 539,
+          "speak_rate": 0.2156,
+          "silent_rate": 0.4084,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 119,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9798,
+              "recall": 0.7947,
+              "f1": 0.8776,
+              "support": 1159
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.7992,
+              "recall": 0.886,
+              "f1": 0.8404,
+              "support": 921
+            },
+            "SPEAK": {
+              "precision": 0.7792,
+              "recall": 1.0,
+              "f1": 0.8759,
+              "support": 420
+            }
+          },
+          "important_total": 420,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "quiet_stream_n": 720,
+          "quiet_stream_false_speak": 0,
+          "quiet_stream_false_speak_rate": 0.0,
+          "false_speak_count": 119,
+          "false_speak_rate_of_speaks": 0.2208,
+          "rule_counts": {
+            "quiet_suppress": 822,
+            "base": 1643,
+            "ambivalent_downgrade": 35
+          }
+        }
+      },
+      "by_category": {
+        "conflicting_emotion": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.306,
+            "speak_count": 425
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.816,
+            "speak_count": 189
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.754,
+            "speak_count": 101
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.756,
+            "speak_count": 135
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.826,
+            "speak_count": 100
+          }
+        },
+        "foreshadow_payoff": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.58,
+            "speak_count": 230
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.86,
+            "speak_count": 175
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.8333,
+            "speak_count": 117
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.8,
+            "speak_count": 181
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.8,
+            "speak_count": 181
+          }
+        },
+        "game_comeback_win": {
+          "legacy_heuristic": {
+            "n": 300,
+            "accuracy": 0.4233,
+            "speak_count": 200
+          },
+          "synthetic_oracle": {
+            "n": 300,
+            "accuracy": 0.77,
+            "speak_count": 134
+          },
+          "decision_tree_cart": {
+            "n": 300,
+            "accuracy": 0.7267,
+            "speak_count": 125
+          },
+          "distilled_mlp_guarded": {
+            "n": 300,
+            "accuracy": 0.7233,
+            "speak_count": 130
+          },
+          "rule_mlp_hybrid": {
+            "n": 300,
+            "accuracy": 0.7233,
+            "speak_count": 130
+          }
+        },
+        "long_quiet": {
+          "legacy_heuristic": {
+            "n": 900,
+            "accuracy": 0.8333,
+            "speak_count": 23
+          },
+          "synthetic_oracle": {
+            "n": 900,
+            "accuracy": 0.9833,
+            "speak_count": 3
+          },
+          "decision_tree_cart": {
+            "n": 900,
+            "accuracy": 0.8822,
+            "speak_count": 0
+          },
+          "distilled_mlp_guarded": {
+            "n": 900,
+            "accuracy": 0.9278,
+            "speak_count": 34
+          },
+          "rule_mlp_hybrid": {
+            "n": 900,
+            "accuracy": 0.9556,
+            "speak_count": 9
+          }
+        },
+        "unseen_scene": {
+          "legacy_heuristic": {
+            "n": 500,
+            "accuracy": 0.4,
+            "speak_count": 400
+          },
+          "synthetic_oracle": {
+            "n": 500,
+            "accuracy": 0.884,
+            "speak_count": 158
+          },
+          "decision_tree_cart": {
+            "n": 500,
+            "accuracy": 0.836,
+            "speak_count": 83
+          },
+          "distilled_mlp_guarded": {
+            "n": 500,
+            "accuracy": 0.838,
+            "speak_count": 127
+          },
+          "rule_mlp_hybrid": {
+            "n": 500,
+            "accuracy": 0.854,
+            "speak_count": 119
+          }
+        }
+      }
+    },
+    "original_test_clean": {
+      "n": 2000,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2000,
+          "accuracy": 0.4895,
+          "macro_f1": 0.4482,
+          "ece": null,
+          "speak_count": 1045,
+          "speak_rate": 0.5225,
+          "silent_rate": 0.0405,
+          "unsafe_speak_rate": 0.1837,
+          "wasted_api_calls": 774,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.7243,
+              "recall": 0.8866,
+              "f1": 0.7972,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9259,
+              "recall": 0.0744,
+              "f1": 0.1377,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 0.2593,
+              "recall": 0.9748,
+              "f1": 0.4097,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 6,
+          "important_miss_rate": 0.0232,
+          "false_speak_count": 774,
+          "false_speak_rate_of_speaks": 0.7407
+        },
+        "synthetic_oracle": {
+          "n": 2000,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "ece": null,
+          "speak_count": 278,
+          "speak_rate": 0.139,
+          "silent_rate": 0.504,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 0,
+          "per_class": {
+            "IGNORE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0
+        },
+        "decision_tree_cart": {
+          "n": 2000,
+          "accuracy": 0.9125,
+          "macro_f1": 0.8959,
+          "ece": 0.0163,
+          "speak_count": 280,
+          "speak_rate": 0.14,
+          "silent_rate": 0.506,
+          "unsafe_speak_rate": 0.0163,
+          "wasted_api_calls": 48,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9463,
+              "recall": 0.9384,
+              "f1": 0.9423,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9121,
+              "recall": 0.9157,
+              "f1": 0.9139,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 0.8286,
+              "recall": 0.8345,
+              "f1": 0.8315,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 27,
+          "important_miss_rate": 0.1042,
+          "false_speak_count": 48,
+          "false_speak_rate_of_speaks": 0.1714
+        },
+        "distilled_mlp_raw": {
+          "n": 2000,
+          "accuracy": 0.975,
+          "macro_f1": 0.9682,
+          "ece": 0.0544,
+          "speak_count": 274,
+          "speak_rate": 0.137,
+          "silent_rate": 0.503,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 14,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9833,
+              "recall": 0.9916,
+              "f1": 0.9874,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9761,
+              "recall": 0.9742,
+              "f1": 0.9752,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 0.9489,
+              "recall": 0.9353,
+              "f1": 0.942,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 10,
+          "important_miss_rate": 0.0386,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0511
+        },
+        "distilled_mlp_guarded": {
+          "n": 2000,
+          "accuracy": 0.975,
+          "macro_f1": 0.9682,
+          "ece": 0.0544,
+          "speak_count": 274,
+          "speak_rate": 0.137,
+          "silent_rate": 0.503,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 14,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9833,
+              "recall": 0.9916,
+              "f1": 0.9874,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9761,
+              "recall": 0.9742,
+              "f1": 0.9752,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 0.9489,
+              "recall": 0.9353,
+              "f1": 0.942,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 10,
+          "important_miss_rate": 0.0386,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0511
+        },
+        "rule_mlp_hybrid": {
+          "n": 2000,
+          "accuracy": 0.9655,
+          "macro_f1": 0.9556,
+          "ece": null,
+          "speak_count": 310,
+          "speak_rate": 0.155,
+          "silent_rate": 0.4845,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 41,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.982,
+              "recall": 0.9916,
+              "f1": 0.9868,
+              "support": 714
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9845,
+              "recall": 0.9464,
+              "f1": 0.9651,
+              "support": 1008
+            },
+            "SPEAK": {
+              "precision": 0.8677,
+              "recall": 0.9676,
+              "f1": 0.915,
+              "support": 278
+            }
+          },
+          "important_total": 259,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 41,
+          "false_speak_rate_of_speaks": 0.1323,
+          "rule_counts": {
+            "base": 1750,
+            "quiet_suppress": 212,
+            "narrative_preserve": 37,
+            "ambivalent_downgrade": 1
+          }
+        }
+      }
+    },
+    "original_test_audio_dropout": {
+      "n": 2000,
+      "models": {
+        "legacy_heuristic": {
+          "n": 2000,
+          "accuracy": 0.5255,
+          "macro_f1": 0.4739,
+          "ece": null,
+          "speak_count": 1045,
+          "speak_rate": 0.5225,
+          "silent_rate": 0.0405,
+          "unsafe_speak_rate": 0.1837,
+          "wasted_api_calls": 737,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.7654,
+              "recall": 0.892,
+              "f1": 0.8239,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9136,
+              "recall": 0.0795,
+              "f1": 0.1462,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 0.2947,
+              "recall": 0.9655,
+              "f1": 0.4516,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 6,
+          "important_miss_rate": 0.0212,
+          "false_speak_count": 737,
+          "false_speak_rate_of_speaks": 0.7053
+        },
+        "synthetic_oracle": {
+          "n": 2000,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "ece": null,
+          "speak_count": 319,
+          "speak_rate": 0.1595,
+          "silent_rate": 0.4655,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 0,
+          "per_class": {
+            "IGNORE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 0,
+          "false_speak_rate_of_speaks": 0.0
+        },
+        "decision_tree_cart": {
+          "n": 2000,
+          "accuracy": 0.919,
+          "macro_f1": 0.9026,
+          "ece": 0.0248,
+          "speak_count": 290,
+          "speak_rate": 0.145,
+          "silent_rate": 0.487,
+          "unsafe_speak_rate": 0.0163,
+          "wasted_api_calls": 36,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9674,
+              "recall": 0.9493,
+              "f1": 0.9583,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.8953,
+              "recall": 0.9366,
+              "f1": 0.9155,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 0.8759,
+              "recall": 0.7962,
+              "f1": 0.8342,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 29,
+          "important_miss_rate": 0.1025,
+          "false_speak_count": 36,
+          "false_speak_rate_of_speaks": 0.1241
+        },
+        "distilled_mlp_raw": {
+          "n": 2000,
+          "accuracy": 0.975,
+          "macro_f1": 0.9693,
+          "ece": 0.0526,
+          "speak_count": 312,
+          "speak_rate": 0.156,
+          "silent_rate": 0.4685,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 14,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9893,
+              "recall": 0.9907,
+              "f1": 0.99,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9701,
+              "recall": 0.9764,
+              "f1": 0.9732,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 0.9551,
+              "recall": 0.9342,
+              "f1": 0.9445,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 7,
+          "important_miss_rate": 0.0247,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0449
+        },
+        "distilled_mlp_guarded": {
+          "n": 2000,
+          "accuracy": 0.975,
+          "macro_f1": 0.9693,
+          "ece": 0.0525,
+          "speak_count": 312,
+          "speak_rate": 0.156,
+          "silent_rate": 0.4685,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 14,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.9893,
+              "recall": 0.9907,
+              "f1": 0.99,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9701,
+              "recall": 0.9764,
+              "f1": 0.9732,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 0.9551,
+              "recall": 0.9342,
+              "f1": 0.9445,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 7,
+          "important_miss_rate": 0.0247,
+          "false_speak_count": 14,
+          "false_speak_rate_of_speaks": 0.0449
+        },
+        "rule_mlp_hybrid": {
+          "n": 2000,
+          "accuracy": 0.966,
+          "macro_f1": 0.9578,
+          "ece": null,
+          "speak_count": 339,
+          "speak_rate": 0.1695,
+          "silent_rate": 0.4545,
+          "unsafe_speak_rate": 0.0,
+          "wasted_api_calls": 36,
+          "per_class": {
+            "IGNORE": {
+              "precision": 0.988,
+              "recall": 0.9907,
+              "f1": 0.9893,
+              "support": 750
+            },
+            "SILENT_EMBODIED": {
+              "precision": 0.9747,
+              "recall": 0.9517,
+              "f1": 0.963,
+              "support": 931
+            },
+            "SPEAK": {
+              "precision": 0.8938,
+              "recall": 0.9498,
+              "f1": 0.921,
+              "support": 319
+            }
+          },
+          "important_total": 283,
+          "important_missed": 0,
+          "important_miss_rate": 0.0,
+          "false_speak_count": 36,
+          "false_speak_rate_of_speaks": 0.1062,
+          "rule_counts": {
+            "base": 1659,
+            "quiet_suppress": 310,
+            "narrative_preserve": 29,
+            "ambivalent_downgrade": 2
+          }
+        }
+      }
+    }
+  },
+  "dataset_files": {
+    "tuning_eval": "engawa/tools/phase14/data/tuning_eval.csv",
+    "final_eval": "engawa/tools/phase14/data/final_eval.csv",
+    "locked_5f7_independent": "spontaneous-speech-gate/evaluation/independent_eval.csv"
+  },
+  "hybrid_parity_vectors": "engawa/app/src/test/resources/phase14/hybrid_parity_vectors.json",
+  "hybrid_rule_descriptions": {
+    "quiet_suppress": "no narrative marker and visual<qv and audio_eff<0.18 and occ_intensity<qi and occ_arousal<qr and expectation_gap<qe and tense<qt and media_dialogue<qd -> IGNORE",
+    "narrative_preserve": "narrative marker (payoff/prediction/truth_correction) with no hard block and tense<nt and media_dialogue<nd and base!=SPEAK -> SPEAK",
+    "ambivalent_downgrade": "no narrative, no hard block, base=SPEAK, occ_intensity>=ci and occ_valence_abs>=cv and occ_arousal<=ca and tense<=0.55 and media_dialogue<=0.55 -> SILENT_EMBODIED if embodied_ready else IGNORE"
+  }
+}

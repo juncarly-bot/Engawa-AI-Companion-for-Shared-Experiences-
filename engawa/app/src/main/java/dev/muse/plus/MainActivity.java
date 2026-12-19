@@ -1104,6 +1104,10 @@ public final class MainActivity extends Activity {
                             ? SpontaneousSpeechGate.Mode.LEGACY : SpontaneousSpeechGate.Mode.SHADOW);
                     developerSettings();
                 }), 8);
+        // Phase 14: optional privacy-minimized numeric SHADOW log (debug-only, default OFF; cleared on stop/wipe).
+        addToggleTo(expCard, "自発発話ゲート SHADOW 数値ログ（実験・任意）",
+                "SHADOW 時のみ許可された数値だけを内部保存（最大2000件/1MB・7日・停止/削除で消去。生画面/音声/本文なし）",
+                ShadowEvaluationLog.PREF_ENABLED);
         Ui.spaced(root, expCard, 14);
     }
 
@@ -1173,6 +1177,13 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             store.prefs.edit().putBoolean(key, checked).apply();
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
+            if (key.equals("observe") && !checked) {
+                SpontaneousSpeechIntegration.resetSession();
+                ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
+            }
+            if (key.equals(ShadowEvaluationLog.PREF_ENABLED) && !checked) {
+                ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
+            }
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();
                 stopService(new Intent(this, PlaybackService.class));

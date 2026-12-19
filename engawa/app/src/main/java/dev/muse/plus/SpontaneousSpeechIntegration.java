@@ -1,37 +1,37 @@
 package dev.muse.plus;
 
 import dev.engawa.policy.SpontaneousSpeechGate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Phase 13 integration glue for the distilled spontaneous-speech policy
- * (feature/spontaneous-speech-policy-distillation). It is a strict, opt-in developer switch:
+ * Phase 13/14 integration glue for the distilled spontaneous-speech policy.
  *
+ * <p>Roll-out contract:</p>
  * <ul>
  *   <li>{@link SpontaneousSpeechGate.Mode#LEGACY} is the default and the only mode reachable in release builds.
  *       Nothing is inferred and no counters move; the existing {@link CompanionPolicy.Gate} is untouched.</li>
  *   <li>{@link SpontaneousSpeechGate.Mode#SHADOW} is reachable only from debug builds via the developer
- *       preference {@code spontaneousSpeechGateMode=shadow}. It evaluates the 627-parameter distilled gate for
- *       telemetry and increments only the numeric counters {@code shadowCalls}, {@code shadowAgree} and
- *       {@code shadowAvoidedApi}; the returned {@link SpontaneousSpeechGate.Outcome} and the existing gate are
- *       authoritative legacy decisions and must never feed the pipeline or {@link SpontaneousEmbodiedBridge}.</li>
+ *       preference {@code spontaneousSpeechGateMode=shadow}. It evaluates the distilled gate for telemetry and
+ *       increments only the numeric counters {@code shadowCalls}, {@code shadowAgree}, {@code shadowAvoidedApi};
+ *       the returned outcome is diagnostic only and must never feed the pipeline, body, API, memory, OCC state,
+ *       budget or cooldowns.</li>
  *   <li>{@code DISTILLED} is deliberately unreachable from preferences; an unknown or unsupported value fails
  *       closed to LEGACY.</li>
  * </ul>
  *
- * <p>Inputs: only on-device numeric situation, sensor-availability, budget/pacing, EmbodiedBody readiness and
- * (when the opt-in Phase 13 companion exists) decayed OCC appraisal values. No screen text, OCR text, memory
- * text, audio transcripts, package names or credentials are read or forwarded. Outputs: a telemetry outcome
- * only (in SHADOW); counters are static atomics in {@link SpontaneousSpeechGate}. State: the only state read is
- * the developer preference and the read-only {@link OccAppraisal#peek(long)} view; evaluation never mutates
- * situation, budget, companion, EmbodiedBody or the legacy gate. Thread safety: the preference read and the
- * counters are thread-safe; evaluation is stateless and allocation-bounded (no Android services). Missing
- * data: null situation/companion/mood degrade to zero-valued/clamped features; any evaluation error fails
- * closed to the legacy decision. Shutdown: nothing to release; counters reset via
- * {@link #setDeveloperMode(Store, SpontaneousSpeechGate.Mode)} or {@link SpontaneousSpeechGate#resetShadowCounters()}.
- * Costs: at most ~2.5 KB weights already loaded as constants, a 22x24x3 float/double forward pass on CPU, no
- * network or paid API calls.</p>
+ * <p>Phase 14 canonical 22-feature mapping (STAGE8_ANDROID_INTEGRATION_SPEC.md §6, Python
+ * {@code features.py} as source of truth): Stage 8 signals supply the five perception features; Phase 13
+ * {@link OccAppraisal#peek(long)} (read-only decay) supplies OCC features; {@link ContextEngine.Situation}
+ * supplies user/tense/activity/pacing features; safety/budget flags are injected. Missing Stage 8 signals or
+ * null situation degrade fail-closed to zero features; all values are clamped to [0,1], NaN/Inf -> 0.
+ * In particular {@code recency_norm = sinceUtterance < 0 ? 1 : clamp(sinceUtterance / 90000 ms)} and
+ * {@code activity_reading} covers both "読書" and "勉強". No raw screen/ASR/memory text is read here.</p>
+ *
+ * <p>State / thread safety: evaluation is stateless (local arrays only) and allocation-bounded; the static
+ * shadow counters are AtomicLong. The developer preference read is thread-safe. {@link #resetSession()}
+ * resets shadow counters at observation-session boundaries. Output is a diagnostic outcome only (in SHADOW).</p>
  */
 final class SpontaneousSpeechIntegration {
     static final String PREF_MODE = "spontaneousSpeechGateMode";
@@ -59,8 +59,15 @@ final class SpontaneousSpeechIntegration {
         SpontaneousSpeechGate.Mode next = mode == SpontaneousSpeechGate.Mode.SHADOW
                 ? SpontaneousSpeechGate.Mode.SHADOW : SpontaneousSpeechGate.Mode.LEGACY;
         store.prefs.edit().putString(PREF_MODE, next == SpontaneousSpeechGate.Mode.SHADOW ? SHADOW : LEGACY).apply();
-        SpontaneousSpeechGate.resetShadowCounters();
+        resetSession();
+        ShadowEvaluationLog.bumpEpoch();
+        try { ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(store.context())); } catch (RuntimeException ignored) {}
         return true;
+    }
+
+    /** Per-observation-session reset (Phase 14): counters return to zero; call on service create/destroy/stop. */
+    static void resetSession() {
+        SpontaneousSpeechGate.resetShadowCounters();
     }
 
     /** Existing gate decision mapped to the distilled gate's three-way vocabulary. */
@@ -71,87 +78,137 @@ final class SpontaneousSpeechIntegration {
         return SpontaneousSpeechGate.Decision.IGNORE;
     }
 
-    /** Read-only readiness input for the distilled gate's {@code embodied_ready} feature. */
+    /** UT-10: conflict-abstaining frames never allow an API consult from the spontaneous gate. */
+    static boolean apiAllowed(SpontaneousSpeechGate.Outcome outcome, PerceptionPacket.Packet packet) {
+        return outcome != null && packet != null && outcome.shouldCallApi()
+                && !PerceptionIntegration.abstains(packet);
+    }
+
+    /** Read-only readiness input for the distilled gate's {@code embodied_ready} feature (unknown -> 0, fail-closed). */
     static boolean embodiedReady(boolean embodiedEnabled, EmbodiedBody engine) {
-        if (!embodiedEnabled) return false;
-        return engine == null || (!engine.isStopped() && !engine.isPaused() && !engine.isHot());
+        if (!embodiedEnabled || engine == null) return false;
+        return !engine.isStopped() && !engine.isPaused() && !engine.isHot();
     }
 
     /**
-     * Read-only feature mapping for shadow telemetry. Every numeric feature is clamped to [0,1].
-     * OCC fields are zero when the opt-in Phase 13 companion is absent (never fabricated).
-     *
-     * <p>Mapping notes: {@code visual_event_score} = Situation.importance/100; {@code scene_transition} =
-     * novelty/100 raised to 1 on a fresh scene/text/app event; {@code audio_available} = a fresh audio event or
-     * an available playback/recognition/microphone sensor; {@code audio_cue_conf} = strongest fresh audio event
-     * confidence; {@code recency_norm} = seconds since the last companion remark / 90 s (1.0 when none yet);
-     * {@code utterance_load_10m} = recent utterances / 8; {@code evidence_duplicate} = 1 only when no fresh
-     * meaningful event exists; {@code budget_ok} = 0.85 when budget is available and neither the quiet cache nor
-     * the prefer-silent preference applies, else 0.05 (the safety guard treats &lt;0.15 as exhausted/quiet).</p>
+     * Legacy signature retained for callers/tests. quietCached is NOT folded into budget_ok in the canonical
+     * mapping (API budget/preferSilent are the source of truth); mood is not a feature source (OCC reading only).
      */
     static SpontaneousSpeechGate.Features features(ContextEngine.Situation s, boolean budgetAvailable,
                                                    boolean quietCached, boolean quietPreferred, boolean embodiedReady,
                                                    Mood mood, CognitiveCompanion companion, long nowMs) {
-        float visual = 0f, transition = 0f, audioConf = 0f, audioAvailable = 0f;
-        boolean meaningful = false;
-        if (s != null) {
-            visual = clamp01(s.importance() / 100f);
-            transition = clamp01(s.novelty() / 100f);
-            List<SceneEvent> fresh = s.fresh();
-            if (fresh != null) {
-                for (SceneEvent e : fresh) {
-                    if (e == null) continue;
-                    if (e.kind() != SceneEvent.Kind.STATIC && e.kind() != SceneEvent.Kind.USER_SPEECH
-                            && e.kind() != SceneEvent.Kind.USER_CHAT) meaningful = true;
-                    if (e.kind() == SceneEvent.Kind.SCENE_CHANGE || e.kind() == SceneEvent.Kind.TEXT_CHANGE
-                            || e.kind() == SceneEvent.Kind.APP_ENTER) transition = 1f;
-                    if (e.audio()) {
-                        audioAvailable = 1f;
-                        audioConf = Math.max(audioConf, clamp01(e.confidence() / 100f));
-                    }
-                }
-            }
-            Map<String, String> sensors = s.sensors();
-            if (sensors != null && ("利用可".equals(sensors.get("再生音"))
-                    || "利用可".equals(sensors.get("再生音の認識"))
-                    || "利用可".equals(sensors.get("マイク")))) {
-                audioAvailable = 1f;
-            }
-        }
-        String activity = s == null || s.activity() == null ? "" : s.activity();
-        float video = "動画".equals(activity) ? 1f : 0f;
-        float game = "ゲーム".equals(activity) ? 1f : 0f;
-        float reading = "読書".equals(activity) ? 1f : 0f;
-        // No prior companion remark is an open window (1.0); otherwise the trainer's min(1, seconds/90).
-        float recency = s == null || s.sinceUtterance() < 0 ? 1f : clamp01(s.sinceUtterance() / 90_000f);
-        float load = s == null ? 0f : clamp01(s.recentUtterances() / 8f);
+        return features(s, null, budgetAvailable, -1f, quietPreferred, embodiedReady, false, companion, nowMs);
+    }
 
+    /** Canonical feature mapping with companion snapshot read (read-only OccAppraisal.peek). */
+    static SpontaneousSpeechGate.Features features(ContextEngine.Situation s, Stage8GateSignals stage8,
+                                                   boolean budgetAvailable, float remainingBudgetFraction,
+                                                   boolean quietPreferred, boolean embodiedReady,
+                                                   boolean duplicateEvidence, CognitiveCompanion companion,
+                                                   long nowMs) {
         OccAppraisal.Reading r = null;
         if (companion != null) {
             try { r = companion.appraisal().peek(nowMs); } catch (RuntimeException ignored) {}
         }
-        float occIntensity = r == null ? 0f : clamp01(r.intensity);
-        float occArousal = r == null ? (mood == null ? 0f : clamp01(mood.activation())) : clamp01(r.arousal);
-        float occValenceAbs = r == null ? 0f : clamp01(Math.abs(r.valence));
-        float expectationGap = r == null ? 0f : clamp01(Math.abs(r.expectationGap) / 2f);
-        float foreshadowPayoff = r != null && r.foreshadowPayoff ? 1f : 0f;
-        float predictionEvent = r != null && (r.predictionHit || r.predictionMiss) ? 1f : 0f;
-        float truthCorrection = r != null && r.correction ? 1f : 0f;
+        return features(s, stage8, budgetAvailable, remainingBudgetFraction, quietPreferred, embodiedReady,
+                duplicateEvidence, r, nowMs);
+    }
 
-        float budgetOk = budgetAvailable && !quietCached && !quietPreferred ? 0.85f : 0.05f;
+    /**
+     * Core Phase 14 mapping. Must stay identical to the Python reference
+     * (engawa/tools/phase14/feature_parity_reference.py, fixture feature_parity_vectors.json).
+     */
+    static SpontaneousSpeechGate.Features features(ContextEngine.Situation s, Stage8GateSignals stage8,
+                                                   boolean budgetAvailable, float remainingBudgetFraction,
+                                                   boolean quietPreferred, boolean embodiedReady,
+                                                   boolean duplicateEvidence, OccAppraisal.Reading occ,
+                                                   long nowMs) {
+        if (s == null) {
+            // Fail-closed: all-zero features (hard guard budget_ok<0.15 + embodied_ready=0 -> IGNORE).
+            return new SpontaneousSpeechGate.Features(0f, 0f, 0f, 0f, 0f,
+                    0f, 0f, 0f, 0f, 0f, 0f, 0f,
+                    0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f);
+        }
+        Stage8GateSignals sig = stage8 == null ? Stage8GateSignals.empty(nowMs) : stage8;
+        float visual = sig.visualEventScore();
+        float scene = sig.sceneTransition();
+        float audioAvail = sig.audioAvailable() >= 0.5f ? 1f : 0f;
+        float audioConf = audioAvail < 0.5f ? 0f : sig.audioCueConf();
+        if (audioAvail >= 0.5f && audioConf < 0.20f) audioConf = 0f; // Gated Fusion low-trust tau
+        float mediaDialogue = audioAvail < 0.5f ? 0f : sig.mediaDialogue();
 
+        float occIntensity = occ == null ? 0f : clamp01(occ.intensity);
+        float occArousal = occ == null ? 0f : clamp01(occ.arousal);
+        float occValenceAbs = occ == null ? 0f : clamp01(Math.abs(occ.valence));
+        float expectationGap = occ == null ? 0f : clamp01(Math.abs(occ.expectationGap));
+        float payoff = occ != null && occ.foreshadowPayoff ? 1f : 0f;
+        float prediction = occ != null && (occ.predictionHit || occ.predictionMiss) ? 1f : 0f;
+        float correction = occ != null && occ.correction ? 1f : 0f;
+
+        String activity = s.activity() == null ? "" : s.activity();
+        float video = "動画".equals(activity) ? 1f : 0f;
+        float game = "ゲーム".equals(activity) ? 1f : 0f;
+        float reading = "読書".equals(activity) || "勉強".equals(activity) ? 1f : 0f;
+        float recency = s.sinceUtterance() < 0 ? 1f : clamp01(s.sinceUtterance() / 90000f);
+        float load = clamp01(s.recentUtterances() / 8f);
+        float embReady = embodiedReady ? 1f : 0f;
+        float duplicate = duplicateEvidence ? 1f : 0f;
+        float budgetOk;
+        if (!budgetAvailable) {
+            budgetOk = 0f;
+        } else {
+            float base = Float.isNaN(remainingBudgetFraction) ? 0f
+                    : (remainingBudgetFraction < 0f ? 1f : clamp01(remainingBudgetFraction));
+            if (quietPreferred) base = Math.min(base, 0.1f);
+            budgetOk = base;
+        }
         return new SpontaneousSpeechGate.Features(
-                visual, transition, audioConf, audioAvailable,
-                s != null && s.mediaDialogue() ? 1f : 0f,
-                occIntensity, occArousal, occValenceAbs, expectationGap,
-                foreshadowPayoff, predictionEvent, truthCorrection,
-                s != null && s.userSpeaking() ? 1f : 0f,
-                s != null && s.tense() ? 1f : 0f,
-                video, game, reading, recency, load,
-                embodiedReady ? 1f : 0f,
-                meaningful ? 0f : 1f,
-                budgetOk
-        );
+                clamp01(visual), clamp01(scene), audioConf, audioAvail, clamp01(mediaDialogue),
+                occIntensity, occArousal, occValenceAbs, expectationGap, payoff, prediction, correction,
+                s.userSpeaking() ? 1f : 0f, s.tense() ? 1f : 0f,
+                video, game, reading, recency, load, embReady, duplicate, budgetOk);
+    }
+
+    /** Feature-group presence bits used only by the privacy-minimized SHADOW numeric log. */
+    static int featurePresenceBits(ContextEngine.Situation s, Stage8GateSignals sig, OccAppraisal.Reading occ,
+                                   boolean budgetAvailable, boolean embodiedReady, boolean duplicateEvidence) {
+        int bits = 0;
+        if (sig != null && !Stage8GateSignals.SRC_NONE.equals(sig.visualSource())) bits |= 1;       // bit0 S8 visual
+        if (sig != null && sig.audioAvailable() >= 0.5f) bits |= 2;                                // bit1 S8 audio
+        if (occ != null) bits |= 4;                                                                 // bit2 Phase 13
+        if (s != null) bits |= 8;                                                                   // bit3 Phase 12 context
+        if (s != null || budgetAvailable || embodiedReady || duplicateEvidence) bits |= 16;        // bit4 safety/budget
+        return bits;
+    }
+
+    static String activityCoarse(ContextEngine.Situation s) {
+        String act = s == null || s.activity() == null ? "" : s.activity();
+        return switch (act) {
+            case "動画" -> "video";
+            case "ゲーム" -> "game";
+            case "読書", "勉強" -> "reading";
+            case "", "自動", "待機" -> "idle";
+            default -> "unknown";
+        };
+    }
+
+    /**
+     * Pure sealed projection of a DISTILLED outcome onto the legacy gate vocabulary (from the 4e84057
+     * bridge, retained for future opt-in tests only). It is never called by the product path: LEGACY and
+     * SHADOW always keep the original {@link CompanionPolicy.Gate} object untouched.
+     */
+    static CompanionPolicy.Gate projectForDistilled(CompanionPolicy.Gate legacy, SpontaneousSpeechGate.Outcome outcome) {
+        if (legacy == null || outcome == null) return legacy;
+        List<String> reasons = new ArrayList<>(legacy.reasons());
+        reasons.add("自発発話ゲート " + outcome.decision() + " / " + outcome.reasonCode());
+        return switch (outcome.decision()) {
+            case SPEAK -> new CompanionPolicy.Gate(true, CompanionPolicy.Action.NONE, legacy.salience(),
+                    legacy.threshold(), reasons);
+            case SILENT_EMBODIED -> new CompanionPolicy.Gate(false, CompanionPolicy.Action.EXPRESSION,
+                    legacy.salience(), legacy.threshold(), reasons);
+            case IGNORE -> new CompanionPolicy.Gate(false, CompanionPolicy.Action.NONE, legacy.salience(),
+                    legacy.threshold(), reasons);
+        };
     }
 
     /**
@@ -178,21 +235,52 @@ final class SpontaneousSpeechIntegration {
         }
     }
 
-    /**
-     * Production hook: reads the developer-only mode, derives read-only features only when SHADOW is active,
-     * and records counters against the already-computed legacy gate. Returns a diagnostic outcome only.
-     */
+    /** Existing store-based observe signature (no Stage 8 signals / numeric log). */
     static SpontaneousSpeechGate.Outcome observe(Store store, ContextEngine.Situation s,
                                                  CompanionPolicy.Gate legacyGate, boolean budgetAvailable,
                                                  boolean quietCached, boolean quietPreferred, boolean embodiedReady,
                                                  Mood mood, CognitiveCompanion companion, long nowMs) {
+        return observe(store, s, null, legacyGate, budgetAvailable, quietCached, quietPreferred, embodiedReady,
+                false, companion, nowMs, -1f, null);
+    }
+
+    /**
+     * Production hook with Phase 14 canonical features and optional privacy-minimized SHADOW numeric log.
+     * The log is written only for debug builds, mode SHADOW, and explicit opt-in preference; failures are
+     * swallowed and never affect the legacy gate. The legacy Gate instance is never replaced or mutated.
+     */
+    static SpontaneousSpeechGate.Outcome observe(Store store, ContextEngine.Situation s, Stage8GateSignals stage8,
+                                                 CompanionPolicy.Gate legacyGate, boolean budgetAvailable,
+                                                 boolean quietCached, boolean quietPreferred, boolean embodiedReady,
+                                                 boolean duplicateEvidence, CognitiveCompanion companion,
+                                                 long nowMs, float remainingBudgetFraction,
+                                                 ShadowEvaluationLog shadowLog) {
         SpontaneousSpeechGate.Mode m = mode(store);
         if (m == SpontaneousSpeechGate.Mode.LEGACY) return observe(m, null, legacyGate);
+        OccAppraisal.Reading reading = null;
+        if (companion != null) {
+            try { reading = companion.appraisal().peek(nowMs); } catch (RuntimeException ignored) {}
+        }
         SpontaneousSpeechGate.Features f = null;
         try {
-            f = features(s, budgetAvailable, quietCached, quietPreferred, embodiedReady, mood, companion, nowMs);
+            f = features(s, stage8, budgetAvailable, remainingBudgetFraction, quietPreferred, embodiedReady,
+                    duplicateEvidence, reading, nowMs);
         } catch (RuntimeException ignored) {}
-        return observe(m, f, legacyGate);
+        SpontaneousSpeechGate.Outcome outcome = observe(m, f, legacyGate);
+        if (m == SpontaneousSpeechGate.Mode.SHADOW && shadowLog != null && f != null && numericLogEnabled(store)) {
+            try {
+                SpontaneousSpeechGate.Outcome distilled = SpontaneousSpeechGate.inferDistilled(f);
+                int bits = featurePresenceBits(s, stage8, reading, budgetAvailable, embodiedReady, duplicateEvidence);
+                shadowLog.append(outcome, distilled, bits, activityCoarse(s), nowMs);
+            } catch (RuntimeException ignored) {}
+        }
+        return outcome;
+    }
+
+    static boolean numericLogEnabled(Store store) {
+        if (store == null || !BuildConfig.DEBUG || mode(store) != SpontaneousSpeechGate.Mode.SHADOW) return false;
+        try { return store.prefs.getBoolean(ShadowEvaluationLog.PREF_ENABLED, false); }
+        catch (RuntimeException ignored) { return false; }
     }
 
     /** Numbers only; safe for developer diagnostics. */

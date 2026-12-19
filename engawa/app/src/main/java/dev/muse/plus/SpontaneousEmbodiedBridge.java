@@ -78,4 +78,46 @@ final class SpontaneousEmbodiedBridge {
             return false;
         }
     }
+
+    /**
+     * Phase 14 delivery of an already-scheduled reaction (natural-switching scheduler). Still rejects
+     * non-DISTILLED outcomes, so LEGACY/SHADOW can never reach EmbodiedBody.
+     */
+    static boolean deliverScheduled(EmbodiedBody engine, SpontaneousSpeechGate.Outcome outcome,
+                                    EmbodiedReactionScheduler.Scheduled scheduled, long atMs, String activity,
+                                    int side, boolean userSpeaking, boolean speaking, int thermal, boolean powerSave) {
+        if (engine == null || outcome == null || scheduled == null
+                || outcome.mode() != SpontaneousSpeechGate.Mode.DISTILLED
+                || !outcome.shouldEmbodySilently()) return false;
+        String clip = scheduled.clip();
+        if (clip == null || clip.isEmpty() || !EmbodiedBody.known(clip)) return false;
+        try {
+            engine.event(new EmbodiedBody.Event(atMs, evidenceId(scheduled.hint(), atMs), scheduled.kind(),
+                    activity == null || activity.isBlank() ? "鑑賞" : activity, clip, scheduled.emotion(),
+                    side, 0, thermal, userSpeaking, speaking, powerSave, false));
+            return true;
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Phase 14 natural-switching path for a DISTILLED SILENT_EMBODIED outcome: asks the scheduler for the next
+     * compatible existing clip (per-activity cooldown, rotation) and delivers it when accepted. Returns the
+     * scheduled reaction or null. Never throws; non-DISTILLED/LEGACY/SHADOW outcomes never reach EmbodiedBody.
+     */
+    static EmbodiedReactionScheduler.Scheduled deliverNaturally(EmbodiedBody engine, SpontaneousSpeechGate.Outcome outcome,
+                                                                SpontaneousSpeechGate.Features features,
+                                                                EmbodiedReactionScheduler scheduler, long atMs,
+                                                                String activity, int side, boolean userSpeaking,
+                                                                boolean speaking, int thermal, boolean powerSave) {
+        if (engine == null || outcome == null || features == null || scheduler == null
+                || outcome.mode() != SpontaneousSpeechGate.Mode.DISTILLED || !outcome.shouldEmbodySilently()) {
+            return null;
+        }
+        EmbodiedReactionScheduler.Scheduled scheduled = scheduler.offer(features, activity, atMs);
+        if (scheduled == null) return null;
+        return deliverScheduled(engine, outcome, scheduled, atMs, activity, side, userSpeaking, speaking,
+                thermal, powerSave) ? scheduled : null;
+    }
 }

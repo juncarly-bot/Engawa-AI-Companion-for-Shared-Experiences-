@@ -1,0 +1,4685 @@
+{
+  "schema": "engawa-phase14-embodied-diversity-v1",
+  "note": "Offline synthetic simulation at 5 s event spacing; blink/breath/gaze idle motion is outside scheduler and untouched. All mapped ids are existing Phase 12 EmbodiedBody catalogue ids.",
+  "targets_per_10min": {
+    "game": [
+      25.0,
+      50.0
+    ],
+    "video": [
+      15.0,
+      35.0
+    ],
+    "reading": [
+      5.0,
+      15.0
+    ],
+    "study": [
+      3.0,
+      10.0
+    ],
+    "idle": [
+      5.0,
+      15.0
+    ]
+  },
+  "tuning_logs": {
+    "activity_cooldown": {
+      "game": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 6.87,
+        "within_target": false
+      },
+      "video": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 6.59,
+        "within_target": false
+      },
+      "reading": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 7.87,
+        "within_target": true
+      },
+      "study": {
+        "chosen_sec": 35,
+        "tuning_rate_per_10min": 6.39,
+        "within_target": true
+      },
+      "idle": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 6.51,
+        "within_target": true
+      }
+    },
+    "natural_switching": {
+      "game": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 45.3,
+        "within_target": true
+      },
+      "video": {
+        "chosen_sec": 5,
+        "tuning_rate_per_10min": 29.63,
+        "within_target": true
+      },
+      "reading": {
+        "chosen_sec": 30,
+        "tuning_rate_per_10min": 9.23,
+        "within_target": true
+      },
+      "study": {
+        "chosen_sec": 45,
+        "tuning_rate_per_10min": 6.39,
+        "within_target": true
+      },
+      "idle": {
+        "chosen_sec": 15,
+        "tuning_rate_per_10min": 10.7,
+        "within_target": true
+      }
+    },
+    "intensity_cooldown": {
+      "cost": 6.6987,
+      "tuning_rates": {
+        "game": 6.87,
+        "video": 6.59,
+        "reading": 7.87,
+        "study": 8.14,
+        "idle": 6.51
+      }
+    },
+    "same_action_only": {
+      "cost": 8.5653,
+      "tuning_rates": {
+        "game": 13.95,
+        "video": 15.0,
+        "reading": 20.9,
+        "study": 18.89,
+        "idle": 9.77
+      }
+    }
+  },
+  "configs": {
+    "none": {
+      "config_note": "raw SILENT_EMBODIED hints; v1 priority and legacy clip map"
+    },
+    "fixed_20s_60s": {
+      "config_note": "min interval 20s + same-hint lockout 60s"
+    },
+    "activity_cooldown": {
+      "activity_intervals_ms": {
+        "game": 5000,
+        "video": 5000,
+        "reading": 5000,
+        "study": 35000,
+        "idle": 5000,
+        "unknown": 30000
+      }
+    },
+    "intensity_cooldown": {
+      "intensity_base_ms": 5000
+    },
+    "same_action_only": {
+      "same_action_lockout_ms": 30000
+    },
+    "natural_switching": {
+      "activity_intervals_ms": {
+        "game": 5000,
+        "video": 5000,
+        "reading": 30000,
+        "study": 45000,
+        "idle": 15000,
+        "unknown": 30000
+      }
+    }
+  },
+  "evaluations": {
+    "tuning_eval": {
+      "strategies": {
+        "none": {
+          "strategy": "none",
+          "config": {
+            "config_note": "raw SILENT_EMBODIED hints; v1 priority and legacy clip map"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 221,
+              "accepted_actions": 221,
+              "per_10min": 47.44,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 23,
+                "ATTENTIVE_TENSE": 53,
+                "SURPRISE_GLANCE": 144,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 23,
+                "tense": 53,
+                "curious_lean": 144,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 61,
+              "max_consecutive_same_clip": 61,
+              "same_hint_within_60s_pairs": 1790,
+              "same_clip_within_60s_pairs": 1790,
+              "alignment_checked": 175,
+              "alignment_aligned": 168,
+              "alignment_rate": 0.96,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 46
+              },
+              "intensity_mean": 0.7768
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 94,
+              "accepted_actions": 94,
+              "per_10min": 34.39,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 28,
+                "ATTENTIVE_TENSE": 13,
+                "SURPRISE_GLANCE": 52,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 28,
+                "tense": 13,
+                "curious_lean": 52,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 24,
+              "max_consecutive_same_clip": 24,
+              "same_hint_within_60s_pairs": 421,
+              "same_clip_within_60s_pairs": 421,
+              "alignment_checked": 74,
+              "alignment_aligned": 68,
+              "alignment_rate": 0.9189,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 20
+              },
+              "intensity_mean": 0.6418
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 187,
+              "accepted_actions": 187,
+              "per_10min": 50.77,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 95,
+                "ATTENTIVE_TENSE": 15,
+                "SURPRISE_GLANCE": 76,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 95,
+                "tense": 15,
+                "curious_lean": 76,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 58,
+              "max_consecutive_same_clip": 58,
+              "same_hint_within_60s_pairs": 1271,
+              "same_clip_within_60s_pairs": 1271,
+              "alignment_checked": 157,
+              "alignment_aligned": 125,
+              "alignment_rate": 0.7962,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 30
+              },
+              "intensity_mean": 0.5594
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 179,
+              "accepted_actions": 179,
+              "per_10min": 52.01,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 95,
+                "SURPRISE_GLANCE": 73,
+                "ATTENTIVE_TENSE": 10,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 95,
+                "curious_lean": 73,
+                "tense": 10,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 58,
+              "max_consecutive_same_clip": 58,
+              "same_hint_within_60s_pairs": 1237,
+              "same_clip_within_60s_pairs": 1237,
+              "alignment_checked": 159,
+              "alignment_aligned": 128,
+              "alignment_rate": 0.805,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 20
+              },
+              "intensity_mean": 0.5525
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 75,
+              "accepted_actions": 75,
+              "per_10min": 34.88,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 22,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 47
+              },
+              "clip_counts": {
+                "idle_alive": 22,
+                "tense": 6,
+                "curious_lean": 47
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 16,
+              "max_consecutive_same_clip": 16,
+              "same_hint_within_60s_pairs": 428,
+              "same_clip_within_60s_pairs": 428,
+              "alignment_checked": 66,
+              "alignment_aligned": 62,
+              "alignment_rate": 0.9394,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 9
+              },
+              "intensity_mean": 0.6218
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 275,
+              "accepted_actions": 275,
+              "per_10min": 66.0,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 208,
+                "QUIET_EMPATHY": 67
+              },
+              "clip_counts": {
+                "idle_alive": 208,
+                "emotional_silence": 67
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 1041,
+              "same_clip_within_60s_pairs": 1041,
+              "alignment_checked": 232,
+              "alignment_aligned": 232,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 43
+              },
+              "intensity_mean": 0.4052
+            }
+          },
+          "totals": {
+            "accepted_events": 1031,
+            "accepted_actions": 1031,
+            "alignment_rate": 0.9073,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 281,
+              "ATTENTIVE_TENSE": 97,
+              "SURPRISE_GLANCE": 392,
+              "NOD_LISTENING": 4,
+              "QUIET_EMPATHY": 257
+            },
+            "clip_counts": {
+              "idle_alive": 281,
+              "tense": 97,
+              "curious_lean": 392,
+              "nod": 4,
+              "emotional_silence": 257
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 61,
+            "max_consecutive_same_clip": 61,
+            "same_hint_within_60s_pairs": 6188,
+            "intensity_mean": 0.5757
+          },
+          "target_hit": {
+            "game": true,
+            "video": true,
+            "reading": false,
+            "study": false,
+            "idle": false
+          },
+          "targets_all_hit": false
+        },
+        "fixed_20s_60s": {
+          "strategy": "fixed_20s_60s",
+          "config": {
+            "config_note": "min interval 20s + same-hint lockout 60s"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 30,
+              "accepted_actions": 30,
+              "per_10min": 6.44,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 6,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 17,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 6,
+                "tense": 6,
+                "curious_lean": 17,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 21,
+              "alignment_aligned": 19,
+              "alignment_rate": 0.9048,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 9
+              },
+              "intensity_mean": 0.7406
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 17,
+              "accepted_actions": 17,
+              "per_10min": 6.22,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 8
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 4,
+                "curious_lean": 8
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 4,
+              "same_clip_within_60s_pairs": 4,
+              "alignment_checked": 13,
+              "alignment_aligned": 10,
+              "alignment_rate": 0.7692,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.6596
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 26,
+              "accepted_actions": 26,
+              "per_10min": 7.06,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 12,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 10,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 12,
+                "tense": 3,
+                "curious_lean": 10,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 9,
+              "same_clip_within_60s_pairs": 9,
+              "alignment_checked": 21,
+              "alignment_aligned": 16,
+              "alignment_rate": 0.7619,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.6141
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 27,
+              "accepted_actions": 27,
+              "per_10min": 7.85,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 13,
+                "SURPRISE_GLANCE": 11,
+                "ATTENTIVE_TENSE": 2,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 13,
+                "curious_lean": 11,
+                "tense": 2,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 23,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.7826,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.5914
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 12,
+              "accepted_actions": 12,
+              "per_10min": 5.58,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 3,
+                "ATTENTIVE_TENSE": 2,
+                "SURPRISE_GLANCE": 7
+              },
+              "clip_counts": {
+                "idle_alive": 3,
+                "tense": 2,
+                "curious_lean": 7
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 3,
+              "max_consecutive_same_clip": 3,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 6,
+              "alignment_checked": 10,
+              "alignment_aligned": 9,
+              "alignment_rate": 0.9,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 2
+              },
+              "intensity_mean": 0.6443
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 66,
+              "accepted_actions": 66,
+              "per_10min": 15.84,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 33,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 33,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 53,
+              "alignment_aligned": 53,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 13
+              },
+              "intensity_mean": 0.4024
+            }
+          },
+          "totals": {
+            "accepted_events": 178,
+            "accepted_actions": 178,
+            "alignment_rate": 0.8865,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 47,
+              "ATTENTIVE_TENSE": 17,
+              "SURPRISE_GLANCE": 53,
+              "NOD_LISTENING": 3,
+              "QUIET_EMPATHY": 58
+            },
+            "clip_counts": {
+              "idle_alive": 47,
+              "tense": 17,
+              "curious_lean": 53,
+              "nod": 3,
+              "emotional_silence": 58
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 49,
+            "intensity_mean": 0.5599
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "activity_cooldown": {
+          "strategy": "activity_cooldown",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 5000,
+              "study": 35000,
+              "idle": 5000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 32,
+              "accepted_actions": 32,
+              "per_10min": 6.87,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 7,
+                "ATTENTIVE_TENSE": 7,
+                "SURPRISE_GLANCE": 17,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 7,
+                "tense": 7,
+                "curious_lean": 17,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 16,
+              "same_clip_within_60s_pairs": 16,
+              "alignment_checked": 24,
+              "alignment_aligned": 22,
+              "alignment_rate": 0.9167,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.7316
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 18,
+              "accepted_actions": 18,
+              "per_10min": 6.59,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 8,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 4,
+                "curious_lean": 8,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 3,
+              "same_clip_within_60s_pairs": 3,
+              "alignment_checked": 14,
+              "alignment_aligned": 12,
+              "alignment_rate": 0.8571,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.667
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 29,
+              "accepted_actions": 29,
+              "per_10min": 7.87,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 14,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 11,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 14,
+                "tense": 3,
+                "curious_lean": 11,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 14,
+              "same_clip_within_60s_pairs": 14,
+              "alignment_checked": 22,
+              "alignment_aligned": 17,
+              "alignment_rate": 0.7727,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.6356
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 22,
+              "accepted_actions": 22,
+              "per_10min": 6.39,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 11,
+                "SURPRISE_GLANCE": 10,
+                "ATTENTIVE_TENSE": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 11,
+                "curious_lean": 10,
+                "tense": 1
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 7,
+              "same_clip_within_60s_pairs": 7,
+              "alignment_checked": 21,
+              "alignment_aligned": 16,
+              "alignment_rate": 0.7619,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 1
+              },
+              "intensity_mean": 0.5653
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 14,
+              "accepted_actions": 14,
+              "per_10min": 6.51,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 2,
+                "SURPRISE_GLANCE": 7
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 2,
+                "curious_lean": 7
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 6,
+              "alignment_checked": 11,
+              "alignment_aligned": 10,
+              "alignment_rate": 0.9091,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6635
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 66,
+              "accepted_actions": 66,
+              "per_10min": 15.84,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 33,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 33,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 53,
+              "alignment_aligned": 53,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 13
+              },
+              "intensity_mean": 0.3893
+            }
+          },
+          "totals": {
+            "accepted_events": 181,
+            "accepted_actions": 181,
+            "alignment_rate": 0.8966,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 50,
+              "ATTENTIVE_TENSE": 17,
+              "SURPRISE_GLANCE": 53,
+              "NOD_LISTENING": 3,
+              "QUIET_EMPATHY": 58
+            },
+            "clip_counts": {
+              "idle_alive": 50,
+              "tense": 17,
+              "curious_lean": 53,
+              "nod": 3,
+              "emotional_silence": 58
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 46,
+            "intensity_mean": 0.5595
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "intensity_cooldown": {
+          "strategy": "intensity_cooldown",
+          "config": {
+            "intensity_base_ms": 5000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 32,
+              "accepted_actions": 32,
+              "per_10min": 6.87,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 7,
+                "ATTENTIVE_TENSE": 7,
+                "SURPRISE_GLANCE": 17,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 7,
+                "tense": 7,
+                "curious_lean": 17,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 16,
+              "same_clip_within_60s_pairs": 16,
+              "alignment_checked": 24,
+              "alignment_aligned": 22,
+              "alignment_rate": 0.9167,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.7316
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 18,
+              "accepted_actions": 18,
+              "per_10min": 6.59,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 8,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 4,
+                "curious_lean": 8,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 3,
+              "same_clip_within_60s_pairs": 3,
+              "alignment_checked": 14,
+              "alignment_aligned": 12,
+              "alignment_rate": 0.8571,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.667
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 29,
+              "accepted_actions": 29,
+              "per_10min": 7.87,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 14,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 11,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 14,
+                "tense": 3,
+                "curious_lean": 11,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 14,
+              "same_clip_within_60s_pairs": 14,
+              "alignment_checked": 22,
+              "alignment_aligned": 17,
+              "alignment_rate": 0.7727,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.6356
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 28,
+              "accepted_actions": 28,
+              "per_10min": 8.14,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 14,
+                "SURPRISE_GLANCE": 11,
+                "ATTENTIVE_TENSE": 2,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 14,
+                "curious_lean": 11,
+                "tense": 2,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 13,
+              "same_clip_within_60s_pairs": 13,
+              "alignment_checked": 23,
+              "alignment_aligned": 17,
+              "alignment_rate": 0.7391,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.5938
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 14,
+              "accepted_actions": 14,
+              "per_10min": 6.51,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 2,
+                "SURPRISE_GLANCE": 7
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 2,
+                "curious_lean": 7
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 6,
+              "alignment_checked": 11,
+              "alignment_aligned": 10,
+              "alignment_rate": 0.9091,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6635
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 67,
+              "accepted_actions": 67,
+              "per_10min": 16.08,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 34,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 34,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 58,
+              "alignment_aligned": 58,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 9
+              },
+              "intensity_mean": 0.3933
+            }
+          },
+          "totals": {
+            "accepted_events": 188,
+            "accepted_actions": 188,
+            "alignment_rate": 0.8947,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 51,
+              "ATTENTIVE_TENSE": 18,
+              "SURPRISE_GLANCE": 54,
+              "NOD_LISTENING": 4,
+              "QUIET_EMPATHY": 61
+            },
+            "clip_counts": {
+              "idle_alive": 51,
+              "tense": 18,
+              "curious_lean": 54,
+              "nod": 4,
+              "emotional_silence": 61
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 52,
+            "intensity_mean": 0.5644
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "same_action_only": {
+          "strategy": "same_action_only",
+          "config": {
+            "same_action_lockout_ms": 30000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 65,
+              "accepted_actions": 65,
+              "per_10min": 13.95,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 13,
+                "ATTENTIVE_TENSE": 14,
+                "SURPRISE_GLANCE": 37,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 13,
+                "tense": 14,
+                "curious_lean": 37,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 12,
+              "max_consecutive_same_clip": 12,
+              "same_hint_within_60s_pairs": 112,
+              "same_clip_within_60s_pairs": 112,
+              "alignment_checked": 51,
+              "alignment_aligned": 46,
+              "alignment_rate": 0.902,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 14
+              },
+              "intensity_mean": 0.7389
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 41,
+              "accepted_actions": 41,
+              "per_10min": 15.0,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 13,
+                "ATTENTIVE_TENSE": 8,
+                "SURPRISE_GLANCE": 19,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 13,
+                "tense": 8,
+                "curious_lean": 19,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 60,
+              "same_clip_within_60s_pairs": 60,
+              "alignment_checked": 31,
+              "alignment_aligned": 27,
+              "alignment_rate": 0.871,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 10
+              },
+              "intensity_mean": 0.6718
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 77,
+              "accepted_actions": 77,
+              "per_10min": 20.9,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 32,
+                "ATTENTIVE_TENSE": 9,
+                "SURPRISE_GLANCE": 35,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 32,
+                "tense": 9,
+                "curious_lean": 35,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 10,
+              "max_consecutive_same_clip": 10,
+              "same_hint_within_60s_pairs": 180,
+              "same_clip_within_60s_pairs": 180,
+              "alignment_checked": 61,
+              "alignment_aligned": 40,
+              "alignment_rate": 0.6557,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 16
+              },
+              "intensity_mean": 0.6363
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 65,
+              "accepted_actions": 65,
+              "per_10min": 18.89,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 28,
+                "SURPRISE_GLANCE": 29,
+                "ATTENTIVE_TENSE": 7,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 28,
+                "curious_lean": 29,
+                "tense": 7,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 11,
+              "same_hint_within_60s_pairs": 115,
+              "same_clip_within_60s_pairs": 115,
+              "alignment_checked": 59,
+              "alignment_aligned": 39,
+              "alignment_rate": 0.661,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.618
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 21,
+              "accepted_actions": 21,
+              "per_10min": 9.77,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 8,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 10
+              },
+              "clip_counts": {
+                "idle_alive": 8,
+                "tense": 3,
+                "curious_lean": 10
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 17,
+              "alignment_aligned": 15,
+              "alignment_rate": 0.8824,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.6322
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 160,
+              "accepted_actions": 160,
+              "per_10min": 38.4,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 93,
+                "QUIET_EMPATHY": 67
+              },
+              "clip_counts": {
+                "idle_alive": 93,
+                "emotional_silence": 67
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 235,
+              "same_clip_within_60s_pairs": 235,
+              "alignment_checked": 136,
+              "alignment_aligned": 136,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 24
+              },
+              "intensity_mean": 0.4037
+            }
+          },
+          "totals": {
+            "accepted_events": 429,
+            "accepted_actions": 429,
+            "alignment_rate": 0.8535,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 127,
+              "ATTENTIVE_TENSE": 41,
+              "SURPRISE_GLANCE": 130,
+              "NOD_LISTENING": 4,
+              "QUIET_EMPATHY": 127
+            },
+            "clip_counts": {
+              "idle_alive": 127,
+              "tense": 41,
+              "curious_lean": 130,
+              "nod": 4,
+              "emotional_silence": 127
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 12,
+            "max_consecutive_same_clip": 12,
+            "same_hint_within_60s_pairs": 721,
+            "intensity_mean": 0.5655
+          },
+          "target_hit": {
+            "game": false,
+            "video": true,
+            "reading": false,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "natural_switching": {
+          "strategy": "natural_switching",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 30000,
+              "study": 45000,
+              "idle": 15000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 559,
+              "predicted_silent_candidates": 221,
+              "accepted": 211,
+              "accepted_actions": 211,
+              "per_10min": 45.3,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 53,
+                "SURPRISE_GLANCE": 137,
+                "QUIET_EMPATHY": 13,
+                "NOD_LISTENING": 8
+              },
+              "clip_counts": {
+                "tense": 27,
+                "nervous": 26,
+                "surprise": 44,
+                "curious_lean": 52,
+                "look_around": 45,
+                "emotional_silence": 5,
+                "moved": 4,
+                "book_sad": 4,
+                "nod": 4
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 61,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 1740,
+              "same_clip_within_60s_pairs": 636,
+              "alignment_checked": 165,
+              "alignment_aligned": 165,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 46
+              },
+              "intensity_mean": 0.8019
+            },
+            "video": {
+              "stream_events": 328,
+              "predicted_silent_candidates": 94,
+              "accepted": 81,
+              "accepted_actions": 81,
+              "per_10min": 29.63,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 13,
+                "NOD_LISTENING": 8,
+                "SURPRISE_GLANCE": 45,
+                "QUIET_EMPATHY": 15
+              },
+              "clip_counts": {
+                "tense": 7,
+                "nod": 4,
+                "nervous": 6,
+                "surprise": 17,
+                "curious_lean": 16,
+                "look_around": 16,
+                "emotional_silence": 5,
+                "moved": 5,
+                "book_sad": 5
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 24,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 353,
+              "same_clip_within_60s_pairs": 116,
+              "alignment_checked": 63,
+              "alignment_aligned": 63,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 18
+              },
+              "intensity_mean": 0.7066
+            },
+            "reading": {
+              "stream_events": 442,
+              "predicted_silent_candidates": 187,
+              "accepted": 34,
+              "accepted_actions": 34,
+              "per_10min": 9.23,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 29,
+                "ATTENTIVE_TENSE": 1,
+                "NOD_LISTENING": 4
+              },
+              "clip_counts": {
+                "book_react": 10,
+                "book_sad": 10,
+                "emotional_silence": 9,
+                "tense": 1,
+                "nod": 2,
+                "curious_lean": 2
+              },
+              "unique_hints": 3,
+              "unique_clips": 6,
+              "max_consecutive_same_hint": 15,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 46,
+              "same_clip_within_60s_pairs": 1,
+              "alignment_checked": 30,
+              "alignment_aligned": 30,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.5762
+            },
+            "study": {
+              "stream_events": 413,
+              "predicted_silent_candidates": 179,
+              "accepted": 22,
+              "accepted_actions": 22,
+              "per_10min": 6.39,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 18,
+                "NOD_LISTENING": 4
+              },
+              "clip_counts": {
+                "read": 9,
+                "book_react": 9,
+                "nod": 2,
+                "curious_lean": 2
+              },
+              "unique_hints": 2,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 10,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 16,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 21,
+              "alignment_aligned": 21,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 1
+              },
+              "intensity_mean": 0.5503
+            },
+            "idle": {
+              "stream_events": 258,
+              "predicted_silent_candidates": 75,
+              "accepted": 23,
+              "accepted_actions": 23,
+              "per_10min": 10.7,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 16,
+                "QUIET_EMPATHY": 3,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "tense": 2,
+                "surprise": 6,
+                "look_around": 6,
+                "curious_lean": 4,
+                "emotional_silence": 1,
+                "moved": 1,
+                "book_sad": 1,
+                "nod": 1,
+                "nervous": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 40,
+              "same_clip_within_60s_pairs": 9,
+              "alignment_checked": 19,
+              "alignment_aligned": 19,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.7007
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 275,
+              "accepted": 36,
+              "accepted_actions": 36,
+              "per_10min": 8.64,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "QUIET_EMPATHY": 36
+              },
+              "clip_counts": {
+                "emotional_silence": 12,
+                "moved": 12,
+                "book_sad": 12
+              },
+              "unique_hints": 1,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 36,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 30,
+              "alignment_aligned": 30,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.4721
+            }
+          },
+          "totals": {
+            "accepted_events": 407,
+            "accepted_actions": 407,
+            "alignment_rate": 1.0,
+            "hint_counts": {
+              "ATTENTIVE_TENSE": 70,
+              "SURPRISE_GLANCE": 198,
+              "QUIET_EMPATHY": 114,
+              "NOD_LISTENING": 25
+            },
+            "clip_counts": {
+              "tense": 37,
+              "nervous": 33,
+              "surprise": 67,
+              "curious_lean": 76,
+              "look_around": 67,
+              "emotional_silence": 32,
+              "moved": 22,
+              "book_sad": 32,
+              "nod": 13,
+              "book_react": 19,
+              "read": 9
+            },
+            "unique_hints": 4,
+            "unique_clips": 11,
+            "max_consecutive_same_hint": 61,
+            "max_consecutive_same_clip": 2,
+            "same_hint_within_60s_pairs": 2201,
+            "intensity_mean": 0.7156
+          },
+          "target_hit": {
+            "game": true,
+            "video": true,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": true
+        }
+      }
+    },
+    "final_eval": {
+      "strategies": {
+        "none": {
+          "strategy": "none",
+          "config": {
+            "config_note": "raw SILENT_EMBODIED hints; v1 priority and legacy clip map"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 213,
+              "accepted_actions": 213,
+              "per_10min": 45.89,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 29,
+                "ATTENTIVE_TENSE": 47,
+                "SURPRISE_GLANCE": 137
+              },
+              "clip_counts": {
+                "idle_alive": 29,
+                "tense": 47,
+                "curious_lean": 137
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 62,
+              "max_consecutive_same_clip": 62,
+              "same_hint_within_60s_pairs": 1758,
+              "same_clip_within_60s_pairs": 1758,
+              "alignment_checked": 173,
+              "alignment_aligned": 165,
+              "alignment_rate": 0.9538,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 40
+              },
+              "intensity_mean": 0.7546
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 103,
+              "accepted_actions": 103,
+              "per_10min": 38.39,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 21,
+                "ATTENTIVE_TENSE": 11,
+                "SURPRISE_GLANCE": 71
+              },
+              "clip_counts": {
+                "idle_alive": 21,
+                "tense": 11,
+                "curious_lean": 71
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 33,
+              "max_consecutive_same_clip": 33,
+              "same_hint_within_60s_pairs": 611,
+              "same_clip_within_60s_pairs": 611,
+              "alignment_checked": 74,
+              "alignment_aligned": 64,
+              "alignment_rate": 0.8649,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 29
+              },
+              "intensity_mean": 0.6556
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 183,
+              "accepted_actions": 183,
+              "per_10min": 50.6,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 90,
+                "ATTENTIVE_TENSE": 15,
+                "SURPRISE_GLANCE": 77,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 90,
+                "tense": 15,
+                "curious_lean": 77,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 54,
+              "max_consecutive_same_clip": 54,
+              "same_hint_within_60s_pairs": 1275,
+              "same_clip_within_60s_pairs": 1275,
+              "alignment_checked": 155,
+              "alignment_aligned": 127,
+              "alignment_rate": 0.8194,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 28
+              },
+              "intensity_mean": 0.5652
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 193,
+              "accepted_actions": 193,
+              "per_10min": 53.12,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 109,
+                "SURPRISE_GLANCE": 71,
+                "ATTENTIVE_TENSE": 13
+              },
+              "clip_counts": {
+                "emotional_silence": 109,
+                "curious_lean": 71,
+                "tense": 13
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 61,
+              "max_consecutive_same_clip": 61,
+              "same_hint_within_60s_pairs": 1396,
+              "same_clip_within_60s_pairs": 1396,
+              "alignment_checked": 158,
+              "alignment_aligned": 140,
+              "alignment_rate": 0.8861,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 35
+              },
+              "intensity_mean": 0.5505
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 63,
+              "accepted_actions": 63,
+              "per_10min": 30.12,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 22,
+                "ATTENTIVE_TENSE": 11,
+                "SURPRISE_GLANCE": 29,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 22,
+                "tense": 11,
+                "curious_lean": 29,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 8,
+              "max_consecutive_same_clip": 8,
+              "same_hint_within_60s_pairs": 214,
+              "same_clip_within_60s_pairs": 214,
+              "alignment_checked": 52,
+              "alignment_aligned": 49,
+              "alignment_rate": 0.9423,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 11
+              },
+              "intensity_mean": 0.6491
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 273,
+              "accepted_actions": 273,
+              "per_10min": 65.52,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 206,
+                "QUIET_EMPATHY": 67
+              },
+              "clip_counts": {
+                "idle_alive": 206,
+                "emotional_silence": 67
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 1013,
+              "same_clip_within_60s_pairs": 1013,
+              "alignment_checked": 233,
+              "alignment_aligned": 233,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 40
+              },
+              "intensity_mean": 0.41
+            }
+          },
+          "totals": {
+            "accepted_events": 1028,
+            "accepted_actions": 1028,
+            "alignment_rate": 0.9207,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 278,
+              "ATTENTIVE_TENSE": 97,
+              "SURPRISE_GLANCE": 385,
+              "QUIET_EMPATHY": 266,
+              "NOD_LISTENING": 2
+            },
+            "clip_counts": {
+              "idle_alive": 278,
+              "tense": 97,
+              "curious_lean": 385,
+              "emotional_silence": 266,
+              "nod": 2
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 62,
+            "max_consecutive_same_clip": 62,
+            "same_hint_within_60s_pairs": 6267,
+            "intensity_mean": 0.5747
+          },
+          "target_hit": {
+            "game": true,
+            "video": false,
+            "reading": false,
+            "study": false,
+            "idle": false
+          },
+          "targets_all_hit": false
+        },
+        "fixed_20s_60s": {
+          "strategy": "fixed_20s_60s",
+          "config": {
+            "config_note": "min interval 20s + same-hint lockout 60s"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 27,
+              "accepted_actions": 27,
+              "per_10min": 5.82,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 16
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 6,
+                "curious_lean": 16
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 13,
+              "same_clip_within_60s_pairs": 13,
+              "alignment_checked": 21,
+              "alignment_aligned": 19,
+              "alignment_rate": 0.9048,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.7387
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 17,
+              "accepted_actions": 17,
+              "per_10min": 6.34,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 4,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 9
+              },
+              "clip_counts": {
+                "idle_alive": 4,
+                "tense": 4,
+                "curious_lean": 9
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 7,
+              "same_clip_within_60s_pairs": 7,
+              "alignment_checked": 14,
+              "alignment_aligned": 12,
+              "alignment_rate": 0.8571,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6669
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 26,
+              "accepted_actions": 26,
+              "per_10min": 7.19,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 12,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 11
+              },
+              "clip_counts": {
+                "emotional_silence": 12,
+                "tense": 3,
+                "curious_lean": 11
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 12,
+              "same_clip_within_60s_pairs": 12,
+              "alignment_checked": 23,
+              "alignment_aligned": 17,
+              "alignment_rate": 0.7391,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6277
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 27,
+              "accepted_actions": 27,
+              "per_10min": 7.43,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 14,
+                "SURPRISE_GLANCE": 10,
+                "ATTENTIVE_TENSE": 3
+              },
+              "clip_counts": {
+                "emotional_silence": 14,
+                "curious_lean": 10,
+                "tense": 3
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 9,
+              "same_clip_within_60s_pairs": 9,
+              "alignment_checked": 22,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.8182,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.5895
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 13,
+              "accepted_actions": 13,
+              "per_10min": 6.22,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 5
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 3,
+                "curious_lean": 5
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 1,
+              "same_clip_within_60s_pairs": 1,
+              "alignment_checked": 12,
+              "alignment_aligned": 11,
+              "alignment_rate": 0.9167,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 1
+              },
+              "intensity_mean": 0.636
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 66,
+              "accepted_actions": 66,
+              "per_10min": 15.84,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 33,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 33,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 53,
+              "alignment_aligned": 53,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 13
+              },
+              "intensity_mean": 0.4229
+            }
+          },
+          "totals": {
+            "accepted_events": 176,
+            "accepted_actions": 176,
+            "alignment_rate": 0.8966,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 47,
+              "ATTENTIVE_TENSE": 19,
+              "SURPRISE_GLANCE": 51,
+              "QUIET_EMPATHY": 59
+            },
+            "clip_counts": {
+              "idle_alive": 47,
+              "tense": 19,
+              "curious_lean": 51,
+              "emotional_silence": 59
+            },
+            "unique_hints": 4,
+            "unique_clips": 4,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 42,
+            "intensity_mean": 0.5665
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "activity_cooldown": {
+          "strategy": "activity_cooldown",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 5000,
+              "study": 35000,
+              "idle": 5000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 27,
+              "accepted_actions": 27,
+              "per_10min": 5.82,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 16
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 6,
+                "curious_lean": 16
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 14,
+              "same_clip_within_60s_pairs": 14,
+              "alignment_checked": 20,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.9,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.7427
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 17,
+              "accepted_actions": 17,
+              "per_10min": 6.34,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 4,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 9
+              },
+              "clip_counts": {
+                "idle_alive": 4,
+                "tense": 4,
+                "curious_lean": 9
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 6,
+              "alignment_checked": 11,
+              "alignment_aligned": 9,
+              "alignment_rate": 0.8182,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.663
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 29,
+              "accepted_actions": 29,
+              "per_10min": 8.02,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 13,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 12,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 13,
+                "tense": 3,
+                "curious_lean": 12,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 16,
+              "same_clip_within_60s_pairs": 16,
+              "alignment_checked": 23,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.7826,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.6196
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 23,
+              "accepted_actions": 23,
+              "per_10min": 6.33,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 11,
+                "SURPRISE_GLANCE": 10,
+                "ATTENTIVE_TENSE": 2
+              },
+              "clip_counts": {
+                "emotional_silence": 11,
+                "curious_lean": 10,
+                "tense": 2
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 7,
+              "same_clip_within_60s_pairs": 7,
+              "alignment_checked": 18,
+              "alignment_aligned": 14,
+              "alignment_rate": 0.7778,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.5702
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 15,
+              "accepted_actions": 15,
+              "per_10min": 7.17,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 6,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 5,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 6,
+                "tense": 3,
+                "curious_lean": 5,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 2,
+              "same_clip_within_60s_pairs": 2,
+              "alignment_checked": 12,
+              "alignment_aligned": 11,
+              "alignment_rate": 0.9167,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6562
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 66,
+              "accepted_actions": 66,
+              "per_10min": 15.84,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 33,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 33,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 54,
+              "alignment_aligned": 54,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 12
+              },
+              "intensity_mean": 0.3963
+            }
+          },
+          "totals": {
+            "accepted_events": 177,
+            "accepted_actions": 177,
+            "alignment_rate": 0.8986,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 48,
+              "ATTENTIVE_TENSE": 18,
+              "SURPRISE_GLANCE": 52,
+              "QUIET_EMPATHY": 57,
+              "NOD_LISTENING": 2
+            },
+            "clip_counts": {
+              "idle_alive": 48,
+              "tense": 18,
+              "curious_lean": 52,
+              "emotional_silence": 57,
+              "nod": 2
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 45,
+            "intensity_mean": 0.556
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "intensity_cooldown": {
+          "strategy": "intensity_cooldown",
+          "config": {
+            "intensity_base_ms": 5000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 27,
+              "accepted_actions": 27,
+              "per_10min": 5.82,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 5,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 16
+              },
+              "clip_counts": {
+                "idle_alive": 5,
+                "tense": 6,
+                "curious_lean": 16
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 14,
+              "same_clip_within_60s_pairs": 14,
+              "alignment_checked": 20,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.9,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.7427
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 17,
+              "accepted_actions": 17,
+              "per_10min": 6.34,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 4,
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 9
+              },
+              "clip_counts": {
+                "idle_alive": 4,
+                "tense": 4,
+                "curious_lean": 9
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 6,
+              "same_clip_within_60s_pairs": 6,
+              "alignment_checked": 11,
+              "alignment_aligned": 9,
+              "alignment_rate": 0.8182,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.663
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 29,
+              "accepted_actions": 29,
+              "per_10min": 8.02,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 13,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 12,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 13,
+                "tense": 3,
+                "curious_lean": 12,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 5,
+              "max_consecutive_same_clip": 5,
+              "same_hint_within_60s_pairs": 16,
+              "same_clip_within_60s_pairs": 16,
+              "alignment_checked": 23,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.7826,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.6196
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 30,
+              "accepted_actions": 30,
+              "per_10min": 8.26,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 15,
+                "SURPRISE_GLANCE": 12,
+                "ATTENTIVE_TENSE": 3
+              },
+              "clip_counts": {
+                "emotional_silence": 15,
+                "curious_lean": 12,
+                "tense": 3
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 11,
+              "same_clip_within_60s_pairs": 11,
+              "alignment_checked": 22,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.8182,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.5963
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 15,
+              "accepted_actions": 15,
+              "per_10min": 7.17,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 6,
+                "ATTENTIVE_TENSE": 3,
+                "SURPRISE_GLANCE": 5,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 6,
+                "tense": 3,
+                "curious_lean": 5,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 2,
+              "same_clip_within_60s_pairs": 2,
+              "alignment_checked": 12,
+              "alignment_aligned": 11,
+              "alignment_rate": 0.9167,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.6562
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 67,
+              "accepted_actions": 67,
+              "per_10min": 16.08,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 34,
+                "QUIET_EMPATHY": 33
+              },
+              "clip_counts": {
+                "idle_alive": 34,
+                "emotional_silence": 33
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 1,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 56,
+              "alignment_aligned": 56,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 11
+              },
+              "intensity_mean": 0.3853
+            }
+          },
+          "totals": {
+            "accepted_events": 185,
+            "accepted_actions": 185,
+            "alignment_rate": 0.9028,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 49,
+              "ATTENTIVE_TENSE": 19,
+              "SURPRISE_GLANCE": 54,
+              "QUIET_EMPATHY": 61,
+              "NOD_LISTENING": 2
+            },
+            "clip_counts": {
+              "idle_alive": 49,
+              "tense": 19,
+              "curious_lean": 54,
+              "emotional_silence": 61,
+              "nod": 2
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 7,
+            "max_consecutive_same_clip": 7,
+            "same_hint_within_60s_pairs": 49,
+            "intensity_mean": 0.5559
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "same_action_only": {
+          "strategy": "same_action_only",
+          "config": {
+            "same_action_lockout_ms": 30000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 55,
+              "accepted_actions": 55,
+              "per_10min": 11.85,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 13,
+                "ATTENTIVE_TENSE": 10,
+                "SURPRISE_GLANCE": 32
+              },
+              "clip_counts": {
+                "idle_alive": 13,
+                "tense": 10,
+                "curious_lean": 32
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 12,
+              "max_consecutive_same_clip": 12,
+              "same_hint_within_60s_pairs": 82,
+              "same_clip_within_60s_pairs": 82,
+              "alignment_checked": 42,
+              "alignment_aligned": 38,
+              "alignment_rate": 0.9048,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 13
+              },
+              "intensity_mean": 0.7249
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 39,
+              "accepted_actions": 39,
+              "per_10min": 14.53,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 10,
+                "ATTENTIVE_TENSE": 7,
+                "SURPRISE_GLANCE": 22
+              },
+              "clip_counts": {
+                "idle_alive": 10,
+                "tense": 7,
+                "curious_lean": 22
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 64,
+              "same_clip_within_60s_pairs": 64,
+              "alignment_checked": 27,
+              "alignment_aligned": 22,
+              "alignment_rate": 0.8148,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 12
+              },
+              "intensity_mean": 0.686
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 73,
+              "accepted_actions": 73,
+              "per_10min": 20.18,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 31,
+                "ATTENTIVE_TENSE": 8,
+                "SURPRISE_GLANCE": 33,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 31,
+                "tense": 8,
+                "curious_lean": 33,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 10,
+              "max_consecutive_same_clip": 10,
+              "same_hint_within_60s_pairs": 144,
+              "same_clip_within_60s_pairs": 144,
+              "alignment_checked": 63,
+              "alignment_aligned": 43,
+              "alignment_rate": 0.6825,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 10
+              },
+              "intensity_mean": 0.6306
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 70,
+              "accepted_actions": 70,
+              "per_10min": 19.27,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 31,
+                "SURPRISE_GLANCE": 31,
+                "ATTENTIVE_TENSE": 8
+              },
+              "clip_counts": {
+                "emotional_silence": 31,
+                "curious_lean": 31,
+                "tense": 8
+              },
+              "unique_hints": 3,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 11,
+              "same_hint_within_60s_pairs": 135,
+              "same_clip_within_60s_pairs": 135,
+              "alignment_checked": 55,
+              "alignment_aligned": 42,
+              "alignment_rate": 0.7636,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 15
+              },
+              "intensity_mean": 0.6156
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 29,
+              "accepted_actions": 29,
+              "per_10min": 13.86,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 10,
+                "ATTENTIVE_TENSE": 6,
+                "SURPRISE_GLANCE": 12,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "idle_alive": 10,
+                "tense": 6,
+                "curious_lean": 12,
+                "nod": 1
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 3,
+              "max_consecutive_same_clip": 3,
+              "same_hint_within_60s_pairs": 32,
+              "same_clip_within_60s_pairs": 32,
+              "alignment_checked": 24,
+              "alignment_aligned": 21,
+              "alignment_rate": 0.875,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.6727
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 158,
+              "accepted_actions": 158,
+              "per_10min": 37.92,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 91,
+                "QUIET_EMPATHY": 67
+              },
+              "clip_counts": {
+                "idle_alive": 91,
+                "emotional_silence": 67
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 227,
+              "same_clip_within_60s_pairs": 227,
+              "alignment_checked": 132,
+              "alignment_aligned": 132,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 26
+              },
+              "intensity_mean": 0.4025
+            }
+          },
+          "totals": {
+            "accepted_events": 424,
+            "accepted_actions": 424,
+            "alignment_rate": 0.8688,
+            "hint_counts": {
+              "COOLDOWN_PRESENCE": 124,
+              "ATTENTIVE_TENSE": 39,
+              "SURPRISE_GLANCE": 130,
+              "QUIET_EMPATHY": 129,
+              "NOD_LISTENING": 2
+            },
+            "clip_counts": {
+              "idle_alive": 124,
+              "tense": 39,
+              "curious_lean": 130,
+              "emotional_silence": 129,
+              "nod": 2
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 12,
+            "max_consecutive_same_clip": 12,
+            "same_hint_within_60s_pairs": 684,
+            "intensity_mean": 0.5633
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": false,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "natural_switching": {
+          "strategy": "natural_switching",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 30000,
+              "study": 45000,
+              "idle": 15000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 557,
+              "predicted_silent_candidates": 213,
+              "accepted": 199,
+              "accepted_actions": 199,
+              "per_10min": 42.87,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 47,
+                "NOD_LISTENING": 10,
+                "SURPRISE_GLANCE": 127,
+                "QUIET_EMPATHY": 15
+              },
+              "clip_counts": {
+                "tense": 24,
+                "nervous": 23,
+                "nod": 5,
+                "curious_lean": 49,
+                "surprise": 43,
+                "look_around": 40,
+                "emotional_silence": 5,
+                "moved": 5,
+                "book_sad": 5
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 60,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 1645,
+              "same_clip_within_60s_pairs": 608,
+              "alignment_checked": 161,
+              "alignment_aligned": 161,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 38
+              },
+              "intensity_mean": 0.791
+            },
+            "video": {
+              "stream_events": 322,
+              "predicted_silent_candidates": 103,
+              "accepted": 90,
+              "accepted_actions": 90,
+              "per_10min": 33.54,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 11,
+                "NOD_LISTENING": 12,
+                "SURPRISE_GLANCE": 59,
+                "QUIET_EMPATHY": 8
+              },
+              "clip_counts": {
+                "tense": 6,
+                "nervous": 5,
+                "nod": 6,
+                "curious_lean": 22,
+                "surprise": 19,
+                "look_around": 24,
+                "emotional_silence": 3,
+                "moved": 3,
+                "book_sad": 2
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 32,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 498,
+              "same_clip_within_60s_pairs": 160,
+              "alignment_checked": 64,
+              "alignment_aligned": 64,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 26
+              },
+              "intensity_mean": 0.7149
+            },
+            "reading": {
+              "stream_events": 434,
+              "predicted_silent_candidates": 183,
+              "accepted": 34,
+              "accepted_actions": 34,
+              "per_10min": 9.4,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 29,
+                "ATTENTIVE_TENSE": 3,
+                "NOD_LISTENING": 2
+              },
+              "clip_counts": {
+                "book_react": 10,
+                "book_sad": 10,
+                "emotional_silence": 9,
+                "tense": 2,
+                "nervous": 1,
+                "nod": 1,
+                "curious_lean": 1
+              },
+              "unique_hints": 3,
+              "unique_clips": 7,
+              "max_consecutive_same_hint": 16,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 44,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 28,
+              "alignment_aligned": 28,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.5769
+            },
+            "study": {
+              "stream_events": 436,
+              "predicted_silent_candidates": 193,
+              "accepted": 24,
+              "accepted_actions": 24,
+              "per_10min": 6.61,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 21,
+                "NOD_LISTENING": 2,
+                "ATTENTIVE_TENSE": 1
+              },
+              "clip_counts": {
+                "read": 11,
+                "book_react": 10,
+                "nod": 1,
+                "tense": 1,
+                "curious_lean": 1
+              },
+              "unique_hints": 3,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 17,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 17,
+              "alignment_aligned": 17,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.566
+            },
+            "idle": {
+              "stream_events": 251,
+              "predicted_silent_candidates": 63,
+              "accepted": 21,
+              "accepted_actions": 21,
+              "per_10min": 10.04,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "ATTENTIVE_TENSE": 4,
+                "SURPRISE_GLANCE": 9,
+                "QUIET_EMPATHY": 5,
+                "NOD_LISTENING": 3
+              },
+              "clip_counts": {
+                "tense": 2,
+                "curious_lean": 5,
+                "emotional_silence": 2,
+                "moved": 2,
+                "look_around": 3,
+                "book_sad": 1,
+                "nervous": 2,
+                "nod": 2,
+                "surprise": 2
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 5,
+              "alignment_checked": 20,
+              "alignment_aligned": 20,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 1
+              },
+              "intensity_mean": 0.7004
+            },
+            "unknown": {
+              "stream_events": 500,
+              "predicted_silent_candidates": 273,
+              "accepted": 38,
+              "accepted_actions": 38,
+              "per_10min": 9.12,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "QUIET_EMPATHY": 38
+              },
+              "clip_counts": {
+                "emotional_silence": 13,
+                "moved": 13,
+                "book_sad": 12
+              },
+              "unique_hints": 1,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 38,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 12,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 29,
+              "alignment_aligned": 29,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 9
+              },
+              "intensity_mean": 0.4951
+            }
+          },
+          "totals": {
+            "accepted_events": 406,
+            "accepted_actions": 406,
+            "alignment_rate": 1.0,
+            "hint_counts": {
+              "ATTENTIVE_TENSE": 66,
+              "NOD_LISTENING": 29,
+              "SURPRISE_GLANCE": 195,
+              "QUIET_EMPATHY": 116
+            },
+            "clip_counts": {
+              "tense": 35,
+              "nervous": 31,
+              "nod": 15,
+              "curious_lean": 78,
+              "surprise": 64,
+              "look_around": 67,
+              "emotional_silence": 32,
+              "moved": 23,
+              "book_sad": 30,
+              "book_react": 20,
+              "read": 11
+            },
+            "unique_hints": 4,
+            "unique_clips": 11,
+            "max_consecutive_same_hint": 60,
+            "max_consecutive_same_clip": 2,
+            "same_hint_within_60s_pairs": 2235,
+            "intensity_mean": 0.7105
+          },
+          "target_hit": {
+            "game": true,
+            "video": true,
+            "reading": true,
+            "study": true,
+            "idle": true
+          },
+          "targets_all_hit": true
+        }
+      }
+    },
+    "locked_5f7_independent": {
+      "strategies": {
+        "none": {
+          "strategy": "none",
+          "config": {
+            "config_note": "raw SILENT_EMBODIED hints; v1 priority and legacy clip map"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 197,
+              "accepted_actions": 197,
+              "per_10min": 64.41,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 34,
+                "SURPRISE_GLANCE": 115,
+                "COOLDOWN_PRESENCE": 8,
+                "ATTENTIVE_TENSE": 40
+              },
+              "clip_counts": {
+                "emotional_silence": 34,
+                "curious_lean": 115,
+                "idle_alive": 8,
+                "tense": 40
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 52,
+              "max_consecutive_same_clip": 52,
+              "same_hint_within_60s_pairs": 1661,
+              "same_clip_within_60s_pairs": 1661,
+              "alignment_checked": 153,
+              "alignment_aligned": 153,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 44
+              },
+              "intensity_mean": 0.7596
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 192,
+              "accepted_actions": 192,
+              "per_10min": 50.31,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 27,
+                "COOLDOWN_PRESENCE": 48,
+                "SURPRISE_GLANCE": 62,
+                "ATTENTIVE_TENSE": 54,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 27,
+                "idle_alive": 48,
+                "curious_lean": 62,
+                "tense": 54,
+                "nod": 1
+              },
+              "unique_hints": 5,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 963,
+              "same_clip_within_60s_pairs": 963,
+              "alignment_checked": 154,
+              "alignment_aligned": 119,
+              "alignment_rate": 0.7727,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 38
+              },
+              "intensity_mean": 0.6342
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 249,
+              "accepted_actions": 249,
+              "per_10min": 52.79,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 60,
+                "QUIET_EMPATHY": 189
+              },
+              "clip_counts": {
+                "curious_lean": 60,
+                "emotional_silence": 189
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 117,
+              "max_consecutive_same_clip": 117,
+              "same_hint_within_60s_pairs": 2049,
+              "same_clip_within_60s_pairs": 2049,
+              "alignment_checked": 209,
+              "alignment_aligned": 177,
+              "alignment_rate": 0.8469,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 40
+              },
+              "intensity_mean": 0.4767
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 202,
+              "accepted_actions": 202,
+              "per_10min": 32.28,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 143,
+                "COOLDOWN_PRESENCE": 59
+              },
+              "clip_counts": {
+                "curious_lean": 143,
+                "idle_alive": 59
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 70,
+              "max_consecutive_same_clip": 70,
+              "same_hint_within_60s_pairs": 1380,
+              "same_clip_within_60s_pairs": 1380,
+              "alignment_checked": 148,
+              "alignment_aligned": 148,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 54
+              },
+              "intensity_mean": 0.647
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 181,
+              "accepted_actions": 181,
+              "per_10min": 60.67,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 181
+              },
+              "clip_counts": {
+                "idle_alive": 181
+              },
+              "unique_hints": 1,
+              "unique_clips": 1,
+              "max_consecutive_same_hint": 181,
+              "max_consecutive_same_clip": 181,
+              "same_hint_within_60s_pairs": 1834,
+              "same_clip_within_60s_pairs": 1834,
+              "alignment_checked": 152,
+              "alignment_aligned": 152,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 29
+              },
+              "intensity_mean": 0.3766
+            }
+          },
+          "totals": {
+            "accepted_events": 1021,
+            "accepted_actions": 1021,
+            "alignment_rate": 0.9179,
+            "hint_counts": {
+              "QUIET_EMPATHY": 250,
+              "SURPRISE_GLANCE": 380,
+              "COOLDOWN_PRESENCE": 296,
+              "ATTENTIVE_TENSE": 94,
+              "NOD_LISTENING": 1
+            },
+            "clip_counts": {
+              "emotional_silence": 250,
+              "curious_lean": 380,
+              "idle_alive": 296,
+              "tense": 94,
+              "nod": 1
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 181,
+            "max_consecutive_same_clip": 181,
+            "same_hint_within_60s_pairs": 7887,
+            "intensity_mean": 0.5768
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": false,
+            "study": false,
+            "idle": false
+          },
+          "targets_all_hit": false
+        },
+        "fixed_20s_60s": {
+          "strategy": "fixed_20s_60s",
+          "config": {
+            "config_note": "min interval 20s + same-hint lockout 60s"
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 22,
+              "accepted_actions": 22,
+              "per_10min": 7.19,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 3,
+                "SURPRISE_GLANCE": 13,
+                "COOLDOWN_PRESENCE": 2,
+                "ATTENTIVE_TENSE": 4
+              },
+              "clip_counts": {
+                "emotional_silence": 3,
+                "curious_lean": 13,
+                "idle_alive": 2,
+                "tense": 4
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 12,
+              "same_clip_within_60s_pairs": 12,
+              "alignment_checked": 18,
+              "alignment_aligned": 18,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 4
+              },
+              "intensity_mean": 0.7619
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 36,
+              "accepted_actions": 36,
+              "per_10min": 9.43,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 6,
+                "COOLDOWN_PRESENCE": 7,
+                "SURPRISE_GLANCE": 11,
+                "ATTENTIVE_TENSE": 11,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 6,
+                "idle_alive": 7,
+                "curious_lean": 11,
+                "tense": 11,
+                "nod": 1
+              },
+              "unique_hints": 5,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 25,
+              "alignment_aligned": 21,
+              "alignment_rate": 0.84,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 11
+              },
+              "intensity_mean": 0.6411
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 31,
+              "accepted_actions": 31,
+              "per_10min": 6.57,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 10,
+                "QUIET_EMPATHY": 21
+              },
+              "clip_counts": {
+                "curious_lean": 10,
+                "emotional_silence": 21
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 11,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 25,
+              "alignment_aligned": 18,
+              "alignment_rate": 0.72,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.5128
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 31,
+              "accepted_actions": 31,
+              "per_10min": 4.95,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 18,
+                "COOLDOWN_PRESENCE": 13
+              },
+              "clip_counts": {
+                "curious_lean": 18,
+                "idle_alive": 13
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 14,
+              "same_clip_within_60s_pairs": 14,
+              "alignment_checked": 20,
+              "alignment_aligned": 20,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 11
+              },
+              "intensity_mean": 0.6469
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 18,
+              "accepted_actions": 18,
+              "per_10min": 6.03,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 18
+              },
+              "clip_counts": {
+                "idle_alive": 18
+              },
+              "unique_hints": 1,
+              "unique_clips": 1,
+              "max_consecutive_same_hint": 18,
+              "max_consecutive_same_clip": 18,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 15,
+              "alignment_aligned": 15,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.3619
+            }
+          },
+          "totals": {
+            "accepted_events": 138,
+            "accepted_actions": 138,
+            "alignment_rate": 0.8932,
+            "hint_counts": {
+              "QUIET_EMPATHY": 30,
+              "SURPRISE_GLANCE": 52,
+              "COOLDOWN_PRESENCE": 40,
+              "ATTENTIVE_TENSE": 15,
+              "NOD_LISTENING": 1
+            },
+            "clip_counts": {
+              "emotional_silence": 30,
+              "curious_lean": 52,
+              "idle_alive": 40,
+              "tense": 15,
+              "nod": 1
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 18,
+            "max_consecutive_same_clip": 18,
+            "same_hint_within_60s_pairs": 71,
+            "intensity_mean": 0.5964
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": false,
+            "idle": false
+          },
+          "targets_all_hit": false
+        },
+        "activity_cooldown": {
+          "strategy": "activity_cooldown",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 5000,
+              "study": 35000,
+              "idle": 5000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 22,
+              "accepted_actions": 22,
+              "per_10min": 7.19,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 3,
+                "SURPRISE_GLANCE": 13,
+                "COOLDOWN_PRESENCE": 2,
+                "ATTENTIVE_TENSE": 4
+              },
+              "clip_counts": {
+                "emotional_silence": 3,
+                "curious_lean": 13,
+                "idle_alive": 2,
+                "tense": 4
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 11,
+              "same_clip_within_60s_pairs": 11,
+              "alignment_checked": 16,
+              "alignment_aligned": 16,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.7588
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 38,
+              "accepted_actions": 38,
+              "per_10min": 9.96,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 6,
+                "COOLDOWN_PRESENCE": 7,
+                "SURPRISE_GLANCE": 13,
+                "ATTENTIVE_TENSE": 11,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 6,
+                "idle_alive": 7,
+                "curious_lean": 13,
+                "tense": 11,
+                "nod": 1
+              },
+              "unique_hints": 5,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 30,
+              "alignment_aligned": 21,
+              "alignment_rate": 0.7,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.6393
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 33,
+              "accepted_actions": 33,
+              "per_10min": 7.0,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 11,
+                "QUIET_EMPATHY": 22
+              },
+              "clip_counts": {
+                "curious_lean": 11,
+                "emotional_silence": 22
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 11,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 27,
+              "alignment_aligned": 20,
+              "alignment_rate": 0.7407,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.5241
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 34,
+              "accepted_actions": 34,
+              "per_10min": 5.43,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 19,
+                "COOLDOWN_PRESENCE": 15
+              },
+              "clip_counts": {
+                "curious_lean": 19,
+                "idle_alive": 15
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 27,
+              "alignment_aligned": 27,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.6535
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 18,
+              "accepted_actions": 18,
+              "per_10min": 6.03,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 18
+              },
+              "clip_counts": {
+                "idle_alive": 18
+              },
+              "unique_hints": 1,
+              "unique_clips": 1,
+              "max_consecutive_same_hint": 18,
+              "max_consecutive_same_clip": 18,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 15,
+              "alignment_aligned": 15,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.3619
+            }
+          },
+          "totals": {
+            "accepted_events": 145,
+            "accepted_actions": 145,
+            "alignment_rate": 0.8609,
+            "hint_counts": {
+              "QUIET_EMPATHY": 31,
+              "SURPRISE_GLANCE": 56,
+              "COOLDOWN_PRESENCE": 42,
+              "ATTENTIVE_TENSE": 15,
+              "NOD_LISTENING": 1
+            },
+            "clip_counts": {
+              "emotional_silence": 31,
+              "curious_lean": 56,
+              "idle_alive": 42,
+              "tense": 15,
+              "nod": 1
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 18,
+            "max_consecutive_same_clip": 18,
+            "same_hint_within_60s_pairs": 83,
+            "intensity_mean": 0.6001
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "intensity_cooldown": {
+          "strategy": "intensity_cooldown",
+          "config": {
+            "intensity_base_ms": 5000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 22,
+              "accepted_actions": 22,
+              "per_10min": 7.19,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 3,
+                "SURPRISE_GLANCE": 13,
+                "COOLDOWN_PRESENCE": 2,
+                "ATTENTIVE_TENSE": 4
+              },
+              "clip_counts": {
+                "emotional_silence": 3,
+                "curious_lean": 13,
+                "idle_alive": 2,
+                "tense": 4
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 6,
+              "max_consecutive_same_clip": 6,
+              "same_hint_within_60s_pairs": 11,
+              "same_clip_within_60s_pairs": 11,
+              "alignment_checked": 16,
+              "alignment_aligned": 16,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.7588
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 38,
+              "accepted_actions": 38,
+              "per_10min": 9.96,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 6,
+                "COOLDOWN_PRESENCE": 7,
+                "SURPRISE_GLANCE": 13,
+                "ATTENTIVE_TENSE": 11,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 6,
+                "idle_alive": 7,
+                "curious_lean": 13,
+                "tense": 11,
+                "nod": 1
+              },
+              "unique_hints": 5,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 2,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 30,
+              "alignment_aligned": 21,
+              "alignment_rate": 0.7,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.6433
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 33,
+              "accepted_actions": 33,
+              "per_10min": 7.0,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 11,
+                "QUIET_EMPATHY": 22
+              },
+              "clip_counts": {
+                "curious_lean": 11,
+                "emotional_silence": 22
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 11,
+              "max_consecutive_same_clip": 11,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 27,
+              "alignment_aligned": 20,
+              "alignment_rate": 0.7407,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 6
+              },
+              "intensity_mean": 0.5241
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 34,
+              "accepted_actions": 34,
+              "per_10min": 5.43,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 19,
+                "COOLDOWN_PRESENCE": 15
+              },
+              "clip_counts": {
+                "curious_lean": 19,
+                "idle_alive": 15
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 7,
+              "max_consecutive_same_clip": 7,
+              "same_hint_within_60s_pairs": 19,
+              "same_clip_within_60s_pairs": 19,
+              "alignment_checked": 27,
+              "alignment_aligned": 27,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 7
+              },
+              "intensity_mean": 0.6535
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 18,
+              "accepted_actions": 18,
+              "per_10min": 6.03,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 18
+              },
+              "clip_counts": {
+                "idle_alive": 18
+              },
+              "unique_hints": 1,
+              "unique_clips": 1,
+              "max_consecutive_same_hint": 18,
+              "max_consecutive_same_clip": 18,
+              "same_hint_within_60s_pairs": 15,
+              "same_clip_within_60s_pairs": 15,
+              "alignment_checked": 15,
+              "alignment_aligned": 15,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 3
+              },
+              "intensity_mean": 0.3619
+            }
+          },
+          "totals": {
+            "accepted_events": 145,
+            "accepted_actions": 145,
+            "alignment_rate": 0.8609,
+            "hint_counts": {
+              "QUIET_EMPATHY": 31,
+              "SURPRISE_GLANCE": 56,
+              "COOLDOWN_PRESENCE": 42,
+              "ATTENTIVE_TENSE": 15,
+              "NOD_LISTENING": 1
+            },
+            "clip_counts": {
+              "emotional_silence": 31,
+              "curious_lean": 56,
+              "idle_alive": 42,
+              "tense": 15,
+              "nod": 1
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 18,
+            "max_consecutive_same_clip": 18,
+            "same_hint_within_60s_pairs": 83,
+            "intensity_mean": 0.6011
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "same_action_only": {
+          "strategy": "same_action_only",
+          "config": {
+            "same_action_lockout_ms": 30000
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 47,
+              "accepted_actions": 47,
+              "per_10min": 15.37,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 6,
+                "SURPRISE_GLANCE": 27,
+                "COOLDOWN_PRESENCE": 7,
+                "ATTENTIVE_TENSE": 7
+              },
+              "clip_counts": {
+                "emotional_silence": 6,
+                "curious_lean": 27,
+                "idle_alive": 7,
+                "tense": 7
+              },
+              "unique_hints": 4,
+              "unique_clips": 4,
+              "max_consecutive_same_hint": 10,
+              "max_consecutive_same_clip": 10,
+              "same_hint_within_60s_pairs": 78,
+              "same_clip_within_60s_pairs": 78,
+              "alignment_checked": 38,
+              "alignment_aligned": 38,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 9
+              },
+              "intensity_mean": 0.7337
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 141,
+              "accepted_actions": 141,
+              "per_10min": 36.94,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 16,
+                "COOLDOWN_PRESENCE": 22,
+                "SURPRISE_GLANCE": 53,
+                "ATTENTIVE_TENSE": 49,
+                "NOD_LISTENING": 1
+              },
+              "clip_counts": {
+                "emotional_silence": 16,
+                "idle_alive": 22,
+                "curious_lean": 53,
+                "tense": 49,
+                "nod": 1
+              },
+              "unique_hints": 5,
+              "unique_clips": 5,
+              "max_consecutive_same_hint": 4,
+              "max_consecutive_same_clip": 4,
+              "same_hint_within_60s_pairs": 551,
+              "same_clip_within_60s_pairs": 551,
+              "alignment_checked": 113,
+              "alignment_aligned": 78,
+              "alignment_rate": 0.6903,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 28
+              },
+              "intensity_mean": 0.6694
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 81,
+              "accepted_actions": 81,
+              "per_10min": 17.17,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 31,
+                "QUIET_EMPATHY": 50
+              },
+              "clip_counts": {
+                "curious_lean": 31,
+                "emotional_silence": 50
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 20,
+              "max_consecutive_same_clip": 20,
+              "same_hint_within_60s_pairs": 166,
+              "same_clip_within_60s_pairs": 166,
+              "alignment_checked": 64,
+              "alignment_aligned": 42,
+              "alignment_rate": 0.6562,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 17
+              },
+              "intensity_mean": 0.5554
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 66,
+              "accepted_actions": 66,
+              "per_10min": 10.55,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 37,
+                "COOLDOWN_PRESENCE": 29
+              },
+              "clip_counts": {
+                "curious_lean": 37,
+                "idle_alive": 29
+              },
+              "unique_hints": 2,
+              "unique_clips": 2,
+              "max_consecutive_same_hint": 12,
+              "max_consecutive_same_clip": 12,
+              "same_hint_within_60s_pairs": 97,
+              "same_clip_within_60s_pairs": 97,
+              "alignment_checked": 44,
+              "alignment_aligned": 44,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 22
+              },
+              "intensity_mean": 0.6594
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 34,
+              "accepted_actions": 34,
+              "per_10min": 11.4,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "COOLDOWN_PRESENCE": 34
+              },
+              "clip_counts": {
+                "idle_alive": 34
+              },
+              "unique_hints": 1,
+              "unique_clips": 1,
+              "max_consecutive_same_hint": 34,
+              "max_consecutive_same_clip": 34,
+              "same_hint_within_60s_pairs": 60,
+              "same_clip_within_60s_pairs": 60,
+              "alignment_checked": 29,
+              "alignment_aligned": 29,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 5
+              },
+              "intensity_mean": 0.3714
+            }
+          },
+          "totals": {
+            "accepted_events": 369,
+            "accepted_actions": 369,
+            "alignment_rate": 0.8021,
+            "hint_counts": {
+              "QUIET_EMPATHY": 72,
+              "SURPRISE_GLANCE": 148,
+              "COOLDOWN_PRESENCE": 92,
+              "ATTENTIVE_TENSE": 56,
+              "NOD_LISTENING": 1
+            },
+            "clip_counts": {
+              "emotional_silence": 72,
+              "curious_lean": 148,
+              "idle_alive": 92,
+              "tense": 56,
+              "nod": 1
+            },
+            "unique_hints": 5,
+            "unique_clips": 5,
+            "max_consecutive_same_hint": 34,
+            "max_consecutive_same_clip": 34,
+            "same_hint_within_60s_pairs": 952,
+            "intensity_mean": 0.6233
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": false,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        },
+        "natural_switching": {
+          "strategy": "natural_switching",
+          "config": {
+            "activity_intervals_ms": {
+              "game": 5000,
+              "video": 5000,
+              "reading": 30000,
+              "study": 45000,
+              "idle": 15000,
+              "unknown": 30000
+            }
+          },
+          "per_activity": {
+            "game": {
+              "stream_events": 367,
+              "predicted_silent_candidates": 197,
+              "accepted": 197,
+              "accepted_actions": 197,
+              "per_10min": 64.41,
+              "target_range": [
+                25.0,
+                50.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 42,
+                "SURPRISE_GLANCE": 115,
+                "ATTENTIVE_TENSE": 40
+              },
+              "clip_counts": {
+                "emotional_silence": 14,
+                "moved": 14,
+                "book_sad": 14,
+                "surprise": 39,
+                "look_around": 41,
+                "curious_lean": 35,
+                "tense": 20,
+                "nervous": 20
+              },
+              "unique_hints": 3,
+              "unique_clips": 8,
+              "max_consecutive_same_hint": 52,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 1694,
+              "same_clip_within_60s_pairs": 611,
+              "alignment_checked": 153,
+              "alignment_aligned": 153,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 44
+              },
+              "intensity_mean": 0.7596
+            },
+            "video": {
+              "stream_events": 458,
+              "predicted_silent_candidates": 192,
+              "accepted": 154,
+              "accepted_actions": 154,
+              "per_10min": 40.35,
+              "target_range": [
+                15.0,
+                35.0
+              ],
+              "within_target": false,
+              "hint_counts": {
+                "QUIET_EMPATHY": 37,
+                "SURPRISE_GLANCE": 18,
+                "ATTENTIVE_TENSE": 54,
+                "NOD_LISTENING": 45
+              },
+              "clip_counts": {
+                "emotional_silence": 13,
+                "moved": 12,
+                "book_sad": 12,
+                "surprise": 6,
+                "look_around": 6,
+                "curious_lean": 28,
+                "tense": 27,
+                "nod": 23,
+                "nervous": 27
+              },
+              "unique_hints": 4,
+              "unique_clips": 9,
+              "max_consecutive_same_hint": 28,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 711,
+              "same_clip_within_60s_pairs": 294,
+              "alignment_checked": 123,
+              "alignment_aligned": 123,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 31
+              },
+              "intensity_mean": 0.6727
+            },
+            "reading": {
+              "stream_events": 566,
+              "predicted_silent_candidates": 249,
+              "accepted": 43,
+              "accepted_actions": 43,
+              "per_10min": 9.12,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "QUIET_EMPATHY": 43
+              },
+              "clip_counts": {
+                "book_react": 15,
+                "book_sad": 14,
+                "emotional_silence": 14
+              },
+              "unique_hints": 1,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 43,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 75,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 35,
+              "alignment_aligned": 35,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 8
+              },
+              "intensity_mean": 0.4763
+            },
+            "study": {
+              "stream_events": 0,
+              "predicted_silent_candidates": 0,
+              "accepted": 0,
+              "accepted_actions": 0,
+              "per_10min": 0.0,
+              "target_range": [
+                3.0,
+                10.0
+              ],
+              "within_target": false,
+              "hint_counts": {},
+              "clip_counts": {},
+              "unique_hints": 0,
+              "unique_clips": 0,
+              "max_consecutive_same_hint": 0,
+              "max_consecutive_same_clip": 0,
+              "same_hint_within_60s_pairs": 0,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 0,
+              "alignment_aligned": 0,
+              "alignment_rate": null,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": null
+            },
+            "idle": {
+              "stream_events": 751,
+              "predicted_silent_candidates": 202,
+              "accepted": 59,
+              "accepted_actions": 59,
+              "per_10min": 9.43,
+              "target_range": [
+                5.0,
+                15.0
+              ],
+              "within_target": true,
+              "hint_counts": {
+                "SURPRISE_GLANCE": 50,
+                "QUIET_EMPATHY": 9
+              },
+              "clip_counts": {
+                "surprise": 18,
+                "curious_lean": 17,
+                "look_around": 15,
+                "emotional_silence": 3,
+                "moved": 3,
+                "book_sad": 3
+              },
+              "unique_hints": 2,
+              "unique_clips": 6,
+              "max_consecutive_same_hint": 28,
+              "max_consecutive_same_clip": 2,
+              "same_hint_within_60s_pairs": 132,
+              "same_clip_within_60s_pairs": 27,
+              "alignment_checked": 44,
+              "alignment_aligned": 44,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {
+                "IGNORE": 15
+              },
+              "intensity_mean": 0.7227
+            },
+            "unknown": {
+              "stream_events": 358,
+              "predicted_silent_candidates": 181,
+              "accepted": 3,
+              "accepted_actions": 3,
+              "per_10min": 1.01,
+              "target_range": null,
+              "within_target": null,
+              "hint_counts": {
+                "QUIET_EMPATHY": 3
+              },
+              "clip_counts": {
+                "emotional_silence": 1,
+                "moved": 1,
+                "book_sad": 1
+              },
+              "unique_hints": 1,
+              "unique_clips": 3,
+              "max_consecutive_same_hint": 3,
+              "max_consecutive_same_clip": 1,
+              "same_hint_within_60s_pairs": 2,
+              "same_clip_within_60s_pairs": 0,
+              "alignment_checked": 3,
+              "alignment_aligned": 3,
+              "alignment_rate": 1.0,
+              "accepted_on_non_silent_expected": {},
+              "intensity_mean": 0.5336
+            }
+          },
+          "totals": {
+            "accepted_events": 456,
+            "accepted_actions": 456,
+            "alignment_rate": 1.0,
+            "hint_counts": {
+              "QUIET_EMPATHY": 134,
+              "SURPRISE_GLANCE": 183,
+              "ATTENTIVE_TENSE": 94,
+              "NOD_LISTENING": 45
+            },
+            "clip_counts": {
+              "emotional_silence": 45,
+              "moved": 30,
+              "book_sad": 44,
+              "surprise": 63,
+              "look_around": 62,
+              "curious_lean": 80,
+              "tense": 47,
+              "nervous": 47,
+              "nod": 23,
+              "book_react": 15
+            },
+            "unique_hints": 4,
+            "unique_clips": 10,
+            "max_consecutive_same_hint": 52,
+            "max_consecutive_same_clip": 2,
+            "same_hint_within_60s_pairs": 2614,
+            "intensity_mean": 0.6973
+          },
+          "target_hit": {
+            "game": false,
+            "video": false,
+            "reading": true,
+            "study": false,
+            "idle": true
+          },
+          "targets_all_hit": false
+        }
+      }
+    }
+  }
+}

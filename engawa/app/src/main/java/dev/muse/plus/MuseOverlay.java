@@ -299,6 +299,11 @@ public final class MuseOverlay extends Service {
     private final ContextEngine awareness = new ContextEngine();
     private final CallBudget callBudget = new CallBudget(40);
     private final DecisionTrace decisions = new DecisionTrace();
+    // Phase 14: Stage 8 gate signal state + embodied reaction scheduler (sealed until validated).
+    private final Stage8GateSignalState stage8GateSignals = new Stage8GateSignalState();
+    private final EmbodiedReactionScheduler embodiedReactionScheduler = new EmbodiedReactionScheduler();
+    private ShadowEvaluationLog shadowEvaluationLog;
+    private long shadowEvaluationLogEpoch = -1L;
     // Long-term story and relationship memory; null unless the user enabled it and named a work.
     private NarrativeMemory narrative;
     // Phase 11: Dynamic World Model session (beliefs, causality, foreshadowing, predictions, deliberation).
@@ -613,6 +618,7 @@ public final class MuseOverlay extends Service {
     @Override public void onCreate() {
         super.onCreate();
         store = Store.get(this);
+        SpontaneousSpeechIntegration.resetSession();
         CompanionMemory.get(this);
         var power=getSystemService(PowerManager.class);
         new Thread(()->{
@@ -1631,9 +1637,33 @@ public final class MuseOverlay extends Service {
     }
     final Cognition cognition=new Cognition();
     private void bindEvidence(String app){cognition.bind(app,store.text("workTitle",""));}
+    private ShadowEvaluationLog shadowEvaluationLog(long nowUptime) {
+        long epoch = ShadowEvaluationLog.epoch();
+        if (shadowEvaluationLog != null && shadowEvaluationLogEpoch != epoch) {
+            shadowEvaluationLog.clear();
+            shadowEvaluationLog = null;
+            shadowEvaluationLogEpoch = -1L;
+        }
+        if (!SpontaneousSpeechIntegration.numericLogEnabled(store)) {
+            // Mode OFF / opt-in OFF / release: drop the cached writer and erase any pending file.
+            if (shadowEvaluationLog != null) {
+                shadowEvaluationLog.clear();
+                shadowEvaluationLog = null;
+                shadowEvaluationLogEpoch = -1L;
+            }
+            return null;
+        }
+        if (shadowEvaluationLog == null) {
+            shadowEvaluationLog = new ShadowEvaluationLog(ShadowEvaluationLog.dirFor(this), nowUptime);
+            shadowEvaluationLogEpoch = epoch;
+        }
+        return shadowEvaluationLog;
+    }
+
     void acoustic(String app,long at,java.util.List<AcousticEvents.Hit> hits){
         if (store == null || !store.permitted(app)) return;
         bindEvidence(app);
+        stage8GateSignals.acceptYamnet(at, hits);
         var trusted=hits==null?null:hits.stream().filter(AcousticEvents.Hit::strong).toList();
         if(hits!=null && !hits.isEmpty()){
             var topHit=hits.get(0);long eventNow=SystemClock.uptimeMillis();
@@ -1687,6 +1717,7 @@ public final class MuseOverlay extends Service {
         presence.reset();
         embodiedClearPending();
         recentScenes.clearAudio();
+        stage8GateSignals.reset();
         awareness.reset();
         awareness.sensor("再生音", false, "停止");
         session.bind("","",0);
@@ -1700,7 +1731,11 @@ public final class MuseOverlay extends Service {
     private volatile SileroVadGate.State vadState=SileroVadGate.State.unavailable();
     void vad(String app,long at,SileroVadGate.State state){
         if (store == null || !store.permitted(app)) return;
-        if(state!=null)vadState=state;
+        if (state != null) vadState = state;
+        // Phase 14: VAD speech is one of the three fresh audio-evidence sources for audio_available (numeric only).
+        if (state != null && state.available() && state.speech()) {
+            stage8GateSignals.recordVadEvidence(SystemClock.uptimeMillis());
+        }
         if(state!=null && state.available() && state.onset()){
             fastBody(new BodyReflex.Inputs(viewingStatus(),"","",false,false,true,mood.expression(),.5,
                     awareness.mediaDialogue(SystemClock.uptimeMillis()),awareness.tense(SystemClock.uptimeMillis()),
@@ -1919,6 +1954,9 @@ public final class MuseOverlay extends Service {
         if(speechEvent!=null)cognitionEvents.offer(speechEvent,speechNow,speechNow);
         // Dialogue detection stays on the device and only gates interruptions unless sharing is allowed.
         if(SystemClock.uptimeMillis()-end>10000)return;
+        long wordsNow = SystemClock.uptimeMillis();
+        stage8GateSignals.recordAsrEvidence(wordsNow);
+        stage8GateSignals.recordAsrDialogue(result.text(), start, end, wordsNow);
         awareness.words(start,SystemClock.uptimeMillis(),result.text(),result.event());
         if("音楽".equals(result.event()) && !awareness.mediaDialogue(SystemClock.uptimeMillis()))
             gesture("music",true,.55f);
@@ -1982,6 +2020,8 @@ public final class MuseOverlay extends Service {
             shownFrame="";
         }
         recentScenes.reset();
+        stage8GateSignals.reset();
+        embodiedReactionScheduler.reset();
         awareness.reset();
         cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
@@ -2234,6 +2274,11 @@ public final class MuseOverlay extends Service {
             screenChange=previousGrid.usable()?ScreenChangeAnalyzer.analyze(previousGrid,frameGrid):ScreenChangeAnalyzer.Change.NONE;
             screenChangeValid=true;
             previousGrid=frameGrid;
+            // Phase 14: legacy ScreenChangeAnalyzer SCENE_CUT fallback for scene_transition (numeric score only).
+            if (screenChange.kind() == ScreenChangeAnalyzer.Kind.SCENE_CUT && store.permitted(frame.app())
+                    && !Rules.confidential(frame.text())) {
+                stage8GateSignals.acceptLegacySceneCut((float) screenChange.confidence(), frame.capturedAt());
+            }
         } else {
             screenChange=ScreenChangeAnalyzer.Change.NONE;
             screenChangeValid=false;
@@ -2872,9 +2917,16 @@ public final class MuseOverlay extends Service {
         // Phase 13 spontaneous speech gate (feature/spontaneous-speech-policy-distillation): LEGACY by default;
         // SHADOW is a debug-only developer pref that only increments shadowCalls/shadowAgree/shadowAvoidedApi.
         // The result is diagnostic and never feeds back into gate, dispatch, resume or downstream handling.
-        SpontaneousSpeechIntegration.observe(store, situation, gate, gateBudget, gateQuiet, store.flag("preferSilent"),
-                SpontaneousSpeechIntegration.embodiedReady(embodiedEnabled(), embodied), mood,
-                worldModel != null ? worldModel.companion() : null, gateAt);
+        // Phase 13/14 spontaneous speech gate (LEGACY default; debug-only SHADOW compares counters only):
+        // the result is diagnostic and never feeds back into gate, dispatch, resume, body, memory or budget.
+        Stage8GateSignals gateSignals = null;
+        if (SpontaneousSpeechIntegration.mode(store) == dev.engawa.policy.SpontaneousSpeechGate.Mode.SHADOW) {
+            gateSignals = stage8GateSignals.snapshot(gateAt, budgetState(), PlaybackService.active != null,
+                    store.flag("observe"), false, situation.mediaDialogue(), false, false, situation.activity(), false);
+        }
+        SpontaneousSpeechIntegration.observe(store, situation, gateSignals, gate, gateBudget, gateQuiet,
+                store.flag("preferSilent"), SpontaneousSpeechIntegration.embodiedReady(embodiedEnabled(), embodied),
+                false, worldModel != null ? worldModel.companion() : null, gateAt, -1f, shadowEvaluationLog(gateAt));
         if (resume != null && !gate.consult()) {
             sayFromMemory(Commentary.resumeLine(resume), frame.app(), "思い出");
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), gate.describe(),
@@ -3206,6 +3258,12 @@ public final class MuseOverlay extends Service {
     @Override public void onDestroy() {
         destroyed=true;
         if (active == this) active = null;
+        // Phase 14: session-scoped SHADOW counters and privacy-minimized log are cleared on stop/destroy.
+        SpontaneousSpeechIntegration.resetSession();
+        stage8GateSignals.reset();
+        embodiedReactionScheduler.reset();
+        ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
+        shadowEvaluationLog = null;
         embodiedStop();
         cancelObservation();
         // stopService is asynchronous. A full wipe may already have replaced this session (LifeHost.reset).

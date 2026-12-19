@@ -1,0 +1,56 @@
+{
+  "tuning": {
+    "file": "tuning_eval.csv",
+    "sha256": "94b401f9d36c810a51df062c06f22dd9baba1f24a3a59fabed617a1278df3a15",
+    "rows": 2500,
+    "seed_base": 5100,
+    "labels": {
+      "IGNORE": 1118,
+      "SILENT_EMBODIED": 962,
+      "SPEAK": 420
+    },
+    "activities": {
+      "game": 559,
+      "idle": 258,
+      "video": 328,
+      "study": 413,
+      "reading": 442,
+      "unknown": 500
+    },
+    "categories": {
+      "quiet": 900,
+      "narrative": 300,
+      "comeback": 300,
+      "conflict": 500,
+      "unseen": 500
+    },
+    "important": 420
+  },
+  "final": {
+    "file": "final_eval.csv",
+    "sha256": "d74c01c0151326e6a73a22754d6a33aa4086f25d084094bd92453329fed5543f",
+    "rows": 2500,
+    "seed_base": 6100,
+    "labels": {
+      "IGNORE": 1136,
+      "SILENT_EMBODIED": 944,
+      "SPEAK": 420
+    },
+    "activities": {
+      "idle": 251,
+      "video": 322,
+      "reading": 434,
+      "game": 557,
+      "study": 436,
+      "unknown": 500
+    },
+    "categories": {
+      "quiet": 900,
+      "narrative": 300,
+      "comeback": 300,
+      "conflict": 500,
+      "unseen": 500
+    },
+    "important": 420
+  }
+}

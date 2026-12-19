@@ -419,6 +419,10 @@ final class Store extends SQLiteOpenHelper {
         MemorySink sink = memorySink;
         if (sink != null) sink.onCleared();
         try { EventTimeline.onStoreCleared(); } catch (RuntimeException ignored) {}
+        // Phase 14: stop/wipe clears SHADOW counters and privacy-minimized numeric log.
+        ShadowEvaluationLog.bumpEpoch();
+        SpontaneousSpeechIntegration.resetSession();
+        try { ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(appContext)); } catch (RuntimeException ignored) {}
         if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
     }
 
