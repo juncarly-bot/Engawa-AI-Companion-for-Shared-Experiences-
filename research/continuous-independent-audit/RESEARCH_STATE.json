@@ -42,15 +42,19 @@
       "artifact": "REGRESSION_REPORT.md; probes/AuditE2EProbeTest.java; probes/run_e2e_probes.py; probes/README.md; evidence/e2e-probes/",
       "result": "Independent Robolectric probes: pre-fix 6091577 = 4 failures/0 errors; post-fix 10dacab = 4 pass; latest 7eb2ffc = 4 pass. E2E-001 (v3 resume/reappearance/recall) and E2E-003 (clearAll epoch, discard on onDestroy, narrative clearAll) verified through product paths. Frozen harness untouched."
     },
-    "A3": {"status": "in_progress"},
-    "A4": {"status": "pending"},
+    "A3": {
+      "status": "done",
+      "artifact": "PRIVACY_AUDIT.md; FAILURE_CASES.json; probes/AuditPrivacyProbeTest.java; probes/run_privacy_probes.py; evidence/privacy-probes/",
+      "result": "Synthetic Robolectric probes on 10dacab (sources identical at 7eb2ffc): 4 tests / 4 pass documenting confirmed residuals PS-01..PS-08. High: keyword-only PII filter; async episodic erase lost on process death with no startup reconciliation; stale post-wipe saveNarrative resurrects work/bond/predictions. Medium: non-atomic confirmDelete; wildcard-allowed dialer/WhatsApp/Telegram/LINE; unfiltered recalled user/chat/import secrets in prompt context. Low: screen-off prefs/timeline rewrite; work-deletion title heuristic/legacy residue. No secret logging or cleartext external endpoint found; AutonomyHost clearEpoch guard verified."
+    },
+    "A4": {"status": "in_progress"},
     "A5": {"status": "pending"},
     "A6": {"status": "pending"},
     "A7": {"status": "pending"},
     "A8": {"status": "pending"}
   },
-  "completed_items": ["A0", "A1", "A2"],
-  "next_item": "A3",
+  "completed_items": ["A0", "A1", "A2", "A3"],
+  "next_item": "A4",
   "notes": [
     "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
     "Stage 8 research branch is paused and untouched by this audit session.",

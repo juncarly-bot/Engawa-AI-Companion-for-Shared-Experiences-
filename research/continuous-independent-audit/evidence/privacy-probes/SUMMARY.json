@@ -1,0 +1,59 @@
+{
+  "probe": "dev.muse.plus.AuditPrivacyProbeTest",
+  "probe_sha256": "c5cd9fd57863c1669dac0f398eb0b9b3cbe02e0d986185b90be58da7ff5362e3",
+  "repo": "C:\\Users\\junca\\OneDrive\\文档\\Default Project\\Engawa-AI-Companion-for-Shared-Experiences-",
+  "generated": "2026-12-19T20:48:11+0900",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "java_home": "C:\\Program Files\\Microsoft\\jdk-17.0.20.101-hotspot\\",
+  "robolectric": "4.14.1",
+  "scope": "Synthetic data only. Passing probes document confirmed residual behavior (assertions describe the current undesired state). Only Robolectric test dependency / offline testOptions are added to the throw-away extraction; product sources are unmodified.",
+  "source_equivalence": "git diff 10dacab 7eb2ffc -- engawa/app/src/main is empty (no product source changes between baseline 10dacab and latest 7eb2ffc).",
+  "runs": [
+    {
+      "label": "post",
+      "ref": "10dacab",
+      "sha": "10dacab1c21eeefdd93588145cfb9955988f88e0",
+      "workdir": "(removed)",
+      "started": "2026-12-19T20:46:52+0900",
+      "gradle_exit": 0,
+      "build": "report",
+      "seconds": 73.7,
+      "report": "post-10dacab.xml",
+      "log": "post-10dacab.log",
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "probe_deleteAllBeforeEpisodicWorkerEraseSurvivesRestartAndIsRecallable",
+            "time_s": 9.0,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "probe_rulesConfidentialIsKeywordOnlyAndWildcardAllowsMessagingOrDialer",
+            "time_s": 0.074,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "probe_rawPiiPersistsForAutomaticSourcesAndKeywordSecretsAreBlocked",
+            "time_s": 0.199,
+            "status": "pass",
+            "message": ""
+          },
+          {
+            "name": "probe_postWipeStaleSaveNarrativeRecreatesWorkBondAndPredictions",
+            "time_s": 0.605,
+            "status": "pass",
+            "message": ""
+          }
+        ]
+      },
+      "elapsed_s": 77.8
+    }
+  ]
+}

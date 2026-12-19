@@ -1,0 +1,294 @@
+{
+  "schema": "engawa-independent-audit-failure-cases/v1",
+  "audit_branch": "research/continuous-independent-audit",
+  "baseline_commit": "10dacab1c21eeefdd93588145cfb9955988f88e0",
+  "latest_source_equivalent_commit": "7eb2ffc",
+  "updated_at": "2026-12-19",
+  "source_equivalence": "git diff 10dacab 7eb2ffc -- engawa/app/src/main is empty; findings apply to both.",
+  "severity_scale": {
+    "Critical": "Data corruption/leak or unsafe behavior on ordinary user path with no reasonable precondition.",
+    "High": "Confirmed privacy or deletion-integrity failure reachable with user-enabled documented settings or a process kill; violates a stated requirement.",
+    "Medium": "Confirmed defect that weakens a safeguard or produces partial/misleading state under realistic conditions.",
+    "Low": "Edge-case residue, hardening gap, or maintainability risk with limited direct impact.",
+    "Info": "Observation only."
+  },
+  "constraints": {
+    "synthetic_data_only": true,
+    "product_code_modified": false,
+    "no_gpu": true,
+    "no_paid_api": true,
+    "no_astra_sealed_data": true
+  },
+  "cases": [
+    {
+      "case_id": "PS-01",
+      "category": "privacy",
+      "subcategory": "pii_filter_pre_api",
+      "severity": "High",
+      "status": "confirmed_probe_and_source",
+      "title": "Keyword-only confidential filter misses raw card numbers, email, phone, MyNumber-like digits and bare OTP codes",
+      "component": "Rules.confidential() / ScreenAccess / MuseOverlay / AutonomyHost / Store / Ai",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Rules.java:103-108",
+        "engawa/app/src/main/java/dev/muse/plus/ScreenAccess.java:614-626",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2062",
+        "engawa/app/src/main/java/dev/muse/plus/AutonomyHost.java:255",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:121-127",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:144-147"
+      ],
+      "summary": "Rules.confidential() only matches secret keywords (password, card number, verification code, totp, pin, etc.). Raw PII formats without a keyword are not detected, so OCR/observation text and automatic AI memories containing them are neither blocked nor sanitized before persistence or prompt/API payloads.",
+      "synthetic_repro": [
+        "Rules.confidential(\"4111 1111 1111 1111\") -> false",
+        "Rules.confidential(\"contact audit-synthetic@example.invalid\") -> false",
+        "Rules.confidential(\"090-1234-5678\") -> false",
+        "Rules.confidential(\"1234 5678 9012\") -> false",
+        "Rules.confidential(\"482913\") -> false",
+        "store.add(\"episode\", \"連絡先 audit-synthetic@example.invalid 090-1234-5678 カード 4111 1111 1111 1111\", \"ai\", 3, 80) -> positive id; row is present in store.rows(\"memory\", 50)"
+      ],
+      "probe": "AuditPrivacyProbeTest#probe_rulesConfidentialIsKeywordOnlyAndWildcardAllowsMessagingOrDialer; #probe_rawPiiPersistsForAutomaticSourcesAndKeywordSecretsAreBlocked",
+      "observed": "All five raw synthetic PII samples return false and persist; keyword-bearing text is detected and automatic keyword secret row is rejected (-1).",
+      "expected": "Pre-API/pre-persistence filters should block or redact structured PII/secrets before storage and before cloud transmission.",
+      "impact": "With observe + shareContext enabled, permitted screens showing card numbers/contact details/MyNumber/bare OTP can be persisted and sent to a cloud API without sanitization. Also affects automatic memory extraction and prompt recall.",
+      "recommended_fix": "Add structured detectors (Luhn PAN, email, phone, 12-digit MyNumber-like, long digit runs/OTP context) in addition to keywords; fail closed for screen capture and redact for memory/prompt payloads; add synthetic regression vectors including full-width digits.",
+      "verification": "python -X utf8 research/continuous-independent-audit/probes/run_privacy_probes.py --repo \"<product repo>\" --out research/continuous-independent-audit/evidence/privacy-probes --require post=pass",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-01",
+        "evidence/privacy-probes/SUMMARY.json",
+        "evidence/privacy-probes/post-10dacab.xml"
+      ]
+    },
+    {
+      "case_id": "PS-02",
+      "category": "privacy",
+      "subcategory": "deletion_integrity_async_process_kill",
+      "severity": "High",
+      "status": "confirmed_probe_and_source",
+      "title": "Delete-all and work deletion erase episodic-memory.db asynchronously; process death before the worker runs leaves deleted memories recallable after restart",
+      "component": "Store.clearAll / CompanionMemory / LegacyMemoryMigrator / EpisodicMemoryEngine / AndroidSqliteStore",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:359-375",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:58-62",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:100-128",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:303-313",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:368-377",
+        "engawa/app/src/main/java/dev/muse/plus/LegacyMemoryMigrator.java:83-119",
+        "engawa/app/src/main/java/dev/engawa/episodic/EpisodicMemoryEngine.java:76-115",
+        "engawa/app/src/main/java/dev/engawa/episodic/EpisodicMemoryEngine.java:782-801",
+        "engawa/app/src/main/java/dev/engawa/episodic/AndroidSqliteStore.java:696-715"
+      ],
+      "summary": "Store.clearAll() clears muse.db and prefs synchronously and only enqueues CompanionMemory.eraseAllInternal() on the single companion-memory worker via sink.onCleared(). If the process dies before the queued task executes (or the task fails; lastError=\"erase: ...\"), episodic-memory.db still contains the deleted hot/cold rows. On next launch, CompanionMemory.ensureEngine() constructs EpisodicMemoryEngine(st, cfg) which loads all hot/cold rows from the existing DB, and LegacyMemoryMigrator.migrate() sees an empty Store with nothing new to add (entryId <= upto) and does not delete stale rows. The deleted memories remain recallable. Work deletion (forgetWork/removeEntry) uses the same single worker and has the same lost-on-kill window.",
+      "synthetic_repro": [
+        "Store.get(context).clearAll(); CompanionMemory mem = new CompanionMemory(store, \"audit-episodic-kill.db\"); mem.awaitReady(8000)",
+        "store.add(\"episode\", \"監査用の合成記憶: 海辺で audit-synthetic@example.invalid について話した\", \"user\", 5, 100); mem.awaitReady(8000)",
+        "Engine recall(\"海辺\") returns the row before deletion (precondition).",
+        "Submit a latch-blocking task to mem.worker so the queued erase cannot run; wait until it starts.",
+        "store.clearAll(); assert store.rows(\"memory\", 200) empty and store.narrative().keys(\"\") empty.",
+        "Simulate restart: new AndroidSqliteStore(context, dbName); new EpisodicMemoryEngine(st, new EngineConfig()); LegacyMemoryMigrator.migrate(st, eng, store.rows(\"memory\", 10000), now, null); recall(\"海辺\") still returns the deleted row containing the synthetic email.",
+        "Release latch; cleanup worker and delete test DB."
+      ],
+      "probe": "AuditPrivacyProbeTest#probe_deleteAllBeforeEpisodicWorkerEraseSurvivesRestartAndIsRecallable",
+      "observed": "After Store wipe and restart-simulation, migrated count is 0 but the restarted engine still recalls the deleted memory including its synthetic PII.",
+      "expected": "After delete-all (and after restart following process death), no deleted memory or PII may be recallable from any store.",
+      "impact": "Deleted memories/PII can resurrect after a full wipe or work deletion if the process is killed before the background worker finishes. Startup migration can never reconcile because the Store ledger is gone while episodic rows persist.",
+      "recommended_fix": "Make wipe durable and fail-closed: commit a pending-episode-wipe marker before/with Store.clearAll(); on ensureEngine() startup check it and synchronously erase episodic DB before any recall/migration, clearing the marker only after success. For in-process delete-all, perform/await eraseAllInternal() before reporting success; guard queued worker tasks with the Store clearEpoch captured at enqueue. Add startup reconciliation that deletes episodic rows mapped to missing Store rows (or all rows when wipe marker is set). For work deletion use durable pending-delete records or synchronous deletion; add probe-P3-derived regression test expecting empty recall.",
+      "verification": "Same privacy probe runner; probe currently passes by reproducing the resurrection.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-02",
+        "evidence/privacy-probes/SUMMARY.json",
+        "evidence/privacy-probes/post-10dacab.xml"
+      ]
+    },
+    {
+      "case_id": "PS-03",
+      "category": "privacy",
+      "subcategory": "deletion_integrity_stale_async_writer",
+      "severity": "High",
+      "status": "confirmed_probe_and_source",
+      "title": "Stale saveNarrative callback after delete-all recreates deleted work graph, bond and predictions",
+      "component": "MuseOverlay.saveNarrative / NarrativeMemory.save / Store.clearAll",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:45-56",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:303-306",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:1595",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:1694-1696",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2702-2734",
+        "engawa/app/src/main/java/dev/muse/plus/NarrativeMemory.java:799-804",
+        "engawa/app/src/main/java/dev/muse/plus/NarrativeMemory.java:845-863",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:359-375"
+      ],
+      "summary": "MuseOverlay.saveNarrative (used by the 30 s delayed save, ACTION_SCREEN_OFF receiver, refreshSettings and onDestroy when ownsState) has no Store.clearEpoch() guard and calls NarrativeMemory.save(), which unconditionally writes work:<current.key>, bond and predictions. Store.clearAll() clears the narrative table but does not reset the overlay's in-memory NarrativeMemory. Because MainActivity.confirmDelete relies on asynchronous stopService + overlay.onDestroy(), a queued/early saveNarrative (or screen-off broadcast) can run after the wipe and resurrect deleted narrative state.",
+      "synthetic_repro": [
+        "Create Store with narrativeMemory=true, workTitle=\"星降るアニメ 第3話\"; create MuseOverlay via Robolectric.buildService(...).create().get(); idle main looper.",
+        "Get overlay.narrative; call narrative.bind(ref, \"com.example.video\", \"動画\", \"00:10 / 24:00\", now) and a second bind -> narrative.dirty() true.",
+        "Execute Store.clearAll(); LifeHost.reset(); assert narrative keys empty and narrative.works() still non-empty.",
+        "Run overlay.saveNarrative Runnable (same object used by ACTION_SCREEN_OFF receiver line 53, delayed save and refreshSettings).",
+        "Assert store.narrative().keys(\"\") contains work:<key>, bond, predictions; parse resurrected work JSON and observe title \"星降るアニメ\"."
+      ],
+      "probe": "AuditPrivacyProbeTest#probe_postWipeStaleSaveNarrativeRecreatesWorkBondAndPredictions",
+      "observed": "After wipe, saveNarrative.run() writes work graph, bond and predictions back into the cleared narrative table.",
+      "expected": "No queued/delayed writer from the cleared generation may write narrative rows after Store.clearAll().",
+      "impact": "Deleted long-term story/relationship profile (work graph, bond, predictions) can reappear after a full wipe; in-memory stale narrative remains able to drive E2E-001-style recall/resume until overlay destruction. Same wipe-window class also affects saveLife/saveWellbeing/timeline (PS-07).",
+      "recommended_fix": "Capture clearEpoch in MuseOverlay at creation/attach and make saveNarrative/EventTimeline.flush no-ops when clearEpoch changed or overlay is inactive/destroyed; clear the overlay NarrativeMemory via narrative.clearAll() on store-cleared/wipe; in confirmDelete synchronously cancel overlay handlers, unregister receiver and mark overlay wiped before clearing data. Add probe-P4-derived regression test expecting no narrative keys.",
+      "verification": "Same privacy probe runner; probe currently passes by reproducing the resurrection.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-03",
+        "evidence/privacy-probes/SUMMARY.json",
+        "evidence/privacy-probes/post-10dacab.xml"
+      ]
+    },
+    {
+      "case_id": "PS-04",
+      "category": "privacy",
+      "subcategory": "deletion_integrity_ordering",
+      "severity": "Medium",
+      "status": "confirmed_by_source",
+      "title": "confirmDelete() is non-atomic: earlier step exceptions abort store.clearAll(); stopService is asynchronous",
+      "component": "MainActivity.confirmDelete / stopAll",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/MainActivity.java:1891-1899",
+        "engawa/app/src/main/java/dev/muse/plus/MainActivity.java:1901-1913",
+        "engawa/app/src/main/java/dev/muse/plus/CharacterPack.java:199-208",
+        "engawa/app/src/main/java/dev/muse/plus/Keys.java:58-62"
+      ],
+      "summary": "The delete-all click handler runs stopAll(); try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); LifeHost.reset(); home(); } catch { toast(\"データの削除に失敗しました\"); }. If Keys.clear() throws, store.clearAll() never executes. If CharacterPack.clear() throws IOException, the Keystore alias is already deleted while DB/prefs/assets remain. stopAll() only schedules stopService (asynchronous), so overlay callbacks (PS-03/PS-07) can still run during the wipe.",
+      "synthetic_repro": [
+        "Source review. To reproduce functionally on a device/Robolectric with fault injection: make Keys.clear() throw (e.g. Keystore provider failure) and invoke confirmDelete -> observe toast failure and store.rows(\"memory\") still populated.",
+        "Or make CharacterPack.clear() throw IOException (e.g. locked file in character-packs) -> Keystore alias removed but DB/prefs remain."
+      ],
+      "probe": null,
+      "observed": "Single try block couples independent steps; no rollback/retry; partial failure reporting is a single toast.",
+      "expected": "Data wipe should be independent of asset/key deletion failures, executed in a durable order, and report per-step failure/retry.",
+      "impact": "User may believe data was deleted (or get an unspecified failure) while personal data remains; key/data state can become inconsistent. Combined with async overlay teardown it widens the stale-writer window.",
+      "recommended_fix": "Wrap each step in its own try/catch or finally; clear data first (or commit a wipe marker first), then packs, then Keystore alias; report which step failed and allow retry; synchronously cancel overlay main callbacks and register a wipe state before clearing.",
+      "verification": "Source inspection at 10dacab; recommend a fault-injection Robolectric test.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-04"
+      ]
+    },
+    {
+      "case_id": "PS-05",
+      "category": "privacy",
+      "subcategory": "package_exclusion",
+      "severity": "Medium",
+      "status": "confirmed_probe_and_source",
+      "title": "Wildcard allow permits dialer and non-SMS messaging apps (WhatsApp/Telegram/LINE) as observation targets",
+      "component": "Rules.permittedPackage / alwaysDenied / wildcardSensitive",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Rules.java:57-101"
+      ],
+      "summary": "alwaysDenied blocks SMS/MMS/messaging-token packages, IMEs, password managers, authenticators, wallets and system packages. It does not block telephony/dialer/contacts or messaging apps whose package names lack sms/mms/messaging tokens (com.whatsapp, org.telegram.messenger, jp.naver.line.android). Under ordinaryApps wildcard allow they are permitted.",
+      "synthetic_repro": [
+        "Rules.permittedPackage(\"com.android.dialer\", \"*\", \"\") -> true",
+        "Rules.permittedPackage(\"com.whatsapp\", \"*\", \"\") -> true",
+        "Rules.permittedPackage(\"org.telegram.messenger\", \"*\", \"\") -> true",
+        "Rules.permittedPackage(\"jp.naver.line.android\", \"*\", \"\") -> true",
+        "By contrast systemui/settings/gms, bitwarden, authenticator2, Google Messages, com.android.mms and Gboard return false."
+      ],
+      "probe": "AuditPrivacyProbeTest#probe_rulesConfidentialIsKeywordOnlyAndWildcardAllowsMessagingOrDialer",
+      "observed": "Probe asserts the true results above alongside false for always-denied classes.",
+      "expected": "Telephony/contacts and IM/messaging packages should be excluded at least under wildcard allow, given SMS/OTP/auth-code/private communication privacy goals.",
+      "impact": "In ordinaryApps mode, dialer screens (phone numbers, call logs, contacts) and chat apps can be captured/OCR'd and sent when observation+share consent are on; combined with PS-01's keyword-only filter this leaks PII.",
+      "recommended_fix": "Always deny telephony/dialer/contacts/telecom packages and major IM/messaging apps (WhatsApp, Telegram, LINE, Messenger, Instagram, etc.) or require explicit allow for the whole class; add a synthetic package matrix unit test.",
+      "verification": "Same privacy probe runner.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-05",
+        "evidence/privacy-probes/SUMMARY.json"
+      ]
+    },
+    {
+      "case_id": "PS-06",
+      "category": "privacy",
+      "subcategory": "prompt_context_filtering",
+      "severity": "Medium",
+      "status": "confirmed_probe_and_source",
+      "title": "Chat/user/imported secret text is persisted intentionally and recalled into prompt context without prompt-time filtering",
+      "component": "Store.write / Store.exportMemories / CompanionMemory.promptContext / ChatPanel.request / Ai.online",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:121-127",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:325-357",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:401-436",
+        "engawa/app/src/main/java/dev/muse/plus/ChatPanel.java:219-254",
+        "engawa/app/src/main/java/dev/muse/plus/ChatPanel.java:277-302",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:144-147"
+      ],
+      "summary": "Store.write skips the confidential filter for chat rows and user/import sources. Those rows are exported/imported, recalled by ContextData.memories/recent and CompanionMemory.promptContext, and concatenated into the chat request context; Ai.online sends context_data whenever shareContext is on. Nothing filters or redacts recalled secrets before external transmission.",
+      "synthetic_repro": [
+        "store.add(\"chat\", \"password: synthetic-chat-secret\", \"user\", 3, 100) -> positive id persisted.",
+        "Source path: ChatPanel.request builds context from ContextData.recent, memories, diary, EventTimeline.promptContext, relation summary; Ai.Request(\"chat\", message, frame, context, image) is sent; Ai.online puts context into context_data when share is true.",
+        "Synthetic secret text is therefore eligible for later context_data payloads; no Rules.confidential check occurs during context assembly."
+      ],
+      "probe": "AuditPrivacyProbeTest#probe_rawPiiPersistsForAutomaticSourcesAndKeywordSecretsAreBlocked (asserts chat persistence)",
+      "observed": "Chat rows with keyword secret persist by design; prompt assembly has no confidential/redaction filter.",
+      "expected": "Pre-API filtering should redact/omit secret-bearing historical context, or clearly warn, before external transmission.",
+      "impact": "User-entered/imported secrets can be re-sent to the cloud provider as context on later chat turns or recalled into observation/autonomy prompts while sharing consent is enabled.",
+      "recommended_fix": "Apply prompt-time redaction (keyword + structured detectors) in ContextData/CompanionMemory.promptContext/EventTimeline/chat context assembly; exclude flagged chat rows from context unless explicitly allowed; warn on current user_input rather than silently altering it; add payload-level unit test with synthetic secret chat row.",
+      "verification": "Source inspection + persistence probe; payload-level network test recommended.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-06",
+        "evidence/privacy-probes/SUMMARY.json"
+      ]
+    },
+    {
+      "case_id": "PS-07",
+      "category": "privacy",
+      "subcategory": "prefs_timeline_wipe_residue",
+      "severity": "Low",
+      "status": "confirmed_by_source",
+      "title": "Screen-off receiver also rewrites life/wellbeing prefs and timeline blob in the post-wipe window",
+      "component": "MuseOverlay.display receiver / saveLife / saveWellbeing / EventTimeline.flush",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:45-56",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:303-306",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:331",
+        "engawa/app/src/main/java/dev/muse/plus/EventTimeline.java:45",
+        "engawa/app/src/main/java/dev/muse/plus/EventTimeline.java:240-260"
+      ],
+      "summary": "The ACTION_SCREEN_OFF receiver calls saveLife(), saveNarrative.run() and saveWellbeing() with no clearEpoch/destroy/active guard. In the async teardown window after Store.clearAll() (prefs cleared, timeline cleared via onStoreCleared), this can rewrite life/wellbeing preferences and flush timeline content back into narrative storage.",
+      "synthetic_repro": [
+        "Source trace: confirmDelete -> stopAll() -> store.clearAll() clears prefs and calls EventTimeline.onStoreCleared() -> before asynchronous MuseOverlay.onDestroy(), deliver ACTION_SCREEN_OFF.",
+        "Receiver invokes saveLife() (LifeHost.save prefs), saveNarrative.run() (probe P4 proves works/bond/predictions/timeline write-back), saveWellbeing() (prefs.edit().putString(\"wellbeing\", ...).apply())."
+      ],
+      "probe": null,
+      "observed": "No epoch/wipe guard on the screen-off receiver's persistence calls.",
+      "expected": "No preference or timeline write may occur after the wipe generation starts.",
+      "impact": "Minor full-wipe residue (life/wellbeing prefs and timeline events) and supporting evidence of the PS-03 stale-writer class.",
+      "recommended_fix": "Guard receiver with store.clearEpoch()/active/wipe flag and unregister it synchronously when a wipe starts; have saveLife/saveWellbeing/mood.save skip when overlay is wiped.",
+      "verification": "Source inspection; P4 demonstrates the shared saveNarrative path.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-07",
+        "evidence/privacy-probes/post-10dacab.xml"
+      ]
+    },
+    {
+      "case_id": "PS-08",
+      "category": "privacy",
+      "subcategory": "work_deletion_coverage",
+      "severity": "Low",
+      "status": "confirmed_by_source",
+      "title": "Work deletion uses title substring/exact-title heuristics; legacy episodic rows rely on async mapping deletion",
+      "component": "Store.deleteWorkEntries / CompanionMemory.forgetWork / EventTimeline.forgetWork / LegacyMemoryMigrator",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:275-291",
+        "engawa/app/src/main/java/dev/muse/plus/MainActivity.java:1522-1528",
+        "engawa/app/src/main/java/dev/muse/plus/CompanionMemory.java:368-377",
+        "engawa/app/src/main/java/dev/muse/plus/EventTimeline.java:226-229",
+        "engawa/app/src/main/java/dev/muse/plus/LegacyMemoryMigrator.java:33-59"
+      ],
+      "summary": "Store.deleteWorkEntries deletes memory rows only if NarrativeMemory.tagged(title, body) matches; EventTimeline.forgetWork and CompanionMemory.forgetWork match the exact work title. LegacyMemoryMigrator.toRequest never sets .work(...), so legacy episodic rows carry work=\"\" and are only removed via the async sink.onEntryDeleted->removeEntry mapping path, inheriting the PS-02 kill window. Derived events with blank/mismatched workId survive.",
+      "synthetic_repro": [
+        "Source review: migrate a legacy Store row -> episodic record has work=\"\" (toRequest has no .work call), mapping ledger entry:<id> -> episodic id.",
+        "Work deletion removes the Store row and enqueues sink.onEntryDeleted(id); if killed before worker removeEntry, episodic row survives (PS-02).",
+        "EventTimeline.forgetWork only removes events where work.equals(e.workId())."
+      ],
+      "probe": null,
+      "observed": "Work graph, tagged entries, diary refs, timeline events with exact workId and v3 state are deleted on the normal path; heuristic/async gaps remain.",
+      "expected": "All memories/events derived from a work must be removed by stable work id, durably and synchronously enough to survive process death.",
+      "impact": "Deleted work memories may resurface after a process kill or when title tagging/exact workId matching misses derived records.",
+      "recommended_fix": "Persist a stable work key on every derived memory/event record (including legacy migration mapping), delete by key, and make work deletion durable/synchronous as in PS-02; add tests for title variants and legacy rows.",
+      "verification": "Source inspection; combine with PS-02 probe methodology.",
+      "evidence": [
+        "PRIVACY_AUDIT.md#ps-08"
+      ]
+    }
+  ]
+}

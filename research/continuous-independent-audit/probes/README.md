@@ -60,3 +60,30 @@ artifacts under `~/.gradle` plus Robolectric's
 `android-all-instrumented-15-robolectric-12650502-i7.jar` in
 `~/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-12650502-i7/`.
 No network, paid API, GPU or sealed evaluation access is used.
+
+---
+
+# Independent Audit synthetic privacy probes (A3)
+
+`AuditPrivacyProbeTest.java` + `run_privacy_probes.py` exercise the product classes on the clean `10dacab`
+extraction with synthetic data only. Unlike the E2E probes, these tests assert the **observed residual behavior**
+(keyword-only PII filter, wildcard-allowed dialer/messaging packages, async episodic erase lost on process death,
+stale `saveNarrative` resurrecting narrative rows after delete-all), so a passing run documents confirmed findings.
+
+| Test | Product path exercised | Residual documented |
+| --- | --- | --- |
+| `probe_rulesConfidentialIsKeywordOnlyAndWildcardAllowsMessagingOrDialer` | `Rules.confidential`, `Rules.permittedPackage` | PS-01, PS-05 |
+| `probe_rawPiiPersistsForAutomaticSourcesAndKeywordSecretsAreBlocked` | `Store.add` / `Store.write` | PS-01, PS-06 |
+| `probe_deleteAllBeforeEpisodicWorkerEraseSurvivesRestartAndIsRecallable` | `Store.clearAll` → queued `CompanionMemory.onCleared` (blocked worker) → restart-simulated `AndroidSqliteStore` + `EpisodicMemoryEngine` + `LegacyMemoryMigrator` → `recall` | PS-02 |
+| `probe_postWipeStaleSaveNarrativeRecreatesWorkBondAndPredictions` | `MuseOverlay` `narrative.bind` → `Store.clearAll` + `LifeHost.reset` → `saveNarrative.run()` | PS-03 (shared with PS-07) |
+
+Expected on `10dacab` (and `7eb2ffc`, whose product sources are byte-identical): **4 tests, 0 failures, 0 errors**.
+Evidence: `evidence/privacy-probes/` (`SUMMARY.json`, `post-10dacab.xml`, `post-10dacab.log`).
+Full findings and recommended fixes: `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`.
+
+```powershell
+python -X utf8 research/continuous-independent-audit/probes/run_privacy_probes.py `
+  --repo "C:\path\to\Engawa-AI-Companion-for-Shared-Experiences-" `
+  --out research/continuous-independent-audit/evidence/privacy-probes `
+  --require post=pass
+```

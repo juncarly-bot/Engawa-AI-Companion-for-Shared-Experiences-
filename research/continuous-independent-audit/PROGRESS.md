@@ -19,8 +19,8 @@
 | A0 | Branch bootstrap, state tracking, baseline inventory | done | `PROGRESS.md`, `RESEARCH_STATE.json` |
 | A1 | Reconcile Phase 10 report discrepancy (41/43 vs frozen 34/43) and capture baseline evidence | done | `REGRESSION_REPORT.md`, `evidence/frozen-lab-rerun-10dacab/` |
 | A2 | Independent probes for E2E-001 (v3 long-absence resume + narrative recall) and E2E-003 (delayed save after delete-all) | done | `REGRESSION_REPORT.md`, `probes/`, `evidence/e2e-probes/` |
-| A3 | Critical privacy/safety re-verification with synthetic data | pending | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json` |
-| A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | pending | `AUDIT_REPORT.md`, `FAILURE_CASES.json` |
+| A3 | Critical privacy/safety re-verification with synthetic data | done | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`, `probes/AuditPrivacyProbeTest.java`, `probes/run_privacy_probes.py`, `evidence/privacy-probes/` |
+| A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | in_progress | `AUDIT_REPORT.md`, `FAILURE_CASES.json` |
 | A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | pending | `RESEARCH_ADOPTION_MATRIX.csv` |
 | A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | pending | `API_COST_AUDIT.md` |
 | A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | pending | `DEVICE_TEST_PROTOCOL.md` |
@@ -38,10 +38,21 @@
   E2E-001 and E2E-003 are independently verified through product execution paths; frozen harness
   remains untouched. Evidence: `evidence/e2e-probes/SUMMARY.json`.
 
+- A3 done: `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`, synthetic Robolectric probes
+  `probes/AuditPrivacyProbeTest.java` + `probes/run_privacy_probes.py` + `evidence/privacy-probes/`.
+  On `10dacab` (sources identical at `7eb2ffc`) 4/4 probes pass by reproducing confirmed residuals:
+  PS-01 keyword-only PII filter (High), PS-02 async episodic erase lost on process death + no startup
+  reconciliation (High), PS-03 stale `saveNarrative` resurrects work/bond/predictions after wipe (High),
+  PS-04 non-atomic `confirmDelete` ordering (Medium), PS-05 wildcard-allowed dialer/WhatsApp/Telegram/LINE
+  (Medium), PS-06 unfiltered recalled user/chat/import secrets at prompt assembly (Medium), PS-07 screen-off
+  prefs/timeline rewrite in wipe window (Low), PS-08 work-deletion title heuristic/legacy async residue (Low).
+  No secret logging or cleartext external endpoint found; `AutonomyHost` clearEpoch guard holds.
+- Note: Phase 12 final commit `7389280` and `research/cognitive-intelligence-lab` @ `7f4e7ff` now exist;
+  A5 research matrix will include them. Phase 13 development is active in another division's worktree
+  (`Engawa-phase13`); this audit session does not modify it.
+
 ## Next action
 
-1. A3: privacy/safety audit with synthetic data (`PRIVACY_AUDIT.md`, `FAILURE_CASES.json`),
-   including package exclusion, PII pre-API filtering, stop/delete-all residuals, episodic DB
-   erase window, narrative save race, secrets/logs. Commit/push when complete.
-2. A4 source audit; A5 research adoption matrix; A6 API cost audit; A7 device protocol; A8 final
-   state/reproduce.
+1. A4 source audit (`AUDIT_REPORT.md`, extend `FAILURE_CASES.json`).
+2. A5 research adoption matrix (add `7f4e7ff` cognitive-intelligence-lab and Phase 12); A6 API cost audit;
+   A7 device protocol; A8 final state/reproduce.
