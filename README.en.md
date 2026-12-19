@@ -5,7 +5,7 @@
 Engawa is an Android companion that watches a game or video with you. With your permission, it follows changes on screen and in playback audio. It can react with a gesture, wait for a pause to comment, or bring up a moment you shared earlier.
 
 **Development preview · Android 14 or later**  
-The public preview uses an older design. The features below describe the Phase 8 development branch as of December 18, 2026.
+The public build is **v0.5.1-preview**. The examples below describe development builds. Memory and conversation changes in [Phase 10](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/tree/feature/phase10-integrated-companion) are still under test.
 
 ## What watching together looks like
 
@@ -15,21 +15,29 @@ The public preview uses an older design. The features below describe the Phase 8
 
 ## Try Engawa
 
-1. Choose the [public preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) for the older build or the [Phase 8 debug APK](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50283897445) for development testing. Look under **Artifacts** for `Engawa-0.6.0-dev-11863f2-debug`. GitHub may require sign-in and artifacts can expire.
+1. Choose the [public preview](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/releases/tag/v0.5.1-preview) for the older build or the [Phase 9 debug APK](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50350908007) for development testing. Look under **Artifacts** for `Engawa-0.6.0-dev-bb00ac9-debug`. GitHub may require sign-in and artifacts can expire.
 2. Back up memories and settings first. Different signing keys can prevent an in-place update. Keep the existing installation if you cannot back up its data.
-3. Start with a video you have permission to share. Check screen capture, playback audio and cloud permissions separately. Exclude banking, password managers and private messages. DeepSeek API usage may incur charges.
+3. Allow individual apps and start with a video you have permission to share. Check screen capture, playback audio and cloud permissions separately. Exclude banking, password managers and private messages. DeepSeek API usage may incur charges.
 
-## What has been tested
+## Development status · December 19, 2026
 
-[Phase 8 Android report](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/6a40059/engawa/PHASE8_ANDROID_REPORT.md) · [CI run](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50288876004)
+**What changed in Phase 10**
 
-The Android 15 emulator completed a 31-minute session with 620 decisions and one speaking event. The test made **zero paid API calls**. It measures stability. It cannot establish typical conversation frequency, monthly cost or battery life on a phone.
+- **Shared memories.** [Android SQLite integration](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/105a24c) connects chat, profiles, the memories tab and shared viewing to the same store. It supports importing older records and switching search methods.
+- **Timing and expression.** [Conversation controls](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/f83b8e0) limit repeated questions and praise. The character can still react with a gesture while holding a comment for a pause.
+- **Privacy and reliability.** [Fixes](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/commit/31b7473) cover sensitive app exclusions, speech suppression that persisted after a conversation, memory ID collisions after deletion and observation stuck in high-frequency mode.
 
-## Research and open questions
+**Verification.** In [Phase 10 CI at `f83b8e0`](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50431047619), the debug APK build and upgrade test passed. The Android 15 device test job failed. Battery use, heat and conversation quality on a physical phone remain unverified.
 
-In a [six-work pilot](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/33580f3/research/continuous-cognition-lab/stage2/STAGE2_FINAL_REPORT_JA.md), the experimental memory search scored **85.3%** versus **60.8%** for the Java baseline, weighting each work equally. The pilot used 272 questions from a single author. Performance on unfamiliar works remains open, and the research models are not enabled in the Phase 8 build.
+**Phase 9 baseline.** The [31-minute Android 15 emulator test](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/actions/runs/50355671134) exercised the cognition engine directly. It made 620 decisions, produced one speaking event and made zero paid API calls. The test did not cover the full path from capture to rendering or establish everyday conversation frequency or cost.
 
-Next tests cover tracking characters across scenes, understanding cause and effect, and avoiding interruptions when audio recognition lags.
+## Research findings
+
+These experiments measure individual components separately from the public preview.
+
+- [Stage 7](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/3c7b114/research/real-world-cognition-lab/stage7/FINAL_REPORT.md) measured a 7.86% character error rate for SenseVoice on Japanese speech mixed with music at 0 dB SNR. Mean recall across synthetic categories of important screen changes was only 43.9%.
+- [Long-video understanding](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/669436f/research/long-video-teacher-lab/FINAL_REPORT_JA.md) found that subtitles improved accuracy by up to 17.8 percentage points on a 45-question comparison. Adding unreliable sound labels hurt accuracy in some settings.
+- [Long-term memory](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/49727d0/research/episodic-memory-relationship/FINAL_REPORT.md) reduced p95 search latency from 39.27 to 4.44 ms on a public English conversation benchmark. Evidence retrieval in the top ten fell from 88.1% to 81.1%, and the system failed to abstain on all 30 questions with insufficient evidence.
 
 <details>
 <summary>Design, animation and research history</summary>
