@@ -634,3 +634,14 @@ long-video `669436f…`）。詳細は [PHASE10_ANDROID_REPORT.md](PHASE10_ANDRO
 - [x] **CI・APK・固定タグ:** run `50477435966`（実装コミット `4c778457b854a6ca30829610e4de28dd3a74f0a6`、2026-12-19T10:40:44Z〜10:46:12Z）全 4 ジョブ成功: JVM **538 テスト**（106 スイート、失敗 0）、lint 0 errors / 40 warnings、Android 15 エミュレーター **56 成功 / 0 失敗 / 7 スキップ**、upgrade-from-051 成功、`release-signed-apk` は `signed=false`。検証済み APK `Engawa-0.6.0-dev-4c77845-debug.apk`（**108,671,593 bytes**、SHA-256 `bc889e1922387c724a4f9f45bc27d7a40e0f53c626388430a2e3aea675459e01`、v2 デバッグ署名、証明書 SHA-256 `6865603b…6e20a`）。固定タグ `phase12-eval-20261219` を文書コミット先頭に付与（Markdown のみ差分）。
 - [x] **ドキュメント:** `PHASE12_ANDROID_REPORT.md`、`PERSONAL_ADAPTATION_INTEGRATION.md`、`CO_VIEWING_QUALITY_REPORT.md`、`API_EVALUATION_PROTOCOL.md`、`PHASE12_DEVICE_TEST_PROCEDURE.md` を追加。`RESEARCH_ADOPTION_MATRIX.md`、`DEVICE_TEST_REPORT.md`、`PROGRESS.md` を更新。
 - [ ] **実機（Motorola edge 40 / Android 14+）未検証:** `PHASE12_DEVICE_TEST_PROCEDURE.md` に沿って、実 SQLite 再起動整合性、実マイク/AEC、再生音キャプチャ、ゲーム/アニメ/映画/読書/勉強/通常会話、実時間 30/60/120 分、電池・発熱・FPS・PSS を測定する。実 DeepSeek API 評価も別承認後に実施する。
+
+## Phase 13 — Integrated Cognitive Companion（feature/phase13-cognitive-companion、基点 7389280）
+
+- 研究ラボ 
+esearch/cognitive-intelligence-lab = 7f4e7ff の Priority 1–6 を、既定 OFF のオプトイン追加層として Android へ接続。既存 WorldModel / StoryGraph / NarrativeMemory / Appraisal / Mood / PersonalAdaptation は置換せず、共通 Ev と event_id 根拠 ID を共有。
+- 新規: TruthMaintenanceLayer（JTMS/ATMS-lite + Event Calculus + prediction ledger）、NarrativeUnderstanding（伏線/謎/目的/対立/緊張/回収）、OccAppraisal（OCC 17 感情 → 既存 Feeling/Mood/身体表現）、CognitiveCompanion、KnowledgeCore/KnowledgeGateway（5 層・出所/有効期間/信頼度・reveal_from 防火壁・SQLite scope index・オンデマンド参照）。
+- AdaptiveProfile に hash-chain 状態遷移 journal（最大 128）と 
+ollbackTo(seq)・pause 永続化を追加。Phase 12 daptation:v1 旧 JSON 互換・破損時 fail-closed。
+- Graph Memory は 100k 目標未達のため既定検索に不採用。知識ベース全量非同梱。キャラクター・アニメーション素材・既存 UI・有料 API（0 回）は不変。
+- 検証: JVM 全 541 tests OK（新規 Phase13 6 含む）。Android 15 エミュレーターで新規 device test 2/2 + 既存主要回帰 18 = 20/20 OK。ssembleDebug 成功（108,755,845 bytes, SHA-256 00dbad8f…e30c）。compileDebugAndroidTestJavaWithJavac 成功。実機 Motorola edge 40・残り端末テスト全件・実ユーザー評価は未実施。詳細 PHASE13_ANDROID_REPORT.md / COGNITIVE_COMPANION_INTEGRATION.md。
+

@@ -142,3 +142,17 @@ runtime `73e3a1c…`, quality `a355cb5…`, long-video `669436f…`（フル SHA
 |---|---|---|
 | 評価ハーネス（10 ターン・自然さ/人格/物語/記憶/迎合/個人適応/トークン/キャッシュ/費用/頻度/遅延） | 検証済み（モック・ループバック） | `DeepSeekApiEvaluationPhase12Test`。モック 2 件成功、実 API ゲートは `SKIPPED (NO_API_KEY)`・0 回・$0。 |
 | 実 DeepSeek API 評価 | 未検証（承認待ち） | `ENGAWA_DEEPSEEK_EVAL_APPROVED=1` と API キーが必要。費用上限既定 $0.25。手順 `API_EVALUATION_PROTOCOL.md`。 |
+
+## 8. Phase 13 追記（2026-12-19、研究参照 7f4e7ff）
+
+| 研究成果 | 分類 | 根拠・備考 |
+|---|---|---|
+| 根拠維持型世界モデル（JTMS/ATMS-lite / Event Calculus / prediction ledger） | **オプトイン（既定 OFF、cognitiveCompanion）** | TruthMaintenanceLayer。既存 WorldModel を置換せず同じ Ev/event_id を根拠 ID に使用。撤回・派生再評価・bi-temporal holdsAt・不変予測台帳。合成 JVM 6 tests、端末回帰で検証。実データ有効性は未検証のため既定 OFF |
+| 物語理解（伏線・謎・目的・対立・緊張・予測修正） | **オプトイン** | NarrativeUnderstanding。既存 StoryGraph/WorldModel.foresight と並行参照。未来 vailableMs > now は非表示。合成シナリオのみ |
+| OCC/Appraisal 感情 | **オプトイン（shadow 的参照）** | OccAppraisal → 既存 Appraisal.Feeling/Mood/BodyMotion のみ。既存の身体反応 ID・素材・抑制ゲートは不変。人間評定なし |
+| Event-sourced 可逆個人適応 | **オプトイン（既存 daptationEnabled 配下）** | AdaptiveProfile journal + rollback + pause 永続化。既存 daptation:v1 互換。Phase 12 適応テスト・端末テスト成功 |
+| 既存知識（5 層・出所・有効期間・防火壁・SQLite 軽量索引） | **オプトイン・試作（既定 OFF）** | KnowledgeCore/KnowledgeGateway。既存 Store DB に遅延テーブル。全量 KB 非同梱・無差別参照なし・未来/未設定 reveal は fail-closed。端末 SQLite テスト 2/2 |
+| Graph Memory（entity-passage PPR/SQLite graph） | **不採用（既定検索）** | 研究 100k で 150MB/p95 146ms と目標未達のため。既定検索は既存 CompanionMemory/NarrativeMemory を維持 |
+| 大規模事前学習モデル・LLM GraphRAG・有料 API | **不採用/未検証** | 有料 API 0 回。モデル重み・外部 KB 非同梱。研究ラボの Opt-in/Handoff 方針を維持 |
+| キャラクター・アニメーション素材の変更 | **なし** | ssets/ 未変更。既存 ID のみ。Astra 研究は待機 |
+

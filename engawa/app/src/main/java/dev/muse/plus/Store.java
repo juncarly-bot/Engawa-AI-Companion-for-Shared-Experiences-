@@ -209,6 +209,13 @@ final class Store extends SQLiteOpenHelper {
     /** Phase 12: opt-in personal adaptation profile (single instance per Store; epoch-guarded on clearAll). */
     private AdaptiveProfile adaptation;
 
+    /** Phase 13: on-device SQLite knowledge index (lazy table, no schema version bump; opt-in via flag). */
+    private KnowledgeGateway knowledge;
+    synchronized KnowledgeGateway knowledge() {
+        if (knowledge == null) knowledge = new KnowledgeGateway(this);
+        return knowledge;
+    }
+
     synchronized AdaptiveProfile adaptation() {
         if (adaptation == null) {
             adaptation = new AdaptiveProfile(new AdaptiveProfile.Env() {
@@ -219,6 +226,9 @@ final class Store extends SQLiteOpenHelper {
                 @Override public void delete() { narrative().delete(AdaptiveProfile.KEY); }
                 @Override public long epoch() { return clearEpoch(); }
                 @Override public String work() { return ViewingSession.clean(text("workTitle", "")); }
+                @Override public String readExtra(String key) { return narrative().read(key); }
+                @Override public void writeExtra(String key, String json) { narrative().write(key, json); }
+                @Override public void deleteExtra(String key) { narrative().delete(key); }
             });
         }
         return adaptation;
@@ -306,6 +316,7 @@ final class Store extends SQLiteOpenHelper {
         if (!workKey.isEmpty()) diaryRefs.add("work:" + workKey);
         if (!workKey.isEmpty() || !refs.isEmpty()) new Diary.Book(narrative()).forgetSources(diaryRefs, workKey.isEmpty() ? null : title);
         if (adaptation != null) { try { adaptation.forgetWork(title, System.currentTimeMillis()); } catch (RuntimeException ignored) {} }
+        if (knowledge != null) { try { knowledge.forgetWork(workKey, title); } catch (RuntimeException ignored) {} }
         try { WorldModelSession.forgetStored(this, title); } catch (RuntimeException ignored) {}
         try { AutonomyHost.forgetStoredWork(this, title); } catch (RuntimeException ignored) {}
         return refs;
@@ -335,6 +346,7 @@ final class Store extends SQLiteOpenHelper {
             try { NarrativeMemory.forgetStoredText(narrative(), deletedBody); } catch (RuntimeException ignored) {}
             try { WorldModelSession.forgetStoredText(this, deletedBody); } catch (RuntimeException ignored) {}
             try { AutonomyHost.forgetStoredText(this, deletedBody); } catch (RuntimeException ignored) {}
+            if (knowledge != null) { try { knowledge.forgetText(deletedBody); } catch (RuntimeException ignored) {} }
         }
     }
     synchronized void edit(long id, String body, int weight) {
@@ -395,6 +407,7 @@ final class Store extends SQLiteOpenHelper {
         // Invalidate every queued/delayed writer (AutonomyHost close/60 s save, forgetWork threads) before erasing.
         clearEpoch.incrementAndGet();
         if (adaptation != null) { try { adaptation.onStoreCleared(); } catch (RuntimeException ignored) {} }
+        if (knowledge != null) { try { knowledge.clearAll(); } catch (RuntimeException ignored) {} }
         SQLiteDatabase db = getWritableDatabase();
         // This PRAGMA returns a row, which execSQL rejects on Android ("Queries can be performed using ... rawQuery").
         try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }

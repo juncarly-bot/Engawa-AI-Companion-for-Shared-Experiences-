@@ -46,9 +46,14 @@ final class WorldModelSession {
     static final class Highlight {
         final String type, target, animation, summary;
         final double priority;
+        final Appraisal.Feeling feeling;
         Highlight(String type, String target, String animation, String summary, double priority) {
+            this(type, target, animation, summary, priority, Appraisal.Feeling.NONE);
+        }
+        Highlight(String type, String target, String animation, String summary, double priority, Appraisal.Feeling feeling) {
             this.type = type; this.target = target == null ? "" : target; this.animation = animation;
             this.summary = summary == null ? "" : summary; this.priority = priority;
+            this.feeling = feeling == null ? Appraisal.Feeling.NONE : feeling;
         }
     }
 
@@ -71,6 +76,8 @@ final class WorldModelSession {
     /** E2E-003 style deletion guard: a clearAll/world clear bumps the epoch and pending flushes fail closed. */
     private final java.util.function.LongSupplier epoch;
     private final long openedEpoch;
+    /** Phase 13 opt-in cognitive layers over the same shared event/evidence ids (null = off). */
+    private final CognitiveCompanion companion;
     private WorldModel model = new WorldModel("full");
     private final LinkedHashMap<String, Ev> log = new LinkedHashMap<>();
     private boolean dirty;
@@ -84,15 +91,23 @@ final class WorldModelSession {
     private final List<Highlight> externalHighlights = new ArrayList<>();
 
     WorldModelSession(NarrativeMemory.Persistence store) {
-        this(store, () -> 0L, 0L);
+        this(store, () -> 0L, 0L, null);
     }
 
     WorldModelSession(NarrativeMemory.Persistence store, java.util.function.LongSupplier epoch, long openedEpoch) {
+        this(store, epoch, openedEpoch, null);
+    }
+
+    WorldModelSession(NarrativeMemory.Persistence store, java.util.function.LongSupplier epoch, long openedEpoch,
+                      CognitiveCompanion companion) {
         this.store = store;
         this.epoch = epoch == null ? () -> 0L : epoch;
         this.openedEpoch = openedEpoch;
+        this.companion = companion;
         load();
     }
+
+    synchronized CognitiveCompanion companion() { return companion; }
 
     private boolean stale() { return epoch.getAsLong() != openedEpoch; }
 
@@ -137,6 +152,7 @@ final class WorldModelSession {
             model.ingestAll(events);
             for (Ev e : events) seq = Math.max(seq, suffixNum(e.eventId));
             syncHighlightCursors();
+            if (companion != null) companion.rebuild(log.values(), System.currentTimeMillis());
         } catch (Exception unreadable) {
             // Fail closed: a corrupt world log starts a fresh model; the old row is replaced on next flush.
             model = new WorldModel("full");
@@ -183,6 +199,7 @@ final class WorldModelSession {
         lastPresence.clear();
         lastPresenceAt.clear();
         externalHighlights.clear();
+        if (companion != null) companion.clear();
         seenRevisions = seenContradictions = seenResolutions = seenForesight = 0;
         try { if (store != null) store.delete(KEY); } catch (Exception ignored) {}
     }
@@ -232,6 +249,7 @@ final class WorldModelSession {
         log.clear();
         for (Ev e : events) if (log.put(e.eventId, e) == null) model.ingest(e);
         syncHighlightCursors();
+        if (companion != null) companion.rebuild(log.values(), System.currentTimeMillis());
         dirty = true;
     }
 
@@ -255,6 +273,7 @@ final class WorldModelSession {
         if (ev.availableMs <= 0) ev.availableMs = ev.mediaMs;
         log.put(ev.eventId, ev);
         model.ingest(ev);
+        if (companion != null) companion.ingest(ev, Math.max(ev.availableMs, ev.mediaMs));
         dirty = true;
         if (log.size() > MAX_EVENTS) {
             // Trim a batch down to 75% capacity and rebuild once (amortised O(1) per event instead of O(n) per add).
@@ -489,6 +508,19 @@ final class WorldModelSession {
                 clip(person, 40) + " が再登場", 0.82));
     }
 
+    /**
+     * Phase 13 evidence retraction/correction on the shared event log. The original event and all
+     * downstream derived claims/predictions stay auditable; evidence ids are never reused.
+     */
+    synchronized Ev retractEvidence(String targetEventId, String reason, long nowMs) {
+        if (targetEventId == null || targetEventId.isBlank() || log.isEmpty() || !log.containsKey(targetEventId)) return null;
+        Ev e = base("retract", reason == null ? "retracted" : reason, nowMs, "user:correction", 0.95, "observed");
+        e.retractsEventId = targetEventId;
+        e.attrs.put("retracts_event_id", targetEventId);
+        if (reason != null) e.attrs.put("reason", reason);
+        return addEvent("retract", e);
+    }
+
     private void addExternalHighlight(Highlight h) {
         if (externalHighlights.size() >= 8) externalHighlights.remove(0);
         externalHighlights.add(h);
@@ -570,6 +602,18 @@ final class WorldModelSession {
             }
             seenForesight = fres.size();
         } catch (Exception ignored) {}
+        if (companion != null) {
+            List<Highlight> decorated = new ArrayList<>();
+            for (Highlight h : out) {
+                Appraisal.Feeling f = companion.feelingForHighlight(h.type, h.target, h.summary, h.priority, now);
+                decorated.add(f.present() ? new Highlight(h.type, h.target, h.animation, h.summary, h.priority, f) : h);
+            }
+            for (CognitiveCompanion.Reaction r : companion.drainReactions(now)) {
+                if (decorated.size() >= 12) break;
+                decorated.add(new Highlight(r.type, r.target, r.animation, r.summary, r.priority, r.feeling));
+            }
+            out = decorated;
+        }
         return out;
     }
 
@@ -633,8 +677,10 @@ final class WorldModelSession {
                 pShown++; lines++;
             }
         } catch (Exception ignored) {}
-        if (lines == 0) return "";
-        return b.length() > 1200 ? b.substring(0, 1200) : b.toString();
+        String extra = companion == null ? "" : companion.promptContext(nowMs, cap);
+        if (lines == 0 && extra.isBlank()) return "";
+        if (!extra.isBlank()) b.append("\n").append(extra);
+        return b.length() > 1600 ? b.substring(0, 1600) : b.toString();
     }
 
     private static String beliefLine(String var, BeliefEngine.Result r) {
@@ -733,10 +779,12 @@ final class WorldModelSession {
             openHints = model.foresight.openQuestions(nowMs, "hint").size();
             openIssues = model.foresight.openQuestions(nowMs, "issue").size();
         } catch (Exception ignored) {}
-        return "{\"events\":" + log.size() + ",\"variables\":" + model.beliefs.variables().size()
+        String base = "{\"events\":" + log.size() + ",\"variables\":" + model.beliefs.variables().size()
                 + ",\"contradictions\":" + model.beliefs.contradictions.size()
                 + ",\"openHints\":" + openHints + ",\"openIssues\":" + openIssues
-                + ",\"predictions\":" + model.prediction.predictions.size() + "}";
+                + ",\"predictions\":" + model.prediction.predictions.size();
+        if (companion != null) base += ",\"cognitive\":" + companion.statsJson(nowMs);
+        return base + "}";
     }
 
     private static String clip(String s, int max) {

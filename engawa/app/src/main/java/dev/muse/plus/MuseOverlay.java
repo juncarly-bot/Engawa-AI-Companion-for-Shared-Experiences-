@@ -303,6 +303,7 @@ public final class MuseOverlay extends Service {
     // Phase 11: Dynamic World Model session (beliefs, causality, foreshadowing, predictions, deliberation).
     private WorldModelSession worldModel;
     private long worldModelEpoch = -1L;
+    private String worldCompanionSig = "";
     private final ReflectionTiming worldReflectionTiming = new ReflectionTiming();
     /** Phase 11 future personal-adaptation hook (neutral by default). */
     private PersonalAdaptationPort adaptation = PersonalAdaptationPort.NEUTRAL;
@@ -317,9 +318,16 @@ public final class MuseOverlay extends Service {
     private WorldModelSession worldModel() {
         if (store == null || !store.prefs.getBoolean("worldModel", true)) return null;
         long epoch = store.clearEpoch();
-        if (worldModel == null || worldModelEpoch != epoch) {
-            worldModel = new WorldModelSession(store.narrative(), store::clearEpoch, epoch);
+        boolean cog = CognitiveCompanionFlags.enabled(store);
+        boolean cogT = cog && CognitiveCompanionFlags.flag(store, CognitiveCompanionFlags.TRUTH);
+        boolean cogN = cog && CognitiveCompanionFlags.flag(store, CognitiveCompanionFlags.NARRATIVE);
+        boolean cogA = cog && CognitiveCompanionFlags.flag(store, CognitiveCompanionFlags.APPRAISAL);
+        String sig = cog ? ("1:" + cogT + ":" + cogN + ":" + cogA) : "0";
+        if (worldModel == null || worldModelEpoch != epoch || !sig.equals(worldCompanionSig)) {
+            CognitiveCompanion companion = cog && (cogT || cogN || cogA) ? new CognitiveCompanion(cogT, cogN, cogA) : null;
+            worldModel = new WorldModelSession(store.narrative(), store::clearEpoch, epoch, companion);
             worldModelEpoch = epoch;
+            worldCompanionSig = sig;
             worldReflectionTiming.reset();
         }
         return worldModel;
@@ -2009,13 +2017,18 @@ public final class MuseOverlay extends Service {
                 }
                 String worldNote = world.promptContext(worldNow, worldNow);
                 if (!worldNote.isEmpty()) storyNote += "\n" + worldNote;
+                String knowledgeNote = knowledgeNote(frame, work, worldNow);
+                if (!knowledgeNote.isEmpty()) storyNote += "\n" + knowledgeNote;
             }
             autonomy.observe(obs.withPacket(packet),frame.image(),storyNote);
             // Phase 12: notable world-model transitions react with existing bundled animations even when speech is
             // held (belief revision, contradiction, prediction hit/miss, foreshadow payoff, key person reappearance).
             if (world != null) {
                 for (WorldModelSession.Highlight highlight : world.drainHighlights(worldNow, worldNow)) {
-                    express(highlight.animation, highlight.priority >= 0.8 ? .86f : .72f);
+                    if (highlight.feeling != null && highlight.feeling.present())
+                        feel(highlight.feeling, frame.app(), "認知評価（既存の気分・身体表現）");
+                    else
+                        express(highlight.animation, highlight.priority >= 0.8 ? .86f : .72f);
                     PerceptionFeed.publish(worldUptime, "world", highlight.type);
                     decisions.add(new DecisionTrace.Entry(worldNow, frame.app(), "", "", mood.label(),
                             "世界モデル: " + highlight.type + "（" + highlight.animation + "）", highlight.summary,
@@ -2123,6 +2136,22 @@ public final class MuseOverlay extends Service {
         recentScenes.point(SystemClock.uptimeMillis(), "Engawa の気持ち " + f.label());
         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), origin,
                 String.format(java.util.Locale.ROOT, "%s %.2f %s", f.label(), f.intensity(), f.reason()), "EXPRESSION（記憶に基づく感情）", "", 0, 0, "", 1));
+    }
+
+    /**
+     * Phase 13: bounded, on-demand existing-knowledge context from the local SQLite index.
+     * Only runs under the opt-in master flag + knowledge flag, current permitted work scope and
+     * watched progress; future/unset work knowledge and unreferenced dumps are never returned.
+     */
+    private String knowledgeNote(ScreenAccess.Frame frame, NarrativeMemory.WorkRef work, long now) {
+        if (store == null || frame == null || !CognitiveCompanionFlags.enabled(store)
+                || !CognitiveCompanionFlags.flag(store, CognitiveCompanionFlags.KNOWLEDGE)) return "";
+        try {
+            String workKey = work == null ? "" : work.key();
+            int progress = work == null ? 0 : work.episode();
+            String query = (frame.text() == null ? "" : frame.text()) + " " + (frame.app() == null ? "" : frame.app());
+            return store.knowledge().promptContext(query, workKey, "local", progress, now, 2);
+        } catch (RuntimeException ignored) { return ""; }
     }
 
     /** A bubble built on the device from memory, used when no model call is possible. */

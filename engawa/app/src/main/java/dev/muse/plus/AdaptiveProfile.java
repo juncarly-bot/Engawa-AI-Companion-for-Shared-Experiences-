@@ -3,6 +3,8 @@ package dev.muse.plus;
 import dev.engawa.cognitive.adapt.PersonalAdaptation;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -29,6 +31,8 @@ import org.json.JSONObject;
  */
 final class AdaptiveProfile implements PersonalAdaptationPort {
     static final String KEY = "adaptation:v1";
+    static final String KEY_JOURNAL = "adaptation_journal:v1";
+    static final int MAX_JOURNAL = 128;
     static final String PREF_ENABLED = "adaptationEnabled";
     static final String DOMAIN_FREQ = "conversation_frequency";
     static final String DOMAIN_DETAIL = "explanation_detail";
@@ -46,6 +50,10 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         void delete();
         long epoch();
         default String work() { return ""; }
+        /** Phase 13 append-only event journal hooks (default no-op preserves Phase 12 test environments). */
+        default String readExtra(String key) { return ""; }
+        default void writeExtra(String key, String json) {}
+        default void deleteExtra(String key) {}
     }
 
     static final class Obs {
@@ -67,6 +75,12 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
     private final List<Obs> observations = new ArrayList<>();
     private boolean loaded;
     private long epoch = -1L;
+    private JSONArray journal = new JSONArray();
+    private long journalSeq = 0;
+    private boolean journalHealthy = true;
+    private String journalPrev = "";
+    private String pendingAction = "change";
+    private long pendingAt = 0;
 
     AdaptiveProfile(Env env) { this.env = env; }
 
@@ -80,41 +94,79 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
 
     void setEnabled(boolean on, long now) {
         env.setEnabled(on);
-        if (on) { ensureLoaded(); persist(); } else persist();
+        if (on) { ensureLoaded(); persist("enabled", now); } else persist("enabled", now);
     }
 
     private void ensureLoaded() {
         long e = env.epoch();
         if (loaded && epoch == e) return;
         epoch = e;
-        controller = newController();
-        observations.clear();
+        applyRoot(null);
         String raw = null;
         try { raw = env.read(); } catch (Exception ignored) {}
-        if (raw != null && !raw.isBlank()) {
+        if (raw != null && !raw.isBlank()) applyRoot(raw);
+        journal = new JSONArray(); journalSeq = 0; journalHealthy = true; journalPrev = ""; pendingAction = "change"; pendingAt = 0;
+        String rawJournal = null;
+        try { rawJournal = env.readExtra(KEY_JOURNAL); } catch (Exception ignored) {}
+        if (rawJournal != null && !rawJournal.isBlank()) {
             try {
-                JSONObject root = new JSONObject(raw);
-                JSONArray obs = root.optJSONArray("observations");
-                if (obs != null) {
-                    for (int i = 0; i < obs.length() && observations.size() < MAX_OBSERVATIONS; i++) {
-                        JSONObject o = obs.optJSONObject(i);
-                        if (o == null) continue;
-                        Obs x = new Obs(o.optString("domain", ""), o.optString("value", ""), o.optString("type", "direct"),
-                                o.optDouble("confidence", 0.9), o.optString("note", ""), o.optString("work", ""), o.optLong("at", 0));
-                        if (!x.domain.isBlank() && !x.value.isBlank() && !isNonResponse(x.type)) observations.add(x);
-                    }
+                JSONArray arr = new JSONArray(rawJournal);
+                boolean ok = true;
+                String prev = arr.length() > 0 ? arr.optJSONObject(0).optString("prev", "") : "";
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject ev = arr.optJSONObject(i);
+                    if (ev == null) { ok = false; break; }
+                    String state = ev.optString("state", "");
+                    String expected = sha256(ev.optLong("seq", 0) + "|" + ev.optString("action", "") + "|"
+                            + ev.optLong("at", 0) + "|" + state + "|" + ev.optString("prev", ""));
+                    if (!expected.equals(ev.optString("hash", ""))) { ok = false; break; }
+                    if (i > 0 && !ev.optString("prev", "").equals(arr.optJSONObject(i - 1).optString("hash", ""))) { ok = false; break; }
+                    prev = ev.optString("hash", "");
                 }
-                // Replay learned observations first (while not paused), then import explicit/hidden/paused settings.
-                for (Obs o : observations) controller.observe(signal(o));
-                Map<String, Object> settings = mapFromJson(root.optJSONObject("settings"));
-                if (!settings.isEmpty()) controller.importUserSettings(settings, System.currentTimeMillis());
-            } catch (Exception unreadable) {
-                // Fail closed: corrupt state starts an empty profile; it is overwritten on next persist.
-                controller = newController();
-                observations.clear();
+                if (ok) {
+                    journal = arr;
+                    JSONObject last = arr.length() > 0 ? arr.optJSONObject(arr.length() - 1) : null;
+                    if (last != null) {
+                        // Event-sourced reconstruction: the latest valid state-transition event wins.
+                        applyRoot(last.optString("state", ""));
+                        journalSeq = last.optLong("seq", arr.length());
+                        journalPrev = last.optString("hash", "");
+                    }
+                } else {
+                    // Integrity failure: fail closed to the last valid adaptation:v1 root and never trust the journal.
+                    journalHealthy = false; journal = new JSONArray(); journalSeq = 0; journalPrev = "";
+                }
+            } catch (Exception corrupt) {
+                journalHealthy = false; journal = new JSONArray(); journalSeq = 0; journalPrev = "";
             }
         }
         loaded = true;
+    }
+
+    private void applyRoot(String raw) {
+        controller = newController();
+        observations.clear();
+        if (raw == null || raw.isBlank()) return;
+        try {
+            JSONObject root = new JSONObject(raw);
+            JSONArray obs = root.optJSONArray("observations");
+            if (obs != null) {
+                for (int i = 0; i < obs.length() && observations.size() < MAX_OBSERVATIONS; i++) {
+                    JSONObject o = obs.optJSONObject(i);
+                    if (o == null) continue;
+                    Obs x = new Obs(o.optString("domain", ""), o.optString("value", ""), o.optString("type", "direct"),
+                            o.optDouble("confidence", 0.9), o.optString("note", ""), o.optString("work", ""), o.optLong("at", 0));
+                    if (!x.domain.isBlank() && !x.value.isBlank() && !isNonResponse(x.type)) observations.add(x);
+                }
+            }
+            for (Obs o : observations) controller.observe(signal(o));
+            Map<String, Object> settings = mapFromJson(root.optJSONObject("settings"));
+            if (!settings.isEmpty()) controller.importUserSettings(settings, System.currentTimeMillis());
+            if (root.optBoolean("paused", false)) controller.pause(System.currentTimeMillis());
+        } catch (Exception unreadable) {
+            controller = newController();
+            observations.clear();
+        }
     }
 
     private static boolean isNonResponse(String type) {
@@ -127,12 +179,15 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         return s;
     }
 
-    private void persist() {
+    private void persist() { persist(pendingAction, pendingAt > 0 ? pendingAt : System.currentTimeMillis()); }
+
+    private void persist(String action, long at) {
         if (!loaded) return;
         if (env.epoch() != epoch) { controller = newController(); observations.clear(); epoch = env.epoch(); return; }
         try {
             JSONObject root = new JSONObject();
             root.put("version", VERSION);
+            root.put("paused", controller.paused());
             root.put("settings", settingsJson(controller.exportUserSettings()));
             JSONArray arr = new JSONArray();
             for (Obs o : observations) {
@@ -142,8 +197,41 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
                 arr.put(x);
             }
             root.put("observations", arr);
-            env.write(root.toString());
+            String state = root.toString();
+            env.write(state);
+            appendJournal(action == null ? "change" : action, at, state);
+            pendingAction = "change"; pendingAt = 0;
         } catch (Exception ignored) { /* retried on next change */ }
+    }
+
+    private void appendJournal(String action, long at, String state) {
+        if (!journalHealthy) return;
+        try {
+            JSONObject ev = new JSONObject();
+            long seq = ++journalSeq;
+            ev.put("seq", seq); ev.put("action", action == null ? "change" : action); ev.put("at", at);
+            ev.put("state", state); ev.put("prev", journalPrev == null ? "" : journalPrev);
+            String hash = sha256(seq + "|" + ev.optString("action", "") + "|" + at + "|" + state + "|" + ev.optString("prev", ""));
+            ev.put("hash", hash);
+            journal.put(ev);
+            while (journal.length() > MAX_JOURNAL) {
+                JSONArray keep = new JSONArray();
+                for (int i = 1; i < journal.length(); i++) keep.put(journal.opt(i));
+                journal = keep;
+            }
+            journalPrev = hash;
+            env.writeExtra(KEY_JOURNAL, journal.toString());
+        } catch (Exception ignored) {}
+    }
+
+    private static String sha256(String s) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(s.getBytes(StandardCharsets.UTF_8));
+            StringBuilder b = new StringBuilder();
+            for (byte x : d) b.append(String.format("%02x", x));
+            return b.toString();
+        } catch (Exception e) { return ""; }
     }
 
     private static Object jsonValue(Object v) throws Exception {
@@ -216,7 +304,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
             List<Obs> keep = new ArrayList<>(observations.subList(observations.size() - MAX_OBSERVATIONS, observations.size()));
             rebuildFrom(keep, controller.exportUserSettings(), now);
         }
-        persist();
+        persist("observe", now);
     }
 
     /** Parse a user chat message for clear explicit preferences/style instructions. Returns the number recorded. */
@@ -239,7 +327,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
             List<Obs> keep = new ArrayList<>(observations.subList(observations.size() - MAX_OBSERVATIONS, observations.size()));
             rebuildFrom(keep, controller.exportUserSettings(), now);
         }
-        if (n > 0) persist();
+        if (n > 0) persist("user_message", now);
         return n;
     }
 
@@ -413,7 +501,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         if (domain == null || domain.isBlank() || value == null || value.isBlank()) return;
         ensureLoaded();
         controller.setExplicit(domain, value, now);
-        persist();
+        persist("explicit", now);
     }
 
     void declareTopic(String topic, boolean like, long now) {
@@ -423,14 +511,14 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         ensureLoaded();
         controller.setExplicit(domain, like ? "like" : "dislike", now);
         observations.add(new Obs(domain, like ? "like" : "dislike", "explicit", 1.0, "設定で明示", "", now));
-        persist();
+        persist("declare_topic", now);
     }
 
     void clearExplicit(String domain, long now) {
         if (domain == null) return;
         ensureLoaded();
         controller.clearExplicit(domain, now);
-        persist();
+        persist("clear_explicit", now);
     }
 
     /** Deletes one value or an entire domain, hides it from re-learning, and recomputes learned state. */
@@ -483,12 +571,12 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
             else keep.add(o);
         }
         rebuildFrom(keep, settings, now);
-        persist();
+        persist("delete", now);
         return removed;
     }
 
-    void pause(long now) { ensureLoaded(); controller.pause(now); persist(); }
-    void resume(long now) { ensureLoaded(); controller.resume(now); persist(); }
+    void pause(long now) { ensureLoaded(); controller.pause(now); persist("pause", now); }
+    void resume(long now) { ensureLoaded(); controller.resume(now); persist("resume", now); }
     boolean paused() { ensureLoaded(); return controller.paused(); }
 
     void eraseAll(long now) {
@@ -497,6 +585,8 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         observations.clear();
         epoch = env.epoch();
         try { env.delete(); } catch (Exception ignored) {}
+        try { env.deleteExtra(KEY_JOURNAL); } catch (Exception ignored) {}
+        journal = new JSONArray(); journalSeq = 0; journalPrev = ""; journalHealthy = true; pendingAction = "change"; pendingAt = 0;
         loaded = true;
     }
 
@@ -516,6 +606,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
 
     private int forgetMatching(String needle, String work, long now) {
         ensureLoaded();
+        pendingAction = work != null ? "forget_work" : "forget_text";
         List<Obs> keep = new ArrayList<>();
         int removed = 0;
         for (Obs o : observations) {
@@ -545,7 +636,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         }
         if (removed > 0) {
             rebuildFrom(keep, settings, now);
-            persist();
+            persist(pendingAction, now);
         }
         return removed;
     }
@@ -555,14 +646,40 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         epoch = env.epoch();
         controller = newController();
         observations.clear();
+        journal = new JSONArray(); journalSeq = 0; journalPrev = ""; journalHealthy = true; pendingAction = "change"; pendingAt = 0;
         loaded = true;
     }
+
+    /** Phase 13: rollback to a retained state-transition event (seq) and append an audited rollback event. */
+    boolean rollbackTo(long seq, long now) {
+        ensureLoaded();
+        if (!journalHealthy || env.epoch() != epoch) return false;
+        JSONObject target = null;
+        for (int i = journal.length() - 1; i >= 0; i--) {
+            JSONObject ev = journal.optJSONObject(i);
+            if (ev != null && ev.optLong("seq", -1) == seq) { target = ev; break; }
+        }
+        if (target == null) return false;
+        applyRoot(target.optString("state", ""));
+        persist("rollback:" + seq, now);
+        return true;
+    }
+
+    JSONArray journalEvents() {
+        ensureLoaded();
+        try { return new JSONArray(journal.toString()); } catch (Exception e) { return new JSONArray(); }
+    }
+
+    boolean journalHealthy() { ensureLoaded(); return journalHealthy; }
+
+    long journalSeq() { ensureLoaded(); return journalSeq; }
 
     /** Numeric/state diagnostics only (no user text). */
     String statsJson() {
         ensureLoaded();
         return "{\"enabled\":" + enabled() + ",\"paused\":" + controller.paused() + ",\"observations\":" + observations.size()
-                + ",\"items\":" + items().size() + "}";
+                + ",\"items\":" + items().size() + ",\"journal_events\":" + journal.length()
+                + ",\"journal_healthy\":" + journalHealthy + ",\"journal_seq\":" + journalSeq + "}";
     }
 
     Map<String, Object> inspect() {
@@ -573,6 +690,7 @@ final class AdaptiveProfile implements PersonalAdaptationPort {
         List<String> notes = new ArrayList<>();
         for (Obs o : observations) notes.add(o.at + "|" + o.domain + "|" + o.value + "|" + o.note);
         out.put("basis", notes);
+        out.put("journal_events", journal.length()); out.put("journal_healthy", journalHealthy); out.put("journal_seq", journalSeq);
         return out;
     }
 
