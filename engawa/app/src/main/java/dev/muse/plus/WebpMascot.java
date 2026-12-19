@@ -85,6 +85,21 @@ final class WebpMascot extends Drawable {
     private float amplitude = 1f;
     private String lastValidKey = "expressions/idle";
     private Bitmap idleBitmap;
+    // Runtime optimization: only invalidate on input change, cadence caps from RuntimeBudget; flag can restore legacy.
+    private String lastUpdateKey = "";
+    private String lastContentKey = "";
+    private long stateChangedAt = SystemClock.elapsedRealtime();
+    private int activeCapMs = 38, idleCapMs = 84, idleStaticCapMs = 160;
+    private boolean cadenceEnabled = true;
+
+    void setCadenceEnabled(boolean enabled) { this.cadenceEnabled = enabled; }
+
+    /** Thermal / power render caps from RuntimeBudget (defaults 38/84/160 ms). */
+    void setRenderCaps(int activeMs, int idleMs, int idleStaticMs) {
+        activeCapMs = Math.max(16, activeMs);
+        idleCapMs = Math.max(16, idleMs);
+        idleStaticCapMs = Math.max(idleCapMs, idleStaticMs);
+    }
 
     // Smoothly damped transform state to eliminate sudden start/end snaps and breathing collisions.
     private float curX, curY, curAngle, curZoom;
@@ -171,9 +186,25 @@ final class WebpMascot extends Drawable {
 
     void update(String expression, String stage, long life, boolean walk, boolean speaking, String mouth,
                 boolean blink, boolean breathing, boolean saving, float amplitude) {
+        long now = SystemClock.elapsedRealtime();
+        if (cadenceEnabled) {
+            String contentKey = expression + "/" + stage + "/" + walk + "/" + speaking + "/" + mouth + "/"
+                    + breathing + "/" + saving + "/" + amplitude + "/" + facing + "/" + Math.round(facingAngle);
+            String fullKey = contentKey + "/" + blink;
+            boolean contentChanged = !contentKey.equals(lastContentKey);
+            if (!fullKey.equals(lastUpdateKey)) {
+                lastUpdateKey = fullKey;
+                invalidateSelf();
+            }
+            if (contentChanged) {
+                lastContentKey = contentKey;
+                stateChangedAt = now;
+                invalidateSelf();
+            }
+        }
         face = expression;
         this.stage = stage;
-        lifeStart = SystemClock.elapsedRealtime() - life;
+        lifeStart = now - life;
         this.walking = walk;
         this.speaking = speaking;
         this.mouth = mouth;
@@ -181,7 +212,7 @@ final class WebpMascot extends Drawable {
         this.breathing = breathing;
         this.saving = saving;
         this.amplitude = amplitude;
-        invalidateSelf();
+        if (!cadenceEnabled) invalidateSelf();
     }
 
     private String cacheKey(String key) { return maxDecodeDim + ":" + key; }
@@ -414,7 +445,15 @@ final class WebpMascot extends Drawable {
         c.restoreToCount(saved);
 
         if (!saving && amplitude > 0) {
-            scheduleSelf(tick, SystemClock.uptimeMillis() + (action.isEmpty() || action.equals("sleep") ? 72 : 38));
+            int intervalMs;
+            if (!cadenceEnabled) {
+                intervalMs = action.isEmpty() || action.equals("sleep") ? 72 : 38;
+            } else if (action.isEmpty() || action.equals("sleep")) {
+                intervalMs = now - stateChangedAt >= 10_000L ? idleStaticCapMs : idleCapMs;
+            } else {
+                intervalMs = activeCapMs;
+            }
+            scheduleSelf(tick, SystemClock.uptimeMillis() + intervalMs);
         }
     }
 

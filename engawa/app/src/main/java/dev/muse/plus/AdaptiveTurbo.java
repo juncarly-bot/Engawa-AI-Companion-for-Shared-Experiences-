@@ -47,27 +47,41 @@ final class AdaptiveTurbo {
      * means the default). Turbo caps the normal cadence at {@link #BASE_MS}; a user choice below the research base is
      * still honoured down to {@link #MIN_GAP_MS}.
      */
-    long next(long configured, Signals s, long atMs) {
+    long next(long configured, Signals s, long atMs) { return decide(configured, s, atMs, true); }
+    long next(Signals s, long atMs) { return next(0, s, atMs); }
+
+    /**
+     * Same decision as {@link #next} without changing burst/streak state. Reschedule-only wakes (accessibility
+     * events, recover, replay) must not mutate the observation state machine; only a real capture commits.
+     */
+    long preview(long configured, Signals s, long atMs) { return decide(configured, s, atMs, false); }
+
+    private long decide(long configured, Signals s, long atMs, boolean commit) {
         if (mustSlow(s)) {
-            burstUntil = Long.MIN_VALUE;
-            unchangedStreak = 0;
-            lastAt = atMs;
+            if (commit) {
+                burstUntil = Long.MIN_VALUE;
+                unchangedStreak = 0;
+                lastAt = atMs;
+            }
             return SLOW_MS;
         }
         boolean trigger = s.audioTrigger() || s.visualTrigger() || s.importantEvent();
-        if (trigger) burstUntil = Math.max(burstUntil, atMs + BURST_HOLD_MS);
-        unchangedStreak = s.unchanged() ? unchangedStreak + 1 : 0;
+        long burst = burstUntil;
+        if (trigger) burst = Math.max(burst, atMs + BURST_HOLD_MS);
+        int streak = s.unchanged() ? unchangedStreak + 1 : 0;
         long base = configured > 0 ? Math.min(BASE_MS, Math.max(MIN_GAP_MS, configured)) : BASE_MS;
         long interval;
-        if (atMs < burstUntil) interval = BURST_MS;
-        else if (unchangedStreak >= STATIC_MAX_AFTER_FRAMES) interval = STATIC_MAX_MS;
-        else if (unchangedStreak >= STATIC_AFTER_FRAMES) interval = STATIC_FIRST_MS;
+        if (atMs < burst) interval = BURST_MS;
+        else if (streak >= STATIC_MAX_AFTER_FRAMES) interval = STATIC_MAX_MS;
+        else if (streak >= STATIC_AFTER_FRAMES) interval = STATIC_FIRST_MS;
         else interval = base;
-        lastAt = atMs;
+        if (commit) {
+            burstUntil = burst;
+            unchangedStreak = streak;
+            lastAt = atMs;
+        }
         return Math.max(MIN_GAP_MS, interval);
     }
-
-    long next(Signals s, long atMs) { return next(0, s, atMs); }
 
     boolean bursting(long atMs) { return atMs < burstUntil; }
     int unchangedStreak() { return unchangedStreak; }

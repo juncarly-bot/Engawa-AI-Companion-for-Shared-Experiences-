@@ -53,6 +53,7 @@ public final class MuseOverlay extends Service {
                 saveNarrative.run();
                 main.removeCallbacks(dailyTick);
                 saveWellbeing();
+                PlaybackService.kick();
                 life.pause(SystemClock.elapsedRealtime());
                 cancelObservation();
                 resetScene();
@@ -63,6 +64,12 @@ public final class MuseOverlay extends Service {
                 if (restMove != null) restMove.cancel();
             } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
                 armDailyTick(20000);
+                PlaybackService.kick();
+                if (RuntimeFlags.defaultOn(store, RuntimeFlags.SCREEN_ON_IMMEDIATE) && eligible()
+                        && !main.hasCallbacks(observe) && ScreenAccess.active != null) {
+                    String foreground = ScreenAccess.active.foregroundApp();
+                    if (!foreground.isEmpty() && store.permitted(foreground)) schedule(foreground);
+                }
                 TextView character = badge;
                 if (character != null && !expanded) {
                     main.removeCallbacks(expressionUpdate);
@@ -135,6 +142,9 @@ public final class MuseOverlay extends Service {
     private long changeAt;
     private long firstChangeAt;
     private int windowRetries;
+    private long observeDueAt;
+    private long lastStateNotifyAt;
+    private String lastNotifiedState = "";
     private long lastScreenSample;
     private long lastEvaluation;
     private String lastEvaluatedPackage="";
@@ -261,9 +271,26 @@ public final class MuseOverlay extends Service {
                 saving = conserveObservationPower();
                 powerCheck = now + 30000;
             }
-            main.postDelayed(this, speaking ? 120 : blink ? (nativePack()?130:250) : saving ? 400 : 160);
+            if (now >= budgetRenderAt) {
+                applyRenderCaps();
+                budgetRenderAt = now + 5000;
+            }
+            // Runtime optimization (flag): sleep until next blink/state change instead of fixed 160 ms tick.
+            long tickDelay;
+            if (!RuntimeFlags.defaultOn(store, RuntimeFlags.RENDER_CADENCE)) {
+                tickDelay = speaking ? 120 : blink ? (nativePack() ? 130 : 250) : saving ? 400 : 160;
+            } else if (blink) tickDelay = nativePack() ? 130 : 250;
+            else if (speaking) tickDelay = 120;
+            else if (animation != null || routineAnimation != null) tickDelay = 160;
+            else if (saving) tickDelay = 400;
+            else {
+                tickDelay = 300;
+                if (allowBlink && nextBlink > now) tickDelay = Math.max(60, Math.min(tickDelay, nextBlink - now));
+            }
+            main.postDelayed(this, tickDelay);
         }
     };
+    private long budgetRenderAt;
     private final ViewingSession session=new ViewingSession();
     private final MediaTimeline recentScenes = new MediaTimeline();
     private final MiruAttentionSignals attentionSignals = new MiruAttentionSignals();
@@ -542,6 +569,7 @@ public final class MuseOverlay extends Service {
                 main.post(()->{
                     if(destroyed)return;
                     mascot=art;
+                    applyRenderCaps();
                     if(nativePack() && badge!=null && !expanded){
                         badge.animate().cancel();
                         badge.setTranslationY(0);
@@ -619,6 +647,7 @@ public final class MuseOverlay extends Service {
     }
 
     private void state(String value) {
+        long notifyNow = SystemClock.uptimeMillis();
         if (badge != null) {
             String marker = switch (value) {
                 case "画面を観察中" -> "観察";
@@ -637,7 +666,17 @@ public final class MuseOverlay extends Service {
             }
             badge.setContentDescription("Engawa " + value + (PhoneTools.running() ? "、中断" : "、会話を開く"));
         }
-        getSystemService(NotificationManager.class).notify(301, notification(value));
+        if (!RuntimeFlags.defaultOn(store, RuntimeFlags.NOTIFY_DEDUPE)) {
+            getSystemService(NotificationManager.class).notify(301, notification(value));
+            return;
+        }
+        // Transient states are at most one notification update per second; idle/speaking transitions are immediate.
+        boolean urgent = "待機中".equals(value) || "発言中".equals(value);
+        if (!value.equals(lastNotifiedState) && (urgent || notifyNow - lastStateNotifyAt >= 1000)) {
+            getSystemService(NotificationManager.class).notify(301, notification(value));
+            lastNotifiedState = value;
+            lastStateNotifyAt = notifyNow;
+        }
     }
 
     private void breathe(TextView character) {
@@ -1317,6 +1356,12 @@ public final class MuseOverlay extends Service {
     private long perceptionPrevHash;
     /** Adaptive Turbo (Phase 3): observation cadence only; thought/speech/body keep their own independent gates. */
     private final AdaptiveTurbo turbo=new AdaptiveTurbo();
+    // Candidate C (flag): staged runtime budget from thermal / power / battery / backpressure.
+    private final RuntimeBudget runtimeBudget=new RuntimeBudget();
+    private volatile RuntimeBudget.Outputs runtimeTierCache;
+    private long budgetInputsAt;
+    private boolean budgetInputsInteractive;
+    private boolean budgetInputsThermalFlag;
     /** Not implemented on the device; a future GPU understanding engine can hook here without touching the host. */
     private final PerceptionBackend perceptionBackend=PerceptionBackend.NOT_IMPLEMENTED;
     private volatile String adaptiveMode="通常観察";
@@ -1329,8 +1374,46 @@ public final class MuseOverlay extends Service {
     private boolean turboEnabled(){ return store.prefs.getBoolean("adaptiveTurbo",true); }
     String adaptiveMode(){ return adaptiveMode; }
     long adaptiveInterval(){ return adaptiveInterval; }
-    /** Next observation delay under Adaptive Turbo, with power/thermal/backpressure automatic slow-down. */
-    private long turboDelay(long configured,long at){
+
+    /** Cached 5 s; reads thermal, power-save and battery only when the cache is stale. Main thread. */
+    RuntimeBudget.Outputs runtimeTier(long at, boolean backpressure){
+        PowerManager power=getSystemService(PowerManager.class);
+        boolean interactive=power.isInteractive();
+        boolean thermalFlag=RuntimeFlags.defaultOn(store, RuntimeFlags.THERMAL_BUDGET);
+        if (!thermalFlag) {
+            // Feature flag off: legacy behaviour (only observation cadence reacts to power/thermal; audio/render full).
+            if (runtimeTierCache==null || runtimeTierCache.tier()!=RuntimeBudget.Tier.FULL
+                    || runtimeTierCache.conserveBattery()!=conserveObservationPower()
+                    || runtimeTierCache.yamnetIntervalMs()!=( "ゲーム".equals(viewingStatus()) ? 1500 : 1000)) {
+                boolean battery = conserveObservationPower();
+                runtimeTierCache=new RuntimeBudget.Outputs(RuntimeBudget.Tier.FULL, false, true,
+                        "ゲーム".equals(viewingStatus()) ? 1500 : 1000, "all", true, true, battery, "最適化フラグOFF");
+            }
+            return runtimeTierCache;
+        }
+        if(runtimeTierCache==null || at-budgetInputsAt>=5000 || interactive!=budgetInputsInteractive || backpressure){
+            android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
+            int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+            var inputs=new RuntimeBudget.Inputs(power.getCurrentThermalStatus(), power.isPowerSaveMode(), charge,
+                    interactive, speaking || autoVoice, backpressure);
+            runtimeTierCache=runtimeBudget.step(at, inputs);
+            budgetInputsAt=at;
+            budgetInputsInteractive=interactive;
+        }
+        return runtimeTierCache;
+    }
+    RuntimeBudget.Outputs budgetState(){ return runtimeTier(SystemClock.elapsedRealtime(), false); }
+    boolean ocrReuseAllowed(){ return runtimeTier(SystemClock.elapsedRealtime(), false).ocrStaticReuse(); }
+    private void applyRenderCaps(){
+        if(mascot==null)return;
+        mascot.setCadenceEnabled(RuntimeFlags.defaultOn(store, RuntimeFlags.RENDER_CADENCE));
+        if (!RuntimeFlags.defaultOn(store, RuntimeFlags.RENDER_CADENCE)) return;
+        int[] caps=RuntimeBudget.renderCaps(runtimeTier(SystemClock.elapsedRealtime(), false));
+        mascot.setRenderCaps(caps[0], caps[1], caps[2]);
+    }
+
+    /** AdaptiveTurbo inputs for one decision; reads device state once per call. */
+    private AdaptiveTurbo.Signals turboSignals(long at){
         PowerManager power=getSystemService(PowerManager.class);
         android.os.BatteryManager battery=getSystemService(android.os.BatteryManager.class);
         int charge=battery==null?-1:battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
@@ -1344,7 +1427,21 @@ public final class MuseOverlay extends Service {
         // Static backoff is driven by Cognition's consecutive-unchanged streak (3rd/6th frames -> 10/20 s).
         // ScreenChangeAnalyzer only adds visual/important triggers; STATIC here would force backoff from frame 1.
         boolean unchanged=cognition.unchangedFrames()>=1;
-        var signals=new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
+        return new AdaptiveTurbo.Signals(audio,visual,important,unchanged,conserve,thermal,batteryLow,backpressure);
+    }
+    /** Preview: no AdaptiveTurbo state or decision-counter change (safe on reschedule-only wakes). */
+    private long turboDelayPreview(long configured,long at){
+        if(!turboEnabled())return 0;
+        var signals=turboSignals(at);
+        long next=turbo.preview(configured,signals,at);
+        adaptiveMode=AdaptiveTurbo.mode(signals,next);
+        adaptiveInterval=next;
+        return next;
+    }
+    /** Commit: called once per real capture under Adaptive Turbo (or every call when preview optimization is off). */
+    private long turboDelay(long configured,long at){
+        if(!turboEnabled())return 0;
+        var signals=turboSignals(at);
         long next=turbo.next(configured,signals,at);
         adaptiveMode=AdaptiveTurbo.mode(signals,next);
         adaptiveInterval=next;
@@ -1355,6 +1452,11 @@ public final class MuseOverlay extends Service {
             default -> normalDecisions++;
         }
         return next;
+    }
+    /** Scheduling delay: pure preview when the flag is on, legacy mutating call when the flag is off. */
+    private long nextTurboDelay(long configured, long at){
+        if (!turboEnabled()) return 0;
+        return RuntimeFlags.defaultOn(store, RuntimeFlags.TURBO_PREVIEW) ? turboDelayPreview(configured, at) : turboDelay(configured, at);
     }
     /** PerceptionPacket v1 for one frame: facts, uncertain emotion hypothesis and the conflict abstention flag. */
     private PerceptionPacket.Packet packetFor(ScreenAccess.Frame frame,AutonomyBridge.Observation obs,java.util.Set<String> cats,
@@ -1473,7 +1575,7 @@ public final class MuseOverlay extends Service {
         }
     }
     private void scheduleNarrativeSave() { main.removeCallbacks(saveNarrative); main.postDelayed(saveNarrative, 30000); }
-    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();}
+    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();PlaybackService.kick();}
 
     // A transition can happen while the IME is still open or before the service binds.
     // Re-arm only a missing observation. Do not reset the debounce timer on static screens.
@@ -1484,7 +1586,8 @@ public final class MuseOverlay extends Service {
                 String app=ScreenAccess.active.foregroundApp();
                 if(!app.isEmpty() && (!main.hasCallbacks(observe) || !app.equals(packageHint)))schedule(app);
             }
-            main.postDelayed(this,conserveObservationPower()?30000:10000);
+            main.postDelayed(this, RuntimeFlags.defaultOn(store, RuntimeFlags.POLL_KICK) ? 20000
+                    : (conserveObservationPower() ? 30000 : 10000));
         }
     };
 
@@ -1535,6 +1638,7 @@ public final class MuseOverlay extends Service {
         // System overlays and notifications emit their own events. Recheck the actual window before using a frame.
         if (!pkg.equals(packageHint)) {
             if(!ScreenAccess.active.stillOn(pkg))return;
+            if(ScreenAccess.active!=null)ScreenAccess.active.invalidateOcrCache();
             resetScene();
             cancelObservation();
             packageHint = pkg;
@@ -1544,16 +1648,27 @@ public final class MuseOverlay extends Service {
                             .addCategory(android.content.Intent.CATEGORY_HOME),
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
             atHome=launcher!=null && launcher.activityInfo!=null && pkg.equals(launcher.activityInfo.packageName);
+            PlaybackService.kick();
         }
         long now = SystemClock.elapsedRealtime();
         if (firstChangeAt == 0) firstChangeAt = now;
         changeAt = now;
         windowRetries = 0;
-        main.removeCallbacks(observe);
         long settle = Rules.observationDelay(now, firstChangeAt);
         if (lively() && Ai.flash(store) && !conserveObservationPower())
             settle = Math.min(settle, Math.max(0, Math.min(1500, 5000 - (now - firstChangeAt))));
-        main.postDelayed(observe, settle);
+        if (!RuntimeFlags.defaultOn(store, RuntimeFlags.LEAD_EDGE_DEBOUNCE)) {
+            main.removeCallbacks(observe);
+            main.postDelayed(observe, settle);
+            return;
+        }
+        // Leading-edge debounce: New events pull a pending observation no later, never postpone the first settled capture.
+        long dueAt = now + settle;
+        if (!main.hasCallbacks(observe) || observeDueAt == 0 || dueAt < observeDueAt) {
+            main.removeCallbacks(observe);
+            observeDueAt = dueAt;
+            main.postDelayed(observe, settle);
+        }
     }
     private void saveLife() { LifeHost.save(this); }
 
@@ -1573,6 +1688,7 @@ public final class MuseOverlay extends Service {
         if (chat != null) chat.stop();
         cancelObservation();
         resetScene();
+        if (ScreenAccess.active != null) ScreenAccess.active.invalidateOcrCache();
         memoryCandidate = "";
         hideBubble();
         if (store.flag("observe")) state("観察待機中");
@@ -1580,6 +1696,7 @@ public final class MuseOverlay extends Service {
     private void cancelObservation() {
         generation++;
         main.removeCallbacks(observe);
+        observeDueAt = 0;
         if (observationJob != null) observationJob.cancel();
         observationJob = null;
         firstChangeAt = 0;
@@ -1610,6 +1727,7 @@ public final class MuseOverlay extends Service {
     }
 
     private void observeScreen() {
+        observeDueAt = 0;
         firstChangeAt = 0;
         if (!eligible() || PhoneTools.running()) return;
         if (observationJob != null) {
@@ -1635,7 +1753,8 @@ public final class MuseOverlay extends Service {
         String viewing = viewingStatus();
         // Before the first classification a video may have no view events (SurfaceView).
         // Adaptive Turbo (Phase 3): 3 s base / 1.1-1.5 s burst / 10-20 s static / forced slow; degrades to the old cadence.
-        long normalSample = turboEnabled() ? turboDelay(configuredMs,SystemClock.uptimeMillis())
+        // Preview only when enabled: a reschedule-only wake must not advance AdaptiveTurbo state.
+        long normalSample = turboEnabled() ? nextTurboDelay(configuredMs,SystemClock.uptimeMillis())
                 : cognition.interval(samplePeriod(viewing,conserve,minimum),SystemClock.uptimeMillis());
         // A real accessibility change can end static-screen backoff. Never advance the AI budget.
         long sampleInterval = (!conserve && normalSample > 0 && changeAt > lastScreenSample && lively() && Ai.flash(store)
@@ -1648,6 +1767,8 @@ public final class MuseOverlay extends Service {
             return;
         }
         boolean evaluateNow = Rules.remainingInterval(now, lastEvaluation, minimum) == 0;
+        // Commit the AdaptiveTurbo decision exactly once per real capture when preview purity is enabled.
+        if (turboEnabled() && RuntimeFlags.defaultOn(store, RuntimeFlags.TURBO_PREVIEW)) turboDelay(configuredMs, SystemClock.uptimeMillis());
         lastScreenSample = now;
 
         int attempt = generation;
@@ -1672,7 +1793,7 @@ public final class MuseOverlay extends Service {
                 state("観察待機中");
             }
             if(attempt==generation && sampleInterval>0 && !main.hasCallbacks(observe))
-                main.postDelayed(observe,turboEnabled()?turboDelay(configuredMs,SystemClock.uptimeMillis())
+                main.postDelayed(observe,turboEnabled()?nextTurboDelay(configuredMs,SystemClock.uptimeMillis())
                         :cognition.interval(10000,SystemClock.uptimeMillis()));
         }, failure -> {
             if (attempt != generation) return;
@@ -1830,7 +1951,7 @@ public final class MuseOverlay extends Service {
     private void scheduleReplay(String activity, long fallback) {
         if (main.hasCallbacks(observe)) return;
         long replay = samplePeriod(activity,conserveObservationPower(),20000);
-        main.postDelayed(observe, replay > 0 ? (turboEnabled()?turboDelay(0,SystemClock.uptimeMillis())
+        main.postDelayed(observe, replay > 0 ? (turboEnabled()?nextTurboDelay(0,SystemClock.uptimeMillis())
                 :cognition.interval(replay,SystemClock.uptimeMillis())) : fallback);
     }
     /** Long quiet stretches in a game or study build shared concentration instead of chatter. */

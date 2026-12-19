@@ -21,6 +21,16 @@ public final class PlaybackService extends Service {
 
     private YamNet yam;
     private PlaybackWords words;
+    // Runtime optimization D(5): retain VAD/YAMNet/SenseVoice across short pauses; unload after 300 s idle.
+    private SileroVadGate retainedVadGate;
+    private final VadSilenceGate vadSilenceGate=new VadSilenceGate();
+    private final AudioBlockPool blockPool=new AudioBlockPool(24);
+    private long pausedAt;
+    private static final long ENGINE_IDLE_UNLOAD_MS=300_000L;
+    private static final long POLL_MS=3_000L;
+    private static volatile PlaybackService active;
+    private boolean pollScheduled;
+    private final Runnable pollRunnable=()->{pollScheduled=false;pollOnce();};
     /** Phase 9 item 4: route/AEC aware echo guard. Current capture is playback-only (no microphone path). */
     private final AudioEchoGuard echoGuard=new AudioEchoGuard();
     private volatile AudioEchoGuard.Decision echoDecision;
@@ -44,7 +54,8 @@ public final class PlaybackService extends Service {
             projection.registerCallback(new MediaProjection.Callback(){
                 @Override public void onStop(){shutdown();stopSelf();}
             },main);
-            poll();
+            active=this;
+            pollOnce();
         }catch(Exception e){failed();}
         return START_NOT_STICKY;
     }
@@ -66,8 +77,15 @@ public final class PlaybackService extends Service {
     private void pause(){
         running=false;session.stop();
         echoGuard.reset();echoDecision=null;
+        pausedAt=SystemClock.uptimeMillis();
+        if(retainedVadGate!=null)retainedVadGate.reset();
+        vadSilenceGate.reset();
+        if (!Store.get(this).prefs.getBoolean(RuntimeFlags.AUDIO_RETENTION, true)) unloadEngines();
+    }
+    private void unloadEngines(){
         if(yam!=null){yam.close();yam=null;}
         if(words!=null){words.close();words=null;}
+        if(retainedVadGate!=null){retainedVadGate.close();retainedVadGate=null;}
     }
     /** Output route and AEC availability, used only to classify audio; no microphone is captured by PlaybackService. */
     private AudioEchoGuard.Route detectRoute(){
@@ -97,9 +115,27 @@ public final class PlaybackService extends Service {
             return true;
         }catch(Exception unavailable){return false;}
     }
-    private void poll(){
+    /** Event-driven wake from MuseOverlay (app change, screen on/off, user speech) without restarting the timer chain. */
+    static void kick(){
+        PlaybackService service=active;
+        if(service==null)return;
+        service.main.post(()->{
+            if(service.closed)return;
+            service.main.removeCallbacks(service.pollRunnable);
+            service.pollScheduled=false;
+            service.pollOnce();
+        });
+    }
+    private void schedulePoll(long delayMs){
+        if(closed || pollScheduled)return;
+        pollScheduled=true;
+        main.postDelayed(pollRunnable,delayMs);
+    }
+    private void pollOnce(){
         if(closed)return;
         if(MuseOverlay.active==null || !Store.get(this).flag("observe")){shutdown();stopSelf();return;}
+        if(!running && pausedAt>0 && SystemClock.uptimeMillis()-pausedAt>=ENGINE_IDLE_UNLOAD_MS
+                && (yam!=null || words!=null || retainedVadGate!=null)) unloadEngines();
         var access=ScreenAccess.active;
         String next=access==null?"":access.foregroundApp();
         if(!next.isEmpty() && !Store.get(this).permitted(next))next="";
@@ -116,7 +152,8 @@ public final class PlaybackService extends Service {
             var bound=config;
             new Thread(()->capture(token,bound),"EngawaPlayback").start();
         }
-        main.postDelayed(this::poll,750);
+        // 3 s safety poll when the optimization flag is on; all real transitions call kick() and resume immediately.
+        schedulePoll(Store.get(this).prefs.getBoolean(RuntimeFlags.POLL_KICK, true) ? POLL_MS : 750);
     }
     /** One 250 ms PCM block for a consumer channel (read-only after the capture thread publishes it). */
     private record Block(short[] pcm,long start,long end,boolean active){}
@@ -126,7 +163,11 @@ public final class PlaybackService extends Service {
     @android.annotation.SuppressLint("MissingPermission")
     private void capture(int token,AudioPlaybackCaptureConfiguration bound){
         AudioRecord record=null;
-        SileroVadGate gate=null;
+        SileroVadGate localGate=null;
+        boolean retain=Store.get(this).prefs.getBoolean(RuntimeFlags.AUDIO_RETENTION,true);
+        AudioBlockPool pool=Store.get(this).prefs.getBoolean(RuntimeFlags.AUDIO_BLOCK_POOL,true)?blockPool:null;
+        boolean useSilenceGate=Store.get(this).prefs.getBoolean(RuntimeFlags.VAD_SILENCE_GATE,true);
+        boolean thermalBudget=Store.get(this).prefs.getBoolean(RuntimeFlags.THERMAL_BUDGET,true);
         try{
             record=new AudioRecord.Builder().setAudioPlaybackCaptureConfig(bound)
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000)
@@ -135,9 +176,20 @@ public final class PlaybackService extends Service {
             record.startRecording();
             var sound=new SoundWindow();
             boolean installed=SoundModel.yam(this).isFile(), asr=SoundModel.ready(this);
-            // Silero VAD v5 through the bundled sherpa-onnx AAR; missing model or failure keeps the -49 dB energy gate.
-            gate=SileroVadGate.of(SileroVad.open(this));
-            final SileroVadGate vadGate=gate;
+            // Silero VAD v5: retained across pauses when enabled; missing model or failure keeps the -49 dB energy gate.
+            SileroVadGate vadGate;
+            if(retain){
+                synchronized(this){
+                    if(retainedVadGate==null || (!retainedVadGate.available() && SoundModel.vadReady(this)))
+                        retainedVadGate=SileroVadGate.of(SileroVad.open(this));
+                    retainedVadGate.reset();
+                    vadGate=retainedVadGate;
+                }
+            }else{
+                localGate=SileroVadGate.of(SileroVad.open(this));
+                vadGate=localGate;
+            }
+            vadSilenceGate.reset();
             aecAvailable=AcousticEchoCanceler.isAvailable();
             echoRoute=detectRoute();
             boolean priority=false;
@@ -154,12 +206,17 @@ public final class PlaybackService extends Service {
                 // Phase 8: audio events are intervals on the same uptimeMillis clock as video observations. A block is
                 // [blockStart, blockEnd]; the UI/acoustic/memory timestamps use the content start, not post-decode time.
                 long blockStart=SystemClock.uptimeMillis();
-                short[] block=new short[4000];
+                short[] block=pool!=null?pool.acquire():new short[4000];
                 int n=record.read(block,0,block.length);
                 if(n!=block.length)throw new IllegalStateException();
                 long blockEnd=SystemClock.uptimeMillis();
                 var cue=sound.analyze(block);
-                var vad=vadGate.accept(block);
+                SileroVadGate.State vad;
+                if(useSilenceGate){
+                    int peak=0;
+                    for(short sample16:block){int v=sample16;if(v<0)v=-v;if(v>peak)peak=v;}
+                    vad=vadSilenceGate.onBlock(peak/32768f)?SileroVadGate.State.quiet():vadGate.accept(block);
+                }else vad=vadGate.accept(block);
                 boolean active=vad.available()?vad.active():cue.busy();
                 echoDecision=echoGuard.observe(blockStart,new AudioEchoGuard.Inputs(false,aecAvailable,echoRoute,
                         active,vad.available()?vad.probability():(cue.busy()?.5:0),cue.db(),0,-90,false,0,vad.onset()));
@@ -168,7 +225,12 @@ public final class PlaybackService extends Service {
                 boolean important=priority;
                 if(sample!=null)priority=false;
                 long at=blockStart;
-                if(installed && Store.get(this).flag("yamnet"))AudioFanout.offer(yamQueue,new Block(block,blockStart,blockEnd,active),blockEnd);
+                boolean yamOffered=false;
+                if(installed && Store.get(this).flag("yamnet")){
+                    AudioFanout.offer(yamQueue,new Block(block,blockStart,blockEnd,active),blockEnd);
+                    yamOffered=true;
+                }
+                if(!yamOffered && pool!=null)pool.release(block);
                 if(asr && sample!=null){
                     long phraseEnd=blockEnd;
                     long phraseStart=phraseEnd-Math.max(0,sample.length*1000L/16000L);
@@ -188,35 +250,46 @@ public final class PlaybackService extends Service {
                         MuseOverlay.active.vad(app,blockStart,vad);
                     });
                 }
-                if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy);
-                if(asr && asrQueue.depth()>0 && asrBusy.compareAndSet(false,true))drainAsr(token,asrQueue,asrBusy);
+                if(installed && yamQueue.depth()>0 && yamBusy.compareAndSet(false,true))drainYam(token,yamQueue,yamBusy,pool,thermalBudget);
+                if(asr && asrQueue.depth()>0 && asrBusy.compareAndSet(false,true))drainAsr(token,asrQueue,asrBusy,thermalBudget);
             }
         }catch(Exception e){main.post(()->{if(session.current(token))failed();});}
-        finally{if(gate!=null)gate.close();if(record!=null)record.release();}
+        finally{if(localGate!=null)localGate.close();if(record!=null)record.release();}
     }
     /** Pushes bounded blocks to YamNet on the main thread; inference stays on YamNet's single worker. */
-    private void drainYam(int token,AudioFanout.Channel<Block> queue,java.util.concurrent.atomic.AtomicBoolean busy){
+    private void drainYam(int token,AudioFanout.Channel<Block> queue,java.util.concurrent.atomic.AtomicBoolean busy,
+                          AudioBlockPool pool,boolean thermalBudget){
         main.post(()->{
             try{
                 Block item;
                 while(session.current(token) && (item=queue.poll())!=null){
-                    if(!allowed())break;
-                    if(item==null || MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
-                    if(SystemClock.uptimeMillis()-item.end()>2000)continue;
-                    if(yam==null)yam=new YamNet(SoundModel.yam(this));
-                    final Block block=item;
-                    yam.push(block.pcm(),block.start(),block.active(),"ゲーム".equals(MuseOverlay.active.viewingStatus()),hits->{
-                        if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
-                    });
+                    try{
+                        if(!allowed())break;
+                        if(MuseOverlay.active==null || MuseOverlay.active.conserveObservationPower())continue;
+                        if(SystemClock.uptimeMillis()-item.end()>2000)continue;
+                        int interval;
+                        if(thermalBudget){
+                            var budget=MuseOverlay.active.budgetState();
+                            if(budget==null || budget.yamnetIntervalMs()<=0)continue;
+                            interval=budget.yamnetIntervalMs();
+                        }else interval="ゲーム".equals(MuseOverlay.active.viewingStatus())?1500:1000;
+                        if(yam==null)yam=new YamNet(SoundModel.yam(this));
+                        final Block block=item;
+                        yam.push(block.pcm(),block.start(),block.active(),interval,hits->{
+                            if(session.current(token) && allowed())MuseOverlay.active.acoustic(app,block.start(),hits);
+                        });
+                    }finally{
+                        if(pool!=null)pool.release(item.pcm());
+                    }
                 }
             }finally{
                 busy.set(false);
-                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy);
+                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainYam(token,queue,busy,pool,thermalBudget);
             }
         });
     }
     /** Offers VAD-gated utterances to PlaybackWords; SenseVoice decodes on its own worker thread. */
-    private void drainAsr(int token,AudioFanout.Channel<Phrase> queue,java.util.concurrent.atomic.AtomicBoolean busy){
+    private void drainAsr(int token,AudioFanout.Channel<Phrase> queue,java.util.concurrent.atomic.AtomicBoolean busy,boolean thermalBudget){
         main.post(()->{
             try{
                 Phrase item;
@@ -226,6 +299,14 @@ public final class PlaybackService extends Service {
                             || !Store.get(this).flag("playbackWords") || getSystemService(PowerManager.class).isPowerSaveMode()){
                         asrStats.dropped(1);
                         continue;
+                    }
+                    if(thermalBudget){
+                        var budget=MuseOverlay.active.budgetState();
+                        if("off".equals(budget.asrMode())
+                                || ("priority".equals(budget.asrMode()) && !item.priority())){
+                            asrStats.dropped(1);
+                            continue;
+                        }
                     }
                     if(SystemClock.uptimeMillis()-item.end()>8500){
                         asrStats.dropped(1);
@@ -240,13 +321,14 @@ public final class PlaybackService extends Service {
                 }
             }finally{
                 busy.set(false);
-                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainAsr(token,queue,busy);
+                if(session.current(token) && queue.depth()>0 && busy.compareAndSet(false,true))drainAsr(token,queue,busy,thermalBudget);
             }
         });
     }
     private void shutdown(){
         if(closed)return;
-        closed=true;pause();main.removeCallbacksAndMessages(null);
+        closed=true;pause();unloadEngines();main.removeCallbacks(pollRunnable);main.removeCallbacksAndMessages(null);pollScheduled=false;
+        if(active==this)active=null;
         if(MuseOverlay.active!=null)MuseOverlay.active.clearAudio();
         if(projection!=null)projection.stop();
     }

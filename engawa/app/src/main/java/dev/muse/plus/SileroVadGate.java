@@ -27,6 +27,8 @@ final class SileroVadGate {
     record State(boolean available, boolean speech, boolean onset, boolean offset, boolean turnGap,
                  boolean gapArmed, float probability, int speechMs, int silenceMs) {
         static State unavailable() { return new State(false, false, false, false, false, false, 0f, 0, 0); }
+        /** The model was skipped on digital silence by VadSilenceGate: treated as available silence. */
+        static State quiet() { return new State(true, false, false, false, false, false, 0f, 0, 0); }
         /** Speech active for phrase segmentation (short pauses below minSilence are bridged). */
         boolean active() { return available && speech; }
         /** A speaker turn gap happened within the last closed phrase (persists until speech resumes). */

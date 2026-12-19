@@ -46,6 +46,8 @@ final class PlaybackWords {
     private String previous="";
     private long previousEnd;
     private volatile long decodeMs;
+    // Runtime optimization D(5): reusable worker-thread float buffer (one decode at a time).
+    private float[] floatScratch=new float[0];
     boolean loaded(){return queue.depth()>1 || decodeMs>3000;}
     int pending(){return queue.depth();}
     void start(Context c,short[] pcm,Consumer<Result> callback){
@@ -91,8 +93,9 @@ final class PlaybackWords {
                 }
                 if(closed)return;
                 var stream=engine.createStream();
+                float[] samples=floatScratch;
+                if(samples.length<pcm.length){samples=new float[pcm.length];floatScratch=samples;}
                 try{
-                    float[] samples=new float[pcm.length];
                     for(int i=0;i<pcm.length;i++)samples[i]=pcm[i]/32768f;
                     stream.acceptWaveform(samples,16000);
                     engine.decode(stream);
@@ -115,7 +118,10 @@ final class PlaybackWords {
                         if(stats!=null)stats.delivered(Math.max(0,android.os.SystemClock.uptimeMillis()-clip.end()),decodeSpent);
                         clip.delivery().accept(result);
                     });
-                }finally{stream.release();}
+                }finally{
+                    java.util.Arrays.fill(samples,0,pcm.length,0f);
+                    stream.release();
+                }
             }catch(RuntimeException | LinkageError | OutOfMemoryError e){
                 main.post(()->{if(!closed)android.widget.Toast.makeText(context,"端末内音声認識を停止しました",android.widget.Toast.LENGTH_LONG).show();});
                 int pending=queue.depth();
