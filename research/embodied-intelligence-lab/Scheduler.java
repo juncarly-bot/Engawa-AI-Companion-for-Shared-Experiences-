@@ -6,6 +6,7 @@ import java.nio.file.*;
 
 /** Research only. All times use one monotonic millisecond clock. */
 final class Scheduler {
+    static String omit="";
     static Map<String,Meta> library=new LinkedHashMap<>();
     record Meta(int length,boolean interruptible,int cool,String emotion){}
     static JSONObject light,extra;
@@ -60,6 +61,7 @@ final class Scheduler {
     }
     static boolean victory(String id){return id.equals("win")||id.startsWith("victory");}
     void clear(){
+        reason="待機";
         track.clear();queue.clear();last.clear();history.clear();seen.clear();active=null;
         reflex.reset();presence.reset();motor.clear();affect.reset();posture=new ViewingPosture();
         cue=null;path="expressions/idle";gazeY=lift=tilt=secondary=0;talkEnded=-2000;glowUntil=blinkEnd=lookUntil=gazeUntil=end=0;side=vertical=0;talk=user=blink=false;
@@ -74,7 +76,6 @@ final class Scheduler {
         if(e.ms()<now)throw new IllegalArgumentException("out of order");
         now=e.ms();String k=e.kind();
         if(k.equals("stop")){clear();stopped=true;return;}
-        if(k.equals("prepare")&&mode=='D'){lookUntil=now+650;reason="発話準備";return;}
         if(stopped&&!k.equals("resume"))return;
         if(k.equals("switch")||k.equals("resume")){clear();stopped=false;}
         if(stopped)return;
@@ -123,7 +124,7 @@ final class Scheduler {
         int pri=loss||win?90:sound?85:listening?30:65;
         boolean alternative=false;
         if(now-last.getOrDefault(id,-100000L)<library.get(id).cool()&&!k.equals("correct")){
-            if(mode!='D'||!(win||loss)){blocked++;return;}
+            if(omit.equals("alternate")||mode!='D'||!(win||loss)){blocked++;return;}
             id=win?"victory":"sad";alternative=true;
             if(now-last.getOrDefault(id,-100000L)<library.get(id).cool()){blocked++;return;}
         }
@@ -131,7 +132,7 @@ final class Scheduler {
         if(amp<=0)return;
         if(active!=null&&now<end){
             if(pri<active.priority()||!active.interruptible()||now-active.start()<active.min()){
-                if(mode=='D'&&(win||loss)&&pri>=active.priority()&&end-now<=3200){
+                if(!omit.equals("defer")&&mode=='D'&&(win||loss)&&pri>=active.priority()&&end-now<=3200){
                     queue.clear();
                     Meta meta=library.get(id);
                     queue.add(clip(id,e.evidence(),end,meta.length(),pri,amp));
@@ -227,7 +228,7 @@ final class Scheduler {
             owner="";target="正面";angle=lift=tilt=glow=mouth=breath=intensity=gazeY=secondary=0;blink=false;
             x=y=v=vy=0;return;
         }
-        advance();idle();
+        advance();if(!omit.equals("idle"))idle();
         boolean focus=mode=='D'&&(now<lookUntil&&queue.isEmpty()&&(active==null||active.id().equals("nod")));
         boolean facingUser=talk||user||focus||now-talkEnded<1500;
         boolean located=side!=0&&now<gazeUntil;

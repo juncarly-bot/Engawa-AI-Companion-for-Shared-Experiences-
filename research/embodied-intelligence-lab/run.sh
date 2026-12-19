@@ -17,3 +17,4 @@ if ! command -v javac >/dev/null;then
 fi
 "${compiler[@]}" -encoding UTF-8 -cp "$jar" -d .build .build/*.java "$J"/{BodyMotion,BodyReflex,BodyPresence,EmotionContinuity,ViewingPosture,RuntimeBudget,MascotTrack,Expansion}.java *.java
 java -Xms64m -Xmx192m -ea -cp ".build:$jar" dev.muse.plus.Lab "$@"
+python3 diagnostics.py

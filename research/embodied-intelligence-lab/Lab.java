@@ -100,6 +100,15 @@ class Lab {
                 all.write(summary,""+m);all.write(abl,switch(m){case 'A'->"phase11-components";case 'B'->"arbitration";case 'C'->"plus-sequences";default->"plus-attention-tail-idle";});
             }
         }
+        try(var out=new PrintWriter("isolation.csv");var sink=new PrintWriter(java.io.Writer.nullWriter())){
+            out.println(HEADER);
+            for(String removed:List.of("alternate","defer","idle")){
+                Scheduler.omit=removed;Stats stats=new Stats();
+                for(Scene scene:scenes) replay(scene,'D',stats,sink);
+                stats.write(out,"D-without-"+removed);
+            }
+            Scheduler.omit="";
+        }
         Files.writeString(Path.of("preview-data.js"),"const scenes="+rows+";\n");
     }
     static void staticRun()throws Exception{

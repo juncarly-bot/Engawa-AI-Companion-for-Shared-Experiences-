@@ -1,0 +1,4 @@
+model,matched,probes,rate,reversal,overlapRequests,sameEvidenceClipReplay,earlyCut,invalidId,repeatInsideCooldown,lipConflictTicks,proxyOverflowTicks,drawRequests,starts,rejected,matchLatencyN,p95MatchMs
+D-without-alternate,55,56,0.982,0,0,0,2,0,0,0,0,8154,92,1,34,2050
+D-without-defer,55,56,0.982,0,0,0,2,0,0,0,0,8185,93,1,34,633
+D-without-idle,56,56,1.0,0,0,0,2,0,0,0,0,6488,56,0,35,2050
