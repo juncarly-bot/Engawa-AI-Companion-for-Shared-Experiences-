@@ -97,3 +97,48 @@ runtime `73e3a1c…`, quality `a355cb5…`, long-video `669436f…`（フル SHA
 | 実機（Motorola edge 40 / Android 14+）検証 | 未検証 | 全項目（実機 OCR/ASR/VAD/AEC、再生音キャプチャ可否、60 fps、電池・発熱、実時間 30/60 分、実 SQLite 長期性能）。 |
 | 実 DeepSeek API の費用・品質・キャッシュ | 未検証 | 承認済み予算でのみ実施。 |
 | 長期（8 時間 / 30 日 / 365 日）の**仮想時間**検証 | 検証済み（JVM・Android 15 エミュレーター） | 実時間ではない。実時間は 15/31/61 分をエミュレーターで実施（`END_TO_END_TEST_REPORT.md`）。 |
+
+---
+
+## 7. Phase 12 追記（2026-12-19 時点）
+
+参照研究: `research/cognitive-intelligence-lab` = `6b18f76188d28f4b48adbb2d1f74da5944669165`、`research/continuous-independent-audit` = `b8cc166039ad47b6fe6458f94884865e051bd12f`、`research/active-perception-stage8` = `89138cc20f46084bb87378edcc73862773f64f8c`。Stage 9 の研究成果物・ブランチは存在しない。
+
+### 7.1 個人適応（Cognitive Intelligence Lab）
+
+| 研究成果 | 分類 | 根拠・備考 |
+|---|---|---|
+| `PersonalAdaptation.Controller` + `EmaStrategy(0.25, 0.20)` | **本番接続済み（オプトイン・既定 OFF）** | 研究の drift 回復 8 日・遅延精度 1.000 を根拠に採用。`AdaptiveProfile` が `PersonalAdaptationPort` を実装し、`adaptationEnabled` で有効化した場合のみ動作。JVM 7 件・端末 3 件で検証。 |
+| 明示設定優先・沈黙/無反応の非学習・未知の棄権・pause・delete/hidden | 本番接続済み（オプトイン内） | 研究の安全契約をそのまま維持。`AdaptationSignalParser` は明示的好み・スタイル指示のみ抽出。UI から確認・訂正・削除・停止・全消去が可能。 |
+| 個人適応の状態永続化（研究では未実装） | 本番接続済み（オプトイン内） | `adaptation:v1` として端末内 SQLite（narrative 行）へ JSON 保存。再起動後も明示設定・学習値・根拠・hidden・pause を継続。`clearEpoch` ガード。 |
+| ポートの実行時適用（`timingScale` / `priorityWeight` / `allowSpontaneous` / `allowDuringFocus` / `toneHint`） | 本番接続済み（オプトイン内） | `PersonalityLayer`・`MuseOverlay` の反射抑制、`ChatPanel` の文脈注入、`AutonomyHost` の `PersonalityLayer` 接続。OFF 時は中立値で既存挙動不変。 |
+| 8 戦略すべて（Bayesian / contextual bandit / DLTS 等）の採用 | 未採用 | EMA の単一戦略のみ採用。研究全体の置換はしない。 |
+| ユーモア・感情表現など他ドメイン | 未接続 | Phase 12 要件の話す頻度・説明の詳しさ・集中時の接し方・話題の好みのみ。 |
+| 実ユーザーでの個人適応評価 | 未検証 | 研究も合成のみ。実ユーザー評価はプライバシー方針により実施しない。 |
+| 実 DeepSeek API を通した個人適応の会話品質 | 未検証 | モック検証のみ。実 API は承認前 0 回・$0（`API_EVALUATION_PROTOCOL.md`）。 |
+
+### 7.2 世界モデル・共同体験の品質改善（Phase 11 成果の拡張）
+
+| 研究成果・機能 | 分類 | 根拠・備考 |
+|---|---|---|
+| `WorldModelSession` の注目遷移ハイライト（信念更新・矛盾・予測的中/失敗・伏線回収・問い解決・重要人物再登場） | 本番接続済み（実行時表示） | 既存アニメーション ID（`realization` / `debate` / `nod` / `emotional_silence` / `curious_lean`）のみへ対応付け。`MuseOverlay` が画面観察後に drain し、発話抑止時も身体反応を実行。JVM 2 件で検証。 |
+| `Predictions` の HIT/MISS 結果を世界モデル予測台帳へブリッジ | 本番接続済み | `MuseOverlay` の `recordPredictionOutcome` 経由。予測外れは `emotional_silence`、的中は `nod`。 |
+| 重要人物再登場の身体反応 | 本番接続済み | `v3StoryNote` の再登場検出から `WorldModelSession.noteKeyPersonReappearance` → `curious_lean`。 |
+| `spoken=0` 原因分離（Phase 11 30 分試験） | 検証済み（JVM 診断） | オフライン計数モデルは発話テキストを返さず、端末内フォールバック 1 件が `PersonalityLayer` の `PERSONALITY_TEMPLATE_PREFIX` で抑制されていた。`CoViewingDirector` の調整は 0。詳細 `CO_VIEWING_QUALITY_REPORT.md`。 |
+| 30/60/120 分 仮想時間試験（世界モデル＋反射抑制＋個人適応） | 検証済み（JVM 仮想時間） | 実時間・実機ではない。`Phase12CoViewingLongRunTest`。 |
+| 実機での反応品質・没入感・実動画/ゲーム | 未検証 | 手順 `PHASE12_DEVICE_TEST_PROCEDURE.md`。 |
+
+### 7.3 Stage 9 モデル契約・feature flag
+
+| 項目 | 分類 | 根拠・備考 |
+|---|---|---|
+| `Stage9ModelContract`（capability 別モデル契約・fail-closed ゲート） | 準備済み（実行時は既存フォールバックのみ） | `stage9Models` 既定 false。flag ON でも候補は非同梱・未検証のため必ず既存経路へフォールバック。SHA-256・ライセンス・端末検証・バージョン必須。`Ai` のチャットモデル選択にゲートを接続。 |
+| Stage 9 モデル本体・重み | 未受領・未同梱 | リモートに Stage 9 成果物なし。`Stage9ModelContractTest` で assets に stage9 ファイルがないことを確認。 |
+| 実機・実 API での Stage 9 品質 | 未検証 | モデルが存在しないため評価対象なし。 |
+
+### 7.4 実 DeepSeek API 評価ハーネス
+
+| 項目 | 分類 | 根拠・備考 |
+|---|---|---|
+| 評価ハーネス（10 ターン・自然さ/人格/物語/記憶/迎合/個人適応/トークン/キャッシュ/費用/頻度/遅延） | 検証済み（モック・ループバック） | `DeepSeekApiEvaluationPhase12Test`。モック 2 件成功、実 API ゲートは `SKIPPED (NO_API_KEY)`・0 回・$0。 |
+| 実 DeepSeek API 評価 | 未検証（承認待ち） | `ENGAWA_DEEPSEEK_EVAL_APPROVED=1` と API キーが必要。費用上限既定 $0.25。手順 `API_EVALUATION_PROTOCOL.md`。 |

@@ -122,3 +122,43 @@
 - アップグレード（0.5.1-preview → 本ビルド）・別鍵拒否・再インストール/JSON 取り込みは CI の
   `upgrade-from-051` で確認（ローカルは 0.5.1-preview APK が必要なため未実行）。
 - 実 DeepSeek API・実機・実データでの未検証事項は `PHASE10_ANDROID_REPORT.md` §7 を参照。
+
+
+---
+
+# Phase 12 追記: 個人適応・削除整合性・共同体験品質・Stage 9 契約（2026-12-19）
+
+> 実機（Motorola edge 40 / Android 14+）は未接続のため**未実施**。以下は JVM と Android 15 x86_64 エミュレーター（ローカル `emulator-5556`、320×640、Android 15 / API 35）および CI の結果。実機の性能・電池・発熱・実マイク/AEC・実再生音を保証しない。有料 API は 0 回・$0。
+
+## 8. ローカル Android 15 エミュレーター（`emulator-5556`）
+
+- 端末プロパティ: `ro.product.model=Android SDK built for x86_64`、`ro.build.version.release=15`、`sdk=35`、`wm size=320x640`、`abi=x86_64`。
+- インストール: `app-debug.apk`（ローカルビルド、108,690,309 bytes、SHA-256 `ef898992ca2bcbd6082b43d541e9720834996ee9cb194369214186097be82908`）と `app-debug-androidTest.apk`（SHA-256 `9942ba7823958548f0e167745f672a864f7fe2346d60aa0392cc72de5ab1cc12`）。
+- **`Phase12PersonalCompanionDeviceTest`: 3/3 成功（`OK (3 tests)`）**
+  - `adaptationPersistsAcrossRealRestartAndSupportsCorrectionDeletePauseAndClear`: 専用 SQLite DB でオプトイン既定 OFF・明示優先・沈黙/質問/無反応の非学習・再起動 7 回の永続化・訂正・hidden 削除・作品削除・本文削除・eraseAll・`clearAll` 後の prefs リセットと新 epoch を確認。
+  - `opinionLedgerWorldModelPredictionsAndNarrativePersistThenPurgeThroughStoreDeletion`: 実 SQLite で意見台帳・ledger・過去予測・共有記憶・未解決疑問/伏線・世界モデル予測/伏線の再起動永続化と、作品削除・単一記憶行削除・`clearAll` 後の同期削除を確認。
+  - `profileTabAdaptationUiInspectsCorrectsPausesAndTurnsOffWithoutNewSettings`: MainActivity の「人物」タブに既存セクションと個人適応カードが共存し、オプトイン→確認/訂正サブ画面→「簡潔（明示）」訂正→一時停止/再開→オフ、の UI 操作を確認。設定タブ・項目は増えていない。
+- **既存回帰サブセット 7 クラス: 18/18 成功（`OK (18 tests)`、`Time: 15.046`）**
+  - クラス: `Phase12PersonalCompanionDeviceTest`, `Phase11MemoryStage2DeviceTest`, `Phase10PersonalityDeviceTest`, `Phase10MemoryDeviceTest`, `Phase10LongHorizonDeviceTest`, `ActivityTest`, `StoreTest`。
+- 全端末テスト（PCM フィクスチャ・長時間試験・モデル依存スキップを含む）は CI で実行する（結果は §9）。
+
+## 9. Phase 12 CI（Android 15 エミュレーター・JVM・APK）
+
+- **実装コミット `4c778457b854a6ca30829610e4de28dd3a74f0a6` / CI run `50477435966`（2026-12-19T10:40:44Z〜10:46:12Z）: 全 4 ジョブ成功。**
+  - `debug-apk`: JVM 106 スイート / 538 テスト成功（失敗 0・エラー 0・スキップ 0）、lint 成功（0 errors / 40 warnings）、APK 生成 `Engawa-0.6.0-dev-4c77845-debug.apk`（**108,671,593 bytes**、SHA-256 `bc889e1922387c724a4f9f45bc27d7a40e0f53c626388430a2e3aea675459e01`、artifact id 17306185638、zip 47,889,913 bytes、v2 デバッグ署名）。詳細は `PHASE12_ANDROID_REPORT.md` §6.1。
+  - `android-tests`: Android 15 エミュレーターで **56 passed / 0 failed / 7 skipped**（63 テスト、Phase 11 の 60 から Phase 12 新規 3 件増）。画面フィクスチャ合格、周期字幕合格。スキップ 7 件は Phase 11 と同じモデル・長時間・fixture 依存（`AsrRealDecodeDeviceTest.realSenseVoiceDecodeLatencyAndDrops`, `CoViewingProductDeviceTest.thirtyMinuteCoViewingTrial`, `ContinuousSoakTest.continuousPerceptionSoak`, `Phase10EndToEndTrialDeviceTest.integratedRealTimeTrial`, `PlaybackTest.japanesePcmWithoutMicrophone`, `SileroVadDeviceTest.realModelLoadsInfersAndSeparatesSpeechFromSilence`, `WalkTest.tenMinutes`）。
+  - `upgrade-from-051`: 同一鍵更新 0.5.1-preview → 0.6.0-dev 合格（データ・設定・権限・予算・端末のみ設定・廃止モデル質問）、別鍵更新は `INSTALL_FAILED_UPDATE_INCOMPATIBLE` で拒否。
+  - `release-signed-apk`: secrets 未登録のため `signed=false`。
+  - 固定タグ `phase12-eval-20261219` は文書コミット先頭（Markdown のみ差分）に付与。
+
+## 10. 仮想時間・モック API 評価
+
+- `Phase12CoViewingLongRunTest` 仮想 30/60/120 分: 成功（`CO_VIEWING_QUALITY_REPORT.md` §3）。
+- `CoViewingQualityPhase12Test` 2 件成功: オフライン計数モデルは 30 分で候補 1・`PersonalityLayer` 無しで発話 1、`PersonalityLayer` 有りで `PERSONALITY_TEMPLATE_PREFIX` により 0（`CoViewingDirector` 調整 0）。スクリプトモデルでは 8〜9 件発話。世界モデルハイライトのマッピング・重複なし・再起動非再生を確認。
+- `DeepSeekApiEvaluationPhase12Test` 2 件成功: モック 10 ターン、`spoken=9/10`、`cacheHitRate=0.8214`、概算 `$0.001452`、自然さ/人格/迎合耐性 9/9、話題 8/8、長期記憶 1/1、ガード修復成功、個人適応 brief 遵守。実 API は `SKIPPED (NO_API_KEY)`・`paidCalls=0`・`costUsd=0.0`。
+
+## 11. 未検証
+
+- Motorola edge 40 実機: 未実施（`PHASE12_DEVICE_TEST_PROCEDURE.md`）。実機 SQLite の長期性能、実マイク/AEC、再生音キャプチャ、実ゲーム/アニメ/映画/読書/勉強、実時間 30/60/120 分、電池・発熱・FPS・PSS は未測定。
+- 実 DeepSeek API: 0 回・$0。品質・実トークン・キャッシュ率・実費用・体感遅延は未検証（`API_EVALUATION_PROTOCOL.md`）。
+- Stage 9 モデル: 研究成果物が存在しないため未評価（契約・flag・フォールバックのみ）。
