@@ -8,6 +8,8 @@ final class Mood {
     private static final float[] BASE = {0.48f, 0.62f, 0.68f, 0.52f, 0.24f, 0.48f, 0.48f, 0.15f, .25f, .55f};
     private static final float[] DURATION = {1.1f, .9f, 1.4f, 1.5f, .7f, .6f, 2, 1, 1.8f, 1.2f};
     private final Store store;
+    /** PS-03/PS-07: deletion generation at construction; a wiped generation can never write prefs back. */
+    private final long openedEpoch;
     private final float[] values = new float[BASE.length];
     private long updated;
     private MiruEmotionDynamics.State miru;
@@ -18,6 +20,7 @@ final class Mood {
 
     Mood(Context context) {
         store = Store.get(context);
+        openedEpoch = store.clearEpoch();
         long now = System.currentTimeMillis();
         miru = new MiruEmotionDynamics.State(store.prefs.getFloat("miru_valence", 0),
                 store.prefs.getFloat("miru_arousal", .2f), store.prefs.getLong("miru_updated", now));
@@ -174,6 +177,7 @@ final class Mood {
     }
 
     synchronized void save() {
+        if (store.clearEpoch() != openedEpoch) return; // stale generation: fail closed at the commit boundary
         var edit = store.prefs.edit().putLong("moodUpdated", updated);
         for (int i = 0; i < values.length; i++) edit.putFloat("mood_" + NAMES[i], values[i]);
         edit.apply();
@@ -181,6 +185,7 @@ final class Mood {
     }
 
     private void saveMiru() {
+        if (store.clearEpoch() != openedEpoch) return;
         store.prefs.edit().putFloat("miru_valence", (float) miru.valence())
                 .putFloat("miru_arousal", (float) miru.arousal()).putLong("miru_updated", miru.updatedAt()).apply();
     }

@@ -147,9 +147,7 @@ final class Ai {
         String image = (localMode ? store.flag("localVision") : cloudImage(store)) ? request.image : "";
         // Without the deepseekImages consent only the OCR/accessibility text is sent; images never go out implicitly.
         String screenText = request.screen;
-        String payload = autonomy ? request.user : new JSONObject().put("user_input", request.user)
-                .put("external_screen_data", share ? screenText : "")
-                .put("context_data", share ? request.memory : "").toString();
+        String payload = ApiPayload.build(request.task, request.user, request.screen, request.memory, share, autonomy);
         CharacterProfile profile = CharacterProfile.configured(store);
         boolean labPrompts = store.prefs.getBoolean("personalityLabPrompts", true);
         String system;
@@ -185,7 +183,7 @@ final class Ai {
                     .put("generationConfig", new JSONObject().put("maxOutputTokens", stream ? 1200 : 550));
             url += "/models/" + model + (stream ? ":streamGenerateContent?alt=sse" : ":generateContent");
         } else if (deepseek) {
-            body = selecting ? DeepSeekProtocol.selection(request.user,request.screen) : DeepSeekProtocol.request(model, system, payload, image, stream, DeepSeekProtocol.deliberate(request.task,request.user));
+            body = selecting ? DeepSeekProtocol.selection(Rules.redact(request.user), Rules.redact(request.screen)) : DeepSeekProtocol.request(model, system, payload, image, stream, DeepSeekProtocol.deliberate(request.task,request.user));
             // Research client limits (persona.py / client.py): 420 tokens for a thought, 768 for a reflection.
             if (autonomy) body.put("max_tokens", request.task.equals("think") ? 420 : 768);
             else if (labPrompts && "chat".equals(request.task))

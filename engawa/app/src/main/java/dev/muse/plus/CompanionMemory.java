@@ -24,6 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -56,9 +57,32 @@ final class CompanionMemory {
             return t;
         });
         store.memorySink(new Store.MemorySink() {
-            @Override public void onEntryChanged(long id) { worker.execute(() -> mirrorEntry(id)); }
-            @Override public void onEntryDeleted(long id) { worker.execute(() -> removeEntry(id)); }
-            @Override public void onCleared() { worker.execute(CompanionMemory.this::eraseAllInternal); }
+            @Override public void onEntryChanged(long id) {
+                long epoch = store.clearEpoch();
+                worker.execute(() -> { if (store.clearEpoch() == epoch) mirrorEntry(id); });
+            }
+            @Override public void onEntryDeleted(long id) {
+                long epoch = store.clearEpoch();
+                worker.execute(() -> {
+                    if (store.clearEpoch() != epoch) return;
+                    removeEntry(id);
+                    processPendingDeletions();
+                });
+            }
+            @Override public void onCleared() {
+                long epoch = store.clearEpoch();
+                long generation = safeEpisodeWipeGeneration();
+                wipePending = true;
+                worker.execute(() -> { if (store.clearEpoch() == epoch) eraseAllInternal(generation); });
+            }
+            @Override public void onClearedSynchronously(long generation) {
+                wipePending = true;
+                eraseAllDirect(generation);
+            }
+            @Override public void onDeletionPending(long generation, String title, String workKey, long[] entryIds) {
+                long epoch = store.clearEpoch();
+                worker.execute(() -> { if (store.clearEpoch() == epoch) processPendingDeletions(); });
+            }
         });
         worker.execute(this::initIfNeeded);
     }
@@ -70,6 +94,7 @@ final class CompanionMemory {
     private volatile AndroidSqliteStore episodicStore;
     private volatile EpisodicMemoryEngine engine;
     private volatile boolean ready;
+    private volatile boolean wipePending;
     private volatile String lastError = "";
     private Map<Long, Long> entryMap = new LinkedHashMap<>();
     private volatile String relationshipCache = "";
@@ -109,6 +134,15 @@ final class CompanionMemory {
                 st = new AndroidSqliteStore(store.context(), dbName);
                 episodicStore = st;
             }
+            // PS-02/PS-15 startup recovery: a durable full-wipe marker wins over rows already on disk. Erase the
+            // episodic DB BEFORE constructing the engine, so no constructor warm-load can make deleted memories
+            // recallable. Store-side state/prefs were already recovered by Store on open.
+            long wipeGen = store.episodeWipeGeneration();
+            if (wipeGen > 0) {
+                wipePending = true;
+                st.eraseAll();
+                entryMap = new LinkedHashMap<>();
+            }
             // Connect the Phase 9 legacy archive to the live runtime at the same time (previously tests-only).
             try { store.memoryArchive(); } catch (RuntimeException ignored) {}
             EngineConfig cfg = new EngineConfig();
@@ -126,35 +160,142 @@ final class CompanionMemory {
                 if (dst.isFile() && dst.length() > 0) cfg.rerankerWeightsFile = dst.getAbsolutePath();
             } catch (Exception ignored) { /* fall back to LightweightReranker defaults */ }
             EpisodicMemoryEngine eng = new EpisodicMemoryEngine(st, cfg);
+            boolean migrationOk = true;
             try {
                 LegacyMemoryMigrator.Result res = LegacyMemoryMigrator.migrate(st, eng,
                         store.rows("memory", 10000), System.currentTimeMillis(), null);
                 entryMap = new LinkedHashMap<>(res.mapping());
             } catch (Exception migrationFailed) {
+                migrationOk = false;
                 // The transaction was rolled back. Discard the in-memory engine state created inside it and reload
                 // only committed rows so the next retry (restart or explicit retry) starts clean.
                 try { eng.close(); } catch (Exception ignored) {}
                 eng = new EpisodicMemoryEngine(st, cfg);
                 lastError = "migration: " + migrationFailed.getMessage();
             }
+            // Pending work/entry tombstones and any mapping entry whose Store row is gone are applied before the
+            // engine is exposed as ready. If this fails, ready stays false and callers fail closed.
+            applyPendingDeletions(eng, true);
+            // A clearAll may have committed its durable marker while this engine was being built/migrated. The
+            // Store rows are already gone, so wipe anything that migration copied from an earlier snapshot.
+            long lateWipe = store.episodeWipeGeneration();
+            if (lateWipe > 0) {
+                eng.eraseAll();
+                entryMap = new LinkedHashMap<>();
+                if (migrationOk) store.completeEpisodeWipe(lateWipe);
+            }
             engine = eng;
+            wipePending = store.episodeWipeGeneration() > 0;
             ready = true;
             refreshCaches(eng, System.currentTimeMillis());
             return eng;
         }
     }
 
+    /**
+     * Fail-closed gate used by recall/prompt/write paths: settles durable wipe/work/entry tombstones before any
+     * read or write, and never returns a usable engine while a wipe is still pending.
+     */
+    private EpisodicMemoryEngine engineForUse() {
+        EpisodicMemoryEngine eng = ensureEngine();
+        long wipeGen = store.episodeWipeGeneration();
+        if (wipeGen > 0) {
+            wipePending = true;
+            store.recoverPendingFullWipe(wipeGen);
+            synchronized (eng) { eng.eraseAll(); }
+            entryMap = new LinkedHashMap<>();
+            relationshipCache = "";
+            engineCache = "";
+            store.completeEpisodeWipe(wipeGen);
+            refreshCaches(eng, System.currentTimeMillis());
+        }
+        if (!store.pendingWorkDeletes().isEmpty() || !store.pendingEntryDeletes().isEmpty()) {
+            applyPendingDeletions(eng, false);
+            refreshCaches(eng, System.currentTimeMillis());
+        }
+        wipePending = store.episodeWipeGeneration() > 0;
+        return eng;
+    }
+
+    private long safeEpisodeWipeGeneration() {
+        try { return store.episodeWipeGeneration(); } catch (RuntimeException unreadable) { return 0L; }
+    }
+
+    /**
+     * Applies durable work/entry tombstones to the episodic engine and clears each marker only after successful
+     * physical deletion. Also reconciles legacy mapping rows whose Store row disappeared (PS-02/PS-08).
+     */
+    private void applyPendingDeletions(EpisodicMemoryEngine eng, boolean reconcile) {
+        if (eng == null) throw new IllegalStateException("episodic engine unavailable during deletion recovery");
+        Map<Long, Long> map = LegacyMemoryMigrator.loadMapping(eng.store());
+        boolean mapChanged = false;
+        long now = System.currentTimeMillis();
+        for (Store.EntryDelete marker : store.pendingEntryDeletes()) {
+            Long episodicId = map.remove(marker.entryId());
+            if (episodicId != null) {
+                deleteMapped(eng, episodicId);
+                mapChanged = true;
+            }
+            store.completeEntryDelete(marker.generation());
+        }
+        for (Store.WorkDelete marker : store.pendingWorkDeletes()) {
+            for (long entryId : marker.entryIds()) {
+                Long episodicId = map.remove(entryId);
+                if (episodicId != null) {
+                    deleteMapped(eng, episodicId);
+                    mapChanged = true;
+                }
+            }
+            if (marker.title() != null && !marker.title().isBlank()) eng.deleteWork(marker.title(), now);
+            if (marker.workKey() != null && !marker.workKey().isBlank()) eng.deleteWork(marker.workKey(), now);
+            store.completeWorkDelete(marker.generation());
+        }
+        if (reconcile) {
+            for (Long entryId : new ArrayList<>(map.keySet())) {
+                JSONObject row = store.memoryRow(entryId);
+                if (row == null || row.optLong("disabled", 0) != 0 || row.optString("body", "").isBlank()) {
+                    Long episodicId = map.remove(entryId);
+                    if (episodicId != null) deleteMapped(eng, episodicId);
+                    mapChanged = true;
+                }
+            }
+        }
+        if (mapChanged) {
+            MemoryStore ms = eng.store();
+            ms.putMeta(LegacyMemoryMigrator.META_MAP, LegacyMemoryMigrator.mappingJson(map));
+        }
+        entryMap = map;
+    }
+
+    /** Synchronous physical episodic erase for Store.clearAll, even when the worker is blocked. */
+    private void eraseAllDirect(long generation) {
+        EpisodicMemoryEngine eng = engine;
+        if (eng != null) {
+            synchronized (eng) { eng.eraseAll(); }
+        } else {
+            AndroidSqliteStore st = episodicStore;
+            boolean temporary = st == null;
+            if (temporary) st = new AndroidSqliteStore(store.context(), dbName);
+            try { st.eraseAll(); } finally { if (temporary) { try { st.close(); } catch (RuntimeException ignored) {} } }
+        }
+        entryMap = new LinkedHashMap<>();
+        relationshipCache = "";
+        engineCache = "";
+        wipePending = true;
+    }
+
     /** Explicit retry after an interrupted migration, without restarting the process. */
     void retryMigration() {
+        long epoch = store.clearEpoch();
         worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
             try {
-                ensureEngine();
-                EpisodicMemoryEngine eng = engine;
-                if (eng == null) return;
+                EpisodicMemoryEngine eng = engineForUse();
                 MemoryStore ms = eng.store();
                 LegacyMemoryMigrator.Result res = LegacyMemoryMigrator.migrate(ms, eng,
                         store.rows("memory", 10000), System.currentTimeMillis(), null);
                 entryMap = new LinkedHashMap<>(res.mapping());
+                applyPendingDeletions(eng, true);
                 lastError = "";
                 refreshCaches(eng, System.currentTimeMillis());
             } catch (Exception failed) {
@@ -315,26 +456,52 @@ final class CompanionMemory {
         }
     }
 
-    private void eraseAllInternal() {
+    private void eraseAllInternal(long generation) {
         try {
             EpisodicMemoryEngine eng = ensureEngine();
-            eng.eraseAll();
-            entryMap = new LinkedHashMap<>();
+            long pending = store.episodeWipeGeneration();
+            if (pending > 0) {
+                synchronized (eng) { eng.eraseAll(); }
+                entryMap = new LinkedHashMap<>();
+                store.completeEpisodeWipe(pending);
+            }
+            wipePending = store.episodeWipeGeneration() > 0;
             relationshipCache = "";
-            refreshCaches(eng, System.currentTimeMillis());
+            engineCache = "";
+            refreshCaches(engine, System.currentTimeMillis());
         } catch (RuntimeException failed) {
             lastError = "erase: " + failed.getMessage();
+            // Keep fail-closed: the durable marker (if any) stays until a later attempt succeeds.
+            wipePending = true;
         }
+    }
+
+    private void processPendingDeletions() {
+        try {
+            EpisodicMemoryEngine eng = engineForUse();
+            refreshCaches(eng, System.currentTimeMillis());
+        } catch (RuntimeException failed) {
+            lastError = "delete: " + failed.getMessage();
+        }
+    }
+
+    private boolean wipeBlocked() {
+        if (wipePending) return true;
+        try { return store.episodeWipeGeneration() > 0; } catch (RuntimeException unreadable) { return true; }
     }
 
     // ------------------------------------------------------------------ writes from runtime paths
 
     void observeTurn(String speaker, String text, long at, String work, String personId) {
+        final long epoch = store.clearEpoch();
+        final String safeText = Rules.redact(text);
+        if (safeText.isBlank()) return;
         worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
             try {
-                EpisodicMemoryEngine eng = ensureEngine();
-                eng.observeTurn(speaker, text, at, work, personId);
-                eng.noteWorking("turn", text, at);
+                EpisodicMemoryEngine eng = engineForUse();
+                eng.observeTurn(speaker, safeText, at, work, personId);
+                eng.noteWorking("turn", safeText, at);
             } catch (RuntimeException failed) { lastError = "turn: " + failed.getMessage(); }
         });
     }
@@ -343,12 +510,17 @@ final class CompanionMemory {
     long remember(String layer, String text, MemoryRecord.Provenance provenance, String work, String person, String personId,
                   int importance, int confidence, String slotKey, String slotValue, long mediaMs, long now,
                   String sourceRef) {
+        final long epoch = store.clearEpoch();
+        final String safeText = Rules.redact(text);
+        final String safeSlot = slotValue == null ? null : Rules.redact(slotValue);
+        if (safeText.isBlank()) return -1;
         try {
             return worker.submit(() -> {
-                EpisodicMemoryEngine eng = ensureEngine();
-                RememberRequest req = RememberRequest.of(toLayer(layer), text, provenance)
+                if (store.clearEpoch() != epoch) return -1L;
+                EpisodicMemoryEngine eng = engineForUse();
+                RememberRequest req = RememberRequest.of(toLayer(layer), safeText, provenance)
                         .importance(importance).confidence(confidence).work(work).person(person, personId)
-                        .slot(slotKey, slotValue).mediaMs(mediaMs).sourceRef(sourceRef).allowMerge(true);
+                        .slot(slotKey, safeSlot).mediaMs(mediaMs).sourceRef(sourceRef).allowMerge(true);
                 RememberResult res = eng.remember(req, now);
                 refreshCaches(eng, now);
                 return res == null ? -1L : res.id;
@@ -366,25 +538,37 @@ final class CompanionMemory {
     }
 
     void focusWorking(long memoryId, long at) {
-        worker.execute(() -> { try { ensureEngine().focusWorking(memoryId, at); } catch (RuntimeException ignored) {} });
+        final long epoch = store.clearEpoch();
+        worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
+            try { engineForUse().focusWorking(memoryId, at); } catch (RuntimeException ignored) {}
+        });
     }
 
     void flush() {
-        worker.execute(() -> { try { ensureEngine().flush(); } catch (RuntimeException ignored) {} });
+        final long epoch = store.clearEpoch();
+        worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
+            try { engineForUse().flush(); } catch (RuntimeException ignored) {}
+        });
     }
 
     void maintain(long now) {
+        final long epoch = store.clearEpoch();
         worker.execute(() -> {
-            try { EpisodicMemoryEngine eng = ensureEngine(); eng.maintain(now); eng.flush(); refreshCaches(eng, now); }
+            if (store.clearEpoch() != epoch) return;
+            try { EpisodicMemoryEngine eng = engineForUse(); eng.maintain(now); eng.flush(); refreshCaches(eng, now); }
             catch (RuntimeException ignored) {}
         });
     }
 
     void forgetWork(String work, long now) {
         if (work == null || work.isBlank()) return;
+        final long epoch = store.clearEpoch();
         worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
             try {
-                EpisodicMemoryEngine eng = ensureEngine();
+                EpisodicMemoryEngine eng = engineForUse();
                 eng.deleteWork(work, now);
                 refreshCaches(eng, now);
             } catch (RuntimeException failed) { lastError = "forgetWork: " + failed.getMessage(); }
@@ -392,9 +576,11 @@ final class CompanionMemory {
     }
 
     void deleteMemory(long episodicId, long now) {
+        final long epoch = store.clearEpoch();
         worker.execute(() -> {
+            if (store.clearEpoch() != epoch) return;
             try {
-                EpisodicMemoryEngine eng = ensureEngine();
+                EpisodicMemoryEngine eng = engineForUse();
                 eng.delete(episodicId, now);
                 refreshCaches(eng, now);
             } catch (RuntimeException failed) { lastError = "deleteMemory: " + failed.getMessage(); }
@@ -404,8 +590,11 @@ final class CompanionMemory {
     // ------------------------------------------------------------------ recall / prompt / spontaneous
 
     RecallResult search(String query, String work, String personId, long now, int limit) {
+        final long epoch = store.clearEpoch();
+        if (wipeBlocked()) return null;
         return sync(() -> {
-            EpisodicMemoryEngine eng = ensureEngine();
+            if (store.clearEpoch() != epoch) return null;
+            EpisodicMemoryEngine eng = engineForUse();
             RecallQuery q = RecallQuery.of(query == null ? "" : query, now).scope(work == null ? "" : work, "", personId == null ? "" : personId)
                     .limit(limit > 0 ? limit : 6).allowBrowse(query == null || query.isBlank());
             RecallResult res = eng.recall(q);
@@ -416,6 +605,8 @@ final class CompanionMemory {
 
     /** Context string for prompts. Backend selectable (legacy default, episodic, shadow) with legacy fallback. */
     String promptContext(String query, String work, String personId, long now, int limit, String legacyFallback) {
+        // Fail closed while a durable full wipe is pending: never hand recalled text to a prompt.
+        if (wipeBlocked()) return "";
         String mode = searchMode();
         String legacy = legacyFallback != null ? legacyFallback : legacyPrompt(query, work, now, limit);
         if (MODE_LEGACY.equals(mode)) return legacy;
@@ -431,9 +622,9 @@ final class CompanionMemory {
         if (eng == null) return legacy;
         if (res.abstained) {
             lastAbstainReason = res.abstainReason == null ? "" : res.abstainReason;
-            return "関連する記憶は見つからなかった（推測で補わない）";
+            return "????????????????????????";
         }
-        return eng.renderForPrompt(res);
+        return Rules.redact(eng.renderForPrompt(res));
     }
 
     private String legacyPrompt(String query, String work, long now, int limit) {
@@ -446,8 +637,8 @@ final class CompanionMemory {
             for (var h : hits) {
                 var item = h.item();
                 b.append('#').append("mem").append(item.id()).append(' ').append(item.kind()).append(" / ")
-                        .append("user".equals(item.source()) ? "利用者の記憶" : "Engawaの推測（未確認）").append(" / ")
-                        .append(item.source()).append(": ").append(clip(item.body(), 450)).append('\n');
+                        .append("user".equals(item.source()) ? "??????" : "Engawa????????").append(" / ")
+                        .append(item.source()).append(": ").append(clip(Rules.redact(item.body()), 450)).append('\n');
             }
             return b.toString();
         } catch (RuntimeException failed) {
@@ -490,20 +681,33 @@ final class CompanionMemory {
     RecallResult spontaneous(ContextSignal ctx, int limit, long now) {
         final ContextSignal signal = ctx == null ? ContextSignal.at(now) : ctx;
         if (signal.now == 0) signal.now = now;
-        return sync(() -> ensureEngine().spontaneous(signal, limit > 0 ? limit : 2), null, 250);
+        final long epoch = store.clearEpoch();
+        if (wipeBlocked()) return null;
+        return sync(() -> {
+            if (store.clearEpoch() != epoch) return null;
+            return engineForUse().spontaneous(signal, limit > 0 ? limit : 2);
+        }, null, 250);
     }
 
     List<TopicSuggestion> topicCandidates(ContextSignal ctx, int limit, long now) {
         final ContextSignal signal = ctx == null ? ContextSignal.at(now) : ctx;
         if (signal.now == 0) signal.now = now;
-        return sync(() -> ensureEngine().topicCandidates(signal, limit > 0 ? limit : 3, now), List.of(), 250);
+        final long epoch = store.clearEpoch();
+        if (wipeBlocked()) return List.of();
+        return sync(() -> {
+            if (store.clearEpoch() != epoch) return List.of();
+            return engineForUse().topicCandidates(signal, limit > 0 ? limit : 3, now);
+        }, List.of(), 250);
     }
 
     // ------------------------------------------------------------------ relationship / UI
 
     RelationshipProfile relationship(long now) {
+        final long epoch = store.clearEpoch();
+        if (wipeBlocked()) return null;
         return sync(() -> {
-            EpisodicMemoryEngine eng = ensureEngine();
+            if (store.clearEpoch() != epoch) return null;
+            EpisodicMemoryEngine eng = engineForUse();
             RelationshipProfile p = eng.relationship(now);
             refreshCaches(eng, now);
             return p;
@@ -532,8 +736,15 @@ final class CompanionMemory {
     }
 
     void close() {
+        final long epoch = store.clearEpoch();
         worker.execute(() -> {
-            try { if (engine != null) { engine.flush(); engine.close(); } } catch (Exception ignored) {}
+            boolean current = store.clearEpoch() == epoch;
+            try {
+                if (engine != null) {
+                    if (current && !wipeBlocked()) engine.flush();
+                    engine.close();
+                }
+            } catch (Exception ignored) {}
             try { if (episodicStore != null) episodicStore.close(); } catch (Exception ignored) {}
         });
         worker.shutdown();

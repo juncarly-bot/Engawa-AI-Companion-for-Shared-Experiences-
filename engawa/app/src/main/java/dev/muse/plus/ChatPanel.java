@@ -295,7 +295,7 @@ final class ChatPanel {
     }
 
     private void extract(String user, String answer, int attempt) {
-        String content = user + "\n" + answer;
+        String content = Rules.redact(user + "\n" + answer);
         job = Ai.run(store, new Ai.Request("memory", content.substring(0, Math.min(content.length(), 4500)), "", "", ""),
                 ignored -> {}, raw -> {
                     if (attempt != generation || !store.flag("extract")) return;

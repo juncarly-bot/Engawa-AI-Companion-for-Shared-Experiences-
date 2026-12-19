@@ -1,7 +1,6 @@
 package dev.engawa.policy;
 
 import java.util.List;
-import java.util.regex.Pattern;
 
 /**
  * Connects {@link SpontaneousSpeechGate} to Engawa's {@code deepseek-flash} backend.
@@ -28,11 +27,8 @@ public final class DeepSeekContextBridge {
         + "- FAST時は一息で読める自然な一言（20〜40字）、DELIBERATE時は伏線・予想・訂正を踏まえた短い感想（40〜80字）を返す。\n"
         + "- 見出し・ページ番号・操作ボタン・スコア一覧は読み上げない。";
 
-    // On-device PII redaction patterns (addresses Audit PS-01 / PS-06 at payload boundary)
-    private static final Pattern CARD_PAT = Pattern.compile("\\b(?:\\d[ -]*?){13,19}\\b");
-    private static final Pattern PHONE_PAT = Pattern.compile("(?:\\+?\\d{1,3}[-\\s]?)?(?:0\\d{1,4}[-\\s]?\\d{1,4}[-\\s]?\\d{3,4})");
-    private static final Pattern OTP_PAT = Pattern.compile("(?i)(?:otp|認証コード|確認コード|ワンタイム|passcode|code)[:：\\s#-]*\\d{4,8}");
-    private static final Pattern EMAIL_PAT = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
+    // PII redaction is delegated to the shared on-device PrivacySanitizer (PS-01/PS-06); this class is not the
+    // only filter and must not be relied on as a production boundary by itself.
 
     public record SceneContext(
         String activity,          // "動画" | "ゲーム" | "読書" | "待機"
@@ -96,10 +92,7 @@ public final class DeepSeekContextBridge {
     static String redactAndClip(String raw, int maxChars) {
         if (raw == null || raw.isBlank()) return "";
         String s = raw.replace('\n', ' ').replace('\r', ' ').trim();
-        s = OTP_PAT.matcher(s).replaceAll("[REDACTED_OTP]");
-        s = EMAIL_PAT.matcher(s).replaceAll("[REDACTED_EMAIL]");
-        s = CARD_PAT.matcher(s).replaceAll("[REDACTED_CARD]");
-        s = PHONE_PAT.matcher(s).replaceAll("[REDACTED_PHONE]");
+        s = PrivacySanitizer.redact(s);
         if (s.length() > maxChars) {
             s = s.substring(0, maxChars);
         }

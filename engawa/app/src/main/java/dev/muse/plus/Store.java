@@ -18,14 +18,35 @@ final class Store extends SQLiteOpenHelper {
     private final Context appContext;
     /** Phase 9: lazily created Stage 4/5 memory archive over the existing narrative table (no new DB schema). */
     private MemoryArchive archive;
-    /** Phase 10: optional listener mirroring entry changes into the episodic memory DB (never blocks). */
+
+    /** Phase 15: optional listener mirroring entry changes into the episodic memory DB. */
     interface MemorySink {
         void onEntryChanged(long id);
         void onEntryDeleted(long id);
         void onCleared();
+        /** Durable full-wipe request: must erase the episodic DB synchronously (or throw). */
+        default void onClearedSynchronously(long generation) {}
+        /** Durable work/entry deletion marker was committed; may be applied asynchronously. */
+        default void onDeletionPending(long generation, String title, String workKey, long[] entryIds) {}
     }
     private volatile MemorySink memorySink;
     void memorySink(MemorySink sink) { memorySink = sink; }
+
+    /** Test-only failpoint: called before a deletion marker transaction commits. */
+    interface DeletionFault { void beforePersist(String operation) throws Exception; }
+    private volatile DeletionFault deletionFault;
+    void deletionFaultHook(DeletionFault fault) { deletionFault = fault; }
+
+    record WorkDelete(long generation, String title, String workKey, long[] entryIds) {}
+    record EntryDelete(long generation, long entryId, String textHash) {}
+
+    private static final String DELETION_TABLE = "deletion_state";
+    private static final String DEL_GENERATION = "generation";
+    private static final String DEL_EPISODE_WIPE = "episode_wipe_pending";
+    private static final String DEL_WORK_PREFIX = "work_delete:";
+    private static final String DEL_ENTRY_PREFIX = "entry_delete:";
+    private static final String DEL_CONSENT_PREFIX = "consent_withdraw:";
+    private static final String DELETION = "CREATE TABLE IF NOT EXISTS deletion_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)";
     private static boolean memoryKind(String kind) {
         return !"chat".equals(kind) && !"log".equals(kind) && !"feedback".equals(kind);
     }
@@ -33,7 +54,10 @@ final class Store extends SQLiteOpenHelper {
     private final java.util.concurrent.atomic.AtomicLong privacyGeneration = new java.util.concurrent.atomic.AtomicLong();
     /** E2E-003: bumped by clearAll so queued/delayed writers from the previous generation fail closed. */
     private final java.util.concurrent.atomic.AtomicLong clearEpoch = new java.util.concurrent.atomic.AtomicLong();
+    /** PS-02: bumped when narrative-memory consent is withdrawn; old narrative handles fail closed. */
+    private final java.util.concurrent.atomic.AtomicLong narrativeConsentEpoch = new java.util.concurrent.atomic.AtomicLong();
     long clearEpoch() { return clearEpoch.get(); }
+    long narrativeConsentEpoch() { return narrativeConsentEpoch.get(); }
     static final java.util.Set<String> PRIVACY_KEYS = java.util.Set.of("allow", "deny", "ordinaryApps", "observe",
             "audioContext", "playbackWords", "yamnet", "shareContext", "observeVision", "cloudVision", "localVision",
             "ocrStaticReuse", "ocrChinese");
@@ -54,7 +78,7 @@ final class Store extends SQLiteOpenHelper {
         return flag("offline") || text("mode", Ai.DEFAULT_MODE).equals(Ai.DEVICE);
     }
     private static final String[] COLUMNS = {"id","kind","body","source","weight","updated","confidence","disabled"};
-    static final int VERSION = 4;
+    static final int VERSION = 5;
     private static final String NARRATIVE = "CREATE TABLE IF NOT EXISTS narrative (key TEXT PRIMARY KEY, body TEXT NOT NULL, updated INTEGER NOT NULL)";
     // v4: one row per DeepSeek attempt (numbers only). NULL token/cost columns mean "not reported", never zero.
     private static final String USAGE = "CREATE TABLE IF NOT EXISTS api_usage (id TEXT PRIMARY KEY, at INTEGER NOT NULL, day TEXT NOT NULL, "
@@ -74,19 +98,30 @@ final class Store extends SQLiteOpenHelper {
         prefs.registerOnSharedPreferenceChangeListener((p, key) -> {
             if (key == null || PRIVACY_KEYS.contains(key)) privacyGeneration.incrementAndGet();
         });
+        // PS-02/PS-15 startup recovery: if the previous process committed a full-wipe marker and died before the
+        // async erase completed, finish the Store-side wipe/prefs reset and bump the generation before any UI can
+        // read or write. Episodic DB recovery follows in CompanionMemory before its engine becomes ready.
+        try {
+            long pendingWipe = episodeWipeGeneration();
+            if (pendingWipe > 0) recoverPendingFullWipe(pendingWipe);
+            recoverPendingConsentWithdrawals();
+        } catch (RuntimeException ignored) { /* surface on first explicit read/write instead of crashing process start */ }
     }
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, confidence INTEGER NOT NULL DEFAULT 100, disabled INTEGER NOT NULL DEFAULT 0, UNIQUE(kind,body,source))");
         db.execSQL(NARRATIVE);
         db.execSQL(USAGE);
         db.execSQL(USAGE_INDEX);
+        db.execSQL(DELETION);
     }
     @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // v2: confidence of AI-inferred memories and a reversible "do not use" switch. Existing rows keep their data.
         // v3: one JSON row per work graph plus the relationship row "bond" (NarrativeMemory).
         // v4: per-call API usage. Earlier months stay as the totals kept in preferences (see usageBaseline).
+        // v5: durable deletion generation + pending episodic/work/entry erase markers (Phase 15 PS-02/PS-03).
         if (oldVersion < 3) db.execSQL(NARRATIVE);
         if (oldVersion < 4) { db.execSQL(USAGE); db.execSQL(USAGE_INDEX); }
+        if (oldVersion < 5) db.execSQL(DELETION);
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE entries ADD COLUMN confidence INTEGER NOT NULL DEFAULT 100");
             db.execSQL("ALTER TABLE entries ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0");
@@ -110,7 +145,10 @@ final class Store extends SQLiteOpenHelper {
             if (sink != null) sink.onEntryChanged(id);
             if (archive != null) {
                 try {
-                    archive.add(new MemoryArchive.Item(id, kind, body.strip(), source, "", "", System.currentTimeMillis(),
+                    // Use the normalized/stored body (imports are redacted) so the archive never keeps raw PII.
+                    JSONObject savedRow = memoryRow(id);
+                    String archivedBody = savedRow != null ? savedRow.optString("body", "") : body.strip();
+                    archive.add(new MemoryArchive.Item(id, kind, archivedBody, source, "", "", System.currentTimeMillis(),
                             weight, confidence, System.currentTimeMillis(), weight * 20, false, 0));
                     archive.flush();
                 } catch (RuntimeException ignored) {}
@@ -121,10 +159,17 @@ final class Store extends SQLiteOpenHelper {
     private long write(SQLiteDatabase db, String kind, String body, String source, int weight, long updated, int confidence) {
         String normalized = body.strip().replaceAll("\\s+", " ");
         if (normalized.isEmpty()) return -1;
+        // PS-01/PS-06: automatic logs/feedback/AI/observation rows and proactive chat must never persist
+        // PII/secret text. Explicit user-authored chat/notes stay editable as typed (prompt/API boundaries redact
+        // them), while imported backups are sanitized before storage. Sanitize/check before the 4000-char cap so a
+        // secret cut at the boundary cannot slip through as a partial token.
+        if ("import".equals(source)) {
+            normalized = Rules.redact(normalized);
+            if (normalized.isBlank()) return -1;
+        } else if (!"user".equals(source) && Rules.confidential(normalized)) {
+            return -1;
+        }
         normalized = normalized.substring(0, Math.min(normalized.length(), 4000));
-        // Privacy audit: automatic logs/feedback/AI memories must never persist secret or authentication text.
-        // Explicit user-authored entries and backups keep their data so a user can still store personal notes.
-        if (!"chat".equals(kind) && !"user".equals(source) && !"import".equals(source) && Rules.confidential(normalized)) return -1;
         ContentValues values = new ContentValues();
         values.put("kind", kind);
         values.put("body", normalized);
@@ -235,8 +280,17 @@ final class Store extends SQLiteOpenHelper {
     }
 
     /** Disabled memories stay visible and exportable but are never retrieved for the model. */
-    /** Durable rows of NarrativeMemory. Raw screen text, images and audio are never written here. */
+    /**
+     * Durable rows of NarrativeMemory. Raw screen text, images and audio are never written here.
+     *
+     * <p>Phase 15 PS-03/RR-02: every persistence handle captures the deletion generation at creation. The
+     * epoch check and SQLite write/delete are executed under the same Store monitor as {@link #clearAll()},
+     * so a delayed writer (debounced narrative save, diary, timeline, world model, autonomy, prediction or
+     * bond) from the cleared generation fails closed and cannot write between check and commit.</p>
+     */
     NarrativeMemory.Persistence narrative() {
+        final long openedEpoch = clearEpoch();
+        final long openedConsentEpoch = narrativeConsentEpoch();
         return new NarrativeMemory.Persistence() {
             @Override public String read(String key) {
                 synchronized (Store.this) {
@@ -247,13 +301,18 @@ final class Store extends SQLiteOpenHelper {
             }
             @Override public void write(String key, String value) {
                 synchronized (Store.this) {
+                    // stale full-wipe or withdrawn narrative-memory consent: fail closed at the commit boundary
+                    if (clearEpoch() != openedEpoch || narrativeConsentEpoch() != openedConsentEpoch) return;
                     ContentValues v = new ContentValues();
                     v.put("key", key); v.put("body", value); v.put("updated", System.currentTimeMillis());
                     getWritableDatabase().insertWithOnConflict("narrative", null, v, SQLiteDatabase.CONFLICT_REPLACE);
                 }
             }
             @Override public void delete(String key) {
-                synchronized (Store.this) { getWritableDatabase().delete("narrative", "key=?", new String[]{key}); }
+                synchronized (Store.this) {
+                    if (clearEpoch() != openedEpoch || narrativeConsentEpoch() != openedConsentEpoch) return;
+                    getWritableDatabase().delete("narrative", "key=?", new String[]{key});
+                }
             }
             @Override public List<String> keys(String prefix) {
                 synchronized (Store.this) {
@@ -296,29 +355,256 @@ final class Store extends SQLiteOpenHelper {
         return List.of();
     }
 
+    // ------------------------------------------------------------------ Phase 15 durable deletion state
+
+    private interface Marker { String[] kv(long generation); }
+
+    private static String delRead(SQLiteDatabase db, String key) {
+        try (Cursor c = db.query(DELETION_TABLE, new String[]{"value"}, "key=?", new String[]{key}, null, null, null)) {
+            return c.moveToFirst() ? c.getString(0) : null;
+        }
+    }
+    private static void delWrite(SQLiteDatabase db, String key, String value) {
+        ContentValues v = new ContentValues();
+        v.put("key", key); v.put("value", value == null ? "" : value);
+        db.insertWithOnConflict(DELETION_TABLE, null, v, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+    private static long parseDeletionLong(String raw, long fallback) {
+        if (raw == null || raw.isBlank()) return fallback;
+        try { return Long.parseLong(raw.strip()); } catch (NumberFormatException bad) { return fallback; }
+    }
+    private void deletionFault(String operation) {
+        DeletionFault hook = deletionFault;
+        if (hook == null) return;
+        try { hook.beforePersist(operation); }
+        catch (Exception failure) {
+            throw new IllegalStateException("削除状態を保存できませんでした (" + operation + ")", failure);
+        }
+    }
+    /**
+     * Commits a monotonically increasing deletion generation and an optional durable marker in one SQLite
+     * transaction BEFORE any user data is removed. Any failure rolls back and throws, so callers cannot report
+     * deletion success when persistence failed.
+     */
+    private long beginDeletion(SQLiteDatabase db, String operation, boolean clearPendingMarkers, Marker marker) {
+        deletionFault(operation);
+        db.beginTransaction();
+        try {
+            long generation = parseDeletionLong(delRead(db, DEL_GENERATION), 0L) + 1L;
+            delWrite(db, DEL_GENERATION, Long.toString(generation));
+            if (clearPendingMarkers) {
+                db.delete(DELETION_TABLE, "key LIKE ? OR key LIKE ? OR key LIKE ?",
+                        new String[]{DEL_WORK_PREFIX + "%", DEL_ENTRY_PREFIX + "%", DEL_CONSENT_PREFIX + "%"});
+            }
+            if (marker != null) {
+                String[] kv = marker.kv(generation);
+                if (kv != null && kv.length == 2) delWrite(db, kv[0], kv[1]);
+            }
+            db.setTransactionSuccessful();
+            return generation;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    synchronized long deletionGeneration() {
+        return parseDeletionLong(delRead(getReadableDatabase(), DEL_GENERATION), 0L);
+    }
+    /** 0 when no full-wipe erase is pending; otherwise the generation that must be completed. */
+    synchronized long episodeWipeGeneration() {
+        return parseDeletionLong(delRead(getReadableDatabase(), DEL_EPISODE_WIPE), 0L);
+    }
+    synchronized long episodeWipePending() { return episodeWipeGeneration(); }
+    synchronized void completeEpisodeWipe(long generation) {
+        if (generation <= 0) return;
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(DELETION_TABLE, "key=? AND value=?", new String[]{DEL_EPISODE_WIPE, Long.toString(generation)});
+    }
+
+    /**
+     * Startup recovery for a full wipe whose durable marker was committed before a process death or partial
+     * failure. Completes the Store-side erase/prefs reset idempotently; the episodic DB is erased by
+     * CompanionMemory before any recall. Throws when persistence itself cannot be completed.
+     */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    synchronized void recoverPendingFullWipe(long generation) {
+        long pending = episodeWipeGeneration();
+        if (pending <= 0 || (generation > 0 && pending != generation)) return;
+        clearEpoch.incrementAndGet();
+        if (adaptation != null) { try { adaptation.onStoreCleared(); } catch (RuntimeException ignored) {} }
+        SQLiteDatabase db = getWritableDatabase();
+        try { db.execSQL("DROP TABLE IF EXISTS knowledge_index"); } catch (RuntimeException ignored) {}
+        knowledge = null;
+        try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }
+        db.delete("entries", null, null);
+        db.delete("narrative", null, null);
+        db.delete("api_usage", null, null);
+        db.execSQL("VACUUM");
+        archive = null;
+        try { EventTimeline.onStoreCleared(); } catch (RuntimeException ignored) {}
+        ShadowEvaluationLog.bumpEpoch();
+        SpontaneousSpeechIntegration.resetSession();
+        try { ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(appContext)); } catch (RuntimeException ignored) {}
+        if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
+    }
+    /**
+     * PS-02 consent withdrawal: commits a durable generation/marker first, invalidates in-flight narrative
+     * handles, and synchronously deletes story/relationship/prediction/world rows. Idempotent; a crash between
+     * marker commit and row deletion is reconciled by {@link #recoverPendingConsentWithdrawals()} on next open.
+     */
+    synchronized long withdrawNarrativeConsent() {
+        SQLiteDatabase db = getWritableDatabase();
+        long generation = beginDeletion(db, "withdrawNarrativeConsent", false,
+                gen -> new String[]{DEL_CONSENT_PREFIX + gen, "{\"scope\":\"narrativeMemory\"}"});
+        narrativeConsentEpoch.incrementAndGet();
+        applyConsentScope(db, "narrativeMemory");
+        completeConsentWithdrawal(generation);
+        return generation;
+    }
+
+    private static void applyConsentScope(SQLiteDatabase db, String scope) {
+        if (!"narrativeMemory".equals(scope)) return;
+        db.beginTransaction();
+        try {
+            db.delete("narrative", "key LIKE ? ESCAPE '\\' OR key IN ('bond','predictions','world:v1')",
+                    new String[]{"work:%"});
+            db.setTransactionSuccessful();
+        } finally { db.endTransaction(); }
+    }
+
+    private synchronized void completeConsentWithdrawal(long generation) {
+        if (generation <= 0) return;
+        getWritableDatabase().delete(DELETION_TABLE, "key=?", new String[]{DEL_CONSENT_PREFIX + generation});
+    }
+
+    /** Startup/constructor recovery for a consent-withdrawal marker left by a kill/partial failure. */
+    synchronized void recoverPendingConsentWithdrawals() {
+        SQLiteDatabase db = getWritableDatabase();
+        List<long[]> complete = new ArrayList<>();
+        List<String> scopes = new ArrayList<>();
+        try (Cursor c = db.query(DELETION_TABLE, new String[]{"key", "value"}, "key LIKE ?",
+                new String[]{DEL_CONSENT_PREFIX + "%"}, null, null, "key")) {
+            while (c.moveToNext()) {
+                long generation = parseDeletionLong(c.getString(0).substring(DEL_CONSENT_PREFIX.length()), 0L);
+                try {
+                    String scope = new JSONObject(c.getString(1)).optString("scope", "narrativeMemory");
+                    scopes.add(scope);
+                    complete.add(new long[]{generation});
+                } catch (Exception corrupt) { /* keep fail-closed marker for next attempt */ }
+            }
+        }
+        if (scopes.isEmpty()) return;
+        narrativeConsentEpoch.incrementAndGet();
+        for (String scope : scopes) applyConsentScope(db, scope);
+        for (long[] g : complete) completeConsentWithdrawal(g[0]);
+    }
+
+    synchronized List<WorkDelete> pendingWorkDeletes() {
+        List<WorkDelete> out = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor c = db.query(DELETION_TABLE, new String[]{"key", "value"}, "key LIKE ?", new String[]{DEL_WORK_PREFIX + "%"}, null, null, "key")) {
+            while (c.moveToNext()) {
+                long generation = parseDeletionLong(c.getString(0).substring(DEL_WORK_PREFIX.length()), 0L);
+                try {
+                    JSONObject o = new JSONObject(c.getString(1));
+                    JSONArray ids = o.optJSONArray("entryIds");
+                    long[] entryIds = new long[ids == null ? 0 : ids.length()];
+                    for (int i = 0; i < entryIds.length; i++) entryIds[i] = ids.optLong(i);
+                    out.add(new WorkDelete(generation, o.optString("title", ""), o.optString("workKey", ""), entryIds));
+                } catch (Exception ignored) { /* corrupt marker: keep fail-closed marker for retry */ }
+            }
+        }
+        return out;
+    }
+    synchronized void completeWorkDelete(long generation) {
+        if (generation <= 0) return;
+        getWritableDatabase().delete(DELETION_TABLE, "key=?", new String[]{DEL_WORK_PREFIX + generation});
+    }
+    synchronized List<EntryDelete> pendingEntryDeletes() {
+        List<EntryDelete> out = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor c = db.query(DELETION_TABLE, new String[]{"key", "value"}, "key LIKE ?", new String[]{DEL_ENTRY_PREFIX + "%"}, null, null, "key")) {
+            while (c.moveToNext()) {
+                long generation = parseDeletionLong(c.getString(0).substring(DEL_ENTRY_PREFIX.length()), 0L);
+                try {
+                    JSONObject o = new JSONObject(c.getString(1));
+                    out.add(new EntryDelete(generation, o.optLong("entryId", 0), o.optString("textHash", "")));
+                } catch (Exception ignored) { /* keep marker */ }
+            }
+        }
+        return out;
+    }
+    synchronized void completeEntryDelete(long generation) {
+        if (generation <= 0) return;
+        getWritableDatabase().delete(DELETION_TABLE, "key=?", new String[]{DEL_ENTRY_PREFIX + generation});
+    }
+    /** Fail-closed check used by CompanionMemory before recall/remember. */
+    synchronized boolean hasPendingDeletions() {
+        try (Cursor c = getRawQuery("SELECT 1 FROM " + DELETION_TABLE + " WHERE key=? OR key LIKE ? OR key LIKE ? LIMIT 1",
+                new String[]{DEL_EPISODE_WIPE, DEL_WORK_PREFIX + "%", DEL_ENTRY_PREFIX + "%"})) {
+            return c.moveToFirst();
+        } catch (RuntimeException unreadable) {
+            return true; // cannot prove clean -> fail closed
+        }
+    }
+    private Cursor getRawQuery(String sql, String[] args) { return getReadableDatabase().rawQuery(sql, args); }
+
     /** Deleting a work also deletes the approved shared-experience memories tagged with its title. */
     synchronized int deleteWorkEntries(String title) { return deleteWorkEntries(title, "").size(); }
 
     /** Also removes the diary sentences made from the work and from the deleted memories. */
     synchronized java.util.Set<String> deleteWorkEntries(String title, String workKey) {
-        java.util.Set<String> refs = new java.util.HashSet<>();
+        SQLiteDatabase db = getWritableDatabase();
+        List<JSONObject> tagged = new ArrayList<>();
         for (JSONObject row : rows("memory", 10000)) {
-            if (NarrativeMemory.tagged(title, row.optString("body"))) {
-                long rowId = row.optLong("id");
-                getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(rowId)});
-                if (archive != null) archive.delete(rowId); else MemoryArchive.markDeleted(narrative(), rowId);
-                MemorySink sink = memorySink;
-                if (sink != null) sink.onEntryDeleted(rowId);
-                refs.add("entry:" + rowId);
-            }
+            if (NarrativeMemory.tagged(title, row.optString("body"))) tagged.add(row);
+        }
+        long[] entryIds = new long[tagged.size()];
+        for (int i = 0; i < tagged.size(); i++) entryIds[i] = tagged.get(i).optLong("id");
+        // PS-02/PS-08: persist the deletion generation + work/entry tombstones BEFORE touching any row.
+        final String safeTitle = title == null ? "" : title, safeWork = workKey == null ? "" : workKey;
+        long workGeneration = 0L;
+        if (!safeTitle.isBlank() || !safeWork.isBlank()) {
+            workGeneration = beginDeletion(db, "deleteWork", false, generation -> {
+                JSONObject rec = new JSONObject();
+                try {
+                    rec.put("title", safeTitle).put("workKey", safeWork);
+                    JSONArray ids = new JSONArray();
+                    for (long id : entryIds) ids.put(id);
+                    rec.put("entryIds", ids);
+                } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+                return new String[]{DEL_WORK_PREFIX + generation, rec.toString()};
+            });
+        }
+        java.util.Set<String> refs = new java.util.HashSet<>();
+        for (JSONObject row : tagged) {
+            long rowId = row.optLong("id");
+            db.delete("entries", "id=?", new String[]{Long.toString(rowId)});
+            if (archive != null) archive.delete(rowId); else MemoryArchive.markDeleted(narrative(), rowId);
+            MemorySink sink = memorySink;
+            if (sink != null) sink.onEntryDeleted(rowId);
+            refs.add("entry:" + rowId);
         }
         java.util.Set<String> diaryRefs = new java.util.HashSet<>(refs);
-        if (!workKey.isEmpty()) diaryRefs.add("work:" + workKey);
-        if (!workKey.isEmpty() || !refs.isEmpty()) new Diary.Book(narrative()).forgetSources(diaryRefs, workKey.isEmpty() ? null : title);
-        if (adaptation != null) { try { adaptation.forgetWork(title, System.currentTimeMillis()); } catch (RuntimeException ignored) {} }
-        if (knowledge != null) { try { knowledge.forgetWork(workKey, title); } catch (RuntimeException ignored) {} }
-        try { WorldModelSession.forgetStored(this, title); } catch (RuntimeException ignored) {}
-        try { AutonomyHost.forgetStoredWork(this, title); } catch (RuntimeException ignored) {}
+        if (!safeWork.isEmpty()) diaryRefs.add("work:" + safeWork);
+        if (!safeWork.isEmpty() || !refs.isEmpty()) new Diary.Book(narrative()).forgetSources(diaryRefs, safeWork.isEmpty() ? null : safeTitle);
+        if (adaptation != null) { try { adaptation.forgetWork(safeTitle, System.currentTimeMillis()); } catch (RuntimeException ignored) {} }
+        try { knowledge().forgetWork(safeWork, safeTitle); } catch (RuntimeException ignored) {}
+        try { WorldModelSession.forgetStored(this, safeTitle); } catch (RuntimeException ignored) {}
+        if (!safeWork.isEmpty()) { try { WorldModelSession.forgetStored(this, safeWork); } catch (RuntimeException ignored) {} }
+        try { AutonomyHost.forgetStoredWork(this, safeTitle); } catch (RuntimeException ignored) {}
+        if (!safeWork.isEmpty()) { try { AutonomyHost.forgetStoredWork(this, safeWork); } catch (RuntimeException ignored) {} }
+        // PS-08: forget shared events by both stable work key and title (exact workId match previously missed one).
+        try {
+            EventTimeline timeline = EventTimeline.get(appContext);
+            boolean changed = timeline.forgetWork(safeTitle);
+            if (!safeWork.isEmpty() && !safeWork.equals(safeTitle)) changed |= timeline.forgetWork(safeWork);
+            if (changed) timeline.flush();
+        } catch (RuntimeException ignored) {}
+        MemorySink sink = memorySink;
+        if (sink != null) {
+            try { sink.onDeletionPending(workGeneration, safeTitle, safeWork, entryIds); } catch (RuntimeException ignored) {}
+        }
         return refs;
     }
 
@@ -329,11 +615,24 @@ final class Store extends SQLiteOpenHelper {
     }
     synchronized void delete(long id) {
         String deletedBody = "";
+        boolean exists = false;
         try (Cursor c = getReadableDatabase().query("entries", new String[]{"body"}, "id=?",
                 new String[]{Long.toString(id)}, null, null, null)) {
-            if (c.moveToFirst()) deletedBody = c.getString(0);
+            if (c.moveToFirst()) { deletedBody = c.getString(0); exists = true; }
         } catch (RuntimeException ignored) {}
-        getWritableDatabase().delete("entries", "id=?", new String[]{Long.toString(id)});
+        SQLiteDatabase db = getWritableDatabase();
+        if (exists) {
+            // PS-02/PS-15: durable tombstone (entry id + 16-hex text hash only, never raw text) is committed
+            // before the row is removed, so a process kill cannot lose the episodic deletion request.
+            final String hash = dev.engawa.policy.PrivacySanitizer.textHash16(deletedBody);
+            beginDeletion(db, "delete", false, generation -> {
+                JSONObject rec = new JSONObject();
+                try { rec.put("entryId", id).put("textHash", hash); }
+                catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+                return new String[]{DEL_ENTRY_PREFIX + generation, rec.toString()};
+            });
+        }
+        db.delete("entries", "id=?", new String[]{Long.toString(id)});
         if (archive != null) archive.delete(id); else MemoryArchive.markDeleted(narrative(), id);
         MemorySink sink = memorySink;
         if (sink != null) sink.onEntryDeleted(id);
@@ -381,7 +680,10 @@ final class Store extends SQLiteOpenHelper {
                 if (!Rules.MEMORY_KINDS.contains(kind)) throw new IllegalArgumentException("記憶の分類が不正です");
                 String source = row.optString("source");
                 if (!source.equals("user") && !source.equals("ai")) source = "import";
-                long id = write(db, kind, row.getString("body"), source, row.optInt("weight", 3),
+                // PS-01: every imported row is sanitized regardless of its source label (a backup can claim "user").
+                String importedBody = Rules.redact(row.getString("body"));
+                if (importedBody.isBlank()) continue;
+                long id = write(db, kind, importedBody, source, row.optInt("weight", 3),
                         row.optLong("updated", System.currentTimeMillis()), row.optInt("confidence", 100));
                 if (row.optLong("disabled") != 0 && id >= 0) {
                     ContentValues off = new ContentValues();
@@ -404,11 +706,17 @@ final class Store extends SQLiteOpenHelper {
     }
     @android.annotation.SuppressLint("ApplySharedPref") // Erasure must persist before reporting completion.
     synchronized void clearAll() {
-        // Invalidate every queued/delayed writer (AutonomyHost close/60 s save, forgetWork threads) before erasing.
+        SQLiteDatabase db = getWritableDatabase();
+        // PS-02/PS-15: durable full-wipe generation + pending episodic-erase marker is committed FIRST.
+        // If this transaction fails, clearAll throws before deleting anything; callers must not report success.
+        long generation = beginDeletion(db, "clearAll", true,
+                gen -> new String[]{DEL_EPISODE_WIPE, Long.toString(gen)});
+        // Invalidate every queued/delayed writer (AutonomyHost/narrative/diary/timeline/world model/Shadow).
         clearEpoch.incrementAndGet();
         if (adaptation != null) { try { adaptation.onStoreCleared(); } catch (RuntimeException ignored) {} }
-        if (knowledge != null) { try { knowledge.clearAll(); } catch (RuntimeException ignored) {} }
-        SQLiteDatabase db = getWritableDatabase();
+        // `knowledge` is lazy: drop the table even when this Store instance never created KnowledgeGateway.
+        try { db.execSQL("DROP TABLE IF EXISTS knowledge_index"); } catch (RuntimeException ignored) {}
+        knowledge = null;
         // This PRAGMA returns a row, which execSQL rejects on Android ("Queries can be performed using ... rawQuery").
         try (Cursor pragma = db.rawQuery("PRAGMA secure_delete=ON", null)) { pragma.moveToFirst(); }
         db.delete("entries", null, null);
@@ -416,14 +724,26 @@ final class Store extends SQLiteOpenHelper {
         db.delete("api_usage", null, null);
         db.execSQL("VACUUM");
         archive = null;
+        RuntimeException episodicFailure = null;
         MemorySink sink = memorySink;
-        if (sink != null) sink.onCleared();
+        if (sink != null) {
+            // Synchronous physical erase of the episodic DB (even if its worker is blocked) so an immediate
+            // process death/manual restart cannot recall deleted rows. The durable marker stays until the
+            // worker/startup recovery also clears the in-memory engine and completes the marker.
+            try { sink.onClearedSynchronously(generation); }
+            catch (RuntimeException failed) { episodicFailure = failed; }
+            try { sink.onCleared(); } catch (RuntimeException failed) { if (episodicFailure == null) episodicFailure = failed; }
+        }
         try { EventTimeline.onStoreCleared(); } catch (RuntimeException ignored) {}
         // Phase 14: stop/wipe clears SHADOW counters and privacy-minimized numeric log.
         ShadowEvaluationLog.bumpEpoch();
         SpontaneousSpeechIntegration.resetSession();
         try { ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(appContext)); } catch (RuntimeException ignored) {}
-        if (!prefs.edit().clear().commit()) throw new IllegalStateException("Settings could not be erased");
+        boolean prefsCleared = prefs.edit().clear().commit();
+        if (!prefsCleared) throw new IllegalStateException("Settings could not be erased");
+        if (episodicFailure != null) {
+            throw new IllegalStateException("Episodic memory erase did not complete; pending recovery is recorded", episodicFailure);
+        }
     }
 
     // ==================== API usage (read-only tab) ====================

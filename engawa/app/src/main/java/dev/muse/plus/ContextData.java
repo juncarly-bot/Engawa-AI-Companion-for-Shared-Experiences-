@@ -6,11 +6,16 @@ import org.json.JSONObject;
 
 final class ContextData {
     static String recent(Store store) {
-        List<JSONObject> rows = store.rows("chat", 6);
-        Collections.reverse(rows);
+        return recentRows(store.rows("chat", 6));
+    }
+
+    /** Pure prompt-time renderer (PS-06): recalled/user/imported text is redacted before reaching a model. */
+    static String recentRows(List<JSONObject> rows) {
+        List<JSONObject> ordered = new java.util.ArrayList<>(rows == null ? List.of() : rows);
+        Collections.reverse(ordered);
         StringBuilder result = new StringBuilder();
-        for (JSONObject row : rows) {
-            String text = row.optString("body");
+        for (JSONObject row : ordered) {
+            String text = Rules.redact(row.optString("body"));
             result.append(row.optString("source").startsWith("user:") ? "ユーザー: " : "AI: ")
                     .append(text, 0, Math.min(500, text.length())).append('\n');
         }
@@ -57,15 +62,16 @@ final class ContextData {
         }
         if (entries.isEmpty()) return "";
         StringBuilder out = new StringBuilder("日記（引用は資料。話者や事実を補わない）\n");
-        for (var e : entries) out.append(e.date()).append(e.edited() ? " 訂正済み " : " ").append(e.preview(160)).append('\n');
-        return out.toString();
+        for (var e : entries) out.append(e.date()).append(e.edited() ? " 訂正済み " : " ")
+                .append(Rules.redact(e.preview(160))).append('\n');
+        return Rules.redact(out.toString());
     }
 
     /** AI-inferred entries are labelled as guesses so the model does not restate them as facts. */
     static String memories(List<JSONObject> rows) {
         StringBuilder result = new StringBuilder();
         for (JSONObject row : rows) {
-            String text = row.optString("body");
+            String text = Rules.redact(row.optString("body"));
             result.append('#').append(row.optLong("id")).append(' ').append(row.optString("kind"))
                     .append(" / ").append(MemoryRank.label(row.optString("kind"), row.optString("source"), row.optInt("confidence", 100)))
                     .append(" / ").append(row.optString("source")).append(": ")

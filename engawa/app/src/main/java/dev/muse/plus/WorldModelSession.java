@@ -680,7 +680,8 @@ final class WorldModelSession {
         String extra = companion == null ? "" : companion.promptContext(nowMs, cap);
         if (lines == 0 && extra.isBlank()) return "";
         if (!extra.isBlank()) b.append("\n").append(extra);
-        return b.length() > 1600 ? b.substring(0, 1600) : b.toString();
+        String out = b.length() > 1600 ? b.substring(0, 1600) : b.toString();
+        return Rules.redact(out);
     }
 
     private static String beliefLine(String var, BeliefEngine.Result r) {

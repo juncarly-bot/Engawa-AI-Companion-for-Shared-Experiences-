@@ -44,6 +44,10 @@ public final class MuseOverlay extends Service {
     private final Runnable dismissBubble = this::fadeBubble;
     private final BroadcastReceiver display = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent intent) {
+            // PS-03/PS-07: a queued screen broadcast from the cleared generation must not write life, narrative,
+            // timeline or wellbeing state back after delete-all.
+            if (destroyed || wiped || store == null) return;
+            if (store.clearEpoch() != openedEpoch) { discardStaleState(); return; }
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
                 PhoneTools.stop();
                 closeEditor();
@@ -304,6 +308,11 @@ public final class MuseOverlay extends Service {
     private final EmbodiedReactionScheduler embodiedReactionScheduler = new EmbodiedReactionScheduler();
     private ShadowEvaluationLog shadowEvaluationLog;
     private long shadowEvaluationLogEpoch = -1L;
+    // PS-03/RR-02: deletion generation captured when this overlay session opens. Every delayed/async writer
+    // (30 s debounce, screen-off receiver, onDestroy, diary/AI callbacks) compares it before committing.
+    private long openedEpoch = -1L;
+    private volatile boolean wiped;
+    private boolean displayRegistered;
     // Long-term story and relationship memory; null unless the user enabled it and named a work.
     private NarrativeMemory narrative;
     // Phase 11: Dynamic World Model session (beliefs, causality, foreshadowing, predictions, deliberation).
@@ -314,10 +323,59 @@ public final class MuseOverlay extends Service {
     /** Phase 11 future personal-adaptation hook (neutral by default). */
     private PersonalAdaptationPort adaptation = PersonalAdaptationPort.NEUTRAL;
     private final Runnable saveNarrative = () -> {
-        if (narrative != null && narrative.dirty()) narrative.save();
+        if (!canPersist()) return;
+        try { if (narrative != null && narrative.dirty()) narrative.save(); } catch (RuntimeException ignored) {}
         try { if (store != null) EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
         try { if (worldModel != null) worldModel.flush(); } catch (RuntimeException ignored) {}
     };
+
+    /** True only while this overlay belongs to the current deletion generation and has not been wiped/destroyed. */
+    private boolean canPersist() {
+        if (destroyed || wiped || store == null) return false;
+        if (store.clearEpoch() != openedEpoch) { discardStaleState(); return false; }
+        return true;
+    }
+
+    /** Drops stale in-memory writers without touching storage (the wipe already removed the persisted rows). */
+    private void discardStaleState() {
+        wiped = true;
+        main.removeCallbacks(saveNarrative);
+        narrative = null;
+        worldModel = null;
+        worldModelEpoch = -1L;
+        diary = null;
+        shadowEvaluationLog = null;
+        shadowEvaluationLogEpoch = -1L;
+    }
+
+    /**
+     * PS-03/PS-04/PS-07: synchronously cancel overlay callbacks and register the wipe state BEFORE the Store
+     * deletes anything. Does not write to preferences or narrative storage, so a failed wipe remains recoverable.
+     */
+    /** PS-02 consent withdrawal: drop in-memory narrative/relationship state without touching other sessions. */
+    void clearNarrativeConsent() {
+        main.removeCallbacks(saveNarrative);
+        narrative = null;
+        worldModel = null;
+        worldModelEpoch = -1L;
+    }
+
+    void prepareForWipe() {
+        wiped = true;
+        main.removeCallbacksAndMessages(null);
+        generation++;
+        if (observationJob != null) { try { observationJob.cancel(); } catch (RuntimeException ignored) {} observationJob = null; }
+        try { unregisterReceiver(display); } catch (RuntimeException ignored) {}
+        displayRegistered = false;
+        if (autonomy != null) { try { autonomy.discard(); } catch (RuntimeException ignored) {} }
+        narrative = null;
+        worldModel = null;
+        worldModelEpoch = -1L;
+        diary = null;
+        shadowEvaluationLog = null;
+        shadowEvaluationLogEpoch = -1L;
+        wellbeing = null;
+    }
     NarrativeMemory narrative() { return narrative; }
 
     /** Lazy world-model session; gated by the "worldModel" preference (default ON) and narrative-memory consent. */
@@ -370,10 +428,13 @@ public final class MuseOverlay extends Service {
     private LifeSupport.Settings supportSettings() {
         return new LifeSupport.Settings(store.number("lifeSupport", 0), store.number("bedHour", 24));
     }
-    private void saveWellbeing() { if (wellbeing != null) store.prefs.edit().putString("wellbeing", wellbeing.toJson()).apply(); }
+    private void saveWellbeing() {
+        if (!canPersist() || wellbeing == null) return;
+        store.prefs.edit().putString("wellbeing", wellbeing.toJson()).apply();
+    }
     private final Runnable dailyTick = new Runnable() {
         @Override public void run() {
-            if (active != MuseOverlay.this || !getSystemService(PowerManager.class).isInteractive()) return;
+            if (active != MuseOverlay.this || !canPersist() || !getSystemService(PowerManager.class).isInteractive()) return;
             try { lifeTick(); } catch (RuntimeException broken) { awareness.sensor("生活サポート", false, "集計失敗"); }
             long next = dailyInterval();
             if (next > 0) main.postDelayed(this, next);
@@ -399,6 +460,7 @@ public final class MuseOverlay extends Service {
 
     /** Reads usage, asks LifeSupport for one nudge and writes yesterday's diary once. */
     private void lifeTick() {
+        if (!canPersist()) return;
         long now = System.currentTimeMillis();
         LifeSupport.Settings settings = supportSettings();
         if (settings.level() > 0 && usage != null) {
@@ -438,7 +500,7 @@ public final class MuseOverlay extends Service {
 
     /** Writes the diary for the previous local day once, from records only. */
     private void writeDiaryIfDue(long now) {
-        if (diary == null || !store.flag("diary")) return;
+        if (!canPersist() || diary == null || !store.flag("diary")) return;
         java.time.ZoneId zone = java.time.ZoneId.systemDefault();
         String today = wellbeing.day(now);
         String yesterday = java.time.LocalDate.parse(today).minusDays(1).toString();
@@ -454,13 +516,13 @@ public final class MuseOverlay extends Service {
     }
 
     Diary.Entry writeDiary(String date, long from, long to, long now) {
-        if (diary == null) return null;
+        if (!canPersist() || diary == null) return null;
         return Diary.write(diary, store, narrative, wellbeing, date, from, to, now);
     }
 
     /** Today's diary so far, from records only (the "今日の日記を書く" button). */
     Diary.Entry writeTodayDiary() {
-        if (diary == null || wellbeing == null) return null;
+        if (!canPersist() || diary == null || wellbeing == null) return null;
         long now = System.currentTimeMillis();
         java.time.ZoneId zone = java.time.ZoneId.systemDefault();
         String today = wellbeing.day(now);
@@ -470,12 +532,14 @@ public final class MuseOverlay extends Service {
 
     /** One optional model rewrite a day, only when memory may reach the model, and kept only if grounded. */
     private void polishDiary(Diary.Entry entry) {
+        if (!canPersist() || entry == null) return;
         String mode = store.text("mode", Ai.DEFAULT_MODE);
         boolean allowed = "local".equals(mode)
                 || ("cloud".equals(mode) || "auto".equals(mode)) && store.flag("shareContext") && !store.flag("offline");
         if (!allowed || observationJob != null || !callBudget.allow(SystemClock.uptimeMillis())) return;
         callBudget.started(SystemClock.uptimeMillis(), entry.body());
-        Ai.run(store, new Ai.Request("chat", Diary.rewritePrompt(entry.body()), "", "", "", ApiUsage.MEMORY), ignored -> {}, text -> {
+        Ai.run(store, new Ai.Request("chat", Diary.rewritePrompt(Rules.redact(entry.body())), "", "", "", ApiUsage.MEMORY), ignored -> {}, text -> {
+            if (!canPersist() || diary == null) return;
             callBudget.finished(SystemClock.uptimeMillis(), text);
             String clean = Rules.visibleAnswer(text).strip();
             boolean kept = Diary.grounded(clean, entry.body());
@@ -489,6 +553,7 @@ public final class MuseOverlay extends Service {
     /** Text the user typed to the companion; only its effect on life support is kept. */
     private long openQuestionAt = -1;
     void userText(String message) {
+        if (!canPersist()) return;
         openQuestionAt = -1;
         if (autonomous()) autonomy.userSaid(observation(packageHint, "", "", 0, message, workRef()));
         if (wellbeing != null) { wellbeing.userSaid(message, System.currentTimeMillis()); saveWellbeing(); }
@@ -525,7 +590,8 @@ public final class MuseOverlay extends Service {
     }
 
     private void openNarrative() {
-        if (!store.flag("narrativeMemory")) { if (narrative != null) narrative.save(); narrative = null; return; }
+        if (!canPersist()) { narrative = null; return; }
+        if (!store.flag("narrativeMemory")) { if (narrative != null && narrative.dirty()) narrative.save(); narrative = null; return; }
         if (narrative == null) {
             try {
                 narrative = new NarrativeMemory(store.narrative());
@@ -618,6 +684,8 @@ public final class MuseOverlay extends Service {
     @Override public void onCreate() {
         super.onCreate();
         store = Store.get(this);
+        openedEpoch = store.clearEpoch();
+        wiped = false;
         SpontaneousSpeechIntegration.resetSession();
         CompanionMemory.get(this);
         var power=getSystemService(PowerManager.class);
@@ -672,6 +740,7 @@ public final class MuseOverlay extends Service {
         IntentFilter displayEvents = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         displayEvents.addAction(Intent.ACTION_SCREEN_ON);
         registerReceiver(display, displayEvents, Context.RECEIVER_NOT_EXPORTED);
+        displayRegistered = true;
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int id) {
@@ -2086,9 +2155,10 @@ public final class MuseOverlay extends Service {
             main.postDelayed(observe, settle);
         }
     }
-    private void saveLife() { LifeHost.save(this); }
+    private void saveLife() { if (!canPersist()) return; LifeHost.save(this); }
 
     void refreshSettings() {
+        if (!canPersist()) return;
         saveNarrative.run();
         openNarrative();
         if (store.number("lifeSupport", 0) == 0) usageReadUpTo = 0;
@@ -2116,6 +2186,7 @@ public final class MuseOverlay extends Service {
      * pending speech / memory nodes that repeat the deleted text.
      */
     void memoryDeleted(String deletedText) {
+        if (!canPersist()) return;
         if (narrative != null) {
             narrative.indexEntries(store.rows("memory", 2000));
             narrative.save();
@@ -3033,7 +3104,7 @@ public final class MuseOverlay extends Service {
         awareness.consulted(SystemClock.uptimeMillis());
         int inputTokens = CallBudget.estimateTokens(preferences + screenInput + contextInput);
         java.util.function.BiConsumer<String,Long> decide = (raw, evidenceAt) -> {
-                    if(attempt!=generation)return;
+                    if(attempt!=generation || !canPersist())return;
                     observationJob = null;
                     long answeredAt = SystemClock.uptimeMillis();
                     callBudget.finished(answeredAt, raw);
@@ -3256,18 +3327,21 @@ public final class MuseOverlay extends Service {
     }
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public void onDestroy() {
+        // PS-03/RR-02: capture whether this session still owns the state BEFORE marking destroyed. After a wipe
+        // (or if the generation changed while teardown was queued) every closing save is discarded.
+        boolean ownsState = canPersist() && LifeHost.owns(life);
+        boolean closingEpochValid = !wiped && store != null && store.clearEpoch() == openedEpoch;
         destroyed=true;
         if (active == this) active = null;
         // Phase 14: session-scoped SHADOW counters and privacy-minimized log are cleared on stop/destroy.
         SpontaneousSpeechIntegration.resetSession();
         stage8GateSignals.reset();
         embodiedReactionScheduler.reset();
+        ShadowEvaluationLog.bumpEpoch();
         ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
         shadowEvaluationLog = null;
         embodiedStop();
         cancelObservation();
-        // stopService is asynchronous. A full wipe may already have replaced this session (LifeHost.reset).
-        boolean ownsState = LifeHost.owns(life);
         if (autonomy != null) {
             // E2E-003: after a full wipe the queued close-time save must be discarded, never written back.
             if (ownsState) autonomy.close(); else autonomy.discard();
@@ -3284,13 +3358,17 @@ public final class MuseOverlay extends Service {
         if (chat != null) chat.stop();
         removeSurface();
         try { unregisterReceiver(display); } catch (RuntimeException ignored) {}
+        displayRegistered = false;
         store.prefs.unregisterOnSharedPreferenceChangeListener(dailySettings);
         voice.close();
-        if (ownsState) {
-            saveLife();
-            mood.save();
-            saveNarrative.run();
-            saveWellbeing();
+        if (ownsState && closingEpochValid && !wiped && store != null && store.clearEpoch() == openedEpoch) {
+            // Write lifecycle state only for the same deletion generation; Store.narrative() repeats the epoch check
+            // atomically under the Store lock at commit time.
+            LifeHost.save(this);
+            if (mood != null) mood.save();
+            try { if (narrative != null && narrative.dirty()) narrative.save(); } catch (RuntimeException ignored) {}
+            try { if (worldModel != null) worldModel.flush(); } catch (RuntimeException ignored) {}
+            if (wellbeing != null) store.prefs.edit().putString("wellbeing", wellbeing.toJson()).apply();
         }
         stopService(new Intent(this,PlaybackService.class));
         super.onDestroy();

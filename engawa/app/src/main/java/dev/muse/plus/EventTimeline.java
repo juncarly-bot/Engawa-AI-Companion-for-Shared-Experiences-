@@ -191,7 +191,7 @@ final class EventTimeline {
             out.append('\n');
             lines++;
         }
-        return out.toString().strip();
+        return Rules.redact(out.toString().strip());
     }
 
     private static String normalizeForDedupe(String text) {

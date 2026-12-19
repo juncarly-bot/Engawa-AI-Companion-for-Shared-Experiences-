@@ -27,6 +27,7 @@ final class Diary {
     record Item(String kind, String text, String ref, long wall, String line) {
         Item(String kind, String text, String ref, long wall) { this(kind, text, ref, wall, ""); }
         Item withLine(String l) { return new Item(kind, text, ref, wall, l); }
+        Item withText(String t) { return new Item(kind, t, ref, wall, line); }
     }
 
     record Entry(String date, String body, List<Item> items, boolean edited, long written, String by) {
@@ -169,12 +170,15 @@ final class Diary {
         var items = collect(memory, life, date, from, to, store.rows("memory", 500), store.rows("chat", 300));
         if (items.isEmpty()) return null;
         var entry = compose(date, items, new PersonaLines(CharacterProfile.configured(store)), memory, life, now);
-        book.save(entry);
-        return entry;
+        // PS-01: diary is covered by the central sanitizer (items and body) before persistence and prompt use.
+        Entry redacted = Book.redacted(entry);
+        book.save(redacted);
+        return redacted;
     }
 
     /** Instruction for an optional rewrite. The facts are the device text itself. */
     static String rewritePrompt(String deviceText) {
+        deviceText = Rules.redact(deviceText);
         return "次の日記を、内容を一切足さずに自然な一人称の日記として書き直す。人物名・作品名・数字・出来事は元の文にあるものだけ。"
                 + "新しい出来事、感想、推測を加えない。300字以内。日記の本文だけを出力。\n---\n" + deviceText;
     }
@@ -202,6 +206,14 @@ final class Diary {
         private final NarrativeMemory.Persistence store;
         Book(NarrativeMemory.Persistence store) { this.store = store; }
 
+        /** Central PS-01 redaction for every diary item/body path (model, device and user edits). */
+        static Entry redacted(Entry e) {
+            if (e == null) return null;
+            List<Item> items = new ArrayList<>(e.items().size());
+            for (Item it : e.items()) items.add(it.withLine(Rules.redact(it.line())).withText(Rules.redact(it.text())));
+            return new Entry(e.date(), Rules.redact(e.body()), items, e.edited(), e.written(), e.by());
+        }
+
         Entry get(String date) {
             String raw = store.read("diary:" + date);
             if (raw == null) return null;
@@ -220,8 +232,9 @@ final class Diary {
         void save(Entry e) {
             try {
                 JSONArray a = new JSONArray();
-                for (Item it : e.items()) a.put(new JSONObject().put("k", it.kind()).put("t", it.text()).put("r", it.ref()).put("w", it.wall()).put("l", it.line()));
-                store.write("diary:" + e.date(), new JSONObject().put("date", e.date()).put("body", e.body()).put("items", a)
+                Entry safe = redacted(e);
+                for (Item it : safe.items()) a.put(new JSONObject().put("k", it.kind()).put("t", it.text()).put("r", it.ref()).put("w", it.wall()).put("l", it.line()));
+                store.write("diary:" + safe.date(), new JSONObject().put("date", safe.date()).put("body", safe.body()).put("items", a)
                         .put("edited", e.edited()).put("written", e.written()).put("by", e.by()).toString());
             } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
         }
@@ -329,7 +342,7 @@ final class Diary {
 
         /** Short note of the latest entry before {@code today}, for the next day's prompts. */
         String recall(String today) {
-            for (Entry e : days(3)) if (e.date().compareTo(today) < 0) return "前回の日記（" + e.date() + "）: " + e.preview(120);
+            for (Entry e : days(3)) if (e.date().compareTo(today) < 0) return "前回の日記（" + e.date() + "）: " + Rules.redact(e.preview(120));
             return "";
         }
 

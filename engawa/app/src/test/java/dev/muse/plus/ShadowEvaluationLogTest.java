@@ -421,4 +421,22 @@ public class ShadowEvaluationLogTest {
         assertEquals(200, seqs.size());
         assertTrue(seqs.contains(0) && seqs.contains(199));
     }
+
+    @Test public void wipedEpochFailsClosedAndOldInstanceNeverAppendsAgain() throws Exception {
+        File dir = tempDir();
+        long start = 80_000L;
+        ShadowEvaluationLog log = new ShadowEvaluationLog(dir, start, "bbbbbbbbbbbbbbbb", System::currentTimeMillis);
+        var p = pair(TENSE, SpontaneousSpeechGate.Decision.SPEAK);
+        assertTrue(log.append(p.shadow(), p.distilled(), 31, "video", start + 1_000L));
+        // PS-03: delete-all bumps the SHADOW epoch and clears files; a surviving async writer must fail closed.
+        ShadowEvaluationLog.bumpEpoch();
+        ShadowEvaluationLog.clearAll(dir);
+        assertFalse("old generation writer must not append", log.append(p.shadow(), p.distilled(), 31, "video", start + 6_000L));
+        assertFalse("no file is recreated by a stale writer", new File(dir, ShadowEvaluationLog.FILE_NAME).exists());
+        assertEquals(1, log.pendingSequence());
+        // A writer constructed for the new generation is unaffected.
+        ShadowEvaluationLog fresh = new ShadowEvaluationLog(dir, start, "cccccccccccccccc", System::currentTimeMillis);
+        assertTrue(fresh.append(p.shadow(), p.distilled(), 31, "video", start + 7_000L));
+        assertEquals(1, readLines(dir).size());
+    }
 }

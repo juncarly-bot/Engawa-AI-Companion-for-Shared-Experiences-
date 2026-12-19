@@ -1,5 +1,6 @@
 package dev.muse.plus;
 
+import dev.engawa.policy.PrivacySanitizer;
 import java.net.URI;
 import java.text.Normalizer;
 import java.util.HashSet;
@@ -70,9 +71,18 @@ final class Rules {
                 || lower.contains("aegis") || lower.contains("wallet")
                 || tokens.contains("totp") || tokens.contains("2fa") || tokens.contains("mfa") || tokens.contains("otp")
                 || tokens.contains("pin")) return true;
-        // SMS / OTP messaging apps.
+        // SMS / OTP messaging apps and telephony/contacts/IM apps (PS-05): phone numbers, call logs,
+        // contacts and private chat content must not become observation targets, even under wildcard allow.
         if (tokens.contains("sms") || tokens.contains("mms") || lower.contains("messaging") || lower.contains(".messages")
-                || lower.contains("com.android.mms")) return true;
+                || lower.contains("com.android.mms") || tokens.contains("dialer") || tokens.contains("telecom")
+                || tokens.contains("contacts") || tokens.contains("phone")
+                || lower.equals("com.android.phone") || lower.equals("com.android.server.telecom")
+                || lower.contains("com.whatsapp") || lower.contains("org.telegram")
+                || lower.contains("jp.naver.line.android") || lower.contains("line.android")
+                || lower.contains("facebook.orca") || lower.contains("com.instagram.android")
+                || lower.contains("com.facebook.katana") || lower.contains("com.facebook.lite")
+                || lower.contains("com.google.android.apps.messaging")
+                || lower.contains("com.samsung.android.messaging") || lower.contains("com.android.contacts")) return true;
         // Keyboards / IMEs can observe every keystroke.
         if (lower.contains("inputmethod") || lower.contains("input_method") || lower.contains("keyboard")
                 || lower.contains("swiftkey") || lower.contains("gboard") || lower.contains("fleksy")
@@ -100,12 +110,11 @@ final class Rules {
         return false;
     }
 
-    private static final java.util.regex.Pattern PRIVATE = java.util.regex.Pattern.compile(
-            "(?iu)パスワード|暗証番号|認証コード|確認コード|ログインしてください|カード番号|口座残高|お支払い方法|ワンタイム|"
-                    + "二段階認証|2要素認証|リカバリーコード|バックアップコード|秘密鍵|シードフレーズ|セキュリティコード|パスコード|口座番号|カード情報|"
-                    + "password|verification code|one.time code|credit card number|passcode|recovery code|backup code|seed phrase|"
-                    + "private key|security code|two.factor code|2fa code|totp|(?<![a-z])pin(?![a-z])|验证码|密码");
-    static boolean confidential(String text) { return text != null && PRIVATE.matcher(text).find(); }
+    /** PS-01: shared PrivacySanitizer (keywords + structured card/phone/email/OTP/API key/Bearer/private key). */
+    static boolean confidential(String text) { return PrivacySanitizer.containsSensitive(text); }
+
+    /** Central redaction used by prompts, diaries, logs and external-request boundaries. */
+    static String redact(String text) { return PrivacySanitizer.redact(text); }
 
     private static Set<String> packages(String list) {
         Set<String> out = new HashSet<>();

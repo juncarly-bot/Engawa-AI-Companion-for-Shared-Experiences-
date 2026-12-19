@@ -1177,12 +1177,22 @@ public final class MainActivity extends Activity {
             if (key.equals("offline") && recognizer != null) recognizer.cancel();
             store.prefs.edit().putBoolean(key, checked).apply();
             if(key.equals("observe") && !checked) stopService(new Intent(this, PlaybackService.class));
-            if (key.equals("observe") && !checked) {
+            if(key.equals("observe") && !checked) {
                 SpontaneousSpeechIntegration.resetSession();
+                // PS-03/PS-02 consent withdrawal: bump the log generation so surviving writers fail closed.
+                ShadowEvaluationLog.bumpEpoch();
                 ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
             }
             if (key.equals(ShadowEvaluationLog.PREF_ENABLED) && !checked) {
+                ShadowEvaluationLog.bumpEpoch();
                 ShadowEvaluationLog.clearAll(ShadowEvaluationLog.dirFor(this));
+            }
+            if (key.equals("narrativeMemory") && !checked) {
+                // PS-02 consent withdrawal: durably delete story/relationship/prediction rows and invalidate
+                // in-flight narrative handles without wiping unrelated life/chat settings.
+                store.withdrawNarrativeConsent();
+                if (MuseOverlay.active != null) MuseOverlay.active.clearNarrativeConsent();
+                refreshObservation();
             }
             if (key.equals("yamnet") || key.equals("audioContext") || key.equals("playbackWords")) {
                 Ai.cancelAll();
@@ -1680,12 +1690,20 @@ public final class MainActivity extends Activity {
                 .setMessage("人物・出来事・印象・感想・関連する共同体験の記憶を削除します。")
                 .setNegativeButton("取消", null)
                 .setPositiveButton("削除", (d, w) -> {
-                    memory.deleteWork(g.key);
-                    int removed = store.deleteWorkEntries(g.title, g.key).size();
-                    CompanionMemory.get(this).forgetWork(g.title, System.currentTimeMillis());
-                    try { EventTimeline.get(this).forgetWork(g.title); } catch (RuntimeException ignored) {}
-                    try { WorldModelSession.forgetStored(store, g.title); } catch (RuntimeException ignored) {}
+                    long forgottenAt = System.currentTimeMillis();
+                    // PS-08/SRC-03: commit the durable work/entry tombstones and delete tagged rows FIRST, then
+                    // remove the local work graph, so a failure/kill cannot leave the graph gone while memories
+                    // remain with no deletion marker.
+                    int removed;
+                    try { removed = store.deleteWorkEntries(g.title, g.key).size(); }
+                    catch (RuntimeException failed) { toast("作品の記憶を削除できませんでした"); return; }
+                    try { memory.deleteWork(g.key); } catch (RuntimeException ignored) {}
+                    CompanionMemory.get(this).forgetWork(g.title, forgottenAt);
+                    CompanionMemory.get(this).forgetWork(g.key, forgottenAt);
+                    try { EventTimeline.get(this).forgetWork(g.title); EventTimeline.get(this).forgetWork(g.key); } catch (RuntimeException ignored) {}
+                    try { WorldModelSession.forgetStored(store, g.title); WorldModelSession.forgetStored(store, g.key); } catch (RuntimeException ignored) {}
                     AutonomyHost.forget(this, store, g.title);
+                    AutonomyHost.forget(this, store, g.key);
                     if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
                     toast("削除しました（共同体験 " + removed + " 件を含む）");
                     narrativeWorks();
@@ -2052,11 +2070,45 @@ public final class MainActivity extends Activity {
     private void confirmDelete() {
         new AlertDialog.Builder(this).setTitle("アプリ内データを削除")
                 .setMessage("会話、記憶、日記、ログ、API キー、設定、取り込んだ素材をすべて削除します。書き出した JSON は保存先に残ります。")
-                .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> {
-                    stopAll();
-                    try { Keys.clear(); CharacterPack.clear(this); store.clearAll(); LifeHost.reset(); home(); }
-                    catch (Exception error) { toast("データの削除に失敗しました"); }
-                }).show();
+                .setNegativeButton("取消", null).setPositiveButton("削除", (d, w) -> performDeleteAll()).show();
+    }
+
+    /**
+     * PS-04/PS-03: cancel overlay callbacks and mark the overlay wiped BEFORE the data wipe, then run each
+     * destructive step independently (data first, then life state, packs, Keystore alias). A failure is reported
+     * per step with a retry action; success is never reported unless every step completed.
+     */
+    private void performDeleteAll() {
+        MuseOverlay overlay = MuseOverlay.active;
+        if (overlay != null) { try { overlay.prepareForWipe(); } catch (RuntimeException ignored) {} }
+        stopAll();
+        AppWipe.Result result = AppWipe.execute(new AppWipe.Steps() {
+            @Override public void clearData() { store.clearAll(); }
+            @Override public void resetLife() { LifeHost.reset(); }
+            @Override public void clearPacks() throws Exception { CharacterPack.clear(MainActivity.this); }
+            @Override public void clearKeys() throws Exception { Keys.clear(); }
+        });
+        if (!result.complete()) {
+            java.util.List<String> labels = new java.util.ArrayList<>();
+            for (String step : result.failedSteps()) {
+                labels.add(switch (step) {
+                    case AppWipe.DATA -> "会話・記憶・設定";
+                    case AppWipe.LIFE -> "生活状態";
+                    case AppWipe.PACKS -> "キャラクター素材";
+                    case AppWipe.KEYS -> "API キー";
+                    default -> step;
+                });
+            }
+            String message = "次の項目を削除できませんでした: " + String.join("、", labels)
+                    + "。データは完全には削除されていません。再試行してください。";
+            toast(message);
+            new AlertDialog.Builder(this).setTitle("削除が完了しませんでした").setMessage(message)
+                    .setPositiveButton("再試行", (d, w) -> performDeleteAll())
+                    .setNegativeButton("閉じる", null).show();
+            return;
+        }
+        home();
+        toast("アプリ内データを削除しました");
     }
 
     private void stopAll() {
@@ -2064,7 +2116,8 @@ public final class MainActivity extends Activity {
         stopVoiceInput();
         // E2E-013: stopping must also turn the observation/audio consent flags off so settings, ScreenAccess and
         // PlaybackService stay consistent with the stopped state (the user re-enables them explicitly).
-        store.prefs.edit().putBoolean("observe", false).putBoolean("audioContext", false).apply();
+        // E2E-013 / PS-04: persist consent withdrawal synchronously before teardown/wipe work continues.
+        store.prefs.edit().putBoolean("observe", false).putBoolean("audioContext", false).commit();
         PhoneTools.stop();
         Ai.cancelAll();
         starting=false; awaitingOverlay=false; waiting=0; stopService(new Intent(this, PlaybackService.class));

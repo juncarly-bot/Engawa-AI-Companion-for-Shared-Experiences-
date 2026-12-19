@@ -60,6 +60,8 @@ final class ShadowEvaluationLog {
     private String sessionId;
     private long sessionStartMs;
     private long seq = 0L;
+    /** PS-03: generation at construction. A wipe/mode change bumps EPOCH so surviving writers fail closed. */
+    private final long openedEpoch;
 
     ShadowEvaluationLog(File dir, long sessionStartUptimeMs) {
         this(dir, sessionStartUptimeMs, null, System::currentTimeMillis);
@@ -69,6 +71,7 @@ final class ShadowEvaluationLog {
         this.dir = dir;
         this.file = new File(dir, FILE_NAME);
         this.wallClock = wallClock == null ? System::currentTimeMillis : wallClock;
+        this.openedEpoch = EPOCH.get();
         this.sessionStartMs = sessionStartUptimeMs;
         this.sessionId = forcedSessionId != null && forcedSessionId.matches("[a-f0-9]{16}")
                 ? forcedSessionId : randomSessionId();
@@ -135,6 +138,7 @@ final class ShadowEvaluationLog {
                                 long nowUptimeMs) {
         if (shadowOutcome == null || distilledOutcome == null) return false;
         if (shadowOutcome.mode() != SpontaneousSpeechGate.Mode.SHADOW) return false;
+        if (EPOCH.get() != openedEpoch) return false; // cleared/wiped generation: never append or resurrect
         cleanupExpired();
         try {
             long tBucket = Math.max(0L, (nowUptimeMs - sessionStartMs) / 5000L);

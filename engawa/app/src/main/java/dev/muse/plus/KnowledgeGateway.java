@@ -104,7 +104,7 @@ final class KnowledgeGateway {
         List<KnowledgeCore.Entry> all = new ArrayList<>();
         for (String layer : new String[]{KnowledgeCore.GENERAL, KnowledgeCore.DOMAIN, KnowledgeCore.WORK,
                 KnowledgeCore.SHARED, KnowledgeCore.PERSONAL}) all.addAll(scoped(layer, workId, userId, progress, at));
-        return KnowledgeCore.promptContext(all, query, workId, userId, progress, at, Math.max(1, Math.min(4, maxLines)));
+        return Rules.redact(KnowledgeCore.promptContext(all, query, workId, userId, progress, at, Math.max(1, Math.min(4, maxLines))));
     }
 
     synchronized KnowledgeCore.SafeSpeech guardSpeech(String text, String workId, int progress, long at) {

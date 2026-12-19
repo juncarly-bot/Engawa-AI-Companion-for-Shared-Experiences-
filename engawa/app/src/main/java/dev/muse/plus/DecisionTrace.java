@@ -18,13 +18,14 @@ final class DecisionTrace {
                  String model, String result, String memories, int tokens, long latencyMs, String error, int repeats) {}
 
     private static final int CAPACITY = 60;
-    private static final Pattern EMAIL = Pattern.compile("[\\w.+-]+@[\\w-]+\\.[\\w.]+");
-    private static final Pattern DIGITS = Pattern.compile("[0-9]{9,}");
     private final ArrayDeque<Entry> entries = new ArrayDeque<>();
 
     static String redact(String value) {
         if (value == null) return "";
-        String masked = DIGITS.matcher(EMAIL.matcher(value).replaceAll("[メール]")).replaceAll("[数字]");
+        String masked = Rules.redact(value);
+        // Keep the historical compact masking symbol for long digit runs that are not PII on their own
+        // (9+ digits used to be shown as [数字] in the diagnostic buffer).
+        masked = java.util.regex.Pattern.compile("[0-9]{9,}").matcher(masked).replaceAll("[数字]");
         return masked.length() > 600 ? masked.substring(0, 600) + "…" : masked;
     }
 
