@@ -20,8 +20,14 @@
     "phase11_research_integration_commit": "7eb2ffc",
     "frozen_e2e_lab_commit": "aab28ba",
     "e2e_prefix_candidate": "6091577",
-    "e2e_fix_commits": ["c86d4e2", "71587ab"],
-    "e2e_postfix_candidates": ["10dacab", "7eb2ffc"]
+    "e2e_fix_commits": [
+      "c86d4e2",
+      "71587ab"
+    ],
+    "e2e_postfix_candidates": [
+      "10dacab",
+      "7eb2ffc"
+    ]
   },
   "claimed_results_to_verify": {
     "e2e_checks_passed": "41/43",
@@ -31,7 +37,10 @@
     "ci_jobs_success": 4
   },
   "items": {
-    "A0": {"status": "done", "artifact": "PROGRESS.md"},
+    "A0": {
+      "status": "done",
+      "artifact": "PROGRESS.md"
+    },
     "A1": {
       "status": "done",
       "artifact": "REGRESSION_REPORT.md; evidence/frozen-lab-rerun-10dacab/",
@@ -67,13 +76,79 @@
       "artifact": "DEVICE_TEST_PROTOCOL.md; device/measure_session.py; device/summarize_session.py; device/RUN_SHEET_TEMPLATE.csv",
       "result": "Motorola edge 40 protocol: session matrix D1 anime 30m, D2 action game 30m, D3 study/reading 30m, D4 120m endurance, D5 game 60m, D6 idle 30-60m, D7 voice/speech, R1 privacy/deletion/offline/process-kill; read-only adb sampler and Markdown summarizer scripts (help/py_compile/synthetic CSV tested); anchored speech/emotion/annoyance scales, heat/battery/FPS/memory thresholds, stop rules, report template and third-party checklist. Not executed on physical device in this audit."
     },
-    "A8": {"status": "in_progress"}
+    "A8": {
+      "status": "done",
+      "artifact": "REPRODUCE.md; PROGRESS.md; RESEARCH_STATE.json",
+      "result": "Reproduction guide completed and checked: required deliverables all present; probe commands/hashes and expected outcomes documented; JVM suite command and 471 vs 467 reconciliation documented; frozen lab rerun summary and CI command documented; research matrix method, cost formula/assumptions and device QA commands included; phases 10/11 baseline scope and newer Phase 12/13 context limits stated. Final reconciliation pass done."
+    }
   },
-  "completed_items": ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"],
-  "next_item": "A8",
+  "completed_items": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+  ],
+  "next_item": null,
   "notes": [
-    "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
-    "Stage 8 research branch is paused and untouched by this audit session.",
-    "A2 probe evidence: evidence/e2e-probes/SUMMARY.json; probes require Robolectric 4.14.1 offline SDK jar 15-robolectric-12650502-i7."
-  ]
+    "Phase 10 baseline 10dacab and latest 7eb2ffc have byte-identical product sources; baseline 467 JVM tests = 471 at 7eb2ffc minus 4 tests added by 828cc70.",
+    "Frozen E2E lab aab28ba committed report 34/43 (older aa70e5e) vs clean rerun 41/43 (10dacab); remaining 2 reds are adapter hardcodes, E2E-001/E2E-003 independently verified via product-path probes (A2).",
+    "Stage 8 research branch remote tip observed at 89138cc (WIP, verdict E pending in matrix); paused local Stage 8 worktree untouched; no GPU used.",
+    "Newer branches Phase 12 7389280, Phase 11 1c91ef1 and research tips 7f4e7ff/c68478f/6fe3699/d186021 are recorded as report-sourced context in RESEARCH_ADOPTION_MATRIX.csv; they were not independently re-executed by this Phase 10/11 baseline audit.",
+    "Phase 13 development in another division worktree (Engawa-phase13, feature/phase13-cognitive-companion) was not modified by this audit session.",
+    "Probe hashes: AuditE2EProbeTest.java 1732b86eb464af56a42e87862e6974312ae011c6a2d0fdc3ccfee5eb4217442c; AuditPrivacyProbeTest.java c5cd9fd57863c1669dac0f398eb0b9b3cbe02e0d986185b90be58da7ff5362e3."
+  ],
+  "final_status": "complete",
+  "verification_summary": {
+    "e2e_checks_clean_rerun_at_10dacab": "41/43 (committed frozen lab at aab28ba = 34/43 at older aa70e5e; both genuine; 2 remaining reds are frozen adapter hardcodes)",
+    "e2e_001_e2e_003_product_path_probes": "pre-fix 6091577: 4 failures/0 errors; post-fix 10dacab: 4 pass; latest 7eb2ffc: 4 pass",
+    "jvm_suite": "clean 7eb2ffc extraction: 471 tests / 93 classes pass, 0 failures/errors/skipped (1m46s); reconciles claimed 467 at 10dacab (471-4 tests added by 828cc70); baseline not separately re-run at 10dacab",
+    "critical_regressions_cr_01_04": "reproduced as behavior_ok/green_fixed_in_phase10 in frozen lab results; CR-04 frozen scenario S8 inconsistency explained by adapter artifact and product probes",
+    "privacy_violations_0": "scoped to frozen lab checks only; independent synthetic probes on 10dacab found PS-01..PS-08 residuals (3 High, 3 Medium, 2 Low)",
+    "ci_engawa_apk_run_50449448237": "7eb2ffc, conclusion success, 4/4 jobs success",
+    "paid_api_calls_in_audit": "0 ($0); all tests offline/mock/loopback; monthly cost figures are estimates",
+    "physical_device_qa": "not executed in this audit; DEVICE_TEST_PROTOCOL.md and read-only scripts prepared"
+  },
+  "failure_cases_summary": {
+    "total": 13,
+    "High": [
+      "PS-01",
+      "PS-02",
+      "PS-03"
+    ],
+    "Medium": [
+      "PS-04",
+      "PS-05",
+      "PS-06",
+      "SRC-01",
+      "SRC-02",
+      "SRC-03"
+    ],
+    "Low": [
+      "PS-07",
+      "PS-08",
+      "SRC-04",
+      "SRC-05"
+    ]
+  },
+  "deliverables": {
+    "PROGRESS.md": "done",
+    "AUDIT_REPORT.md": "done",
+    "REGRESSION_REPORT.md": "done",
+    "PRIVACY_AUDIT.md": "done",
+    "RESEARCH_ADOPTION_MATRIX.csv": "29 rows x 23 cols",
+    "RESEARCH_SURVEY.md": "companion summary",
+    "API_COST_AUDIT.md": "done",
+    "DEVICE_TEST_PROTOCOL.md": "done",
+    "FAILURE_CASES.json": "13 cases",
+    "RESEARCH_STATE.json": "done",
+    "REPRODUCE.md": "done",
+    "probes/": "AuditE2EProbeTest.java, AuditPrivacyProbeTest.java, run_e2e_probes.py, run_privacy_probes.py, README.md",
+    "evidence/": "frozen-lab-rerun-10dacab, e2e-probes, privacy-probes, jvm-tests",
+    "device/": "measure_session.py, summarize_session.py, RUN_SHEET_TEMPLATE.csv, .gitignore"
+  }
 }

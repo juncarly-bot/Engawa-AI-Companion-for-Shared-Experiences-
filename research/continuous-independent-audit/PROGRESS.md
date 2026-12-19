@@ -24,7 +24,7 @@
 | A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | done | `RESEARCH_ADOPTION_MATRIX.csv`, `RESEARCH_SURVEY.md` |
 | A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | done | `API_COST_AUDIT.md` |
 | A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | done | `DEVICE_TEST_PROTOCOL.md`, `device/measure_session.py`, `device/summarize_session.py`, `device/RUN_SHEET_TEMPLATE.csv` |
-| A8 | Final state, reproduction instructions, review pass | in_progress | `RESEARCH_STATE.json`, `REPRODUCE.md` |
+| A8 | Final state, reproduction instructions, review pass | done | `RESEARCH_STATE.json`, `REPRODUCE.md` |
 
 ## Current notes
 
@@ -92,6 +92,28 @@
   `device/RUN_SHEET_TEMPLATE.csv`. Scripts compile and help/output tested locally without a device; no physical
   Motorola edge 40 run was performed in this audit.
 
+- A8 done: `REPRODUCE.md` (required-deliverables checklist, environment, A1–A7 reproduction commands, probe hashes,
+  JVM 471 vs 467 reconciliation, frozen lab rerun summary, research matrix method, API cost formula/assumptions,
+  device QA commands, scope/limitations) and final state reconciliation in `RESEARCH_STATE.json`; removed stray
+  `device/__pycache__` and added `device/.gitignore`. Required deliverables all present.
+
+## Final status
+
+- All work items A0–A8 **done**; branch `research/continuous-independent-audit` is audit-only on top of `origin/main`
+  (`4a61653`) and contains no product code changes. All completed items were committed and pushed after completion.
+- Verified claims: clean frozen lab at `10dacab` = 41/43 (committed lab report 34/43 at older `aa70e5e`); E2E-001 and
+  E2E-003 pass product-path probes at `10dacab`/`7eb2ffc` and fail at pre-fix `6091577`; product JVM suite at `7eb2ffc`
+  = 471/471 pass (467 baseline + 4 tests added by `828cc70`); CR-01..04 behavior_ok with CR-04 adapter inconsistency
+  explained by A2; CI run `50449448237` at `7eb2ffc` 4/4 jobs success.
+- Residual risk: `FAILURE_CASES.json` has 13 confirmed cases (3 High PS-01/PS-02/PS-03; 6 Medium PS-04/PS-05/PS-06/
+  SRC-01/SRC-02/SRC-03; 4 Low PS-07/PS-08/SRC-04/SRC-05). "Privacy violations 0" holds only within the frozen lab's
+  checks. A7 device QA on a physical Motorola edge 40 remains for a future run; no paid API/GPU/Astra data used.
+- Scope note: Phase 12 (`7389280`), newer research tips (`7f4e7ff`, character-visual-consistency, context compiler,
+  embodied intelligence) and in-progress Phase 13 (`Engawa-phase13`) were observed/read for A5 context only; this
+  audit's independent source/probe verification targets the Phase 10/11 baseline (`10dacab`/`7eb2ffc`). Re-run probes
+  against any newer SHA before claiming fixes there.
+
 ## Next action
 
-1. A8 `REPRODUCE.md` + final state/report reconciliation and commit/push.
+None for this audit cycle. Resume with `REPRODUCE.md`; if continuing later, target a newer SHA explicitly and follow
+the same clean-extraction/probe method (do not reuse old results for new commits).
