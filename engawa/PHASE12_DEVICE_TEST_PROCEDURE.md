@@ -175,3 +175,33 @@ CI と同じ計装テストを実機で実行する。PCM フィクスチャ（S
 ## 12. 記録の反映
 
 実機結果は `PHASE12_ANDROID_REPORT.md` の「実機検証結果（Motorola edge 40）」節および `DEVICE_TEST_REPORT.md` へ、実施日・APK SHA-256・端末ビルド・数値・失敗/未実施項目とともに追記する。未実施の項目を「検証済み」と書かない。
+
+## 13. 身体性・非言語知能（embodied-intelligence-lab d186021）の実機 A/B 評価
+
+研究ハンドオフ（`ANDROID_INTEGRATION_HANDOFF.md` §6）に沿った任意フラグの比較手順。標準有効化は実機・人間評価・複数端末確認まで保留する。
+
+1. デバッグビルドの「設定 → 開発者向け設定・デバッグ情報」で次を確認する:
+   - 「既存の身体表現（従来経路）」既定 ON（オフで従来の即時反応・気配を停止。発話・口形・生活動作は維持）
+   - 「B方式の身体調停（実験）」既定 OFF
+   - 「B+D ハイブリッド身体表現（実験）」既定 OFF
+   - 通常の設定タブには新しい項目を追加していないこと。
+2. 同一端末・同一輝度・同一音量・同一素材で、**A（新フラグ両方 OFF）と B+D（ハイブリッド ON）を交互に**実施する。必要なら B 単独（調停のみ）も夾む。
+3. 場面: 小さな勝利 / 苦戦後の逆転 / 連勝 / 敗北 / 悲しい結末 / 再会・人物再登場 / 伏線回収 / 予想的中・失敗 / 読書・勉強の集中 / 音楽 / 通常待機・静止 / 発話中の警報 / 停止・再開。
+4. 記録必須:
+   - 同じ出来事で `win` と `lose` の取り違え、同じイベント ID での重複反応（0 件であること）
+   - 発話中の口形（`talk_small` / `talk_large`）が消えないこと、発話中の全身クリップ 0 件
+   - 停止・観察同意撤回・記憶削除・全削除後の遅延動作 0 件（停止後 10 秒観察）
+   - 重要イベント（勝敗・伏線回収・再会・予測結果・警報）の初動（体感遅延/フレーム記録）。B 単独より悪化させない
+   - 発話には出ない身体表現の豊かさ（余韻・複合動作・視線/注意）と、うるささ・頻度の体感（5 段階）
+   - PSS（5 分ごと）、FPS/Jank（`dumpsys gfxinfo`）、電池残量・温度、ANR/クラッシュ 0
+5. 人間の自然さは 5 段階評価と自由記述で記録し、自動評価の数値から「自然」と断定しない。
+6. **ロールバック基準:** 誤勝敗 1 件、口形消失 1 件、停止/削除後の遅延発火 1 件、クラッシュ/ANR 1 件でも発生したら新フラグを OFF に戻し、予約・共有履歴・適応状態を消去して記録する。
+7. さらに `EmbodiedBodyDeviceTest` の任意実時間トライアルを実行できる（デバッグ/検証用）:
+   ```powershell
+   & $adb -s $serial shell am instrument -w -r `
+     -e class dev.muse.plus.EmbodiedBodyDeviceTest#thirtyMinuteEmbodiedRealtimeTrial `
+     -e engawaEmbodiedTrial true -e engawaEmbodiedMinutes 30 `
+     dev.muse.plus.test/androidx.test.runner.AndroidJUnitRunner
+   & $adb -s $serial pull /sdcard/Download/engawa-phase7 ./embodied-trial-30/
+   ```
+   出力 `embodied_final-*.txt` / `embodied_progress-*.txt` の PSS・描画ループ FPS・描画時間・初動・停止/削除プローブ結果を記録する。これはエミュレーター上の実時間試験であり、実機の電池・発熱・GPU 合成を保証しない。

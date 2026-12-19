@@ -162,3 +162,27 @@
 - Motorola edge 40 実機: 未実施（`PHASE12_DEVICE_TEST_PROCEDURE.md`）。実機 SQLite の長期性能、実マイク/AEC、再生音キャプチャ、実ゲーム/アニメ/映画/読書/勉強、実時間 30/60/120 分、電池・発熱・FPS・PSS は未測定。
 - 実 DeepSeek API: 0 回・$0。品質・実トークン・キャッシュ率・実費用・体感遅延は未検証（`API_EVALUATION_PROTOCOL.md`）。
 - Stage 9 モデル: 研究成果物が存在しないため未評価（契約・flag・フォールバックのみ）。
+
+---
+
+# Phase 12 追加: 身体性・非言語知能（embodied-intelligence-lab d186021）
+
+> 実機（Motorola edge 40）は引き続き未接続・未実施。以下は Android 15 x86_64 エミュレーター（`emulator-5556`）・JVM の結果。**実機の電池・発熱・GPU 合成 FPS・自然さは未保証**。有料 API 0 回・$0。
+
+## 12. JVM・エミュレーター検証（追加分）
+
+- **JVM:** 109 スイート / **553 テスト成功**（失敗 0・エラー 0・スキップ 0）、lint 0 errors / 40 warnings。研究 30 場面 56 プローブで **B 54/56・HYBRID 56/56**、逆転 0・同一証拠再生 0・口形競合 0・無効 ID 0・キューの上限 4。重要 15 件で HYBRID の初動は B 以下、研究 D の遅延 4 件を 0ms に改善。24 時間仮想で HYBRID 開始 24,220（B 17,100）・後続 9,000・event p95 12.9µs・停止中発火 0。
+- **`EmbodiedBodyDeviceTest` 実描画/フラグ/実サービス:**
+  - 同梱 WebP 53 ID を実 `MascotTrack.perform` がすべて受理、代表 13 クリップを実 `WebpMascot.draw`（512 Canvas）で非透過描画確認。ハイブリッドの `speak` イベントで `MascotTrack` が解除され `expressions/talk_small` が描画されることを確認。
+  - 開発者向け設定に `既存の身体表現（従来経路）` 既定 ON、`B方式の身体調停（実験）` 既定 OFF、`B+D ハイブリッド身体表現（実験）` 既定 OFF が表示・永続化。
+  - 実 `MuseOverlay` サービスをハイブリッド ON・`observe` ON で起動し、`previewExpression("win")` が実エンジン→実 `WebpMascot` 経路へ入り、`debugReport` に `embodied mode=HYBRID` とカウンタを出すことを確認。
+  - 既存回帰（Phase12 / Phase11 Memory / Personality / Memory / LongHorizon / Activity / Store / Overlay）含む **22/22 成功**（`OK (22 tests)`、`Time: 24.028`）。
+- **実時間 30 分トライアル（エミュレーター、HYBRID、実 WebP Canvas、オフライン・API 0 回）:** **成功**（`OK (1 test)`、1,800.023 秒）。`events=405 starts=461 seqClips=177 idle=8 duplicates=24 detectedDupes=32 conflicts=27 blocked=25 earlyCuts=4 deferred=1 invalidId=0 maxQueue=4 maxGate=8 attemptsAfterStop=0 stopViolations=0 forbiddenViolations=0 probes=5 draws=15159 renderLoopFps=8.422 drawMeanMs=6.994 drawMaxMs=129.002 maxDrawIntervalMs=16324 lipBodyCallsWhileSpeaking=0 lipDrawMisses=0 lipFramesWhileSpeaking=1259 eventP50Ms=1.1119 eventP95Ms=15.5229 PSS 75,178〜103,256 kB（warm 84,445 → final 94,496 kB）`。初回はハーネス側 2 点で失敗しテストのみ修正（commit `8285aed`、製品コード変更なし）して再実行。詳細は `EMBODIED_INTELLIGENCE_INTEGRATION.md` §6.2。
+- **検証済み APK（追加分）:** 最終 `Engawa-0.6.0-dev-8285aed-debug.apk`、**108,720,745 bytes**、SHA-256 `71eff5e725898cc80662cff5db011076000aea9d0e3f70f6d6ff7b2442d96520`（CI run `50494659321` / artifact id 17312373938、v2 デバッグ署名、証明書 SHA-256 `01f9bd5934cef0558812e4d4608a64fa2b7923229aad368414a726cf77f8a17f`）。参考: `8cf33d5` の APK は SHA-256 `fa67464c799d9deae60ece133d4c4ed9a8fce2294f407d787916e0f8c7c02e92`（artifact id 17309597281、同一サイズ）。端末トライアルは `8cf33d5` と同一 `app/src/main` の手元ビルド APK（110,329,578 bytes、SHA-256 `ba8f64ee1d6a1b165aad4311d3c8a3ff2fa178b8888f542c77f3558773e558d1`）＋修正版テスト APK（`8285aed`）で実施。
+- **CI（追加分）:** run `50487361007`（`8cf33d5`、研究統合本体）と run `50494659321`（`8285aed`、テストハーネス修正）がいずれも全 4 ジョブ成功。JVM **109 スイート / 553 テスト成功**（失敗 0・エラー 0・スキップ 0）、lint 0 errors / 40 warnings、Android 15 エミュレーター **59 passed / 0 failed / 8 skipped**（画面フィクスチャ合格・周期字幕合格、`EmbodiedBodyDeviceTest` 非トライアル 3 件成功、`thirtyMinuteEmbodiedRealtimeTrial` は CI では任意フラグ未指定のためスキップ）、upgrade-from-051 合格、`release-signed-apk` は `signed=false`。両 run とも初回に Maven Central の一時的 HTTP 429 で一部ジョブが失敗し、`--failed` 再実行で成功（コード起因の失敗なし）。固定タグ `phase12-embodied-eval-20261219` を文書コミット先頭に付与（既存 `phase12-eval-20261219` は移動しない）。
+
+## 13. 未検証（追加分）
+
+- 実機（Motorola edge 40）での A/B 交互評価、電池・発熱・GPU FPS・タッチ/発話体感、人間の自然さ 5 段階評価は未実施。新フラグは既定 OFF のまま。
+- エミュレーターの描画ループ FPS（約 8〜9fps 駆動）は実ディスプレイ FPS ではない。PSS はテストプロセスの値。
+- 研究 C/D の全機能・学習モデルの置換は行っていない（B/D 設計の製品再実装）。
