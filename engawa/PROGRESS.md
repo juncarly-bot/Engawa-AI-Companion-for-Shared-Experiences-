@@ -1,6 +1,12 @@
 # 開発進捗
 
-## 最新スナップショット（2026-12-16）
+## 2026年12月20日 — 統合と認識モデル選抜
+
+- [統合版 4e84057](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/4e840575fdbb6b5bd3e72ede9ccd37a805daac21/engawa/PHASE13_EMBODIED_SPEECH_GATE_INTEGRATION.md) で Phase 12 身体表現、Phase 13 認知、発話判定を接続。JVM 566件成功。発話の既定は LEGACY。
+- [Stage 8 の Android 仕様](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/71f58dffa4d2f5cd8f6394070f66847debb4702e/engawa/STAGE8_ANDROID_INTEGRATION_SPEC.md) で新規視覚モデルの候補と既存音声経路を整理。実装と実機評価は今後の作業。
+- [安全性・試験の一覧](DEVELOPMENT_STATUS.md) · [技術ガイド](TECHNOLOGY.md) · [ロードマップ](ENGAWA_ROADMAP.md)
+
+## 過去のスナップショット（2026-12-16）
 
 - 公開 v0.5.1-preview（#15）：Android 15 の独立試験アプリで DeepSeek 実APIを各10分×3回。発言表示6→10→9回、表示遅延中央値10.25→7.30→4.30秒。実動画・実ゲーム・実機は未確認。[PR #15](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/pull/15)
 - Phase 8（#16、下書き・未マージ）：自律人格 v3 の Java 移植、端末内LLM廃止、API専用タブ・使用量SQLite v4、端末内のみモード。報告書でエミュレーター37成功・0失敗。[報告書](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/05fb596bae5a89762397987e4c000bba32b634ed/engawa/PHASE8_REPORT.md)
