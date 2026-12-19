@@ -22,8 +22,8 @@
 | A3 | Critical privacy/safety re-verification with synthetic data | done | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`, `probes/AuditPrivacyProbeTest.java`, `probes/run_privacy_probes.py`, `evidence/privacy-probes/` |
 | A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | done | `AUDIT_REPORT.md`, `FAILURE_CASES.json`, `evidence/jvm-tests/` |
 | A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | done | `RESEARCH_ADOPTION_MATRIX.csv`, `RESEARCH_SURVEY.md` |
-| A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | in_progress | `API_COST_AUDIT.md` |
-| A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | pending | `DEVICE_TEST_PROTOCOL.md` |
+| A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | done | `API_COST_AUDIT.md` |
+| A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | in_progress | `DEVICE_TEST_PROTOCOL.md` |
 | A8 | Final state, reproduction instructions, review pass | pending | `RESEARCH_STATE.json`, `REPRODUCE.md` |
 
 ## Current notes
@@ -74,7 +74,18 @@
   Stage 2 episodic = B; dynamic world = A structured core; Stage 7 = A contracts / D models; runtime efficiency = A;
   personality = A; quality/E2E labs = A evaluation infra; long-video teacher = B (contracts adopted, model not runtime).
 
+- A6 done: `API_COST_AUDIT.md` — full call inventory (v3 think/reflect, legacy observe, chat, memory extract, diary
+  polish, selectTool), price/budget mechanics (stored DeepSeek Flash peak/off-peak table, 150 JPY/USD, reserve/settle,
+  default $1/day & $10/month caps, UsageBudget/ api_usage), cost-lever audit (duplicate screens, memory resend, prompt
+  cache, context caps, unnecessary calls, memory retrieval, image resolution/count, output caps, local substitution,
+  model/call frequency), measured-vs-estimated separation (measured: 0 paid calls/$0 in audit; mock harness 10-turn
+  numbers labeled mock; all monthly numbers estimated), and 1h/3h/6h daily-use monthly range tables (central
+  auto+v3 ~¥76/¥227/¥454; combined central incl chat/extract/diary/reflect ~¥134/¥367/¥718 at peak; off-peak halves;
+  images +1,024-token allowance shown). Findings include deliberate-thinking max_tokens override code observation and
+  reservation conservatism. No quality-ignoring cut recommended.
+
 ## Next action
 
-1. A6 API cost audit (`API_COST_AUDIT.md`): code + logs, measured vs estimated, monthly estimates for 1h/3h/6h daily
-   use, no quality-ignoring cuts. Then A7 `DEVICE_TEST_PROTOCOL.md`, A8 `REPRODUCE.md` + final reconciliation.
+1. A7 `DEVICE_TEST_PROTOCOL.md` for Motorola edge 40 (30/60/120 min co-viewing, game/anime/study/idle, heat/battery/
+   memory/FPS, speech/emotion, third-party reproducible checklist + measurement scripts). Then A8 `REPRODUCE.md` +
+   final state/report reconciliation.
