@@ -86,6 +86,27 @@ public class Phase10E2ETest {
                 m.context("あおいひかり 合言葉", T0 + 2000, 800).text().contains("あおいひかり"));
     }
 
+    // ------------------------------------------------------------------ E2E-010 work deletion
+    @Test public void deletingWorkDropsEntriesNamingItAndReindexDoesNotResurrectThem() throws Exception {
+        var store = new MapStore();
+        var m = new NarrativeMemory(store);
+        var ref = NarrativeMemory.ref("静かなページ 第4章");
+        assertEquals("静かなページ", ref.title());
+        m.bind(ref, "player", "読書", "", T0);
+        JSONObject memo = new JSONObject().put("id", 11).put("kind", "episode")
+                .put("body", "読書メモ：静かなページの栞は星印").put("source", "user")
+                .put("weight", 4).put("updated", T0).put("confidence", 100).put("disabled", 0);
+        m.indexEntries(List.of(memo));
+        assertTrue(m.context("星の印 栞 静かなページ", T0 + 1000, 800).text().contains("星印"));
+        m.deleteWork(ref.key());
+        assertFalse("deleted work's reading memo must leave narrative recall",
+                m.context("星の印 栞 静かなページ", T0 + 2000, 800).text().contains("星印"));
+        // The Store re-index can still deliver the row in the same process; it must stay suppressed.
+        m.indexEntries(List.of(memo));
+        assertFalse("re-index must not resurrect the deleted work's memo",
+                m.context("星の印 栞 静かなページ", T0 + 3000, 800).text().contains("星印"));
+    }
+
     // ------------------------------------------------------------------ F-018 / E2E-011 one-kanji retrieval on reachable path
     @Test public void singleKanjiQueryWorksInRulesAndMemoryRank() {
         String body = "ミナは星灯りの鍵を3人で守っていた";

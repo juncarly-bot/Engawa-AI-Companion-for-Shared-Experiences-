@@ -106,6 +106,9 @@ final class NarrativeMemory {
     private final Map<Long, String> labels = new HashMap<>();
     /** E2E-010: keys of the Store rows currently indexed into {@link #recall}; absent rows are removed on re-index. */
     private final Set<String> entryKeys = new HashSet<>();
+    private final Map<String, String> entryTexts = new HashMap<>();
+    /** Entry keys dropped by deleteWork: a later re-index in the same process must not resurrect a deleted work's rows. */
+    private final Set<String> suppressedEntries = new HashSet<>();
     private Bond bond;
     private Predictions predictions;
     /** Results of the last apply(), read once by the caller for feelings and the next prompt. */
@@ -143,9 +146,10 @@ final class NarrativeMemory {
         Set<String> present = new HashSet<>();
         for (var row : rows) {
             String key = "entry/" + row.optLong("id");
-            if (row.optLong("disabled") != 0) { dropEntry(key); continue; }
+            if (row.optLong("disabled") != 0 || suppressedEntries.contains(key)) { dropEntry(key); continue; }
             present.add(key);
             String body = row.optString("body");
+            entryTexts.put(key, body);
             String work = "";
             for (StoryGraph g : works.values()) if (tagged(g.title, body)) work = g.key;
             recall.put(new NarrativeRecall.Item(id(key), "entry:" + row.optString("kind"), work, Set.of(), body,
@@ -165,6 +169,7 @@ final class NarrativeMemory {
         Long old = ids.get(key);
         if (old != null) { recall.remove(old); labels.remove(old); }
         entryKeys.remove(key);
+        entryTexts.remove(key);
     }
 
     /** ViewingSession tags carry the whole setting ("作品A 第3話"); match the title with or without the episode. */
@@ -810,9 +815,16 @@ final class NarrativeMemory {
         StoryGraph g = works.remove(key);
         if (g == null) return;
         if (current == g) { current = null; pendingResume = null; }
-        // Entries tagged with the work carry work=key too and are removed by removeWork; any remaining Store rows are
-        // reconciled by the next indexEntries(rows) call (stale entryKeys are dropped).
+        // Entries tagged with the work carry work=key too and are removed by removeWork; Store rows whose text names
+        // the deleted work (e.g. 「読書メモ：静かなページの栞…」) are dropped now and suppressed from the current process.
         recall.removeWork(key);
+        for (String entryKey : new ArrayList<>(entryKeys)) {
+            String body = entryTexts.getOrDefault(entryKey, "");
+            if (!g.title.isEmpty() && body.contains(g.title)) {
+                dropEntry(entryKey);
+                suppressedEntries.add(entryKey);
+            }
+        }
         lastReappearance.clear();
         settled.clear();
         bond.forgetWork(key, g.title);
@@ -843,6 +855,8 @@ final class NarrativeMemory {
         lastReappearance.clear();
         settled.clear();
         entryKeys.clear();
+        entryTexts.clear();
+        suppressedEntries.clear();
         ids.clear();
         labels.clear();
         dirty = false;
