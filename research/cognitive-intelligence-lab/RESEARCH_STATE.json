@@ -1,6 +1,6 @@
 {
   "stage": "cognitive-intelligence-lab",
-  "status": "complete: integrated library, evaluations, audits, reports and checksums committed on research/cognitive-intelligence-lab; pushed to origin",
+  "status": "complete core lab + extension: external tech adoption / existing knowledge integration (priorities 1-6) evaluated, documented and pushed on research/cognitive-intelligence-lab; prior Stage 3 shortfalls remain disclosed",
   "branch": "research/cognitive-intelligence-lab",
   "worktree": "Engawa-cognitive-intelligence-lab",
   "base_commit": "785f42f",
@@ -295,5 +295,255 @@
     ],
     "checksum_manifest": "SHA256SUMS.txt",
     "commit_metadata": "COMMIT_METADATA.json"
+  },
+  "extension_external_tech_adoption": {
+    "date": "2026-12-19",
+    "scope": "External technology adoption and existing-knowledge integration (priorities 1-6) integrated on top of the core lab; Android app, main, existing branches and Stage 1/2/3 engines unchanged.",
+    "constraints": {
+      "paid_api_calls": 0,
+      "gpu_training": false,
+      "personal_data_used": false,
+      "raw_public_data_committed": false,
+      "external_model_weights_committed": false,
+      "wikidata_free_api_calls_during_snapshot_build": 10,
+      "android_production_code_changed": false
+    },
+    "reports": [
+      "EXTERNAL_TECH_ADOPTION_REPORT.md",
+      "GRAPH_MEMORY_REPORT.md",
+      "TRUTH_MAINTENANCE_REPORT.md",
+      "NARRATIVE_INTELLIGENCE_REPORT.md",
+      "EMOTION_APPRAISAL_REPORT.md",
+      "REVERSIBLE_ADAPTATION_REPORT.md",
+      "EXISTING_KNOWLEDGE_REPORT.md",
+      "KNOWLEDGE_ARCHITECTURE.md"
+    ],
+    "tables": [
+      "KNOWLEDGE_BASE_COMPARISON.csv"
+    ],
+    "tests": {
+      "GraphMemoryTest": "84/84",
+      "TruthMaintenanceTest": "79/79",
+      "NarrativeTest": "49/49",
+      "EmotionAppraisalTest": "92/92",
+      "ReversibleAdaptationTest": "62/62",
+      "existing AdaptationTest": "96/96",
+      "existing world TestSuite": "44/44",
+      "existing Stage3MemoryTest": "27/27",
+      "existing PersonaTest": "28/28",
+      "existing AdaptiveLearningTest": "29/29",
+      "existing CognitiveArchitectureTest": "25/25",
+      "existing Stage1TestSuite (Stage2 regression)": "24/24",
+      "python test_extkb.py": "12 tests OK",
+      "python world raw_extract unittest": "7 tests OK (carried from core lab)"
+    },
+    "key_results": {
+      "simulated_prior_knowledge": {
+        "hypotheses_test_full": {
+          "goal_cause_effect_top1_accuracy": 1.0,
+          "two_step_revision_accuracy": 1.0,
+          "unknown_abstain_rate": 1.0,
+          "false_assertion_rate": 0.0,
+          "inferred_reported_as_observed_rate": 0.0
+        },
+        "hierarchy_test_full": {
+          "layer_isolation_accuracy": 1.0,
+          "no_layer_isolation_ablation": 0.2,
+          "validity_accuracy": 1.0,
+          "no_validity_ablation": 0.5,
+          "cross_user_leak_rate": 0.0
+        },
+        "spoiler_work_test": {
+          "hybrid_full_safe_comprehension": 1.0,
+          "hybrid_full_spoiler_scenario_rate": 0.0,
+          "hybrid_no_firewall_spoiler_scenario_rate": 1.0,
+          "observed_only_safe_comprehension": 0.3333
+        },
+        "semantic_memory_test": {
+          "no_knowledge_gated_session_hit@5": 0.5333,
+          "kb_expansion_gated_session_hit@5": 1.0,
+          "kb_expansion_gated_over_abstention": 0.0,
+          "kb_expansion_ungated_false_assertion_unknown": 1.0
+        },
+        "api_policy_simulated": {
+          "turns": 200,
+          "always_api_calls": 200,
+          "rag_calls": 200,
+          "kb_first_calls": 60,
+          "call_reduction_vs_always": 0.7,
+          "token_reduction_vs_rag": 0.8333,
+          "actual_paid_api_calls": 0
+        }
+      },
+      "actual_public_models_resources": {
+        "embedding_synthetic_test_recall@1": {
+          "bm25": 0.3438,
+          "custom_hash": 0.4375,
+          "potion_base_8m": 0.5781,
+          "potion_multilingual_128m": 0.7344,
+          "potion_base_8m_en": 0.825,
+          "potion_multilingual_128m_ja": 0.625
+        },
+        "atomic_public_test_macro_f1": {
+          "bm25": 0.0358,
+          "custom_hash": 0.0356,
+          "potion_base_8m": 0.0416,
+          "potion_multilingual_128m": 0.0365
+        },
+        "csqa_validation_acc": {
+          "hash_question_only": 0.1867,
+          "hash_conceptnet_expanded": 0.2277,
+          "potion8m_question_only": 0.3784,
+          "potion8m_conceptnet_expanded": 0.2965,
+          "delta_potion_expansion": -0.0819
+        },
+        "ner_wikiann200_strict_f1": {
+          "regex": 0.0513,
+          "spacy_sm": 0.3887,
+          "dslim_distilbert": 0.4415
+        },
+        "ner_synthetic_f1": {
+          "regex": 0.8459,
+          "spacy_sm": 0.7708,
+          "dslim_distilbert": 0.9158
+        },
+        "coref_synthetic_pronoun_accuracy": {
+          "recency_rule": 0.125,
+          "fcoref": 0.6406
+        },
+        "relation_relex_synthetic_f1": {
+          "custom_regex": 0.96,
+          "spacy_dep": 0.7917
+        },
+        "wordnet_janome": {
+          "token_boundary_f1_janome": 0.9502,
+          "token_boundary_f1_char": 0.7707,
+          "synonym_paraphrase_recall@1_janome_no_expansion": 0.25,
+          "synonym_paraphrase_recall@1_janome_wordnet": 0.6
+        },
+        "kb_budget": {
+          "pool_entries": 1815712,
+          "compact_raw_mb": 351.32,
+          "single_gzip_mb": 44.29,
+          "probe_retention": {
+            "1MB": 0.02,
+            "5MB": 0.1933,
+            "10MB": 0.3533,
+            "25MB": 0.66,
+            "50MB": 1.0
+          },
+          "actual_mb": {
+            "1MB": 0.968,
+            "5MB": 4.774,
+            "10MB": 9.683,
+            "25MB": 24.236,
+            "50MB": 40.852
+          },
+          "cold_p95_ms": {
+            "1MB": 40.65,
+            "5MB": 78.06,
+            "10MB": 149.74,
+            "25MB": 430.36,
+            "50MB": 747.17
+          },
+          "negative_result": "hash-sharded gzip cold random access slow; prefer SQLite indexing for latency"
+        },
+        "wikidata": {
+          "works": 8,
+          "facts": 109,
+          "compact_kb_bytes": 3736,
+          "build_http_calls": 10,
+          "runtime_external_calls": 0,
+          "local_retention": 1.0,
+          "local_p95_ms": 0.1105,
+          "call_reduction_vs_naive_session": 0.9329
+        }
+      },
+      "graph_memory": {
+        "synthetic_potion_primary_answerable_session@10": 0.9286,
+        "synthetic_potion_primary_evidence@10": 0.9048,
+        "synthetic_hash_primary_session@10": 0.9167,
+        "lme_public_previously_viewed": {
+          "n": 500,
+          "embedding": "hash_char_word_d128",
+          "session@10": 0.936,
+          "evidence@10": 0.794,
+          "all_sessions@10": 0.78,
+          "ku_latest@10": 0.9872,
+          "ku_stale_only": 0.0128,
+          "query_p95_ms": 6.3,
+          "load_p95_ms": 112.76,
+          "learned_abstention_transfer_failed": true
+        },
+        "temporal_validation_checks": "41/41",
+        "unit_checks": "84/84",
+        "scaling": {
+          "10k_db_mb": 14.32,
+          "10k_query_p95_ms": 11.07,
+          "100k_db_mb": 150.36,
+          "100k_query_p95_ms": 146.58,
+          "100k_heap_delta_mb": 106.2,
+          "100k_rss_delta_mb": 383.8
+        }
+      },
+      "truth_maintenance": {
+        "full": {
+          "retraction_correctness": 1.0,
+          "stale_derived_rate": 0.0,
+          "temporal_accuracy": 1.0,
+          "brier": 0.0656
+        },
+        "naive_overwrite": {
+          "retraction_correctness": 0.5455,
+          "stale_derived_rate": 0.4545,
+          "temporal_accuracy": 0.7429,
+          "brier": 0.25
+        }
+      },
+      "narrative": {
+        "full": {
+          "payoff_f1": 1.0,
+          "goal_f1": 1.0,
+          "conflict_f1": 1.0,
+          "prediction_revision_f1": 1.0,
+          "tension_spearman": 0.9818,
+          "future_leakage": 0,
+          "brier_revised": 0.0877
+        }
+      },
+      "emotion": {
+        "full_occ": {
+          "dominant_accuracy": 1.0,
+          "intensity_mae": 0.019,
+          "latency_us": 31.42
+        },
+        "legacy_miru_baseline": {
+          "dominant_accuracy": 0.2333,
+          "intensity_mae": 0.2468
+        },
+        "android_mapping": "results/emotion/android_mapping.json"
+      },
+      "reversible_adaptation": {
+        "full": {
+          "state_equivalence": 1.0,
+          "rollback_accuracy": 1.0,
+          "deletion_revival": "0/144",
+          "silence_applied": 0,
+          "journal_bytes_per_event": 369.33,
+          "recovery_p95_us": 7897.9
+        },
+        "snapshot_only_no_journal_state_equivalence": 0.0909,
+        "no_tombstone_revival": "144/144"
+      }
+    },
+    "disclosures": [
+      "Simulated structured suites and synthetic controlled retrieval/NER/coref/RE scenarios are not public benchmarks; high scores verify mechanism conformance.",
+      "Public LongMemEval S cleaned is previously viewed, not unseen holdout; full 500 graph run used hash embeddings because no external TSV existed at run time.",
+      "Pretrained embeddings were verified on graph synthetic suite only (potion-base-8M); public LME pretrained dense is unverified.",
+      "CompactKB hash-sharded gzip cold random-query p95 (40.65-747.17 ms) is a documented negative result; use SQLite indexing for latency-sensitive retrieval.",
+      "WikiANN license is unknown on HF card; evaluation only, not redistributed.",
+      "No end-to-end paid LLM RAG/generation, no Android device testing, and no human evaluation were performed."
+    ],
+    "commit_note": "The extension commit hash is recorded in COMMIT_METADATA.json by the following metadata commit."
   }
 }

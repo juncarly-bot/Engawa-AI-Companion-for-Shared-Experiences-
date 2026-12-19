@@ -1,0 +1,158 @@
+{
+  "disclosure": "Actual public datasets/models on CPU and the free public Wikidata API during snapshot build; no paid LLM API. CSQA baselines are lightweight zero-shot embedding probes, not fine-tuned QA systems. WikiANN/CSQA/ConceptNet raw data are not committed.",
+  "conceptnet_license_note": "Official ConceptNet 5.7 download is CC BY-SA 4.0; HF mirror card lists CC-BY-4.0. Distilled edges keep source/license metadata; raw data not shipped.",
+  "csqa": {
+    "custom_hashed_256d": {
+      "n_questions": 1221,
+      "question_only_acc": 0.1867,
+      "question_concept_acc": 0.1933,
+      "conceptnet_expanded_question_acc": 0.2277,
+      "combined_q_concept_expanded_acc": 0.2105,
+      "delta_conceptnet_expansion_vs_question_only": 0.041,
+      "delta_combined_vs_question_only": 0.0238,
+      "question_only_nll": 2.3149,
+      "concept_only_nll": 2.574,
+      "conceptnet_expansion_coverage": 1.0
+    },
+    "potion_base_8m": {
+      "n_questions": 1221,
+      "question_only_acc": 0.3784,
+      "question_concept_acc": 0.2056,
+      "conceptnet_expanded_question_acc": 0.2965,
+      "combined_q_concept_expanded_acc": 0.3006,
+      "delta_conceptnet_expansion_vs_question_only": -0.0819,
+      "delta_combined_vs_question_only": -0.0778,
+      "question_only_nll": 2.1991,
+      "concept_only_nll": 3.4712,
+      "conceptnet_expansion_coverage": 1.0
+    },
+    "_meta": {
+      "conceptnet_en_edges_indexed": 302190,
+      "conceptnet_index_subjects": 120001,
+      "question_concept_matches_with_expansion": 1221,
+      "random_chance": 0.2,
+      "embedding_options": [
+        "custom_hashed_256d",
+        "potion_base_8m"
+      ]
+    }
+  },
+  "wikidata": {
+    "snapshot": {
+      "retrieved_utc": "2026-12-19T10:22:31.561370+00:00",
+      "license": "CC0-1.0",
+      "works": [
+        {
+          "query_title": "Spirited Away",
+          "qid": "Q155653",
+          "label": "Spirited Away",
+          "description": "2001 anime film directed by Hayao Miyazaki",
+          "lastrevid": 2582400646,
+          "fact_count": 17
+        },
+        {
+          "query_title": "My Neighbor Totoro",
+          "qid": "Q39571",
+          "label": "My Neighbor Totoro",
+          "description": "1988 anime film directed by Hayao Miyazaki",
+          "lastrevid": 2582171096,
+          "fact_count": 14
+        },
+        {
+          "query_title": "Princess Mononoke",
+          "qid": "Q186572",
+          "label": "Princess Mononoke",
+          "description": "1997 anime film directed by Hayao Miyazaki",
+          "lastrevid": 2584222467,
+          "fact_count": 14
+        },
+        {
+          "query_title": "The Tale of Genji",
+          "qid": "Q3226622",
+          "label": "The Tale of Genji",
+          "description": "1951 film",
+          "lastrevid": 2538944732,
+          "fact_count": 18
+        },
+        {
+          "query_title": "Kokoro",
+          "qid": "Q6426804",
+          "label": "Kokoro",
+          "description": "1998 Japanese video game",
+          "lastrevid": 2570902335,
+          "fact_count": 6
+        },
+        {
+          "query_title": "Night on the Galactic Railroad",
+          "qid": "Q16016999",
+          "label": "Night on the Galactic Railroad",
+          "description": "1985 film by Gisaburō Sugii",
+          "lastrevid": 2510333516,
+          "fact_count": 10
+        },
+        {
+          "query_title": "Rashomon",
+          "qid": "Q135465",
+          "label": "Rashomon",
+          "description": "1950 film directed by Akira Kurosawa",
+          "lastrevid": 2584008445,
+          "fact_count": 23
+        },
+        {
+          "query_title": "Norwegian Wood",
+          "qid": "Q751348",
+          "label": "Norwegian Wood",
+          "description": "1987 novel by Haruki Murakami",
+          "lastrevid": 2582154298,
+          "fact_count": 7
+        }
+      ],
+      "facts_total": 109,
+      "facts_by_relation": {
+        "instance_of": 8,
+        "director": 6,
+        "publication_date": 23,
+        "country": 8,
+        "genre": 29,
+        "screenwriter": 9,
+        "composer": 6,
+        "narrative_location": 4,
+        "cast_member": 15,
+        "author": 1
+      },
+      "snapshot_json_bytes": 17963,
+      "compact_kb_dir_bytes": 3736,
+      "subjects": 8,
+      "revisions": {
+        "Spirited Away": 2582400646,
+        "My Neighbor Totoro": 2582171096,
+        "Princess Mononoke": 2584222467,
+        "The Tale of Genji": 2538944732,
+        "Kokoro": 2570902335,
+        "Night on the Galactic Railroad": 2510333516,
+        "Rashomon": 2584008445,
+        "Norwegian Wood": 2582154298
+      }
+    },
+    "api_calls": {
+      "actual_build_calls": 10,
+      "actual_api_seconds": 6.447,
+      "actual_runtime_query_calls": 0,
+      "naive_live_calls_if_one_per_question": 149,
+      "total_calls_snapshot_strategy_for_session": 10,
+      "call_reduction_vs_naive_for_session": 0.9329
+    },
+    "local_lookup": {
+      "queries_scheduled": 149,
+      "fact_retention_accuracy": 1.0,
+      "p50_ms": 0.0626,
+      "p95_ms": 0.1105,
+      "cache_hits": 143,
+      "cache_misses": 6,
+      "loaded_bytes": 2665,
+      "disk_bytes": 3736
+    },
+    "notes": "Small metadata snapshot (works/people/dates/genres), not a full Wikidata dump. Naive live-call count is a counterfactual policy; actual runtime paid/external API calls = 0. Build used the free public Wikidata API with real HTTP calls counted above."
+  },
+  "elapsed_seconds": 13.59
+}

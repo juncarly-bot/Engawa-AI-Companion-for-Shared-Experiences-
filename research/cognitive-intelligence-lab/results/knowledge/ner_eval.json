@@ -1,0 +1,285 @@
+{
+  "disclosure": "Synthetic NER suite + public WikiANN English validation subset (unimelb-nlp/wikiann, 200 sentences, HF datasets-server rows 0-199). Actual local pretrained models run on CPU; no paid API. dslim model trained on CoNLL-2003, not WikiANN; test used once after fixed rules.",
+  "wikiann_source": {
+    "dataset": "unimelb-nlp/wikiann",
+    "config": "en",
+    "split": "validation",
+    "offset": 0,
+    "length": 200
+  },
+  "models": {
+    "custom_regex_rules": {
+      "kind": "own rule baseline",
+      "model_bytes": 0,
+      "license": "lab code",
+      "load_seconds": 0.0,
+      "synthetic_dev": {
+        "n_sentences": 30,
+        "exact_span": {
+          "precision": 0.9744,
+          "recall": 0.76,
+          "f1": 0.8539
+        },
+        "per_type": {
+          "PER": {
+            "precision": 1.0,
+            "recall": 0.5417,
+            "f1": 0.7027
+          },
+          "ORG": {
+            "precision": 0.9091,
+            "recall": 0.9091,
+            "f1": 0.9091
+          },
+          "LOC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "p50_ms": 0.058,
+        "p95_ms": 0.094,
+        "model_ms_per_sentence": null
+      },
+      "synthetic_test": {
+        "n_sentences": 60,
+        "exact_span": {
+          "precision": 0.9679,
+          "recall": 0.7512,
+          "f1": 0.8459
+        },
+        "per_type": {
+          "PER": {
+            "precision": 1.0,
+            "recall": 0.5312,
+            "f1": 0.6939
+          },
+          "ORG": {
+            "precision": 0.8889,
+            "recall": 0.8889,
+            "f1": 0.8889
+          },
+          "LOC": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "p50_ms": 0.054,
+        "p95_ms": 0.075,
+        "model_ms_per_sentence": null
+      },
+      "wikiann_public_200": {
+        "n_sentences": 200,
+        "exact_span": {
+          "precision": 0.2105,
+          "recall": 0.0292,
+          "f1": 0.0513
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.2143,
+            "recall": 0.0326,
+            "f1": 0.0566
+          },
+          "ORG": {
+            "precision": 0.3333,
+            "recall": 0.0104,
+            "f1": 0.0202
+          },
+          "LOC": {
+            "precision": 0.1905,
+            "recall": 0.0465,
+            "f1": 0.0748
+          }
+        },
+        "p50_ms": 0.021,
+        "p95_ms": 0.065,
+        "model_ms_per_sentence": null
+      }
+    },
+    "spacy_en_core_web_sm": {
+      "kind": "existing spaCy 3.8 pipeline en_core_web_sm (MIT)",
+      "model_bytes": 12800000,
+      "license": "MIT",
+      "load_seconds": 0.993,
+      "synthetic_dev": {
+        "n_sentences": 30,
+        "exact_span": {
+          "precision": 0.8352,
+          "recall": 0.76,
+          "f1": 0.7958
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.8723,
+            "recall": 0.8542,
+            "f1": 0.8632
+          },
+          "ORG": {
+            "precision": 0.8261,
+            "recall": 0.8636,
+            "f1": 0.8444
+          },
+          "LOC": {
+            "precision": 0.7619,
+            "recall": 0.5333,
+            "f1": 0.6275
+          }
+        },
+        "p50_ms": 13.013,
+        "p95_ms": 15.149,
+        "model_ms_per_sentence": 13.973
+      },
+      "synthetic_test": {
+        "n_sentences": 60,
+        "exact_span": {
+          "precision": 0.8087,
+          "recall": 0.7363,
+          "f1": 0.7708
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.9221,
+            "recall": 0.7396,
+            "f1": 0.8208
+          },
+          "ORG": {
+            "precision": 0.6897,
+            "recall": 0.8889,
+            "f1": 0.7767
+          },
+          "LOC": {
+            "precision": 0.7708,
+            "recall": 0.6167,
+            "f1": 0.6852
+          }
+        },
+        "p50_ms": 13.024,
+        "p95_ms": 15.357,
+        "model_ms_per_sentence": 13.32
+      },
+      "wikiann_public_200": {
+        "n_sentences": 200,
+        "exact_span": {
+          "precision": 0.4023,
+          "recall": 0.3759,
+          "f1": 0.3887
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.5,
+            "recall": 0.663,
+            "f1": 0.5701
+          },
+          "ORG": {
+            "precision": 0.3438,
+            "recall": 0.2292,
+            "f1": 0.275
+          },
+          "LOC": {
+            "precision": 0.2857,
+            "recall": 0.2326,
+            "f1": 0.2564
+          }
+        },
+        "p50_ms": 10.78,
+        "p95_ms": 17.498,
+        "model_ms_per_sentence": 12.128
+      },
+      "model_ms_per_sentence": 12.128
+    },
+    "dslim_distilbert_ner": {
+      "kind": "existing pretrained dslim/distilbert-NER (Apache-2.0, CoNLL-2003 fine-tune)",
+      "model_bytes": 260803668,
+      "license": "Apache-2.0",
+      "load_seconds": 6.913,
+      "params": 65197833,
+      "synthetic_dev": {
+        "n_sentences": 30,
+        "exact_span": {
+          "precision": 0.8302,
+          "recall": 0.88,
+          "f1": 0.8544
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.9565,
+            "recall": 0.9167,
+            "f1": 0.9362
+          },
+          "ORG": {
+            "precision": 0.6667,
+            "recall": 0.6364,
+            "f1": 0.6512
+          },
+          "LOC": {
+            "precision": 0.7692,
+            "recall": 1.0,
+            "f1": 0.8696
+          }
+        },
+        "p50_ms": 47.923,
+        "p95_ms": 68.733,
+        "model_ms_per_sentence": 50.123
+      },
+      "synthetic_test": {
+        "n_sentences": 60,
+        "exact_span": {
+          "precision": 0.9113,
+          "recall": 0.9204,
+          "f1": 0.9158
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.9892,
+            "recall": 0.9583,
+            "f1": 0.9735
+          },
+          "ORG": {
+            "precision": 0.8919,
+            "recall": 0.7333,
+            "f1": 0.8049
+          },
+          "LOC": {
+            "precision": 0.8219,
+            "recall": 1.0,
+            "f1": 0.9023
+          }
+        },
+        "p50_ms": 47.523,
+        "p95_ms": 69.076,
+        "model_ms_per_sentence": 48.936
+      },
+      "wikiann_public_200": {
+        "n_sentences": 200,
+        "exact_span": {
+          "precision": 0.4024,
+          "recall": 0.4891,
+          "f1": 0.4415
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.6893,
+            "recall": 0.7717,
+            "f1": 0.7282
+          },
+          "ORG": {
+            "precision": 0.3582,
+            "recall": 0.25,
+            "f1": 0.2945
+          },
+          "LOC": {
+            "precision": 0.2977,
+            "recall": 0.4535,
+            "f1": 0.3594
+          }
+        },
+        "p50_ms": 27.609,
+        "p95_ms": 52.963,
+        "model_ms_per_sentence": 37.773
+      },
+      "model_ms_per_sentence": 37.773
+    }
+  }
+}

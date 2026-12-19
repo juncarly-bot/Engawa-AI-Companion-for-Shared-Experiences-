@@ -1,0 +1,395 @@
+{
+  "disclosure": "Actual public pretrained models (Model2Vec potion, MIT) run locally on CPU; actual public ATOMIC2020 test split vs train-only KB; synthetic semantic-retrieval suite invented for this lab. No paid API, no GPU. Test split generated once and not tuned.",
+  "models": {
+    "bm25_lexical": {
+      "kind": "lexical baseline",
+      "dim": null,
+      "model_bytes": 0,
+      "load_seconds": 0.0,
+      "synthetic_dev": {
+        "n": 32,
+        "recall@1": 0.2812,
+        "recall@5": 0.625,
+        "mrr": 0.4234,
+        "by_lang": {
+          "en": {
+            "n": 20,
+            "recall@1": 0.45,
+            "recall@5": 0.75,
+            "mrr": 0.5706
+          },
+          "ja": {
+            "n": 12,
+            "recall@1": 0.0,
+            "recall@5": 0.4167,
+            "mrr": 0.1782
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 21,
+            "recall@1": 0.0952
+          },
+          "lexical": {
+            "n": 11,
+            "recall@1": 0.6364
+          }
+        },
+        "p50_ms": 2.1357,
+        "p95_ms": 3.9385
+      },
+      "synthetic_test": {
+        "n": 64,
+        "recall@1": 0.3438,
+        "recall@5": 0.7812,
+        "mrr": 0.51,
+        "by_lang": {
+          "en": {
+            "n": 40,
+            "recall@1": 0.475,
+            "recall@5": 0.775,
+            "mrr": 0.5983
+          },
+          "ja": {
+            "n": 24,
+            "recall@1": 0.125,
+            "recall@5": 0.7917,
+            "mrr": 0.363
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 42,
+            "recall@1": 0.1667
+          },
+          "lexical": {
+            "n": 22,
+            "recall@1": 0.6818
+          }
+        },
+        "p50_ms": 1.9568,
+        "p95_ms": 3.738
+      },
+      "atomic_public_test": {
+        "goal_xintent": {
+          "precision": 0.0504,
+          "recall": 0.0506,
+          "f1": 0.0501
+        },
+        "effect_xeffect_oeffect": {
+          "precision": 0.0092,
+          "recall": 0.0085,
+          "f1": 0.0086
+        },
+        "emotion_xreact_oreact": {
+          "precision": 0.0825,
+          "recall": 0.0818,
+          "f1": 0.0754
+        },
+        "need_want_xneed_xwant": {
+          "precision": 0.0101,
+          "recall": 0.0092,
+          "f1": 0.0093
+        },
+        "macro_f1": 0.0358,
+        "query_or_search_seconds": 0.383,
+        "n_test": 300,
+        "n_train_events": 19695
+      }
+    },
+    "custom_hashed_256d": {
+      "kind": "own baseline (signed feature hashing, word+char 3/4-grams)",
+      "dim": 256,
+      "model_bytes": 0,
+      "load_seconds": 0.0,
+      "synthetic_dev": {
+        "n": 32,
+        "recall@1": 0.3438,
+        "recall@5": 0.875,
+        "mrr": 0.5255,
+        "by_lang": {
+          "en": {
+            "n": 20,
+            "recall@1": 0.5,
+            "recall@5": 0.95,
+            "mrr": 0.6492
+          },
+          "ja": {
+            "n": 12,
+            "recall@1": 0.0833,
+            "recall@5": 0.75,
+            "mrr": 0.3194
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 21,
+            "recall@1": 0.1429
+          },
+          "lexical": {
+            "n": 11,
+            "recall@1": 0.7273
+          }
+        },
+        "p50_ms": 1.6235,
+        "p95_ms": 3.8209
+      },
+      "synthetic_test": {
+        "n": 64,
+        "recall@1": 0.4375,
+        "recall@5": 0.8594,
+        "mrr": 0.5934,
+        "by_lang": {
+          "en": {
+            "n": 40,
+            "recall@1": 0.575,
+            "recall@5": 0.875,
+            "mrr": 0.6909
+          },
+          "ja": {
+            "n": 24,
+            "recall@1": 0.2083,
+            "recall@5": 0.8333,
+            "mrr": 0.431
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 42,
+            "recall@1": 0.2857
+          },
+          "lexical": {
+            "n": 22,
+            "recall@1": 0.7273
+          }
+        },
+        "p50_ms": 1.4124,
+        "p95_ms": 1.9127
+      },
+      "atomic_public_test": {
+        "goal_xintent": {
+          "precision": 0.0684,
+          "recall": 0.0658,
+          "f1": 0.0656
+        },
+        "effect_xeffect_oeffect": {
+          "precision": 0.0082,
+          "recall": 0.0074,
+          "f1": 0.0075
+        },
+        "emotion_xreact_oreact": {
+          "precision": 0.0712,
+          "recall": 0.066,
+          "f1": 0.0645
+        },
+        "need_want_xneed_xwant": {
+          "precision": 0.0051,
+          "recall": 0.005,
+          "f1": 0.0048
+        },
+        "macro_f1": 0.0356,
+        "query_or_search_seconds": 2.307,
+        "n_test": 300,
+        "n_train_events": 19695
+      },
+      "encode_ms_per_text": 0.0
+    },
+    "potion_base_8m": {
+      "kind": "existing pretrained Model2Vec (minishlab, MIT)",
+      "dim": 256,
+      "model_bytes": 31142161,
+      "load_seconds": 1.036,
+      "vocab": 29528,
+      "synthetic_dev": {
+        "n": 32,
+        "recall@1": 0.7812,
+        "recall@5": 0.9375,
+        "mrr": 0.8448,
+        "by_lang": {
+          "en": {
+            "n": 20,
+            "recall@1": 0.95,
+            "recall@5": 1.0,
+            "mrr": 0.9625
+          },
+          "ja": {
+            "n": 12,
+            "recall@1": 0.5,
+            "recall@5": 0.8333,
+            "mrr": 0.6486
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 21,
+            "recall@1": 0.7143
+          },
+          "lexical": {
+            "n": 11,
+            "recall@1": 0.9091
+          }
+        },
+        "p50_ms": 0.1567,
+        "p95_ms": 0.5593
+      },
+      "synthetic_test": {
+        "n": 64,
+        "recall@1": 0.5781,
+        "recall@5": 0.8125,
+        "mrr": 0.691,
+        "by_lang": {
+          "en": {
+            "n": 40,
+            "recall@1": 0.825,
+            "recall@5": 0.975,
+            "mrr": 0.8919
+          },
+          "ja": {
+            "n": 24,
+            "recall@1": 0.1667,
+            "recall@5": 0.5417,
+            "mrr": 0.3561
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 42,
+            "recall@1": 0.5
+          },
+          "lexical": {
+            "n": 22,
+            "recall@1": 0.7273
+          }
+        },
+        "p50_ms": 0.1787,
+        "p95_ms": 0.4542
+      },
+      "atomic_public_test": {
+        "goal_xintent": {
+          "precision": 0.0658,
+          "recall": 0.0683,
+          "f1": 0.0662
+        },
+        "effect_xeffect_oeffect": {
+          "precision": 0.0093,
+          "recall": 0.011,
+          "f1": 0.0097
+        },
+        "emotion_xreact_oreact": {
+          "precision": 0.0893,
+          "recall": 0.0833,
+          "f1": 0.0798
+        },
+        "need_want_xneed_xwant": {
+          "precision": 0.0115,
+          "recall": 0.0106,
+          "f1": 0.0107
+        },
+        "macro_f1": 0.0416,
+        "query_or_search_seconds": 0.1,
+        "n_test": 300,
+        "n_train_events": 19695
+      },
+      "encode_ms_per_text": 0.0028
+    },
+    "potion_multilingual_128m": {
+      "kind": "existing pretrained Model2Vec (minishlab, MIT)",
+      "dim": 256,
+      "model_bytes": 537336040,
+      "load_seconds": 9.53,
+      "vocab": 500353,
+      "synthetic_dev": {
+        "n": 32,
+        "recall@1": 0.8438,
+        "recall@5": 0.9375,
+        "mrr": 0.8951,
+        "by_lang": {
+          "en": {
+            "n": 20,
+            "recall@1": 0.85,
+            "recall@5": 0.95,
+            "mrr": 0.9
+          },
+          "ja": {
+            "n": 12,
+            "recall@1": 0.8333,
+            "recall@5": 0.9167,
+            "mrr": 0.8869
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 21,
+            "recall@1": 0.7619
+          },
+          "lexical": {
+            "n": 11,
+            "recall@1": 1.0
+          }
+        },
+        "p50_ms": 0.4545,
+        "p95_ms": 0.8692
+      },
+      "synthetic_test": {
+        "n": 64,
+        "recall@1": 0.7344,
+        "recall@5": 0.9375,
+        "mrr": 0.8172,
+        "by_lang": {
+          "en": {
+            "n": 40,
+            "recall@1": 0.8,
+            "recall@5": 0.95,
+            "mrr": 0.8696
+          },
+          "ja": {
+            "n": 24,
+            "recall@1": 0.625,
+            "recall@5": 0.9167,
+            "mrr": 0.7299
+          }
+        },
+        "by_kind": {
+          "paraphrase": {
+            "n": 42,
+            "recall@1": 0.619
+          },
+          "lexical": {
+            "n": 22,
+            "recall@1": 0.9545
+          }
+        },
+        "p50_ms": 0.4201,
+        "p95_ms": 0.706
+      },
+      "atomic_public_test": {
+        "goal_xintent": {
+          "precision": 0.0515,
+          "recall": 0.0557,
+          "f1": 0.0527
+        },
+        "effect_xeffect_oeffect": {
+          "precision": 0.0076,
+          "recall": 0.0087,
+          "f1": 0.0078
+        },
+        "emotion_xreact_oreact": {
+          "precision": 0.0886,
+          "recall": 0.0757,
+          "f1": 0.0743
+        },
+        "need_want_xneed_xwant": {
+          "precision": 0.0119,
+          "recall": 0.0109,
+          "f1": 0.011
+        },
+        "macro_f1": 0.0365,
+        "query_or_search_seconds": 0.243,
+        "n_test": 300,
+        "n_train_events": 19695
+      },
+      "encode_ms_per_text": 0.0096
+    }
+  },
+  "elapsed_seconds": 43.07
+}

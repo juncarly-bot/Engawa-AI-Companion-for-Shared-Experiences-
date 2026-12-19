@@ -1,0 +1,180 @@
+{
+  "disclosure": "Synthetic controlled coreference and relation-extraction suites (labelled synthetic). Existing local models: biu-nlp/f-coref (MIT) with a transformers-5.27 compatibility shim in the eval environment, and spaCy en_core_web_sm (MIT). CPU only; no paid API. Not public benchmarks.",
+  "coreference": {
+    "rule_recency_baseline": {
+      "kind": "own rule baseline",
+      "model_bytes": 0,
+      "license": "lab code",
+      "load_seconds": 0.0,
+      "dev": {
+        "n_docs": 12,
+        "pronoun_pairs": 34,
+        "pronoun_resolution_accuracy": 0.0882,
+        "by_doc_kind_accuracy": {
+          "0": 0.0,
+          "1": 0.0833,
+          "2": 0.0,
+          "3": 0.3333,
+          "4": 0.0
+        }
+      },
+      "test": {
+        "n_docs": 24,
+        "pronoun_pairs": 64,
+        "pronoun_resolution_accuracy": 0.125,
+        "by_doc_kind_accuracy": {
+          "0": 0.1,
+          "1": 0.05,
+          "2": 0.0,
+          "3": 0.3333,
+          "4": 0.0
+        }
+      }
+    },
+    "existing_fcoref": {
+      "kind": "existing pretrained biu-nlp/f-coref (MIT, F-Coref 2022)",
+      "model_bytes": 362162101,
+      "license": "MIT",
+      "load_seconds": 2.996,
+      "ms_per_doc": 67.46,
+      "test": {
+        "n_docs": 24,
+        "pronoun_pairs": 64,
+        "pronoun_resolution_accuracy": 0.6406,
+        "by_doc_kind_accuracy": {
+          "0": 0.7,
+          "1": 0.7,
+          "2": 0.2,
+          "3": 0.6667,
+          "4": 0.5
+        }
+      },
+      "sample_clusters": [
+        [
+          [
+            "Akira",
+            "She",
+            "him",
+            "he",
+            "her"
+          ]
+        ],
+        [
+          [
+            "Goro",
+            "He",
+            "him"
+          ],
+          [
+            "Emi",
+            "her",
+            "she"
+          ]
+        ]
+      ]
+    }
+  },
+  "relation_extraction": {
+    "custom_regex_rules": {
+      "kind": "own rule baseline",
+      "model_bytes": 0,
+      "license": "lab code",
+      "load_seconds": 0.0,
+      "dev": {
+        "n_sentences": 14,
+        "triple_exact": {
+          "precision": 1.0,
+          "recall": 0.9286,
+          "f1": 0.963
+        },
+        "p50_ms": 0.1613,
+        "p95_ms": 0.3986,
+        "by_kind": {
+          "canonical": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "paraphrase": {
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091
+          }
+        }
+      },
+      "test": {
+        "n_sentences": 26,
+        "triple_exact": {
+          "precision": 1.0,
+          "recall": 0.9231,
+          "f1": 0.96
+        },
+        "p50_ms": 0.0177,
+        "p95_ms": 0.0261,
+        "by_kind": {
+          "canonical": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "paraphrase": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889
+          }
+        }
+      }
+    },
+    "existing_spacy_dep_relex": {
+      "kind": "existing spaCy en_core_web_sm 3.8 dependency patterns (MIT)",
+      "model_bytes": 12800000,
+      "license": "MIT",
+      "load_seconds": 0.679,
+      "dev": {
+        "n_sentences": 14,
+        "triple_exact": {
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "f1": 0.7692
+        },
+        "p50_ms": 10.1112,
+        "p95_ms": 11.0757,
+        "by_kind": {
+          "canonical": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875
+          },
+          "paraphrase": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6
+          }
+        }
+      },
+      "test": {
+        "n_sentences": 26,
+        "triple_exact": {
+          "precision": 0.8636,
+          "recall": 0.7308,
+          "f1": 0.7917
+        },
+        "p50_ms": 9.0703,
+        "p95_ms": 10.6218,
+        "by_kind": {
+          "canonical": {
+            "precision": 0.8667,
+            "recall": 0.8125,
+            "f1": 0.8387
+          },
+          "paraphrase": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059
+          }
+        }
+      },
+      "ms_per_sentence": 9.431
+    }
+  }
+}

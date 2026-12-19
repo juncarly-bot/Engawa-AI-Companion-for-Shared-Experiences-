@@ -1,0 +1,227 @@
+{
+  "suite": "real_public_knowledge_distillation_capacity",
+  "disclosure": "Real public resources parsed offline: ConceptNet 5.7 (CC-BY-SA-4.0), ATOMIC2020 train (CC-BY-4.0), Japanese WordNet 2.1 (NICT). Capacity probes measure retention of sampled pool edges, NOT unseen generalization. Models/embeddings are evaluated separately. No paid API; CPU only.",
+  "pool": {
+    "entries": 1815712,
+    "sources": {
+      "ATOMIC2020 train": 577691,
+      "Japanese WordNet 2.1": 131765,
+      "ConceptNet 5.7": 1106256
+    },
+    "licenses": {
+      "CC-BY-4.0": 577691,
+      "WordNet-style permissive (NICT)": 131765,
+      "CC-BY-SA-4.0": 1106256
+    },
+    "languages": {
+      "en": 1401369,
+      "ja": 414343
+    },
+    "top_relations": {
+      "is_a": 322892,
+      "synonym": 252527,
+      "related_to": 195501,
+      "xattr": 109015,
+      "xwant": 104739,
+      "xeffect": 80898,
+      "xneed": 77856,
+      "at_location": 66812,
+      "xreact": 60226,
+      "definition": 57771,
+      "used_for": 48038,
+      "xintent": 46757,
+      "owant": 43784,
+      "similar_to": 36298,
+      "part_of": 28947,
+      "oeffect": 28774,
+      "has_subevent": 28154,
+      "capable_of": 27937,
+      "oreact": 25642,
+      "has_prerequisite": 23894
+    },
+    "sort_seconds": 8.48,
+    "extraction_seconds": {
+      "conceptnet": 90.33,
+      "atomic": 11.08,
+      "wordnet_ja": 4.74
+    },
+    "raw_extracted_counts": {
+      "conceptnet": 1106256,
+      "atomic": 577691,
+      "wordnet_ja": 131765,
+      "total": 1815712
+    },
+    "wordnet_stats": {
+      "synsets": 67509,
+      "lexical_entries": 148703,
+      "pos": {
+        "a": 13245,
+        "n": 44846,
+        "r": 2025,
+        "v": 7311,
+        "x": 82
+      }
+    },
+    "pool_cache": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\kdata\\kb_capacity\\pool_minimal.jsonl.gz",
+    "loaded_from_cache": false
+  },
+  "compression": {
+    "full_pool": {
+      "entries": 1815712,
+      "compact_raw_bytes": 368380683,
+      "compact_single_gzip_bytes": 46444508,
+      "raw_mb": 351.32,
+      "single_gzip_mb": 44.29,
+      "gzip_ratio": 0.1261
+    },
+    "top_100k": {
+      "entries": 100000,
+      "compact_raw_bytes": 21726183,
+      "compact_single_gzip_bytes": 2806257
+    },
+    "compression_seconds": 48.7,
+    "notes": "compact JSON keys, short key map, omit derived text; gzip level 6; sharded adds index.json."
+  },
+  "budgets": {
+    "1MB": {
+      "probe_n": 300,
+      "probe_retention_recall": 0.02,
+      "retention_by_source": {
+        "ATOMIC2020 train": 0.06,
+        "ConceptNet 5.7": 0.0,
+        "Japanese WordNet 2.1": 0.0
+      },
+      "p50_ms": 16.5697,
+      "p95_ms": 40.6514,
+      "max_ms": 74.0986,
+      "budget_mb": 1,
+      "budget_bytes": 1048576,
+      "actual_dir_bytes": 1014837,
+      "actual_mb": 0.968,
+      "entries": 41591,
+      "selected_fraction_of_pool": 0.0229,
+      "build_seconds": 7.14,
+      "shards_present": 64,
+      "loaded_shards": 8,
+      "loaded_bytes": 126276,
+      "loaded_fraction_of_shards": 0.1255,
+      "cache_hits": 43,
+      "cache_misses": 257,
+      "evictions": 249,
+      "saturated_full_pool": false
+    },
+    "5MB": {
+      "probe_n": 300,
+      "probe_retention_recall": 0.1933,
+      "retention_by_source": {
+        "ATOMIC2020 train": 0.3,
+        "ConceptNet 5.7": 0.0,
+        "Japanese WordNet 2.1": 0.28
+      },
+      "p50_ms": 53.6479,
+      "p95_ms": 78.0636,
+      "max_ms": 1700.7956,
+      "budget_mb": 5,
+      "budget_bytes": 5242880,
+      "actual_dir_bytes": 5006185,
+      "actual_mb": 4.774,
+      "entries": 185858,
+      "selected_fraction_of_pool": 0.1024,
+      "build_seconds": 16.94,
+      "shards_present": 64,
+      "loaded_shards": 8,
+      "loaded_bytes": 659455,
+      "loaded_fraction_of_shards": 0.132,
+      "cache_hits": 43,
+      "cache_misses": 257,
+      "evictions": 249,
+      "saturated_full_pool": false
+    },
+    "10MB": {
+      "probe_n": 300,
+      "probe_retention_recall": 0.3533,
+      "retention_by_source": {
+        "ATOMIC2020 train": 0.55,
+        "ConceptNet 5.7": 0.0,
+        "Japanese WordNet 2.1": 0.51
+      },
+      "p50_ms": 109.7916,
+      "p95_ms": 149.7433,
+      "max_ms": 859.2866,
+      "budget_mb": 10,
+      "budget_bytes": 10485760,
+      "actual_dir_bytes": 10153783,
+      "actual_mb": 9.683,
+      "entries": 371717,
+      "selected_fraction_of_pool": 0.2047,
+      "build_seconds": 14.83,
+      "shards_present": 64,
+      "loaded_shards": 8,
+      "loaded_bytes": 1264912,
+      "loaded_fraction_of_shards": 0.1247,
+      "cache_hits": 43,
+      "cache_misses": 257,
+      "evictions": 249,
+      "saturated_full_pool": false
+    },
+    "25MB": {
+      "probe_n": 300,
+      "probe_retention_recall": 0.66,
+      "retention_by_source": {
+        "ATOMIC2020 train": 0.79,
+        "ConceptNet 5.7": 0.39,
+        "Japanese WordNet 2.1": 0.8
+      },
+      "p50_ms": 303.4051,
+      "p95_ms": 430.3574,
+      "max_ms": 1729.5325,
+      "budget_mb": 25,
+      "budget_bytes": 26214400,
+      "actual_dir_bytes": 25413578,
+      "actual_mb": 24.236,
+      "entries": 1073261,
+      "selected_fraction_of_pool": 0.5911,
+      "build_seconds": 81.35,
+      "shards_present": 64,
+      "loaded_shards": 8,
+      "loaded_bytes": 3165084,
+      "loaded_fraction_of_shards": 0.1246,
+      "cache_hits": 43,
+      "cache_misses": 257,
+      "evictions": 249,
+      "saturated_full_pool": false
+    },
+    "50MB": {
+      "probe_n": 300,
+      "probe_retention_recall": 1.0,
+      "retention_by_source": {
+        "ATOMIC2020 train": 1.0,
+        "ConceptNet 5.7": 1.0,
+        "Japanese WordNet 2.1": 1.0
+      },
+      "p50_ms": 455.1236,
+      "p95_ms": 747.1692,
+      "max_ms": 1604.4385,
+      "budget_mb": 50,
+      "budget_bytes": 52428800,
+      "actual_dir_bytes": 42836367,
+      "actual_mb": 40.852,
+      "entries": 1815712,
+      "selected_fraction_of_pool": 1.0,
+      "build_seconds": 68.47,
+      "shards_present": 64,
+      "loaded_shards": 8,
+      "loaded_bytes": 5331050,
+      "loaded_fraction_of_shards": 0.1245,
+      "cache_hits": 43,
+      "cache_misses": 257,
+      "evictions": 249,
+      "saturated_full_pool": true
+    }
+  },
+  "probe_design": {
+    "probes": 300,
+    "per_source_target": 100,
+    "selection": "deterministic hash-stratified across full pool per source; retention test"
+  }
+}

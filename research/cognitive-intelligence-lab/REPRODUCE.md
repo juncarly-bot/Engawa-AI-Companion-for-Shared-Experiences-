@@ -115,3 +115,48 @@ python -X utf8 "$ROOT\scripts\update_checksums.py" # SHA256SUMS.txt
 - SQLite テストは sqlite-jdbc がクラスパスにない場合スキップされる（`SKIP sqlite tests`）。
 - 生の公開データ（LongMemEval, LoCoMo, Aozora HTML）は一時領域のみに置き、リポジトリには入れない。
   既存の準備スクリプトは SHA-256 検証付き。
+
+## 9. 追加研究（外部技術導入・既存知識統合 Priority 1–6）
+
+### 9.1 Java コンパイル・追加テスト（全 127+ ファイル、JDK17、sqlite-jdbc/slf4j は一時 deps）
+```powershell
+$CLS2 = "$TMP\final2-classes"
+$files = Get-ChildItem "$ROOT\java\src","$ROOT\java\bench","$ROOT\java\test" -Recurse -Filter *.java | ForEach-Object FullName
+javac -encoding UTF-8 -cp $CPDEPS -d $CLS2 $files
+$CP2 = "$CLS2;$CPDEPS"
+java -Dfile.encoding=UTF-8 -Xmx1400m -cp $CP2 dev.engawa.cognitive.graph.GraphMemoryTest            # 84/84
+java -Dfile.encoding=UTF-8 -Xmx1400m -cp $CP2 dev.engawa.cognitive.truth.TruthMaintenanceTest      # 79/79
+java -Dfile.encoding=UTF-8 -Xmx1400m -cp $CP2 dev.engawa.cognitive.narrative.NarrativeTest          # 49/49
+java -Dfile.encoding=UTF-8 -Xmx1400m -cp $CP2 dev.engawa.cognitive.emotion.EmotionAppraisalTest     # 92/92
+java -Dfile.encoding=UTF-8 -Xmx1400m -cp $CP2 dev.engawa.cognitive.adapt.ReversibleAdaptationTest   # 62/62
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.cognitive.adapt.AdaptationTest             # 96/96（既存）
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.world.TestSuite                           # 44/44（既存）
+```
+既存 Stage3/Persona/Learning/Architecture/Stage2 回帰は §2 の通り（すべて pass 確認済み）。
+
+### 9.2 外部技術ベンチマーク（結果はコミット済み JSON。再実行は各レポート末尾参照）
+```powershell
+java -Dfile.encoding=UTF-8 -Xmx1600m -cp $CP2 dev.engawa.cognitive.graph.GraphMemoryBenchmark --work "$TMP\graph_work2" --out "$ROOT\results\graph\graph_memory_eval.json"
+# 合成 potion 追試: knowledge/bench で potion-base-8M の TSV を作成後 --embeddings <tsv> --skip-lme --skip-scale --skip-temporal
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.cognitive.truth.TruthMaintenanceBenchmark --out "$ROOT\results\truth\truth_eval.json"
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.cognitive.narrative.NarrativeBenchmark --out "$ROOT\results\narrative\narrative_eval.json"
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.cognitive.emotion.EmotionAppraisalBenchmark --out "$ROOT\results\emotion\emotion_eval.json"
+java -Dfile.encoding=UTF-8 -Xmx1000m -cp $CP2 dev.engawa.cognitive.adapt.ReversibleAdaptationBenchmark --out "$ROOT\results\reversible\reversible_adaptation_eval.json"
+```
+
+### 9.3 既存知識統合（Python: `knowledge/README.md` 参照。評価用 venv に model2vec/numpy/pyarrow/scikit-learn/janome/torch/transformers/spacy/fastcoref/requests、spacy `en_core_web_sm==3.8.0`。重み・公開生データは一時キャッシュのみ）
+```powershell
+python -X utf8 "$ROOT\knowledge\bench\prepare_public_data.py"
+python -X utf8 "$ROOT\knowledge\tests\test_extkb.py"                # 12 tests OK
+python -X utf8 "$ROOT\knowledge\bench\run_simulated_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\run_embedding_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\run_ner_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\run_wordnet_janome_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\run_coref_relex_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\run_kb_capacity_eval.py"      # 初回 ~10 分（抽出込み）
+python -X utf8 "$ROOT\knowledge\bench\run_public_kb_eval.py"
+python -X utf8 "$ROOT\knowledge\bench\build_knowledge_csv.py"
+```
+- 注意: `prepare_public_data.py` は約 1.3GB を一時キャッシュへ取得（SHA-256 検証）。`run_public_kb_eval.py` の Wikidata 構築のみ無料公開 API を実 HTTP 10 回呼ぶ（結果 JSON に実測記録、runtime 外部呼び出し 0）。有料 LLM API は全実験 0。
+- `SHA256SUMS.txt` は最終成果物から `python -X utf8 "$ROOT\scripts\update_checksums.py"` で再生成。
+

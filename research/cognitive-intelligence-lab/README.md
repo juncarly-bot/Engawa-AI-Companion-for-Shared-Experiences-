@@ -24,3 +24,16 @@
 - 個人情報なし（すべて人工データまたは公開データ。公開データは生ファイルをコミットせず準備スクリプトとハッシュのみ）
 - CPU のみ（Python 標準ライブラリ + numpy 不要、JDK 17+）
 - 主な数値と未達点は `FINAL_REPORT.md` と各分野レポートを参照。
+
+## 追加研究: 外部技術導入・既存知識統合（Priority 1–6）
+
+既存 Stage 1/2/3・Dynamic World Model・PersonalAdaptation・Android 本体は未変更のまま、外部技術調査に基づく追加モジュールとレポートを追加しました。
+
+- `java/src/dev/engawa/cognitive/graph/` — Entity-Passage graph + Personalized PageRank + RRF + bi-temporal SQLite + 学習 relevance/abstention（`GRAPH_MEMORY_REPORT.md`）
+- `java/src/dev/engawa/cognitive/truth/` — JTMS/ATMS-lite + Event Calculus + prediction ledger（`TRUTH_MAINTENANCE_REPORT.md`）
+- `java/src/dev/engawa/cognitive/narrative/` — 観測章限定の伏線/未解決の謎/目的/対立/緊張/予測修正（`NARRATIVE_INTELLIGENCE_REPORT.md`）
+- `java/src/dev/engawa/cognitive/emotion/` — OCC/Appraisal 感情 + Android mapping spec（`EMOTION_APPRAISAL_REPORT.md`, `results/emotion/android_mapping.json`）
+- `java/src/dev/engawa/cognitive/adapt/EventSourcedAdaptation.java` — 可逆 event-sourced 個人適応（`REVERSIBLE_ADAPTATION_REPORT.md`）
+- `knowledge/` — 5 層知識・出所/有効期間・仮説/証拠更新・ネタバレ防火壁・予算内蒸留 CompactKB の参照実装と、既存公開知識/モデルの評価（`EXISTING_KNOWLEDGE_REPORT.md`, `KNOWLEDGE_ARCHITECTURE.md`, `KNOWLEDGE_BASE_COMPARISON.csv`）
+- `EXTERNAL_TECH_ADOPTION_REPORT.md` — 外部候補の一次情報・ライセンス・既存研究との重複確認・CPU 評価/GPU handoff 統括
+

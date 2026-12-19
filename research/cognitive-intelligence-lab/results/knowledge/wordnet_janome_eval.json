@@ -1,0 +1,161 @@
+{
+  "disclosure": "Actual Japanese WordNet 2.1 XML and Janome 0.5.3 loaded from temp cache; CPU only. Retrieval suite uses real WordNet synonym pairs in a synthetic 8-document template (labelled synthetic); not a public retrieval benchmark.",
+  "resource": {
+    "wnja": {
+      "stats": {
+        "synsets": 67509,
+        "lexical_entries": 148703,
+        "pos": {
+          "a": 13245,
+          "n": 44846,
+          "r": 2025,
+          "v": 7311,
+          "x": 82
+        }
+      },
+      "xml_bytes": 48952279,
+      "distilled_records": 131765,
+      "relations": {
+        "also": 577,
+        "antonym": 2734,
+        "attribute": 36,
+        "causes": 2,
+        "definition": 57771,
+        "domain_region": 40,
+        "domain_topic": 89,
+        "entails": 11,
+        "eq_synonym": 12,
+        "example": 18321,
+        "exemplifies": 617,
+        "has_domain_region": 40,
+        "has_domain_topic": 89,
+        "holo_member": 3,
+        "holo_substance": 6,
+        "holonym": 17,
+        "hypernym": 892,
+        "hyponym": 892,
+        "is_caused_by": 2,
+        "is_entailed_by": 11,
+        "is_exemplified_by": 617,
+        "mero_member": 3,
+        "mero_substance": 6,
+        "meronym": 17,
+        "restricted_by": 38,
+        "restricts": 38,
+        "similar_to": 5006,
+        "synonym": 43878
+      },
+      "license": "WordNet-style permissive (NICT); see LICENSE_AUDIT_REPORT",
+      "source_url": "https://github.com/bond-lab/wnja/releases/download/v2.1/wnja-2.1.tar.xz",
+      "parse_seconds": 3.74
+    },
+    "janome": {
+      "version": "0.5.3",
+      "license": "Apache-2.0",
+      "package_bytes": 268925759,
+      "load_seconds": 0.187
+    }
+  },
+  "tokenization": {
+    "gold_sentences": 20,
+    "janome": {
+      "boundary_precision": 0.9224,
+      "boundary_recall": 0.9857,
+      "boundary_f1": 0.9502,
+      "load_seconds": 0.187,
+      "ms_per_sentence": 7.2023,
+      "tokens_per_second": 1395,
+      "package_bytes": 268925759,
+      "version": "0.5.3",
+      "license": "Apache-2.0"
+    },
+    "char_baseline": {
+      "boundary_precision": 0.6307,
+      "boundary_recall": 1.0,
+      "boundary_f1": 0.7707
+    },
+    "disclosure": "Gold segmentation is a small manually written test set (20 sentences); boundary F1 excludes sentence-final boundary. Janome Java port is the Android-portable option."
+  },
+  "retrieval": {
+    "char_no_expansion": {
+      "n_queries": 80,
+      "recall@1": 0.7375,
+      "recall@5": 0.9125,
+      "synonym_paraphrase_recall@1": 0.475,
+      "direct_recall@1": 1.0,
+      "p50_ms": 0.116,
+      "p95_ms": 0.154
+    },
+    "janome_no_expansion": {
+      "n_queries": 80,
+      "recall@1": 0.625,
+      "recall@5": 0.825,
+      "synonym_paraphrase_recall@1": 0.25,
+      "direct_recall@1": 1.0,
+      "p50_ms": 9.27,
+      "p95_ms": 20.746
+    },
+    "janome_wordnet_expansion": {
+      "n_queries": 80,
+      "recall@1": 0.8,
+      "recall@5": 0.925,
+      "synonym_paraphrase_recall@1": 0.6,
+      "direct_recall@1": 1.0,
+      "p50_ms": 7.605,
+      "p95_ms": 12.53
+    }
+  },
+  "test_pairs_sample": [
+    {
+      "lemma_a": "どうしても",
+      "lemma_b": "どうしたって",
+      "synset": "wnja-70100566-r"
+    },
+    {
+      "lemma_a": "退職",
+      "lemma_b": "引退していること",
+      "synset": "wnja-13954118-n"
+    },
+    {
+      "lemma_a": "静か",
+      "lemma_b": "抑えた",
+      "synset": "wnja-01455540-a"
+    },
+    {
+      "lemma_a": "存在",
+      "lemma_b": "世界",
+      "synset": "wnja-09466280-n"
+    },
+    {
+      "lemma_a": "仕上",
+      "lemma_b": "仕上げる",
+      "synset": "wnja-01265989-v"
+    },
+    {
+      "lemma_a": "組織",
+      "lemma_b": "組織化",
+      "synset": "wnja-01136519-n"
+    },
+    {
+      "lemma_a": "ベルガモットミント",
+      "lemma_b": "ベルガモットハッカ",
+      "synset": "wnja-12855710-n"
+    },
+    {
+      "lemma_a": "カヴァー",
+      "lemma_b": "保障",
+      "synset": "wnja-00891216-v"
+    },
+    {
+      "lemma_a": "掲示",
+      "lemma_b": "標示",
+      "synset": "wnja-06793231-n"
+    },
+    {
+      "lemma_a": "凝視",
+      "lemma_b": "注視",
+      "synset": "wnja-00878648-n"
+    }
+  ],
+  "elapsed_seconds": 9.06
+}
