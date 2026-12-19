@@ -23,8 +23,8 @@
 | A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | done | `AUDIT_REPORT.md`, `FAILURE_CASES.json`, `evidence/jvm-tests/` |
 | A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | done | `RESEARCH_ADOPTION_MATRIX.csv`, `RESEARCH_SURVEY.md` |
 | A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | done | `API_COST_AUDIT.md` |
-| A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | in_progress | `DEVICE_TEST_PROTOCOL.md` |
-| A8 | Final state, reproduction instructions, review pass | pending | `RESEARCH_STATE.json`, `REPRODUCE.md` |
+| A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | done | `DEVICE_TEST_PROTOCOL.md`, `device/measure_session.py`, `device/summarize_session.py`, `device/RUN_SHEET_TEMPLATE.csv` |
+| A8 | Final state, reproduction instructions, review pass | in_progress | `RESEARCH_STATE.json`, `REPRODUCE.md` |
 
 ## Current notes
 
@@ -84,8 +84,14 @@
   images +1,024-token allowance shown). Findings include deliberate-thinking max_tokens override code observation and
   reservation conservatism. No quality-ignoring cut recommended.
 
+- A7 done: `DEVICE_TEST_PROTOCOL.md` (D1 anime 30, D2 action game 30, D3 study/reading 30, D4 120-min endurance,
+  D5 game 60, D6 long idle 30–60, D7 voice/speech, R1 privacy/deletion/offline/process-kill; baseline conditions,
+  telemetry capture, anchored rating scales for speech naturalness/emotion/user annoyance, safety abort rules,
+  report template, third-party checklist) + read-only `device/measure_session.py` (adb dumpsys battery/thermal/meminfo/
+  gfxinfo/window/power/cpuinfo/loadavg → CSV + summary JSON), `device/summarize_session.py` (Markdown/JSON),
+  `device/RUN_SHEET_TEMPLATE.csv`. Scripts compile and help/output tested locally without a device; no physical
+  Motorola edge 40 run was performed in this audit.
+
 ## Next action
 
-1. A7 `DEVICE_TEST_PROTOCOL.md` for Motorola edge 40 (30/60/120 min co-viewing, game/anime/study/idle, heat/battery/
-   memory/FPS, speech/emotion, third-party reproducible checklist + measurement scripts). Then A8 `REPRODUCE.md` +
-   final state/report reconciliation.
+1. A8 `REPRODUCE.md` + final state/report reconciliation and commit/push.

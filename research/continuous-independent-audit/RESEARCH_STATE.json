@@ -62,11 +62,15 @@
       "artifact": "API_COST_AUDIT.md",
       "result": "Code+evidence audit of all DeepSeek call sites (v3 think 20/h proxy central, reflect, legacy observe, chat, memory extract, diary polish, selectTool), stored price table (peak hit $0.006/M, miss $0.30/M, output $1.20/M; off-peak half; 150 JPY/USD), reserve/settle and default $1/day+$10/month caps, cost levers and gaps. Measured: 0 paid calls/$0 in audit and Phase 12; mock 10-turn token counts (12,260 in/612 out/cache 10,070) labeled mock. Monthly estimates (peak, 30d): auto v3 central ~¥76/¥227/¥454 for 1/3/6h/day (low ¥43/130/259; high ¥140/420/839); combined central incl chat/extract/diary/reflect ~¥134/¥367/¥718 (no-extract ¥105/280/543); off-peak halves; image +1,024-token allowance ~¥103/¥310/¥620. No quality-ignoring cuts; measure via approved Phase 12 API eval protocol first."
     },
-    "A7": {"status": "in_progress"},
-    "A8": {"status": "pending"}
+    "A7": {
+      "status": "done",
+      "artifact": "DEVICE_TEST_PROTOCOL.md; device/measure_session.py; device/summarize_session.py; device/RUN_SHEET_TEMPLATE.csv",
+      "result": "Motorola edge 40 protocol: session matrix D1 anime 30m, D2 action game 30m, D3 study/reading 30m, D4 120m endurance, D5 game 60m, D6 idle 30-60m, D7 voice/speech, R1 privacy/deletion/offline/process-kill; read-only adb sampler and Markdown summarizer scripts (help/py_compile/synthetic CSV tested); anchored speech/emotion/annoyance scales, heat/battery/FPS/memory thresholds, stop rules, report template and third-party checklist. Not executed on physical device in this audit."
+    },
+    "A8": {"status": "in_progress"}
   },
-  "completed_items": ["A0", "A1", "A2", "A3", "A4", "A5", "A6"],
-  "next_item": "A7",
+  "completed_items": ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"],
+  "next_item": "A8",
   "notes": [
     "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
     "Stage 8 research branch is paused and untouched by this audit session.",
