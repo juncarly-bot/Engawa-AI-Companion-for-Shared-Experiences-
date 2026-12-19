@@ -89,4 +89,4 @@ base = lj(RES / "phase10" / "stage8_reference.json", {})
 out = {"schema": "engawa-stage9-final-eval-v1", "note": "Held-out/independent measurements where possible; controlled injected/synthetic GT explicitly marked; real-device/Android untested. Status thresholds: 達成=target met; 部分達成=within 15% relative (or <=2x for error metrics); 未達=otherwise.", "targets": targets, "counts": {"met": sum(1 for v in targets.values() if v["status"] == "達成"), "partial": sum(1 for v in targets.values() if v["status"] == "部分達成"), "unmet": sum(1 for v in targets.values() if v["status"] == "未達"), "reference": sum(1 for v in targets.values() if v["status"] == "参考")}}
 OUT10.mkdir(parents=True, exist_ok=True)
 (OUT10 / "final_eval_s9.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps({"counts": out["counts"], "targets": {k: (v["value"], v["status"], v["ci"]) for k, v in targets.items()}}, ensure_ascii=False, indent=1))
+print(json.dumps({"counts": out["counts"], "targets": {k: (v.get("value"), v.get("status"), v.get("ci")) for k, v in targets.items()}}, ensure_ascii=False, indent=1))

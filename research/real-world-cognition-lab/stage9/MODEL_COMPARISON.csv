@@ -1,0 +1,576 @@
+model,task,dataset,split,metric,value,source,note
+[Stage8] S7-HGB7,visual_important_event,controlled_events_s7protocol,new5_films,macro_recall,0.4389,stage7 frame_s7.json (Phase0 audit),Stage8 baseline 7b54684; 
+[Stage8] S7-HGB7,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.8779,stage7 frame_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-HGB6,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.8913,stage7 frame_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-ByteTrack+ReID,tracking,MOT17-11-FRCNN,test11,idf1,0.5323,stage7 tracking_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-ByteTrack+ReID,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.44,stage7 tracking_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-ByteTrack+ReID,tracking,MOT17-11-FRCNN,test11,id_switches,36,stage7 tracking_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-AST+CLAP ensemble,audio_mixture,ESC50_seed607_mix285,test,macro_f1_calibrated,0.689,stage7 audio_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-Conformer-lite,audio_event,ESC50_seed607_mix285,test,event_precision,0.4466,stage7 audio_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-Conformer-lite,audio_event,ESC50_seed607_mix285,test,event_recall,0.5175,stage7 audio_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-Conformer-lite,audio_event,ESC50_seed607_mix285,test,onset_mae_s,0.454,stage7 audio_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-SenseVoiceSmall,asr,FLEURS_test_16_ja,snr0,cer,0.0786,stage7 asr_s7.json,Stage8 baseline 7b54684; 
+[Stage8] S7-Rejection-v4,abstention,constructed_v4_test_195,test,reject_micro,0.9858,stage7 rejection_v4_eval.json,Stage8 baseline 7b54684; 
+[Stage8] S7-Rejection-v4,abstention,constructed_v4_test_195,test,reject_macro,0.9917,stage7 rejection_v4_eval.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.3528,visual_results.json,Stage8 baseline 7b54684; thr=0.07
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.4568,visual_results.json,Stage8 baseline 7b54684; thr=0.07
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.7028,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.3728,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.7111,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.8128,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,1.773,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.4107,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-s7hgb,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.3651,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.375,visual_results.json,Stage8 baseline 7b54684; thr=0.38
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.7988,visual_results.json,Stage8 baseline 7b54684; thr=0.38
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.7917,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.0839,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.563,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.7108,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,0.408,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.5536,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-hgb8,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.4895,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.9889,visual_results.json,Stage8 baseline 7b54684; thr=0.81
+[Stage8] S8-cnn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.9036,visual_results.json,Stage8 baseline 7b54684; thr=0.81
+[Stage8] S8-cnn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.7778,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.0938,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.9852,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.3825,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,0.937,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.8988,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-cnn,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.7123,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.0056,visual_results.json,Stage8 baseline 7b54684; thr=0.63
+[Stage8] S8-mlp,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.08,visual_results.json,Stage8 baseline 7b54684; thr=0.63
+[Stage8] S8-mlp,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.3583,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.0568,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.0,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.4806,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,0.876,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.2143,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-mlp,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.3529,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.1028,visual_results.json,Stage8 baseline 7b54684; thr=0.63
+[Stage8] S8-tcn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.5692,visual_results.json,Stage8 baseline 7b54684; thr=0.63
+[Stage8] S8-tcn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.65,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.0691,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.1037,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.5026,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,0.999,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.5238,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-tcn,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.4757,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.225,visual_results.json,Stage8 baseline 7b54684; thr=0.29
+[Stage8] S8-gru,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.4821,visual_results.json,Stage8 baseline 7b54684; thr=0.29
+[Stage8] S8-gru,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.3333,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.2148,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.237,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.5894,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,1.1,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.5357,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-gru,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.4327,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,macro_recall,0.3833,visual_results.json,Stage8 baseline 7b54684; thr=0.3
+[Stage8] S8-transformer,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,event_precision,0.575,visual_results.json,Stage8 baseline 7b54684; thr=0.3
+[Stage8] S8-transformer,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,recall_at3,0.8333,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_important_event,controlled_extended_new5,new5_films_tuned_on_ed,benign_trigger_rate,0.2519,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_important_event,controlled_s7protocol_new5,new5_films_tuned_on_ed,macro_recall,0.4444,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,mean_f1,0.5506,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_scene_change,NEW5_films_ffmpeg_proxy,new5_films,fp_episodes_per_min,0.632,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,macro_recall,0.5952,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] S8-transformer,visual_important_event,controlled_extended_extra3(DOMAIN),sita/night/hgf,event_precision,0.4386,visual_results.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9917,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=24.0
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0083,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9038,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,24.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.4026,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.55,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_1frames_2.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,1.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9861,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=12.0
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0139,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9033,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,12.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.2416,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.428,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_2frames_1.00Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.5003,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9667,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=6.0
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0333,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9231,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,6.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.1341,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.204,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_4frames_0.50Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.2502,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9667,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=4.0
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0333,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9886,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,4.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.1028,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.163,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_6frames_0.33Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.1672,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.8417,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=4.0
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.1583,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9902,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,4.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.0635,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.082,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_7frames_0.29Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.1434,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.3694,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=3.0
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.6306,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.8313,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,3.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.0784,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.122,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_8frames_0.25Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.1252,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.3694,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=2.0
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.6306,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_clip,controlled_extended_new5,new5,event_precision,0.8313,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,2.0,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.0484,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.082,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-fixed_16frames_0.12Hz,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.0627,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9667,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=4.222
+[Stage8] Active-frame_diff_trigger,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0333,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9858,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,4.222,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.0829,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.224,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-frame_diff_trigger,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.1596,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.9667,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=6.241
+[Stage8] Active-adaptive_turbo_existing,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.0333,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9858,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,6.241,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.1393,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.326,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-adaptive_turbo_existing,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.186,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_clip,controlled_extended_new5,new5,macro_recall,0.8611,active_perception_s8.json,Stage8 baseline 7b54684; obs/clip=5.366
+[Stage8] Active-s8_activegaze_learned,active_perception_clip,controlled_extended_new5,new5,miss_rate,0.1389,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_clip,controlled_extended_new5,new5,event_precision,0.9873,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_clip,controlled_extended_new5,new5,mean_observations_per_clip,5.366,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_film,NEW5_films_ffmpeg_proxy,new5,proxy_cut_recall,0.1164,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_film,NEW5_films_ffmpeg_proxy,new5,fp_episodes_per_min,0.163,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Active-s8_activegaze_learned,active_perception_film,NEW5_films_ffmpeg_proxy,new5,selection_rate,0.1609,active_perception_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Det-public_frcnn,detection,MOT17-11-FRCNN,test11,f1,0.7349,tracking_s8.json,Stage8 baseline 7b54684; thr=0.45
+[Stage8] Det-public_frcnn,detection,MOT17-11-FRCNN,test11,ap50,0.6059,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Det-yolo11s_ft,detection,MOT17-11-FRCNN,test11,f1,0.6999,tracking_s8.json,Stage8 baseline 7b54684; thr=0.25
+[Stage8] Det-yolo11s_ft,detection,MOT17-11-FRCNN,test11,ap50,0.6291,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Det-fused_frcnn_yolo,detection,MOT17-11-FRCNN,test11,f1,0.7912,tracking_s8.json,Stage8 baseline 7b54684; thr=0.3
+[Stage8] Det-fused_frcnn_yolo,detection,MOT17-11-FRCNN,test11,ap50,0.7366,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-B0_stage6_bytetrack_public_frcnn,tracking,MOT17-11-FRCNN,test11,idf1,0.5874,tracking_s8.json,Stage8 baseline 7b54684; det=public_frcnn emb=s8_reid_clean
+[Stage8] Tracker-B0_stage6_bytetrack_public_frcnn,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.3,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-B0_stage6_bytetrack_public_frcnn,tracking,MOT17-11-FRCNN,test11,id_switches,60,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-B0_stage6_bytetrack_public_frcnn,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4609,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_public_frcnn_s7reid,tracking,MOT17-11-FRCNN,test11,idf1,0.6257,tracking_s8.json,Stage8 baseline 7b54684; det=public_frcnn emb=s7_reid
+[Stage8] Tracker-S7like_public_frcnn_s7reid,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.6207,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_public_frcnn_s7reid,tracking,MOT17-11-FRCNN,test11,id_switches,46,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_public_frcnn_s7reid,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4956,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_bestdet_s8reid,tracking,MOT17-11-FRCNN,test11,idf1,0.5747,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-S7like_bestdet_s8reid,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.4194,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_bestdet_s8reid,tracking,MOT17-11-FRCNN,test11,id_switches,68,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-S7like_bestdet_s8reid,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4075,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_cmc_on,tracking,MOT17-11-FRCNN,dev_only,idf1,0.432,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_cmc_on,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.2186,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_cmc_on,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.432,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_vel_damp0.6,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3694,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_vel_damp0.6,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1967,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_vel_damp0.6,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3694,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_gallery5,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4019,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_gallery5,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1709,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_gallery5,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4019,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_iou0.25,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4125,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_iou0.25,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1882,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_iou0.25,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4125,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_iou0.4,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3872,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_iou0.4,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1283,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_iou0.4,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3872,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_high0.5,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3894,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_score_high0.5,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.158,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_high0.5,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3894,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_high0.35,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3595,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_score_high0.35,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1759,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_high0.35,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3595,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_low0.1,tracking,MOT17-11-FRCNN,test11,idf1,0.6104,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_score_low0.1,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.4688,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_low0.1,tracking,MOT17-11-FRCNN,test11,id_switches,63,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_score_low0.1,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4537,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_thr0.55,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4082,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_reid_thr0.55,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1873,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_thr0.55,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4082,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_thr0.75,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3993,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_reid_thr0.75,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1307,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_thr0.75,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3993,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_age150,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4112,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_reid_age150,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1824,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_reid_age150,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4112,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_margin0.02,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4143,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_margin0.02,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1437,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_margin0.02,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4143,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_max_age60,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4145,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-v_max_age60,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.1951,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-v_max_age60,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4145,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_a,tracking,MOT17-11-FRCNN,test11,idf1,0.6241,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_a,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.5625,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_a,tracking,MOT17-11-FRCNN,test11,id_switches,62,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_a,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4762,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_b,tracking,MOT17-11-FRCNN,test11,idf1,0.6241,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_b,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.5625,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_b,tracking,MOT17-11-FRCNN,test11,id_switches,62,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_b,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4762,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_c,tracking,MOT17-11-FRCNN,test11,idf1,0.6008,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_c,tracking,MOT17-11-FRCNN,test11,reentry_same_id_rate,0.5,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_c,tracking,MOT17-11-FRCNN,test11,id_switches,79,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_c,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4605,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3546,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_botsort,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.3225,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3546,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort2,tracking,MOT17-11-FRCNN,dev_only,idf1,0.4152,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_botsort2,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.3536,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort2,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.4152,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort_noreid,tracking,MOT17-11-FRCNN,dev_only,idf1,0.3546,tracking_s8.json,Stage8 baseline 7b54684; det=fused_frcnn_yolo emb=s8_reid_clean
+[Stage8] Tracker-combo_botsort_noreid,tracking,MOT17-11-FRCNN,dev_only,reentry_same_id_rate,0.3225,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Tracker-combo_botsort_noreid,tracking_dev,MOT17_dev_10_13,dev,mean_idf1,0.3546,tracking_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-10-FRCNN,heldout_unseen,rank1,0.5673,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-10-FRCNN,heldout_unseen,mAP,0.3334,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-13-FRCNN,heldout_unseen,rank1,0.5678,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-13-FRCNN,heldout_unseen,mAP,0.3377,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-11-FRCNN,heldout_unseen,rank1,0.7401,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ReID-clean,reid,MOT17-11-FRCNN,heldout_unseen,mAP,0.5593,reid_s8_metrics.json,Stage8 baseline 7b54684; 
+[Stage8] S8-HGB8 zero-shot,game_ui_proxy,13 games 11 titles OCR-proxy,zero-shot_films_model,auroc,0.5838,games_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-HGB8 zero-shot,game_ui_proxy,13 games 11 titles OCR-proxy,zero-shot_films_model,f1_at_universal_thr,0.1383,games_s8.json,Stage8 baseline 7b54684; 
+[Stage8] FrameDiff,game_ui_proxy,13 games 11 titles OCR-proxy,baseline,auroc,0.7075,games_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ESC-AST+CLAP-ens,audio_mixture,ESC50_seed607_mix285,test,macro_f1_val_thr,0.689,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ESC-AST+CLAP-ens,audio_mixture,ESC50_seed607_mix285,test,macro_f1_default,0.6053,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-ESC-AST+CLAP-ens,audio_clean,ESC50_folds4-5,test,top1,0.9587,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-FSD-AST+CLAP-ens,audio_multilabel,FSD50K_eval_2300,test,macro_f1_val_thr,0.4704,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-FSD-AST+CLAP-ens,audio_multilabel,FSD50K_eval_2300,test,mAP,0.5655,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-FSD-AST+CLAP-ens,audio_mixture,FSD50K_eval_real_mix400,test,macro_f1_default,0.0613,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_mixture,ESC50_seed607_mix285,test,macro_f1_global_val_thr,0.4405,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_mixture,ESC50_seed607_mix285,test,event_precision,0.3962,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_mixture,ESC50_seed607_mix285,test,event_recall,0.5,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_mixture,ESC50_seed607_mix285,test,onset_mae_s,0.471,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_clean,ESC50_folds4-5,test,top1,0.6275,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_multilabel,FSD50K_eval_2300,test,macro_f1_default,0.1369,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_multilabel,FSD50K_eval_2300,test,mAP,0.2356,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_multilabel,FSD50K_eval_2300,test,macro_f1_val_thr,0.1934,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,audio_mixture,FSD50K_eval_real_mix400,test,macro_f1_default,0.0647,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-Conformer-MTL-student,unknown_holdout,ESC_known_vs_FSD_unknown,test,auroc_max_conf,0.6247,audio_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_ja_jp,clean,0.1354,0.1354,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_ja_jp,snr0,0.1839,0.1839,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_ja_jp,realnoise0,0.2412,0.2412,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_en_us,clean,0.0658,0.0658,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_en_us,snr0,0.1304,0.1304,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_en_us,realnoise0,0.2361,0.2361,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_cmn_hans_cn,clean,0.2491,0.2491,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_cmn_hans_cn,snr0,0.3278,0.3278,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr,FLEURS_new64_cmn_hans_cn,realnoise0,0.3427,0.3427,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-whisper_small_hf,asr_film,TOS_official_SRT_40seg,film,cer,0.1503,asr_s8.json,Stage8 baseline 7b54684; lat=0.279
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_ja_jp,clean,0.0869,0.0869,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_ja_jp,snr0,0.1066,0.1066,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_ja_jp,realnoise0,0.1474,0.1474,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_en_us,clean,0.0956,0.0956,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_en_us,snr0,0.1291,0.1291,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_en_us,realnoise0,0.2032,0.2032,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_cmn_hans_cn,clean,0.0819,0.0819,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_cmn_hans_cn,snr0,0.1069,0.1069,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr,FLEURS_new64_cmn_hans_cn,realnoise0,0.1637,0.1637,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-sensevoice_small_funasr,asr_film,TOS_official_SRT_40seg,film,cer,0.1715,asr_s8.json,Stage8 baseline 7b54684; lat=0.085
+[Stage8] S8-audio-student-path,ambient_preservation,speech+FSD_event_mix80,orig_vs_spectral_sub,top1_orig,0.8047,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] S8-audio-student-path,ambient_preservation,speech+FSD_event_mix80,orig_vs_spectral_sub,top1_spectral_sub,0.8261,asr_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Fusion-visual_only,fusion_sim,scenario:clean,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:clean,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:clean,new_clips_sim,f1,0.6356,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.5066 R=0.8528
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:clean,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:clean,new_clips_sim,f1,0.3734,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8208 R=0.2417
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:clean,new_clips_sim,f1,0.253,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8983 R=0.1472
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:clean,new_clips_sim,f1,0.4008,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8333 R=0.2639
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:clean,new_clips_sim,f1,0.317,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8068 R=0.1972
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:clean,new_clips_sim,f1,0.253,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8983 R=0.1472
+[Stage8] Fusion-visual_only,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.0,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.0 R=0.0
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.1849,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7451 R=0.1056
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.2488,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8966 R=0.1444
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.0935,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.72 R=0.05
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:missing_audio,new_clips_sim,f1,0.2488,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8966 R=0.1444
+[Stage8] Fusion-visual_only,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.3721,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4628 R=0.3111
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.1642,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7857 R=0.0917
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.2446,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8947 R=0.1417
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.1773,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7826 R=0.1
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.2062,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7544 R=0.1194
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:noisy_audio,new_clips_sim,f1,0.2446,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8947 R=0.1417
+[Stage8] Fusion-visual_only,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.6056,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4842 R=0.8083
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.3362,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7857 R=0.2139
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.2619,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.9167 R=0.1528
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.3632,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.787 R=0.2361
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.296,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7674 R=0.1833
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:contradictory_audio,new_clips_sim,f1,0.2619,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.9167 R=0.1528
+[Stage8] Fusion-visual_only,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.6533,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.5263 R=0.8611
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.3478,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8 R=0.2222
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.2613,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.9016 R=0.1528
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.3848,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8053 R=0.2528
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.3004,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7791 R=0.1861
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:noisy_subtitle,new_clips_sim,f1,0.2613,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.9016 R=0.1528
+[Stage8] Fusion-visual_only,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.3491,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7788 R=0.225
+[Stage8] Fusion-subtitle_only,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.64,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.4706 R=1.0
+[Stage8] Fusion-audio_only,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.0,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.0 R=0.0
+[Stage8] Fusion-visual+subtitle,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-visual+subtitle+audio_naive,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.1849,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7451 R=0.1056
+[Stage8] Fusion-confidence_gated_fusion,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.2488,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8966 R=0.1444
+[Stage8] Fusion-cross_attention_fusion,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.0935,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.72 R=0.05
+[Stage8] Fusion-confidence_threshold_audio,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.359,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.7778 R=0.2333
+[Stage8] Fusion-gated+temporal_smoothing,fusion_sim,scenario:missing_audio_noisy_subtitle,new_clips_sim,f1,0.2488,fusion_sim_s8.json,Stage8 baseline 7b54684; P=0.8966 R=0.1444
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,adaptive32,eval,accuracy,0.5408,longvideo_summary.json,"Stage8 baseline 7b54684; n=98 invalid=1 CI=[0.4425,0.6361]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,frames16,eval,accuracy,0.5204,longvideo_summary.json,"Stage8 baseline 7b54684; n=98 invalid=1 CI=[0.4226,0.6167]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,frames32,eval,accuracy,0.5692,longvideo_summary.json,"Stage8 baseline 7b54684; n=520 invalid=1 CI=[0.5263,0.6111]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,frames32_subs,eval,accuracy,0.5635,longvideo_summary.json,"Stage8 baseline 7b54684; n=520 invalid=1 CI=[0.5205,0.6055]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,frames32_time,eval,accuracy,0.5408,longvideo_summary.json,"Stage8 baseline 7b54684; n=98 invalid=1 CI=[0.4425,0.6361]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,frames64,eval,accuracy,0.551,longvideo_summary.json,"Stage8 baseline 7b54684; n=98 invalid=0 CI=[0.4525,0.6457]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,question_only,eval,accuracy,0.3776,longvideo_summary.json,"Stage8 baseline 7b54684; n=98 invalid=4 CI=[0.2879,0.4764]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:lvb,subs_only,eval,accuracy,0.4365,longvideo_summary.json,"Stage8 baseline 7b54684; n=520 invalid=15 CI=[0.3945,0.4795]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,asr_only,eval,accuracy,0.5333,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.3908,0.6707]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32,eval,accuracy,0.5778,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.433,0.7103]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32_subs_asr,eval,accuracy,0.5778,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.433,0.7103]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32_subs_ideal,eval,accuracy,0.6222,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.4763,0.7489]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32_subs_ideal_audio_gated,eval,accuracy,0.6444,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.4984,0.7678]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32_subs_ideal_audio_random,eval,accuracy,0.6222,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.4763,0.7489]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,frames32_subs_ideal_audio_raw,eval,accuracy,0.6222,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=0 CI=[0.4763,0.7489]"
+[Stage8] Qwen3-VL-4B-Instruct,longvideo_qa:vmme,subs_only_ideal,eval,accuracy,0.5333,longvideo_summary.json,"Stage8 baseline 7b54684; n=45 invalid=1 CI=[0.3908,0.6707]"
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|causal,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|contradiction,exploratory,accuracy,0.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|foreshadow,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|important_event,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|person_relation,exploratory,accuracy,0.5,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|prediction,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs_events|temporal,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|causal,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|contradiction,exploratory,accuracy,0.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|foreshadow,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|important_event,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|person_relation,exploratory,accuracy,0.5,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|prediction,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32_subs|temporal,exploratory,accuracy,0.6667,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|causal,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|contradiction,exploratory,accuracy,0.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|foreshadow,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|important_event,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|person_relation,exploratory,accuracy,0.5,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|prediction,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),frames32|temporal,exploratory,accuracy,0.3333,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|causal,exploratory,accuracy,0.6667,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|contradiction,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|foreshadow,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|important_event,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=1 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|person_relation,exploratory,accuracy,0.5,narrative_s8.json,Stage8 baseline 7b54684; n=2 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|prediction,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_mc(AI-authored),question_only|temporal,exploratory,accuracy,1.0,narrative_s8.json,Stage8 baseline 7b54684; n=3 contamination control included
+[Stage8] Qwen3-VL-4B-Instruct,narrative_free,frames32,exploratory,keyword_ok_rate,0.0,narrative_s8.json,Stage8 baseline 7b54684; n=4
+[Stage8] Qwen3-VL-4B-Instruct,narrative_free,frames32_subs,exploratory,keyword_ok_rate,0.5,narrative_s8.json,Stage8 baseline 7b54684; n=4
+[Stage8] Qwen3-VL-4B-Instruct,teacher_event_extraction,6 videos chunks,teacher_output,common_event_v1_valid_rate,1.0,teacher_events_s8.json,Stage8 baseline 7b54684; n_events=171
+[Stage8] S8-vis_mlp-fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.0056,android_s8.json,Stage8 baseline 7b54684; bytes=644201 prec=0.08 TFLiteBytes=644201
+[Stage8] S8-vis_mlp-dyn_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.0056,android_s8.json,Stage8 baseline 7b54684; bytes=176963 prec=0.069 TFLiteBytes=176963
+[Stage8] S8-vis_mlp-static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.0139,android_s8.json,Stage8 baseline 7b54684; bytes=187161 prec=0.1667 TFLiteBytes=187161
+[Stage8] S8-vis_mlp-pruned50_fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.0667,android_s8.json,Stage8 baseline 7b54684; bytes=641560 prec=0.5217 TFLiteBytes=641560
+[Stage8] S8-vis_mlp-pruned50_static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.1083,android_s8.json,Stage8 baseline 7b54684; bytes=183146 prec=0.5342 TFLiteBytes=183146
+[Stage8] S8-vis_mlp-tflite-fp32,android_conversion_visual_tflite,NEW_clips_heldout,converted,macro_recall,0.0056,android_s8.json,Stage8 baseline 7b54684; bytes=635732 prec=0.08
+[Stage8] S8-vis_mlp-tflite-dyn_int8,android_conversion_visual_tflite,NEW_clips_heldout,converted,macro_recall,0.0056,android_s8.json,Stage8 baseline 7b54684; bytes=162920 prec=0.069
+[Stage8] S8-vis_mlp-tflite-full_int8,android_conversion_visual_tflite,NEW_clips_heldout,converted,macro_recall,0.0083,android_s8.json,Stage8 baseline 7b54684; bytes=164760 prec=0.1034
+[Stage8] S8-vis_tcn-fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.1028,android_s8.json,Stage8 baseline 7b54684; bytes=257344 prec=0.5692 TFLiteBytes=257344
+[Stage8] S8-vis_tcn-dyn_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.1472,android_s8.json,Stage8 baseline 7b54684; bytes=81033 prec=0.5889 TFLiteBytes=81033
+[Stage8] S8-vis_tcn-static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.175,android_s8.json,Stage8 baseline 7b54684; bytes=88474 prec=0.5575 TFLiteBytes=88474
+[Stage8] S8-vis_gru-fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.225,android_s8.json,Stage8 baseline 7b54684; bytes=206470 prec=0.4821 TFLiteBytes=206470
+[Stage8] S8-vis_gru-dyn_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.225,android_s8.json,Stage8 baseline 7b54684; bytes=207944 prec=0.4821 TFLiteBytes=207944
+[Stage8] S8-vis_gru-static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.225,android_s8.json,Stage8 baseline 7b54684; bytes=209472 prec=0.485 TFLiteBytes=209472
+[Stage8] S8-vis_transformer-fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.3833,android_s8.json,Stage8 baseline 7b54684; bytes=229643 prec=0.575 TFLiteBytes=229643
+[Stage8] S8-vis_transformer-dyn_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.4028,android_s8.json,Stage8 baseline 7b54684; bytes=109939 prec=0.5709 TFLiteBytes=109939
+[Stage8] S8-vis_transformer-static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.7889,android_s8.json,Stage8 baseline 7b54684; bytes=141728 prec=0.4965 TFLiteBytes=141728
+[Stage8] S8-audio_student-fp32,android_conversion_audio,ESC90mix+FSD160_heldout_mels,converted,esc_macro_f1,0.4169,android_s8.json,Stage8 baseline 7b54684; bytes=2425977 fsd_f1=0.1796 esc_event_f1=0.2873
+[Stage8] S8-audio_student-dyn_int8,android_conversion_audio,ESC90mix+FSD160_heldout_mels,converted,esc_macro_f1,0.4176,android_s8.json,Stage8 baseline 7b54684; bytes=736828 fsd_f1=0.1789 esc_event_f1=0.2878
+[Stage8] S8-audio_student-static_int8,android_conversion_audio,ESC90mix+FSD160_heldout_mels,converted,esc_macro_f1,0.3998,android_s8.json,Stage8 baseline 7b54684; bytes=815969 fsd_f1=0.1628 esc_event_f1=0.2655
+[Stage8] S8-vis_cnn-fp32,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,1.0,android_s8.json,Stage8 baseline 7b54684; bytes=326855 prec=0.9 TFLiteBytes=326855
+[Stage8] S8-vis_cnn-dyn_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.9375,android_s8.json,Stage8 baseline 7b54684; bytes=101317 prec=0.8947 TFLiteBytes=101317
+[Stage8] S8-vis_cnn-static_int8,android_conversion_visual,NEW_clips_heldout,converted,macro_recall,0.8958,android_s8.json,Stage8 baseline 7b54684; bytes=114970 prec=0.8421 TFLiteBytes=114970
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,visual_event_recall,0.2727,integrated_s8.json,Stage8 baseline 7b54684; RTF=0.1896 wall=168.36s
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,visual_event_precision,0.08,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,ocr_subtitle_recall,1.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,audio_event_recall,0.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,audio_event_precision_window,0.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,v4_answerable_answered_correct,0.4167,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,15min_sintel_offline,offline,v4_unanswerable_abstained,0.3333,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,visual_event_recall,0.375,integrated_s8.json,Stage8 baseline 7b54684; RTF=0.1727 wall=310.82s
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,visual_event_precision,0.12,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,ocr_subtitle_recall,0.875,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,audio_event_recall,0.25,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,audio_event_precision_window,0.0099,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,v4_answerable_answered_correct,0.25,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,30min_hgf_offline,offline,v4_unanswerable_abstained,0.5,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,visual_event_recall,0.4375,integrated_s8.json,Stage8 baseline 7b54684; RTF=0.1535 wall=552.42s
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,visual_event_precision,0.1022,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,ocr_subtitle_recall,1.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,audio_event_recall,0.0833,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,audio_event_precision_window,0.011,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,v4_answerable_answered_correct,0.4167,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-offline,integrated_pipeline,60min_night_offline,offline,v4_unanswerable_abstained,0.6667,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,visual_event_recall,0.2727,integrated_s8.json,Stage8 baseline 7b54684; RTF=1.0 wall=888.0s
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,visual_event_precision,0.08,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,ocr_subtitle_recall,1.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,audio_event_recall,0.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,audio_event_precision_window,0.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,v4_answerable_answered_correct,0.4167,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,v4_unanswerable_abstained,0.3333,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,visual_event_recall,0.375,integrated_s8.json,Stage8 baseline 7b54684; RTF=1.0 wall=1800.0s
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,visual_event_precision,0.12,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,ocr_subtitle_recall,0.875,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,audio_event_recall,0.25,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,audio_event_precision_window,0.0099,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,v4_answerable_answered_correct,0.25,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,v4_unanswerable_abstained,0.3333,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,visual_event_recall,0.4375,integrated_s8.json,Stage8 baseline 7b54684; RTF=1.0 wall=3600.0s
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,visual_event_precision,0.1022,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,ocr_subtitle_recall,1.0,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,audio_event_recall,0.0833,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,audio_event_precision_window,0.011,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,v4_answerable_answered_correct,0.4167,integrated_s8.json,Stage8 baseline 7b54684; 
+[Stage8] Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,v4_unanswerable_abstained,0.6667,integrated_s8.json,Stage8 baseline 7b54684; 
+S9-HGB8(fixture),visual_important_event_fixture_reload,s9_visual_fixture_full,8 clips x24 frames,reload_recompute_max_abs_diff,0.0,results/phase0/phase0_fullfixture_verification.json,full-precision canonical fixture; vs Stage8 recorded diff=0.054402291774749756
+S8-CNN(frozen),visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,1.0,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.5783,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s8,controlled_injected_s8,recall_at3,0.7292,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.6481,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s9,controlled_injected_s9,important_macro_recall,0.4792,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s9,controlled_injected_s9,event_precision,0.4144,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s9,controlled_injected_s9,recall_at3,0.4687,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_s9,controlled_injected_s9,benign_macro_trigger_rate,0.6019,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_hard,controlled_injected_hard,important_macro_recall,0.4792,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_hard,controlled_injected_hard,event_precision,0.3898,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_hard,controlled_injected_hard,recall_at3,0.5,visual_s9_results.json,thr=0.05 post=ema3
+S8-CNN(frozen),visual_important_event,sintel_hard,controlled_injected_hard,benign_macro_trigger_rate,0.6667,visual_s9_results.json,thr=0.05 post=ema3
+S8-HGB8(frozen),visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,0.5312,visual_s9_results.json,threshold .38
+S8-HGB8(frozen),visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.7612,visual_s9_results.json,threshold .38
+S8-HGB8(frozen),visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.1481,visual_s9_results.json,threshold .38
+S9-CNN(482k),visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,1.0,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.9412,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s8,controlled_injected_s8,recall_at3,0.7708,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.0555,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s9,controlled_injected_s9,important_macro_recall,0.9583,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s9,controlled_injected_s9,event_precision,0.9684,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s9,controlled_injected_s9,recall_at3,0.7291,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_s9,controlled_injected_s9,benign_macro_trigger_rate,0.0278,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_hard,controlled_injected_hard,important_macro_recall,0.8958,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_hard,controlled_injected_hard,event_precision,1.0,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_hard,controlled_injected_hard,recall_at3,0.6041,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN(482k),visual_important_event,sintel_hard,controlled_injected_hard,benign_macro_trigger_rate,0.0,visual_s9_results.json,thr=0.3 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,1.0,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.9412,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s8,controlled_injected_s8,recall_at3,0.7604,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.0555,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s9,controlled_injected_s9,important_macro_recall,0.9271,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s9,controlled_injected_s9,event_precision,0.9674,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s9,controlled_injected_s9,recall_at3,0.7396,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_s9,controlled_injected_s9,benign_macro_trigger_rate,0.0278,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_hard,controlled_injected_hard,important_macro_recall,0.8854,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_hard,controlled_injected_hard,event_precision,1.0,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_hard,controlled_injected_hard,recall_at3,0.5938,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-CNN-hardneg,visual_important_event,sintel_hard,controlled_injected_hard,benign_macro_trigger_rate,0.0,visual_s9_results.json,thr=0.175 post=max2 n_params=482329
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,0.9792,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.9691,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s8,controlled_injected_s8,recall_at3,0.7812,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.0278,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s9,controlled_injected_s9,important_macro_recall,0.9688,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s9,controlled_injected_s9,event_precision,0.9588,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s9,controlled_injected_s9,recall_at3,0.7604,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_s9,controlled_injected_s9,benign_macro_trigger_rate,0.037,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_hard,controlled_injected_hard,important_macro_recall,0.9792,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_hard,controlled_injected_hard,event_precision,1.0,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_hard,controlled_injected_hard,recall_at3,0.7709,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-MobileNetV3(1.52M),visual_important_event,sintel_hard,controlled_injected_hard,benign_macro_trigger_rate,0.0,visual_s9_results.json,thr=0.125 post=raw n_params=1519025
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s8,controlled_injected_s8,important_macro_recall,1.0,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s8,controlled_injected_s8,event_precision,0.9057,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s8,controlled_injected_s8,recall_at3,0.7604,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s8,controlled_injected_s8,benign_macro_trigger_rate,0.0926,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s9,controlled_injected_s9,important_macro_recall,0.9583,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s9,controlled_injected_s9,event_precision,0.9684,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s9,controlled_injected_s9,recall_at3,0.7083,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_s9,controlled_injected_s9,benign_macro_trigger_rate,0.0278,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_hard,controlled_injected_hard,important_macro_recall,0.8854,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_hard,controlled_injected_hard,event_precision,1.0,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_hard,controlled_injected_hard,recall_at3,0.6042,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+S9-CNN+DINOv2-distill,visual_important_event,sintel_hard,controlled_injected_hard,benign_macro_trigger_rate,0.0,visual_s9_results.json,thr=0.2 post=ema3 n_params=482329
+frame_diff_baseline,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.7074,visual_s9_games_domain.json,"ap=0.7957 best_f1=None (proxy labels, not human GT)"
+frame_diff_baseline,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.7957,visual_s9_games_domain.json,best_f1=None
+S8-CNN(frozen),game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.6674,visual_s9_games_domain.json,"ap=0.787 best_f1=None (proxy labels, not human GT)"
+S8-CNN(frozen),game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.787,visual_s9_games_domain.json,best_f1=None
+S9-CNN(482k),game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.5194,visual_s9_games_domain.json,"ap=0.6707 best_f1=0.5569 (proxy labels, not human GT)"
+S9-CNN(482k),game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.6707,visual_s9_games_domain.json,best_f1=0.5569
+S9-CNN-hardneg,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.509,visual_s9_games_domain.json,"ap=0.6633 best_f1=0.4518 (proxy labels, not human GT)"
+S9-CNN-hardneg,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.6633,visual_s9_games_domain.json,best_f1=0.4518
+S9-MobileNetV3,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.5342,visual_s9_games_domain.json,"ap=0.7014 best_f1=0.4775 (proxy labels, not human GT)"
+S9-MobileNetV3,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.7014,visual_s9_games_domain.json,best_f1=0.4775
+S9-CNN+DINOv2-distill,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.5556,visual_s9_games_domain.json,"ap=0.6738 best_f1=0.4781 (proxy labels, not human GT)"
+S9-CNN+DINOv2-distill,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.6738,visual_s9_games_domain.json,best_f1=0.4781
+s8_hgb8_reference,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,auroc,0.5838,visual_s9_games_domain.json,"ap=0.7167 best_f1=None (proxy labels, not human GT)"
+s8_hgb8_reference,game_ui_proxy_transfer,13_game_videos_1050_frames_OCR_numeric_proxy,zero_shot,ap,0.7167,visual_s9_games_domain.json,best_f1=None
+s8_cnn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,0.9911,visual_s9_games_domain.json,precision=0.6727 benign=0.4286 thr=0.38
+s8_cnn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.6727,visual_s9_games_domain.json,
+s9_cnn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,1.0,visual_s9_games_domain.json,precision=0.9106 benign=0.0873 thr=0.3
+s9_cnn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9106,visual_s9_games_domain.json,
+s9_cnn_hn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,1.0,visual_s9_games_domain.json,precision=0.9655 benign=0.0317 thr=0.175
+s9_cnn_hn,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9655,visual_s9_games_domain.json,
+s9_mobilenet,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,0.9911,visual_s9_games_domain.json,precision=0.9823 benign=0.0159 thr=0.125
+s9_mobilenet,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9823,visual_s9_games_domain.json,
+s9_cnn_distill,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,1.0,visual_s9_games_domain.json,precision=0.9106 benign=0.0873 thr=0.2
+s9_cnn_distill,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9106,visual_s9_games_domain.json,
+S9-Conformer-improved,audio_clean,ESC50_folds4-5,test,top1,0.6913,audio_s9.json,params=597706 train_s=312.8
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,macro_f1_default,0.4253,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,macro_f1_global_val_thr,0.4595,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,macro_f1_perclass_val_thr,0.4507,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,event_precision,0.3511,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,event_recall,0.5222,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,onset_mae_s,0.454,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,false_alarms_per_min,25.558,audio_s9.json,thr=0.325
+S9-Conformer-improved,audio_multilabel,FSD50K_eval_2300,test,macro_f1_default,0.1328,audio_s9.json,mAP=0.2552
+S9-Conformer-improved,audio_multilabel,FSD50K_eval_2300,test,mAP,0.2552,audio_s9.json,
+S9-Conformer-improved,audio_multilabel,FSD50K_eval_2300,test,macro_f1_val_thr,0.2057,audio_s9.json,mAP=0.2552
+S9-Conformer-improved,audio_multilabel,FSD50K_real_mix400,test,macro_f1_val_thr,0.1091,audio_s9.json,
+S9-Conformer-improved,audio_abstention,ESC_known_vs_FSD_unknown,test,auroc_max_confidence,0.6495,audio_s9.json,entropy_auroc=0.5811 proto_auroc=0.6996
+S9-Conformer-improved,audio_calibration,ESC50_test_clean,test,top1_ece_raw,0.0681,audio_s9.json,after=0.0323
+S9-Conformer-improved,audio_calibration,ESC50_test_clean,test,top1_ece_calibrated,0.0323,audio_s9.json,
+S9-Conformer-improved,audio_calibration,ESC50_test_mix,test,classwise_ece_raw,0.0365,audio_s9.json,after=0.0148
+S9-Conformer-improved,audio_latency,ESC50_10s_windows,L4_GPU,single_latency_ms,3.691,audio_s9.json,peak_alloc_mb=1463.9
+S8-Conformer-recomputed,audio_mixture,ESC50_seed607_mix285,test,macro_f1_default,0.4368,audio_s9.json,thr=0.475
+S8-Conformer-recomputed,audio_mixture,ESC50_seed607_mix285,test,macro_f1_global_val_thr,0.4405,audio_s9.json,thr=0.475
+S8-Conformer-recomputed,audio_multilabel,FSD50K_eval_2300,test,macro_f1_default,0.1371,audio_s9.json,mAP=0.2357
+S8-Conformer-recomputed,audio_multilabel,FSD50K_eval_2300,test,mAP,0.2357,audio_s9.json,
+S8-Conformer-recomputed,audio_multilabel,FSD50K_eval_2300,test,macro_f1_val_thr,0.1934,audio_s9.json,mAP=0.2357
+S8-Conformer-recomputed,audio_multilabel,FSD50K_real_mix400,test,macro_f1_val_thr,0.1211,audio_s9.json,
+SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr10,constructed,segment_recall,0.025,vad_s9.json,onset_mae=0.815 offset_mae=0.606 extra_seg_per_min=0.125
+SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr5,constructed,segment_recall,0.25,vad_s9.json,onset_mae=0.632 offset_mae=0.996 extra_seg_per_min=0.125
+SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr0,constructed,segment_recall,0.325,vad_s9.json,onset_mae=0.558 offset_mae=0.986 extra_seg_per_min=0.375
+SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr-5,constructed,segment_recall,0.275,vad_s9.json,onset_mae=0.59 offset_mae=1.524 extra_seg_per_min=0.5
+SileroVAD,vad_false_alarm,ESC_background_only_30x10s,constructed,segments_per_min,0.2,vad_s9.json,flagged_fraction=0.0007
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=16 temporal_order_acc=0.0 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=13 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,1.0,narrative_s9.json,answered=88 temporal_order_acc=0.7179 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,0.9659,narrative_s9.json,answered=88 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=113 temporal_order_acc=0.8043 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=110 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=120 temporal_order_acc=0.828 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=117 temporal_order_acc=0.0 abstain=1.0
+SpeechGate-legacy,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.5616,speech_gate_s9.json,macro_f1=0.4888 speak_rate=0.5112 unsafe_speak=0.034
+SpeechGate-legacy,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.4888,speech_gate_s9.json,unsafe_speak=0.034
+SpeechGate-distilled_raw,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 speak_rate=0.2428 unsafe_speak=0.0
+SpeechGate-distilled_raw,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.8325,speech_gate_s9.json,unsafe_speak=0.0
+SpeechGate-distilled_guarded,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 speak_rate=0.2428 unsafe_speak=0.0
+SpeechGate-distilled_guarded,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.8325,speech_gate_s9.json,unsafe_speak=0.0
+Final-S9,stage9_goal,Sintel S9-style injected controlled (held-out),final_eval,visual_recall,0.9583,final_eval_s9.json,"target=>=0.80 status=達成 ci=[0.8977, 0.9837] n=96"
+Final-S9,stage9_goal,Sintel S9-style injected controlled (held-out),final_eval,visual_precision,0.9684,final_eval_s9.json,"target=>=0.75 status=達成 ci=[0.9112, 0.9892] n=95"
+Final-S9,stage9_goal,Sintel hard corruptions,final_eval,visual_recall_hard,0.8958,final_eval_s9.json,target=>=0.80 (robustness diagnostic) status=参考 ci=None n=None
+Final-S9,stage9_goal,ESC-50 seed607 test mixtures 285 (630 events),final_eval,audio_event_recall,0.5222,final_eval_s9.json,"target=>=0.65 status=未達 ci=[0.4832, 0.561] n=630"
+Final-S9,stage9_goal,ESC-50 seed607 test mixtures 285,final_eval,audio_event_precision,0.3511,final_eval_s9.json,"target=>=0.70 status=未達 ci=[0.3212, 0.3822] n=937"
+Final-S9,stage9_goal,ESC-50 seed607 test mixtures,final_eval,audio_false_alarms_per_min,25.558,final_eval_s9.json,target=<=1.0/min status=未達 ci=None n=285
+Final-S9,stage9_goal,ESC-50 seed607 test mixtures,final_eval,audio_onset_mae_s,0.454,final_eval_s9.json,target=<=0.40s (Stage-8 goal) status=部分達成 ci=None n=630

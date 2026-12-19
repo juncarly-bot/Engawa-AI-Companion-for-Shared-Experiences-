@@ -76,7 +76,8 @@ def embed_teacher(name, hf_id, kind, mean, std, batch=128):
         for t in range(1, 24): out[:, t] = 1.0 - (E[:, t] * E[:, t - 1]).sum(1)
         return out
     sv = score_frames(val_frames); st = score_frames(test_frames)
-    res = clip_scores_metrics(sv, st); res["hf_id"] = hf_id; res["kind"] = kind; res["embed_dim"] = int(E.shape[-1]); res["elapsed_s"] = round(time.time() - t0, 1)
+    res = clip_scores_metrics(sv, st); res["hf_id"] = hf_id; res["kind"] = kind
+    res["embed_dim"] = int(getattr(getattr(m, "config", None), "hidden_size", 0) or 0); res["elapsed_s"] = round(time.time() - t0, 1)
     C.log(f"teacher {name}: test R {res['test']['summary']['important_macro_recall']} P {res['test']['summary']['event_precision']} AUROC {res['test']['clip_auroc_detection']} thr {res['val_tuned']['threshold']} elapsed {res['elapsed_s']}s")
     del m; gc.collect(); torch.cuda.empty_cache(); return res
 

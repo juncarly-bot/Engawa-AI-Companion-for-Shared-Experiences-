@@ -1,0 +1,800 @@
+{
+  "schema": "engawa-stage9-teachers-visual-v1",
+  "dataset": {
+    "val_clips": 68,
+    "test_clips": 102,
+    "note": "controlled overlay injections on Sintel frames (2fps 160x90, Stage-9 randomized style); automatic labels, not human GT"
+  },
+  "embedding_teachers": {
+    "clip_vit_b32": {
+      "val_tuned": {
+        "threshold": 0.04746,
+        "val_f1": 0.64,
+        "val_recall": 1.0,
+        "val_precision": 0.4706,
+        "val_benign_trigger": 1.0
+      },
+      "test": {
+        "summary": {
+          "important_macro_recall": 1.0,
+          "important_macro_recall_at3": 0.7083,
+          "important_events": 48,
+          "important_detected": 48,
+          "benign_triggered_clips": 54,
+          "benign_clips": 54,
+          "benign_macro_trigger_rate": 1.0,
+          "event_precision": 0.4706,
+          "event_f1": 0.64
+        },
+        "important": {
+          "notification": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "notif_left": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "badge": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "popup": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "subtitle": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "subtitle_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "hud_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.1667
+          },
+          "hud_number": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          }
+        },
+        "benign": {
+          "pan": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9524
+          },
+          "zoom": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.6905
+          },
+          "scroll": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.881
+          },
+          "flash": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8571
+          },
+          "fade": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8571
+          },
+          "blur": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.7857
+          },
+          "wipe": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9762
+          },
+          "cut": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.6429
+          },
+          "natural": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8333
+          }
+        },
+        "clip_auroc_detection": 0.3638,
+        "val_auroc_detection": 0.4505
+      },
+      "hf_id": "openai/clip-vit-base-patch32",
+      "kind": "clip",
+      "embed_dim": 768,
+      "elapsed_s": 20.0
+    },
+    "siglip_base": {
+      "val_tuned": {
+        "threshold": 0.04342,
+        "val_f1": 0.64,
+        "val_recall": 1.0,
+        "val_precision": 0.4706,
+        "val_benign_trigger": 1.0
+      },
+      "test": {
+        "summary": {
+          "important_macro_recall": 1.0,
+          "important_macro_recall_at3": 0.4375,
+          "important_events": 48,
+          "important_detected": 48,
+          "benign_triggered_clips": 54,
+          "benign_clips": 54,
+          "benign_macro_trigger_rate": 1.0,
+          "event_precision": 0.4706,
+          "event_f1": 0.64
+        },
+        "important": {
+          "notification": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "notif_left": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "badge": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "popup": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "subtitle": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.6667
+          },
+          "subtitle_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.8333
+          },
+          "hud_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "hud_number": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          }
+        },
+        "benign": {
+          "pan": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9048
+          },
+          "zoom": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.5476
+          },
+          "scroll": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9048
+          },
+          "flash": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9048
+          },
+          "fade": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.881
+          },
+          "blur": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8095
+          },
+          "wipe": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9286
+          },
+          "cut": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.6429
+          },
+          "natural": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.881
+          }
+        },
+        "clip_auroc_detection": 0.1717,
+        "val_auroc_detection": 0.3785
+      },
+      "hf_id": "google/siglip-base-patch16-224",
+      "kind": "siglip",
+      "embed_dim": 768,
+      "elapsed_s": 20.9
+    },
+    "dinov2_small": {
+      "val_tuned": {
+        "threshold": 0.11,
+        "val_f1": 0.64,
+        "val_recall": 1.0,
+        "val_precision": 0.4706,
+        "val_benign_trigger": 1.0
+      },
+      "test": {
+        "summary": {
+          "important_macro_recall": 1.0,
+          "important_macro_recall_at3": 0.4166,
+          "important_events": 48,
+          "important_detected": 48,
+          "benign_triggered_clips": 54,
+          "benign_clips": 54,
+          "benign_macro_trigger_rate": 1.0,
+          "event_precision": 0.4706,
+          "event_f1": 0.64
+        },
+        "important": {
+          "notification": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "notif_left": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "badge": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "popup": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "subtitle": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "subtitle_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.5
+          },
+          "hud_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          },
+          "hud_number": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 0.3333
+          }
+        },
+        "benign": {
+          "pan": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8095
+          },
+          "zoom": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.7143
+          },
+          "scroll": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8333
+          },
+          "flash": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.7857
+          },
+          "fade": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8095
+          },
+          "blur": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.8571
+          },
+          "wipe": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.9524
+          },
+          "cut": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.619
+          },
+          "natural": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 0.7619
+          }
+        },
+        "clip_auroc_detection": 0.2334,
+        "val_auroc_detection": 0.2795
+      },
+      "hf_id": "facebook/dinov2-small",
+      "kind": "dinov2",
+      "embed_dim": 384,
+      "elapsed_s": 9.4
+    },
+    "videomae_base": {
+      "val_tuned": {
+        "threshold": 0.01512,
+        "val_f1": 0.64,
+        "val_recall": 1.0,
+        "val_precision": 0.4706,
+        "val_benign_trigger": 1.0
+      },
+      "test": {
+        "summary": {
+          "important_macro_recall": 0.7709,
+          "important_macro_recall_at3": 1.0,
+          "important_events": 48,
+          "important_detected": 37,
+          "benign_triggered_clips": 47,
+          "benign_clips": 54,
+          "benign_macro_trigger_rate": 0.8704,
+          "event_precision": 0.4405,
+          "event_f1": 0.5606
+        },
+        "important": {
+          "notification": {
+            "n": 6,
+            "detected": 4,
+            "recall": 0.6667,
+            "recall_at3": 1.0
+          },
+          "notif_left": {
+            "n": 6,
+            "detected": 5,
+            "recall": 0.8333,
+            "recall_at3": 1.0
+          },
+          "badge": {
+            "n": 6,
+            "detected": 4,
+            "recall": 0.6667,
+            "recall_at3": 1.0
+          },
+          "popup": {
+            "n": 6,
+            "detected": 4,
+            "recall": 0.6667,
+            "recall_at3": 1.0
+          },
+          "subtitle": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "subtitle_change": {
+            "n": 6,
+            "detected": 6,
+            "recall": 1.0,
+            "recall_at3": 1.0
+          },
+          "hud_change": {
+            "n": 6,
+            "detected": 4,
+            "recall": 0.6667,
+            "recall_at3": 1.0
+          },
+          "hud_number": {
+            "n": 6,
+            "detected": 4,
+            "recall": 0.6667,
+            "recall_at3": 1.0
+          }
+        },
+        "benign": {
+          "pan": {
+            "n": 6,
+            "triggered_clips": 4,
+            "trigger_rate": 0.6667,
+            "flagged_window_fraction": 0.6667
+          },
+          "zoom": {
+            "n": 6,
+            "triggered_clips": 5,
+            "trigger_rate": 0.8333,
+            "flagged_window_fraction": 0.8333
+          },
+          "scroll": {
+            "n": 6,
+            "triggered_clips": 4,
+            "trigger_rate": 0.6667,
+            "flagged_window_fraction": 0.6667
+          },
+          "flash": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 1.0
+          },
+          "fade": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 1.0
+          },
+          "blur": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 1.0
+          },
+          "wipe": {
+            "n": 6,
+            "triggered_clips": 5,
+            "trigger_rate": 0.8333,
+            "flagged_window_fraction": 0.8333
+          },
+          "cut": {
+            "n": 6,
+            "triggered_clips": 6,
+            "trigger_rate": 1.0,
+            "flagged_window_fraction": 1.0
+          },
+          "natural": {
+            "n": 6,
+            "triggered_clips": 5,
+            "trigger_rate": 0.8333,
+            "flagged_window_fraction": 0.8333
+          }
+        },
+        "clip_auroc_detection": 0.4093,
+        "val_auroc_detection": 0.3741
+      },
+      "hf_id": "MCG-NJU/videomae-base",
+      "license_note": "CC-BY-NC-4.0 (research only)",
+      "elapsed_s": 19.5
+    }
+  },
+  "vlm_teachers": {
+    "qwen3vl_4b": {
+      "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "license": "Apache-2.0",
+      "n_clips": 51,
+      "n_important": 24,
+      "n_benign": 27,
+      "json_valid_rate": 0.9804,
+      "detection_accuracy": 0.902,
+      "important_recall": 0.7917,
+      "benign_specificity": 1.0,
+      "type_accuracy_on_important": 0.375,
+      "explanation_keyword_proxy": 0.9216,
+      "confidence_mean": 0.9516,
+      "brier_detection": 0.0926,
+      "latency_mean_s": 2.744,
+      "latency_p95_s": 3.025,
+      "load_s": 34.4,
+      "vram_peak_gb": 9.01,
+      "elapsed_s": 174.3,
+      "predictions_sample": [
+        {
+          "raw": "{\n  \"important\": true,\n  \"event_type\": \"hud_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A pink HUD bar with two gold coins appears in frames 2-4, indicating a UI change.\"\n}",
+          "parsed": {
+            "important": true,
+            "event_type": "hud_change",
+            "confidence": 0.95,
+            "explanation": "A pink HUD bar with two gold coins appears in frames 2-4, indicating a UI change."
+          },
+          "latency_s": 4.5,
+          "truth": {
+            "event": "notification",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "{\n  \"important\": true,\n  \"event_type\": \"hud_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A red HUD bar with yellow icons appears in frames 2-4, indicating a UI element addition.\"\n}",
+          "parsed": {
+            "important": true,
+            "event_type": "hud_change",
+            "confidence": 0.95,
+            "explanation": "A red HUD bar with yellow icons appears in frames 2-4, indicating a UI element addition."
+          },
+          "latency_s": 2.98,
+          "truth": {
+            "event": "notif_left",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "{\n  \"important\": false,\n  \"event_type\": \"none\",\n  \"confidence\": 0.95,\n  \"explanation\": \"No significant UI change detected; frames show natural camera movement and scene progression.\"\n}",
+          "parsed": {
+            "important": false,
+            "event_type": "none",
+            "confidence": 0.95,
+            "explanation": "No significant UI change detected; frames show natural camera movement and scene progression."
+          },
+          "latency_s": 2.61,
+          "truth": {
+            "event": "badge",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": false,
+          "type_correct": false
+        },
+        {
+          "raw": "{\n  \"important\": true,\n  \"event_type\": \"notification\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A green 'LEVEL UP' notification appears in frame 2, indicating an in-game event.\"\n}",
+          "parsed": {
+            "important": true,
+            "event_type": "notification",
+            "confidence": 0.95,
+            "explanation": "A green 'LEVEL UP' notification appears in frame 2, indicating an in-game event."
+          },
+          "latency_s": 2.86,
+          "truth": {
+            "event": "popup",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "{\n  \"important\": true,\n  \"event_type\": \"subtitle\",\n  \"confidence\": 0.95,\n  \"explanation\": \"Subtitle appears in frames 2-4, indicating a narrative event occurred after frame 1.\"\n}",
+          "parsed": {
+            "important": true,
+            "event_type": "subtitle",
+            "confidence": 0.95,
+            "explanation": "Subtitle appears in frames 2-4, indicating a narrative event occurred after frame 1."
+          },
+          "latency_s": 2.79,
+          "truth": {
+            "event": "subtitle",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": true
+        },
+        {
+          "raw": "{\n  \"important\": true,\n  \"event_type\": \"subtitle\",\n  \"confidence\": 0.95,\n  \"explanation\": \"Subtitle 'Look out!' appears in frames 2-4, indicating a new on-screen text element.\"\n}",
+          "parsed": {
+            "important": true,
+            "event_type": "subtitle",
+            "confidence": 0.95,
+            "explanation": "Subtitle 'Look out!' appears in frames 2-4, indicating a new on-screen text element."
+          },
+          "latency_s": 2.88,
+          "truth": {
+            "event": "subtitle_change",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        }
+      ]
+    },
+    "qwen3vl_2b": {
+      "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "license": "Apache-2.0",
+      "n_clips": 51,
+      "n_important": 24,
+      "n_benign": 27,
+      "json_valid_rate": 0.9216,
+      "detection_accuracy": 0.4706,
+      "important_recall": 1.0,
+      "benign_specificity": 0.0,
+      "type_accuracy_on_important": 0.4583,
+      "explanation_keyword_proxy": 0.5686,
+      "confidence_mean": 0.95,
+      "brier_detection": 0.479,
+      "latency_mean_s": 2.406,
+      "latency_p95_s": 2.717,
+      "load_s": 22.1,
+      "vram_peak_gb": 9.01,
+      "elapsed_s": 144.9,
+      "predictions_sample": [
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"hud_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A purple HUD bar with a number changes from 0 to 1 in frame 2.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "hud_change",
+            "confidence": 0.95,
+            "explanation": "A purple HUD bar with a number changes from 0 to 1 in frame 2."
+          },
+          "latency_s": 2.35,
+          "truth": {
+            "event": "notification",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"hud_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A red bar with a number changes from 0 to 1 in frame 3, indicating a health or resource update.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "hud_change",
+            "confidence": 0.95,
+            "explanation": "A red bar with a number changes from 0 to 1 in frame 3, indicating a health or resource update."
+          },
+          "latency_s": 2.56,
+          "truth": {
+            "event": "notif_left",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"hud_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A number in the lower-left corner changes from 0 to 1, indicating a HUD number update.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "hud_change",
+            "confidence": 0.95,
+            "explanation": "A number in the lower-left corner changes from 0 to 1, indicating a HUD number update."
+          },
+          "latency_s": 2.41,
+          "truth": {
+            "event": "badge",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"notification\",\n  \"confidence\": 0.95,\n  \"explanation\": \"A 'LEVEL UP' notification appears on screen.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "notification",
+            "confidence": 0.95,
+            "explanation": "A 'LEVEL UP' notification appears on screen."
+          },
+          "latency_s": 1.94,
+          "truth": {
+            "event": "popup",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"subtitle_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"Subtitle changes from 'Nobody saw what happened here.' to the same text, indicating a change in the dialogue.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "subtitle_change",
+            "confidence": 0.95,
+            "explanation": "Subtitle changes from 'Nobody saw what happened here.' to the same text, indicating a change in the dialogue."
+          },
+          "latency_s": 2.45,
+          "truth": {
+            "event": "subtitle",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": false
+        },
+        {
+          "raw": "```json\n{\n  \"important\": true,\n  \"event_type\": \"subtitle_change\",\n  \"confidence\": 0.95,\n  \"explanation\": \"Subtitle text changes from 'Look out!' to 'Look out!' with a different color and font, indicating a subtitle change.\"\n}\n```",
+          "parsed": {
+            "important": true,
+            "event_type": "subtitle_change",
+            "confidence": 0.95,
+            "explanation": "Subtitle text changes from 'Look out!' to 'Look out!' with a different color and font, indicating a subtitle change."
+          },
+          "latency_s": 2.59,
+          "truth": {
+            "event": "subtitle_change",
+            "important": true
+          },
+          "valid": true,
+          "det_correct": true,
+          "type_correct": true
+        }
+      ]
+    },
+    "qwen25vl_3b": {
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 172.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 93.12 MiB is free. Including non-PyTorch memory, this process has 21.94 GiB memory in use. Of the allocated memory 21.69 GiB is allocated by PyTorch, and 14.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+      "tb": "orch.empty_permuted(\n           ~~~~~~~~~~~~~~~~~~~~^\n        a.shape,\n        ^^^^^^^^\n    ...<5 lines>...\n        requires_grad=requires_grad,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 172.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 93.12 MiB is free. Including non-PyTorch memory, this process has 21.94 GiB memory in use. Of the allocated memory 21.69 GiB is allocated by PyTorch, and 14.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+    }
+  },
+  "elapsed_s": 423.5
+}

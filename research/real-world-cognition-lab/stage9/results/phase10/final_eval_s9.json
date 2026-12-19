@@ -1,0 +1,85 @@
+{
+  "schema": "engawa-stage9-final-eval-v1",
+  "note": "Held-out/independent measurements where possible; controlled injected/synthetic GT explicitly marked; real-device/Android untested. Status thresholds: 達成=target met; 部分達成=within 15% relative (or <=2x for error metrics); 未達=otherwise.",
+  "targets": {
+    "visual_recall": {
+      "value": 0.9583,
+      "target": ">=0.80",
+      "status": "達成",
+      "ci": [
+        0.8977,
+        0.9837
+      ],
+      "n": 96,
+      "dataset": "Sintel S9-style injected controlled (held-out)",
+      "note": "controlled injected overlays, not human natural-event GT; macro recall"
+    },
+    "visual_precision": {
+      "value": 0.9684,
+      "target": ">=0.75",
+      "status": "達成",
+      "ci": [
+        0.9112,
+        0.9892
+      ],
+      "n": 95,
+      "dataset": "Sintel S9-style injected controlled (held-out)",
+      "note": "event precision = TP important detections / (TP + benign clips triggered)"
+    },
+    "visual_recall_hard": {
+      "value": 0.8958,
+      "target": ">=0.80 (robustness diagnostic)",
+      "status": "参考",
+      "dataset": "Sintel hard corruptions",
+      "note": "JPEG/blur/dark/noise/downsample; not a separate target"
+    },
+    "audio_event_recall": {
+      "value": 0.5222,
+      "target": ">=0.65",
+      "status": "未達",
+      "ci": [
+        0.4832,
+        0.561
+      ],
+      "n": 630,
+      "dataset": "ESC-50 seed607 test mixtures 285 (630 events)",
+      "note": "artificial mixtures of real ESC recordings; controlled synthetic GT"
+    },
+    "audio_event_precision": {
+      "value": 0.3511,
+      "target": ">=0.70",
+      "status": "未達",
+      "ci": [
+        0.3212,
+        0.3822
+      ],
+      "n": 937,
+      "dataset": "ESC-50 seed607 test mixtures 285",
+      "note": "event precision"
+    },
+    "audio_false_alarms_per_min": {
+      "value": 25.558,
+      "target": "<=1.0/min",
+      "status": "未達",
+      "ci": null,
+      "n": 285,
+      "dataset": "ESC-50 seed607 test mixtures",
+      "note": "false alarms per minute of mixture content"
+    },
+    "audio_onset_mae_s": {
+      "value": 0.454,
+      "target": "<=0.40s (Stage-8 goal)",
+      "status": "部分達成",
+      "ci": null,
+      "n": 630,
+      "dataset": "ESC-50 seed607 test mixtures",
+      "note": "onset MAE on hits"
+    }
+  },
+  "counts": {
+    "met": 2,
+    "partial": 1,
+    "unmet": 3,
+    "reference": 1
+  }
+}
