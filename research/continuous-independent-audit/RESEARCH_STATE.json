@@ -1,0 +1,50 @@
+{
+  "audit_branch": "research/continuous-independent-audit",
+  "base_branch": "main",
+  "base_commit": "4a61653",
+  "role": "independent_audit_qa",
+  "updated_at": "2026-12-19",
+  "constraints": {
+    "no_main_changes": true,
+    "no_android_body_changes": true,
+    "no_existing_research_branch_changes": true,
+    "no_gpu": true,
+    "no_paid_api": true,
+    "no_astra_sealed_data": true,
+    "no_interference_with_other_divisions": true,
+    "synthetic_data_only": true
+  },
+  "targets": {
+    "phase10_baseline_commit": "10dacab1c21eeefdd93588145cfb9955988f88e0",
+    "phase10_latest_commit": "7eb2ffc",
+    "phase11_research_integration_commit": "7eb2ffc",
+    "frozen_e2e_lab_commit": "aab28ba",
+    "e2e_prefix_candidate": "6091577",
+    "e2e_fix_commits": ["c86d4e2", "71587ab"],
+    "e2e_postfix_candidates": ["10dacab", "7eb2ffc"]
+  },
+  "claimed_results_to_verify": {
+    "e2e_checks_passed": "41/43",
+    "jvm_tests": "467",
+    "critical_regressions_CR_01_04": "pass",
+    "privacy_violations": 0,
+    "ci_jobs_success": 4
+  },
+  "items": {
+    "A0": {"status": "done", "artifact": "PROGRESS.md"},
+    "A1": {"status": "pending"},
+    "A2": {"status": "pending"},
+    "A3": {"status": "pending"},
+    "A4": {"status": "pending"},
+    "A5": {"status": "pending"},
+    "A6": {"status": "pending"},
+    "A7": {"status": "pending"},
+    "A8": {"status": "pending"}
+  },
+  "completed_items": ["A0"],
+  "next_item": "A1",
+  "notes": [
+    "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
+    "Stage 8 research branch is paused and untouched by this audit session."
+  ]
+}
