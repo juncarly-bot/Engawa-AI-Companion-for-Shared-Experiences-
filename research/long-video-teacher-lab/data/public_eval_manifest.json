@@ -1,0 +1,1209 @@
+{
+  "schema": "engawa-long-video-public-eval-v1",
+  "dataset": "LongVideoBench validation subset (public, CC-BY-NC-SA-4.0, research/non-commercial)",
+  "dataset_url": "https://huggingface.co/datasets/longvideobench/LongVideoBench",
+  "annotation_mirror": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/lvb_val.json",
+  "video_mirror": "https://huggingface.co/datasets/Jialuo21/LongVideoBench",
+  "subtitle_tar_url": "https://huggingface.co/datasets/lccshunli/LongVideoBench/resolve/main/subtitles.tar",
+  "annotation_sha256": "7f76c17ff81480a475960d4b70aafc050c38e0d8d72672a5be05e1fc98b62d6f",
+  "selection_rule": "5 videos per 5/15/30-min bucket; small files; diverse question_category/topic; held out from prompt tuning",
+  "category_to_ability_proxy": {
+    "S2A": "person",
+    "S2E": "person",
+    "T2A": "person",
+    "SOS": "person",
+    "TOS": "person",
+    "SSS": "scene_past",
+    "SAA": "scene_causal",
+    "TAA": "scene",
+    "T2O": "scene",
+    "T2E": "scene",
+    "S2O": "scene",
+    "O2E": "scene",
+    "O3O": "scene",
+    "T3O": "past_causal",
+    "T3E": "past_causal",
+    "E3E": "past_causal",
+    "E2O": "scene"
+  },
+  "buckets": {
+    "5min": [
+      {
+        "video_id": "60-ADf8OL9A",
+        "bucket": "5min",
+        "duration_s": 336.05,
+        "duration_group": 600,
+        "topic_category": "KA-Knowledge-Art",
+        "question_categories": [
+          "TAA"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "60-ADf8OL9A.mp4",
+        "subtitle_path": "subtitles/60-ADf8OL9A_en.json",
+        "subtitle_in_tar": "subtitles/60-ADf8OL9A_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/60-ADf8OL9A.mp4",
+        "questions": [
+          {
+            "question_id": "60-ADf8OL9A_0",
+            "question": "On a stage with three people, three men are seated in a triangular formation. When one of the men, who is wearing a complete olive-colored suit and sitting cross-legged, mentions 'whether they are traditional artists,' what change occurs to this man?",
+            "question_wo_referring_query": "What change occurs to this man?",
+            "candidates": [
+              "Both hands change from resting on his legs to resting on the sofa.",
+              "His right hand changes from resting on the sofa to touching his forehead.",
+              "His right hand changes from resting on the sofa to being raised.",
+              "His left hand changes from resting on the sofa to touching his forehead.",
+              "His left hand changes from resting on the sofa to being raised."
+            ],
+            "correct_choice": 4,
+            "correct_text": "His left hand changes from resting on the sofa to being raised.",
+            "question_category": "TAA",
+            "ability_proxy": "scene",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              318,
+              364
+            ]
+          },
+          {
+            "question_id": "60-ADf8OL9A_1",
+            "question": "On a stage, a few men seated on a sofa and chairs, among them a man with crossed legs, holding a microphone, and wearing an olive-colored suit. When this man mentions 'the life that you've led', what changes occur to the man with glasses and graying hair?",
+            "question_wo_referring_query": "What changes occur to the man with glasses and graying hair?",
+            "candidates": [
+              "Changes from touching his forehead with his left hand to touching his forehead with his right hand",
+              "Changes from facing the mirror to having his back to the mirror",
+              "Changes from raising his left hand to raising his right hand",
+              "Changes from having his back to the mirror to facing the mirror",
+              "Changes from holding the microphone in his left hand to holding it in his right hand"
+            ],
+            "correct_choice": 1,
+            "correct_text": "Changes from facing the mirror to having his back to the mirror",
+            "question_category": "TAA",
+            "ability_proxy": "scene",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              527,
+              540
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "TFbGLEZ4qt0",
+        "bucket": "5min",
+        "duration_s": 295.25,
+        "duration_group": 600,
+        "topic_category": "KS-Knowledge-STEM",
+        "question_categories": [
+          "S2E"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "TFbGLEZ4qt0.mp4",
+        "subtitle_path": "subtitles/TFbGLEZ4qt0_en.json",
+        "subtitle_in_tar": "subtitles/TFbGLEZ4qt0_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/TFbGLEZ4qt0.mp4",
+        "questions": [
+          {
+            "question_id": "TFbGLEZ4qt0_0",
+            "question": "A woman with long black straight hair is in a white room. She is wearing a white jacket and a pink shirt. On the left side is the room's door, and on the right side is a white display shelf with a desk lamp, a vase, and some pictures. She is sitting in front of a desk talking. On the right side of the desk, there is also a bucket filled with many colored pencils and a bouquet of flowers. What action did this woman take?",
+            "question_wo_referring_query": "What action did this woman take?",
+            "candidates": [
+              "She adjusted her hair a bit",
+              "She picked up the colored pencils",
+              "She turned around and looked at the shelf",
+              "She stood up and walked out of the room",
+              "She is gesturing with her hands"
+            ],
+            "correct_choice": 4,
+            "correct_text": "She is gesturing with her hands",
+            "question_category": "S2E",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              626
+            ]
+          },
+          {
+            "question_id": "TFbGLEZ4qt0_1",
+            "question": "A lady with long black straight hair is in a white room. She is wearing a white coat and a pink top. To her right is the door of the room, and to her left is a white display shelf with a table lamp, vase, and some pictures on it. She is sitting in front of a table, talking. There is also a bucket with many colored pencils and a bunch of flowers to the left of the table. What action did this lady do?",
+            "question_wo_referring_query": "What action did this lady do?",
+            "candidates": [
+              "She used a purple colored pencil",
+              "She moved her hand to the right",
+              "She got up and opened the room door",
+              "She picked up the bunch of flowers",
+              "She got up and walked out of the room"
+            ],
+            "correct_choice": 1,
+            "correct_text": "She moved her hand to the right",
+            "question_category": "S2E",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              4812
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "JIoE18JYGcM",
+        "bucket": "5min",
+        "duration_s": 270.31,
+        "duration_group": 600,
+        "topic_category": "KS-Knowledge-STEM",
+        "question_categories": [
+          "S2A"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "JIoE18JYGcM.mp4",
+        "subtitle_path": "subtitles/JIoE18JYGcM_en.json",
+        "subtitle_in_tar": "subtitles/JIoE18JYGcM_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/JIoE18JYGcM.mp4",
+        "questions": [
+          {
+            "question_id": "JIoE18JYGcM_0",
+            "question": "In front of a pure blue background with white squares, there is a man with short hair wearing a gray suit with a white printed shirt inside. What color are his glasses?",
+            "question_wo_referring_query": "What color are his glasses?",
+            "candidates": [
+              "gold",
+              "black",
+              "blue",
+              "white",
+              "silver"
+            ],
+            "correct_choice": 1,
+            "correct_text": "black",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              4518
+            ]
+          },
+          {
+            "question_id": "JIoE18JYGcM_1",
+            "question": "On a white webpage background, it says 'Physics of the Everyday,' with a yellow icon next to the text. There is also a bird next to the icon. What kind of feathers does this bird have?",
+            "question_wo_referring_query": "What kind of feathers does this bird have?",
+            "candidates": [
+              "Gray feathers",
+              "Black feathers",
+              "Black and white feathers",
+              "Pink feathers",
+              "White feathers"
+            ],
+            "correct_choice": 3,
+            "correct_text": "Pink feathers",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              5837
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "bucket": "5min",
+        "duration_s": 302.33,
+        "duration_group": 600,
+        "topic_category": "KH-Knowledge-History",
+        "question_categories": [
+          "E3E"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "9m4wi5gPdHg.mp4",
+        "subtitle_path": "subtitles/9m4wi5gPdHg_en.json",
+        "subtitle_in_tar": "subtitles/9m4wi5gPdHg_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/9m4wi5gPdHg.mp4",
+        "questions": [
+          {
+            "question_id": "9m4wi5gPdHg_0",
+            "question": "A man wearing a white shirt and brown shoes, and another man wearing a black coat and black shoes, both with guns, are standing on a yellow surface near the entrance of a store. After they mutually kill each other, what did the man in the white shirt do?",
+            "question_wo_referring_query": "What did the man in the white shirt do?",
+            "candidates": [
+              "Sing",
+              "Play the piano",
+              "Lie down",
+              "Dance"
+            ],
+            "correct_choice": 2,
+            "correct_text": "Lie down",
+            "question_category": "E3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              664,
+              688
+            ]
+          },
+          {
+            "question_id": "9m4wi5gPdHg_1",
+            "question": "In a room, there stands a person in a black silhouette wearing a hat. After this person opens a safe containing gold and paper money, what does the man, who is in a black silhouette and wearing a hat, do?",
+            "question_wo_referring_query": "What does the man in a black silhouette and wearing a hat do?",
+            "candidates": [
+              "Took the paper money",
+              "Danced",
+              "Drank water",
+              "Watched TV"
+            ],
+            "correct_choice": 0,
+            "correct_text": "Took the paper money",
+            "question_category": "E3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              4410,
+              4582
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "HAED3riiZkw",
+        "bucket": "5min",
+        "duration_s": 300.97,
+        "duration_group": 600,
+        "topic_category": "LC-Lifestyle-Cooking-Recipes",
+        "question_categories": [
+          "SAA"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "HAED3riiZkw.mp4",
+        "subtitle_path": "subtitles/HAED3riiZkw_en.json",
+        "subtitle_in_tar": "subtitles/HAED3riiZkw_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/HAED3riiZkw.mp4",
+        "questions": [
+          {
+            "question_id": "HAED3riiZkw_0",
+            "question": "A bald man is sitting in a courtyard surrounded by bamboo walls. Behind him is a rectangular object. He is wearing a gray T-shirt with a white butterfly printed on it. When the man reappears among the trees, holding a board covered with a beehive, how does he change?",
+            "question_wo_referring_query": "How does he change?",
+            "candidates": [
+              "He puts on a white brimmed hat and a gray face mask, and wears a yellow beekeeping suit.",
+              "He puts on a black brimmed hat and a gray face mask, and wears a white beekeeping suit.",
+              "He puts on a yellow brimmed hat and a gray face mask, and wears a white beekeeping suit.",
+              "He puts on a white brimmed hat and a gray face mask, and wears a white beekeeping suit.",
+              "He puts on a white brimmed hat and a gray face mask, and wears a black beekeeping suit."
+            ],
+            "correct_choice": 3,
+            "correct_text": "He puts on a white brimmed hat and a gray face mask, and wears a white beekeeping suit.",
+            "question_category": "SAA",
+            "ability_proxy": "scene_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              438,
+              546
+            ]
+          },
+          {
+            "question_id": "HAED3riiZkw_1",
+            "question": "This is a piece of honeycomb taken from a box, placed in an iron tray. Below the iron tray is a table with a green tablecloth. There is also a pair of hands holding chopsticks, and next to it, there is a board of honeycomb. When this piece of honeycomb is placed in a large round stainless steel bowl and stirred with chopsticks, what changes occur?",
+            "question_wo_referring_query": ", what changes occur?",
+            "candidates": [
+              "Noodles were placed on the honeycomb",
+              "The honeycomb was poured out of the large bowl",
+              "Water was added to the honeycomb",
+              "The honeycomb was cut into pieces",
+              "The honeycomb was broken into pieces"
+            ],
+            "correct_choice": 3,
+            "correct_text": "The honeycomb was cut into pieces",
+            "question_category": "SAA",
+            "ability_proxy": "scene_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              5098,
+              5601
+            ]
+          }
+        ]
+      }
+    ],
+    "15min": [
+      {
+        "video_id": "JLBsG65WoVU",
+        "bucket": "15min",
+        "duration_s": 1004.41,
+        "duration_group": 3600,
+        "topic_category": "KG-Knowledge-Geography",
+        "question_categories": [
+          "S2O"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "JLBsG65WoVU.mp4",
+        "subtitle_path": "subtitles/JLBsG65WoVU_en.json",
+        "subtitle_in_tar": "subtitles/JLBsG65WoVU_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/JLBsG65WoVU.mp4",
+        "questions": [
+          {
+            "question_id": "JLBsG65WoVU_0",
+            "question": "In a screen with a white background, there are three headshot photos of people and their information. Below these, there is a headshot photo of one person and their information. On the right side of the screen, there is a male wearing a blue striped shirt. Which object appears on the screen?",
+            "question_wo_referring_query": ", which object appears on the screen?",
+            "candidates": [
+              "A round photo of a man wearing a black suit",
+              "A rectangular photo of a man wearing a black suit",
+              "A rectangular photo of a man wearing a white shirt",
+              "A round photo of a man wearing a black shirt"
+            ],
+            "correct_choice": 0,
+            "correct_text": "A round photo of a man wearing a black suit",
+            "question_category": "S2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              3743
+            ]
+          },
+          {
+            "question_id": "JLBsG65WoVU_1",
+            "question": "There is a row of neatly arranged green fields on the screen, with differently sized houses with gray roofs on top. Which object appears on the screen below?",
+            "question_wo_referring_query": "Which object appears on the screen below?",
+            "candidates": [
+              "green tree",
+              "yellow tree",
+              "white clouds",
+              "yellow sun"
+            ],
+            "correct_choice": 0,
+            "correct_text": "green tree",
+            "question_category": "S2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              23971
+            ]
+          },
+          {
+            "question_id": "JLBsG65WoVU_2",
+            "question": "In front of a green wall hung with various objects, a man wearing a hat and a blue plaid shirt is sitting. Which of the following objects has appeared?",
+            "question_wo_referring_query": "Which of the following objects has appeared?",
+            "candidates": [
+              "Black license plate",
+              "Blue floral wallpaper tiger",
+              "White world map",
+              "Purple ship model"
+            ],
+            "correct_choice": 1,
+            "correct_text": "Blue floral wallpaper tiger",
+            "question_category": "S2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              22512
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "T15Kv6dtYO0",
+        "bucket": "15min",
+        "duration_s": 939.87,
+        "duration_group": 3600,
+        "topic_category": "KA-Knowledge-Art",
+        "question_categories": [
+          "S2A"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "T15Kv6dtYO0.mp4",
+        "subtitle_path": "subtitles/T15Kv6dtYO0_en.json",
+        "subtitle_in_tar": "subtitles/T15Kv6dtYO0_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/T15Kv6dtYO0.mp4",
+        "questions": [
+          {
+            "question_id": "T15Kv6dtYO0_0",
+            "question": "In the oil painting, there are a few men wearing clothes of various colors discussing in the back left, while on the front right, there's a bucket containing a liquid. Beside the bucket, a few women are stirring the liquid with wooden sticks. What color is the liquid inside the bucket in the painting?",
+            "question_wo_referring_query": "What color is the liquid inside the bucket in the painting?",
+            "candidates": [
+              "yellow",
+              "white",
+              "red",
+              "black",
+              "blue"
+            ],
+            "correct_choice": 2,
+            "correct_text": "red",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              7336
+            ]
+          },
+          {
+            "question_id": "T15Kv6dtYO0_1",
+            "question": "On the wooden floor, there is a pair of white sandals on the left side and a pair of red slippers along with a colorful rug on the right side. Behind the slippers is a cabinet. What color is the cabinet in the video?",
+            "question_wo_referring_query": "What color is the cabinet in the video?",
+            "candidates": [
+              "white",
+              "brown",
+              "blue",
+              "red",
+              "green"
+            ],
+            "correct_choice": 3,
+            "correct_text": "red",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              10931
+            ]
+          },
+          {
+            "question_id": "T15Kv6dtYO0_2",
+            "question": "In the room, on the left is an open window, on the right is a red bed, on the back wall there is a gear-shaped decoration hanging, on the ceiling there is a chandelier, in the front a man dressed in black and wearing a black hat is holding the hand of a woman dressed in green and wearing a white headscarf. What is the shape of the hat in the room?",
+            "question_wo_referring_query": "What is the shape of the hat in the room?",
+            "candidates": [
+              "round",
+              "square",
+              "triangular",
+              "rectangular",
+              "stair-shaped"
+            ],
+            "correct_choice": 0,
+            "correct_text": "round",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              20175
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "_Y1pW77M3Pg",
+        "bucket": "15min",
+        "duration_s": 1013.89,
+        "duration_group": 3600,
+        "topic_category": "LV-Lifestyle-Life-Vlogs",
+        "question_categories": [
+          "T3E"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "_Y1pW77M3Pg.mp4",
+        "subtitle_path": "subtitles/_Y1pW77M3Pg_en.json",
+        "subtitle_in_tar": "subtitles/_Y1pW77M3Pg_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/_Y1pW77M3Pg.mp4",
+        "questions": [
+          {
+            "question_id": "_Y1pW77M3Pg_0",
+            "question": "In the video, a man dressed in a black hoodie is sitting in front of a white window, with the text 'That's where BetterHelp can come in.' also appearing on the screen. After mentioning 'don't know what to do that's where', what action does he take?",
+            "question_wo_referring_query": "In the video, a man dressed in a black hoodie is sitting in front of a white window, with the text 'That's where BetterHelp can come in.' also appearing on the screen. After mentioning 'don't know what to do that's where', what action does he take?",
+            "candidates": [
+              "He places his left hand on his forehead",
+              "He puts his hands behind his head",
+              "He gestures 'Yeah' with both hands",
+              "He places his fists on his chest"
+            ],
+            "correct_choice": 1,
+            "correct_text": "He puts his hands behind his head",
+            "question_category": "T3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              1727,
+              6661
+            ]
+          },
+          {
+            "question_id": "_Y1pW77M3Pg_1",
+            "question": "In the video, a man wearing a black hoodie is sitting in front of a white window. The screen also displays the text 'But I think that they can feel that.' After mentioning 'no one can see that but I think they can,' what does he do?",
+            "question_wo_referring_query": "What does he do?",
+            "candidates": [
+              "He clasps his hands together and crosses them in front of his chest.",
+              "He clenches his fists and places them on his chest.",
+              "He places his left hand on his forehead.",
+              "He makes a 'yeah' gesture with both hands."
+            ],
+            "correct_choice": 0,
+            "correct_text": "He clasps his hands together and crosses them in front of his chest.",
+            "question_category": "T3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              7374,
+              12250
+            ]
+          },
+          {
+            "question_id": "_Y1pW77M3Pg_2",
+            "question": "In the screen, a man wearing a black hooded jacket is sitting in front of a white window. He is looking to the left. The screen also shows the text 'Look at the window.' After the phrase 'wait hold that look look at the window' is mentioned, what does he do?",
+            "question_wo_referring_query": "What does he do?",
+            "candidates": [
+              "He raises both hands in a 'Y' shape.",
+              "He places both hands on his head.",
+              "He clenches both fists and places them on his chest.",
+              "He places his left hand on his forehead."
+            ],
+            "correct_choice": 1,
+            "correct_text": "He places both hands on his head.",
+            "question_category": "T3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              13052,
+              19963
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "bucket": "15min",
+        "duration_s": 927.64,
+        "duration_group": 3600,
+        "topic_category": "KS-Knowledge-STEM",
+        "question_categories": [
+          "SSS"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "GuEptwLiAvs.mp4",
+        "subtitle_path": "subtitles/GuEptwLiAvs_en.json",
+        "subtitle_in_tar": "subtitles/GuEptwLiAvs_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/GuEptwLiAvs.mp4",
+        "questions": [
+          {
+            "question_id": "GuEptwLiAvs_0",
+            "question": "Which of the following sequence of events is correct?",
+            "question_wo_referring_query": "Which of the following sequence of events is correct?",
+            "candidates": [
+              "A man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened; a man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen; a man wearing a black coat with gray inner wear sits in a car with a seat belt fastened.",
+              "A man wearing a black coat with gray inner wear sits in a car with a seat belt fastened; a man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen; a man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened.",
+              "A man wearing a black coat with gray inner wear sits in a car with a seat belt fastened; a man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened; a man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen.",
+              "A man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen; a man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened; a man wearing a black coat with gray inner wear sits in a car with a seat belt fastened.",
+              "A man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen; a man wearing a black coat with gray inner wear sits in a car with a seat belt fastened; a man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened."
+            ],
+            "correct_choice": 3,
+            "correct_text": "A man wearing a black long-sleeve shirt holding an orange pumpkin stands in the kitchen; a man wearing a blue-gray coat with white hair sits in a car with a seat belt fastened; a man wearing a black coat with gray inner wear sits in a car with a seat belt fastened.",
+            "question_category": "SSS",
+            "ability_proxy": "scene_past",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              1174,
+              8960,
+              18425
+            ]
+          },
+          {
+            "question_id": "GuEptwLiAvs_1",
+            "question": "Which of the following sequences of events is correct?",
+            "question_wo_referring_query": "Which of the following sequences is correct?",
+            "candidates": [
+              "A man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf; a man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen; a man wearing gray sportswear with black earbuds is running outside.",
+              "A man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen; a man wearing gray sportswear with black earbuds is running outside; a man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf.",
+              "A man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf; a man wearing gray sportswear with black earbuds is running outside; a man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen.",
+              "A man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen; a man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf; a man wearing gray sportswear with black earbuds is running outside.",
+              "A man wearing gray sportswear with black earbuds is running outside; a man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf; a man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen."
+            ],
+            "correct_choice": 3,
+            "correct_text": "A man wearing a black long-sleeved shirt holding an orange pumpkin stands in the kitchen; a man wearing an orange hoodie with a red and white logo on the upper right corner sits in front of the bookshelf; a man wearing gray sportswear with black earbuds is running outside.",
+            "question_category": "SSS",
+            "ability_proxy": "scene_past",
+            "level": "L2-Relation",
+            "type": "global",
+            "subtitle_positions": [
+              1182,
+              3008,
+              4396
+            ]
+          },
+          {
+            "question_id": "GuEptwLiAvs_2",
+            "question": "Which of the following sequences of scenes is correct?",
+            "question_wo_referring_query": "Which of the following sequences of scenes is correct?",
+            "candidates": [
+              "A man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf, a man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt, a man wearing gray sportswear and black earphones running outdoors.",
+              "A man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf, a man wearing gray sportswear and black earphones running outdoors, a man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt.",
+              "A man wearing gray sportswear and black earphones running outdoors, a man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt, a man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf.",
+              "A man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt, a man wearing gray sportswear and black earphones running outdoors, a man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf.",
+              "A man wearing gray sportswear and black earphones running outdoors, a man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf, a man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt."
+            ],
+            "correct_choice": 1,
+            "correct_text": "A man wearing an orange hooded sweatshirt with a red and white logo design on the top right corner sitting in front of a bookshelf, a man wearing gray sportswear and black earphones running outdoors, a man wearing a blue-gray jacket with white hair sitting in a car while buckled up with a seatbelt.",
+            "question_category": "SSS",
+            "ability_proxy": "scene_past",
+            "level": "L2-Relation",
+            "type": "global",
+            "subtitle_positions": [
+              3053,
+              4351,
+              5738
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "E7FSg22MdKE",
+        "bucket": "15min",
+        "duration_s": 905.0,
+        "duration_group": 3600,
+        "topic_category": "NP-News-Programs",
+        "question_categories": [
+          "T3O"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "E7FSg22MdKE.mp4",
+        "subtitle_path": "subtitles/E7FSg22MdKE_en.json",
+        "subtitle_in_tar": "subtitles/E7FSg22MdKE_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/E7FSg22MdKE.mp4",
+        "questions": [
+          {
+            "question_id": "E7FSg22MdKE_0",
+            "question": "In a room, blue curtains are hanging in the middle, and below the curtains is a parquet floor. After the subtitle mentions 'timeschedhereattheinem,' what is the first glowing object that appears?",
+            "question_wo_referring_query": "What is the first glowing object that appears?",
+            "candidates": [
+              "lamp",
+              "flashlight",
+              "fire",
+              "firefly",
+              "torch"
+            ],
+            "correct_choice": 0,
+            "correct_text": "lamp",
+            "question_category": "T3O",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              7316,
+              1517,
+              7546
+            ]
+          },
+          {
+            "question_id": "E7FSg22MdKE_1",
+            "question": "In a dimly lit room, there is a lamp hanging from the ceiling. Below the lamp, there is an olive-colored table, with olive-colored objects placed on it. Behind the table, there is a wall filled with square grids. Below the wall, there are two windows, and behind the windows, there are three seated people. After the subtitle mentions 'think it would be great if we could remember those things', what is the first fruit that appears?",
+            "question_wo_referring_query": "What is the first fruit that appears?",
+            "candidates": [
+              "Apple",
+              "Mango",
+              "Pear",
+              "Watermelon",
+              "Banana"
+            ],
+            "correct_choice": 3,
+            "correct_text": "Watermelon",
+            "question_category": "T3O",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              14413,
+              14635
+            ]
+          },
+          {
+            "question_id": "E7FSg22MdKE_2",
+            "question": "There are four people walking down a street: two adults and two children. The child on the left has long hair and is wearing white clothes. The child on the right has long hair and is wearing a white and purple dress. The adult on the left is wearing a purple short-sleeve shirt and white pants. The adult on the right has short hair and is wearing white clothes and pants. They are all holding hands. Which vegetable appears first after the subtitle 'Music' is mentioned?",
+            "question_wo_referring_query": "Which vegetable appears first?",
+            "candidates": [
+              "Tomato",
+              "Carrot",
+              "Cabbage",
+              "Watermelon",
+              "Eggplant"
+            ],
+            "correct_choice": 0,
+            "correct_text": "Tomato",
+            "question_category": "T3O",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              17396,
+              17864
+            ]
+          }
+        ]
+      }
+    ],
+    "30min": [
+      {
+        "video_id": "IGmuaY1jB1w",
+        "bucket": "30min",
+        "duration_s": 1777.48,
+        "duration_group": 3600,
+        "topic_category": "KC-Knowledge-Computer-Science",
+        "question_categories": [
+          "T2O"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "IGmuaY1jB1w.mp4",
+        "subtitle_path": "subtitles/IGmuaY1jB1w_en.json",
+        "subtitle_in_tar": "subtitles/IGmuaY1jB1w_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/IGmuaY1jB1w.mp4",
+        "questions": [
+          {
+            "question_id": "IGmuaY1jB1w_0",
+            "question": "In the bottom right corner of the screen, there is a number 36. There are 9 colorful images in the center, and the top right corner has an image of an airplane. When the subtitles say 'find paper to the power,' what other objects are present on the screen?",
+            "question_wo_referring_query": "What other objects are present on the screen?",
+            "candidates": [
+              "watch, radio, car, sunflower",
+              "watch, radio, car, boat",
+              "watch, radio, car, elephant",
+              "watch, radio, car, big tree"
+            ],
+            "correct_choice": 3,
+            "correct_text": "watch, radio, car, big tree",
+            "question_category": "T2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              30877
+            ]
+          },
+          {
+            "question_id": "IGmuaY1jB1w_1",
+            "question": "In the bottom right corner of the screen, the number is 31. A colorful picture appears on the screen, along with three purple rectangles containing black text. When the subtitle says 'have the image and you have the text so', what else is on the screen?",
+            "question_wo_referring_query": "What else is on the screen?",
+            "candidates": [
+              "Sunflower",
+              "Airplane",
+              "Car",
+              "Radio"
+            ],
+            "correct_choice": 0,
+            "correct_text": "Sunflower",
+            "question_category": "T2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              26731
+            ]
+          },
+          {
+            "question_id": "IGmuaY1jB1w_2",
+            "question": "When the subtitles say 'packages after just cating lunch other,' the number 26 appears in the bottom right corner of the screen, and an image with colorful parts is shown. Beside the image, there are two lines of green text, four lines of yellow text, and two lines of red text. What other items are present on the screen?",
+            "question_wo_referring_query": "What other items are present on the screen?",
+            "candidates": [
+              "Sunglasses with earrings",
+              "Airplane",
+              "Sunflower",
+              "Microphone"
+            ],
+            "correct_choice": 0,
+            "correct_text": "Sunglasses with earrings",
+            "question_category": "T2O",
+            "ability_proxy": "scene",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              23087
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "QPth_xqBXGY",
+        "bucket": "30min",
+        "duration_s": 1745.97,
+        "duration_group": 3600,
+        "topic_category": "KH-Knowledge-History",
+        "question_categories": [
+          "TAA"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "QPth_xqBXGY.mp4",
+        "subtitle_path": "subtitles/QPth_xqBXGY_en.json",
+        "subtitle_in_tar": "subtitles/QPth_xqBXGY_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/QPth_xqBXGY.mp4",
+        "questions": [
+          {
+            "question_id": "QPth_xqBXGY_0",
+            "question": "The screen displays a black PPT background with the title 'War in Ukraine Factors' in gray letters. Below are three circles containing some drawings, followed by gray and red rectangles with some content written inside. What changes occur to the rectangles when the phrase 'actions of mot. riflemen and tanks to accomplish the task.' is mentioned?",
+            "question_wo_referring_query": "What changes occur to the rectangles?",
+            "candidates": [
+              "Both rectangles became empty",
+              "Both rectangles were filled with more content",
+              "The gray rectangle disappeared",
+              "The red rectangle disappeared",
+              "The red rectangle was enlarged"
+            ],
+            "correct_choice": 2,
+            "correct_text": "The gray rectangle disappeared",
+            "question_category": "TAA",
+            "ability_proxy": "scene",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              6621,
+              6733
+            ]
+          },
+          {
+            "question_id": "QPth_xqBXGY_1",
+            "question": "The screen shows a black PPT background with the title 'Interwar' on the slide. There are three white circles at the bottom containing drawings, and also a white line drawing of a tank. When the subtitle 'debate, as discussed in an article by Walther Nehring about anti-tank defense from 1936' appears, what happens to the tank?",
+            "question_wo_referring_query": "The screen shows a black PPT background with the title 'Interwar' on the slide. There are three white circles at the bottom containing drawings, and also a white line drawing of a tank. When the subtitle 'debate, as discussed in an article by Walther Nehring about anti-tank defense from 1936' appears, what happens to the tank?",
+            "candidates": [
+              "The tank rotates",
+              "The tank gradually shrinks",
+              "The tank gradually enlarges",
+              "The tank disappears",
+              "The tank rotates in circles on the screen"
+            ],
+            "correct_choice": 3,
+            "correct_text": "The tank disappears",
+            "question_category": "TAA",
+            "ability_proxy": "scene",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              16376,
+              16534
+            ]
+          },
+          {
+            "question_id": "QPth_xqBXGY_2",
+            "question": "The screen shows a black PPT background with the title 'Simple Argument...' on it. There are 10 different circle shapes in the PPT, one of which has a question mark drawn inside. When the phrase 'of tanks, even older ones they can actually decimate your infantry fighting vehicles as' is mentioned, what change occurs to the circle with the question mark?",
+            "question_wo_referring_query": "What change occurs to the circle with the question mark?",
+            "candidates": [
+              "The circle shape moves to the right side of the PPT",
+              "The circle shape moves to the left side of the PPT",
+              "The circle shape moves to the bottom left corner",
+              "The circle shape disappears from the screen",
+              "The circle shape moves to the right side of the PPT"
+            ],
+            "correct_choice": 2,
+            "correct_text": "The circle shape moves to the bottom left corner",
+            "question_category": "TAA",
+            "ability_proxy": "scene",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              30275,
+              31198
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "bucket": "30min",
+        "duration_s": 1508.0,
+        "duration_group": 3600,
+        "topic_category": "KS-Knowledge-STEM",
+        "question_categories": [
+          "E3E"
+        ],
+        "levels": [
+          "L2-Relation"
+        ],
+        "video_path": "51dUUxFOjDE.mp4",
+        "subtitle_path": "subtitles/51dUUxFOjDE_en.json",
+        "subtitle_in_tar": "subtitles/51dUUxFOjDE_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/51dUUxFOjDE.mp4",
+        "questions": [
+          {
+            "question_id": "51dUUxFOjDE_0",
+            "question": "The screen is divided into three parts: left, center, and right. The left side is all text, the center is a map, and the right side is a man in black clothing. After the man waves his hands to greet the camera, what does he do?",
+            "question_wo_referring_query": "After the man waves his hands to greet the camera, what does he do?",
+            "candidates": [
+              "Put on a hat",
+              "Coughed",
+              "Took a sip of water",
+              "Tidied his clothes",
+              "Picked up a book"
+            ],
+            "correct_choice": 4,
+            "correct_text": "Picked up a book",
+            "question_category": "E3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              52,
+              131
+            ]
+          },
+          {
+            "question_id": "51dUUxFOjDE_1",
+            "question": "The screen is divided into three parts: left, center, and right. The left side is all text, the center is a map, and the right side is a man in black clothing. What did the man do after the map in the center moved?",
+            "question_wo_referring_query": "What did the man do after the map in the center moved?",
+            "candidates": [
+              "Waved at the camera",
+              "Put on a coat",
+              "Stood up",
+              "Kneeled down",
+              "Looked up"
+            ],
+            "correct_choice": 4,
+            "correct_text": "Looked up",
+            "question_category": "E3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              14830,
+              14918
+            ]
+          },
+          {
+            "question_id": "51dUUxFOjDE_2",
+            "question": "The screen is divided into three sections: the left is all text, the center is a map, and the right shows a man in black clothing. After gesturing with his hand towards the camera, what did the man do next?",
+            "question_wo_referring_query": "After gesturing with his hand towards the camera, what did the man do next?",
+            "candidates": [
+              "Took a sip of water",
+              "Lifted a stool slightly",
+              "Touched his own face with his hand",
+              "Touched his hair briefly",
+              "Knocked over a cup of water"
+            ],
+            "correct_choice": 2,
+            "correct_text": "Touched his own face with his hand",
+            "question_category": "E3E",
+            "ability_proxy": "past_causal",
+            "level": "L2-Relation",
+            "type": "local",
+            "subtitle_positions": [
+              34937,
+              34994
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "LfUsGv-ESbc",
+        "bucket": "30min",
+        "duration_s": 2009.63,
+        "duration_group": 3600,
+        "topic_category": "KC-Knowledge-Computer-Science",
+        "question_categories": [
+          "T2A"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "LfUsGv-ESbc.mp4",
+        "subtitle_path": "subtitles/LfUsGv-ESbc_en.json",
+        "subtitle_in_tar": "subtitles/LfUsGv-ESbc_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/LfUsGv-ESbc.mp4",
+        "questions": [
+          {
+            "question_id": "LfUsGv-ESbc_0",
+            "question": "The screen displays a webpage. The webpage contains some code, a gray image at the top, three clickable icons in the left sidebar, and login and settings options on the right side. In the bottom right corner, a man with sunglasses and short hair, wearing black clothes, is explaining something. When he mentions 'there you go and nothing happens of,' what is the shape of the gray icon in the top-right corner of the screen?",
+            "question_wo_referring_query": "The screen displays a webpage. The webpage contains some code, a gray image at the top, three clickable icons in the left sidebar, and login and settings options on the right side. In the bottom right corner, a man with sunglasses and short hair, wearing black clothes, is explaining something. When he mentions 'there you go and nothing happens of,' what is the shape of the gray icon in the top-right corner of the screen?",
+            "candidates": [
+              "Stairs",
+              "Rectangle",
+              "Triangle",
+              "Circle",
+              "Pentagram"
+            ],
+            "correct_choice": 3,
+            "correct_text": "Circle",
+            "question_category": "T2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              11759
+            ]
+          },
+          {
+            "question_id": "LfUsGv-ESbc_1",
+            "question": "The screen shows a webpage. The top of the webpage has a sea-green background, the middle has a white background, and there's a black-and-white image on the right side. The middle contains some program code. In the black-and-white image, there is a man running with his hands raised. There are some icons connected with lines on his legs. In the lower right corner of the screen, there is a man wearing sunglasses and dressed in black, who is explaining something. The background behind him is grey. What is the shape of the icon connected by white lines on the screen?",
+            "question_wo_referring_query": "What is the shape of the icon connected by white lines on the screen?",
+            "candidates": [
+              "Circle",
+              "Triangle",
+              "Square",
+              "Staircase shape",
+              "Rectangle"
+            ],
+            "correct_choice": 2,
+            "correct_text": "Square",
+            "question_category": "T2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              26073
+            ]
+          },
+          {
+            "question_id": "LfUsGv-ESbc_2",
+            "question": "The screen displays a Google webpage, with a white background featuring five pictures. The right section has a black background with one picture. In the bottom right corner, there's a man with short hair wearing glasses and dressed in black who is explaining something. He has a beard, and the background behind him is grey. Above these images on the white background, there are eight identical icons related to the images. What is the shape of these icons?",
+            "question_wo_referring_query": "What is the shape of these icons?",
+            "candidates": [
+              "Oval",
+              "Circle",
+              "Triangle",
+              "Square",
+              "Rectangle"
+            ],
+            "correct_choice": 1,
+            "correct_text": "Circle",
+            "question_category": "T2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              46193
+            ]
+          }
+        ]
+      },
+      {
+        "video_id": "61SYvhojGvg",
+        "bucket": "30min",
+        "duration_s": 1673.6,
+        "duration_group": 3600,
+        "topic_category": "KH-Knowledge-History",
+        "question_categories": [
+          "S2A"
+        ],
+        "levels": [
+          "L1-Perception"
+        ],
+        "video_path": "61SYvhojGvg.mp4",
+        "subtitle_path": "subtitles/61SYvhojGvg_en.json",
+        "subtitle_in_tar": "subtitles/61SYvhojGvg_en.json",
+        "video_url": "https://huggingface.co/datasets/Jialuo21/LongVideoBench/resolve/main/videos/61SYvhojGvg.mp4",
+        "questions": [
+          {
+            "question_id": "61SYvhojGvg_0",
+            "question": "Against the backdrop of a large wooden ship floating on the sea, the word 'FORECASTLE' is written at the top of the video. In the middle, there is a painting depicting a deep blue sky with three wooden ships floating on the water. One of the ships is crowded with soldiers wearing armor. What is the shape of the border area marked with 'FORECASTLE'?",
+            "question_wo_referring_query": "What is the shape of the border area marked with 'FORECASTLE'?",
+            "candidates": [
+              "Cuboid",
+              "Parallelogram",
+              "Rectangle",
+              "Circle",
+              "Square"
+            ],
+            "correct_choice": 2,
+            "correct_text": "Rectangle",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              17145
+            ]
+          },
+          {
+            "question_id": "61SYvhojGvg_1",
+            "question": "In a storage room, many wine casks are stacked. At the top of the video, 'WATER CASKS 300 tons' is written. Two wooden pillars stand in the middle. A lamp is hanging from the back pillar. A pile of hemp ropes, an iron hook, and a white string lie to the left of the lamp. What is the shape of the bottom of the wine casks?",
+            "question_wo_referring_query": "What is the shape of the bottom of the wine casks?",
+            "candidates": [
+              "rectangular",
+              "round",
+              "square",
+              "stepped",
+              "parallelogram"
+            ],
+            "correct_choice": 1,
+            "correct_text": "round",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              31629
+            ]
+          },
+          {
+            "question_id": "61SYvhojGvg_2",
+            "question": "On the wooden floor, there is a large cannon placed on the left side, tied with a thick rope. In front of it is a wooden wall with windows, and there is a protruding section at the bottom of the wall. Cannonballs are neatly arranged on it. What is the material of the cannonballs?",
+            "question_wo_referring_query": "What is the material of the cannonballs?",
+            "candidates": [
+              "tin",
+              "copper",
+              "gold",
+              "wood",
+              "iron"
+            ],
+            "correct_choice": 4,
+            "correct_text": "iron",
+            "question_category": "S2A",
+            "ability_proxy": "person",
+            "level": "L1-Perception",
+            "type": "local",
+            "subtitle_positions": [
+              17757
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "n_videos": 15,
+    "n_questions": 40,
+    "questions_per_bucket": {
+      "5min": 10,
+      "15min": 15,
+      "30min": 15
+    },
+    "question_categories": {
+      "TAA": 5,
+      "S2E": 2,
+      "S2A": 8,
+      "E3E": 5,
+      "SAA": 2,
+      "S2O": 3,
+      "T3E": 3,
+      "SSS": 3,
+      "T3O": 3,
+      "T2O": 3,
+      "T2A": 3
+    },
+    "levels": {
+      "L2-Relation": 21,
+      "L1-Perception": 19
+    },
+    "ability_proxy": {
+      "scene": 11,
+      "person": 13,
+      "past_causal": 11,
+      "scene_causal": 2,
+      "scene_past": 3
+    }
+  }
+}

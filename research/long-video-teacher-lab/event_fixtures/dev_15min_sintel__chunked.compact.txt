@@ -1,0 +1,20 @@
+dev_15min_sintel_evt_0000|0|scene_state|observed|0.95|mountains,text|Snowy mountain landscape with "A Blender Institute Production" text overlay.
+dev_15min_sintel_evt_0001|14000|action_event|observed|0.85|character,another character|Character leaps through air, viewed from behind another character.
+dev_15min_sintel_evt_0002|56000|scene_state|observed|0.9|character,armor|Close-up of character's detailed leather armor with lacing.
+dev_15min_sintel_evt_0003|124000|scene_state|observed|0.88|mountains,hut|Snowy mountain with a small, warmly lit hut nestled in the landscape.
+dev_15min_sintel_evt_0004|138000|action_event|observed|0.8|birds,mountains|Birds fly across a misty, snowy mountain landscape.
+dev_15min_sintel_evt_0005|152000|action_event|observed|0.85|character,staff|Character hands over a large, ornate staff to another.
+dev_15min_sintel_evt_0006|170000|person_appearance|observed|0.9|old man|Old man with beard and headband appears, looking intently.
+dev_15min_sintel_evt_0007|300000|scene_state|observed|0.86|sky,creatures,church_bells|Dramatic sky with flying creatures and distant church bells.
+dev_15min_sintel_evt_0008|324000|person_appearance|observed|0.92|red-haired character,flying creature|Red-haired character appears, looking up at flying creature.
+dev_15min_sintel_evt_0009|366000|action_event|observed|0.88|character,snowy landscape,moon|Character walks through snowy landscape under moonlight.
+dev_15min_sintel_evt_0010|380000|scene_state|observed|0.77|character,bamboo forest,insects|Character navigates dense bamboo forest with flying insects.
+dev_15min_sintel_evt_0011|422000|action_event|observed|0.85|character,snow,shovel|Character digs in snow-covered terrain with shovel.
+dev_15min_sintel_evt_0012|465000|scene_state|observed|0.82|character,forest,tree,creature|Character explores dark forest, encountering glowing tree and creature.
+dev_15min_sintel_evt_0013|549000|action_event|observed|0.89|character,tree,creature|Character touches tree, then encounters large, menacing creature.
+dev_15min_sintel_evt_0014|600000|scene_state|observed|0.9|cavern,crystals,figure|Dark cavern scene with glowing crystals and a lone figure exploring.
+dev_15min_sintel_evt_0015|648000|action_event|observed|0.85|character,rocky terrain,glowing object|Character cautiously moves through rocky terrain, holding a glowing object.
+dev_15min_sintel_evt_0016|662000|scene_state|observed|0.8|character,cave,rocky landscape|Character climbs through a narrow cave passage, emerging into a sunlit, rocky landscape.
+dev_15min_sintel_evt_0017|704000|scene_state|observed|0.9|character,mountains,flowers|Character stands in a sunlit, mountainous valley with delicate white flowers in foreground.
+dev_15min_sintel_evt_0018|732000|past_reference|observed|0.7|character,valley|Character lies down in the valley, suggesting rest or contemplation.
+dev_15min_sintel_evt_0019|761000|scene_state|observed|0.95|credits,Jan Morgenstern,Lee Salverini|Credits roll for music and sound, character animation, and additional artwork.

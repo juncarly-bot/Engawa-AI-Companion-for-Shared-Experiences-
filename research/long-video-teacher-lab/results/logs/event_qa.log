@@ -1,0 +1,30 @@
+[00:46:01] EVENTQA JOB evqa_events_qwen3_4b_v1: total=72 pending=72
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+preprocessor_config.json:   0%|          | 0.00/390 [00:00<?, ?B/s]
+chat_template.json:   0%|          | 0.00/5.50k [00:00<?, ?B/s]
+config.json:   0%|          | 0.00/1.50k [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/10.9k [00:00<?, ?B/s]
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s]
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s]
+video_preprocessor_config.json:   0%|          | 0.00/385 [00:00<?, ?B/s]
+model.safetensors.index.json:   0%|          | 0.00/64.7k [00:00<?, ?B/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+generation_config.json:   0%|          | 0.00/269 [00:00<?, ?B/s]
+[00:47:57] loaded qwen3_4b (Qwen/Qwen3-VL-4B-Instruct, quant=None) in 116.4s; vram_alloc=8.93GB vram_reserved=8.97GB
+[00:48:21] eventqa progress 10/72 acc=0.600 elapsed=23.4s
+[00:49:06] eventqa progress 20/72 acc=0.450 elapsed=68.9s
+[00:49:31] eventqa progress 30/72 acc=0.500 elapsed=94.1s
+[00:49:44] eventqa progress 40/72 acc=0.625 elapsed=106.6s
+[00:50:10] eventqa progress 50/72 acc=0.660 elapsed=132.6s
+[00:50:49] eventqa progress 60/72 acc=0.717 elapsed=171.5s
+[00:51:30] eventqa progress 70/72 acc=0.714 elapsed=212.6s
+[00:51:41] eventqa progress 72/72 acc=0.722 elapsed=223.5s
+[00:51:41] EVENTQA_DONE {"job_id": "evqa_events_qwen3_4b_v1", "n_predictions": 72, "elapsed_s": 224.0}

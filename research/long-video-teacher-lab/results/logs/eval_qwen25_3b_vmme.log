@@ -1,0 +1,41 @@
+[22:21:25] JOB qwen25_3b_vmme_ablation: model=qwen25_3b tasks=360 conditions=['frames8', 'frames16', 'frames32', 'frames64', 'frames32_time', 'frames32_subs', 'frames32_audio', 'frames32_full'] datasets=['vmme']
+[22:21:25] pending tasks: 360 (already done 0)
+Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]
+[22:21:59] loaded qwen25_3b (Qwen/Qwen2.5-VL-3B-Instruct, quant=None) in 34.3s; vram_alloc=7.64GB vram_reserved=7.89GB
+[22:22:10] progress 10/360 total=10 acc=0.500 last10_acc=0.500 elapsed=10.5s
+[22:22:20] progress 20/360 total=20 acc=0.400 last10_acc=0.300 elapsed=21.0s
+[22:22:31] progress 30/360 total=30 acc=0.367 last10_acc=0.300 elapsed=31.9s
+[22:22:42] progress 40/360 total=40 acc=0.350 last10_acc=0.300 elapsed=43.0s
+[22:22:58] progress 50/360 total=50 acc=0.380 last10_acc=0.500 elapsed=58.7s
+[22:23:19] progress 60/360 total=60 acc=0.350 last10_acc=0.200 elapsed=79.8s
+[22:23:40] progress 70/360 total=70 acc=0.400 last10_acc=0.700 elapsed=101.3s
+[22:24:02] progress 80/360 total=80 acc=0.400 last10_acc=0.400 elapsed=122.9s
+[22:24:24] progress 90/360 total=90 acc=0.411 last10_acc=0.500 elapsed=145.0s
+[22:25:09] progress 100/360 total=100 acc=0.410 last10_acc=0.400 elapsed=189.8s
+[22:25:54] progress 110/360 total=110 acc=0.409 last10_acc=0.400 elapsed=234.9s
+[22:26:39] progress 120/360 total=120 acc=0.425 last10_acc=0.600 elapsed=280.4s
+[22:27:26] progress 130/360 total=130 acc=0.431 last10_acc=0.500 elapsed=327.2s
+[22:28:39] progress 140/360 total=140 acc=0.450 last10_acc=0.700 elapsed=399.5s
+[22:30:17] progress 150/360 total=150 acc=0.433 last10_acc=0.200 elapsed=498.0s
+[22:31:56] progress 160/360 total=160 acc=0.438 last10_acc=0.500 elapsed=596.9s
+[22:33:34] progress 170/360 total=170 acc=0.441 last10_acc=0.500 elapsed=695.4s
+[22:35:13] progress 180/360 total=180 acc=0.444 last10_acc=0.500 elapsed=794.2s
+[22:36:01] progress 190/360 total=190 acc=0.442 last10_acc=0.400 elapsed=842.1s
+[22:36:49] progress 200/360 total=200 acc=0.440 last10_acc=0.400 elapsed=890.0s
+[22:37:37] progress 210/360 total=210 acc=0.448 last10_acc=0.600 elapsed=937.6s
+[22:38:24] progress 220/360 total=220 acc=0.450 last10_acc=0.500 elapsed=985.4s
+[22:39:16] progress 230/360 total=230 acc=0.457 last10_acc=0.600 elapsed=1037.4s
+[22:40:20] progress 240/360 total=240 acc=0.454 last10_acc=0.400 elapsed=1101.3s
+[22:41:37] progress 250/360 total=250 acc=0.460 last10_acc=0.600 elapsed=1178.1s
+[22:42:54] progress 260/360 total=260 acc=0.465 last10_acc=0.600 elapsed=1254.8s
+[22:44:11] progress 270/360 total=270 acc=0.470 last10_acc=0.600 elapsed=1332.0s
+[22:45:01] progress 280/360 total=280 acc=0.468 last10_acc=0.400 elapsed=1381.9s
+[22:45:53] progress 290/360 total=290 acc=0.462 last10_acc=0.300 elapsed=1433.8s
+[22:46:47] progress 300/360 total=300 acc=0.467 last10_acc=0.600 elapsed=1487.8s
+[22:47:48] progress 310/360 total=310 acc=0.468 last10_acc=0.500 elapsed=1549.3s
+[22:48:48] progress 320/360 total=320 acc=0.469 last10_acc=0.500 elapsed=1609.3s
+[22:49:57] progress 330/360 total=330 acc=0.470 last10_acc=0.500 elapsed=1677.5s
+[22:51:27] progress 340/360 total=340 acc=0.474 last10_acc=0.600 elapsed=1767.5s
+[22:53:01] progress 350/360 total=350 acc=0.477 last10_acc=0.600 elapsed=1861.6s
+[22:54:44] progress 360/360 total=360 acc=0.483 last10_acc=0.700 elapsed=1964.5s
+[22:54:44] EVAL_DONE {"job_id": "qwen25_3b_vmme_ablation", "n_predictions": 360, "elapsed_s": 1965.3, "summary_all": {"all": {"n": 360, "correct": 174, "invalid": 0, "accuracy": 0.4833}}}

@@ -1,0 +1,12 @@
+9m4wi5gPdHg_evt_0000|0|past_reference|observed|0.9|America,western frontier|Historical context: America's modernization contrasts with lawless western frontier in 1874.
+9m4wi5gPdHg_evt_0001|0|scene_state|observed|0.95|The Great Missouri Train Robbery 1874|Title screen introduces 'The Great Missouri Train Robbery 1874' with illustrated outlaws.
+9m4wi5gPdHg_evt_0002|11000|action_event|observed|0.85|James Younger gang,Adair, Iowa|James Younger gang commits first train robbery in 1873 near Adair, Iowa.
+9m4wi5gPdHg_evt_0003|16000|action_event|observed|0.9|James Younger gang,Gads Hill, Missouri|Gang robs train in Gads Hill, Missouri, January 31, 1874, in broad daylight.
+9m4wi5gPdHg_evt_0004|21000|scene_state|observed|0.85|Gads Hill, Missouri|Gads Hill, Missouri, a small settlement with 15 residents and a railroad platform.
+9m4wi5gPdHg_evt_0005|26000|action_event|observed|0.8|James Younger gang,bonfire,red flag|Gang builds bonfire beside tracks and waves red flag to signal danger.
+9m4wi5gPdHg_evt_0006|31000|action_event|observed|0.85|James Younger gang,conductor,engineer|Gang overpowers conductor and engineer, captures crew, splits into two groups.
+9m4wi5gPdHg_evt_0007|36000|action_event|observed|0.8|James Younger gang,shipping agent,train safe|One group forces shipping agent to open train safe and checks registered parcels.
+9m4wi5gPdHg_evt_0008|41000|dialogue_event|observed|0.75|James Younger gang,shipping agent|Gang member demands agent update inventory log to say 'Robbed at Gads Hill'.
+9m4wi5gPdHg_evt_0009|46000|action_event|observed|0.8|James Younger gang,passengers|Other gang members rob passengers, selectively avoiding women and poor men.
+9m4wi5gPdHg_evt_0010|51000|dialogue_event|observed|0.8|James H. Morley,James Younger gang|Passenger James H. Morley protests, then complies after being threatened with a revolver.
+9m4wi5gPdHg_evt_0011|56000|action_event|observed|0.8|James Younger gang,conductor,press release|Gang leaves train, hands conductor pre-written press release with Shakespeare quote.

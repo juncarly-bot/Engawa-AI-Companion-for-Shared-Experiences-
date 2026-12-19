@@ -1,0 +1,63 @@
+{
+  "schema": "engawa-long-video-event-converter-v1",
+  "video_id": "9m4wi5gPdHg",
+  "mode": "single",
+  "dataset": "lvb",
+  "bucket": "5min",
+  "duration_s": 302.33,
+  "model_version": "qwen3_4b+evp1",
+  "raw_chars": 3566,
+  "raw_chunks": 1,
+  "parse_modes": {
+    "salvaged_objects": 1
+  },
+  "parse_ok_any": false,
+  "parsed_events_raw": 12,
+  "invalid_events": 0,
+  "invalid_examples": [],
+  "duplicate_removed": 0,
+  "valid_events": 12,
+  "schema_valid": true,
+  "schema_valid_rate_over_parsed": 1.0,
+  "narrative_schema_errors": [],
+  "common_projection_valid": true,
+  "common_schema_errors": [],
+  "events_per_min": 2.38,
+  "counts_by_type": {
+    "past_reference": 1,
+    "scene_state": 2,
+    "action_event": 7,
+    "dialogue_event": 2
+  },
+  "counts_by_state": {
+    "observed": 12
+  },
+  "n_entities": 15,
+  "entity_ids": [
+    "entity:adair_iowa",
+    "entity:america",
+    "entity:bonfire",
+    "entity:conductor",
+    "entity:engineer",
+    "entity:gads_hill_missouri",
+    "entity:james_h_morley",
+    "entity:james_younger_gang",
+    "entity:passengers",
+    "entity:press_release",
+    "entity:red_flag",
+    "entity:shipping_agent",
+    "entity:the_great_missouri_train_robbery_1874",
+    "entity:train_safe",
+    "entity:western_frontier"
+  ],
+  "warning_counts": {},
+  "narrative_jsonl_bytes": 10906,
+  "common_jsonl_bytes": 10355,
+  "compact_tsv_bytes": 2027,
+  "narrative_zlib_bytes": 1691,
+  "compact_zlib_bytes": 791,
+  "raw_chars_per_event": 297.2,
+  "event_text_chars_total": 964,
+  "event_text_chars_per_event": 80.3,
+  "conversion_ms": 2.92
+}

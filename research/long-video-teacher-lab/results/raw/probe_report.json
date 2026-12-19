@@ -1,0 +1,70 @@
+{
+  "schema": "engawa-long-video-probe-v1",
+  "ts": "2026-12-18 22:12:30",
+  "models": {
+    "smolvlm2_2b": {
+      "tag": "smolvlm2_2b",
+      "loaded_ok": false,
+      "error": "ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')",
+      "traceback": "\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 1857, in from_pretrained\n    return cls.from_args_and_dict(args, processor_dict, **instantiation_kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 1586, in from_args_and_dict\n    processor = cls(*args, **valid_kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py\", line 127, in __init__\n    raise ImportError(\n        \"Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\"\n    )\nImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/ipykernel_2941/2314694382.py\", line 90, in main\n    model = LVModel(tag, quant=job.get(\"quant\"))\n  File \"/content/lv_core.py\", line 161, in __init__\n    self._load(quant)\n    ~~~~~~~~~~^^^^^^^\n  File \"/content/lv_core.py\", line 189, in _load\n    self.processor = AutoProcessor.from_pretrained(self.hf_id)\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/processing_auto.py\", line 351, in from_pretrained\n    return processor_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 1857, in from_pretrained\n    return cls.from_args_and_dict(args, processor_dict, **instantiation_kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 1586, in from_args_and_dict\n    processor = cls(*args, **valid_kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py\", line 127, in __init__\n    raise ImportError(\n        \"Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\"\n    )\nImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\n"
+    },
+    "qwen25_3b": {
+      "tag": "qwen25_3b",
+      "load_time_s": 144.4,
+      "family": "qwen2_5_vl",
+      "raw_output": "A",
+      "stats": {
+        "input_tokens": 661,
+        "visual_tokens": 576,
+        "new_tokens": 2,
+        "latency_s": 4.571,
+        "vram_max_alloc_gb": 7.76
+      },
+      "parsed": [
+        0,
+        "A"
+      ],
+      "loaded_ok": true
+    },
+    "qwen3_4b": {
+      "tag": "qwen3_4b",
+      "load_time_s": 310.1,
+      "family": "qwen3_vl",
+      "raw_output": "A",
+      "stats": {
+        "input_tokens": 522,
+        "visual_tokens": 448,
+        "new_tokens": 2,
+        "latency_s": 0.599,
+        "vram_max_alloc_gb": 9.11
+      },
+      "parsed": [
+        0,
+        "A"
+      ],
+      "loaded_ok": true
+    }
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "gpu": "Tesla T4"
+  },
+  "log": [
+    "[22:12:15] python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "[22:12:15] torch 2.14.1+cu130 cuda_available=True device=Tesla T4",
+    "[22:12:15] cuda capability (7, 5) mem=15.6GB",
+    "[22:12:17] transformers 5.24.1",
+    "[22:12:17] import qwen_vl_utils missing (ModuleNotFoundError(\"No module named 'qwen_vl_utils'\"))",
+    "[22:12:20] pip install ['qwen-vl-utils'] rc=0 elapsed=3.4s",
+    "[22:12:20] import decord OK",
+    "[22:12:20] import onnxruntime OK",
+    "[22:12:20] import librosa OK",
+    "[22:12:21] import soundfile OK",
+    "[22:12:21] import huggingface_hub OK",
+    "[22:12:48] probe smolvlm2_2b FAILED: ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')",
+    "[22:12:48] probe smolvlm2_2b: {\"tag\": \"smolvlm2_2b\", \"loaded_ok\": false, \"error\": \"ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')\"}",
+    "[22:15:18] probe qwen25_3b: {\"tag\": \"qwen25_3b\", \"load_time_s\": 144.4, \"family\": \"qwen2_5_vl\", \"raw_output\": \"A\", \"stats\": {\"input_tokens\": 661, \"visual_tokens\": 576, \"new_tokens\": 2, \"latency_s\": 4.571, \"vram_max_alloc_gb\": 7.76}, \"parsed\": [0, \"A\"], \"loaded_ok\": true}",
+    "[22:20:30] probe qwen3_4b: {\"tag\": \"qwen3_4b\", \"load_time_s\": 310.1, \"family\": \"qwen3_vl\", \"raw_output\": \"A\", \"stats\": {\"input_tokens\": 522, \"visual_tokens\": 448, \"new_tokens\": 2, \"latency_s\": 0.599, \"vram_max_alloc_gb\": 9.11}, \"parsed\": [0, \"A\"], \"loaded_ok\": true}"
+  ]
+}

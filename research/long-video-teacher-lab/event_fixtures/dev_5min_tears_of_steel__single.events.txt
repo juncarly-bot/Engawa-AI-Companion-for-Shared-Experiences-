@@ -1,0 +1,35 @@
+[dev_5min_tears_of_steel_evt_0000 @ 9.0s scene_state state=observed conf=0.95]
+Industrial facility with glowing copper pipes and metallic structures under bright sunlight.
+
+[dev_5min_tears_of_steel_evt_0001 @ 23.0s dialogue_event state=observed conf=0.9]
+Thom is called a jerk by Celia.
+
+[dev_5min_tears_of_steel_evt_0002 @ 25.0s dialogue_event state=observed conf=0.85]
+Celia urges Thom to follow passions, contrasting her robotics with his space dreams.
+
+[dev_5min_tears_of_steel_evt_0003 @ 30.0s dialogue_event state=observed conf=0.8]
+Thom confronts Celia about her fear of his robot hand, which she admits to.
+
+[dev_5min_tears_of_steel_evt_0004 @ 42.0s past_reference state=observed conf=0.9]
+Time jump to 40 years later, showing a ruined city with a massive robotic structure.
+
+[dev_5min_tears_of_steel_evt_0005 @ 61.0s action_event state=observed conf=0.85]
+A man with a mechanical eye examines a brain model surrounded by glowing wires.
+
+[dev_5min_tears_of_steel_evt_0006 @ 117.0s dialogue_event state=observed conf=0.75]
+A character questions another's presence, implying urgency or danger.
+
+[dev_5min_tears_of_steel_evt_0007 @ 131.0s action_event state=observed conf=0.8]
+A character is accused of eavesdropping, denying responsibility.
+
+[dev_5min_tears_of_steel_evt_0008 @ 150.0s action_event state=observed conf=0.85]
+A soldier aims a futuristic rifle from a balcony, scanning a distant target.
+
+[dev_5min_tears_of_steel_evt_0009 @ 191.0s dialogue_event state=observed conf=0.8]
+Team prepares for a mission, with one member declaring readiness and another confirming.
+
+[dev_5min_tears_of_steel_evt_0010 @ 208.0s action_event state=observed conf=0.8]
+Team members rush forward, shouting encouragement as they move.
+
+[dev_5min_tears_of_steel_evt_0011 @ 231.0s dialogue_event state=observed conf=0.8]
+A character is urged to be tender and honest with a loved one.

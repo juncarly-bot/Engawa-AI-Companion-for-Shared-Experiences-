@@ -1,0 +1,59 @@
+[dev_15min_sintel_evt_0000 @ 0.0s scene_state state=observed conf=0.95]
+Snowy mountain landscape with "A Blender Institute Production" text overlay.
+
+[dev_15min_sintel_evt_0001 @ 14.0s action_event state=observed conf=0.85]
+Character leaps through air, viewed from behind another character.
+
+[dev_15min_sintel_evt_0002 @ 56.0s scene_state state=observed conf=0.9]
+Close-up of character's detailed leather armor with lacing.
+
+[dev_15min_sintel_evt_0003 @ 124.0s scene_state state=observed conf=0.88]
+Snowy mountain with a small, warmly lit hut nestled in the landscape.
+
+[dev_15min_sintel_evt_0004 @ 138.0s action_event state=observed conf=0.8]
+Birds fly across a misty, snowy mountain landscape.
+
+[dev_15min_sintel_evt_0005 @ 152.0s action_event state=observed conf=0.85]
+Character hands over a large, ornate staff to another.
+
+[dev_15min_sintel_evt_0006 @ 170.0s person_appearance state=observed conf=0.9]
+Old man with beard and headband appears, looking intently.
+
+[dev_15min_sintel_evt_0007 @ 300.0s scene_state state=observed conf=0.86]
+Dramatic sky with flying creatures and distant church bells.
+
+[dev_15min_sintel_evt_0008 @ 324.0s person_appearance state=observed conf=0.92]
+Red-haired character appears, looking up at flying creature.
+
+[dev_15min_sintel_evt_0009 @ 366.0s action_event state=observed conf=0.88]
+Character walks through snowy landscape under moonlight.
+
+[dev_15min_sintel_evt_0010 @ 380.0s scene_state state=observed conf=0.77]
+Character navigates dense bamboo forest with flying insects.
+
+[dev_15min_sintel_evt_0011 @ 422.0s action_event state=observed conf=0.85]
+Character digs in snow-covered terrain with shovel.
+
+[dev_15min_sintel_evt_0012 @ 465.0s scene_state state=observed conf=0.82]
+Character explores dark forest, encountering glowing tree and creature.
+
+[dev_15min_sintel_evt_0013 @ 549.0s action_event state=observed conf=0.89]
+Character touches tree, then encounters large, menacing creature.
+
+[dev_15min_sintel_evt_0014 @ 600.0s scene_state state=observed conf=0.9]
+Dark cavern scene with glowing crystals and a lone figure exploring.
+
+[dev_15min_sintel_evt_0015 @ 648.0s action_event state=observed conf=0.85]
+Character cautiously moves through rocky terrain, holding a glowing object.
+
+[dev_15min_sintel_evt_0016 @ 662.0s scene_state state=observed conf=0.8]
+Character climbs through a narrow cave passage, emerging into a sunlit, rocky landscape.
+
+[dev_15min_sintel_evt_0017 @ 704.0s scene_state state=observed conf=0.9]
+Character stands in a sunlit, mountainous valley with delicate white flowers in foreground.
+
+[dev_15min_sintel_evt_0018 @ 732.0s past_reference state=observed conf=0.7]
+Character lies down in the valley, suggesting rest or contemplation.
+
+[dev_15min_sintel_evt_0019 @ 761.0s scene_state state=observed conf=0.95]
+Credits roll for music and sound, character animation, and additional artwork.

@@ -1,0 +1,39 @@
+51dUUxFOjDE_evt_0000|0|dialogue_event|observed|0.95|Host|Host introduces second episode of Ordinance Survey treasure hunt puzzle.
+51dUUxFOjDE_evt_0001|30000|dialogue_event|observed|0.9|Host|Host thanks viewers for engagement and confirms weekly puzzle schedule.
+51dUUxFOjDE_evt_0002|60000|dialogue_event|observed|0.85|Host|Host announces puzzle number two is 'Sky Bridge' on the Isle of Skye.
+51dUUxFOjDE_evt_0003|90000|scene_state|observed|0.9|Map,Kyleakin,Isle of Skye|Map of Kyleakin and Isle of Skye displayed with key landmarks and symbols.
+51dUUxFOjDE_evt_0004|120000|action_event|observed|0.8|Host|Host begins solving question one about tourist facilities on the PL of Kyle.
+51dUUxFOjDE_evt_0005|150000|dialogue_event|observed|0.75|Host,Map|Host identifies picnic area and leisure center symbols on the map.
+51dUUxFOjDE_evt_0006|180000|dialogue_event|observed|0.8|Host|Host discusses post office proximity to Kyle House vs Coolin View.
+51dUUxFOjDE_evt_0007|501000|dialogue_event|observed|0.9|Person|Person says they'll use fingers on screen to navigate.
+51dUUxFOjDE_evt_0008|507000|dialogue_event|observed|0.8|Person|Person guesses 'Cooling View' as answer.
+51dUUxFOjDE_evt_0009|521000|action_event|observed|0.9||Person transitions to medium difficulty questions.
+51dUUxFOjDE_evt_0010|531000|dialogue_event|observed|0.7|Person|Person guesses one school is shown on the Isle of Skye.
+51dUUxFOjDE_evt_0011|558000|dialogue_event|observed|0.8|Person|Person questions the origin of 'carried over the Sea to Sky' song.
+51dUUxFOjDE_evt_0012|575000|dialogue_event|observed|0.7|Person|Person admits uncertainty about the song's origin.
+51dUUxFOjDE_evt_0013|585000|dialogue_event|observed|0.6|Person|Person questions the song's fame in Scotland vs. elsewhere.
+51dUUxFOjDE_evt_0014|600000|dialogue_event|observed|0.8|Person|Person acknowledges difficulty with the question.
+51dUUxFOjDE_evt_0015|602000|dialogue_event|observed|0.9|G,Gore|Speaker identifies 'G' as part of 'Gore' in word puzzle.
+51dUUxFOjDE_evt_0016|622000|dialogue_event|observed|0.8|Gore|Speaker confirms 'Gore' is correct and prepares to place it.
+51dUUxFOjDE_evt_0017|638000|dialogue_event|observed|0.7|SGI|Speaker expresses surprise at the uniqueness of the letter set.
+51dUUxFOjDE_evt_0018|663000|dialogue_event|observed|0.8|N|Speaker realizes missing 'N' in the letter set.
+51dUUxFOjDE_evt_0019|699000|dialogue_event|observed|0.7|Aid,Drad|Speaker identifies 'Aid' and 'Drad' as potential words from the map.
+51dUUxFOjDE_evt_0020|745000|dialogue_event|observed|0.8|Skiline|Speaker corrects mistake, identifies 'Skiline' as the correct word.
+51dUUxFOjDE_evt_0021|762000|dialogue_event|observed|0.7|St,C|Speaker struggles to find 'St' and 'C' in remaining letters.
+51dUUxFOjDE_evt_0022|1200000|dialogue_event|observed|0.85|speaker,parking,blue area|Speaker discusses parking location near blue area, suggesting tourist facility.
+51dUUxFOjDE_evt_0023|1213000|dialogue_event|observed|0.9|speaker,parking,picnic site,lookout|Speaker expresses disappointment with parking, contrasting it with picnic site and lookout.
+51dUUxFOjDE_evt_0024|1233000|action_event|observed|0.75|speaker,finger|Speaker confirms measurement accuracy using finger for distance estimation.
+51dUUxFOjDE_evt_0025|1241000|dialogue_event|observed|0.8|speaker,school,map|Speaker confirms one school shown on map, validating answer.
+51dUUxFOjDE_evt_0026|1246000|dialogue_event|observed|0.7|speaker,question|Speaker admits no clue for next question, indicating uncertainty.
+51dUUxFOjDE_evt_0027|1316000|scene_state|observed|0.8|map,Kyle of Lochalsh|Map zooms in on Kyle of Lochalsh area, highlighting specific landmarks.
+51dUUxFOjDE_evt_0028|1460000|dialogue_event|observed|0.7|speaker,map|Speaker gestures while explaining map features, indicating active engagement.
+51dUUxFOjDE_evt_0029|1500000|scene_state|observed|0.85|mug,book|A black mug sits beside the book, suggesting a beverage is present.
+51dUUxFOjDE_evt_0030|1500000|scene_state|observed|0.95|book,mug,wooden table|A book and a black mug rest on a wooden table.
+51dUUxFOjDE_evt_0031|1500000|scene_state|observed|0.9|book,map|The book cover features a map of Great Britain with treasure hunt details.
+51dUUxFOjDE_evt_0032|1500000|scene_state|observed|0.9|wooden table|The wooden table surface is visible, providing context for the objects' placement.
+51dUUxFOjDE_evt_0033|1507000|action_event|observed|0.8|Speaker,map|Speaker counts hotels on map, identifies one at School, one at Library, and two more.
+51dUUxFOjDE_evt_0034|1507000|dialogue_event|observed|0.9|Speaker|Speaker calculates 24 - 3 = 21, then divides by 7 to get 3, comparing to National Trust count.
+51dUUxFOjDE_evt_0035|1507000|dialogue_event|observed|0.8|Speaker|Speaker concludes difference is 1, based on 4 National Trust locations shown.
+51dUUxFOjDE_evt_0036|1507000|dialogue_event|observed|0.7|Speaker,hill,lock na beast|Speaker confirms 'lock na beast' is the correct answer to the riddle about the hill's name.
+51dUUxFOjDE_evt_0037|1507000|dialogue_event|observed|0.9|Speaker|Speaker explains calculation steps for puzzle involving hotels, numbers, and National Trust locations.
+51dUUxFOjDE_evt_0038|1507000|dialogue_event|observed|0.8|Speaker,lock na beast|Speaker identifies 'lock na beast' as the answer to the key puzzle about a lock south of a hill.

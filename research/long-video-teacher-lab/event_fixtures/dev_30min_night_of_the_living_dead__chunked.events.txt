@@ -1,0 +1,110 @@
+[dev_30min_night_of_the_living_dead_evt_0000 @ 0.0s action_event state=observed conf=0.88]
+Man and woman drive through rural landscape, arriving at cemetery.
+
+[dev_30min_night_of_the_living_dead_evt_0001 @ 0.0s causal_link state=inferred conf=0.78]
+Traveling to cemetery leads to discussion of moving mother or grave due to time constraints.
+
+[dev_30min_night_of_the_living_dead_evt_0002 @ 0.0s dialogue_event state=observed conf=0.85]
+Conversation about moving mother or grave, time change, and summer travel plans.
+
+[dev_30min_night_of_the_living_dead_evt_0003 @ 0.0s past_reference state=observed conf=0.82]
+Reference to previous year's wreath and flowers being taken away.
+
+[dev_30min_night_of_the_living_dead_evt_0004 @ 0.0s person_appearance state=observed conf=0.92]
+Man and woman appear in car, man driving, woman seated beside him.
+
+[dev_30min_night_of_the_living_dead_evt_0005 @ 0.0s scene_state state=observed conf=0.95]
+Black-and-white rural road scene with cemetery in background, transitioning to car interior.
+
+[dev_30min_night_of_the_living_dead_evt_0006 @ 300.0s person_appearance state=observed conf=0.85]
+Man in suit and glasses appears outdoors, looking upward.
+
+[dev_30min_night_of_the_living_dead_evt_0007 @ 324.0s dialogue_event state=observed conf=0.75]
+Person speaks about praying for church and childhood memories.
+
+[dev_30min_night_of_the_living_dead_evt_0008 @ 356.0s dialogue_event state=observed conf=0.7]
+Person warns another to stop, accusing them of being ignorant.
+
+[dev_30min_night_of_the_living_dead_evt_0009 @ 371.0s action_event state=observed conf=0.8]
+Woman in coat walks through cemetery, then is suddenly grabbed.
+
+[dev_30min_night_of_the_living_dead_evt_0010 @ 428.0s scene_state state=observed conf=0.7]
+Woman leans against gravestone, looking distressed.
+
+[dev_30min_night_of_the_living_dead_evt_0011 @ 628.0s person_appearance state=observed conf=0.85]
+Woman enters dimly lit room, then exits as object lies on floor.
+
+[dev_30min_night_of_the_living_dead_evt_0012 @ 714.0s action_event state=observed conf=0.78]
+Person carries heavy object outdoors, then drops it indoors.
+
+[dev_30min_night_of_the_living_dead_evt_0013 @ 828.0s person_appearance state=observed conf=0.87]
+Man enters room, then speaks on phone.
+
+[dev_30min_night_of_the_living_dead_evt_0014 @ 829.0s dialogue_event state=observed conf=0.92]
+Speaker reassures, saying 'Don't worry about him I have a lot more.'
+
+[dev_30min_night_of_the_living_dead_evt_0015 @ 840.0s causal_link state=inferred conf=0.81]
+Fireworks and thunderstorm occur as characters flee outdoors.
+
+[dev_30min_night_of_the_living_dead_evt_0016 @ 842.0s prediction state=inferred conf=0.75]
+Speaker guesses pot is locked, implying need to retrieve it.
+
+[dev_30min_night_of_the_living_dead_evt_0017 @ 900.0s person_appearance state=observed conf=0.8]
+Person appears in shadowy doorway, hand touching wall.
+
+[dev_30min_night_of_the_living_dead_evt_0018 @ 942.0s action_event state=observed conf=0.7]
+Person moves quickly, possibly exiting or entering.
+
+[dev_30min_night_of_the_living_dead_evt_0019 @ 999.0s scene_state state=observed conf=0.9]
+Vehicle headlights illuminate dark scene; person lies motionless.
+
+[dev_30min_night_of_the_living_dead_evt_0020 @ 1054.0s dialogue_event state=observed conf=0.6]
+Person says 'I had.' while lying on ground.
+
+[dev_30min_night_of_the_living_dead_evt_0021 @ 1057.0s action_event state=observed conf=0.8]
+Person walks over body; another lies motionless on ground.
+
+[dev_30min_night_of_the_living_dead_evt_0022 @ 1114.0s scene_state state=observed conf=0.7]
+Person struggles on ground, then stands upright in dim light.
+
+[dev_30min_night_of_the_living_dead_evt_0023 @ 1142.0s person_appearance state=observed conf=0.8]
+Woman in trench coat appears, then enters building.
+
+[dev_30min_night_of_the_living_dead_evt_0024 @ 1252.0s dialogue_event state=observed conf=0.85]
+Man instructs woman to fetch wood to board up windows and doors for safety.
+
+[dev_30min_night_of_the_living_dead_evt_0025 @ 1285.0s action_event state=observed conf=0.78]
+Man and woman interact closely, then woman stands near fireplace in living room.
+
+[dev_30min_night_of_the_living_dead_evt_0026 @ 1342.0s scene_state state=observed conf=0.72]
+Scene briefly blurred, then man begins gathering wood in kitchen.
+
+[dev_30min_night_of_the_living_dead_evt_0027 @ 1371.0s action_event state=observed conf=0.82]
+Man gathers wood; woman retrieves a bundle, holding it near door.
+
+[dev_30min_night_of_the_living_dead_evt_0028 @ 1428.0s action_event state=observed conf=0.75]
+Man uses hammer to secure wood to wall; woman watches closely.
+
+[dev_30min_night_of_the_living_dead_evt_0029 @ 1448.0s dialogue_event state=observed conf=0.88]
+Woman expresses fear, saying 'Your face I got cold feet and feet and stuff.'
+
+[dev_30min_night_of_the_living_dead_evt_0030 @ 1503.0s person_appearance state=observed conf=0.85]
+Woman in trench coat interacts with large white dog in room.
+
+[dev_30min_night_of_the_living_dead_evt_0031 @ 1530.0s action_event state=observed conf=0.75]
+Woman moves quickly through room, disturbing furniture.
+
+[dev_30min_night_of_the_living_dead_evt_0032 @ 1555.0s dialogue_event state=observed conf=0.9]
+Narrator says 'I want to live' as truck approaches.
+
+[dev_30min_night_of_the_living_dead_evt_0033 @ 1590.0s scene_state state=observed conf=0.8]
+Diner is empty and surrounded by unseen entities.
+
+[dev_30min_night_of_the_living_dead_evt_0034 @ 1639.0s action_event state=observed conf=0.7]
+Man drives through crowd; entities scatter like bugs.
+
+[dev_30min_night_of_the_living_dead_evt_0035 @ 1685.0s dialogue_event state=observed conf=0.85]
+Woman recalls father's card and asks for candy.
+
+[dev_30min_night_of_the_living_dead_evt_0036 @ 1710.0s dialogue_event state=observed conf=0.8]
+Woman and Johnny discuss lateness and prayer.

@@ -1,0 +1,1075 @@
+{
+  "schema": "engawa-long-video-public-eval-vmme-v1",
+  "dataset": "Video-MME (public evaluation; 900 YouTube videos, 3 questions/video; research use via vid-modeling/videomme mirror)",
+  "dataset_url": "https://huggingface.co/datasets/lmms-eval/Video-MME",
+  "video_mirror": "https://huggingface.co/datasets/vid-modeling/videomme",
+  "subtitle_mirror": "https://huggingface.co/datasets/vid-modeling/videomme/tree/main/subtitle",
+  "selection_rule": "15 videos (5 per 5/15/30-min bucket), 3 questions each; all probed to contain AAC audio + H.264 video; held-out from prompt tuning",
+  "duration_probe": "ffprobe on mirror URLs, 2026-12-19; 15min bucket spans 11.1-17.6 min (two videos at ~14.7 min)",
+  "buckets": {
+    "5min": [
+      {
+        "video_id": "7fnVcXfPe5c",
+        "bucket": "5min",
+        "duration_s": 276.1,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/7fnVcXfPe5c.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/7fnVcXfPe5c.srt",
+        "subtitle_path": "subtitle/7fnVcXfPe5c.srt",
+        "domain": "Knowledge",
+        "sub_category": "Life Tip",
+        "question_categories": [
+          "Action Reasoning",
+          "Object Recognition",
+          "Spatial Perception"
+        ],
+        "questions": [
+          {
+            "question_id": "371-1",
+            "question": "Which option correctly indicates the location of the \"psychological tip\" written in white on the board when illustrating the third suggestion in the video?",
+            "candidates": [
+              "Between \"REMOVE THE FILTER\" and \"THREAD THE CONVERSATION\".",
+              "Below \"THE PRATFALL EFFECT\".",
+              "Between \"THREAD THE CONVERSATION\" and \"THE PRATFALL EFFECT\".",
+              "It can't be recognized in the video."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Below \"THE PRATFALL EFFECT\".",
+            "question_category": "Spatial Perception",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Life Tip"
+          },
+          {
+            "question_id": "371-2",
+            "question": "What does the visualization in the video most closely resemble?",
+            "candidates": [
+              "A holographic projection in a science museum.",
+              "A watercolor painting on a drawing board.",
+              "A chalk painting on a blackboard.",
+              "A digital artwork created using 3D modeling software."
+            ],
+            "correct_choice": 2,
+            "correct_text": "A chalk painting on a blackboard.",
+            "question_category": "Object Recognition",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Life Tip"
+          },
+          {
+            "question_id": "371-3",
+            "question": "What is the purpose of drawing a bifurcated tree when introducing the threading?",
+            "candidates": [
+              "To illustrate multiple possible topics to continue the conversation.",
+              "To show various approaches to get yourself understood.",
+              "To demonstrate the consequences of removing the filter.",
+              "To clarify the importance of expressing yourself."
+            ],
+            "correct_choice": 0,
+            "correct_text": "To illustrate multiple possible topics to continue the conversation.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Life Tip"
+          }
+        ]
+      },
+      {
+        "video_id": "V6ui161NyTg",
+        "bucket": "5min",
+        "duration_s": 356.1,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/V6ui161NyTg.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/V6ui161NyTg.srt",
+        "subtitle_path": "subtitle/V6ui161NyTg.srt",
+        "domain": "Film & Television",
+        "sub_category": "Animation",
+        "question_categories": [
+          "Information Synopsis",
+          "Object Reasoning",
+          "Temporal Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "394-1",
+            "question": "What is the relationship between the two girls in the video?",
+            "candidates": [
+              "They are sisters who care about each other.",
+              "They are  strangers with the same experience.",
+              "They are best friends to each other.",
+              "They are different periods of the same person."
+            ],
+            "correct_choice": 3,
+            "correct_text": "They are different periods of the same person.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Animation"
+          },
+          {
+            "question_id": "394-2",
+            "question": "What kind of story does this video record about the little girl?",
+            "candidates": [
+              "The little girl overcame other people's doubts through continuous efforts and finally realized her dream of painting.",
+              "The little girl accepted help from a stranger and embraced life again.",
+              "The little girl healed herself and walked out of the shadow of school violence.",
+              "The little girl helps others overcome autism through painting."
+            ],
+            "correct_choice": 2,
+            "correct_text": "The little girl healed herself and walked out of the shadow of school violence.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Animation"
+          },
+          {
+            "question_id": "394-3",
+            "question": "In the video, in the little girl's recollection, what is the correct order of the events she experienced?\n(1) Her paintings were disliked by others.\n(2) She was pushed down by others.\n(3) She was forgotten by others when playing hide and seek.\n(4) She was talked about by others while swinging.",
+            "candidates": [
+              "(2)(1)(3)(4).",
+              "(1)(2)(3)(4).",
+              "(3)(2)(1)(4).",
+              "(1)(4)(3)(2)."
+            ],
+            "correct_choice": 1,
+            "correct_text": "(1)(2)(3)(4).",
+            "question_category": "Temporal Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Animation"
+          }
+        ]
+      },
+      {
+        "video_id": "s_TGkDcjBqI",
+        "bucket": "5min",
+        "duration_s": 309.3,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/s_TGkDcjBqI.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/s_TGkDcjBqI.srt",
+        "subtitle_path": "subtitle/s_TGkDcjBqI.srt",
+        "domain": "Knowledge",
+        "sub_category": "Humanity & History",
+        "question_categories": [
+          "Action Reasoning",
+          "Action Recognition",
+          "Counting Problem"
+        ],
+        "questions": [
+          {
+            "question_id": "306-1",
+            "question": "How many princesses flew away when the cowherd approached?",
+            "candidates": [
+              "Eight.",
+              "Seven.",
+              "One.",
+              "Six."
+            ],
+            "correct_choice": 3,
+            "correct_text": "Six.",
+            "question_category": "Counting Problem",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Humanity & History"
+          },
+          {
+            "question_id": "306-2",
+            "question": "What was weaver doing when the cowherd saw her at the first time?",
+            "candidates": [
+              "Taking a shower with her sisters.",
+              "Combing her hair.",
+              "Exploring the countryside.",
+              "Teaching her skills to the villagers."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Combing her hair.",
+            "question_category": "Action Recognition",
+            "ability_proxy": "person_scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Humanity & History"
+          },
+          {
+            "question_id": "306-3",
+            "question": "How did the cowherd use the bull's magic?",
+            "candidates": [
+              "Asked the magpies to form a bridge.",
+              "Hurtled upwards and tried to wade through the stars.",
+              "Plucked a golden hairpin and tore through the sky.",
+              "Hastily placed each child in a basket."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Hurtled upwards and tried to wade through the stars.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Humanity & History"
+          }
+        ]
+      },
+      {
+        "video_id": "e-P5IFTqB98",
+        "bucket": "5min",
+        "duration_s": 355.9,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/e-P5IFTqB98.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/e-P5IFTqB98.srt",
+        "subtitle_path": "subtitle/e-P5IFTqB98.srt",
+        "domain": "Knowledge",
+        "sub_category": "Astronomy",
+        "question_categories": [
+          "Information Synopsis",
+          "Object Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "350-1",
+            "question": "What is the primary topic of the video?",
+            "candidates": [
+              "The history of telescopes.",
+              "The lifecycle of stars.",
+              "The formation and evolution of black holes.",
+              "The dangers of space travel."
+            ],
+            "correct_choice": 2,
+            "correct_text": "The formation and evolution of black holes.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "350-2",
+            "question": "How does the diameter of the black hole S5 0014+81 compare to other distances in space?",
+            "candidates": [
+              "It is roughly equal to the size of the Milky Way.",
+              "It is smaller than the distance from the Sun to Pluto.",
+              "It is about the same as the distance from Earth to the Sun.",
+              "The history of telescopes."
+            ],
+            "correct_choice": 3,
+            "correct_text": "The history of telescopes.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "350-3",
+            "question": "What indicates if we travel inside a black hole for quite a while?",
+            "candidates": [
+              "The black hole has a super size massive.",
+              "The black hole is rotating rapidly.",
+              "The black hole is emitting visible light.",
+              "The black hole has a charged event horizon."
+            ],
+            "correct_choice": 0,
+            "correct_text": "The black hole has a super size massive.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          }
+        ]
+      },
+      {
+        "video_id": "r-ySDrO4uf4",
+        "bucket": "5min",
+        "duration_s": 353.6,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/r-ySDrO4uf4.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/r-ySDrO4uf4.srt",
+        "subtitle_path": "subtitle/r-ySDrO4uf4.srt",
+        "domain": "Film & Television",
+        "sub_category": "Movie & TV Show",
+        "question_categories": [
+          "Action Reasoning",
+          "Action Recognition",
+          "Object Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "406-1",
+            "question": "Who is the smarter one according to the hippo god?",
+            "candidates": [
+              "Both.",
+              "The man in white T-shirt.",
+              "The man in black T-shirt.",
+              "No one."
+            ],
+            "correct_choice": 2,
+            "correct_text": "The man in black T-shirt.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          },
+          {
+            "question_id": "406-2",
+            "question": "What does the hippo god do with the two men's hearts?",
+            "candidates": [
+              "Puts their hearts on the one side of balance.",
+              "Puts their hearts on the two sides of balance respectively.",
+              "Takes their hearts away.",
+              "Puts their hearts on the boat."
+            ],
+            "correct_choice": 0,
+            "correct_text": "Puts their hearts on the one side of balance.",
+            "question_category": "Action Recognition",
+            "ability_proxy": "person_scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          },
+          {
+            "question_id": "406-3",
+            "question": "What does the hippo god decide to do?",
+            "candidates": [
+              "Defeat the two men.",
+              "Send the two men home.",
+              "Help the two men.",
+              "Go back home itself."
+            ],
+            "correct_choice": 2,
+            "correct_text": "Help the two men.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          }
+        ]
+      }
+    ],
+    "15min": [
+      {
+        "video_id": "sf4qRY3h_eo",
+        "bucket": "15min",
+        "duration_s": 881.5,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/sf4qRY3h_eo.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/sf4qRY3h_eo.srt",
+        "subtitle_path": "subtitle/sf4qRY3h_eo.srt",
+        "domain": "Knowledge",
+        "sub_category": "Astronomy",
+        "question_categories": [
+          "Counting Problem",
+          "OCR Problems",
+          "Spatial Perception"
+        ],
+        "questions": [
+          {
+            "question_id": "343-1",
+            "question": "Approximately how much time does the rocket in the video take from launch to when it reaches 1000km/h?",
+            "candidates": [
+              "1min5s.",
+              "55s.",
+              "57s.",
+              "1min30s."
+            ],
+            "correct_choice": 1,
+            "correct_text": "55s.",
+            "question_category": "OCR Problems",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "343-2",
+            "question": "In the middle of the video, what is recorded on the shown below the video?",
+            "candidates": [
+              "Spaceship cruise.",
+              "Satellite cruise.",
+              "The process of the rocket's reverse thrust landing.",
+              "Rocket launching process."
+            ],
+            "correct_choice": 2,
+            "correct_text": "The process of the rocket's reverse thrust landing.",
+            "question_category": "Spatial Perception",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "343-3",
+            "question": "How many times are rocket part separations shown in the video?",
+            "candidates": [
+              "3.",
+              "2.",
+              "4.",
+              "1."
+            ],
+            "correct_choice": 0,
+            "correct_text": "3.",
+            "question_category": "Counting Problem",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          }
+        ]
+      },
+      {
+        "video_id": "MZdvZBy1bE8",
+        "bucket": "15min",
+        "duration_s": 879.3,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/MZdvZBy1bE8.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/MZdvZBy1bE8.srt",
+        "subtitle_path": "subtitle/MZdvZBy1bE8.srt",
+        "domain": "Artistic Performance",
+        "sub_category": "Magic Show",
+        "question_categories": [
+          "Action Recognition",
+          "Information Synopsis",
+          "Temporal Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "500-1",
+            "question": "According to this video, in which order do the following events happen?\n(a) The magician pulls a card out of his phone.\n(b) The magician pulls the silk through the middle of the screen.\n(c) The phone goes inside the bottle.\n(d) The magician visually removes the torchlight from his phone.\n(e) The icons fall off the screen onto the magician's hand.",
+            "candidates": [
+              "(a)(b)(c)(d)(e).",
+              "(a)(c)(d)(b)(e).",
+              "(a)(e)(c)(b)(d).",
+              "(a)(b)(e)(c)(d)."
+            ],
+            "correct_choice": 3,
+            "correct_text": "(a)(b)(e)(c)(d).",
+            "question_category": "Temporal Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Magic Show"
+          },
+          {
+            "question_id": "500-2",
+            "question": "What is the bonus trick?",
+            "candidates": [
+              "The magician pulls the silk through the middle of the screen.",
+              "The magician visually removes the torchlight from his phone.",
+              "The magician pulls a card out of his phone.",
+              "The icons fall off the screen onto the magician's hand."
+            ],
+            "correct_choice": 1,
+            "correct_text": "The magician visually removes the torchlight from his phone.",
+            "question_category": "Action Recognition",
+            "ability_proxy": "person_scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Magic Show"
+          },
+          {
+            "question_id": "500-3",
+            "question": "What is this video mainly about?",
+            "candidates": [
+              "It teaches five visual cards magic tricks anyone can do.",
+              "It teaches six visual dice magic tricks anyone can do.",
+              "It teaches nine visual phone magic tricks anyone can do.",
+              "It teaches three visual rubber magic tricks anyone can do."
+            ],
+            "correct_choice": 2,
+            "correct_text": "It teaches nine visual phone magic tricks anyone can do.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Magic Show"
+          }
+        ]
+      },
+      {
+        "video_id": "ZCFkWDdmXG8",
+        "bucket": "15min",
+        "duration_s": 1053.7,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/ZCFkWDdmXG8.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/ZCFkWDdmXG8.srt",
+        "subtitle_path": "subtitle/ZCFkWDdmXG8.srt",
+        "domain": "Knowledge",
+        "sub_category": "Finance & Commerce",
+        "question_categories": [
+          "Information Synopsis",
+          "Object Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "336-1",
+            "question": "Which of the following investment strategies does Warren Buffet advocate for in the video?",
+            "candidates": [
+              "Picking individual stocks based on careful analysis of company financials.",
+              "Investing in a diverse range of companies through a low-cost index fund.",
+              "Engaging in short-term trading to capitalize on market fluctuations.",
+              "Investing in socially responsible companies that prioritize environmental sustainability."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Investing in a diverse range of companies through a low-cost index fund.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Finance & Commerce"
+          },
+          {
+            "question_id": "336-2",
+            "question": "The video mentions a potential risk associated with focusing solely on short-term stock price performance. What is this risk?",
+            "candidates": [
+              "Technology companies may dominate the stock market, pushing out traditional businesses.",
+              "Investors may lose confidence in the stock market, leading to a crash.",
+              "The government may intervene with regulations to control corporate behavior.",
+              "Companies may neglect long-term investments that benefit the overall economy."
+            ],
+            "correct_choice": 3,
+            "correct_text": "Companies may neglect long-term investments that benefit the overall economy.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Finance & Commerce"
+          },
+          {
+            "question_id": "336-3",
+            "question": "The video highlights a disparity between a booming stock market and other economic indicators. Which of the following best exemplifies this disparity?",
+            "candidates": [
+              "The Dow Jones Industrial Average reaches record highs while wages remain stagnant.",
+              "Companies invest heavily in research and development, leading to rapid GDP growth.",
+              "The S&P 500 experiences a slight dip while unemployment rates significantly decrease.",
+              "Investors eagerly participate in IPOs, boosting overall family net worth."
+            ],
+            "correct_choice": 0,
+            "correct_text": "The Dow Jones Industrial Average reaches record highs while wages remain stagnant.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Knowledge",
+            "sub_category": "Finance & Commerce"
+          }
+        ]
+      },
+      {
+        "video_id": "QopYbLq-zIQ",
+        "bucket": "15min",
+        "duration_s": 773.6,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/QopYbLq-zIQ.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/QopYbLq-zIQ.srt",
+        "subtitle_path": "subtitle/QopYbLq-zIQ.srt",
+        "domain": "Artistic Performance",
+        "sub_category": "Variety Show",
+        "question_categories": [
+          "OCR Problems",
+          "Object Recognition",
+          "Temporal Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "508-1",
+            "question": "Based on the video, what is the order in which the host tastes the sandwiches made by the contestants?\n(1) Owen; (2) Salt Hank; (3) Albert",
+            "candidates": [
+              "(1)(3)(2).",
+              "(2)(3)(1).",
+              "(3)(2)(1).",
+              "(1)(2)(3)."
+            ],
+            "correct_choice": 1,
+            "correct_text": "(2)(3)(1).",
+            "question_category": "Temporal Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Variety Show"
+          },
+          {
+            "question_id": "508-2",
+            "question": "Based on the video, who won the sandwich competition?",
+            "candidates": [
+              "Salt Hank.",
+              "Owen.",
+              "Cannot determine.",
+              "Albert."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Owen.",
+            "question_category": "Object Recognition",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Variety Show"
+          },
+          {
+            "question_id": "508-3",
+            "question": "What is the name of the program in the video?",
+            "candidates": [
+              "Ultimate Sandwich.",
+              "Gordon Ramsay.",
+              "Best Sandwich.",
+              "Idiot Sandwich."
+            ],
+            "correct_choice": 3,
+            "correct_text": "Idiot Sandwich.",
+            "question_category": "OCR Problems",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Artistic Performance",
+            "sub_category": "Variety Show"
+          }
+        ]
+      },
+      {
+        "video_id": "hjNX33W-99I",
+        "bucket": "15min",
+        "duration_s": 668.6,
+        "duration_category": "medium",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/hjNX33W-99I.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/hjNX33W-99I.srt",
+        "subtitle_path": "subtitle/hjNX33W-99I.srt",
+        "domain": "Film & Television",
+        "sub_category": "Movie & TV Show",
+        "question_categories": [
+          "Action Reasoning",
+          "Object Reasoning",
+          "Temporal Perception"
+        ],
+        "questions": [
+          {
+            "question_id": "405-1",
+            "question": "Based on the video, the man who leaves with the female protagonist is actually?",
+            "candidates": [
+              "A pilot.",
+              "A millionaire.",
+              "An actor.",
+              "A bum."
+            ],
+            "correct_choice": 1,
+            "correct_text": "A millionaire.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          },
+          {
+            "question_id": "405-2",
+            "question": "When in the video does the female protagonist wear a green dress?",
+            "candidates": [
+              "She never wears a green dress.",
+              "In the beginning of the video.",
+              "In the middle of the video.",
+              "In the latter part of the video."
+            ],
+            "correct_choice": 3,
+            "correct_text": "In the latter part of the video.",
+            "question_category": "Temporal Perception",
+            "ability_proxy": "other",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          },
+          {
+            "question_id": "405-3",
+            "question": "Why does the female protagonist pay a bum to accompany her for a day at the beginning of the video?",
+            "candidates": [
+              "For fun.",
+              "Because she fell in love with the bum.",
+              "she wants to teach her parents a lesson.",
+              "Because she recognizes the bum is actually a millionaire."
+            ],
+            "correct_choice": 2,
+            "correct_text": "she wants to teach her parents a lesson.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_medium",
+            "domain": "Film & Television",
+            "sub_category": "Movie & TV Show"
+          }
+        ]
+      }
+    ],
+    "30min": [
+      {
+        "video_id": "lAgwMGRvJrM",
+        "bucket": "30min",
+        "duration_s": 1803.0,
+        "duration_category": "long",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/lAgwMGRvJrM.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/lAgwMGRvJrM.srt",
+        "subtitle_path": "subtitle/lAgwMGRvJrM.srt",
+        "domain": "Knowledge",
+        "sub_category": "Astronomy",
+        "question_categories": [
+          "Information Synopsis",
+          "Object Reasoning",
+          "Temporal Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "642-1",
+            "question": "What subject is central to the content of the video?",
+            "candidates": [
+              "The formation and evolution of stellar nurseries.",
+              "An exploration of the varied subclasses of supernovae phenomena.",
+              "The impact of dark matter on galactic rotation curves.",
+              "The mechanisms behind pulsar emission."
+            ],
+            "correct_choice": 1,
+            "correct_text": "An exploration of the varied subclasses of supernovae phenomena.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "642-2",
+            "question": "What is the order in which the following is introduced in the video?\n① SN-1987A\n② Type 1a Supernova\n③ Kilonova",
+            "candidates": [
+              "①③②.",
+              "②③①.",
+              "①②③.",
+              "③①②."
+            ],
+            "correct_choice": 2,
+            "correct_text": "①②③.",
+            "question_category": "Temporal Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          },
+          {
+            "question_id": "642-3",
+            "question": "What was Fritz Zwicky's significant contribution as highlighted in the video?",
+            "candidates": [
+              "He discovered the existence of dark matter through observations of galaxy clusters.",
+              "He invented the Schmidt telescope, which revolutionized astronomical observation.",
+              "He was the first to propose the theory of neutron stars as remnants of supernova explosions.",
+              "He developed the system for classifying supernovae based on their spectral characteristics."
+            ],
+            "correct_choice": 3,
+            "correct_text": "He developed the system for classifying supernovae based on their spectral characteristics.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Astronomy"
+          }
+        ]
+      },
+      {
+        "video_id": "H8fGd3fCJbg",
+        "bucket": "30min",
+        "duration_s": 1805.0,
+        "duration_category": "long",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/H8fGd3fCJbg.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/H8fGd3fCJbg.srt",
+        "subtitle_path": "subtitle/H8fGd3fCJbg.srt",
+        "domain": "Knowledge",
+        "sub_category": "Literature & Art",
+        "question_categories": [
+          "Action Recognition",
+          "Object Reasoning",
+          "Temporal Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "611-1",
+            "question": "Based on the video, what is not true about the artwork \"Apollo and Daphne\"?",
+            "candidates": [
+              "Apollo didn't touch Daphne's skin physically.",
+              "Apollo tried to grab Daphne.",
+              "Apollo had curly hair in the sculpture.",
+              "Daphne's fingertips took root."
+            ],
+            "correct_choice": 3,
+            "correct_text": "Daphne's fingertips took root.",
+            "question_category": "Action Recognition",
+            "ability_proxy": "person_scene_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Literature & Art"
+          },
+          {
+            "question_id": "611-2",
+            "question": "As depicted in the video, in what order does the author present Bernini's four masterpieces created for Borghese in a single scene?",
+            "candidates": [
+              "\"The rape of  Persephone\", \"Apollo and Daphne\", \"David\" and \"Aeneas, Anchises, and Ascanius fleeing Troy\".",
+              "\"David\", \"Aeneas, Anchises, and Ascanius fleeing Troy\", \"Apollo and Daphne\" and \"The rape of  Persephone\".",
+              "\"Apollo and Daphne\", \"Aeneas, Anchises, and Ascanius fleeing Troy\", \"David\" and \"The rape of  Persephone\".",
+              "\"Aeneas, Anchises, and Ascanius fleeing Troy\", \"David\", \"The rape of  Persephone\" and \"Apollo and Daphne\"."
+            ],
+            "correct_choice": 3,
+            "correct_text": "\"Aeneas, Anchises, and Ascanius fleeing Troy\", \"David\", \"The rape of  Persephone\" and \"Apollo and Daphne\".",
+            "question_category": "Temporal Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Literature & Art"
+          },
+          {
+            "question_id": "611-3",
+            "question": "What is true about Bernini's David as described in the video?",
+            "candidates": [
+              "David opened his mouth slightly to breathe better.",
+              "David tried to kill the youth Acis in the statue.",
+              "Bernini's David portrayed the biblical hero in contemplation.",
+              "The contrast between the two famous \"David\" showed the move from Renaissance to Baroque."
+            ],
+            "correct_choice": 3,
+            "correct_text": "The contrast between the two famous \"David\" showed the move from Renaissance to Baroque.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Literature & Art"
+          }
+        ]
+      },
+      {
+        "video_id": "eqJPDJr_irE",
+        "bucket": "30min",
+        "duration_s": 1996.3,
+        "duration_category": "long",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/eqJPDJr_irE.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/eqJPDJr_irE.srt",
+        "subtitle_path": "subtitle/eqJPDJr_irE.srt",
+        "domain": "Knowledge",
+        "sub_category": "Law",
+        "question_categories": [
+          "Action Reasoning",
+          "Information Synopsis"
+        ],
+        "questions": [
+          {
+            "question_id": "663-1",
+            "question": "What does the man in the first case in the video go to jail for?",
+            "candidates": [
+              "Failing to pay child support.",
+              "Failing to pay family maintenance.",
+              "Family violence against wife and child.",
+              "Failing to pay children's school fees."
+            ],
+            "correct_choice": 0,
+            "correct_text": "Failing to pay child support.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Law"
+          },
+          {
+            "question_id": "663-2",
+            "question": "What does the lady in the first case in the video do?",
+            "candidates": [
+              "She knows that the man is the biological father of her two sons and sends him to prison for failing to pay child support for them.",
+              "She gives her two children to the man to raise and sends him to jail for not paying child support.",
+              "She mistakenly believed that the man was her son's biological father, so when she discovered that he had not paid child support, she chose to call the police, which led to his arrest.",
+              "She knows the man isn't her son's real father, but still put him in jail for not paying child support."
+            ],
+            "correct_choice": 3,
+            "correct_text": "She knows the man isn't her son's real father, but still put him in jail for not paying child support.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Law"
+          },
+          {
+            "question_id": "663-3",
+            "question": "What is the main focus of the argument in the second case based on the content of the video?",
+            "candidates": [
+              "Whether the man is the biological father of his son.",
+              "Whether the man is the biological father of twins.",
+              "Whether the man is the unfaithful to his wife in marriage.",
+              "Whether the man is the biological father of his daughter."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Whether the man is the biological father of twins.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Law"
+          }
+        ]
+      },
+      {
+        "video_id": "P69idA8JO98",
+        "bucket": "30min",
+        "duration_s": 2002.4,
+        "duration_category": "long",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/P69idA8JO98.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/P69idA8JO98.srt",
+        "subtitle_path": "subtitle/P69idA8JO98.srt",
+        "domain": "Artistic Performance",
+        "sub_category": "Stage Play",
+        "question_categories": [
+          "Action Reasoning",
+          "Action Recognition"
+        ],
+        "questions": [
+          {
+            "question_id": "786-1",
+            "question": "How does Snow White come to meet the seven miners?",
+            "candidates": [
+              "She is on a quest to find a hidden treasure.",
+              "She is kidnapped by the miners from her castle.",
+              "She is sent to the forest by her wicked stepmother and finds their home.",
+              "She wanders into the forest out of curiosity and stumbles upon their cottage."
+            ],
+            "correct_choice": 2,
+            "correct_text": "She is sent to the forest by her wicked stepmother and finds their home.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Artistic Performance",
+            "sub_category": "Stage Play"
+          },
+          {
+            "question_id": "786-2",
+            "question": "What is the Queen's fate in the video?",
+            "candidates": [
+              "She is trapped on a cliff and meets her end by a falling boulder.",
+              "She is overthrown by the miners and banished from the kingdom.",
+              "She is forgiven by Snow White and reforms her ways.",
+              "She flees the kingdom to seek power elsewhere."
+            ],
+            "correct_choice": 0,
+            "correct_text": "She is trapped on a cliff and meets her end by a falling boulder.",
+            "question_category": "Action Recognition",
+            "ability_proxy": "person_scene_proxy",
+            "level": "vmme_long",
+            "domain": "Artistic Performance",
+            "sub_category": "Stage Play"
+          },
+          {
+            "question_id": "786-3",
+            "question": "What inference can be made about the actress on her interactions in the video?",
+            "candidates": [
+              "She won the friendship of the miners and the creatures of the forest.",
+              "She was a skilled princess who fights for justice.",
+              "She has magic that helps her control nature.",
+              "She was a musician known throughout the country."
+            ],
+            "correct_choice": 0,
+            "correct_text": "She won the friendship of the miners and the creatures of the forest.",
+            "question_category": "Action Reasoning",
+            "ability_proxy": "causal_past_proxy",
+            "level": "vmme_long",
+            "domain": "Artistic Performance",
+            "sub_category": "Stage Play"
+          }
+        ]
+      },
+      {
+        "video_id": "5LU_XY0z2ZY",
+        "bucket": "30min",
+        "duration_s": 1955.9,
+        "duration_category": "long",
+        "video_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/data/5LU_XY0z2ZY.mp4",
+        "subtitle_url": "https://huggingface.co/datasets/vid-modeling/videomme/resolve/main/subtitle/5LU_XY0z2ZY.srt",
+        "subtitle_path": "subtitle/5LU_XY0z2ZY.srt",
+        "domain": "Knowledge",
+        "sub_category": "Biology & Medicine",
+        "question_categories": [
+          "Information Synopsis",
+          "Object Reasoning"
+        ],
+        "questions": [
+          {
+            "question_id": "621-1",
+            "question": "What is the theme of the video?",
+            "candidates": [
+              "Enhancing metabolic health as a strategy to combat Alzheimer's disease.",
+              "Research progress and application prospects of beta-amyloid as a therapeutic target for Alzheimer's disease.",
+              "Failed attempts to eradicate Alzheimer's disease through current medical treatments.",
+              "Research on how human behavioural science can be used to improve cognitive performance and its potential as a strategy to combat Alzheimer's disease."
+            ],
+            "correct_choice": 0,
+            "correct_text": "Enhancing metabolic health as a strategy to combat Alzheimer's disease.",
+            "question_category": "Information Synopsis",
+            "ability_proxy": "scene_past_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Biology & Medicine"
+          },
+          {
+            "question_id": "621-2",
+            "question": "What could be the key to truly combating and even preventing the disease that the video mainly talks about?",
+            "candidates": [
+              "Enhanced research into drugs that specifically target beta-amyloid proteins may hold the key to treating Alzheimer's disease.",
+              "Enhance metabolic health.",
+              "Increased investment in research and development of new brain surgeries.",
+              "Innovate on traditional cognitive therapy exercises."
+            ],
+            "correct_choice": 1,
+            "correct_text": "Enhance metabolic health.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Biology & Medicine"
+          },
+          {
+            "question_id": "621-3",
+            "question": "What could we do in our daily life to help prevent the disease that the video mainly talks about?",
+            "candidates": [
+              "Adopting a low-carb diet and incorporating daily exercise.",
+              "Cultivating a positive mindset and scheduling regular health checkups.",
+              "Ensuring proper intake of healthcare products and maintaining a balanced diet.",
+              "Optimizing sleep patterns to enhance brain activity."
+            ],
+            "correct_choice": 0,
+            "correct_text": "Adopting a low-carb diet and incorporating daily exercise.",
+            "question_category": "Object Reasoning",
+            "ability_proxy": "scene_proxy",
+            "level": "vmme_long",
+            "domain": "Knowledge",
+            "sub_category": "Biology & Medicine"
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "n_videos": 15,
+    "n_questions": 45,
+    "questions_per_bucket": {
+      "5min": 15,
+      "15min": 15,
+      "30min": 15
+    },
+    "question_categories": {
+      "Spatial Perception": 2,
+      "Object Recognition": 2,
+      "Action Reasoning": 8,
+      "Object Reasoning": 11,
+      "Information Synopsis": 7,
+      "Temporal Reasoning": 5,
+      "Counting Problem": 2,
+      "Action Recognition": 5,
+      "OCR Problems": 2,
+      "Temporal Perception": 1
+    },
+    "ability_proxy": {
+      "scene_proxy": 19,
+      "causal_past_proxy": 13,
+      "scene_past_proxy": 7,
+      "person_scene_proxy": 5,
+      "other": 1
+    }
+  }
+}

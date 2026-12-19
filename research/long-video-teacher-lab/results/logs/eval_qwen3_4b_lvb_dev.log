@@ -1,0 +1,17 @@
+[23:25:24] JOB qwen3_4b_lvb_dev: model=qwen3_4b tasks=116 conditions=['frames32_full', 'frames32'] datasets=['lvb', 'dev']
+[23:25:24] pending tasks: 116 (already done 0)
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+[23:26:06] loaded qwen3_4b (Qwen/Qwen3-VL-4B-Instruct, quant=None) in 42.1s; vram_alloc=8.94GB vram_reserved=8.99GB
+[23:26:55] progress 10/116 total=10 acc=0.700 last10_acc=0.700 elapsed=49.0s
+[23:28:15] progress 20/116 total=20 acc=0.500 last10_acc=0.300 elapsed=129.2s
+[23:29:26] progress 30/116 total=30 acc=0.467 last10_acc=0.400 elapsed=200.3s
+[23:30:51] progress 40/116 total=40 acc=0.500 last10_acc=0.600 elapsed=284.7s
+[23:31:25] progress 50/116 total=50 acc=0.540 last10_acc=0.700 elapsed=319.5s
+[23:32:00] progress 60/116 total=60 acc=0.533 last10_acc=0.500 elapsed=354.2s
+[23:32:37] progress 70/116 total=70 acc=0.514 last10_acc=0.400 elapsed=390.8s
+[23:33:12] progress 80/116 total=80 acc=0.537 last10_acc=0.700 elapsed=425.8s
+[23:33:46] progress 90/116 total=90 acc=0.578 last10_acc=0.900 elapsed=459.6s
+[23:34:44] progress 100/116 total=100 acc=0.610 last10_acc=0.900 elapsed=517.7s
+[23:35:10] progress 110/116 total=110 acc=0.636 last10_acc=0.900 elapsed=543.7s
+[23:35:36] progress 116/116 total=116 acc=0.647 last10_acc=0.800 elapsed=569.8s
+[23:35:36] EVAL_DONE {"job_id": "qwen3_4b_lvb_dev", "n_predictions": 116, "elapsed_s": 570.4, "summary_all": {"all": {"n": 116, "correct": 75, "invalid": 0, "accuracy": 0.6466}}}

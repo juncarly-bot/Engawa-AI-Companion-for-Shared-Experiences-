@@ -1,0 +1,2180 @@
+{
+  "schema": "engawa-long-video-summary-metrics-v1",
+  "eval_jobs": [
+    {
+      "file": "eval_qwen25_3b_lvb_dev_full.json",
+      "job_id": "qwen25_3b_lvb_dev_full",
+      "model": "qwen25_3b",
+      "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "params_b": 3.8,
+      "quant": null,
+      "gpu_name": "Tesla T4",
+      "load_time_s": 35.1,
+      "conditions": [
+        "frames32_full"
+      ],
+      "datasets": [
+        "lvb",
+        "dev"
+      ],
+      "n_predictions": 58,
+      "model_extra": {
+        "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "family": "qwen2_5_vl",
+        "quant": null,
+        "load_time_s": 35.1,
+        "gpu_name": "Tesla T4"
+      }
+    },
+    {
+      "file": "eval_qwen25_3b_vmme_ablation.json",
+      "job_id": "qwen25_3b_vmme_ablation",
+      "model": "qwen25_3b",
+      "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "params_b": 3.8,
+      "quant": null,
+      "gpu_name": "Tesla T4",
+      "load_time_s": 34.3,
+      "conditions": [
+        "frames8",
+        "frames16",
+        "frames32",
+        "frames64",
+        "frames32_time",
+        "frames32_subs",
+        "frames32_audio",
+        "frames32_full"
+      ],
+      "datasets": [
+        "vmme"
+      ],
+      "n_predictions": 360,
+      "model_extra": {
+        "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "family": "qwen2_5_vl",
+        "quant": null,
+        "load_time_s": 34.3,
+        "gpu_name": "Tesla T4"
+      }
+    },
+    {
+      "file": "eval_qwen3_4b_lvb_dev.json",
+      "job_id": "qwen3_4b_lvb_dev",
+      "model": "qwen3_4b",
+      "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "params_b": 4.0,
+      "quant": null,
+      "gpu_name": "Tesla T4",
+      "load_time_s": 42.1,
+      "conditions": [
+        "frames32_full",
+        "frames32"
+      ],
+      "datasets": [
+        "lvb",
+        "dev"
+      ],
+      "n_predictions": 116,
+      "model_extra": {
+        "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "family": "qwen3_vl",
+        "quant": null,
+        "load_time_s": 42.1,
+        "gpu_name": "Tesla T4"
+      }
+    },
+    {
+      "file": "eval_qwen3_4b_vmme_ablation.json",
+      "job_id": "qwen3_4b_vmme_ablation",
+      "model": "qwen3_4b",
+      "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "params_b": 4.0,
+      "quant": null,
+      "gpu_name": "Tesla T4",
+      "load_time_s": 58.1,
+      "conditions": [
+        "frames8",
+        "frames16",
+        "frames32",
+        "frames64",
+        "frames32_time",
+        "frames32_subs",
+        "frames32_audio",
+        "frames32_full"
+      ],
+      "datasets": [
+        "vmme"
+      ],
+      "n_predictions": 360,
+      "model_extra": {
+        "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "family": "qwen3_vl",
+        "quant": null,
+        "load_time_s": 58.1,
+        "gpu_name": "Tesla T4"
+      }
+    },
+    {
+      "file": "eval_qwen3_8b_compare_full.json",
+      "job_id": "qwen3_8b_compare_full",
+      "model": "qwen3_8b",
+      "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "params_b": 8.0,
+      "quant": null,
+      "gpu_name": "NVIDIA L4",
+      "load_time_s": 84.4,
+      "conditions": [
+        "frames32_full"
+      ],
+      "datasets": [
+        "lvb",
+        "vmme"
+      ],
+      "n_predictions": 85,
+      "model_extra": {
+        "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "family": "qwen3_vl",
+        "quant": null,
+        "load_time_s": 84.4,
+        "gpu_name": "NVIDIA L4"
+      }
+    },
+    {
+      "file": "eval_smolvlm2_2b_compare.json",
+      "job_id": "smolvlm2_2b_compare",
+      "model": "smolvlm2_2b",
+      "hf_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+      "params_b": 2.2,
+      "quant": null,
+      "gpu_name": "Tesla T4",
+      "load_time_s": 39.3,
+      "conditions": [
+        "frames32_full",
+        "frames32"
+      ],
+      "datasets": [
+        "lvb",
+        "vmme"
+      ],
+      "n_predictions": 170,
+      "model_extra": {
+        "hf_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+        "family": "smolvlm2",
+        "quant": null,
+        "load_time_s": 39.3,
+        "gpu_name": "Tesla T4"
+      }
+    }
+  ],
+  "event_qa_jobs": [
+    {
+      "file": "eventqa_evqa_events_qwen3_4b_v1.json",
+      "job_id": "evqa_events_qwen3_4b_v1",
+      "model": {
+        "tag": "qwen3_4b",
+        "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "family": "qwen3_vl",
+        "params_b": 4.0
+      },
+      "n_predictions": 72
+    }
+  ],
+  "n_eval_predictions": 1149,
+  "ablation": {
+    "qwen25_3b": {
+      "lvb": {
+        "frames32_full": {
+          "n": 40,
+          "correct": 24,
+          "accuracy": 0.6,
+          "wilson_low": 0.446,
+          "wilson_high": 0.7365,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 9179.5,
+          "mean_visual_tokens": 4646.4,
+          "mean_prompt_chars": 12470.425,
+          "mean_latency_s": 7.024,
+          "median_latency_s": 7.38,
+          "mean_vram_gb": 9.0
+        }
+      },
+      "vmme": {
+        "frames16": {
+          "n": 45,
+          "correct": 21,
+          "accuracy": 0.4667,
+          "wilson_low": 0.3293,
+          "wilson_high": 0.6092,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 2460.422,
+          "mean_visual_tokens": 2304.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 2.072,
+          "median_latency_s": 2.059,
+          "mean_vram_gb": 8.12
+        },
+        "frames32": {
+          "n": 45,
+          "correct": 23,
+          "accuracy": 0.5111,
+          "wilson_low": 0.37,
+          "wilson_high": 0.6504,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 4796.422,
+          "mean_visual_tokens": 4608.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 4.429,
+          "median_latency_s": 4.429,
+          "mean_vram_gb": 8.59
+        },
+        "frames32_audio": {
+          "n": 45,
+          "correct": 20,
+          "accuracy": 0.4444,
+          "wilson_low": 0.3094,
+          "wilson_high": 0.5882,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 6341.956,
+          "mean_visual_tokens": 4608.0,
+          "mean_prompt_chars": 3049.533,
+          "mean_latency_s": 5.364,
+          "median_latency_s": 5.227,
+          "mean_vram_gb": 9.53
+        },
+        "frames32_full": {
+          "n": 45,
+          "correct": 27,
+          "accuracy": 0.6,
+          "wilson_low": 0.4545,
+          "wilson_high": 0.7298,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 11123.822,
+          "mean_visual_tokens": 4608.0,
+          "mean_prompt_chars": 16068.2,
+          "mean_latency_s": 8.399,
+          "median_latency_s": 8.803,
+          "mean_vram_gb": 9.53
+        },
+        "frames32_subs": {
+          "n": 45,
+          "correct": 25,
+          "accuracy": 0.5556,
+          "wilson_low": 0.4118,
+          "wilson_high": 0.6906,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 9293.222,
+          "mean_visual_tokens": 4608.0,
+          "mean_prompt_chars": 13092.267,
+          "mean_latency_s": 7.02,
+          "median_latency_s": 7.497,
+          "mean_vram_gb": 9.53
+        },
+        "frames32_time": {
+          "n": 45,
+          "correct": 22,
+          "accuracy": 0.4889,
+          "wilson_low": 0.3496,
+          "wilson_high": 0.63,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 5081.489,
+          "mean_visual_tokens": 4608.0,
+          "mean_prompt_chars": 783.733,
+          "mean_latency_s": 4.654,
+          "median_latency_s": 4.617,
+          "mean_vram_gb": 9.53
+        },
+        "frames64": {
+          "n": 45,
+          "correct": 20,
+          "accuracy": 0.4444,
+          "wilson_low": 0.3094,
+          "wilson_high": 0.5882,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 9468.422,
+          "mean_visual_tokens": 9216.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 9.622,
+          "median_latency_s": 9.594,
+          "mean_vram_gb": 9.53
+        },
+        "frames8": {
+          "n": 45,
+          "correct": 16,
+          "accuracy": 0.3556,
+          "wilson_low": 0.2322,
+          "wilson_high": 0.5016,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 1291.422,
+          "mean_visual_tokens": 1152.0,
+          "mean_prompt_chars": 427.667,
+          "mean_latency_s": 1.036,
+          "median_latency_s": 1.038,
+          "mean_vram_gb": 7.88
+        }
+      }
+    },
+    "qwen3_4b": {
+      "lvb": {
+        "frames32": {
+          "n": 40,
+          "correct": 23,
+          "accuracy": 0.575,
+          "wilson_low": 0.4219,
+          "wilson_high": 0.7149,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 3849.05,
+          "mean_visual_tokens": 3617.6,
+          "mean_prompt_chars": 652.8,
+          "mean_latency_s": 3.266,
+          "median_latency_s": 3.232,
+          "mean_vram_gb": 11.5
+        },
+        "frames32_full": {
+          "n": 40,
+          "correct": 20,
+          "accuracy": 0.5,
+          "wilson_low": 0.352,
+          "wilson_high": 0.648,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 8139.7,
+          "mean_visual_tokens": 3617.6,
+          "mean_prompt_chars": 12470.425,
+          "mean_latency_s": 6.823,
+          "median_latency_s": 7.512,
+          "mean_vram_gb": 11.201
+        }
+      },
+      "vmme": {
+        "frames16": {
+          "n": 45,
+          "correct": 23,
+          "accuracy": 0.5111,
+          "wilson_low": 0.37,
+          "wilson_high": 0.6504,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 1937.422,
+          "mean_visual_tokens": 1792.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 1.306,
+          "median_latency_s": 1.302,
+          "mean_vram_gb": 9.536
+        },
+        "frames32": {
+          "n": 45,
+          "correct": 22,
+          "accuracy": 0.4889,
+          "wilson_low": 0.3496,
+          "wilson_high": 0.63,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 3761.422,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 3.006,
+          "median_latency_s": 3.026,
+          "mean_vram_gb": 10.074
+        },
+        "frames32_audio": {
+          "n": 45,
+          "correct": 21,
+          "accuracy": 0.4667,
+          "wilson_low": 0.3293,
+          "wilson_high": 0.6092,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 5306.956,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 3049.533,
+          "mean_latency_s": 4.326,
+          "median_latency_s": 4.029,
+          "mean_vram_gb": 11.38
+        },
+        "frames32_full": {
+          "n": 45,
+          "correct": 31,
+          "accuracy": 0.6889,
+          "wilson_low": 0.5433,
+          "wilson_high": 0.8047,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 10088.822,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 16068.2,
+          "mean_latency_s": 8.908,
+          "median_latency_s": 9.562,
+          "mean_vram_gb": 11.711
+        },
+        "frames32_subs": {
+          "n": 45,
+          "correct": 30,
+          "accuracy": 0.6667,
+          "wilson_low": 0.5207,
+          "wilson_high": 0.7864,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 8258.222,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 13092.267,
+          "mean_latency_s": 6.883,
+          "median_latency_s": 7.578,
+          "mean_vram_gb": 11.286
+        },
+        "frames32_time": {
+          "n": 45,
+          "correct": 21,
+          "accuracy": 0.4667,
+          "wilson_low": 0.3293,
+          "wilson_high": 0.6092,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 4046.489,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 783.733,
+          "mean_latency_s": 3.364,
+          "median_latency_s": 3.353,
+          "mean_vram_gb": 11.18
+        },
+        "frames64": {
+          "n": 45,
+          "correct": 23,
+          "accuracy": 0.5111,
+          "wilson_low": 0.37,
+          "wilson_high": 0.6504,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 7409.422,
+          "mean_visual_tokens": 7168.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 6.634,
+          "median_latency_s": 6.673,
+          "mean_vram_gb": 11.168
+        },
+        "frames8": {
+          "n": 45,
+          "correct": 23,
+          "accuracy": 0.5111,
+          "wilson_low": 0.37,
+          "wilson_high": 0.6504,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 1024.422,
+          "mean_visual_tokens": 896.0,
+          "mean_prompt_chars": 427.667,
+          "mean_latency_s": 0.719,
+          "median_latency_s": 0.66,
+          "mean_vram_gb": 9.266
+        }
+      }
+    },
+    "qwen3_8b": {
+      "lvb": {
+        "frames32_full": {
+          "n": 40,
+          "correct": 22,
+          "accuracy": 0.55,
+          "wilson_low": 0.3983,
+          "wilson_high": 0.6929,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 8139.7,
+          "mean_visual_tokens": 3617.6,
+          "mean_prompt_chars": 12470.425,
+          "mean_latency_s": 3.902,
+          "median_latency_s": 4.271,
+          "mean_vram_gb": 20.148
+        }
+      },
+      "vmme": {
+        "frames32_full": {
+          "n": 45,
+          "correct": 30,
+          "accuracy": 0.6667,
+          "wilson_low": 0.5207,
+          "wilson_high": 0.7864,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 10088.822,
+          "mean_visual_tokens": 3584.0,
+          "mean_prompt_chars": 16068.2,
+          "mean_latency_s": 4.704,
+          "median_latency_s": 4.997,
+          "mean_vram_gb": 20.765
+        }
+      }
+    },
+    "smolvlm2_2b": {
+      "lvb": {
+        "frames32": {
+          "n": 40,
+          "correct": 17,
+          "accuracy": 0.425,
+          "wilson_low": 0.2851,
+          "wilson_high": 0.5781,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 2862.025,
+          "mean_visual_tokens": 2592.0,
+          "mean_prompt_chars": 652.8,
+          "mean_latency_s": 2.323,
+          "median_latency_s": 2.325,
+          "mean_vram_gb": 7.07
+        },
+        "frames32_full": {
+          "n": 40,
+          "correct": 19,
+          "accuracy": 0.475,
+          "wilson_low": 0.3294,
+          "wilson_high": 0.625,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 7256.525,
+          "mean_visual_tokens": 2592.0,
+          "mean_prompt_chars": 12470.425,
+          "mean_latency_s": 3.299,
+          "median_latency_s": 3.526,
+          "mean_vram_gb": 6.714
+        }
+      },
+      "vmme": {
+        "frames32": {
+          "n": 45,
+          "correct": 22,
+          "accuracy": 0.4889,
+          "wilson_low": 0.3496,
+          "wilson_high": 0.63,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "mean_input_tokens": 2810.711,
+          "mean_visual_tokens": 2592.0,
+          "mean_prompt_chars": 428.667,
+          "mean_latency_s": 2.354,
+          "median_latency_s": 2.348,
+          "mean_vram_gb": 7.91
+        },
+        "frames32_full": {
+          "n": 45,
+          "correct": 19,
+          "accuracy": 0.4222,
+          "wilson_low": 0.2897,
+          "wilson_high": 0.567,
+          "invalid": 3,
+          "invalid_rate": 0.0667,
+          "mean_input_tokens": 9531.711,
+          "mean_visual_tokens": 2592.0,
+          "mean_prompt_chars": 16068.2,
+          "mean_latency_s": 4.517,
+          "median_latency_s": 4.67,
+          "mean_vram_gb": 7.434
+        }
+      }
+    }
+  },
+  "dev_narrative": {
+    "qwen25_3b|frames32_full|all=all": {
+      "n": 18,
+      "correct": 16,
+      "accuracy": 0.8889,
+      "wilson_low": 0.672,
+      "wilson_high": 0.969,
+      "mean_latency_s": 5.579
+    },
+    "qwen25_3b|frames32_full|ability=causal": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 5.899
+    },
+    "qwen25_3b|frames32_full|ability=foreshadowing": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 4.951
+    },
+    "qwen25_3b|frames32_full|ability=past": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 5.89
+    },
+    "qwen25_3b|frames32_full|ability=person": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 5.89
+    },
+    "qwen25_3b|frames32_full|ability=prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 4.927
+    },
+    "qwen25_3b|frames32_full|ability=scene": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 5.914
+    },
+    "qwen25_3b|frames32_full|bucket=15min": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "wilson_low": 0.3,
+      "wilson_high": 0.9032,
+      "mean_latency_s": 4.187
+    },
+    "qwen25_3b|frames32_full|bucket=30min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_latency_s": 8.589
+    },
+    "qwen25_3b|frames32_full|bucket=5min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_latency_s": 3.96
+    },
+    "qwen3_4b|frames32|all=all": {
+      "n": 18,
+      "correct": 15,
+      "accuracy": 0.8333,
+      "wilson_low": 0.6078,
+      "wilson_high": 0.9416,
+      "mean_latency_s": 2.954
+    },
+    "qwen3_4b|frames32|ability=causal": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 2.944
+    },
+    "qwen3_4b|frames32|ability=foreshadowing": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 2.962
+    },
+    "qwen3_4b|frames32|ability=past": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 2.95
+    },
+    "qwen3_4b|frames32|ability=person": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 2.964
+    },
+    "qwen3_4b|frames32|ability=prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 2.955
+    },
+    "qwen3_4b|frames32|ability=scene": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 2.948
+    },
+    "qwen3_4b|frames32|bucket=15min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_latency_s": 2.399
+    },
+    "qwen3_4b|frames32|bucket=30min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_latency_s": 4.051
+    },
+    "qwen3_4b|frames32|bucket=5min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_latency_s": 2.412
+    },
+    "qwen3_4b|frames32_full|all=all": {
+      "n": 18,
+      "correct": 17,
+      "accuracy": 0.9444,
+      "wilson_low": 0.7424,
+      "wilson_high": 0.9901,
+      "mean_latency_s": 4.552
+    },
+    "qwen3_4b|frames32_full|ability=causal": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 4.967
+    },
+    "qwen3_4b|frames32_full|ability=foreshadowing": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 3.703
+    },
+    "qwen3_4b|frames32_full|ability=past": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 4.973
+    },
+    "qwen3_4b|frames32_full|ability=person": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 5.003
+    },
+    "qwen3_4b|frames32_full|ability=prediction": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "wilson_low": 0.4385,
+      "wilson_high": 1.0,
+      "mean_latency_s": 3.709
+    },
+    "qwen3_4b|frames32_full|ability=scene": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_latency_s": 4.955
+    },
+    "qwen3_4b|frames32_full|bucket=15min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_latency_s": 3.251
+    },
+    "qwen3_4b|frames32_full|bucket=30min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_latency_s": 7.412
+    },
+    "qwen3_4b|frames32_full|bucket=5min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_latency_s": 2.991
+    }
+  },
+  "event_conversion": {
+    "n_items": 12,
+    "total_valid_events": 215,
+    "total_parsed_events": 216,
+    "all_schema_valid": true,
+    "all_common_projection_valid": true
+  },
+  "jsonschema_validation": {
+    "schema": "engawa-long-video-jsonschema-validation-v1",
+    "validator": "jsonschema 4.26.0 Draft202012Validator",
+    "narrative_schema": "data/narrative_event_schema.json",
+    "common_schema": "../real-world-cognition-lab/stage6/EVENT_SCHEMA.json",
+    "files": [
+      {
+        "file": "51dUUxFOjDE__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 39,
+        "valid": 39,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "51dUUxFOjDE__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 14,
+        "valid": 14,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "9m4wi5gPdHg__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 10,
+        "valid": 10,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "9m4wi5gPdHg__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "GuEptwLiAvs__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 27,
+        "valid": 27,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "GuEptwLiAvs__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 13,
+        "valid": 13,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_15min_sintel__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 20,
+        "valid": 20,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_15min_sintel__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 13,
+        "valid": 13,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_30min_night_of_the_living_dead__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 37,
+        "valid": 37,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_30min_night_of_the_living_dead__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_5min_tears_of_steel__chunked.narrative.jsonl",
+        "kind": "narrative",
+        "events": 6,
+        "valid": 6,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_5min_tears_of_steel__single.narrative.jsonl",
+        "kind": "narrative",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "51dUUxFOjDE__chunked.common.jsonl",
+        "kind": "common",
+        "events": 39,
+        "valid": 39,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "51dUUxFOjDE__single.common.jsonl",
+        "kind": "common",
+        "events": 14,
+        "valid": 14,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "9m4wi5gPdHg__chunked.common.jsonl",
+        "kind": "common",
+        "events": 10,
+        "valid": 10,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "9m4wi5gPdHg__single.common.jsonl",
+        "kind": "common",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "GuEptwLiAvs__chunked.common.jsonl",
+        "kind": "common",
+        "events": 27,
+        "valid": 27,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "GuEptwLiAvs__single.common.jsonl",
+        "kind": "common",
+        "events": 13,
+        "valid": 13,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_15min_sintel__chunked.common.jsonl",
+        "kind": "common",
+        "events": 20,
+        "valid": 20,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_15min_sintel__single.common.jsonl",
+        "kind": "common",
+        "events": 13,
+        "valid": 13,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_30min_night_of_the_living_dead__chunked.common.jsonl",
+        "kind": "common",
+        "events": 37,
+        "valid": 37,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_30min_night_of_the_living_dead__single.common.jsonl",
+        "kind": "common",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_5min_tears_of_steel__chunked.common.jsonl",
+        "kind": "common",
+        "events": 6,
+        "valid": 6,
+        "invalid": 0,
+        "error_samples": []
+      },
+      {
+        "file": "dev_5min_tears_of_steel__single.common.jsonl",
+        "kind": "common",
+        "events": 12,
+        "valid": 12,
+        "invalid": 0,
+        "error_samples": []
+      }
+    ],
+    "totals": {
+      "narrative": {
+        "files": 12,
+        "events": 215,
+        "valid": 215,
+        "invalid": 0
+      },
+      "common": {
+        "files": 12,
+        "events": 215,
+        "valid": 215,
+        "invalid": 0
+      }
+    },
+    "all_valid": true
+  },
+  "event_lite_java": {
+    "schema": "engawa-event-lite-java-v1",
+    "input": "51dUUxFOjDE__chunked.common.jsonl",
+    "input_bytes": 33642,
+    "n_lines": 39,
+    "n_valid": 39,
+    "n_rejected": 0,
+    "parse_errors": 0,
+    "validation_rate": 1.0,
+    "load_validate_index_ms": 27.453,
+    "n_active": 39,
+    "n_entities": 28,
+    "by_type": {
+      "asr_segment": 29,
+      "importance_event": 4,
+      "visual_object": 6
+    },
+    "by_state": {
+      "observed": 39
+    },
+    "benchmarks_ms": {
+      "time_range_median": 0.0038,
+      "time_range_p95": 0.0061,
+      "entity_lookup_median": 0.0006,
+      "type_lookup_median": 0.001,
+      "keyword_scan_median": 0.0483
+    },
+    "scaling": [
+      {
+        "n_events": 39,
+        "index_ms": 0.871,
+        "entity_query_median_ms": 0.0004
+      },
+      {
+        "n_events": 1000,
+        "index_ms": 1.289,
+        "entity_query_median_ms": 0.0027
+      },
+      {
+        "n_events": 5000,
+        "index_ms": 3.273,
+        "entity_query_median_ms": 0.0141
+      },
+      {
+        "n_events": 10000,
+        "index_ms": 7.28,
+        "entity_query_median_ms": 0.03
+      }
+    ],
+    "reject_examples": {}
+  },
+  "event_qa": {
+    "events_chunked|ALL|ALL": {
+      "n": 26,
+      "correct": 20,
+      "accuracy": 0.7692,
+      "wilson_low": 0.5795,
+      "wilson_high": 0.8897,
+      "mean_input_tokens": 7366.308,
+      "mean_latency_s": 5.085
+    },
+    "events_chunked|dev|15min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_input_tokens": 6350.333,
+      "mean_latency_s": 3.853
+    },
+    "events_chunked|dev|30min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_input_tokens": 12089.667,
+      "mean_latency_s": 9.505
+    },
+    "events_chunked|dev|5min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_input_tokens": 2015.833,
+      "mean_latency_s": 0.973
+    },
+    "events_chunked|lvb|15min": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615,
+      "mean_input_tokens": 8592.667,
+      "mean_latency_s": 5.57
+    },
+    "events_chunked|lvb|30min": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_input_tokens": 12087.667,
+      "mean_latency_s": 8.808
+    },
+    "events_chunked|lvb|5min": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "wilson_low": 0.3424,
+      "wilson_high": 1.0,
+      "mean_input_tokens": 3374.0,
+      "mean_latency_s": 1.543
+    },
+    "events_single|ALL|ALL": {
+      "n": 26,
+      "correct": 17,
+      "accuracy": 0.6538,
+      "wilson_low": 0.4622,
+      "wilson_high": 0.8059,
+      "mean_input_tokens": 4086.654,
+      "mean_latency_s": 2.258
+    },
+    "events_single|dev|15min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_input_tokens": 4096.333,
+      "mean_latency_s": 2.34
+    },
+    "events_single|dev|30min": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "wilson_low": 0.1876,
+      "wilson_high": 0.8124,
+      "mean_input_tokens": 3959.667,
+      "mean_latency_s": 2.182
+    },
+    "events_single|dev|5min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_input_tokens": 3954.833,
+      "mean_latency_s": 2.072
+    },
+    "events_single|lvb|15min": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615,
+      "mean_input_tokens": 4345.667,
+      "mean_latency_s": 2.317
+    },
+    "events_single|lvb|30min": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_input_tokens": 4329.667,
+      "mean_latency_s": 2.451
+    },
+    "events_single|lvb|5min": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "wilson_low": 0.3424,
+      "wilson_high": 1.0,
+      "mean_input_tokens": 4081.0,
+      "mean_latency_s": 2.42
+    },
+    "subtitles|ALL|ALL": {
+      "n": 20,
+      "correct": 15,
+      "accuracy": 0.75,
+      "wilson_low": 0.5313,
+      "wilson_high": 0.8881,
+      "mean_input_tokens": 2800.2,
+      "mean_latency_s": 1.555
+    },
+    "subtitles|dev|30min": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0,
+      "wilson_low": 0.6097,
+      "wilson_high": 1.0,
+      "mean_input_tokens": 2513.667,
+      "mean_latency_s": 1.275
+    },
+    "subtitles|dev|5min": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_low": 0.4365,
+      "wilson_high": 0.9699,
+      "mean_input_tokens": 634.833,
+      "mean_latency_s": 0.355
+    },
+    "subtitles|lvb|15min": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.5615,
+      "mean_input_tokens": 5025.667,
+      "mean_latency_s": 3.127
+    },
+    "subtitles|lvb|30min": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6667,
+      "wilson_low": 0.2077,
+      "wilson_high": 0.9385,
+      "mean_input_tokens": 6132.667,
+      "mean_latency_s": 3.445
+    },
+    "subtitles|lvb|5min": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "wilson_low": 0.3424,
+      "wilson_high": 1.0,
+      "mean_input_tokens": 1819.0,
+      "mean_latency_s": 0.8
+    }
+  },
+  "event_qa_local_coverage": {
+    "schema": "engawa-event-qa-prep-v1",
+    "n_questions": 26,
+    "n_job_items": 72,
+    "by_context_kind": {
+      "events_single": {
+        "n": 26,
+        "mean_context_chars": 11999.7,
+        "mean_n_events": 12.6
+      },
+      "events_chunked": {
+        "n": 26,
+        "mean_context_chars": 22263.1,
+        "mean_n_events": 22.9
+      },
+      "subtitles": {
+        "n": 20,
+        "mean_context_chars": 7196.8,
+        "mean_n_events": 0.0
+      }
+    },
+    "local_word_coverage_proxy": {
+      "events_single": {
+        "n": 26,
+        "mean_word_coverage": 0.1903,
+        "mean_context_chars": 1820.9
+      },
+      "events_chunked": {
+        "n": 26,
+        "mean_word_coverage": 0.2157,
+        "mean_context_chars": 3378.6
+      },
+      "subtitles": {
+        "n": 26,
+        "mean_word_coverage": 0.2479,
+        "mean_context_chars": 5536.0
+      }
+    },
+    "per_item": [
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_single",
+        "n_questions_words": 23,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.087,
+        "context_chars": 2027
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 23,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.087,
+        "context_chars": 1526
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 23,
+        "answer_question_word_hit": 5,
+        "word_coverage": 0.2174,
+        "context_chars": 5290
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_single",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0667,
+        "context_chars": 2027
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2,
+        "context_chars": 1526
+      },
+      {
+        "video_id": "9m4wi5gPdHg",
+        "dataset": "lvb",
+        "question_id": "9m4wi5gPdHg_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2,
+        "context_chars": 5290
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_0",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_single",
+        "n_questions_words": 27,
+        "answer_question_word_hit": 9,
+        "word_coverage": 0.3333,
+        "context_chars": 1781
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_0",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 27,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.1481,
+        "context_chars": 3753
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_0",
+        "ability_proxy": "scene_past",
+        "context_kind": "subtitles",
+        "n_questions_words": 27,
+        "answer_question_word_hit": 6,
+        "word_coverage": 0.2222,
+        "context_chars": 13121
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_1",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_single",
+        "n_questions_words": 30,
+        "answer_question_word_hit": 11,
+        "word_coverage": 0.3667,
+        "context_chars": 1781
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_1",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 30,
+        "answer_question_word_hit": 6,
+        "word_coverage": 0.2,
+        "context_chars": 3753
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_1",
+        "ability_proxy": "scene_past",
+        "context_kind": "subtitles",
+        "n_questions_words": 30,
+        "answer_question_word_hit": 8,
+        "word_coverage": 0.2667,
+        "context_chars": 13121
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_2",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_single",
+        "n_questions_words": 31,
+        "answer_question_word_hit": 8,
+        "word_coverage": 0.2581,
+        "context_chars": 1781
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_2",
+        "ability_proxy": "scene_past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 31,
+        "answer_question_word_hit": 7,
+        "word_coverage": 0.2258,
+        "context_chars": 3753
+      },
+      {
+        "video_id": "GuEptwLiAvs",
+        "dataset": "lvb",
+        "question_id": "GuEptwLiAvs_2",
+        "ability_proxy": "scene_past",
+        "context_kind": "subtitles",
+        "n_questions_words": 31,
+        "answer_question_word_hit": 9,
+        "word_coverage": 0.2903,
+        "context_chars": 13121
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_single",
+        "n_questions_words": 20,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.15,
+        "context_chars": 1811
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 20,
+        "answer_question_word_hit": 5,
+        "word_coverage": 0.25,
+        "context_chars": 5317
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_0",
+        "ability_proxy": "past_causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 20,
+        "answer_question_word_hit": 10,
+        "word_coverage": 0.5,
+        "context_chars": 14993
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_single",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.1875,
+        "context_chars": 1811
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.25,
+        "context_chars": 5317
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_1",
+        "ability_proxy": "past_causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 9,
+        "word_coverage": 0.5625,
+        "context_chars": 14993
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_2",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_single",
+        "n_questions_words": 22,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.1364,
+        "context_chars": 1811
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_2",
+        "ability_proxy": "past_causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 22,
+        "answer_question_word_hit": 5,
+        "word_coverage": 0.2273,
+        "context_chars": 5317
+      },
+      {
+        "video_id": "51dUUxFOjDE",
+        "dataset": "lvb",
+        "question_id": "51dUUxFOjDE_2",
+        "ability_proxy": "past_causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 22,
+        "answer_question_word_hit": 9,
+        "word_coverage": 0.4091,
+        "context_chars": 14993
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_single",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1818,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_chunked",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2727,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_person_0",
+        "ability_proxy": "person",
+        "context_kind": "subtitles",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2727,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_single",
+        "n_questions_words": 12,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.25,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_chunked",
+        "n_questions_words": 12,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0833,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "subtitles",
+        "n_questions_words": 12,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.25,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_single",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5714,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5714,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5714,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_single",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1538,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1538,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_past_0",
+        "ability_proxy": "past",
+        "context_kind": "subtitles",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2308,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_single",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1111,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_chunked",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0556,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "subtitles",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 6,
+        "word_coverage": 0.3333,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_single",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.1875,
+        "context_chars": 1938
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_chunked",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.125,
+        "context_chars": 899
+      },
+      {
+        "video_id": "dev_5min_tears_of_steel",
+        "dataset": "dev",
+        "question_id": "dev5_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "subtitles",
+        "n_questions_words": 16,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.25,
+        "context_chars": 1309
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_single",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_chunked",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.25,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_person_0",
+        "ability_proxy": "person",
+        "context_kind": "subtitles",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_single",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.375,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_chunked",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "subtitles",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_single",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0909,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0909,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 11,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_single",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.2667,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_past_0",
+        "ability_proxy": "past",
+        "context_kind": "subtitles",
+        "n_questions_words": 15,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_single",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0769,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_chunked",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0769,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "subtitles",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_single",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0714,
+        "context_chars": 1737
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_chunked",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1429,
+        "context_chars": 3025
+      },
+      {
+        "video_id": "dev_15min_sintel",
+        "dataset": "dev",
+        "question_id": "dev15_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "subtitles",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 0
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_single",
+        "n_questions_words": 10,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.3,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_person_0",
+        "ability_proxy": "person",
+        "context_kind": "events_chunked",
+        "n_questions_words": 10,
+        "answer_question_word_hit": 5,
+        "word_coverage": 0.5,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_person_0",
+        "ability_proxy": "person",
+        "context_kind": "subtitles",
+        "n_questions_words": 10,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.3,
+        "context_chars": 6860
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_single",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.1429,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "events_chunked",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.1429,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_scene_0",
+        "ability_proxy": "scene",
+        "context_kind": "subtitles",
+        "n_questions_words": 7,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.2857,
+        "context_chars": 6860
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_single",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "events_chunked",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.375,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_causal_0",
+        "ability_proxy": "causal",
+        "context_kind": "subtitles",
+        "n_questions_words": 8,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.5,
+        "context_chars": 6860
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_single",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0714,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_past_0",
+        "ability_proxy": "past",
+        "context_kind": "events_chunked",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0714,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_past_0",
+        "ability_proxy": "past",
+        "context_kind": "subtitles",
+        "n_questions_words": 14,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1429,
+        "context_chars": 6860
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_single",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 0,
+        "word_coverage": 0.0,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "events_chunked",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 2,
+        "word_coverage": 0.1111,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_foreshadow_0",
+        "ability_proxy": "foreshadowing",
+        "context_kind": "subtitles",
+        "n_questions_words": 18,
+        "answer_question_word_hit": 6,
+        "word_coverage": 0.3333,
+        "context_chars": 6860
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_single",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 1,
+        "word_coverage": 0.0769,
+        "context_chars": 1744
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "events_chunked",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 3,
+        "word_coverage": 0.2308,
+        "context_chars": 5673
+      },
+      {
+        "video_id": "dev_30min_night_of_the_living_dead",
+        "dataset": "dev",
+        "question_id": "dev30_prediction_0",
+        "ability_proxy": "prediction",
+        "context_kind": "subtitles",
+        "n_questions_words": 13,
+        "answer_question_word_hit": 4,
+        "word_coverage": 0.3077,
+        "context_chars": 6860
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+[9m4wi5gPdHg_evt_0000 @ 0.0s scene_state state=observed conf=0.95]
+Cartoon gang of outlaws appears, setting the stage for the train robbery narrative.
+
+[9m4wi5gPdHg_evt_0001 @ 47.0s past_reference state=observed conf=0.9]
+James Younger gang's 1873 train robbery in Iowa is referenced as a precursor to Missouri's event.
+
+[9m4wi5gPdHg_evt_0002 @ 138.0s action_event state=observed conf=0.85]
+Gang rides into Gads Hill, wearing masks, to execute a train robbery.
+
+[9m4wi5gPdHg_evt_0003 @ 150.0s action_event state=observed conf=0.8]
+Gang builds a bonfire beside the tracks to signal danger to the approaching train.
+
+[9m4wi5gPdHg_evt_0004 @ 165.0s action_event state=observed conf=0.8]
+Gang overpowers conductor and captures engineer and crew as train stops.
+
+[9m4wi5gPdHg_evt_0005 @ 300.0s action_event state=observed conf=0.9]
+The cowboy holds a revolver in his right hand, ready for action.
+
+[9m4wi5gPdHg_evt_0006 @ 300.0s foreshadow_hint state=inferred conf=0.8]
+The cowboy's stance hints at an impending confrontation or resolution.
+
+[9m4wi5gPdHg_evt_0007 @ 300.0s past_reference state=observed conf=0.7]
+The cowboy's appearance suggests a previous confrontation or mission.
+
+[9m4wi5gPdHg_evt_0008 @ 300.0s person_appearance state=observed conf=0.95]
+A cartoon cowboy with a hat and revolver appears against a yellow background.
+
+[9m4wi5gPdHg_evt_0009 @ 300.0s scene_state state=observed conf=0.85]
+The scene is a static, stylized illustration with a textured yellow background.

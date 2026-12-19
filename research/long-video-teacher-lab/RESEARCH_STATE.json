@@ -1,0 +1,65 @@
+{
+  "schema": "engawa-long-video-research-state-v1",
+  "lab": "research/long-video-teacher-lab",
+  "workdir": "Engawa-long-video-teacher-lab",
+  "branch": "research/long-video-teacher-lab",
+  "base_commit": "4ce1af3736bcb82070041771b3093e065d343c3a",
+  "status": "completed",
+  "budget": {
+    "start_balance_cu": 121.00,
+    "start_balance_observed_at_jst": "2026-12-19 03:16:05",
+    "final_balance_cu": 112.48,
+    "final_observed_at_jst": "2026-12-19 09:52",
+    "lab_cap_cu": 20.0,
+    "reserve_min_cu": 28.0,
+    "stage7_cap_cu": 40.0,
+    "lab_gpu_used_cu_estimate": 4.25,
+    "lab_cpu_used_cu_estimate": 0.026,
+    "lab_total_used_cu_estimate": 4.28,
+    "conservative_upper_bound_cu": 4.94,
+    "active_sessions_at_end": 0,
+    "usage_rate_at_end_hr": 0.0,
+    "note": "See CU_USAGE.md; reserve 28 CU maintained; Stage7 session untouched"
+  },
+  "models": {
+    "qwen25_3b": {"hf_id": "Qwen/Qwen2.5-VL-3B-Instruct", "gpu": "T4 fp16", "license": "Qwen Research License"},
+    "qwen3_4b": {"hf_id": "Qwen/Qwen3-VL-4B-Instruct", "gpu": "T4 fp16", "license": "Apache-2.0"},
+    "qwen3_8b": {"hf_id": "Qwen/Qwen3-VL-8B-Instruct", "gpu": "L4 bf16", "license": "Apache-2.0"},
+    "smolvlm2_2b": {"hf_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct", "gpu": "T4 fp16", "license": "Apache-2.0"}
+  },
+  "results": {
+    "eval_predictions": 1149,
+    "public_eval": {"lvb": {"videos": 15, "questions": 40}, "vmme": {"videos": 15, "questions": 45}},
+    "dev_narrative": {"films": 3, "questions": 18},
+    "full_condition_accuracy": {
+      "lvb": {"qwen25_3b": 0.6, "qwen3_4b": 0.5, "qwen3_8b": 0.55, "smolvlm2_2b": 0.475},
+      "vmme": {"qwen25_3b": 0.6, "qwen3_4b": 0.6889, "qwen3_8b": 0.6667, "smolvlm2_2b": 0.4222}
+    },
+    "ablation_vmme": {
+      "qwen25_3b": {"frames8": 0.3556, "frames16": 0.4667, "frames32": 0.5111, "frames64": 0.4444, "frames32_time": 0.4889, "frames32_subs": 0.5556, "frames32_audio": 0.4444, "frames32_full": 0.6},
+      "qwen3_4b": {"frames8": 0.5111, "frames16": 0.5111, "frames32": 0.4889, "frames64": 0.5111, "frames32_time": 0.4667, "frames32_subs": 0.6667, "frames32_audio": 0.4667, "frames32_full": 0.6889}
+    },
+    "dev_narrative_full": {"qwen3_4b": 0.9444, "qwen25_3b": 0.8889, "qwen3_4b_frames32": 0.8333, "contamination_warning": true},
+    "event_conversion": {"valid_events": 215, "parsed_events": 216, "schema_valid_narrative": 215, "schema_valid_common": 215, "narrative_zlib_bytes": 26063, "narrative_jsonl_bytes": 194028, "duration_min": 190.86},
+    "event_qa": {"events_single_all26": 0.6538, "events_chunked_all26": 0.7692, "subtitles_all20": 0.75, "matched20": {"events_single": 0.6, "events_chunked": 0.75, "subtitles": 0.75}},
+    "java_consumer": {"events": 39, "load_index_ms": 27.45, "entity_query_ms": 0.0006, "scaling_10k_index_ms": 7.28}
+  },
+  "deliverables_verified": [
+    "RESEARCH_PLAN.md", "PROGRESS.md", "CU_USAGE.md", "RESEARCH_STATE.json", "REPRODUCE.md", "README.md",
+    "DATASET_MANIFEST.json", "LICENSE_AUDIT.md", "DATA_LEAKAGE_AUDIT.md",
+    "MODEL_COMPARISON_REPORT.md", "INFORMATION_SCALING_REPORT.md", "NARRATIVE_DEV_REPORT.md",
+    "EVENT_CONVERSION_REPORT.md", "FAILURE_ANALYSIS.md", "ANDROID_HANDOFF.md", "FINAL_REPORT_JA.md",
+    "results/raw/*", "results/MODEL_COMPARISON.csv", "results/ABLATION_RESULTS.csv", "results/SHA256SUMS.txt",
+    "event_fixtures/*", "scripts/*", "gpu/*", "analysis/*"
+  ],
+  "not_done": [
+    "Astra sealed evaluation (prohibited; never accessed)",
+    "paid APIs (unused)",
+    "Android device/APK measurement",
+    "Qwen3-8B full ablation (only full condition)",
+    "SmolVLM2 dev suite / frame curve",
+    "independent multi-annotator causal/foreshadowing gold",
+    "lightweight non-LLM event-only answerer"
+  ],
+  "updated_at_jst": "2026-12-19 09:55"
+}

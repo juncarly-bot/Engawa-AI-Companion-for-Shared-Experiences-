@@ -1,0 +1,94 @@
+[22:12:15] python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+[22:12:15] torch 2.14.1+cu130 cuda_available=True device=Tesla T4
+[22:12:15] cuda capability (7, 5) mem=15.6GB
+[22:12:17] transformers 5.24.1
+[22:12:17] import qwen_vl_utils missing (ModuleNotFoundError("No module named 'qwen_vl_utils'"))
+[22:12:20] pip install ['qwen-vl-utils'] rc=0 elapsed=3.4s
+[22:12:20] import decord OK
+[22:12:20] import onnxruntime OK
+[22:12:20] import librosa OK
+[22:12:21] import soundfile OK
+[22:12:21] import huggingface_hub OK
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+processor_config.json:   0%|          | 0.00/67.0 [00:00<?, ?B/s]
+chat_template.json:   0%|          | 0.00/517 [00:00<?, ?B/s]
+preprocessor_config.json:   0%|          | 0.00/599 [00:00<?, ?B/s]
+config.json:   0%|          | 0.00/3.64k [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/28.7k [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/3.55M [00:00<?, ?B/s]
+added_tokens.json:   0%|          | 0.00/4.74k [00:00<?, ?B/s]
+special_tokens_map.json:   0%|          | 0.00/868 [00:00<?, ?B/s]
+[22:12:48] LOAD ERROR smolvlm2_2b: ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')
+gs_and_dict
+    processor = cls(*args, **valid_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py", line 127, in __init__
+    raise ImportError(
+        "Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`."
+    )
+ImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/lv_core.py", line 161, in __init__
+    self._load(quant)
+    ~~~~~~~~~~^^^^^^^
+  File "/content/lv_core.py", line 189, in _load
+    self.processor = AutoProcessor.from_pretrained(self.hf_id)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/processing_auto.py", line 351, in from_pretrained
+    return processor_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py", line 1857, in from_pretrained
+    return cls.from_args_and_dict(args, processor_dict, **instantiation_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py", line 1586, in from_args_and_dict
+    processor = cls(*args, **valid_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py", line 127, in __init__
+    raise ImportError(
+        "Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`."
+    )
+ImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.
+
+[22:12:48] probe smolvlm2_2b FAILED: ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')
+[22:12:48] probe smolvlm2_2b: {"tag": "smolvlm2_2b", "loaded_ok": false, "error": "ImportError('Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.')"}
+preprocessor_config.json:   0%|          | 0.00/350 [00:00<?, ?B/s]
+chat_template.json:   0%|          | 0.00/1.05k [00:00<?, ?B/s]
+config.json:   0%|          | 0.00/1.37k [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/5.70k [00:00<?, ?B/s]
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s]
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s]
+model.safetensors.index.json:   0%|          | 0.00/65.4k [00:00<?, ?B/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]
+generation_config.json:   0%|          | 0.00/216 [00:00<?, ?B/s]
+[22:15:13] loaded qwen25_3b (Qwen/Qwen2.5-VL-3B-Instruct, quant=None) in 144.4s; vram_alloc=7.63GB vram_reserved=7.87GB
+[22:15:18] probe qwen25_3b: {"tag": "qwen25_3b", "load_time_s": 144.4, "family": "qwen2_5_vl", "raw_output": "A", "stats": {"input_tokens": 661, "visual_tokens": 576, "new_tokens": 2, "latency_s": 4.571, "vram_max_alloc_gb": 7.76}, "parsed": [0, "A"], "loaded_ok": true}
+preprocessor_config.json:   0%|          | 0.00/390 [00:00<?, ?B/s]
+chat_template.json:   0%|          | 0.00/5.50k [00:00<?, ?B/s]
+config.json:   0%|          | 0.00/1.50k [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/10.9k [00:00<?, ?B/s]
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s]
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s]
+video_preprocessor_config.json:   0%|          | 0.00/385 [00:00<?, ?B/s]
+model.safetensors.index.json:   0%|          | 0.00/64.7k [00:00<?, ?B/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+generation_config.json:   0%|          | 0.00/269 [00:00<?, ?B/s]
+[22:20:28] loaded qwen3_4b (Qwen/Qwen3-VL-4B-Instruct, quant=None) in 310.1s; vram_alloc=8.94GB vram_reserved=8.98GB
+[22:20:30] probe qwen3_4b: {"tag": "qwen3_4b", "load_time_s": 310.1, "family": "qwen3_vl", "raw_output": "A", "stats": {"input_tokens": 522, "visual_tokens": 448, "new_tokens": 2, "latency_s": 0.599, "vram_max_alloc_gb": 9.11}, "parsed": [0, "A"], "loaded_ok": true}
+[22:20:30] PROBE_DONE

@@ -1,0 +1,215 @@
+{
+  "schema": "engawa-long-video-jsonschema-validation-v1",
+  "validator": "jsonschema 4.26.0 Draft202012Validator",
+  "narrative_schema": "data/narrative_event_schema.json",
+  "common_schema": "../real-world-cognition-lab/stage6/EVENT_SCHEMA.json",
+  "files": [
+    {
+      "file": "51dUUxFOjDE__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 39,
+      "valid": 39,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "51dUUxFOjDE__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 14,
+      "valid": 14,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "9m4wi5gPdHg__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 10,
+      "valid": 10,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "9m4wi5gPdHg__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "GuEptwLiAvs__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 27,
+      "valid": 27,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "GuEptwLiAvs__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 13,
+      "valid": 13,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_15min_sintel__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 20,
+      "valid": 20,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_15min_sintel__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 13,
+      "valid": 13,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 37,
+      "valid": 37,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_5min_tears_of_steel__chunked.narrative.jsonl",
+      "kind": "narrative",
+      "events": 6,
+      "valid": 6,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_5min_tears_of_steel__single.narrative.jsonl",
+      "kind": "narrative",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "51dUUxFOjDE__chunked.common.jsonl",
+      "kind": "common",
+      "events": 39,
+      "valid": 39,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "51dUUxFOjDE__single.common.jsonl",
+      "kind": "common",
+      "events": 14,
+      "valid": 14,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "9m4wi5gPdHg__chunked.common.jsonl",
+      "kind": "common",
+      "events": 10,
+      "valid": 10,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "9m4wi5gPdHg__single.common.jsonl",
+      "kind": "common",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "GuEptwLiAvs__chunked.common.jsonl",
+      "kind": "common",
+      "events": 27,
+      "valid": 27,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "GuEptwLiAvs__single.common.jsonl",
+      "kind": "common",
+      "events": 13,
+      "valid": 13,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_15min_sintel__chunked.common.jsonl",
+      "kind": "common",
+      "events": 20,
+      "valid": 20,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_15min_sintel__single.common.jsonl",
+      "kind": "common",
+      "events": 13,
+      "valid": 13,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__chunked.common.jsonl",
+      "kind": "common",
+      "events": 37,
+      "valid": 37,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__single.common.jsonl",
+      "kind": "common",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_5min_tears_of_steel__chunked.common.jsonl",
+      "kind": "common",
+      "events": 6,
+      "valid": 6,
+      "invalid": 0,
+      "error_samples": []
+    },
+    {
+      "file": "dev_5min_tears_of_steel__single.common.jsonl",
+      "kind": "common",
+      "events": 12,
+      "valid": 12,
+      "invalid": 0,
+      "error_samples": []
+    }
+  ],
+  "totals": {
+    "narrative": {
+      "files": 12,
+      "events": 215,
+      "valid": 215,
+      "invalid": 0
+    },
+    "common": {
+      "files": 12,
+      "events": 215,
+      "valid": 215,
+      "invalid": 0
+    }
+  },
+  "all_valid": true
+}

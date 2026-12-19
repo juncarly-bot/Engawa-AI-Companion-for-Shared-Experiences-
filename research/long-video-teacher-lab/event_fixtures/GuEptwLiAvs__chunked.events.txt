@@ -1,0 +1,80 @@
+[GuEptwLiAvs_evt_0000 @ 0.0s action_event state=observed conf=0.8]
+Simon Dan gestures with hands while speaking, showing enthusiasm and nervousness.
+
+[GuEptwLiAvs_evt_0001 @ 0.0s dialogue_event state=observed conf=0.75]
+CC criticizes media for promoting climate change, claiming it supports flat earth theory.
+
+[GuEptwLiAvs_evt_0002 @ 0.0s dialogue_event state=observed conf=0.9]
+Simon Dan introduces himself and welcomes viewers to 'Flat Earth Phi Day'.
+
+[GuEptwLiAvs_evt_0003 @ 0.0s dialogue_event state=observed conf=0.85]
+Simon Dan thanks sponsor Ray Khan for wireless earbuds promotion.
+
+[GuEptwLiAvs_evt_0004 @ 0.0s person_appearance state=observed conf=0.8]
+CC (Chris from New York) appears in a car, speaking about media and climate change.
+
+[GuEptwLiAvs_evt_0005 @ 0.0s person_appearance state=observed conf=0.95]
+Simon Dan, a flat earther, appears in a room with bookshelves and a globe.
+
+[GuEptwLiAvs_evt_0006 @ 0.0s scene_state state=observed conf=0.8]
+Scene alternates between Simon Dan in a room and CC in a car, with occasional black screen.
+
+[GuEptwLiAvs_evt_0007 @ 1.5s dialogue_event state=observed conf=0.9]
+Thanks for watching, please like and subscribe.
+
+[GuEptwLiAvs_evt_0008 @ 1.5s dialogue_event state=observed conf=0.8]
+I've been summoned, Dan, have yourselves a great weekend.
+
+[GuEptwLiAvs_evt_0009 @ 1.5s dialogue_event state=observed conf=0.9]
+I'll see you all on Tuesday, where we take a look at Jupiter.
+
+[GuEptwLiAvs_evt_0010 @ 1.5s scene_state state=observed conf=0.8]
+Speaker appears in office setting with bookshelf and globe.
+
+[GuEptwLiAvs_evt_0011 @ 1.5s action_event state=observed conf=0.8]
+Music plays as speaker concludes video.
+
+[GuEptwLiAvs_evt_0012 @ 1.5s action_event state=observed conf=0.7]
+Audience applauds after speaker's closing remarks.
+
+[GuEptwLiAvs_evt_0013 @ 1.5s dialogue_event state=observed conf=0.6]
+Speaker begins next segment with partial word 'you'.
+
+[GuEptwLiAvs_evt_0014 @ 1.5s scene_state state=observed conf=0.9]
+Screen transitions to black screen.
+
+[GuEptwLiAvs_evt_0015 @ 300.0s dialogue_event state=observed conf=0.92]
+Speaker argues climate change is caused by global car emissions, not planetary rotation.
+
+[GuEptwLiAvs_evt_0016 @ 300.0s person_appearance state=observed conf=0.95]
+Man in car appears, gesturing while speaking about climate change and car emissions.
+
+[GuEptwLiAvs_evt_0017 @ 323.0s person_appearance state=observed conf=0.98]
+Young man in hoodie appears, sitting in room with bookshelf and globe.
+
+[GuEptwLiAvs_evt_0018 @ 344.0s causal_link state=inferred conf=0.85]
+Speaker claims Earth's rotation doesn't clean atmosphere; gravity holds CO2.
+
+[GuEptwLiAvs_evt_0019 @ 427.0s past_reference state=observed conf=0.88]
+Speaker references solar eclipse shadow size during US transit.
+
+[GuEptwLiAvs_evt_0020 @ 441.0s dialogue_event state=observed conf=0.9]
+Speaker claims Earth's shadow shouldn't be visible on moon due to flat Earth theory.
+
+[GuEptwLiAvs_evt_0021 @ 603.0s person_appearance state=observed conf=0.95]
+Host appears in office setting, seated before bookshelf and globe.
+
+[GuEptwLiAvs_evt_0022 @ 618.0s person_appearance state=observed conf=0.92]
+Guest Chris appears in car, seated and speaking, wearing seatbelt.
+
+[GuEptwLiAvs_evt_0023 @ 635.0s dialogue_event state=observed conf=0.9]
+Host introduces Chris from New York, Westchester County, in car.
+
+[GuEptwLiAvs_evt_0024 @ 645.0s dialogue_event state=observed conf=0.85]
+Host asks Chris about his week off and channel revent.
+
+[GuEptwLiAvs_evt_0025 @ 662.0s dialogue_event state=observed conf=0.9]
+Host questions why magnets lose magnetism when heated, contrasting with Earth's core.
+
+[GuEptwLiAvs_evt_0026 @ 700.0s causal_link state=inferred conf=0.88]
+Host explains Curie point affects ferromagnetism, not Earth's electromagnetic field.

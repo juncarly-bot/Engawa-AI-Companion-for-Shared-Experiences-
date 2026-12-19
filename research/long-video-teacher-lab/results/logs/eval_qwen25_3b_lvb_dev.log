@@ -1,0 +1,11 @@
+[23:36:01] JOB qwen25_3b_lvb_dev_full: model=qwen25_3b tasks=58 conditions=['frames32_full'] datasets=['lvb', 'dev']
+[23:36:01] pending tasks: 58 (already done 0)
+Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]
+[23:36:36] loaded qwen25_3b (Qwen/Qwen2.5-VL-3B-Instruct, quant=None) in 35.1s; vram_alloc=7.64GB vram_reserved=7.87GB
+[23:37:34] progress 10/58 total=10 acc=0.700 last10_acc=0.700 elapsed=58.3s
+[23:38:52] progress 20/58 total=20 acc=0.550 last10_acc=0.400 elapsed=136.1s
+[23:40:05] progress 30/58 total=30 acc=0.533 last10_acc=0.500 elapsed=209.0s
+[23:41:27] progress 40/58 total=40 acc=0.600 last10_acc=0.800 elapsed=290.7s
+[23:42:10] progress 50/58 total=50 acc=0.640 last10_acc=0.800 elapsed=333.8s
+[23:43:12] progress 58/58 total=58 acc=0.690 last10_acc=1.000 elapsed=395.4s
+[23:43:12] EVAL_DONE {"job_id": "qwen25_3b_lvb_dev_full", "n_predictions": 58, "elapsed_s": 396.1, "summary_all": {"all": {"n": 58, "correct": 40, "invalid": 0, "accuracy": 0.6897}}}

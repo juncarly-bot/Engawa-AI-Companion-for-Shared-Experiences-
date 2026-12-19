@@ -1,0 +1,13 @@
+video_id,dataset,bucket,mode,duration_s,raw_chars,parsed_events_raw,invalid_events,duplicate_removed,valid_events,schema_valid,common_projection_valid,events_per_min,n_entities,narrative_jsonl_bytes,narrative_zlib_bytes,compact_tsv_bytes,raw_chars_per_event,event_text_chars_per_event,conversion_ms
+9m4wi5gPdHg,lvb,5min,single,302.33,3566,12,0,0,12,True,True,2.38,15,10906,1691,2027,297.2,80.3,2.92
+9m4wi5gPdHg,lvb,5min,chunked,302.33,3267,10,0,0,10,True,True,1.98,12,9009,1581,1526,326.7,76.2,1.93
+GuEptwLiAvs,lvb,15min,single,927.64,3597,13,0,0,13,True,True,0.84,3,11230,1305,1781,276.7,66.9,2.13
+GuEptwLiAvs,lvb,15min,chunked,927.64,7561,27,0,0,27,True,True,1.75,30,23561,3076,3753,280.0,68.2,4.29
+51dUUxFOjDE,lvb,30min,single,1508.0,3746,14,0,0,14,True,True,0.56,1,11937,1564,1811,267.6,68.6,1.94
+51dUUxFOjDE,lvb,30min,chunked,1508.0,10717,39,0,0,39,True,True,1.55,28,33782,4027,5317,274.8,68.5,4.45
+dev_5min_tears_of_steel,dev,5min,single,300.0,3580,12,0,0,12,True,True,2.4,20,11333,1870,1938,298.3,72.2,1.57
+dev_5min_tears_of_steel,dev,5min,chunked,300.0,1962,6,0,0,6,True,True,1.2,7,5558,1072,899,327.0,70.0,1.38
+dev_15min_sintel,dev,15min,single,887.96,3435,13,0,0,13,True,True,0.88,21,11456,1690,1737,264.2,59.5,2.38
+dev_15min_sintel,dev,15min,chunked,887.96,5976,20,0,0,20,True,True,1.35,35,18583,2582,3025,298.8,66.2,3.33
+dev_30min_night_of_the_living_dead,dev,30min,single,1800.0,2816,12,0,0,12,True,True,0.4,12,11180,1437,1744,234.7,55.2,1.61
+dev_30min_night_of_the_living_dead,dev,30min,chunked,1800.0,10621,38,1,0,37,True,True,1.23,32,35493,4168,5673,287.1,61.4,4.51

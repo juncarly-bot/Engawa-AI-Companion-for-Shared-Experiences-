@@ -1,0 +1,6 @@
+dev_5min_tears_of_steel_evt_0000|0|action_event|observed|0.85|Thom,Barley,soldier|Characters prepare for mission; one character is instructed to 'go!'
+dev_5min_tears_of_steel_evt_0001|0|action_event|observed|0.8|soldier,arena|Soldier aims rifle, preparing for action; scene shifts to a glowing, futuristic arena.
+dev_5min_tears_of_steel_evt_0002|0|dialogue_event|observed|0.95|Thom,Celia|Thom and Celia argue over robotics passion and fear of robot hand.
+dev_5min_tears_of_steel_evt_0003|0|dialogue_event|observed|0.8|Thom,Celia|Thom is scolded for being a jerk, then told to be tender to a woman.
+dev_5min_tears_of_steel_evt_0004|0|past_reference|observed|0.75|Thom,Celia|Characters recall past conversations and events from previous nights.
+dev_5min_tears_of_steel_evt_0005|0|scene_state|observed|0.9|canal bridge,industrial complex|Urban setting with industrial backdrop and canal bridge scenes.

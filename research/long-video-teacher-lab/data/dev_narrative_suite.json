@@ -1,0 +1,207 @@
+{
+  "schema": "engawa-long-video-dev-narrative-v1",
+  "description": "Small development suite for narrative abilities that LongVideoBench does not explicitly label: causal, foreshadowing, prediction, past events, people, and scenes across short/medium/long public films. Authored by the researcher from public film dialogue subtitles and published plot summaries; NOT a sealed benchmark. Films are famous, so pretraining contamination is a known threat; results are exploratory. For 'foreshadow' and 'prediction' questions the model sees only the video prefix up to prefix_cutoff_s; other questions show the clip start..end.",
+  "source_license_notes": [
+    "Tears of Steel: CC-BY 3.0, Blender Foundation, https://mango.blender.org/ (clip 0-300s of a 12.2-min film; English dialogue cross-checked against TOS-en.srt)",
+    "Sintel: CC-BY 3.0, Blender Foundation, https://durian.blender.org/ (full 14.8-min film; archive.org low-bitrate mp4)",
+    "Night of the Living Dead (1968): public domain in the United States (distributed without copyright notice); archive.org item night_of_the_living_dead_dvd; clip 0-1800s"
+  ],
+  "questions_per_ability": 3,
+  "films": [
+    {
+      "film_id": "dev_5min_tears_of_steel",
+      "bucket": "5min",
+      "duration_s": 300.0,
+      "clip_end_s": 300.0,
+      "prefix_cutoff_s": 40.0,
+      "video_url": "https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4",
+      "source": "Tears of Steel (Blender Foundation, CC-BY 3.0)",
+      "questions": [
+        {
+          "question_id": "dev5_person_0",
+          "ability": "person",
+          "prefix": false,
+          "question": "Who argues on a bridge at the start of the clip, and what career does Thom want for himself?",
+          "candidates": ["Thom and Celia; Thom wants to be an astronaut", "Barley and Celia; Thom wants to work in robotics", "Thom and Barley; Thom wants to work in robotics", "Celia and the captain; Thom wants to be an astronaut"],
+          "correct_choice": 0,
+          "evidence": "TOS-en.srt 00:23-00:30 (Celia has robotics; Thom wants to be awesome in space); bridge scene."
+        },
+        {
+          "question_id": "dev5_scene_0",
+          "ability": "scene",
+          "prefix": false,
+          "question": "After the title card 'Forty years later', where does the main action take place?",
+          "candidates": ["On a beach in Rotterdam", "At the Oude Kerk in Amsterdam", "On a space station", "In a forest"],
+          "correct_choice": 1,
+          "evidence": "Published plot summary and future-Amsterdam setting shown after the 00:00:42 title card."
+        },
+        {
+          "question_id": "dev5_causal_0",
+          "ability": "causal",
+          "prefix": false,
+          "question": "Why does Celia break up with Thom on the bridge?",
+          "candidates": ["He forgot her birthday", "He is scared of her robotic hand", "He wants to move to Amsterdam", "He lost her robot"],
+          "correct_choice": 1,
+          "evidence": "TOS-en.srt 00:30-00:38: Celia says Thom is freaked out by her robot hand and ends the relationship."
+        },
+        {
+          "question_id": "dev5_past_0",
+          "ability": "past",
+          "prefix": false,
+          "question": "What does the title card 'Forty years later' tell you about the bridge argument?",
+          "candidates": ["The argument happened forty years before the future Amsterdam scenes", "Robots were invented forty years after the argument", "Thom returned from space forty years ago", "Celia built the Oude Kerk forty years ago"],
+          "correct_choice": 0,
+          "evidence": "Title card at 00:00:42 follows the breakup scene and precedes the robot-overrun future."
+        },
+        {
+          "question_id": "dev5_foreshadow_0",
+          "ability": "foreshadowing",
+          "prefix": true,
+          "question": "Based on the opening argument up to 00:40, which line best foreshadows the killer robots that threaten the future world?",
+          "candidates": ["'You're a jerk, Thom.'", "Celia's nightmare about being chased by giant robotic claws of death", "'I just want to be awesome in space.'", "'We're done.'"],
+          "correct_choice": 1,
+          "evidence": "TOS-en.srt 00:38-00:42 mentions nightmares of giant robotic claws of death; later Amsterdam is overrun by giant robots."
+        },
+        {
+          "question_id": "dev5_prediction_0",
+          "ability": "prediction",
+          "prefix": true,
+          "question": "The film cuts right after Celia says 'We're done.' at 00:45. What happens next in the story?",
+          "candidates": ["Thom immediately flies to space", "The story jumps forty years ahead to a robot-overrun Amsterdam", "Celia and Thom get married on the bridge", "The bridge collapses"],
+          "correct_choice": 1,
+          "evidence": "At 00:00:42 the title 'Fourty years later' appears; the next scene is future Amsterdam with robots."
+        }
+      ]
+    },
+    {
+      "film_id": "dev_15min_sintel",
+      "bucket": "15min",
+      "duration_s": 888.0,
+      "clip_end_s": 888.0,
+      "prefix_cutoff_s": 300.0,
+      "video_url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
+      "source": "Sintel (Blender Foundation, CC-BY 3.0)",
+      "questions": [
+        {
+          "question_id": "dev15_person_0",
+          "ability": "person",
+          "prefix": false,
+          "question": "Who is the main character and what is she searching for?",
+          "candidates": ["A young woman named Sintel, searching for a dragon", "A shaman searching for a spear", "A soldier searching for a lost city", "A girl named Scales searching for her mother"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: Sintel is looking for a dragon; Scales is the dragon's name."
+        },
+        {
+          "question_id": "dev15_scene_0",
+          "ability": "scene",
+          "prefix": false,
+          "question": "Where does Sintel find refuge after being ambushed in the snowy mountains?",
+          "candidates": ["A shaman's hut", "A dragon's cave", "A ruined castle", "A fishing village"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: after defeating her attacker she finds refuge in a shaman's hut."
+        },
+        {
+          "question_id": "dev15_causal_0",
+          "ability": "causal",
+          "prefix": false,
+          "question": "Why does Sintel begin her long and dangerous journey?",
+          "candidates": ["An adult dragon captured Scales, the baby dragon she had raised", "The shaman ordered her to bring him a spear", "She wants to steal a dragon's treasure", "She is looking for her lost sister"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: Scales was captured by an adult dragon; Sintel set out to get him back."
+        },
+        {
+          "question_id": "dev15_past_0",
+          "ability": "past",
+          "prefix": false,
+          "question": "What happened to Sintel before she traveled through the snowy mountains?",
+          "candidates": ["She was a homeless loner who found and nursed an injured baby dragon named Scales", "She grew up in a rich city and trained as a soldier", "She was a shaman who created dragons", "She was imprisoned by the adult dragon"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary flashback: homeless loner Sintel discovered an injured baby dragon and raised him."
+        },
+        {
+          "question_id": "dev15_foreshadow_0",
+          "ability": "foreshadowing",
+          "prefix": true,
+          "question": "Which earlier detail about Scales foreshadows the shocking truth about the adult dragon Sintel hunts?",
+          "candidates": ["Scales had a distinctive scar on his wing", "Scales could speak like a human", "Scales was afraid of the shaman", "Scales had golden scales"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: Sintel notices the scar on the adult dragon's wing matches her old friend's, revealing it is Scales."
+        },
+        {
+          "question_id": "dev15_prediction_0",
+          "ability": "prediction",
+          "prefix": true,
+          "question": "After Scales is carried off by an adult dragon, what does Sintel decide to do?",
+          "candidates": ["Stay with the shaman and forget him", "Travel across dangerous lands to find the dragon and get him back", "Become a dragon hunter for money", "Return to her old home and hide"],
+          "correct_choice": 1,
+          "evidence": "Published plot summary: determined to get Scales back, she begins the long and dangerous journey."
+        }
+      ]
+    },
+    {
+      "film_id": "dev_30min_night_of_the_living_dead",
+      "bucket": "30min",
+      "duration_s": 1800.0,
+      "clip_end_s": 1800.0,
+      "prefix_cutoff_s": 600.0,
+      "video_url": "https://archive.org/download/night_of_the_living_dead_dvd/Night.mp4",
+      "source": "Night of the Living Dead (1968, public domain)",
+      "questions": [
+        {
+          "question_id": "dev30_person_0",
+          "ability": "person",
+          "prefix": false,
+          "question": "Who attacks and kills Johnny in the cemetery near the beginning?",
+          "candidates": ["A pale man in a tattered suit", "Ben", "Harry Cooper", "A police officer"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: a pale man in a tattered suit kills Johnny and attacks Barbra; the scene is in the opening minutes."
+        },
+        {
+          "question_id": "dev30_scene_0",
+          "ability": "scene",
+          "prefix": false,
+          "question": "Where does Barbra take refuge after fleeing the cemetery?",
+          "candidates": ["A church", "A nearby farmhouse", "A police station", "A hospital"],
+          "correct_choice": 1,
+          "evidence": "Published plot summary: Barbra flees to a nearby farmhouse and finds a half-eaten corpse on the stairs."
+        },
+        {
+          "question_id": "dev30_causal_0",
+          "ability": "causal",
+          "prefix": false,
+          "question": "Why does Ben board up the windows and doors of the farmhouse?",
+          "candidates": ["To keep the approaching ghouls out", "To trap Barbra inside", "To protect the house from a storm", "To hide the homeowner's corpse"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: after driving back several attackers, Ben boards the windows and doors as a horde surrounds the house."
+        },
+        {
+          "question_id": "dev30_past_0",
+          "ability": "past",
+          "prefix": false,
+          "question": "What do we learn happened to Harry Cooper's family before they hid in the cellar?",
+          "candidates": ["Ghouls overturned their car and bit their daughter Karen on the arm", "They were attacked by Ben", "They came from the cemetery with Johnny", "They were already dead"],
+          "correct_choice": 0,
+          "evidence": "Published plot summary: the Coopers fled to the cellar after a horde overturned their car and bit Karen on the arm."
+        },
+        {
+          "question_id": "dev30_foreshadow_0",
+          "ability": "foreshadowing",
+          "prefix": true,
+          "question": "Early in the film, Johnny teases Barbara by saying 'They're coming to get you, Barbra.' How does this line function in the story?",
+          "candidates": ["It foreshadows the real ghouls that soon attack them", "It reveals Johnny is secretly a doctor", "It explains why Ben carries a rifle", "It shows Barbara is only dreaming"],
+          "correct_choice": 0,
+          "evidence": "Cemetery scene: Johnny's teasing is immediately followed by a real ghoul attacking them."
+        },
+        {
+          "question_id": "dev30_prediction_0",
+          "ability": "prediction",
+          "prefix": true,
+          "question": "After Ben arrives at the farmhouse and sees ghouls gathering outside, what does he do next to protect the house?",
+          "candidates": ["Drives away to a rescue center immediately", "Boards up the windows and doors", "Hides in the cellar with the Coopers", "Calls the police on the telephone"],
+          "correct_choice": 1,
+          "evidence": "Published plot summary: Ben drives back attackers then boards the windows and doors; later he plans a fuel trip."
+        }
+      ]
+    }
+  ]
+}

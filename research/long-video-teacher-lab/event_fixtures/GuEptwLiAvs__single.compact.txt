@@ -1,0 +1,13 @@
+GuEptwLiAvs_evt_0000|0|dialogue_event|observed|0.9|Simon Dan|Simon Dan introduces himself and the video's topic: Flat Earth discussions.
+GuEptwLiAvs_evt_0001|0|person_appearance|observed|0.95|Simon Dan|Simon Dan appears in a room with bookshelves and a globe, wearing a tan hoodie.
+GuEptwLiAvs_evt_0002|14000|scene_state|observed|0.9|Simon Dan|Simon Dan sits in front of a bookshelf, gesturing with hands while speaking.
+GuEptwLiAvs_evt_0003|29000|dialogue_event|observed|0.85|Man with gray hair|A man with gray hair appears in a kitchen, holding a pumpkin.
+GuEptwLiAvs_evt_0004|44000|dialogue_event|observed|0.9|Simon Dan|Simon Dan continues speaking, clasping hands and looking directly at camera.
+GuEptwLiAvs_evt_0005|59000|dialogue_event|observed|0.8|Man with gray hair|The gray-haired man is now in a car, speaking while wearing a seatbelt.
+GuEptwLiAvs_evt_0006|74000|dialogue_event|observed|0.85|Simon Dan|Simon Dan reacts with hands to his face, appearing surprised or confused.
+GuEptwLiAvs_evt_0007|89000|dialogue_event|observed|0.9|Simon Dan|Simon Dan speaks calmly, gesturing with hands while seated.
+GuEptwLiAvs_evt_0008|104000|dialogue_event|observed|0.8|Man with gray hair|The gray-haired man is now in a car, speaking with hand gestures.
+GuEptwLiAvs_evt_0009|119000|dialogue_event|observed|0.9|Simon Dan,wireless earbuds|Simon Dan holds up a pair of wireless earbuds, showing them to camera.
+GuEptwLiAvs_evt_0010|134000|dialogue_event|observed|0.9|Simon Dan|Simon Dan speaks while seated, gesturing with hands.
+GuEptwLiAvs_evt_0011|149000|dialogue_event|observed|0.8|Man with gray hair|The gray-haired man is in a car, speaking with hand gestures.
+GuEptwLiAvs_evt_0012|164000|dialogue_event|observed|0.9|Simon Dan|Simon Dan speaks while seated, gesturing with hands.

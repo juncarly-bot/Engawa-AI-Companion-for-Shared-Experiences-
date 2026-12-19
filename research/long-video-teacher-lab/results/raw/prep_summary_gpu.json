@@ -1,0 +1,378 @@
+{
+  "schema": "engawa-long-video-prep-summary-v2",
+  "n_frames_per_entry": 64,
+  "max_side": 448,
+  "audio_tagger": {
+    "model": "stage6 s6_audio_crnn_v2.onnx (inference only)",
+    "feature_backend": "torchaudio_mel_spectrogram",
+    "onnx_input_shape": "['b', 1, 64, 501]",
+    "onnx_output_shape": "['b', 'Transposelogits_dim_1', 'Transposelogits_dim_2']",
+    "audio_window_s": 5.0,
+    "aggregation": "top-3 tags >=0.30 per 5s window; 30s summary lines"
+  },
+  "elapsed_s": 548.4,
+  "entries": {
+    "60-ADf8OL9A": {
+      "dataset": "lvb",
+      "bucket": "5min",
+      "duration_s": 336.04,
+      "clip_end_s": 336.04,
+      "has_audio": false,
+      "subtitle_chars": 426,
+      "audio_event_lines": 0,
+      "n_subtitles": 10
+    },
+    "TFbGLEZ4qt0": {
+      "dataset": "lvb",
+      "bucket": "5min",
+      "duration_s": 295.25,
+      "clip_end_s": 295.25,
+      "has_audio": false,
+      "subtitle_chars": 4302,
+      "audio_event_lines": 0,
+      "n_subtitles": 56
+    },
+    "JIoE18JYGcM": {
+      "dataset": "lvb",
+      "bucket": "5min",
+      "duration_s": 270.31,
+      "clip_end_s": 270.31,
+      "has_audio": false,
+      "subtitle_chars": 5607,
+      "audio_event_lines": 0,
+      "n_subtitles": 97
+    },
+    "9m4wi5gPdHg": {
+      "dataset": "lvb",
+      "bucket": "5min",
+      "duration_s": 302.33,
+      "clip_end_s": 302.33,
+      "has_audio": false,
+      "subtitle_chars": 5290,
+      "audio_event_lines": 0,
+      "n_subtitles": 95
+    },
+    "HAED3riiZkw": {
+      "dataset": "lvb",
+      "bucket": "5min",
+      "duration_s": 300.97,
+      "clip_end_s": 300.97,
+      "has_audio": false,
+      "subtitle_chars": 5311,
+      "audio_event_lines": 0,
+      "n_subtitles": 118
+    },
+    "JLBsG65WoVU": {
+      "dataset": "lvb",
+      "bucket": "15min",
+      "duration_s": 1004.4,
+      "clip_end_s": 1004.4,
+      "has_audio": false,
+      "subtitle_chars": 14996,
+      "audio_event_lines": 0,
+      "n_subtitles": 476
+    },
+    "T15Kv6dtYO0": {
+      "dataset": "lvb",
+      "bucket": "15min",
+      "duration_s": 939.87,
+      "clip_end_s": 939.87,
+      "has_audio": false,
+      "subtitle_chars": 15007,
+      "audio_event_lines": 0,
+      "n_subtitles": 137
+    },
+    "_Y1pW77M3Pg": {
+      "dataset": "lvb",
+      "bucket": "15min",
+      "duration_s": 1013.89,
+      "clip_end_s": 1013.89,
+      "has_audio": false,
+      "subtitle_chars": 14999,
+      "audio_event_lines": 0,
+      "n_subtitles": 471
+    },
+    "GuEptwLiAvs": {
+      "dataset": "lvb",
+      "bucket": "15min",
+      "duration_s": 927.64,
+      "clip_end_s": 927.64,
+      "has_audio": false,
+      "subtitle_chars": 13121,
+      "audio_event_lines": 0,
+      "n_subtitles": 298
+    },
+    "E7FSg22MdKE": {
+      "dataset": "lvb",
+      "bucket": "15min",
+      "duration_s": 905.0,
+      "clip_end_s": 905.0,
+      "has_audio": false,
+      "subtitle_chars": 4825,
+      "audio_event_lines": 0,
+      "n_subtitles": 124
+    },
+    "IGmuaY1jB1w": {
+      "dataset": "lvb",
+      "bucket": "30min",
+      "duration_s": 1777.48,
+      "clip_end_s": 1777.48,
+      "has_audio": false,
+      "subtitle_chars": 14987,
+      "audio_event_lines": 0,
+      "n_subtitles": 576
+    },
+    "QPth_xqBXGY": {
+      "dataset": "lvb",
+      "bucket": "30min",
+      "duration_s": 1745.97,
+      "clip_end_s": 1745.97,
+      "has_audio": false,
+      "subtitle_chars": 14984,
+      "audio_event_lines": 0,
+      "n_subtitles": 347
+    },
+    "51dUUxFOjDE": {
+      "dataset": "lvb",
+      "bucket": "30min",
+      "duration_s": 1508.0,
+      "clip_end_s": 1508.0,
+      "has_audio": false,
+      "subtitle_chars": 14993,
+      "audio_event_lines": 0,
+      "n_subtitles": 490
+    },
+    "LfUsGv-ESbc": {
+      "dataset": "lvb",
+      "bucket": "30min",
+      "duration_s": 2009.63,
+      "clip_end_s": 2009.63,
+      "has_audio": false,
+      "subtitle_chars": 14988,
+      "audio_event_lines": 0,
+      "n_subtitles": 498
+    },
+    "61SYvhojGvg": {
+      "dataset": "lvb",
+      "bucket": "30min",
+      "duration_s": 1673.6,
+      "clip_end_s": 1673.6,
+      "has_audio": false,
+      "subtitle_chars": 15014,
+      "audio_event_lines": 0,
+      "n_subtitles": 611
+    },
+    "7fnVcXfPe5c": {
+      "dataset": "vmme",
+      "bucket": "5min",
+      "duration_s": 276.0,
+      "clip_end_s": 276.0,
+      "has_audio": true,
+      "subtitle_chars": 7995,
+      "audio_event_lines": 10,
+      "n_subtitles": 70
+    },
+    "V6ui161NyTg": {
+      "dataset": "vmme",
+      "bucket": "5min",
+      "duration_s": 356.06,
+      "clip_end_s": 356.06,
+      "has_audio": true,
+      "subtitle_chars": 2308,
+      "audio_event_lines": 12,
+      "n_subtitles": 25
+    },
+    "s_TGkDcjBqI": {
+      "dataset": "vmme",
+      "bucket": "5min",
+      "duration_s": 309.27,
+      "clip_end_s": 309.27,
+      "has_audio": true,
+      "subtitle_chars": 6979,
+      "audio_event_lines": 11,
+      "n_subtitles": 69
+    },
+    "e-P5IFTqB98": {
+      "dataset": "vmme",
+      "bucket": "5min",
+      "duration_s": 355.84,
+      "clip_end_s": 355.84,
+      "has_audio": true,
+      "subtitle_chars": 11830,
+      "audio_event_lines": 12,
+      "n_subtitles": 131
+    },
+    "r-ySDrO4uf4": {
+      "dataset": "vmme",
+      "bucket": "5min",
+      "duration_s": 353.53,
+      "clip_end_s": 353.53,
+      "has_audio": true,
+      "subtitle_chars": 10934,
+      "audio_event_lines": 12,
+      "n_subtitles": 147
+    },
+    "sf4qRY3h_eo": {
+      "dataset": "vmme",
+      "bucket": "15min",
+      "duration_s": 881.48,
+      "clip_end_s": 881.48,
+      "has_audio": true,
+      "subtitle_chars": 14993,
+      "audio_event_lines": 30,
+      "n_subtitles": 241
+    },
+    "MZdvZBy1bE8": {
+      "dataset": "vmme",
+      "bucket": "15min",
+      "duration_s": 879.25,
+      "clip_end_s": 879.25,
+      "has_audio": true,
+      "subtitle_chars": 15021,
+      "audio_event_lines": 30,
+      "n_subtitles": 385
+    },
+    "ZCFkWDdmXG8": {
+      "dataset": "vmme",
+      "bucket": "15min",
+      "duration_s": 1053.72,
+      "clip_end_s": 1053.7,
+      "has_audio": true,
+      "subtitle_chars": 15024,
+      "audio_event_lines": 36,
+      "n_subtitles": 320
+    },
+    "QopYbLq-zIQ": {
+      "dataset": "vmme",
+      "bucket": "15min",
+      "duration_s": 773.62,
+      "clip_end_s": 773.6,
+      "has_audio": true,
+      "subtitle_chars": 14955,
+      "audio_event_lines": 26,
+      "n_subtitles": 302
+    },
+    "hjNX33W-99I": {
+      "dataset": "vmme",
+      "bucket": "15min",
+      "duration_s": 668.6,
+      "clip_end_s": 668.6,
+      "has_audio": true,
+      "subtitle_chars": 14668,
+      "audio_event_lines": 23,
+      "n_subtitles": 213
+    },
+    "lAgwMGRvJrM": {
+      "dataset": "vmme",
+      "bucket": "30min",
+      "duration_s": 1803.0,
+      "clip_end_s": 1803.0,
+      "has_audio": true,
+      "subtitle_chars": 14990,
+      "audio_event_lines": 61,
+      "n_subtitles": 686
+    },
+    "H8fGd3fCJbg": {
+      "dataset": "vmme",
+      "bucket": "30min",
+      "duration_s": 1804.94,
+      "clip_end_s": 1804.94,
+      "has_audio": true,
+      "subtitle_chars": 14960,
+      "audio_event_lines": 61,
+      "n_subtitles": 251
+    },
+    "eqJPDJr_irE": {
+      "dataset": "vmme",
+      "bucket": "30min",
+      "duration_s": 1996.33,
+      "clip_end_s": 1996.3,
+      "has_audio": true,
+      "subtitle_chars": 14983,
+      "audio_event_lines": 66,
+      "n_subtitles": 753
+    },
+    "P69idA8JO98": {
+      "dataset": "vmme",
+      "bucket": "30min",
+      "duration_s": 2002.43,
+      "clip_end_s": 2002.4,
+      "has_audio": true,
+      "subtitle_chars": 14968,
+      "audio_event_lines": 67,
+      "n_subtitles": 510
+    },
+    "5LU_XY0z2ZY": {
+      "dataset": "vmme",
+      "bucket": "30min",
+      "duration_s": 1955.92,
+      "clip_end_s": 1955.9,
+      "has_audio": true,
+      "subtitle_chars": 15001,
+      "audio_event_lines": 66,
+      "n_subtitles": 714
+    },
+    "dev_5min_tears_of_steel__full": {
+      "dataset": "dev",
+      "bucket": "5min",
+      "duration_s": 734.12,
+      "clip_end_s": 300.0,
+      "has_audio": true,
+      "subtitle_chars": 1309,
+      "audio_event_lines": 10,
+      "n_subtitles": 35
+    },
+    "dev_5min_tears_of_steel__prefix": {
+      "dataset": "dev",
+      "bucket": "5min",
+      "duration_s": 734.12,
+      "clip_end_s": 40.0,
+      "has_audio": true,
+      "subtitle_chars": 364,
+      "audio_event_lines": 2,
+      "n_subtitles": 7
+    },
+    "dev_15min_sintel__full": {
+      "dataset": "dev",
+      "bucket": "15min",
+      "duration_s": 887.96,
+      "clip_end_s": 887.96,
+      "has_audio": true,
+      "subtitle_chars": 0,
+      "audio_event_lines": 30,
+      "n_subtitles": 0
+    },
+    "dev_15min_sintel__prefix": {
+      "dataset": "dev",
+      "bucket": "15min",
+      "duration_s": 887.96,
+      "clip_end_s": 300.0,
+      "has_audio": true,
+      "subtitle_chars": 0,
+      "audio_event_lines": 10,
+      "n_subtitles": 0
+    },
+    "dev_30min_night_of_the_living_dead__full": {
+      "dataset": "dev",
+      "bucket": "30min",
+      "duration_s": 5731.83,
+      "clip_end_s": 1800.0,
+      "has_audio": true,
+      "subtitle_chars": 6860,
+      "audio_event_lines": 60,
+      "n_subtitles": 139
+    },
+    "dev_30min_night_of_the_living_dead__prefix": {
+      "dataset": "dev",
+      "bucket": "30min",
+      "duration_s": 5731.83,
+      "clip_end_s": 600.0,
+      "has_audio": true,
+      "subtitle_chars": 2866,
+      "audio_event_lines": 20,
+      "n_subtitles": 54
+    }
+  },
+  "n_entries_ok": 36,
+  "n_entries_error": 0
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "engawa-long-video-event-converter-v1",
+  "video_id": "dev_5min_tears_of_steel",
+  "mode": "chunked",
+  "dataset": "dev",
+  "bucket": "5min",
+  "duration_s": 300.0,
+  "model_version": "qwen3_4b+evp1",
+  "raw_chars": 1962,
+  "raw_chunks": 1,
+  "parse_modes": {
+    "salvaged_objects": 1
+  },
+  "parse_ok_any": false,
+  "parsed_events_raw": 6,
+  "invalid_events": 0,
+  "invalid_examples": [],
+  "duplicate_removed": 0,
+  "valid_events": 6,
+  "schema_valid": true,
+  "schema_valid_rate_over_parsed": 1.0,
+  "narrative_schema_errors": [],
+  "common_projection_valid": true,
+  "common_schema_errors": [],
+  "events_per_min": 1.2,
+  "counts_by_type": {
+    "action_event": 2,
+    "dialogue_event": 2,
+    "past_reference": 1,
+    "scene_state": 1
+  },
+  "counts_by_state": {
+    "observed": 6
+  },
+  "n_entities": 7,
+  "entity_ids": [
+    "entity:arena",
+    "entity:barley",
+    "entity:canal_bridge",
+    "entity:celia",
+    "entity:industrial_complex",
+    "entity:soldier",
+    "entity:thom"
+  ],
+  "warning_counts": {},
+  "narrative_jsonl_bytes": 5558,
+  "common_jsonl_bytes": 5265,
+  "compact_tsv_bytes": 899,
+  "narrative_zlib_bytes": 1072,
+  "compact_zlib_bytes": 407,
+  "raw_chars_per_event": 327.0,
+  "event_text_chars_total": 420,
+  "event_text_chars_per_event": 70.0,
+  "conversion_ms": 1.38
+}

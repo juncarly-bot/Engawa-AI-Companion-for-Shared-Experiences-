@@ -1,0 +1,41 @@
+[00:03:49] EVENT JOB events_qwen3_4b_v1: model=qwen3_4b items=6 pending_units=6
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]
+[00:04:48] loaded qwen3_4b (Qwen/Qwen3-VL-4B-Instruct, quant=None) in 59.8s; vram_alloc=8.93GB vram_reserved=8.97GB
+[00:06:25] single 9m4wi5gPdHg (302s): chars=3566 tokens=1100 elapsed=97.07s
+[00:07:04] chunk 9m4wi5gPdHg [0-300]: frames=16 chars=1913 tokens=600 elapsed=38.86s
+[00:07:25] chunk 9m4wi5gPdHg [300-302]: frames=1 chars=1352 tokens=382 elapsed=20.44s
+[00:09:20] single GuEptwLiAvs (928s): chars=3597 tokens=1100 elapsed=115.01s
+[00:09:59] chunk GuEptwLiAvs [0-300]: frames=16 chars=2128 tokens=600 elapsed=38.9s
+[00:10:39] chunk GuEptwLiAvs [300-600]: frames=16 chars=1960 tokens=600 elapsed=39.76s
+[00:11:18] chunk GuEptwLiAvs [600-900]: frames=16 chars=1807 tokens=600 elapsed=39.19s
+[00:11:50] chunk GuEptwLiAvs [900-928]: frames=2 chars=1662 tokens=600 elapsed=32.24s
+[00:13:55] single 51dUUxFOjDE (1508s): chars=3746 tokens=1100 elapsed=124.67s
+[00:14:34] chunk 51dUUxFOjDE [0-300]: frames=13 chars=2055 tokens=600 elapsed=38.86s
+[00:15:12] chunk 51dUUxFOjDE [300-600]: frames=13 chars=1969 tokens=600 elapsed=38.3s
+[00:15:49] chunk 51dUUxFOjDE [600-900]: frames=12 chars=1717 tokens=600 elapsed=37.04s
+[00:16:27] chunk 51dUUxFOjDE [900-1200]: frames=13 chars=1932 tokens=600 elapsed=38.12s
+[00:17:01] chunk 51dUUxFOjDE [1200-1500]: frames=12 chars=1953 tokens=578 elapsed=33.93s
+[00:17:18] chunk 51dUUxFOjDE [1500-1508]: frames=1 chars=1085 tokens=321 elapsed=17.01s
+[00:18:46] single dev_5min_tears_of_steel (300s): chars=3580 tokens=1100 elapsed=87.81s
+[00:19:22] chunk dev_5min_tears_of_steel [0-300]: frames=16 chars=1961 tokens=600 elapsed=36.54s
+[00:20:53] single dev_15min_sintel (888s): chars=3435 tokens=1100 elapsed=89.99s
+[00:21:28] chunk dev_15min_sintel [0-300]: frames=16 chars=1966 tokens=600 elapsed=35.45s
+[00:22:04] chunk dev_15min_sintel [300-600]: frames=16 chars=2037 tokens=600 elapsed=35.77s
+[00:22:39] chunk dev_15min_sintel [600-888]: frames=16 chars=1970 tokens=600 elapsed=35.38s
+[00:24:28] single dev_30min_night_of_the_living_dead (1800s): chars=2816 tokens=913 elapsed=109.02s
+[00:25:06] chunk dev_30min_night_of_the_living_dead [0-300]: frames=11 chars=2094 tokens=600 elapsed=37.62s
+[00:25:32] chunk dev_30min_night_of_the_living_dead [300-600]: frames=11 chars=1298 tokens=423 elapsed=26.62s
+[00:26:09] chunk dev_30min_night_of_the_living_dead [600-900]: frames=11 chars=1751 tokens=600 elapsed=36.53s
+[00:26:45] chunk dev_30min_night_of_the_living_dead [900-1200]: frames=11 chars=1749 tokens=600 elapsed=35.85s
+[00:27:21] chunk dev_30min_night_of_the_living_dead [1200-1500]: frames=10 chars=1887 tokens=600 elapsed=35.9s
+[00:27:59] chunk dev_30min_night_of_the_living_dead [1500-1800]: frames=11 chars=1836 tokens=600 elapsed=37.91s
+[00:27:59] EXTRACT_DONE {"job_id": "events_qwen3_4b_v1", "items": 6, "elapsed_s": 1391.0}
+[00:27:59]  summary 9m4wi5gPdHg: single_chars=3566 chunks=2 chunk_chars=3265
+[00:27:59]  summary GuEptwLiAvs: single_chars=3597 chunks=4 chunk_chars=7557
+[00:27:59]  summary 51dUUxFOjDE: single_chars=3746 chunks=6 chunk_chars=10711
+[00:27:59]  summary dev_5min_tears_of_steel: single_chars=3580 chunks=1 chunk_chars=1961
+[00:27:59]  summary dev_15min_sintel: single_chars=3435 chunks=3 chunk_chars=5973
+[00:27:59]  summary dev_30min_night_of_the_living_dead: single_chars=2816 chunks=6 chunk_chars=10615

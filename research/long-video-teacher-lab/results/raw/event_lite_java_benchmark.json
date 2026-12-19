@@ -1,0 +1,18 @@
+{
+  "schema": "engawa-event-lite-java-v1",
+  "input": "51dUUxFOjDE__chunked.common.jsonl",
+  "input_bytes": 33642,
+  "n_lines": 39,
+  "n_valid": 39,
+  "n_rejected": 0,
+  "parse_errors": 0,
+  "validation_rate": 1.0000,
+  "load_validate_index_ms": 27.453,
+  "n_active": 39,
+  "n_entities": 28,
+  "by_type": {"asr_segment":29,"importance_event":4,"visual_object":6},
+  "by_state": {"observed":39},
+  "benchmarks_ms": {"time_range_median":0.00380,"time_range_p95":0.00610,"entity_lookup_median":0.00060,"type_lookup_median":0.00100,"keyword_scan_median":0.04830},
+  "scaling": [{"n_events":39,"index_ms":0.871,"entity_query_median_ms":0.0004},{"n_events":1000,"index_ms":1.289,"entity_query_median_ms":0.0027},{"n_events":5000,"index_ms":3.273,"entity_query_median_ms":0.0141},{"n_events":10000,"index_ms":7.280,"entity_query_median_ms":0.0300}],
+  "reject_examples": {}
+}

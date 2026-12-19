@@ -1,0 +1,14 @@
+51dUUxFOjDE_evt_0000|0|dialogue_event|observed|0.95|Host|Host introduces second episode of Great British Treasure Hunt puzzle.
+51dUUxFOjDE_evt_0001|10000|dialogue_event|observed|0.9|Host|Host thanks viewers for watching first episode and mentions high engagement.
+51dUUxFOjDE_evt_0002|25000|dialogue_event|observed|0.85|Host|Host explains puzzle will be solved weekly on Sundays.
+51dUUxFOjDE_evt_0003|40000|dialogue_event|observed|0.9|Host|Host announces puzzle is called 'Sky Bridge' and located on Isle of Skye.
+51dUUxFOjDE_evt_0004|55000|dialogue_event|observed|0.8|Host|Host mentions previous episode had 7/9 correct answers.
+51dUUxFOjDE_evt_0005|70000|dialogue_event|observed|0.85|Host|Host invites viewers to download puzzle page for self-play.
+51dUUxFOjDE_evt_0006|85000|action_event|observed|0.9|Host|Host begins solving Question 1: symbols for tourist facilities on Pl of Kyle.
+51dUUxFOjDE_evt_0007|100000|action_event|observed|0.85|Host|Host identifies Pl of Kyle location and notes A road and train tracks.
+51dUUxFOjDE_evt_0008|120000|action_event|observed|0.8|Host|Host identifies picnic area symbol on map as one of three tourist facilities.
+51dUUxFOjDE_evt_0009|140000|action_event|observed|0.75|Host|Host identifies Leisure Center symbol as second tourist facility.
+51dUUxFOjDE_evt_0010|160000|action_event|observed|0.8|Host|Host identifies lookout symbol as third tourist facility.
+51dUUxFOjDE_evt_0011|180000|dialogue_event|observed|0.85|Host|Host confirms answer for Question 1: picnic area, Leisure Center, and lookout.
+51dUUxFOjDE_evt_0012|200000|dialogue_event|observed|0.9|Host|Host begins Question 2: post office closer to Kyle House or Coolin View.
+51dUUxFOjDE_evt_0013|220000|action_event|observed|0.8|Host|Host locates post office symbol on map and notes its proximity to Coolin View.

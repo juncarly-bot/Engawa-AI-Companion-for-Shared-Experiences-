@@ -1,0 +1,35 @@
+[9m4wi5gPdHg_evt_0000 @ 0.0s past_reference state=observed conf=0.9]
+Historical context: America's modernization contrasts with lawless western frontier in 1874.
+
+[9m4wi5gPdHg_evt_0001 @ 0.0s scene_state state=observed conf=0.95]
+Title screen introduces 'The Great Missouri Train Robbery 1874' with illustrated outlaws.
+
+[9m4wi5gPdHg_evt_0002 @ 11.0s action_event state=observed conf=0.85]
+James Younger gang commits first train robbery in 1873 near Adair, Iowa.
+
+[9m4wi5gPdHg_evt_0003 @ 16.0s action_event state=observed conf=0.9]
+Gang robs train in Gads Hill, Missouri, January 31, 1874, in broad daylight.
+
+[9m4wi5gPdHg_evt_0004 @ 21.0s scene_state state=observed conf=0.85]
+Gads Hill, Missouri, a small settlement with 15 residents and a railroad platform.
+
+[9m4wi5gPdHg_evt_0005 @ 26.0s action_event state=observed conf=0.8]
+Gang builds bonfire beside tracks and waves red flag to signal danger.
+
+[9m4wi5gPdHg_evt_0006 @ 31.0s action_event state=observed conf=0.85]
+Gang overpowers conductor and engineer, captures crew, splits into two groups.
+
+[9m4wi5gPdHg_evt_0007 @ 36.0s action_event state=observed conf=0.8]
+One group forces shipping agent to open train safe and checks registered parcels.
+
+[9m4wi5gPdHg_evt_0008 @ 41.0s dialogue_event state=observed conf=0.75]
+Gang member demands agent update inventory log to say 'Robbed at Gads Hill'.
+
+[9m4wi5gPdHg_evt_0009 @ 46.0s action_event state=observed conf=0.8]
+Other gang members rob passengers, selectively avoiding women and poor men.
+
+[9m4wi5gPdHg_evt_0010 @ 51.0s dialogue_event state=observed conf=0.8]
+Passenger James H. Morley protests, then complies after being threatened with a revolver.
+
+[9m4wi5gPdHg_evt_0011 @ 56.0s action_event state=observed conf=0.8]
+Gang leaves train, hands conductor pre-written press release with Shakespeare quote.

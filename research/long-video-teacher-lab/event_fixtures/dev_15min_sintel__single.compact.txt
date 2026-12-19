@@ -1,0 +1,13 @@
+dev_15min_sintel_evt_0000|0|scene_state|observed|0.95|mountain,text|Snowy mountain landscape with "A Blender Institute Production" text.
+dev_15min_sintel_evt_0001|14000|person_appearance|observed|0.92|figure,snow|A lone figure walks through snow, leaving footprints behind.
+dev_15min_sintel_evt_0002|28000|action_event|observed|0.88|figure,spear|A figure leaps into the air with a spear, viewed from behind.
+dev_15min_sintel_evt_0003|42000|action_event|observed|0.9|character,armor|Close-up of a character's detailed leather armor with lacing.
+dev_15min_sintel_evt_0004|56000|action_event|observed|0.85|characters,spear|Two characters engage in a tense confrontation with a spear.
+dev_15min_sintel_evt_0005|70000|scene_state|observed|0.87|mountain,hut|Snowy mountain with a distant glowing hut.
+dev_15min_sintel_evt_0006|84000|scene_state|observed|0.9|hut,fire|Interior of a dimly lit hut with a fire and hanging objects.
+dev_15min_sintel_evt_0007|98000|dialogue_event|observed|0.82|man,woman|An elderly man with a beard speaks to a young woman.
+dev_15min_sintel_evt_0008|112000|scene_state|observed|0.89|city,tower|Aerial view of a large, ancient city with a prominent tower.
+dev_15min_sintel_evt_0009|126000|action_event|observed|0.85|woman,apple|A young woman holds an apple while standing in a town.
+dev_15min_sintel_evt_0010|140000|action_event|observed|0.88|creature,rooftop,blood|A small creature with wings falls from a rooftop, landing in blood.
+dev_15min_sintel_evt_0011|154000|action_event|observed|0.87|woman,object|The young woman looks shocked as she holds a small object.
+dev_15min_sintel_evt_0012|168000|action_event|observed|0.86|woman,room,debris|A woman sits in a dark room, surrounded by debris and broken furniture.

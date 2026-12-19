@@ -1,0 +1,35 @@
+[dev_30min_night_of_the_living_dead_evt_0000 @ 0.0s scene_state state=observed conf=0.95]
+Video begins with black screen, then transitions to rural road scene.
+
+[dev_30min_night_of_the_living_dead_evt_0001 @ 28.0s person_appearance state=observed conf=0.9]
+Two people appear in car, driving along rural road.
+
+[dev_30min_night_of_the_living_dead_evt_0002 @ 57.0s dialogue_event state=observed conf=0.95]
+Production credits roll over rural landscape.
+
+[dev_30min_night_of_the_living_dead_evt_0003 @ 85.0s scene_state state=observed conf=0.9]
+Cemetery scene with two people walking among gravestones.
+
+[dev_30min_night_of_the_living_dead_evt_0004 @ 114.0s action_event state=observed conf=0.85]
+Man and woman enter house, woman touches door handle.
+
+[dev_30min_night_of_the_living_dead_evt_0005 @ 143.0s dialogue_event state=observed conf=0.8]
+Woman speaks to man, expressing concern about the house.
+
+[dev_30min_night_of_the_living_dead_evt_0006 @ 172.0s action_event state=observed conf=0.8]
+Woman finds object on floor, appears distressed.
+
+[dev_30min_night_of_the_living_dead_evt_0007 @ 201.0s scene_state state=observed conf=0.9]
+Dark interior of house, woman walks through doorway.
+
+[dev_30min_night_of_the_living_dead_evt_0008 @ 230.0s action_event state=observed conf=0.8]
+Man enters room, appears to be searching for something.
+
+[dev_30min_night_of_the_living_dead_evt_0009 @ 259.0s dialogue_event state=observed conf=0.8]
+Man speaks to woman, discussing the situation in the house.
+
+[dev_30min_night_of_the_living_dead_evt_0010 @ 288.0s action_event state=observed conf=0.8]
+Woman looks at object on floor, appears to be examining it.
+
+[dev_30min_night_of_the_living_dead_evt_0011 @ 317.0s scene_state state=observed conf=0.85]
+Dark room with woman standing near doorway, looking around.

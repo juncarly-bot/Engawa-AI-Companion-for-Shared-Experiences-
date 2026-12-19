@@ -1,0 +1,22 @@
+[23:43:57] python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+[23:43:57] torch 2.14.1+cu130 cuda_available=True device=Tesla T4
+[23:43:57] cuda capability (7, 5) mem=15.6GB
+[23:43:57] transformers 5.24.1
+[23:43:57] import qwen_vl_utils OK
+[23:43:57] import decord OK
+[23:43:58] import onnxruntime OK
+[23:43:58] import librosa OK
+[23:43:58] import soundfile OK
+[23:43:58] import huggingface_hub OK
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+model.safetensors.index.json:   0%|          | 0.00/63.9k [00:00<?, ?B/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/657 [00:00<?, ?it/s]
+generation_config.json:   0%|          | 0.00/136 [00:00<?, ?B/s]
+[23:50:33] loaded smolvlm2_2b (HuggingFaceTB/SmolVLM2-2.2B-Instruct, quant=None) in 395.1s; vram_alloc=4.51GB vram_reserved=4.75GB
+[23:50:36] probe smolvlm2_2b: {"tag": "smolvlm2_2b", "load_time_s": 395.1, "family": "smolvlm2", "raw_output": " A", "stats": {"input_tokens": 406, "visual_tokens": 324, "new_tokens": 2, "latency_s": 0.422, "vram_max_alloc_gb": 4.66}, "parsed": [0, "A"], "loaded_ok": true}
+[23:50:36] PROBE_DONE

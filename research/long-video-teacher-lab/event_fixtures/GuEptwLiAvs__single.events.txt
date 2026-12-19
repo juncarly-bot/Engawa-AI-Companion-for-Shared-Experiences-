@@ -1,0 +1,38 @@
+[GuEptwLiAvs_evt_0000 @ 0.0s dialogue_event state=observed conf=0.9]
+Simon Dan introduces himself and the video's topic: Flat Earth discussions.
+
+[GuEptwLiAvs_evt_0001 @ 0.0s person_appearance state=observed conf=0.95]
+Simon Dan appears in a room with bookshelves and a globe, wearing a tan hoodie.
+
+[GuEptwLiAvs_evt_0002 @ 14.0s scene_state state=observed conf=0.9]
+Simon Dan sits in front of a bookshelf, gesturing with hands while speaking.
+
+[GuEptwLiAvs_evt_0003 @ 29.0s dialogue_event state=observed conf=0.85]
+A man with gray hair appears in a kitchen, holding a pumpkin.
+
+[GuEptwLiAvs_evt_0004 @ 44.0s dialogue_event state=observed conf=0.9]
+Simon Dan continues speaking, clasping hands and looking directly at camera.
+
+[GuEptwLiAvs_evt_0005 @ 59.0s dialogue_event state=observed conf=0.8]
+The gray-haired man is now in a car, speaking while wearing a seatbelt.
+
+[GuEptwLiAvs_evt_0006 @ 74.0s dialogue_event state=observed conf=0.85]
+Simon Dan reacts with hands to his face, appearing surprised or confused.
+
+[GuEptwLiAvs_evt_0007 @ 89.0s dialogue_event state=observed conf=0.9]
+Simon Dan speaks calmly, gesturing with hands while seated.
+
+[GuEptwLiAvs_evt_0008 @ 104.0s dialogue_event state=observed conf=0.8]
+The gray-haired man is now in a car, speaking with hand gestures.
+
+[GuEptwLiAvs_evt_0009 @ 119.0s dialogue_event state=observed conf=0.9]
+Simon Dan holds up a pair of wireless earbuds, showing them to camera.
+
+[GuEptwLiAvs_evt_0010 @ 134.0s dialogue_event state=observed conf=0.9]
+Simon Dan speaks while seated, gesturing with hands.
+
+[GuEptwLiAvs_evt_0011 @ 149.0s dialogue_event state=observed conf=0.8]
+The gray-haired man is in a car, speaking with hand gestures.
+
+[GuEptwLiAvs_evt_0012 @ 164.0s dialogue_event state=observed conf=0.9]
+Simon Dan speaks while seated, gesturing with hands.

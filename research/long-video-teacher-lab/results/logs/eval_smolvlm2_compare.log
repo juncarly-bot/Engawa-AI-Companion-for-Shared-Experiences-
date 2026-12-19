@@ -1,0 +1,22 @@
+[23:50:50] JOB smolvlm2_2b_compare: model=smolvlm2_2b tasks=170 conditions=['frames32_full', 'frames32'] datasets=['lvb', 'vmme']
+[23:50:50] pending tasks: 170 (already done 0)
+Loading weights:   0%|          | 0/657 [00:00<?, ?it/s]
+[23:51:30] loaded smolvlm2_2b (HuggingFaceTB/SmolVLM2-2.2B-Instruct, quant=None) in 39.3s; vram_alloc=4.51GB vram_reserved=4.75GB
+[23:52:01] progress 10/170 total=10 acc=0.700 last10_acc=0.700 elapsed=31.6s
+[23:52:45] progress 20/170 total=20 acc=0.500 last10_acc=0.300 elapsed=75.5s
+[23:53:27] progress 30/170 total=30 acc=0.467 last10_acc=0.400 elapsed=117.0s
+[23:54:13] progress 40/170 total=40 acc=0.475 last10_acc=0.500 elapsed=163.4s
+[23:54:44] progress 50/170 total=50 acc=0.520 last10_acc=0.700 elapsed=193.8s
+[23:55:14] progress 60/170 total=60 acc=0.450 last10_acc=0.100 elapsed=224.1s
+[23:55:45] progress 70/170 total=70 acc=0.443 last10_acc=0.400 elapsed=255.5s
+[23:56:16] progress 80/170 total=80 acc=0.450 last10_acc=0.500 elapsed=286.4s
+[23:56:55] progress 90/170 total=90 acc=0.456 last10_acc=0.500 elapsed=325.5s
+[23:57:45] progress 100/170 total=100 acc=0.430 last10_acc=0.200 elapsed=375.5s
+[23:58:40] progress 110/170 total=110 acc=0.436 last10_acc=0.500 elapsed=429.9s
+[23:59:42] progress 120/170 total=120 acc=0.433 last10_acc=0.400 elapsed=492.6s
+[00:00:29] progress 130/170 total=130 acc=0.438 last10_acc=0.500 elapsed=539.4s
+[00:01:00] progress 140/170 total=140 acc=0.443 last10_acc=0.500 elapsed=570.3s
+[00:01:31] progress 150/170 total=150 acc=0.447 last10_acc=0.500 elapsed=601.6s
+[00:02:02] progress 160/170 total=160 acc=0.444 last10_acc=0.400 elapsed=632.5s
+[00:02:33] progress 170/170 total=170 acc=0.453 last10_acc=0.600 elapsed=663.3s
+[00:02:34] EVAL_DONE {"job_id": "smolvlm2_2b_compare", "n_predictions": 170, "elapsed_s": 663.7, "summary_all": {"all": {"n": 170, "correct": 77, "invalid": 3, "accuracy": 0.4529}}}
