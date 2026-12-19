@@ -232,5 +232,11 @@
     "Hybrid consolidation keeps cold raw details + gist; total storage estimate increases.",
     "Phase 14 parallel worktree not merged or modified.",
     "Model comparison A baseline is a simplified proxy, not the shipped APK."
-  ]
+  ],
+  "implementation_commit": "cd1a4fc84d5ce5ea6c06c3dc6012cea2e0673383",
+  "implementation_commit_short": "cd1a4fc",
+  "push_target": "origin/research/personality-shared-memory-lab",
+  "remote_branch_pushed": true,
+  "metadata_note": "This metadata commit records the implementation commit; see git log -1 for final branch head.",
+  "sha256_manifest": "SHA256SUMS.txt (refreshed after metadata update)"
 }
