@@ -48,9 +48,460 @@
           "truncated": false
         }
       ]
+    },
+    "PCPQToF10IM": {
+      "source": "lvb",
+      "duration_s": 904.7,
+      "n_chunks": 4,
+      "n_events": 19,
+      "events_per_min": 1.26,
+      "type_counts": {
+        "action": 4,
+        "dialogue": 4,
+        "person": 3,
+        "scene": 7,
+        "state_change": 1
+      },
+      "state_counts": {
+        "observed": 19,
+        "inferred": 0
+      },
+      "subtitle_chars": 15024,
+      "events_jsonl_bytes": 6824,
+      "events_zlib_bytes": 1662,
+      "compression_ratio_vs_subtitle_chars": 0.111,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 19,
+      "grounding_proxy_hits": 11,
+      "grounding_proxy_rate": 0.5789,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 2009,
+          "new_tokens": 650,
+          "latency_s": 36.51,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 6,
+          "raw_chars": 1970,
+          "new_tokens": 650,
+          "latency_s": 36.68,
+          "truncated": true
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 900.0,
+          "n_events": 6,
+          "raw_chars": 2130,
+          "new_tokens": 650,
+          "latency_s": 37.19,
+          "truncated": true
+        },
+        {
+          "chunk": 3,
+          "t0": 900.0,
+          "t1": 904.67,
+          "n_events": 1,
+          "raw_chars": 280,
+          "new_tokens": 91,
+          "latency_s": 5.32,
+          "truncated": false
+        }
+      ]
+    },
+    "ClYmTkGTGYg": {
+      "source": "lvb",
+      "duration_s": 1513.0,
+      "n_chunks": 6,
+      "n_events": 32,
+      "events_per_min": 1.269,
+      "type_counts": {
+        "action": 1,
+        "audio_event": 1,
+        "dialogue": 13,
+        "person": 5,
+        "scene": 12
+      },
+      "state_counts": {
+        "observed": 28,
+        "inferred": 4
+      },
+      "subtitle_chars": 15021,
+      "events_jsonl_bytes": 11827,
+      "events_zlib_bytes": 2289,
+      "compression_ratio_vs_subtitle_chars": 0.152,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 32,
+      "grounding_proxy_hits": 7,
+      "grounding_proxy_rate": 0.2188,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 2085,
+          "new_tokens": 650,
+          "latency_s": 37.31,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 6,
+          "raw_chars": 2243,
+          "new_tokens": 650,
+          "latency_s": 37.56,
+          "truncated": true
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 900.0,
+          "n_events": 6,
+          "raw_chars": 2331,
+          "new_tokens": 650,
+          "latency_s": 37.87,
+          "truncated": true
+        },
+        {
+          "chunk": 3,
+          "t0": 900.0,
+          "t1": 1200.0,
+          "n_events": 6,
+          "raw_chars": 2206,
+          "new_tokens": 650,
+          "latency_s": 37.81,
+          "truncated": true
+        },
+        {
+          "chunk": 4,
+          "t0": 1200.0,
+          "t1": 1500.0,
+          "n_events": 6,
+          "raw_chars": 1964,
+          "new_tokens": 650,
+          "latency_s": 36.35,
+          "truncated": true
+        },
+        {
+          "chunk": 5,
+          "t0": 1500.0,
+          "t1": 1512.98,
+          "n_events": 2,
+          "raw_chars": 460,
+          "new_tokens": 164,
+          "latency_s": 9.86,
+          "truncated": false
+        }
+      ]
+    },
+    "571nruSayeo": {
+      "source": "lvb",
+      "duration_s": 2745.1,
+      "n_chunks": 10,
+      "n_events": 55,
+      "events_per_min": 1.202,
+      "type_counts": {
+        "action": 1,
+        "dialogue": 18,
+        "person": 17,
+        "relation": 2,
+        "scene": 16,
+        "state_change": 1
+      },
+      "state_counts": {
+        "observed": 54,
+        "inferred": 1
+      },
+      "subtitle_chars": 15014,
+      "events_jsonl_bytes": 22087,
+      "events_zlib_bytes": 4133,
+      "compression_ratio_vs_subtitle_chars": 0.275,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 55,
+      "grounding_proxy_hits": 15,
+      "grounding_proxy_rate": 0.2727,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 1983,
+          "new_tokens": 650,
+          "latency_s": 37.21,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 6,
+          "raw_chars": 1874,
+          "new_tokens": 559,
+          "latency_s": 31.62,
+          "truncated": false
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 900.0,
+          "n_events": 5,
+          "raw_chars": 2105,
+          "new_tokens": 650,
+          "latency_s": 37.28,
+          "truncated": true
+        },
+        {
+          "chunk": 3,
+          "t0": 900.0,
+          "t1": 1200.0,
+          "n_events": 6,
+          "raw_chars": 2287,
+          "new_tokens": 650,
+          "latency_s": 37.51,
+          "truncated": true
+        },
+        {
+          "chunk": 4,
+          "t0": 1200.0,
+          "t1": 1500.0,
+          "n_events": 5,
+          "raw_chars": 2194,
+          "new_tokens": 650,
+          "latency_s": 36.57,
+          "truncated": true
+        },
+        {
+          "chunk": 5,
+          "t0": 1500.0,
+          "t1": 1800.0,
+          "n_events": 5,
+          "raw_chars": 2240,
+          "new_tokens": 650,
+          "latency_s": 36.13,
+          "truncated": true
+        },
+        {
+          "chunk": 6,
+          "t0": 1800.0,
+          "t1": 2100.0,
+          "n_events": 5,
+          "raw_chars": 2127,
+          "new_tokens": 650,
+          "latency_s": 36.49,
+          "truncated": true
+        },
+        {
+          "chunk": 7,
+          "t0": 2100.0,
+          "t1": 2400.0,
+          "n_events": 6,
+          "raw_chars": 2107,
+          "new_tokens": 650,
+          "latency_s": 36.19,
+          "truncated": true
+        },
+        {
+          "chunk": 8,
+          "t0": 2400.0,
+          "t1": 2700.0,
+          "n_events": 6,
+          "raw_chars": 2011,
+          "new_tokens": 650,
+          "latency_s": 36.03,
+          "truncated": true
+        },
+        {
+          "chunk": 9,
+          "t0": 2700.0,
+          "t1": 2745.12,
+          "n_events": 5,
+          "raw_chars": 1744,
+          "new_tokens": 495,
+          "latency_s": 27.54,
+          "truncated": false
+        }
+      ]
+    },
+    "tos": {
+      "source": "film",
+      "duration_s": 734.0,
+      "n_chunks": 3,
+      "n_events": 19,
+      "events_per_min": 1.553,
+      "type_counts": {
+        "dialogue": 13,
+        "scene": 6
+      },
+      "state_counts": {
+        "observed": 19,
+        "inferred": 0
+      },
+      "subtitle_chars": 2472,
+      "events_jsonl_bytes": 6411,
+      "events_zlib_bytes": 1237,
+      "compression_ratio_vs_subtitle_chars": 0.5,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 19,
+      "grounding_proxy_hits": 8,
+      "grounding_proxy_rate": 0.4211,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 1801,
+          "new_tokens": 650,
+          "latency_s": 36.45,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 7,
+          "raw_chars": 2000,
+          "new_tokens": 650,
+          "latency_s": 36.43,
+          "truncated": true
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 734.0,
+          "n_events": 6,
+          "raw_chars": 2004,
+          "new_tokens": 650,
+          "latency_s": 35.85,
+          "truncated": true
+        }
+      ]
+    },
+    "night": {
+      "source": "film",
+      "duration_s": 1800.0,
+      "n_chunks": 6,
+      "n_events": 36,
+      "events_per_min": 1.2,
+      "type_counts": {
+        "action": 5,
+        "dialogue": 12,
+        "person": 6,
+        "scene": 13
+      },
+      "state_counts": {
+        "observed": 35,
+        "inferred": 1
+      },
+      "subtitle_chars": 14986,
+      "events_jsonl_bytes": 12866,
+      "events_zlib_bytes": 2521,
+      "compression_ratio_vs_subtitle_chars": 0.168,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 36,
+      "grounding_proxy_hits": 1,
+      "grounding_proxy_rate": 0.0278,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 2044,
+          "new_tokens": 650,
+          "latency_s": 37.77,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 5,
+          "raw_chars": 1985,
+          "new_tokens": 650,
+          "latency_s": 36.59,
+          "truncated": true
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 900.0,
+          "n_events": 6,
+          "raw_chars": 2045,
+          "new_tokens": 650,
+          "latency_s": 36.7,
+          "truncated": true
+        },
+        {
+          "chunk": 3,
+          "t0": 900.0,
+          "t1": 1200.0,
+          "n_events": 7,
+          "raw_chars": 1950,
+          "new_tokens": 650,
+          "latency_s": 36.53,
+          "truncated": true
+        },
+        {
+          "chunk": 4,
+          "t0": 1200.0,
+          "t1": 1500.0,
+          "n_events": 5,
+          "raw_chars": 2052,
+          "new_tokens": 650,
+          "latency_s": 36.91,
+          "truncated": true
+        },
+        {
+          "chunk": 5,
+          "t0": 1500.0,
+          "t1": 1800.0,
+          "n_events": 7,
+          "raw_chars": 1847,
+          "new_tokens": 650,
+          "latency_s": 37.77,
+          "truncated": true
+        }
+      ]
     }
   },
   "chunk_prompt_version": "s8_chunk5min_numeric_seconds_v1",
   "max_new_tokens": 650,
-  "max_frames_per_chunk": 8
+  "max_frames_per_chunk": 8,
+  "validation": {
+    "n_events": 171,
+    "own_schema_valid": 171,
+    "own_schema_valid_rate": 1.0,
+    "common_event_v1_projected_valid": 171,
+    "common_event_v1_valid_rate": 1.0,
+    "invalid_examples": []
+  },
+  "totals": {
+    "n_events": 171,
+    "type_counts": {
+      "action": 14,
+      "audio_event": 1,
+      "dialogue": 64,
+      "person": 31,
+      "relation": 3,
+      "scene": 55,
+      "state_change": 3
+    },
+    "state_counts": {
+      "observed": 165,
+      "inferred": 6
+    }
+  }
 }

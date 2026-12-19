@@ -16,6 +16,8 @@ OUT = Path("/content/s8_outputs/fusion"); OUT.mkdir(parents=True, exist_ok=True)
 VIS = Path("/content/s8_outputs/visual"); AUD = Path("/content/s8_outputs/audio")
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 SEED = 808; np.random.seed(SEED); torch.manual_seed(SEED); device = "cuda" if torch.cuda.is_available() else "cpu"
+def _rr(rng, n): return int(rng.randint(n))
+def _rf(rng): return float(rng.random_sample())
 IMPORTANT = ["notification", "notif_left", "badge", "popup", "subtitle", "subtitle_change", "hud_change", "hud_number"]
 vis_results = json.loads((VIS / "visual_results.json").read_text(encoding="utf-8"))
 # choose visual model: hgb8 unless unavailable
@@ -68,25 +70,25 @@ def make_episodes(items, scenario, rng, n_audio=len(AUD_TR)):
     for it in items:
         p = it["p"].copy(); sp = sub_prob(it["sub_sig"]); y = it["y"]; onset = it["onset"]
         # audio pairing: pick real ESC trace; align peak to onset if y=1 & 'informative' coin flip (so audio is only partially informative even in clean)
-        ai = rng.randrange(n_audio); at = AUD_TR[ai].copy()
+        ai = _rr(rng, n_audio); at = AUD_TR[ai].copy()
         peak = int(np.argmax(at));
-        if y == 1 and rng.random() < 0.65:
+        if y == 1 and _rf(rng) < 0.65:
             shift = onset - peak; at = np.roll(at, shift)
         # ensure normalized confidence-like amplitude
         aud_conf = float(at.max())
         if scenario == "missing_audio": at = np.zeros(24); aud_conf = 0.0
         elif scenario == "noisy_audio":
-            ai = rng.randrange(n_audio); at = AUD_TR[ai].copy(); at = np.roll(at, rng.randrange(24)); aud_conf = float(at.max())
-            if rng.random() < 0.5: at = np.zeros(24)
+            ai = _rr(rng, n_audio); at = AUD_TR[ai].copy(); at = np.roll(at, _rr(rng, 24)); aud_conf = float(at.max())
+            if _rf(rng) < 0.5: at = np.zeros(24)
         elif scenario == "contradictory_audio":
             # 30% episodes get inverted/flipped audio evidence relative to label
-            if rng.random() < 0.30:
-                ai = rng.randrange(n_audio); at = AUD_TR[ai].copy(); peak2 = int(np.argmax(at))
-                if y == 1: at = np.roll(at, (rng.randrange(24) - peak2) % 24)  # misaligned -> low at onset
+            if _rf(rng) < 0.30:
+                ai = _rr(rng, n_audio); at = AUD_TR[ai].copy(); peak2 = int(np.argmax(at))
+                if y == 1: at = np.roll(at, (_rr(rng, 24) - peak2) % 24)  # misaligned -> low at onset
                 else: at = np.roll(at, (onset - peak2) % 24)  # false alarm aligned at onset
                 aud_conf = float(at.max())
-        if scenario == "noisy_subtitle" and rng.random() < 0.30:
-            sp = np.roll(sp, rng.randrange(24))
+        if scenario == "noisy_subtitle" and _rf(rng) < 0.30:
+            sp = np.roll(sp, _rr(rng, 24))
         V.append(p); S.append(sp); A.append(at); C.append(aud_conf); Y.append(y); ONS.append(onset)
     return {"vis": np.stack(V), "sub": np.stack(S), "aud": np.stack(A), "conf": np.array(C, np.float32), "y": np.array(Y, np.float32), "onset": np.array(ONS)}
 
@@ -115,7 +117,7 @@ class MLPFuse(nn.Module):
         if gate:
             # modality channels: vis(1), sub(1), aud(2); gate each channel by sigmoid(linear on channel mean/max/conf)
             self.enc = nn.ModuleList([nn.Sequential(nn.Linear(c, 24), nn.ReLU()) for c in [1, 1, 2]])
-            self.gates = nn.ModuleList([nn.Linear(c + 2, 1) for c in [1, 1, 2]])
+            self.gates = nn.ModuleList([nn.Linear(c * 2, 1) for c in [1, 1, 2]])  # channel mean + max -> gate
             self.gnet = nn.Sequential(nn.Linear(72, hid), nn.ReLU(), nn.Linear(hid, hid), nn.ReLU(), nn.Linear(hid, 1))
         self.net = nn.Sequential(nn.Linear(fin, hid), nn.ReLU(), nn.Linear(hid, hid), nn.ReLU(), nn.Linear(hid, 1)) if not seq else nn.GRU(fin, hid, batch_first=True)
         if seq: self.head = nn.Linear(hid, 1)
@@ -127,7 +129,7 @@ class MLPFuse(nn.Module):
         if self.gate:
             chans = [x[..., 0:1], x[..., 1:2], x[..., 2:4]]; outs = []
             for ch, enc, g in zip(chans, self.enc, self.gates):
-                pooled = ch.mean(1); mx = ch.max(1).values; gv = torch.sigmoid(g(torch.cat([pooled, mx, mx], 1))); outs.append(enc(pooled) * gv)
+                pooled = ch.mean(1); mx = ch.max(1).values; gv = torch.sigmoid(g(torch.cat([pooled, mx], 1))); outs.append(enc(pooled) * gv)
             z = torch.cat(outs, 1); return self.gnet(z).squeeze(-1)[:, None].expand(-1, 24)
         return self.net(x).squeeze(-1)  # [B,T]
 class CrossAttnFuse(nn.Module):
@@ -135,7 +137,7 @@ class CrossAttnFuse(nn.Module):
         super().__init__(); self.proj = nn.ModuleList([nn.Linear(c, 32) for c in [1, 1, 2]]); self.conf_gate = nn.Linear(2, 32); self.attn = nn.MultiheadAttention(32, 4, batch_first=True); self.head = nn.Sequential(nn.Linear(32, 24), nn.ReLU(), nn.Linear(24, 1))
     def forward(self, x):
         v = self.proj[0](x[..., 0:1]); s = self.proj[1](x[..., 1:2]); a = self.proj[2](x[..., 2:4]); B, T, _ = v.shape
-        tokens = torch.stack([v, s, a], 1).reshape(B * T, 3, 32)  # per-frame cross-modality attention over 3 modality tokens
+        tokens = torch.stack([v, s, a], 2).reshape(B * T, 3, 32)  # per-frame cross-modality attention over 3 modality tokens
         out, _ = self.attn(tokens, tokens, tokens); out = out.mean(1).reshape(B, T, 32); return self.head(out).squeeze(-1)
 def train_model(model, feat_fn, d, steps=220, lr=3e-3, bs=64, bce_soft_targets=False):
     x = torch.tensor(feat_fn(d), dtype=torch.float32, device=device)
@@ -172,7 +174,7 @@ trainers = {
 }
 # threshold calibration for each scheme on its own training probs? use val-like held-out 20% of train_items? simpler: calibrate threshold on train clean probs maximizing F1 (may overfit slightly; report)
 for name, (ffn, ctor) in trainers.items():
-    m = train_model(ctor(), ffn, tr_clean)
+    m = train_model(ctor().to(device), ffn, tr_clean)
     pr_tr = predict(m, ffn, tr_clean); thr = best_thr(pr_tr, tr_clean["y"])
     schemes[name] = {"model": m, "feat": ffn, "thr": thr}
     log(f"trained {name} thr {thr:.2f}")

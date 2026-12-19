@@ -72,9 +72,23 @@
 - 環境音保持: ASR強調なしの経路分離。spectral-subを仮適用すると音響生徒 Top1一致率 .825（17.5%変化）。
 - 判定: ja/en/zh SNR0 ≤.18 は SenseVoice で達成。自然会話・映画 ja/zh・話者交代は未実施（未達/未実施）。
 
-## 8. Phase 6: 信頼度付きマルチモーダル融合 <!-- PENDING_6 -->
-## 9. Phase 7: 長編動画理解・教師イベント・蒸留 <!-- PENDING_7 -->
-## 10. Phase 8: Android向け軽量化 <!-- PENDING_8 -->
+## 8. Phase 6: 信頼度付きマルチモーダル融合（`MULTIMODAL_FUSION_REPORT.md`）
+- **VMME 45問 VLM融合**: frames32 .5778 / 理想字幕併用 .6222 / 実ASR併用 .5778 / 実音響タグ .6222 / gated音響 .6444 / ランダム低信頼音響 .6222（主要差すべて非有意）。実ASRは理想字幕の代替にならない。音響タグは悪化させず、gated が最高だが45問では有意差なし。
+- **表現レベル融合シミュレーション**（実モデル出力: S8-HGB8視覚確率＋領域証拠 subtitle信号＋音響生徒ESC確率、train646/test765、構築シミュレーション）: clean F1 は visual_only .3491 / subtitle_only .6400 / audio_only .6356 / visual+subtitle .3590 / naive3 .3734 / confidence_gated .2530 / cross_attention .4008 / confidence_threshold_audio .3170。missing_audio では naive .1849・cross_attn .0935 と崩壊、score-level threshold は .3590 を維持。noisy_audio でも naive .1642 / cross .1773 / threshold .2062（vs .3590）。 contradictory_audio は naive .3362 / cross .3632。**単純連結・小型注意融合はモダリティ欠落/ノイズに脆弱、学習型ゲートはこの規模・設計では改善せず、信頼度付きフォールバックが頑健だが clean 性能は落ちる**。構築シミュレーションであり人手マルチモーダルGTではない。
+## 9. Phase 7: 長編動画理解・教師イベント・蒸留（`LONG_VIDEO_UNDERSTANDING_REPORT.md`, `TEACHER_DISTILLATION_REPORT.md`）
+- **QA-520（LongVideoBench val、Long-Video Lab除外212動画、全520問、Qwen3-VL-4B fp16 greedy T4）**: frames32 **.5692** [95%CI .5263–.6111] / subs_only .4365 / frames32_subs .5635（字幕追加 −0.58pt, McNemar p=.80）。98問ablation: frames16 .5204 / frames64 .5510 / frames32_time .5408 / adaptive32 .5408、**question_only .3776**（同98問 frames32 .5306 との差 −15.3pt, p=.0059）→ 事前学習汚染シグナル。duration 600s .6201 vs 3600s .5292、L1 .598 vs L2 .542。invalid: subs_only 15/520, question_only 4/98, 映像条件1。平均レイテンシ: frames32 3.18s（3,847 tok, visual 3,620）/ frames64 6.59s / frames32_subs 5.84s / subs_only 2.22s / question_only 0.19s。
+- **VMME fusion 45問（15動画）**: frames32 .5778 / subs_only_ideal .5333 / frames32_subs_ideal .6222 / asr_only .5333 / frames32_subs_asr .5778 / +audio_raw .6222 / +audio_gated .6444 / +audio_random .6222（主要比較すべて有意差なし）。実ASRは理想字幕の代わりにならない（−4.4pt）。音響タグは悪化せず、gated で +2.2pt だが非有意。
+- **教師イベント抽出（6動画31チャンク: LVB 4本 + TOS + Night 0–30min、約88.9分）**: 171イベント（dialogue 64 / scene 55 / person 31 / action 14 / relation 3 / state_change 3 / audio_event 1、observed 165 / inferred 6、1.2–1.95 events/min）。**スキーマ準拠 171/171=1.0（自前・Common Event v1投影とも）** だが、字幕語彙一致による内容 grounding proxy は **47/171=.275**（Night .028）に留まり、**スキーマ準拠≠内容正確**。JSONL 63KB→zlib 12.6KB。レビュー候補40件を分離。教師出力は蒸留ラベルとして直接使用せず、人手検証が必要。
+- **ナラティブ評価（AI作問16MC+4自由記述、汚染対照）**: frames32 .750 / +字幕 .812 / +イベント .833（12問）/ **question_only .875** → 映像条件が知識のみ対照を下回る。**能力証明には使えない**（汚染・作問バイアス）。自由記述 keyword は frames32 0/4、字幕 2/4。
+- **視覚蒸留 v1/v2**: v2 TCN recall .5972/precision .7991 まで改善するも S8-CNN（.9889/.9036）に遠く及ばず。200特徴時系列蒸留より CNN 直接量子化が本命。
+## 10. Phase 8: Android向け軽量化（`ANDROID_MODEL_HANDOFF.md`）
+- 環境: Colab VM **CPU**（ONNX Runtime CPU EP / TFLite interpreter / PyTorch）。**Android実機・APKなし**。全変換で held-out タスク精度を実測、パリティ検証、SHA256・ライセンス・op・fixture 記録。
+- **視覚 S8-CNN（79,537 params, 閾値 .81, 36 NEWクリップ）**: fp32 ONNX 326,855B recall **1.000**/precision **.900**（parity 0.0）、dynamic INT8 101,317B .9375/.8947（3.5ms CPU、fp32 0.77ms より遅い）、static INT8 QDQ（実特徴80本校正）114,970B **.8958/.8421**（0.48ms、最速）。**Stage7 の static INT8 破綻（F1 0.0）は実特徴校正で解消**（CNN は −10.4pt recall）。fp16 172,933B（CPU未評価）。
+- 視覚時系列（v1蒸留、参考）: TCN fp32 .1028/.5692 → static .175/.5575、GRU fp32 .225/.4821 → static 同等、Transformer .3833/.575 → static .7889/.4965、MLP fp32 .0056/.08 → static .0139/.1667。**v1蒸留MLP/TCN系は性能が低く採用候補は CNN**。
+- **MLP 追加検証**: 50%プルーニング+FT fp32 641,560B recall .0667/prec .5217、static 183,146B .1083/.5342。QAT: torch FX-QAT 成功（.0306/.3235: Stage7のCPU backend不在を解消）、STE fake-quant 成功（.10/.5373）。TFLite（Keras再実装、sigmoid出力、parity 1e-6）: fp32 635,732B .0056/.08、dynamic INT8 162,920B .0056/.069、full INT8 164,760B .0083/.1034。
+- **音響 Conformer-lite（250クラス、597,706 params）**: fp32 ONNX 2,425,977B ESC macro-F1 .4169 / FSD .1796 / event F1 .2873 / onset .566s、CPU 9.08ms/5s。dynamic INT8 736,828B ESC .4176/FSD .1789 だが **54.0ms（約6倍遅い）**。static INT8 815,969B ESC .3998/FSD .1628 / event F1 .2655 / onset .641s、9.38ms。**fp32 推奨、次点 static INT8、dynamic INT8 は遅く不採用**。fp16 1,249,777B（CPU未評価）。
+- **バンドル**: ultra_light 1,459,823B（1.392MB, 5ファイル）、standard 7,626,028B（7.273MB, 13）、high_accuracy 21,918,674B（20.903MB, 30）。全て目標内・構成差別化（Stage7の同一構成問題を解消）。fixtures は `results/android/fixtures_s8.json`（視覚6種・音響3種、sigmoid後期待値）。イベント出力は Common Event v1（`docs/EVENT_SCHEMA.json`）に準拠し、Android移植手順・前処理・閾値・ライセンス注意を `ANDROID_MODEL_HANDOFF.md` に記載。
+- 判定: サイズ・タスク精度・遅延・パリティ・量子化前後を実測し比較完了（Colab CPUのみ）。**Android実機レイテンシ/RAM/APK統合は未実施**。
 ## 11. Phase 9: 統合評価 <!-- PENDING_9 -->
 
 ## 12. 目標判定サマリー（計画時目標に対する結果）

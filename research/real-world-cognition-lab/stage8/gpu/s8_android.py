@@ -28,7 +28,17 @@ from onnxruntime.quantization import quantize_dynamic, quantize_static, Calibrat
 device = "cuda" if torch.cuda.is_available() else "cpu"
 import random
 SEED = 808; random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+_only_env = os.environ.get("S8_ANDROID_ONLY", "").strip()
+S8_ONLY = [] if _only_env in ("", "all") else [x.strip() for x in _only_env.split(",") if x.strip()]
+class _Skip(Exception): pass
+def wanted(name): return (not S8_ONLY) or (name in S8_ONLY)
 results = {"schema": "engawa-stage8-android-v1", "note": "Sizes are artifact bytes; latencies measured on Colab VM CPU (ONNX Runtime / TFLite interpreter) — NOT Android device measurements. Task accuracy measured on held-out Stage8 eval sets.", "models": {}, "errors": {}, "converters": {"torch": torch.__version__, "onnx": onnx.__version__, "onnxruntime": ort.__version__}}
+if (OUT / "android_s8.json").exists():
+    try:
+        old = json.loads((OUT / "android_s8.json").read_text(encoding="utf-8")); results["models"] = old.get("models", {}) or {}; results["errors"] = old.get("errors", {}) or {}; log(f"resume android models {sorted(results['models'])}")
+        if not S8_ONLY: results["errors"] = {}  # full rerun resets stale errors
+        if not S8_ONLY: results["errors"] = {}
+    except Exception as e: log("resume read failed " + repr(e)[:100])
 sj("android_s8.json", results)
 
 # ---------------- reconstruct model classes (same as s8_visual.py / s8_audio.py) ----------------
@@ -60,7 +70,11 @@ class FrameCNN(nn.Module):
         def cbr(i, o, s=1): return nn.Sequential(nn.Conv2d(i, o, 3, s, 1), nn.BatchNorm2d(o), nn.ReLU(inplace=True))
         self.f = nn.Sequential(cbr(4, 16, 2), cbr(16, 32, 2), cbr(32, 64, 2), cbr(64, 64, 1)); self.head = nn.Sequential(nn.Flatten(), nn.Linear(64 * 2 * 3, 48), nn.ReLU(inplace=True), nn.Dropout(0.1), nn.Linear(48, 1))
     def forward(self, x):
-        x = self.f(x); x = F.adaptive_avg_pool2d(x, (2, 3)); return self.head(x).squeeze(-1)
+        x = self.f(x)
+        # manual adaptive avg pool (2,3) identical to F.adaptive_avg_pool2d for the fixed feature map [B,64,7,12] (ONNX-exportable; static bounds)
+        rows = [torch.stack([x[:, :, h0:h1, w0:w1].mean(dim=(2, 3)) for (w0, w1) in [(0, 4), (4, 8), (8, 12)]], -1) for (h0, h1) in [(0, 4), (3, 7)]]  # each [B,64,3]
+        x = torch.stack(rows, 2)  # [B,64,2,3]
+        return self.head(x).squeeze(-1)
 class ConformerLite(nn.Module):
     def __init__(self, n_classes=250, d=128, n_heads=4, layers=2, ffn=256, drop=0.1, n_frames=125):
         super().__init__()
@@ -134,13 +148,13 @@ def quant_variants(onnx_path, prefix, calib_arrs, input_name, eval_feeds):
     try:
         p = MODELS / f"{prefix}_static_int8.onnx"
         reader = Reader(input_name, calib_arrs)
-        quantize_static(str(onnx_path), str(p), reader, quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibration_method=CalibrationMethod.MinMax)
+        quantize_static(str(onnx_path), str(p), reader, quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibrate_method=CalibrationMethod.MinMax)
         out["static_int8"] = {"path": str(p), "bytes": p.stat().st_size, "latency_ms_fp32_cpu": time_ort(p, eval_feeds[0])}
     except Exception as e:
         try:
             p = MODELS / f"{prefix}_static_int8.onnx"
             reader = Reader(input_name, calib_arrs)
-            quantize_static(str(onnx_path), str(p), reader, quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=False, calibration_method=CalibrationMethod.MinMax)
+            quantize_static(str(onnx_path), str(p), reader, quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=False, calibrate_method=CalibrationMethod.MinMax)
             out["static_int8"] = {"path": str(p), "bytes": p.stat().st_size, "latency_ms_fp32_cpu": time_ort(p, eval_feeds[0]), "note": "per_channel=False fallback"}
         except Exception as e2: results["errors"][f"{prefix}:static_int8"] = repr(e2)[:300]
     # fp16
@@ -150,9 +164,10 @@ def quant_variants(onnx_path, prefix, calib_arrs, input_name, eval_feeds):
         except Exception:
             from onnxconverter_common.float16 import convert_float_to_float16
         m = onnx.load(str(onnx_path)); m16 = convert_float_to_float16(m, keep_io_types=True); p = MODELS / f"{prefix}_fp16.onnx"; onnx.save(m16, str(p))
-        rec = {"path": str(p), "bytes": p.stat().st_size}
-        try: rec["latency_ms_fp32_cpu"] = time_ort(p, eval_feeds[0]); rec["ort_cpu_load"] = True
-        except Exception as e3: rec["ort_cpu_load"] = False; rec["ort_cpu_error"] = repr(e3)[:120]
+        rec = {"path": str(p), "bytes": p.stat().st_size, "ort_cpu_load": False,
+               "note": "fp16 ONNX conversion only; CPU ORT execution skipped (fp16 GRU caused native ORT crash / fp16 is targeted at GPU/NNAPI); bytes+ops verified"}
+        try: rec["ops"] = onnx_ops(p)
+        except Exception: pass
         out["fp16"] = rec
     except Exception as e: results["errors"][f"{prefix}:fp16"] = repr(e)[:300]
     return out
@@ -172,6 +187,7 @@ new_feeds_all = [new_X8[i:i + 1] for i in range(len(new_X8))]
 seq_calib = [train_seq_X8[i:i + 1] for i in range(20)]
 
 for kind, prefix, ctor, shape, _, _ in vis_specs:
+    if not wanted(prefix): continue
     pt = VIS / f"s8_vis_{kind}.pt"
     if not pt.exists(): log(f"missing {pt}"); continue
     try:
@@ -185,21 +201,29 @@ for kind, prefix, ctor, shape, _, _ in vis_specs:
         dyn_axes = {"input": {0: "batch", 1: "time"}, "prob": {0: "batch", 1: "time"}} if kind in ("tcn", "transformer", "mlp") else ({"input": {0: "batch", 1: "time"}, "out": {0: "batch", 1: "time"}})
         # use consistent io names
         size = export_onnx(model, dummy, onnx_path, ["input"], ["out"], dynamic_axes={"input": {0: "batch"}, "out": {0: "batch"}})
-        outs, sess = run_ort(onnx_path, new_feeds_all); p_onnx = np.concatenate([o.reshape(-1) for o in outs], 0) if False else np.stack([o.reshape(24) for o in outs], 0)
+        outs, sess = run_ort(onnx_path, new_feeds_all); p_onnx = 1.0 / (1.0 + np.exp(-np.stack([o.reshape(24) for o in outs], 0).astype(np.float64)))  # ONNX exports raw logits -> sigmoid probs
         parity = float(np.max(np.abs(p_onnx - p_torch)))
         rec["variants"]["fp32"] = {"path": str(onnx_path), "bytes": size, "parity_max_abs_diff_vs_torch": round(parity, 8), "task": eval_vis_clips(p_onnx, new_event, new_important, thr), "latency_ms_fp32_cpu": time_ort(onnx_path, new_X8[:1]), "ops": onnx_ops(onnx_path), "input_shape": ["batch", 24, 200]}
         qv = quant_variants(onnx_path, prefix, seq_calib, "input", [new_X8[:1]])
     # note: seq_calib is list of [1,24,200] arrays
+        rec["variants"].update(qv)
+        # save before evaluating quantized variants (a native crash in an ORT fp16/INT8 variant must not lose base results)
+        results["models"][prefix] = rec; sj("android_s8.json", results)
         for vname, vr in qv.items():
+            if vname == "fp16" and not vr.get("ort_cpu_load"):
+                vr["task_note"] = "fp16 CPU ORT load unsupported; latency/task not evaluated on CPU"; continue
             try:
-                outs, _ = run_ort(vr["path"], new_feeds_all); pq = np.stack([o.reshape(24) for o in outs], 0)
+                outs, _ = run_ort(vr["path"], new_feeds_all); pq = 1.0 / (1.0 + np.exp(-np.stack([o.reshape(24) for o in outs], 0).astype(np.float64)))
                 vr["task"] = eval_vis_clips(pq, new_event, new_important, thr); vr["parity_vs_fp32"] = round(float(np.max(np.abs(pq - p_onnx))), 4)
             except Exception as e: vr["task_error"] = repr(e)[:200]
             try: vr["ops"] = onnx_ops(vr["path"])
             except Exception: pass
+            results["models"][prefix] = rec; sj("android_s8.json", results)
         rec["variants"].update(qv)
         results["models"][prefix] = rec; sj("android_s8.json", results)
         log(f"VIS {kind} fp32 {size}B task {base_task['macro_recall']}/{base_task['event_precision']} | " + " ".join(f"{k}:{v.get('bytes')}B,{v.get('task',{}).get('macro_recall')}/{v.get('task',{}).get('event_precision')}" for k, v in qv.items()))
+        del model, p_onnx
+        gc.collect()
         # mlp: pruning + QAT + TFLite
         if kind == "mlp":
             # --- structured/unstructured 50% magnitude pruning with fine-tune on train sequences ---
@@ -221,12 +245,15 @@ for kind, prefix, ctor, shape, _, _ in vis_specs:
                             for lin in [pm.net[0], pm.net[2], pm.net[4]]: lin.weight.mul_(lin._prune_mask)
                 pm.eval(); nnz = int(sum((lin.weight != 0).sum().item() for lin in [pm.net[0], pm.net[2], pm.net[4]])); totw = sum(lin.weight.numel() for lin in [pm.net[0], pm.net[2], pm.net[4]])
                 with torch.no_grad(): pp = torch.sigmoid(pm(torch.from_numpy(new_X8))).numpy()
-                ppath = MODELS / f"{prefix}_pruned50.onnx"; export_onnx(pm, dummy, ppath, ["input"], ["out"]); 
-                rec["variants"]["pruned50_fp32"] = {"path": str(ppath), "bytes": ppath.stat().st_size, "weight_sparsity": round(1 - nnz / max(1, totw), 4), "task": eval_vis_clips(pp, new_event, new_important, thr), "latency_ms_fp32_cpu": time_ort(ppath, new_X8[:1]), "ops": onnx_ops(ppath)}
+                ppath = MODELS / f"{prefix}_pruned50.onnx"; export_onnx(pm, dummy, ppath, ["input"], ["out"])
+                o_p, _ = run_ort(ppath, new_feeds_all); pp_onnx = 1.0 / (1.0 + np.exp(-np.stack([o.reshape(24) for o in o_p], 0).astype(np.float64)))
+                rec["variants"]["pruned50_fp32"] = {"path": str(ppath), "bytes": ppath.stat().st_size, "weight_sparsity": round(1 - nnz / max(1, totw), 4), "task": eval_vis_clips(pp_onnx, new_event, new_important, thr), "parity_max_abs_diff_vs_torch": round(float(np.max(np.abs(pp_onnx - p_torch))), 8), "latency_ms_fp32_cpu": time_ort(ppath, new_X8[:1]), "ops": onnx_ops(ppath)}
+                results["models"][prefix] = rec; sj("android_s8.json", results)
                 p8 = MODELS / f"{prefix}_pruned50_static_int8.onnx"
                 try:
-                    quantize_static(str(ppath), str(p8), Reader("input", seq_calib), quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibration_method=CalibrationMethod.MinMax)
-                    o8, _ = run_ort(p8, [new_X8[:1]]); rec["variants"]["pruned50_static_int8"] = {"path": str(p8), "bytes": p8.stat().st_size}
+                    quantize_static(str(ppath), str(p8), Reader("input", seq_calib), quant_format=QuantFormat.QDQ, activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True, calibrate_method=CalibrationMethod.MinMax)
+                    o8, _ = run_ort(p8, new_feeds_all); pq8 = 1.0 / (1.0 + np.exp(-np.stack([o.reshape(24) for o in o8], 0).astype(np.float64)))
+                    rec["variants"]["pruned50_static_int8"] = {"path": str(p8), "bytes": p8.stat().st_size, "task": eval_vis_clips(pq8, new_event, new_important, thr), "parity_vs_fp32": round(float(np.max(np.abs(pq8 - pp_onnx))), 4), "latency_ms_fp32_cpu": time_ort(p8, new_X8[:1]), "ops": onnx_ops(p8)}
                 except Exception as e: results["errors"]["mlp:pruned50_static_int8"] = repr(e)[:200]
             except Exception as e: results["errors"]["mlp:pruning"] = repr(e)[:300]; log("pruning err " + repr(e)[:150])
             # --- QAT: try torch FX QAT, else custom STE fake-quant (weights int8 per-channel symmetric) ---
@@ -334,28 +361,36 @@ for kind, prefix, ctor, shape, _, _ in vis_specs:
 
 # ================= FrameCNN =================
 try:
+    if not wanted("vis_cnn"): raise _Skip()
     ck = torch.load(VIS / "s8_vis_cnn.pt", map_location="cpu", weights_only=False); cnn = FrameCNN(); cnn.load_state_dict(ck["state_dict"]); cnn.eval(); thr_c = vis_thr("cnn")
     n_clips_c = chn_in.shape[0]; xflat = chn_in.reshape(-1, 4, 54, 96).astype(np.float32) / 255.0
     with torch.no_grad(): p_c_torch = torch.sigmoid(cnn(torch.from_numpy(xflat))).numpy().reshape(n_clips_c, 24)
     rec = {"kind": "cnn", "params": sum(p.numel() for p in cnn.parameters()), "threshold": thr_c, "torch_task": eval_vis_clips(p_c_torch, chn_events, chn_imp, thr_c), "variants": {}, "input_spec": ["batch", 4, 54, 96], "preprocessing": "channels=[cur_gray, prev_gray, sqrt(|cur-prev|)*255, |edge_cur-edge_prev|*255] resized 96x54 uint8, divide by 255"}
     onnx_path = MODELS / "vis_cnn_fp32.onnx"; export_onnx(cnn, torch.zeros(1, 4, 54, 96), onnx_path, ["input"], ["out"], dynamic_axes={"input": {0: "batch"}, "out": {0: "batch"}})
     feeds = [xflat[i:i + 1] for i in range(len(xflat))]
-    outs, _ = run_ort(onnx_path, feeds); p_c = np.concatenate([o.reshape(-1) for o in outs]).reshape(n_clips_c, 24)
+    outs, _ = run_ort(onnx_path, feeds); p_c = 1.0 / (1.0 + np.exp(-np.concatenate([o.reshape(-1) for o in outs]).reshape(n_clips_c, 24).astype(np.float64)))
     rec["variants"]["fp32"] = {"path": str(onnx_path), "bytes": onnx_path.stat().st_size, "parity_max_abs_diff_vs_torch": round(float(np.max(np.abs(p_c - p_c_torch))), 6), "task": eval_vis_clips(p_c, chn_events, chn_imp, thr_c), "latency_ms_fp32_cpu": time_ort(onnx_path, feeds[0]), "ops": onnx_ops(onnx_path)}
+    results["models"]["vis_cnn"] = rec; sj("android_s8.json", results)
     qv = quant_variants(onnx_path, "vis_cnn", [calib_cnn[i:i + 1].astype(np.float32) / 255.0 for i in range(min(80, len(calib_cnn)))], "input", [feeds[0]])
+    rec["variants"].update(qv); results["models"]["vis_cnn"] = rec; sj("android_s8.json", results)
     for vname, vr in qv.items():
+        if vname == "fp16" and not vr.get("ort_cpu_load"):
+            vr["task_note"] = "fp16 CPU ORT load unsupported; not evaluated on CPU"; continue
         try:
-            o, _ = run_ort(vr["path"], feeds); pq = np.concatenate([a.reshape(-1) for a in o]).reshape(n_clips_c, 24); vr["task"] = eval_vis_clips(pq, chn_events, chn_imp, thr_c); vr["parity_vs_fp32"] = round(float(np.max(np.abs(pq - p_c))), 4)
+            o, _ = run_ort(vr["path"], feeds); pq = 1.0 / (1.0 + np.exp(-np.concatenate([a.reshape(-1) for a in o]).reshape(n_clips_c, 24).astype(np.float64))); vr["task"] = eval_vis_clips(pq, chn_events, chn_imp, thr_c); vr["parity_vs_fp32"] = round(float(np.max(np.abs(pq - p_c))), 4)
         except Exception as e: vr["task_error"] = repr(e)[:200]
         try: vr["ops"] = onnx_ops(vr["path"])
         except Exception: pass
+        results["models"]["vis_cnn"] = rec; sj("android_s8.json", results)
     rec["variants"].update(qv); results["models"]["vis_cnn"] = rec; sj("android_s8.json", results)
     log("CNN done " + json.dumps({k: (v.get('bytes'), v.get('task', {}).get('macro_recall'), v.get('task', {}).get('event_precision')) for k, v in rec["variants"].items() if isinstance(v, dict)})[:400])
 except Exception as e:
-    import traceback; results["errors"]["vis_cnn"] = repr(e)[:300]; log("CNN ERR " + repr(e)[:200])
+    if not isinstance(e, _Skip):
+        import traceback; results["errors"]["vis_cnn"] = repr(e)[:300]; log("CNN ERR " + repr(e)[:200])
 
 # ================= Audio student (Conformer MTL) =================
 try:
+    if not wanted("audio_student"): raise _Skip()
     adata = np.load(AUD / "audio_eval_data.npz", allow_pickle=True)
     ares = json.loads((AUD / "audio_s8.json").read_text(encoding="utf-8"))
     ck = torch.load(AUD / "s8_audio_student_mtl.pt", map_location="cpu", weights_only=False); am = ConformerLite(ck["n_classes"]); am.load_state_dict(ck["state_dict"]); am.eval()
@@ -450,17 +485,23 @@ try:
         outs2, _ = run_ort(path, [fsd_mels[i:i + 1] for i in range(len(fsd_mels))]); pf = 1 / (1 + np.exp(-np.concatenate([o for o in outs2], 0)[:, :, 50:].astype(np.float32)))
         return pe, pf
     pe, pf = audio_eval_onnx(onnx_path); rec["variants"]["fp32"] = {"path": str(onnx_path), "bytes": onnx_path.stat().st_size, "parity_max_abs_diff_vs_torch": round(float(max(np.max(np.abs(pe - p_a[:, :, :50])), np.max(np.abs(pf - p_f[:, :, 50:])))), 6), "task": eval_audio_parts(pe, pf), "latency_ms_fp32_cpu": time_ort(onnx_path, esc_mels[:1]), "ops": onnx_ops(onnx_path)}
-    qv = quant_variants(onnx_path, "audio_student", esc_mels[:16], "input", [esc_mels[:1]])
+    results["models"]["audio_student"] = rec; sj("android_s8.json", results)
+    qv = quant_variants(onnx_path, "audio_student", [esc_mels[i:i + 1] for i in range(16)], "input", [esc_mels[:1]])
+    rec["variants"].update(qv); results["models"]["audio_student"] = rec; sj("android_s8.json", results)
     for vname, vr in qv.items():
+        if vname == "fp16" and not vr.get("ort_cpu_load"):
+            vr["task_note"] = "fp16 CPU ORT load unsupported; not evaluated on CPU"; continue
         try:
             pe2, pf2 = audio_eval_onnx(vr["path"]); vr["task"] = eval_audio_parts(pe2, pf2); vr["parity_vs_fp32"] = round(float(max(np.max(np.abs(pe2 - pe)), np.max(np.abs(pf2 - pf)))), 4)
         except Exception as e: vr["task_error"] = repr(e)[:200]
         try: vr["ops"] = onnx_ops(vr["path"])
         except Exception: pass
+        results["models"]["audio_student"] = rec; sj("android_s8.json", results)
     rec["variants"].update(qv); results["models"]["audio_student"] = rec; sj("android_s8.json", results)
     log("AUDIO student done " + json.dumps({k: (v.get("bytes"), v.get("task", {}).get("esc_macro_f1_global_thr"), v.get("task", {}).get("fsd_macro_f1_global_thr")) for k, v in rec["variants"].items() if isinstance(v, dict)})[:500])
 except Exception as e:
-    import traceback; results["errors"]["audio_student"] = repr(e)[:300]; log("AUDIO ERR " + repr(e)[:250] + traceback.format_exc()[-400:])
+    if not isinstance(e, _Skip):
+        import traceback; results["errors"]["audio_student"] = repr(e)[:300]; log("AUDIO ERR " + repr(e)[:250] + traceback.format_exc()[-400:])
 
 # ================= HGB JSON export parity =================
 try:
@@ -484,9 +525,9 @@ try:
         for v in ["fp32", "dyn_int8", "static_int8", "fp16"]:
             fp = var_file(pfx, v)
             if fp and Path(fp).exists(): cand[f"{pfx}_{v}"] = (fp, "Engawa Stage8 research model (own trained weights; films CC-BY/PD; code MIT-style research artifact)")
-    for extra in ["vis_mlp_pruned50_fp32", "vis_mlp_pruned50_static_int8"]:
+    for extra in ["pruned50_fp32", "pruned50_static_int8"]:
         fp = var_file("vis_mlp", extra)
-        if fp and Path(fp).exists(): cand[extra] = (fp, "Engawa Stage8 research model (pruned+fine-tuned)")
+        if fp and Path(fp).exists(): cand[f"vis_mlp_{extra}"] = (fp, "Engawa Stage8 research model (pruned+fine-tuned)")
     if (MODELS / "vis_mlp_tflite_fp32.tflite").exists(): cand["vis_mlp_tflite_fp32"] = (str(MODELS / "vis_mlp_tflite_fp32.tflite"), "Engawa Stage8 TFLite fp32 (same weights as vis_mlp fp32)")
     if (MODELS / "vis_mlp_tflite_dynint8.tflite").exists(): cand["vis_mlp_tflite_dynint8"] = (str(MODELS / "vis_mlp_tflite_dynint8.tflite"), "Engawa Stage8 TFLite dynamic INT8")
     if (MODELS / "vis_mlp_tflite_fullint8.tflite").exists(): cand["vis_mlp_tflite_fullint8"] = (str(MODELS / "vis_mlp_tflite_fullint8.tflite"), "Engawa Stage8 TFLite full INT8")
@@ -536,11 +577,11 @@ try:
             kind = "tcn" if "tcn" in nm else "mlp"
             feeds = [Xsample[i:i + 1] for i in range(4)]
             try:
-                o, _ = run_ort(p, feeds); arr = np.stack([np.asarray(a).reshape(24) for a in o], 0); fix[nm] = {"inputs_shape": [4, 24, 200], "inputs_X8": Xsample.astype(np.float32).round(5).tolist() if nm.startswith("vis_mlp_fp32") else None, "expected_prob": arr.round(6).tolist()}
+                o, _ = run_ort(p, feeds); arr = 1.0 / (1.0 + np.exp(-np.stack([np.asarray(a).reshape(24) for a in o], 0).astype(np.float64))); fix[nm] = {"inputs_shape": [4, 24, 200], "inputs_X8": Xsample.astype(np.float32).round(5).tolist() if nm.startswith("vis_mlp_fp32") else None, "expected_prob": arr.round(6).tolist()}
             except Exception as e: fix[nm] = {"error": repr(e)[:100]}
     if (MODELS / "vis_cnn_fp32.onnx").exists():
         try:
-            o, _ = run_ort(MODELS / "vis_cnn_fp32.onnx", [xflat[i:i + 1] for i in range(4)]); fix["vis_cnn_fp32"] = {"input_shape": [4, 4, 54, 96], "input_uint8": chn_in.reshape(-1, 4, 54, 96)[:4].tolist(), "expected_prob": [round(float(np.asarray(a).reshape(-1)[0]), 6) for a in o]}
+            o, _ = run_ort(MODELS / "vis_cnn_fp32.onnx", [xflat[i:i + 1] for i in range(4)]); fix["vis_cnn_fp32"] = {"input_shape": [4, 4, 54, 96], "input_uint8": chn_in.reshape(-1, 4, 54, 96)[:4].tolist(), "expected_prob": [round(float(1.0 / (1.0 + np.exp(-float(np.asarray(a).reshape(-1)[0])))), 6) for a in o]}
         except Exception as e: fix["vis_cnn_fp32"] = {"error": repr(e)[:100]}
     if (MODELS / "audio_student_fp32.onnx").exists():
         for nm in ["audio_student_fp32", "audio_student_dyn_int8", "audio_student_static_int8"]:
