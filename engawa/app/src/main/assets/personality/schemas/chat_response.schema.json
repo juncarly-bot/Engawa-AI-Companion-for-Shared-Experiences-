@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/research/personality-conversation-lab/prompt_library/chat_response.schema.json",
+  "title": "Engawa prompt output schema: chat_response",
+  "description": "Output contract for the chat module. Model output is parsed defensively; the device applies hard policy gates, expiry and validation after parsing.",
+  "type": "object",
+  "required": [
+    "ch",
+    "intent",
+    "text"
+  ],
+  "properties": {
+    "ch": {
+      "enum": [
+        "speak",
+        "bubble"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "answer",
+        "impression",
+        "question",
+        "interpretation",
+        "joke",
+        "memory",
+        "empathy",
+        "disagree",
+        "encourage",
+        "knowledge",
+        "correction_ack",
+        "boundary"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "emotion": {
+      "type": "string"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "eval": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "why": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

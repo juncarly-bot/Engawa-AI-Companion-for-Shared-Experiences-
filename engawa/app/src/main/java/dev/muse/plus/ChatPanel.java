@@ -222,7 +222,10 @@ final class ChatPanel {
         String query = frame == null ? message : frame.app() + " " + message + " " + frame.text();
         String related = ContextData.memories(store, query);
         String diary = ContextData.diary(store, message);
-        String context = moment + previous + "\n" + diary + related;
+        String relation = "";
+        try { relation = CompanionMemory.get(store.context()).relationshipSummary(); } catch (RuntimeException ignored) {}
+        String context = moment + previous + (relation.isBlank() ? "" : "\n[記憶の関係]\n" + relation)
+                + "\n" + diary + related;
         boolean remember = save.isChecked();
         if (remember) try {
             var memory = CompanionMemory.get(store.context());
@@ -243,6 +246,8 @@ final class ChatPanel {
                     scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
                 }, answer -> {
                     if (attempt != generation) return;
+                    // Phase 10: strip canned prefixes and replace hard dependency wording; keep the chat natural.
+                    if (store.prefs.getBoolean("personalityLabChatGuard", true)) answer = PersonalityLayer.guardChatAnswer(answer);
                     pending.setText(name() + "\n" + answer);
                     pending = null;
                     lastAnswer = answer;

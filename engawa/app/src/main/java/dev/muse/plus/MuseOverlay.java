@@ -1943,8 +1943,20 @@ public final class MuseOverlay extends Service {
                         o.work() == null ? "" : o.work(), "");
             } catch (RuntimeException ignored) {}
         }
-        if (!event.isEmpty() && (speech || "BODY_GESTURE".equals(d.action()))) mood.event(event);
-        express(d.animation(), speech ? .8f : .65f);
+        // Speech suppression must not flatten the companion: keep the existing nonverbal reaction even when the
+        // remark is withheld (preferSilent, personality budget, interrupt guard or delayed delivery).
+        String bodyAnim = d.animation();
+        if (bodyAnim == null || bodyAnim.isEmpty() || "idle_alive".equals(bodyAnim)) {
+            for (var e : d.expressions()) {
+                if (e.animation() != null && !e.animation().isEmpty() && !"idle_alive".equals(e.animation())) {
+                    bodyAnim = e.animation();
+                    break;
+                }
+            }
+        }
+        if (!event.isEmpty() && (speech || "BODY_GESTURE".equals(d.action())
+                || (bodyAnim != null && !bodyAnim.isEmpty() && !"idle_alive".equals(bodyAnim)))) mood.event(event);
+        express(bodyAnim, speech ? .8f : .65f);
         if (!speech && bubble.isEmpty() && (o.userText() == null || o.userText().isBlank())) maybeSpontaneousMemory(o);
     }
 

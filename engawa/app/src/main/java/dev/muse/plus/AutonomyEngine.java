@@ -51,6 +51,8 @@ final class AutonomyEngine {
     final AutonomyConversation conversation;
     final AutonomyActions actions;
     final AutonomyMemory memory;
+    /** Phase 10 personality guard layer; null keeps the v3 research parity path bit-identical. */
+    PersonalityLayer personality;
     Model model;
     String lastSession = "";
     double lastT = -1e9;
@@ -71,6 +73,8 @@ final class AutonomyEngine {
         actions = new AutonomyActions(config, embedder);
         memory = new AutonomyMemory(config, embedder, 1200);
     }
+
+    void personalityLayer(PersonalityLayer layer) { this.personality = layer; }
 
     private String nextThought() { return String.format(Locale.ROOT, "th_%05d", thoughtSeq++); }
 
@@ -148,6 +152,10 @@ final class AutonomyEngine {
 
         interest.update(packet, pub.sessionId(), pub.openQuestion(), pub.resolvedQuestion(), reflectionTopics);
         var emo = emotion.update(packet, pub.userValence(), pub.userArousal(), hasUser, revised, pub.localHour());
+        if (personality != null) {
+            personality.onTick(pub, packet, hasUser, conversation.inQuiet(pub.tSec()) || "CLOSED".equals(conversation.s.closure),
+                    List.copyOf(topicBuffer.banned));
+        }
 
         topicBuffer.expire(pub.tSec(), pub.sessionId());
         boolean reunion = conversation.s.reunion;
@@ -278,6 +286,56 @@ final class AutonomyEngine {
         boolean preempted = !hasUser && conversation.preempted(claim, pub.preemptedDuringLatency() && !calls.isEmpty());
         String fallback = emotion.dominant(packet.cue());
         var sel = actions.select(packet, emo, conversation, ranked, pub.localHour(), hasUser, preempted, revised, fallback);
+        String personalityReason = "";
+        if (personality != null) {
+            if (emits(sel.action())) {
+                String intent = sel.chosen() == null ? "" : sel.chosen().intent;
+                String suppress = personality.suppressionReason(sel.text(), intent, pub.tSec(), hasUser, packet.activity(),
+                        conversation.s.focus, conversation.s.unanswered);
+                if (suppress != null) {
+                    sel = personality.suppressSelection(sel, packet, emo, fallback, revised, actions, suppress);
+                    personalityReason = suppress;
+                } else {
+                    personality.recordSpoken(sel.text(), intent, pub.tSec());
+                }
+            } else if (sel.chosen() != null && !sel.text().isBlank() && sel.defer() && !packet.privacyBlocked()) {
+                personality.holdDeferred(sel.chosen().intent, sel.chosen().topicKey, sel.text(), sel.chosen().priority,
+                        sel.score(), packet.work(), packet.activity(), pub.tSec(), "sad".equals(packet.cue()), sel.reason());
+            }
+            if (!emits(sel.action()) && !hasUser && !packet.privacyBlocked() && sel.chosen() == null) {
+                // Release a held spontaneous candidate only when every timing gate is clear again.
+                boolean releaseBlocked = packet.userSpeaking() || packet.mediaDialogue() || packet.tense()
+                        || conversation.inQuiet(pub.tSec()) || "CLOSED".equals(conversation.s.closure)
+                        || pub.tSec() - conversation.s.lastProactiveTs < conversation.cooldown()
+                        || conversation.recentUtterances() >= c.utterances_per_10min_cap
+                        || conversation.inAvoidCooldown(pub.tSec());
+                var held = personality.nextPending(pub.tSec(), releaseBlocked);
+                if (held != null) {
+                    double threshold = c.speak_threshold + ("勉強".equals(packet.activity()) ? c.study_focus_penalty
+                            : "読書".equals(packet.activity()) ? c.reading_focus_penalty : 0);
+                    if (held.value >= Math.max(c.defer_threshold, threshold)) {
+                        var cand = new AutonomyTypes.Candidate();
+                        cand.id = nextThought(); cand.source = "pending"; cand.topicKey = held.topicKey; cand.text = held.text;
+                        cand.intent = held.intent; cand.emotion = sel.emotion(); cand.animationHint = "";
+                        cand.interrupt = "false"; cand.priority = held.priority; cand.urge = held.value;
+                        cand.memoryRelevance = 0; cand.novelty = 0.4; cand.timing = 0.85; cand.informationGap = 0;
+                        cand.expectedImpact = held.value; cand.urgency = held.value; cand.coherence = .8;
+                        cand.entities = new ArrayList<>(packet.entities()); cand.memoryIds = new ArrayList<>();
+                        String anim2 = AutonomyActions.animation("SPEAK", sel.emotion(), held.intent, packet.activity(),
+                                emo.arousal, revised, false, "");
+                        String act2 = "question".equals(held.intent) ? "QUESTION"
+                                : AutonomyText.length(held.text) <= 18 ? "SHORT_REACTION" : "SPEAK";
+                        sel = new AutonomyActions.Selection(act2, true, "PENDING_RELEASE",
+                                List.of("保留していた自発候補を安全なタイミングで解放"), held.text, sel.emotion(), anim2,
+                                false, cand, held.value);
+                        personality.markPendingSpoken(held);
+                        personality.recordSpoken(held.text, held.intent, pub.tSec());
+                    } else {
+                        personality.markPendingSpoken(held);
+                    }
+                }
+            }
+        }
 
         if (sessionChanged || hasUser || packet.salience() >= .32 || packet.outcome() || packet.privacyBlocked()) boredom = 0;
         else boredom++;
@@ -323,7 +381,8 @@ final class AutonomyEngine {
         JSONObject memAnswers = new JSONObject();
         for (var mp : memoryProbes) memAnswers.put(mp.id(), memory.probe(mp.query(), mp.work(), mp.expected(), mp.forbidden(), mp.minMatch(), pub.tSec()));
 
-        String reason = packet.privacyBlocked() && !hasUser ? "PASS_PRIVACY" : !override.isEmpty() ? override
+        String reason = packet.privacyBlocked() && !hasUser ? "PASS_PRIVACY" : !personalityReason.isEmpty() ? personalityReason
+                : !override.isEmpty() ? override
                 : think || hasUser || !"SILENCE".equals(action) ? sel.reason()
                 : packet.hudOscillation() ? "PASS_HUD_OSCILLATION" : "PASS_BELOW_THINK_THRESHOLD";
         List<String> summary = new ArrayList<>();

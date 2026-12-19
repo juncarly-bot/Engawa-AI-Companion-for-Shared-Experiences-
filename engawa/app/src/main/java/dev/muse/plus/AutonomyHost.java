@@ -75,6 +75,13 @@ final class AutonomyHost {
             String saved = null;
             try { saved = store.narrative().read(KEY); } catch (RuntimeException unreadable) { /* start fresh */ }
             engine = AutonomyState.load(config, model(), saved);
+            // Phase 10 personality/conversation lab layer: device-side budgets, pending queue, anti-sycophancy.
+            // Feature flags default ON at runtime; AutonomyParityTest calls the engine directly so parity stays exact.
+            boolean budgets = store.prefs.getBoolean("personalityLabBudgets", true);
+            boolean pending = store.prefs.getBoolean("personalityLabPendingQueue", true);
+            if (engine != null && (budgets || pending)) engine.personalityLayer(new PersonalityLayer(budgets, pending));
+            else if (engine != null && store.prefs.getBoolean("personalityLabSilence", true))
+                engine.personalityLayer(new PersonalityLayer(false, false));
         });
     }
 

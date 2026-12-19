@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/research/personality-conversation-lab/prompt_library/reading_response.schema.json",
+  "title": "Engawa prompt output schema: reading_response",
+  "description": "Output contract for the reading module. Model output is parsed defensively; the device applies hard policy gates, expiry and validation after parsing.",
+  "type": "object",
+  "required": [
+    "ch",
+    "intent",
+    "text"
+  ],
+  "properties": {
+    "ch": {
+      "enum": [
+        "speak",
+        "bubble",
+        "body",
+        "hold",
+        "drop"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "impression",
+        "question",
+        "interpretation",
+        "joke",
+        "prediction",
+        "revision",
+        "memory",
+        "empathy",
+        "disagree",
+        "encourage",
+        "knowledge",
+        "react",
+        "silent"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 95
+    },
+    "emotion": {
+      "type": "string"
+    },
+    "anim": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "predict": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "eval": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "mem": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "why": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
