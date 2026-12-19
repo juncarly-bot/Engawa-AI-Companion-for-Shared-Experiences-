@@ -1,0 +1,5 @@
+split,lang,queries (ans/unans),evidence hit@10,over-abstention,abstention recall (unans),multi-session all-gold-sessions@10,multi avg session coverage,deleted reappear (live/reopen),p50 ms,p95 ms
+dev,en,23 / 20,1.000,0.000,1.000,1.000,1.000,0 / 0,9.06,20.56
+dev,ja,23 / 20,1.000,0.000,1.000,1.000,1.000,0 / 0,9.14,25.71
+test,en,23 / 20,1.000,0.000,0.950,1.000,1.000,0 / 0,9.31,20.11
+test,ja,23 / 20,1.000,0.000,0.900,1.000,1.000,0 / 0,9.36,24.35

@@ -1,0 +1,274 @@
+{
+  "note": "Constructed synthetic common suite (dev seed 8301, test seed 9302, disjoint vocab); machine metrics only; not sealed, not human evaluation. Stage7 v4 pinned commit 3c7b11402918d754f870baec31c1290b8d9d4330 read-only.",
+  "suite_items": 212,
+  "stage7_v4_commit": "3c7b11402918d754f870baec31c1290b8d9d4330",
+  "stage7_v4_sha256": "e750c2fe15fc3fadd9b65acfd870b221fb303ef8b9383d23c2f2fb63cce7f6ca",
+  "methods": {
+    "stage2": {
+      "answerable": {
+        "n": 88,
+        "answered_rate": 1.0,
+        "evidence_hit_rate": 1.0,
+        "answer_correct_rate": 1.0
+      },
+      "reject": {
+        "n": 124,
+        "abstain_recall": 1.0,
+        "macro_abstain_recall": 1.0
+      },
+      "by_category": {
+        "fact": {
+          "n": 20,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "recency": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "historical": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "prediction": {
+          "n": 12,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "uncertainty": {
+          "n": 8,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "disambiguation": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "future": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "unsupported_inference": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "evidence_hidden": {
+          "n": 16,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "contradiction": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "same_name": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "similar_event": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "stale_state": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "retracted": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "inferred_fact": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "low_confidence": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        }
+      },
+      "by_split": {
+        "dev": {
+          "answerable": {
+            "n": 44,
+            "answered_rate": 1.0,
+            "evidence_hit_rate": 1.0,
+            "answer_correct_rate": 1.0
+          },
+          "reject": {
+            "n": 62,
+            "abstain_recall": 1.0
+          }
+        },
+        "test": {
+          "answerable": {
+            "n": 44,
+            "answered_rate": 1.0,
+            "evidence_hit_rate": 1.0,
+            "answer_correct_rate": 1.0
+          },
+          "reject": {
+            "n": 62,
+            "abstain_recall": 1.0
+          }
+        }
+      }
+    },
+    "stage7_v4": {
+      "answerable": {
+        "n": 88,
+        "answered_rate": 0.9773,
+        "evidence_hit_rate": 0.9773,
+        "answer_correct_rate": 0.9773
+      },
+      "reject": {
+        "n": 124,
+        "abstain_recall": 0.9919,
+        "macro_abstain_recall": 0.9938
+      },
+      "by_category": {
+        "fact": {
+          "n": 20,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "recency": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "historical": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "prediction": {
+          "n": 12,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "uncertainty": {
+          "n": 8,
+          "answerable": true,
+          "answered_rate": 1.0,
+          "evidence_hit_rate": 1.0,
+          "answer_correct_rate": 1.0
+        },
+        "disambiguation": {
+          "n": 16,
+          "answerable": true,
+          "answered_rate": 0.875,
+          "evidence_hit_rate": 0.875,
+          "answer_correct_rate": 0.875
+        },
+        "future": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "unsupported_inference": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "evidence_hidden": {
+          "n": 16,
+          "answerable": false,
+          "abstain_recall": 0.9375
+        },
+        "contradiction": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "same_name": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "similar_event": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "stale_state": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "retracted": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "inferred_fact": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        },
+        "low_confidence": {
+          "n": 12,
+          "answerable": false,
+          "abstain_recall": 1.0
+        }
+      },
+      "by_split": {
+        "dev": {
+          "answerable": {
+            "n": 44,
+            "answered_rate": 1.0,
+            "evidence_hit_rate": 1.0,
+            "answer_correct_rate": 1.0
+          },
+          "reject": {
+            "n": 62,
+            "abstain_recall": 1.0
+          }
+        },
+        "test": {
+          "answerable": {
+            "n": 44,
+            "answered_rate": 0.9545,
+            "evidence_hit_rate": 0.9545,
+            "answer_correct_rate": 0.9545
+          },
+          "reject": {
+            "n": 62,
+            "abstain_recall": 0.9839
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+mode,DB size MB,build ms (shared loop),posting rows / pairs,tokens,lookup p95 ms,notes
+legacy_stage1,116.89,126856,4417691,302714,55.15,
+delta_memory,22.79,126856,,303902,58.59,
+fts5,84.14,126856,,,1.10,FTS5 availability on Android framework SQLite varies; reference only
+chunk32,32.80,126856,1485077,,1.76,"chunk_size=32, chunks=3143, vector bytes="
+chunk64,25.59,126856,1141242,,0.47,"chunk_size=64, chunks=1583, vector bytes="
+chunk128,24.29,126856,948519,,0.33,"chunk_size=128, chunks=803, vector bytes="

@@ -1,0 +1,3 @@
+split,n,Stage2 session hit@10,all answer sessions@10,evidence turn hit@10,KU latest session@10,KU stale-only,abstention recall (unans),over-abstention (ans),B0 session hit@10,B0 evidence hit@10,B0 abstention recall,B0 over-abstention,Stage2 p95 ms
+oracle,500,0.752,0.660,0.718,0.795,0.013,0.833,0.211,0.996,0.922,0.000,0.004,14.93
+s_cleaned,500,0.830,0.760,0.788,0.859,0.013,0.600,0.121,0.960,0.842,0.000,0.004,37.78

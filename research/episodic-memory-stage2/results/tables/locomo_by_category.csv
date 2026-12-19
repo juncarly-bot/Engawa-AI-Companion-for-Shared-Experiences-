@@ -1,0 +1,11 @@
+slice,category,n,answerable evidence hit@10,neighbour hit@10,session hit@10,over-abstention,adversarial abstention recall,multi all-sessions@10
+"dev (conv-26,30)",multi_hop,43,0.419,0.535,0.605,0.326,—,0.289
+"dev (conv-26,30)",temporal,63,0.809,0.825,0.825,0.175,—,—
+"dev (conv-26,30)",open_domain_inference,13,0.154,0.154,0.182,0.769,—,0.000
+"dev (conv-26,30)",single_hop,114,0.465,0.702,0.737,0.228,—,—
+"dev (conv-26,30)",adversarial,71,—,—,—,—,0.408,—
+"held-out (8 convs, run once)",multi_hop,239,0.494,0.569,0.636,0.301,—,0.234
+"held-out (8 convs, run once)",temporal,258,0.515,0.601,0.624,0.318,—,0.357
+"held-out (8 convs, run once)",open_domain_inference,83,0.217,0.265,0.370,0.578,—,0.036
+"held-out (8 convs, run once)",single_hop,727,0.481,0.622,0.652,0.312,—,1.000
+"held-out (8 convs, run once)",adversarial,375,—,—,—,—,0.563,—

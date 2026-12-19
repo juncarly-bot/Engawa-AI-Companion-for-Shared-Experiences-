@@ -1,0 +1,13 @@
+split,question_type,n,Stage2 session hit@10,Stage2 evidence turn hit@10,Stage2 all answer sessions@10,B0 session hit@10,B0 evidence turn hit@10
+oracle,temporal-reasoning,133,0.722,0.722,0.571,0.985,0.925
+oracle,multi-session,133,0.699,0.647,0.519,1.000,0.902
+oracle,knowledge-update,78,0.808,0.782,0.782,1.000,0.910
+oracle,single-session-preference,30,0.833,0.800,0.833,1.000,0.967
+oracle,single-session-assistant,56,0.839,0.750,0.839,1.000,0.982
+oracle,single-session-user,70,0.743,0.714,0.743,1.000,0.900
+s_cleaned,single-session-user,70,0.871,0.843,0.871,,
+s_cleaned,multi-session,133,0.797,0.744,0.639,,
+s_cleaned,single-session-preference,30,0.667,0.567,0.667,,
+s_cleaned,temporal-reasoning,133,0.789,0.767,0.692,,
+s_cleaned,knowledge-update,78,0.872,0.833,0.859,,
+s_cleaned,single-session-assistant,56,0.982,0.929,0.982,,

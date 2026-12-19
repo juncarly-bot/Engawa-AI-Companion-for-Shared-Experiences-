@@ -1,0 +1,116 @@
+{
+  "note": "Raw datasets, model weights, third-party binaries and Stage 7 raw submission files are NOT committed. Preparation scripts download pinned files into a temporary directory and verify these SHA-256 hashes. Derived aggregate metrics/logs are committed under results/.",
+  "datasets": [
+    {
+      "name": "LongMemEval-cleaned",
+      "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+      "revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "longmemeval_oracle.json",
+          "bytes": 15388478,
+          "sha256": "821a2034d219ab45846873dd14c14f12cfe7776e73527a483f9dac095d38620c",
+          "questions": 500
+        },
+        {
+          "path": "longmemeval_s_cleaned.json",
+          "bytes": 277383467,
+          "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+          "questions": 500
+        }
+      ],
+      "use": "public real-data independent evaluation (English long-term memory retrieval and abstention); zero-shot, not used for tuning",
+      "prep_script": "scripts/prepare_longmemeval.py"
+    },
+    {
+      "name": "LoCoMo (snap-research/locomo, ACL 2024)",
+      "source": "https://github.com/snap-research/locomo",
+      "commit": "3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376",
+      "license": "CC-BY-NC-4.0 (research / non-commercial only)",
+      "raw_file": "data/locomo10.json",
+      "raw_bytes": 2805274,
+      "raw_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "prepared_jsonl": {
+        "file": "locomo10.jsonl",
+        "bytes": 1585637,
+        "sha256": "ce75e9d8e67ab6e688fe9a49f6c691ba88044e1ab009576a3d72ee554d0c7375",
+        "note": "Prepared JSONL adds shared-image blip captions as [shared image caption: ...]. Kept in temp only, never committed."
+      },
+      "splits": {
+        "dev": ["conv-26", "conv-30"],
+        "held_out_final_once": ["conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50"]
+      },
+      "use": "independent English long-conversation evaluation; dev used for diagnostics/ablations, 8 conversations held out",
+      "prep_script": "scripts/prepare_locomo.py"
+    },
+    {
+      "name": "minishlab/potion-multilingual-128M (optional external static embedding, NOT committed)",
+      "source": "https://huggingface.co/minishlab/potion-multilingual-128M",
+      "license": "MIT (model card; re-verify upstream terms before redistribution)",
+      "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+      "model_file_sha256": "14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397",
+      "dim": 256,
+      "approx_size_mb": 512,
+      "use": "optional DenseEmbeddingProvider probe on CPU; built-in pure-Java hashed embedding remains default; vectors/model kept in temp only",
+      "encoder_script": "scripts/encode_external_vectors.py"
+    },
+    {
+      "name": "Stage 7 v4 public submission files (comparison baseline)",
+      "repo": "kizoku777/Engawa-AI-Companion-for-Shared-Experiences (worktree Engawa-research-stage7)",
+      "commit": "3c7b11402918d754f870baec31c1290b8d9d4330",
+      "raw_sha256": {
+        "research/real-world-cognition-lab/stage7/independent_submission_v4/predict.py": "e750c2fe15fc3fadd9b65acfd870b221fb303ef8b9383d23c2f2fb63cce7f6ca",
+        "research/real-world-cognition-lab/stage7/independent_submission_v4/interface.py": "147a01627a41a1a561e41bd4093e835d9b54e414a7b419d0a69ddfb2216432fe",
+        "research/real-world-cognition-lab/stage7/independent_submission_v4/config.json": "a2b7b85ec8c54d55da1c8f87c738b9868ca372b151504ec0968d44af4ac3d312"
+      },
+      "use": "read-only pinned comparison target; downloaded to temp by scripts/compare_stage7_hold.py; raw files not committed",
+      "comparison_script": "scripts/compare_stage7_hold.py"
+    },
+    {
+      "name": "Constructed independent suite (IndependentSuiteGenerator, dev/test EN+JA)",
+      "license": "original synthetic content created for this study",
+      "seeds": {"en_dev": 7101, "ja_dev": 7102, "en_test": 9203, "ja_test": 9204},
+      "use": "primary dev/test evaluation of semantic search, grounding/abstention, corrections, updates, ambiguity, multi-work co-viewing, multi-session aggregation, deletions",
+      "committed": "generator code + results only"
+    },
+    {
+      "name": "Synthetic benchmark (SyntheticGenerator, Stage 1 generator reused)",
+      "license": "original synthetic content created for this study",
+      "seed": 42,
+      "sizes": [100000],
+      "horizons_days": [1, 7, 30, 90, 365, 730],
+      "note": "seed 42 is the synthetic dev seed reused for direct Stage 1 comparability; not claimed as unseen hold-out",
+      "committed": "generator/benchmark code + results only"
+    },
+    {
+      "name": "Stage 7 hold-schema suite (constructed for unified comparison)",
+      "license": "original synthetic content created for this study",
+      "items": "212 (88 answerable, 124 reject/abstain)",
+      "committed": "results/hold_comparison/hold_schema_suite.jsonl (constructed fixture, no real data)"
+    }
+  ],
+  "benchmark_dependencies": [
+    {
+      "name": "org.xerial:sqlite-jdbc",
+      "version": "3.46.1.3",
+      "license": "Apache-2.0",
+      "sha256": "4a4832720a65eaf7f4d6fd7ede52087b994dc5633c076f9e994dc0c8b4b0b4fa",
+      "bundled": false
+    },
+    {
+      "name": "org.slf4j:slf4j-api",
+      "version": "2.0.16",
+      "license": "MIT",
+      "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a",
+      "bundled": false
+    },
+    {
+      "name": "org.slf4j:slf4j-nop",
+      "version": "2.0.16",
+      "license": "MIT",
+      "sha256": "deca6c04ed35515a0a911fa44c0e836bee92c0c59d2e8fa9bab8ffbc464a9ba7",
+      "bundled": false
+    }
+  ]
+}

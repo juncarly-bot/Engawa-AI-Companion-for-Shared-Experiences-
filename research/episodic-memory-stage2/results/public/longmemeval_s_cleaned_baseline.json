@@ -1,0 +1,33 @@
+{
+  "note": "BaselineFlatArchive (B0) summary from the pre-freeze Stage 2 S-cleaned run (baseline code unchanged by Stage 2 engine tuning; B0 takes ~45ms p95).",
+  "baseline": {
+    "n": 500,
+    "session_hit@1": 0.864,
+    "session_hit@3": 0.926,
+    "session_hit@5": 0.94,
+    "session_hit@10": 0.96,
+    "all_answer_sessions_hit@10": 0.828,
+    "evidence_turn_hit@10": 0.842,
+    "knowledge_update_n": 78,
+    "knowledge_update_latest_session_hit@10": 0.9872,
+    "knowledge_update_stale_only_rate": 0.0128,
+    "abstention_questions": 30,
+    "abstention_rate_on_abstention_questions": 0.0,
+    "answerable_questions": 470,
+    "answerable_session_hit@1": 0.8638,
+    "answerable_session_hit@3": 0.9255,
+    "answerable_session_hit@5": 0.9383,
+    "answerable_session_hit@10": 0.9596,
+    "answerable_all_sessions_hit@10": 0.8362,
+    "answerable_evidence_turn_hit@10": 0.8809,
+    "over_abstention_rate_on_answerable": 0.0043,
+    "latency_ms": {
+      "n": 500,
+      "p50_ms": 35.4084,
+      "p90_ms": 42.319,
+      "p95_ms": 45.9886,
+      "p99_ms": 59.3572,
+      "max_ms": 82.4243
+    }
+  }
+}

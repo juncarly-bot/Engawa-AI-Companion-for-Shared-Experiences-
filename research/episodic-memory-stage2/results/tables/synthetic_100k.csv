@@ -1,0 +1,4 @@
+profile,important recall@10,counter recall@10,same-name cross-scope,scope-trap abstain,order pair recall,update current top1,stale adoption,abstain rate,false memory,deleted reappear,DB MB at close,heap MB,p50 ms,p95 ms,reopen p95 ms
+frozen defaults,1.000,1.000,0.000,0.833,1.000,1.000,0.000,1.000,0.000,0,40.88,214.4,79.3,252.2,248.6
+capacity profile chunk64 (override),1.000,1.000,0.000,0.833,1.000,1.000,0.000,1.000,0.000,0,42.89,183.1,56.2,81.0,74.5
+capacity profile chunk32 (override),0.995,1.000,0.000,0.833,0.800,1.000,0.000,1.000,0.000,0,44.1,220.1,75.6,124.6,92.4
