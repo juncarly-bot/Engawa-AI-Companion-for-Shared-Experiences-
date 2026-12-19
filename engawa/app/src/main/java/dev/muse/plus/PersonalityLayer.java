@@ -17,12 +17,18 @@ final class PersonalityLayer {
     final ConversationGuard.Budgets guard = new ConversationGuard.Budgets(24);
     final PendingSpeechQueue pending = new PendingSpeechQueue();
     final StanceLedger ledger = new StanceLedger();
+    /** Phase 11: future personal-adaptation module hook; NEUTRAL keeps Phase 10 behaviour identical. */
+    PersonalAdaptationPort adaptation = PersonalAdaptationPort.NEUTRAL;
     int sceneVersion;
     private String work = "", activity = "";
 
     PersonalityLayer(boolean budgetsEnabled, boolean pendingEnabled) {
         this.budgetsEnabled = budgetsEnabled;
         this.pendingEnabled = pendingEnabled;
+    }
+
+    void adaptation(PersonalAdaptationPort port) {
+        this.adaptation = port == null ? PersonalAdaptationPort.NEUTRAL : port;
     }
 
     void onTick(AutonomyTypes.Tick pub, AutonomyTypes.Packet p, boolean hasUser, boolean quietOrClosed, List<String> banned) {
@@ -42,6 +48,8 @@ final class PersonalityLayer {
                              double focus, int unanswered) {
         if (text == null || text.isBlank()) return null;
         if (ConversationGuard.hasDependencyHard(text)) return "PERSONALITY_DEPENDENCY";
+        if (ConversationGuard.isSycophantic(text)) return "PERSONALITY_SYCOPHANCY";
+        if (!adaptation.allowSpontaneous(intent == null ? "" : intent, 0.5)) return "PERSONALITY_ADAPTATION_HOLD";
         if (text.strip().startsWith("さっき気になっていたのですが、")) return "PERSONALITY_TEMPLATE_PREFIX";
         if (!budgetsEnabled) return null;
         if (!userReply && "question".equals(intent)
@@ -103,11 +111,14 @@ final class PersonalityLayer {
                 sel.chosen(), sel.score());
     }
 
-    /** Text-level guard for chat answers: strips canned consultant prefixes and replaces hard dependency. */
+    /** Text-level guard for chat answers: strips canned prefixes, hollow flattery and replaces hard dependency. */
     static String guardChatAnswer(String text) {
         if (text == null) return "";
         String out = text.strip();
         while (out.startsWith("さっき気になっていたのですが、")) out = out.substring("さっき気になっていたのですが、".length()).strip();
+        out = ConversationGuard.stripSycophancy(out);
+        if (out.isEmpty())
+            return "そう言っていただけるのは嬉しいけれど、わたくしは思ったことをそのままお伝えしますわ。";
         if (ConversationGuard.hasDependencyHard(out))
             return "それは嬉しいけれど、わたしは一人の友だちとして隣にいるよ。無理に離れないでとは言わないから、安心して話してね。";
         return out;

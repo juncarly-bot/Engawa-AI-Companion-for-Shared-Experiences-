@@ -36,15 +36,24 @@ public final class AndroidSqliteStore implements MemoryStore {
 
     private static final class Helper extends SQLiteOpenHelper {
         Helper(Context context, String name) {
-            super(context.getApplicationContext(), name, null, 1);
+            super(context.getApplicationContext(), name, null, 2);
             setWriteAheadLoggingEnabled(true);
         }
         @Override public void onCreate(SQLiteDatabase db) {
             for (String ddl : SqliteSchema.DDL) db.execSQL(ddl);
         }
         @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-            // Additive idempotent DDL: existing rows are preserved.
+            // Additive idempotent DDL: existing rows are preserved. v1 -> v2 adds cold_chunks.vec and cold_postings;
+            // EpisodicMemoryEngine.loadState() re-indexes cold chunks whose compact postings are still empty.
             for (String ddl : SqliteSchema.DDL) db.execSQL(ddl);
+            boolean hasVec = false;
+            try (Cursor c = db.rawQuery("PRAGMA table_info(cold_chunks)", null)) {
+                int name = c.getColumnIndex("name");
+                while (c.moveToNext()) if (name >= 0 && "vec".equals(c.getString(name))) { hasVec = true; break; }
+            } catch (RuntimeException ignored) {}
+            if (!hasVec) {
+                try { db.execSQL("ALTER TABLE cold_chunks ADD COLUMN vec BLOB"); } catch (RuntimeException ignored) {}
+            }
         }
     }
 
@@ -54,6 +63,11 @@ public final class AndroidSqliteStore implements MemoryStore {
     private SQLiteDatabase db;
     private boolean txOwned;
     private final Map<String, Integer> tokenIds = new HashMap<>();
+    /** Stage 2 compact chunk posting deltas awaiting flushPostings() (token -> chunk -> weight delta). */
+    private final Map<String, Map<Integer, Double>> pendingChunkWeights = new LinkedHashMap<>();
+    private final Map<String, Long> pendingDfDelta = new HashMap<>();
+    /** int8 chunk centroid vectors by default (same encoding as the Stage 2 desktop reference). */
+    private boolean fp32Vectors;
 
     public AndroidSqliteStore(Context context) {
         this(context, DEFAULT_DB);
@@ -90,6 +104,8 @@ public final class AndroidSqliteStore implements MemoryStore {
         } catch (RuntimeException ignored) {}
         txOwned = false;
         tokenIds.clear();
+        pendingChunkWeights.clear();
+        pendingDfDelta.clear();
         if (helper != null) helper.close();
         db = null;
     }
@@ -118,6 +134,8 @@ public final class AndroidSqliteStore implements MemoryStore {
         if (db != null && txOwned && db.inTransaction()) db.endTransaction();
         txOwned = false;
         tokenIds.clear();
+        pendingChunkWeights.clear();
+        pendingDfDelta.clear();
     }
 
     @Override public boolean inTransaction() { return db != null && db.inTransaction(); }
@@ -367,12 +385,16 @@ public final class AndroidSqliteStore implements MemoryStore {
         long raw = 0;
         for (MemoryRecord r : records) raw += nz(r.text).getBytes(StandardCharsets.UTF_8).length + 160L;
         try {
-            ContentValues v = new ContentValues(4);
-            v.put("chunk_id", chunkId);
+            // Preserve an existing chunk vector: it is updated separately via putChunkVector (Stage 2 reference).
+            ContentValues v = new ContentValues(3);
             v.put("body", blob);
             v.put("raw_bytes", raw);
             v.put("count", records.size());
-            db.insertWithOnConflict("cold_chunks", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+            int updated = db.update("cold_chunks", v, "chunk_id=?", new String[]{Integer.toString(chunkId)});
+            if (updated == 0) {
+                v.put("chunk_id", chunkId);
+                db.insertWithOnConflict("cold_chunks", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+            }
         } catch (RuntimeException e) { throw wrap(e); }
     }
 
@@ -394,7 +416,169 @@ public final class AndroidSqliteStore implements MemoryStore {
     @Override public long chunkBlobBytes() { return scalarLong("SELECT COALESCE(SUM(LENGTH(body)),0) FROM cold_chunks"); }
     @Override public long chunkRawBytes() { return scalarLong("SELECT COALESCE(SUM(raw_bytes),0) FROM cold_chunks"); }
 
-    // ------------------------------------------------------------------ cold postings
+    // ------------------------------------------------------------------ Stage 2 compact chunk vectors
+
+    private byte[] encodeVector(float[] v) { return fp32Vectors ? PostingCodec.encodeFp32Vector(v) : PostingCodec.encodeInt8Vector(v); }
+    private float[] decodeVector(byte[] b) {
+        return b == null || b.length == 0 ? new float[0]
+                : (fp32Vectors ? PostingCodec.decodeFp32Vector(b) : PostingCodec.decodeInt8Vector(b));
+    }
+
+    @Override public void putChunkVector(int chunkId, float[] vec) {
+        ensureOpen();
+        try {
+            ContentValues v = new ContentValues(1);
+            if (vec == null) v.putNull("vec"); else v.put("vec", encodeVector(vec));
+            db.update("cold_chunks", v, "chunk_id=?", new String[]{Integer.toString(chunkId)});
+        } catch (RuntimeException e) { throw wrap(e); }
+    }
+
+    @Override public float[] getChunkVector(int chunkId) {
+        ensureOpen();
+        try (Cursor c = db.query("cold_chunks", new String[]{"vec"}, "chunk_id=?",
+                new String[]{Integer.toString(chunkId)}, null, null, null)) {
+            return c.moveToFirst() ? decodeVector(c.getBlob(0)) : new float[0];
+        } catch (RuntimeException e) { throw wrap(e); }
+    }
+
+    @Override public Map<Integer, float[]> allChunkVectors() {
+        ensureOpen();
+        Map<Integer, float[]> out = new LinkedHashMap<>();
+        try (Cursor c = db.rawQuery("SELECT chunk_id, vec FROM cold_chunks WHERE vec IS NOT NULL ORDER BY chunk_id", null)) {
+            while (c.moveToNext()) out.put(c.getInt(0), decodeVector(c.getBlob(1)));
+        } catch (RuntimeException e) { throw wrap(e); }
+        return out;
+    }
+
+    @Override public void deleteChunkVector(int chunkId) {
+        ensureOpen();
+        try {
+            ContentValues v = new ContentValues(1);
+            v.putNull("vec");
+            db.update("cold_chunks", v, "chunk_id=?", new String[]{Integer.toString(chunkId)});
+        } catch (RuntimeException e) { throw wrap(e); }
+    }
+
+    // ------------------------------------------------------------------ Stage 2 compact chunk postings
+
+    @Override public void putChunkPostingsBatch(Map<Integer, ChunkTokenUpdate> batch) {
+        if (batch == null || batch.isEmpty()) return;
+        for (Map.Entry<Integer, ChunkTokenUpdate> ce : batch.entrySet()) {
+            int chunkId = ce.getKey();
+            ChunkTokenUpdate u = ce.getValue();
+            for (Map.Entry<String, Double> e : u.weights.entrySet()) {
+                Map<Integer, Double> per = pendingChunkWeights.computeIfAbsent(e.getKey(), k -> new LinkedHashMap<>());
+                double nv = per.getOrDefault(chunkId, 0.0) + e.getValue();
+                if (Math.abs(nv) < 1e-9) per.remove(chunkId); else per.put(chunkId, nv);
+                if (per.isEmpty()) pendingChunkWeights.remove(e.getKey());
+            }
+            for (Map.Entry<String, Integer> e : u.dfCounts.entrySet()) {
+                pendingDfDelta.merge(e.getKey(), (long) e.getValue(), Long::sum);
+            }
+        }
+    }
+
+    @Override public void flushPostings() {
+        if (pendingChunkWeights.isEmpty() && pendingDfDelta.isEmpty()) return;
+        ensureOpen();
+        boolean own = !db.inTransaction();
+        if (own) db.beginTransaction();
+        try {
+            Set<String> tokens = new LinkedHashSet<>();
+            tokens.addAll(pendingChunkWeights.keySet());
+            tokens.addAll(pendingDfDelta.keySet());
+            for (String token : tokens) {
+                long oldDf = 0;
+                java.util.TreeMap<Integer, Double> weights = new java.util.TreeMap<>();
+                try (Cursor c = db.rawQuery("SELECT df, payload FROM cold_postings WHERE token=?", new String[]{token})) {
+                    if (c.moveToFirst()) {
+                        oldDf = c.getLong(0);
+                        PostingCodec.ChunkPostingList list = PostingCodec.decodeChunkPostings(c.getBlob(1));
+                        for (int i = 0; i < list.chunkIds.length; i++) weights.put(list.chunkIds[i], (double) list.weights[i]);
+                    }
+                }
+                Map<Integer, Double> delta = pendingChunkWeights.get(token);
+                if (delta != null) {
+                    for (Map.Entry<Integer, Double> e : delta.entrySet()) {
+                        double nv = weights.getOrDefault(e.getKey(), 0.0) + e.getValue();
+                        if (nv <= 1e-9) weights.remove(e.getKey()); else weights.put(e.getKey(), nv);
+                    }
+                }
+                long df = Math.max(0, oldDf + pendingDfDelta.getOrDefault(token, 0L));
+                if (weights.isEmpty() && df <= 0) {
+                    db.delete("cold_postings", "token=?", new String[]{token});
+                } else {
+                    int n = weights.size();
+                    int[] ids = new int[n];
+                    float[] ws = new float[n];
+                    int i = 0;
+                    for (Map.Entry<Integer, Double> e : weights.entrySet()) { ids[i] = e.getKey(); ws[i] = e.getValue().floatValue(); i++; }
+                    ContentValues v = new ContentValues(4);
+                    v.put("token", token);
+                    v.put("df", df);
+                    v.put("cf", n);
+                    v.put("payload", PostingCodec.encodeChunkPostings(ids, ws));
+                    db.insertWithOnConflict("cold_postings", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+                }
+            }
+            pendingChunkWeights.clear();
+            pendingDfDelta.clear();
+            if (own) db.setTransactionSuccessful();
+        } catch (RuntimeException e) {
+            throw wrap(e);
+        } finally {
+            if (own) db.endTransaction();
+        }
+    }
+
+    @Override public Map<String, ColdTokenStat> coldTokenStats(Collection<String> tokens) {
+        Map<String, ColdTokenStat> out = new HashMap<>();
+        if (tokens == null || tokens.isEmpty()) return out;
+        ensureOpen();
+        List<String> list = new ArrayList<>(new LinkedHashSet<>(tokens));
+        int batch = 500;
+        for (int start = 0; start < list.size(); start += batch) {
+            List<String> part = list.subList(start, Math.min(list.size(), start + batch));
+            StringBuilder sql = new StringBuilder("SELECT token, df, cf FROM cold_postings WHERE token IN (");
+            for (int i = 0; i < part.size(); i++) { if (i > 0) sql.append(','); sql.append('?'); }
+            sql.append(')');
+            try (Cursor c = db.rawQuery(sql.toString(), part.toArray(new String[0]))) {
+                while (c.moveToNext()) out.put(c.getString(0), new ColdTokenStat(c.getString(0), c.getLong(1), c.getLong(2)));
+            } catch (RuntimeException e) { throw wrap(e); }
+        }
+        return out;
+    }
+
+    @Override public List<ColdChunkHit> searchColdChunks(List<String> tokens, Map<String, Double> queryWeights, int limit) {
+        if (tokens == null || tokens.isEmpty() || limit <= 0) return List.of();
+        ensureOpen();
+        List<String> list = new ArrayList<>(new LinkedHashSet<>(tokens));
+        Map<Integer, Double> scores = new HashMap<>();
+        StringBuilder sql = new StringBuilder("SELECT token, payload FROM cold_postings WHERE token IN (");
+        for (int i = 0; i < list.size(); i++) { if (i > 0) sql.append(','); sql.append('?'); }
+        sql.append(')');
+        try (Cursor c = db.rawQuery(sql.toString(), list.toArray(new String[0]))) {
+            while (c.moveToNext()) {
+                String token = c.getString(0);
+                double qw = queryWeights == null ? 1.0 : queryWeights.getOrDefault(token, 1.0);
+                PostingCodec.accumulate(c.getBlob(1), qw, scores);
+            }
+        } catch (RuntimeException e) { throw wrap(e); }
+        List<Map.Entry<Integer, Double>> ranked = new ArrayList<>(scores.entrySet());
+        ranked.sort((a, b) -> {
+            int cmp = Double.compare(b.getValue(), a.getValue());
+            return cmp != 0 ? cmp : Integer.compare(a.getKey(), b.getKey());
+        });
+        List<ColdChunkHit> out = new ArrayList<>();
+        for (Map.Entry<Integer, Double> e : ranked) { if (out.size() >= limit) break; out.add(new ColdChunkHit(e.getKey(), e.getValue())); }
+        return out;
+    }
+
+    @Override public long coldChunkPostingPairs() { return scalarLong("SELECT COALESCE(SUM(cf),0) FROM cold_postings"); }
+    @Override public long coldChunkPostingTokens() { return scalarLong("SELECT COUNT(*) FROM cold_postings"); }
+    @Override public long coldChunkPostingBytes() { return scalarLong("SELECT COALESCE(SUM(LENGTH(payload)),0) FROM cold_postings"); }
+
+    // ------------------------------------------------------------------ cold postings (legacy Stage 1 API)
 
     @Override public void putPostings(long memoryId, Map<String, Double> weightedTokens) {
         removePostings(memoryId);
@@ -706,6 +890,8 @@ public final class AndroidSqliteStore implements MemoryStore {
             db.endTransaction();
             began = false;
             tokenIds.clear();
+            pendingChunkWeights.clear();
+            pendingDfDelta.clear();
             try { db.execSQL("VACUUM"); } catch (RuntimeException ignored) {}
             checkpoint();
         } catch (RuntimeException e) {

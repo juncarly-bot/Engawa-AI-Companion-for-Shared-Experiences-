@@ -11,7 +11,13 @@ public final class RecallHit {
     public double lexical;
     public double salient;
     public double coverage;
+    public double vector;
+    public double hybrid;
+    public double aspectCoverage;
+    public double rerank;
     public String reason = "recall";
+    /** Feature values used by the lightweight reranker and by dev-only feature export. */
+    public Map<String, Double> features = new LinkedHashMap<>();
 
     public RecallHit() {}
     public RecallHit(MemoryRecord record, double score) { this.record = record; this.score = score; }
@@ -35,12 +41,18 @@ public final class RecallHit {
         m.put("valid_to", record.validTo);
         m.put("repeat_count", record.repeatCount);
         m.put("source_ref", record.sourceRef);
+        m.put("tags", record.tags);
         m.put("score", round(score, 6));
         m.put("lexical", round(lexical, 6));
         m.put("salient", round(salient, 6));
         m.put("coverage", round(coverage, 6));
+        m.put("vector", round(vector, 6));
+        m.put("hybrid", round(hybrid, 6));
+        m.put("aspect_coverage", round(aspectCoverage, 6));
+        m.put("rerank", round(rerank, 6));
         m.put("rehydrated", rehydrated);
         m.put("reason", reason);
+        if (!features.isEmpty()) m.put("features", new LinkedHashMap<>(features));
         return m;
     }
 

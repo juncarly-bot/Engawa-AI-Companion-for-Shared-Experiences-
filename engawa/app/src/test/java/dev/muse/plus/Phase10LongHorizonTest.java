@@ -279,9 +279,10 @@ public class Phase10LongHorizonTest {
         System.out.println("EngawaPhase10 " + line);
         assertTrue("hot tier bounded at 1 year", stats.hot <= cfg.hotLimit);
         assertTrue("cold tier populated at 1 year", stats.cold > 0 && stats.coldChunks > 0);
-        // Gzip has a fixed ~20 byte header per chunk; with many tiny chunks the blob may exceed raw by a small constant.
+        // Stage 2 splits cold chunks by work/person scope; each tiny gzip chunk carries a fixed header/trailer and
+        // record framing overhead. The bound is per chunk (not a single constant) and still prevents unbounded growth.
         assertTrue("cold chunks gzip blob bounded", stats.coldChunkBlobBytes > 0
-                && stats.coldChunkBlobBytes <= stats.coldChunkRawBytes + 1024);
+                && stats.coldChunkBlobBytes <= stats.coldChunkRawBytes + stats.coldChunks * 260L);
         assertTrue("drop/retention is bounded, not unbounded growth", total <= 106);
         assertTrue("anchor memory recallable after one year or explicitly aged out", total >= 1);
         assertTrue("loop is fast", ms < 30_000);

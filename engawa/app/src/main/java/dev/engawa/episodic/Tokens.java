@@ -46,7 +46,7 @@ public final class Tokens {
             "isn", "wasn", "weren", "won", "wouldn", "couldn", "shouldn", "ve", "ll", "re", "s", "t", "d", "m"));
     private static final Set<String> JA_CURRENT_CUES = new HashSet<>(Arrays.asList(
             "今", "現在", "最新", "今は", "今の", "最近", "最近は", "今住んで", "今住ん", "今はもう", "今でも",
-            "今も", "現在は", "現在の", "いま", "いまは", "いまの"));
+            "今も", "現在は", "現在の"));
     private static final List<String> JA_CURRENT_SUBSTR = Arrays.asList(
             "今は", "今の", "最近は", "現在は", "現在の", "今住", "今でも", "今も", "最新の", "最新は");
     private static final List<String> JA_PAST_SUBSTR = Arrays.asList(

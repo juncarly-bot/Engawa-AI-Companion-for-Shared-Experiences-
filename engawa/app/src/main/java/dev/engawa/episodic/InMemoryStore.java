@@ -11,23 +11,24 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * In-memory reference store. Cold chunks are still gzip-encoded/decoded and postings are still kept separately,
- * so the engine exercises the same tiering and rehydration code paths as with SQLite. Not persistent across restarts.
+ * In-memory reference store. Cold chunks, compressed-posting-equivalent chunk token maps and chunk centroid
+ * vectors follow the same contracts as {@link JdbcSqliteStore}; not persistent across restarts.
  */
 public final class InMemoryStore implements MemoryStore {
     private final Map<Long, MemoryRecord> hot = new LinkedHashMap<>();
     private final Map<Long, ColdMeta> coldMeta = new LinkedHashMap<>();
     private final Map<Integer, byte[]> chunks = new LinkedHashMap<>();
     private final Map<Integer, Long> chunkRaw = new HashMap<>();
-    private final Map<String, Map<Long, Double>> postings = new LinkedHashMap<>();
-    private final Map<Long, Map<String, Double>> docTokens = new LinkedHashMap<>();
-    private final Map<String, Long> df = new HashMap<>();
-    private final Map<String, Integer> tokenIds = new LinkedHashMap<>();
-    private final Map<Integer, String> tokenById = new HashMap<>();
+    private final Map<Integer, float[]> chunkVec = new LinkedHashMap<>();
+
+    private final Map<String, Map<Integer, Double>> chunkPostings = new LinkedHashMap<>();
+    private final Map<String, Long> coldDf = new HashMap<>();
+    private final Map<Long, Map<String, Double>> docTokens = new LinkedHashMap<>(); // legacy
+
     private final Map<String, Long> slots = new LinkedHashMap<>();
     private final Map<Long, Long> tombstones = new LinkedHashMap<>();
     private final Map<Long, String> tombReason = new HashMap<>();
-    private final Map<Long, long[]> links = new LinkedHashMap<>(); // src -> {dst, relationOrdinal?}
+    private final Map<Long, long[]> links = new LinkedHashMap<>();
     private final Map<Long, String> linkRelation = new HashMap<>();
     private final Map<String, long[]> mentions = new LinkedHashMap<>();
     private final Map<String, String> meta = new LinkedHashMap<>();
@@ -42,12 +43,22 @@ public final class InMemoryStore implements MemoryStore {
     @Override public void rollback() { if (snapshot != null) { restore(snapshot); snapshot = null; } }
     @Override public boolean inTransaction() { return snapshot != null; }
 
-    /** Test/preview transaction support: snapshots all in-memory tables so rollback is real (not a no-op). */
+    /** Test/preview transaction support (from Phase 10): snapshots all tables so rollback is real, not a no-op. */
     private static final class Snapshot {
-        Map<Long, MemoryRecord> hot; Map<Long, ColdMeta> coldMeta; Map<Integer, byte[]> chunks; Map<Integer, Long> chunkRaw;
-        Map<String, Map<Long, Double>> postings; Map<Long, Map<String, Double>> docTokens; Map<String, Long> df;
-        Map<String, Integer> tokenIds; Map<Integer, String> tokenById; Map<String, Long> slots; Map<Long, Long> tombstones;
-        Map<Long, String> tombReason; Map<Long, long[]> links; Map<Long, String> linkRelation; Map<String, long[]> mentions;
+        Map<Long, MemoryRecord> hot;
+        Map<Long, ColdMeta> coldMeta;
+        Map<Integer, byte[]> chunks;
+        Map<Integer, Long> chunkRaw;
+        Map<Integer, float[]> chunkVec;
+        Map<String, Map<Integer, Double>> chunkPostings;
+        Map<String, Long> coldDf;
+        Map<Long, Map<String, Double>> docTokens;
+        Map<String, Long> slots;
+        Map<Long, Long> tombstones;
+        Map<Long, String> tombReason;
+        Map<Long, long[]> links;
+        Map<Long, String> linkRelation;
+        Map<String, long[]> mentions;
         Map<String, String> meta;
     }
 
@@ -69,13 +80,13 @@ public final class InMemoryStore implements MemoryStore {
         s.chunks = new LinkedHashMap<>();
         for (var e : chunks.entrySet()) s.chunks.put(e.getKey(), e.getValue().clone());
         s.chunkRaw = new LinkedHashMap<>(chunkRaw);
-        s.postings = new LinkedHashMap<>();
-        for (var e : postings.entrySet()) s.postings.put(e.getKey(), new LinkedHashMap<>(e.getValue()));
+        s.chunkVec = new LinkedHashMap<>();
+        for (var e : chunkVec.entrySet()) s.chunkVec.put(e.getKey(), e.getValue().clone());
+        s.chunkPostings = new LinkedHashMap<>();
+        for (var e : chunkPostings.entrySet()) s.chunkPostings.put(e.getKey(), new LinkedHashMap<>(e.getValue()));
+        s.coldDf = new LinkedHashMap<>(coldDf);
         s.docTokens = new LinkedHashMap<>();
         for (var e : docTokens.entrySet()) s.docTokens.put(e.getKey(), new LinkedHashMap<>(e.getValue()));
-        s.df = new LinkedHashMap<>(df);
-        s.tokenIds = new LinkedHashMap<>(tokenIds);
-        s.tokenById = new LinkedHashMap<>(tokenById);
         s.slots = new LinkedHashMap<>(slots);
         s.tombstones = new LinkedHashMap<>(tombstones);
         s.tombReason = new LinkedHashMap<>(tombReason);
@@ -88,12 +99,13 @@ public final class InMemoryStore implements MemoryStore {
         return s;
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private void restore(Snapshot s) {
-        for (var map : new Map[]{hot, coldMeta, chunks, chunkRaw, postings, docTokens, df, tokenIds, tokenById, slots,
+        for (Map map : new Map[]{hot, coldMeta, chunks, chunkRaw, chunkVec, chunkPostings, coldDf, docTokens, slots,
                 tombstones, tombReason, links, linkRelation, mentions, meta}) map.clear();
         hot.putAll(s.hot); coldMeta.putAll(s.coldMeta); chunks.putAll(s.chunks); chunkRaw.putAll(s.chunkRaw);
-        postings.putAll(s.postings); docTokens.putAll(s.docTokens); df.putAll(s.df); tokenIds.putAll(s.tokenIds);
-        tokenById.putAll(s.tokenById); slots.putAll(s.slots); tombstones.putAll(s.tombstones);
+        chunkVec.putAll(s.chunkVec); chunkPostings.putAll(s.chunkPostings); coldDf.putAll(s.coldDf);
+        docTokens.putAll(s.docTokens); slots.putAll(s.slots); tombstones.putAll(s.tombstones);
         tombReason.putAll(s.tombReason); links.putAll(s.links); linkRelation.putAll(s.linkRelation);
         mentions.putAll(s.mentions); meta.putAll(s.meta);
     }
@@ -159,81 +171,80 @@ public final class InMemoryStore implements MemoryStore {
         for (MemoryRecord r : records) raw += r.text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length + 160L;
         chunkRaw.put(chunkId, raw);
     }
-    @Override public void deleteChunk(int chunkId) { chunks.remove(chunkId); chunkRaw.remove(chunkId); }
+    @Override public void deleteChunk(int chunkId) { chunks.remove(chunkId); chunkRaw.remove(chunkId); chunkVec.remove(chunkId); }
     @Override public List<Integer> chunkIds() { return new ArrayList<>(chunks.keySet()); }
     @Override public long chunkBlobBytes() { long n = 0; for (byte[] b : chunks.values()) n += b.length; return n; }
     @Override public long chunkRawBytes() { long n = 0; for (long v : chunkRaw.values()) n += v; return n; }
 
-    @Override public void putPostings(long memoryId, Map<String, Double> weightedTokens) {
-        removePostings(memoryId);
-        putPostingsBatch(Map.of(memoryId, weightedTokens));
-    }
-    @Override public void putPostingsBatch(Map<Long, Map<String, Double>> batch) {
-        for (Map.Entry<Long, Map<String, Double>> e : batch.entrySet()) {
-            Map<String, Double> tokens = new LinkedHashMap<>(e.getValue());
-            docTokens.put(e.getKey(), tokens);
-            for (Map.Entry<String, Double> t : tokens.entrySet()) {
-                postings.computeIfAbsent(t.getKey(), k -> new LinkedHashMap<>()).put(e.getKey(), t.getValue());
-                df.merge(t.getKey(), 1L, Long::sum);
+    @Override public void putChunkPostingsBatch(Map<Integer, ChunkTokenUpdate> batch) {
+        if (batch == null) return;
+        for (Map.Entry<Integer, ChunkTokenUpdate> ce : batch.entrySet()) {
+            int chunkId = ce.getKey();
+            ChunkTokenUpdate u = ce.getValue();
+            for (Map.Entry<String, Double> we : u.weights.entrySet()) {
+                String token = we.getKey();
+                double delta = we.getValue();
+                Map<Integer, Double> per = chunkPostings.computeIfAbsent(token, k -> new LinkedHashMap<>());
+                double nv = per.getOrDefault(chunkId, 0.0) + delta;
+                if (nv <= 1e-9) per.remove(chunkId); else per.put(chunkId, nv);
+                if (per.isEmpty()) chunkPostings.remove(token);
+            }
+            for (Map.Entry<String, Integer> de : u.dfCounts.entrySet()) {
+                long nv = coldDf.getOrDefault(de.getKey(), 0L) + de.getValue();
+                if (nv <= 0) coldDf.remove(de.getKey()); else coldDf.put(de.getKey(), nv);
             }
         }
     }
-    @Override public void removePostings(long memoryId) {
-        Map<String, Double> old = docTokens.remove(memoryId);
-        if (old == null) return;
-        for (String t : old.keySet()) {
-            Map<Long, Double> docs = postings.get(t);
-            if (docs != null) {
-                docs.remove(memoryId);
-                if (docs.isEmpty()) postings.remove(t);
-            }
-            long d = df.getOrDefault(t, 0L) - 1;
-            if (d <= 0) df.remove(t); else df.put(t, d);
-        }
-    }
-    @Override public List<ColdHit> searchColdPostings(List<Integer> tokenIds, ColdQueryFilter f, int limit) {
-        if (tokenIds == null || tokenIds.isEmpty() || limit <= 0) return List.of();
-        Map<Long, Double> scores = new HashMap<>();
-        for (int tid : tokenIds) {
-            String token = tokenById.get(tid);
-            Map<Long, Double> docs = token == null ? null : postings.get(token);
-            if (docs == null) continue;
-            for (Map.Entry<Long, Double> e : docs.entrySet()) scores.merge(e.getKey(), e.getValue(), Double::sum);
-        }
-        List<Map.Entry<Long, Double>> ranked = new ArrayList<>();
-        for (Map.Entry<Long, Double> e : scores.entrySet()) {
-            ColdMeta m = coldMeta.get(e.getKey());
-            if (m == null) continue;
-            if (f != null) {
-                if (!f.work.isEmpty() && !(f.work.equals(m.work) || (f.allowGlobalWork && m.work.isEmpty()))) continue;
-                if (!f.personId.isEmpty() && !(f.personId.equals(m.personId) || (f.allowGlobalPerson && m.personId.isEmpty()))) continue;
-                if (!f.includeHistory) {
-                    if (m.status != MemoryRecord.Status.ACTIVE) continue;
-                    if (m.validTo != 0 && m.validTo <= f.now) continue;
-                } else if (m.status == MemoryRecord.Status.RETRACTED) continue;
-            }
-            ranked.add(e);
-        }
-        ranked.sort(Comparator.<Map.Entry<Long, Double>>comparingDouble(e -> -e.getValue()).thenComparingLong(e -> -e.getKey()));
-        List<ColdHit> out = new ArrayList<>();
-        for (Map.Entry<Long, Double> e : ranked) {
-            if (out.size() >= limit) break;
-            ColdMeta m = coldMeta.get(e.getKey());
-            out.add(new ColdHit(e.getKey(), m == null ? 0 : m.chunkId, e.getValue()));
+    @Override public void flushPostings() {}
+    @Override public Map<String, ColdTokenStat> coldTokenStats(Collection<String> tokens) {
+        Map<String, ColdTokenStat> out = new HashMap<>();
+        if (tokens == null) return out;
+        for (String t : tokens) {
+            long df = coldDf.getOrDefault(t, 0L);
+            Map<Integer, Double> per = chunkPostings.get(t);
+            long cf = per == null ? 0 : per.size();
+            if (df > 0 || cf > 0) out.put(t, new ColdTokenStat(t, df, cf));
         }
         return out;
     }
-    @Override public Map<String, TokenStat> tokenStats(java.util.Collection<String> tokens) {
-        Map<String, TokenStat> out = new HashMap<>();
+    @Override public List<ColdChunkHit> searchColdChunks(List<String> tokens, Map<String, Double> queryWeights, int limit) {
+        Map<Integer, Double> scores = new HashMap<>();
         if (tokens != null) for (String t : tokens) {
-            Long d = df.get(t);
-            if (d == null || d <= 0) continue;
-            int tid = tokenIds.computeIfAbsent(t, k -> { int id = tokenIds.size() + 1; tokenById.put(id, k); return id; });
-            out.put(t, new TokenStat(tid, d));
+            Map<Integer, Double> per = chunkPostings.get(t);
+            if (per == null) continue;
+            double qw = queryWeights != null ? queryWeights.getOrDefault(t, 1.0) : 1.0;
+            for (Map.Entry<Integer, Double> e : per.entrySet()) scores.merge(e.getKey(), qw * e.getValue(), Double::sum);
         }
+        List<Map.Entry<Integer, Double>> list = new ArrayList<>(scores.entrySet());
+        list.sort(Comparator.<Map.Entry<Integer, Double>>comparingDouble(e -> -e.getValue()).thenComparingInt(Map.Entry::getKey));
+        List<ColdChunkHit> out = new ArrayList<>();
+        for (Map.Entry<Integer, Double> e : list) { if (out.size() >= limit) break; out.add(new ColdChunkHit(e.getKey(), e.getValue())); }
         return out;
     }
-    @Override public long tokenDf(String token) { return df.getOrDefault(token, 0L); }
+    @Override public long coldChunkPostingPairs() {
+        long n = 0; for (Map<Integer, Double> m : chunkPostings.values()) n += m.size(); return n;
+    }
+    @Override public long coldChunkPostingTokens() { return chunkPostings.size(); }
+    @Override public long coldChunkPostingBytes() { return coldChunkPostingPairs() * 4L + chunkPostings.size() * 16L; }
+
+    @Override public void putChunkVector(int chunkId, float[] vec) { chunkVec.put(chunkId, vec == null ? new float[0] : vec.clone()); }
+    @Override public float[] getChunkVector(int chunkId) { float[] v = chunkVec.get(chunkId); return v == null ? new float[0] : v.clone(); }
+    @Override public Map<Integer, float[]> allChunkVectors() {
+        Map<Integer, float[]> out = new LinkedHashMap<>();
+        for (Map.Entry<Integer, float[]> e : chunkVec.entrySet()) out.put(e.getKey(), e.getValue().clone());
+        return out;
+    }
+    @Override public void deleteChunkVector(int chunkId) { chunkVec.remove(chunkId); }
+
+    // Legacy row-posting methods: retained so legacy tests/API users still compile; engine uses chunk postings.
+    @Override public void putPostings(long memoryId, Map<String, Double> weightedTokens) { docTokens.put(memoryId, new LinkedHashMap<>(weightedTokens)); }
+    @Override public void putPostingsBatch(Map<Long, Map<String, Double>> batch) {
+        for (Map.Entry<Long, Map<String, Double>> e : batch.entrySet()) docTokens.put(e.getKey(), new LinkedHashMap<>(e.getValue()));
+    }
+    @Override public void removePostings(long memoryId) { docTokens.remove(memoryId); }
+    @Override public List<ColdHit> searchColdPostings(List<Integer> tokenIds, ColdQueryFilter filter, int limit) { return List.of(); }
+    @Override public Map<String, TokenStat> tokenStats(Collection<String> tokens) { return Map.of(); }
+    @Override public long tokenDf(String token) { return coldDf.getOrDefault(token, 0L); }
     @Override public long coldTokenRows() { long n = 0; for (Map<String, Double> m : docTokens.values()) n += m.size(); return n; }
 
     @Override public void putSlot(String slotKey, long memoryId, long updatedAt) { slots.put(slotKey, memoryId); }
@@ -244,13 +255,10 @@ public final class InMemoryStore implements MemoryStore {
     @Override public void addTombstone(long id, long at, String reason) { tombstones.put(id, at); tombReason.put(id, reason); }
     @Override public boolean isTombstoned(long id) { return tombstones.containsKey(id); }
     @Override public Set<Long> tombstoneIds() { return new LinkedHashSet<>(tombstones.keySet()); }
-    @Override public void putLink(long srcId, long dstId, String relation) {
-        links.put(srcId, new long[]{dstId}); linkRelation.put(srcId, relation);
-    }
+    @Override public void putLink(long srcId, long dstId, String relation) { links.put(srcId, new long[]{dstId}); linkRelation.put(srcId, relation); }
     @Override public Long linkTarget(long srcId, String relation) {
         if (!relation.equals(linkRelation.get(srcId))) return null;
-        long[] t = links.get(srcId);
-        return t == null ? null : t[0];
+        long[] t = links.get(srcId); return t == null ? null : t[0];
     }
     @Override public String linkRelation(long srcId) { return linkRelation.get(srcId); }
     @Override public List<Long> linkSourcesTo(long dstId, String relation) {
@@ -271,10 +279,10 @@ public final class InMemoryStore implements MemoryStore {
     @Override public void checkpoint() {}
     @Override public void vacuum() {}
     @Override public void eraseAll() {
-        hot.clear(); coldMeta.clear(); chunks.clear(); chunkRaw.clear(); postings.clear(); docTokens.clear(); df.clear();
-        tokenIds.clear(); tokenById.clear();
+        hot.clear(); coldMeta.clear(); chunks.clear(); chunkRaw.clear(); chunkVec.clear();
+        chunkPostings.clear(); coldDf.clear(); docTokens.clear();
         slots.clear(); tombstones.clear(); tombReason.clear(); links.clear(); linkRelation.clear(); mentions.clear(); meta.clear();
     }
-    @Override public long storageBytes() { return chunkBlobBytes() + coldTokenRows() * 18L; }
+    @Override public long storageBytes() { return chunkBlobBytes() + coldChunkPostingBytes() + (long) chunkVec.size() * 264L; }
     @Override public long checkpointChanges() { return 0; }
 }

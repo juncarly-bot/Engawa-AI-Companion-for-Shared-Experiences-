@@ -77,7 +77,9 @@ final class CompanionMemory {
 
     // shadow comparison metrics (numbers only; no memory text)
     private long shadowQueries, shadowEpisodicHits, shadowLegacyHits, shadowTopAgree, shadowEpisodicOnly;
+    private long shadowAbstentions, shadowGroundingAbstentions;
     private long shadowLastEpisodicNanos, shadowLastLegacyNanos;
+    private volatile String lastAbstainReason = "";
 
     // ------------------------------------------------------------------ backend selection
 
@@ -110,6 +112,19 @@ final class CompanionMemory {
             // Connect the Phase 9 legacy archive to the live runtime at the same time (previously tests-only).
             try { store.memoryArchive(); } catch (RuntimeException ignored) {}
             EngineConfig cfg = new EngineConfig();
+            // Phase 11 Stage 2: frozen reranker weights ship as a tiny asset (~1.4 KB), copied once to filesDir.
+            try {
+                java.io.File dst = new java.io.File(store.context().getFilesDir(), "stage2_reranker_weights.json");
+                if (!dst.isFile() || dst.length() == 0) {
+                    try (java.io.InputStream in = store.context().getAssets().open("stage2_reranker_weights.json");
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                        byte[] buf = new byte[4096];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    }
+                }
+                if (dst.isFile() && dst.length() > 0) cfg.rerankerWeightsFile = dst.getAbsolutePath();
+            } catch (Exception ignored) { /* fall back to LightweightReranker defaults */ }
             EpisodicMemoryEngine eng = new EpisodicMemoryEngine(st, cfg);
             try {
                 LegacyMemoryMigrator.Result res = LegacyMemoryMigrator.migrate(st, eng,
@@ -393,7 +408,9 @@ final class CompanionMemory {
             EpisodicMemoryEngine eng = ensureEngine();
             RecallQuery q = RecallQuery.of(query == null ? "" : query, now).scope(work == null ? "" : work, "", personId == null ? "" : personId)
                     .limit(limit > 0 ? limit : 6).allowBrowse(query == null || query.isBlank());
-            return eng.recall(q);
+            RecallResult res = eng.recall(q);
+            if (res != null && res.abstained) lastAbstainReason = res.abstainReason == null ? "" : res.abstainReason;
+            return res;
         }, null, 250);
     }
 
@@ -412,7 +429,10 @@ final class CompanionMemory {
         }
         EpisodicMemoryEngine eng = engine;
         if (eng == null) return legacy;
-        if (res.abstained) return "関連する記憶は見つからなかった（推測で補わない）";
+        if (res.abstained) {
+            lastAbstainReason = res.abstainReason == null ? "" : res.abstainReason;
+            return "関連する記憶は見つからなかった（推測で補わない）";
+        }
         return eng.renderForPrompt(res);
     }
 
@@ -440,6 +460,11 @@ final class CompanionMemory {
         shadowLastEpisodicNanos = episodicNanos;
         if (!res.hits.isEmpty()) shadowEpisodicHits++;
         if (legacy != null && !legacy.isBlank()) shadowLegacyHits++;
+        if (res.abstained) {
+            shadowAbstentions++;
+            lastAbstainReason = res.abstainReason == null ? "" : res.abstainReason;
+            if (res.abstainReason != null && res.abstainReason.startsWith("grounding:")) shadowGroundingAbstentions++;
+        }
         String topEpisodic = res.hits.isEmpty() ? "" : clip(res.hits.get(0).record.text, 40);
         boolean agree = topEpisodic.isEmpty() ? legacy == null || legacy.isBlank() : legacy != null && legacy.contains(topEpisodic);
         if (agree) shadowTopAgree++;
@@ -449,8 +474,18 @@ final class CompanionMemory {
     String shadowSummary() {
         return "shadow queries=" + shadowQueries + " episodicHits=" + shadowEpisodicHits + " legacyHits=" + shadowLegacyHits
                 + " topAgree=" + shadowTopAgree + " episodicOnly=" + shadowEpisodicOnly
+                + " abstained=" + shadowAbstentions + " groundingAbstained=" + shadowGroundingAbstentions
                 + " lastEpisodicMs=" + String.format(java.util.Locale.ROOT, "%.2f", shadowLastEpisodicNanos / 1_000_000.0);
     }
+
+    /** Numeric shadow counters for tests/diagnostics (no memory text). */
+    String shadowMetricsJson() {
+        return "{\"queries\":" + shadowQueries + ",\"abstained\":" + shadowAbstentions
+                + ",\"groundingAbstained\":" + shadowGroundingAbstentions + "}";
+    }
+
+    /** Last grounding/abstention reason from an episodic recall (reason code only, never memory text). */
+    String lastAbstainReason() { return lastAbstainReason; }
 
     RecallResult spontaneous(ContextSignal ctx, int limit, long now) {
         final ContextSignal signal = ctx == null ? ContextSignal.at(now) : ctx;

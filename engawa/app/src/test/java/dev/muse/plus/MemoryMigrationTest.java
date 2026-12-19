@@ -84,7 +84,8 @@ public class MemoryMigrationTest {
         assertEquals(8, resumed.migrated());
         assertEquals(8, resumed.upto());
         assertEquals("8", store.getMeta(LegacyMemoryMigrator.META_UPTOD));
-        assertFalse(engine.recall("既存の記憶 8", NOW + 2000).hits.isEmpty());
+        // Row 8 is AI-sourced; Stage 2 grounding refuses AI guesses as user facts, so query a user-stated row.
+        assertFalse(engine.recall("既存の記憶 7", NOW + 2000).hits.isEmpty());
         engine.close();
     }
 

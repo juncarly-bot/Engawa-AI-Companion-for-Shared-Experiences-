@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 /**
  * Standalone episodic / relationship memory engine.
@@ -40,6 +42,9 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
 
     private final MemoryStore store;
     private final EngineConfig cfg;
+    private final Stage2Text.Config textCfg;
+    private final LightweightReranker reranker;
+    private final DenseEmbeddingProvider embeddingProvider;
     private int txDepth;
     private boolean batch;
 
@@ -51,7 +56,16 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     private final Map<String, Set<Long>> hotMergeKeys = new HashMap<>();
     private long totalLexLength;
 
-    private final LinkedHashMap<Integer, Map<Long, MemoryRecord>> chunkCache = new LinkedHashMap<>(32, .75f, true);
+    private static final class ChunkEntry {
+        final Map<Long, MemoryRecord> records;
+        final Map<Long, DocProfile> profiles = new HashMap<>();
+        ChunkEntry(Map<Long, MemoryRecord> records) { this.records = records; }
+    }
+    private final LinkedHashMap<Integer, ChunkEntry> chunkCache = new LinkedHashMap<>(32, .75f, true);
+    private final Map<Integer, float[]> chunkVectors = new HashMap<>();
+    private final Map<Integer, String> chunkScopeWork = new HashMap<>();
+    private final Map<Integer, String> chunkScopePerson = new HashMap<>();
+    private static final String MIXED_SCOPE = "\u0000mixed";
     private final Set<String> knownWorks = new HashSet<>();
     private final Set<String> knownPersons = new HashSet<>();
     private final Map<String, Set<String>> personIdsByName = new HashMap<>();
@@ -68,22 +82,49 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     private int topicInSession;
     private long lastSpontaneousAt = Long.MIN_VALUE;
 
-    private long searches, spontaneousCalls, topicCalls, abstentions, merges, confirmations, supersedes,
-            conflictRejections, corrections, deletes, cascadedDeletes, coldRehydrations, chunkCacheHits, chunkCacheMisses;
+    private long searches, spontaneousCalls, topicCalls, abstentions, groundingAbstentions, merges, confirmations, supersedes,
+            conflictRejections, corrections, deletes, cascadedDeletes, coldRehydrations, chunkCacheHits, chunkCacheMisses,
+            vectorChunksSelectedTotal, lexicalChunksSelectedTotal;
     private long lastSearchNanos, maxSearchNanos;
-    private long coldTokenNanos, coldSqlNanos, coldHydrateNanos, hotPoolNanos, scoreNanos, coldLookups;
+    private long coldTokenNanos, coldSqlNanos, coldHydrateNanos, hotPoolNanos, scoreNanos, groundingNanos, coldLookups;
 
     public EpisodicMemoryEngine(MemoryStore store, EngineConfig config) {
+        this(store, config, null);
+    }
+
+    public EpisodicMemoryEngine(MemoryStore store, EngineConfig config, DenseEmbeddingProvider embeddingProvider) {
         if (store == null) throw new IllegalArgumentException("store required");
         this.store = store;
         this.cfg = config == null ? new EngineConfig() : config;
+        this.textCfg = this.cfg.textConfig();
+        this.reranker = new LightweightReranker(this.cfg);
+        this.embeddingProvider = embeddingProvider;
         store.open();
         loadState();
     }
 
+    private float[] embedDocument(String docText, List<String> entities, MemoryRecord r) {
+        if (!cfg.enableVectorSearch) return new float[0];
+        if (embeddingProvider != null) {
+            float[] v = embeddingProvider.embedDocument(docText, r);
+            if (v != null && v.length > 0) return v;
+        }
+        return Stage2Text.embed(docText, entities, textCfg);
+    }
+
+    private float[] embedQuery(String query, List<String> entities) {
+        if (!cfg.enableVectorSearch) return new float[0];
+        if (embeddingProvider != null) {
+            float[] v = embeddingProvider.embedQuery(query);
+            if (v != null && v.length > 0) return v;
+        }
+        return Stage2Text.embed(query, entities, textCfg);
+    }
+
     private void loadState() {
         hot.clear(); profiles.clear(); lexPostings.clear(); salPostings.clear(); hotHashes.clear(); hotMergeKeys.clear();
-        chunkCache.clear(); knownWorks.clear(); knownPersons.clear(); personIdsByName.clear(); slots.clear(); tombstones.clear();
+        chunkCache.clear(); chunkVectors.clear(); chunkScopeWork.clear(); chunkScopePerson.clear();
+        knownWorks.clear(); knownPersons.clear(); personIdsByName.clear(); slots.clear(); tombstones.clear();
         totalLexLength = 0;
         tombstones.addAll(store.tombstoneIds());
         slots.putAll(store.allSlots());
@@ -100,10 +141,18 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             coldCount++;
             if (!m.work.isBlank()) knownWorks.add(m.work);
             registerPerson(m.person, m.personId);
+            String cw = chunkScopeWork.get(m.chunkId);
+            if (cw == null) { chunkScopeWork.put(m.chunkId, m.work); chunkScopePerson.put(m.chunkId, m.personId); }
+            else {
+                if (!cw.equals(MIXED_SCOPE) && !cw.equals(m.work)) chunkScopeWork.put(m.chunkId, MIXED_SCOPE);
+                String cp = chunkScopePerson.get(m.chunkId);
+                if (!MIXED_SCOPE.equals(cp) && !cp.equals(m.personId)) chunkScopePerson.put(m.chunkId, MIXED_SCOPE);
+            }
         }
         if (coldCount != store.countCold()) {
             // stores are expected to agree; countCold() is kept cheap for stats
         }
+        chunkVectors.putAll(store.allChunkVectors());
         for (long t : tombstones) maxId = Math.max(maxId, t);
         long metaNext = parseLong(store.getMeta("next_id"), 1);
         nextId = Math.max(Math.max(maxId + 1, metaNext), 1);
@@ -112,6 +161,35 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         nextChunkId = Math.max(maxChunk + 1, (int) parseLong(store.getMeta("next_chunk_id"), 1));
         shortTerm.clear(); working.clear();
         sessionKey = "default"; spontaneousInSession = 0; topicInSession = 0; lastSpontaneousAt = Long.MIN_VALUE;
+        reindexColdIfNeeded(coldCount);
+    }
+
+    /**
+     * Phase 11 upgrade path: a Phase 10 (Stage 1) database has cold metadata/chunks but no compact chunk postings or
+     * chunk vectors. Rebuild both once from the persisted chunk records so existing memories stay recallable.
+     */
+    private void reindexColdIfNeeded(long coldCount) {
+        if (coldCount <= 0 || !cfg.enableTiering) return;
+        if (store.coldChunkPostingTokens() > 0) return;
+        Map<Integer, ChunkTokenUpdate> pending = new LinkedHashMap<>();
+        Set<Integer> rebuilt = new LinkedHashSet<>();
+        for (ColdMeta m : store.allColdMeta()) {
+            if (!rebuilt.add(m.chunkId)) continue;
+            ChunkEntry e;
+            try { e = loadChunkEntry(m.chunkId); } catch (RuntimeException missing) { continue; }
+            if (e == null || e.records.isEmpty()) continue;
+            ChunkTokenUpdate update = new ChunkTokenUpdate();
+            for (MemoryRecord r : e.records.values()) {
+                DocProfile p = e.profiles.get(r.id);
+                if (p != null) update.addAll(chunkTokenUpdate(r, p, true));
+            }
+            pending.put(m.chunkId, update);
+            refreshChunkVector(m.chunkId, e);
+        }
+        if (!pending.isEmpty()) {
+            store.putChunkPostingsBatch(pending);
+            store.flushPostings();
+        }
     }
 
     private static long parseLong(String s, long fallback) {
@@ -137,8 +215,12 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         int lexLength;
         Map<String, Double> salient = new LinkedHashMap<>();
         Set<String> content = new LinkedHashSet<>();
+        Set<String> mergeContent = new LinkedHashSet<>();
         Set<String> counters = new HashSet<>();
         Set<String> nums = new HashSet<>();
+        float[] vec = new float[0];
+        String normText = "";
+        Set<String> safeKeys = new HashSet<>();
         boolean updateCue;
         boolean negated;
     }
@@ -155,17 +237,37 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         List<String> entities = new ArrayList<>(2);
         if (!r.work.isBlank()) entities.add(r.work);
         if (!r.person.isBlank()) entities.add(r.person);
-        p.lex = Tokens.lexicalCounts(text);
-        for (int c : p.lex.values()) p.lexLength += c;
-        p.salient = Tokens.salient(text, entities);
+        Stage2Text.Analysis an = Stage2Text.analyze(text, entities, textCfg);
+        p.lex = an.lexCounts;
+        p.lexLength = an.lexLength;
+        p.salient = an.salient;
         for (String k : p.salient.keySet()) {
             if (k.startsWith("counter:")) p.counters.add(k);
             else if (k.startsWith("num:")) p.nums.add(k);
         }
-        p.content = Tokens.contentTokens(text, entities);
+        p.content = an.content;
+        p.mergeContent = Tokens.contentTokens(text, entities);
+        p.normText = an.idx;
+        p.safeKeys = an.safeKeys;
+        addDateTokens(p, r.eventAt > 0 ? r.eventAt : r.createdAt);
+        p.vec = embedDocument(text, entities, r);
         p.updateCue = Tokens.hasUpdateCue(r.text);
         p.negated = Tokens.hasNegation(r.text);
         return p;
+    }
+
+    private static final String[] MONTH_NAMES = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"};
+    private static final String[] WEEKDAY_NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"};
+
+    private static void addDateTokens(DocProfile p, long epochMs) {
+        if (epochMs <= 0) return;
+        java.time.ZonedDateTime z = java.time.Instant.ofEpochMilli(epochMs).atZone(java.time.ZoneOffset.UTC);
+        String month = MONTH_NAMES[z.getMonthValue() - 1];
+        String weekday = WEEKDAY_NAMES[z.getDayOfWeek().getValue() - 1];
+        for (String tok : new String[]{"date:month:" + month, "date:month:" + z.getMonthValue(),
+                "date:weekday:" + weekday, "date:year:" + z.getYear()}) {
+            if (p.content.add(tok)) { p.lex.merge(tok, 1, Integer::sum); p.lexLength += 1; }
+        }
     }
 
     /** Cold postings: lexical tf (1+ln tf) plus salient tokens with their type weight. */
@@ -225,7 +327,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
 
     private boolean beginTx() {
         if (txDepth > 0 || batch) { txDepth++; return false; }
-        // Phase 10: participate in an already-open external transaction (e.g. legacy migration) without committing it.
+        // Phase 10 migration opens an outer transaction directly on the store; join it instead of starting a nested one.
         if (store.inTransaction()) { txDepth = 1; return false; }
         store.begin(); txDepth = 1; return true;
     }
@@ -463,9 +565,9 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
                 if (!ap.nums.equals(bp.nums)) continue;
             }
             if (!exact) {
-                Set<String> union = new HashSet<>(ap.content); union.addAll(bp.content);
+                Set<String> union = new HashSet<>(ap.mergeContent); union.addAll(bp.mergeContent);
                 if (union.isEmpty()) continue;
-                Set<String> inter = new HashSet<>(ap.content); inter.retainAll(bp.content);
+                Set<String> inter = new HashSet<>(ap.mergeContent); inter.retainAll(bp.mergeContent);
                 double jaccard = (double) inter.size() / union.size();
                 if (jaccard < cfg.mergeJaccard) continue;
                 if ((ap.updateCue || bp.updateCue) && !ap.updateCue == !bp.updateCue) continue;
@@ -649,18 +751,72 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
 
     // ------------------------------------------------------------------ cold cache / record access
 
-    private Map<Long, MemoryRecord> loadChunk(int chunkId) {
-        Map<Long, MemoryRecord> c = chunkCache.get(chunkId);
-        if (c != null) { chunkCacheHits++; return c; }
+    private ChunkEntry loadChunkEntry(int chunkId) {
+        ChunkEntry e = chunkCache.get(chunkId);
+        if (e != null) { chunkCacheHits++; return e; }
         chunkCacheMisses++;
-        c = store.readChunk(chunkId);
-        c.keySet().removeIf(tombstones::contains);
-        chunkCache.put(chunkId, c);
+        Map<Long, MemoryRecord> recs = store.readChunk(chunkId);
+        recs.keySet().removeIf(tombstones::contains);
+        e = new ChunkEntry(recs);
+        for (MemoryRecord r : recs.values()) e.profiles.put(r.id, buildProfile(r));
+        chunkCache.put(chunkId, e);
         while (chunkCache.size() > Math.max(2, cfg.chunkCacheLimit)) {
             var it = chunkCache.entrySet().iterator();
             if (it.hasNext()) { it.next(); it.remove(); } else break;
         }
-        return c;
+        return e;
+    }
+
+    private Map<Long, MemoryRecord> loadChunk(int chunkId) {
+        return loadChunkEntry(chunkId).records;
+    }
+
+    private void refreshChunkVector(int chunkId, ChunkEntry e) {
+        if (!cfg.enableVectorSearch) { chunkVectors.remove(chunkId); store.deleteChunkVector(chunkId); return; }
+        List<float[]> vecs = new ArrayList<>(e.profiles.size());
+        for (DocProfile p : e.profiles.values()) if (p.vec != null && p.vec.length > 0) vecs.add(p.vec);
+        float[] c = Stage2Text.centroid(vecs);
+        chunkVectors.put(chunkId, c);
+        store.putChunkVector(chunkId, c);
+    }
+
+    private ChunkTokenUpdate chunkTokenUpdate(MemoryRecord r, DocProfile p, boolean add) {
+        ChunkTokenUpdate u = new ChunkTokenUpdate();
+        Map<String, Double> weights = postingsFor(p);
+        for (Map.Entry<String, Double> e : weights.entrySet()) {
+            if (add) u.add(e.getKey(), e.getValue()); else u.subtract(e.getKey(), e.getValue());
+        }
+        return u;
+    }
+
+    private void removeChunkArtifacts(int chunkId, Collection<MemoryRecord> remaining, boolean chunkExists) {
+        if (!chunkExists) {
+            chunkVectors.remove(chunkId);
+            chunkScopeWork.remove(chunkId);
+            chunkScopePerson.remove(chunkId);
+            chunkCache.remove(chunkId);
+            store.deleteChunkVector(chunkId);
+        }
+    }
+
+    private static String scopeKeyOf(String work, String personId) {
+        return (work == null ? "" : work) + "\u0001" + (personId == null ? "" : personId);
+    }
+
+    private boolean chunkScopeAllowed(int chunkId, QueryPlan p) {
+        String cw = chunkScopeWork.get(chunkId);
+        String cp = chunkScopePerson.get(chunkId);
+        if (cw != null && !MIXED_SCOPE.equals(cw)) {
+            if (!p.explicitWork.isEmpty()) {
+                if (!cw.equals(p.explicitWork) && !cw.isEmpty()) return false;
+            } else if (!p.coldWork.isEmpty()) {
+                if (!cw.equals(p.coldWork) && !cw.isEmpty()) return false;
+            }
+        }
+        if (cp != null && !MIXED_SCOPE.equals(cp) && !p.personFilter.isEmpty()) {
+            if (!cp.equals(p.personFilter) && !cp.isEmpty()) return false;
+        }
+        return true;
     }
 
     private MemoryRecord findRecord(long id) {
@@ -669,7 +825,7 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         if (r != null) return r;
         ColdMeta m = store.getColdMeta(id);
         if (m == null) return null;
-        return loadChunk(m.chunkId).get(id);
+        return loadChunkEntry(m.chunkId).records.get(id);
     }
 
     /** Persists a modified record whether it currently lives in the hot or cold tier. */
@@ -680,9 +836,19 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         }
         ColdMeta m = store.getColdMeta(r.id);
         if (m == null) return;
-        Map<Long, MemoryRecord> chunk = loadChunk(m.chunkId);
-        chunk.put(r.id, r);
-        store.writeChunk(m.chunkId, chunk.values());
+        ChunkEntry e = loadChunkEntry(m.chunkId);
+        MemoryRecord old = e.records.get(r.id);
+        DocProfile oldProf = old == null ? null : e.profiles.get(r.id);
+        ChunkTokenUpdate delta = new ChunkTokenUpdate();
+        if (old != null && oldProf != null) delta.addAll(chunkTokenUpdate(old, oldProf, false));
+        e.records.put(r.id, r);
+        DocProfile newProf = buildProfile(r);
+        e.profiles.put(r.id, newProf);
+        delta.addAll(chunkTokenUpdate(r, newProf, true));
+        store.writeChunk(m.chunkId, e.records.values());
+        refreshChunkVector(m.chunkId, e);
+        store.putChunkPostingsBatch(Map.of(m.chunkId, delta));
+        store.flushPostings();
         m.updateFrom(r);
         store.putColdMeta(m);
     }
@@ -755,22 +921,27 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             hotIndexRemove(id);
             hot.remove(id);
             store.removeHot(id);
-            store.removePostings(id);
         }
         ColdMeta meta = store.getColdMeta(id);
         if (meta != null) {
-            Map<Long, MemoryRecord> chunk = loadChunk(meta.chunkId);
-            Map<Long, MemoryRecord> copy = new LinkedHashMap<>(chunk);
-            copy.remove(id);
-            if (copy.isEmpty()) {
+            ChunkEntry ce = loadChunkEntry(meta.chunkId);
+            DocProfile oldProf = ce.profiles.get(id);
+            MemoryRecord oldRec = ce.records.remove(id);
+            ce.profiles.remove(id);
+            ChunkTokenUpdate delta = new ChunkTokenUpdate();
+            if (oldRec != null && oldProf != null) {
+                delta.addAll(chunkTokenUpdate(oldRec, oldProf, false));
+                store.putChunkPostingsBatch(Map.of(meta.chunkId, delta));
+                store.flushPostings();
+            }
+            if (ce.records.isEmpty()) {
                 store.deleteChunk(meta.chunkId);
-                chunkCache.remove(meta.chunkId);
+                removeChunkArtifacts(meta.chunkId, ce.records.values(), false);
             } else {
-                store.writeChunk(meta.chunkId, copy.values());
-                chunkCache.put(meta.chunkId, copy);
+                store.writeChunk(meta.chunkId, ce.records.values());
+                refreshChunkVector(meta.chunkId, ce);
             }
             store.removeColdMeta(id);
-            store.removePostings(id);
         }
         working.removeIf(w -> w.refId == id);
         tombstones.add(id);
@@ -793,7 +964,8 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     public synchronized void eraseAll() {
         store.eraseAll();
         hot.clear(); profiles.clear(); lexPostings.clear(); salPostings.clear(); hotHashes.clear(); hotMergeKeys.clear();
-        totalLexLength = 0; chunkCache.clear(); knownWorks.clear(); knownPersons.clear(); personIdsByName.clear();
+        totalLexLength = 0; chunkCache.clear(); chunkVectors.clear(); chunkScopeWork.clear(); chunkScopePerson.clear();
+        knownWorks.clear(); knownPersons.clear(); personIdsByName.clear();
         tombstones.clear(); slots.clear(); shortTerm.clear(); working.clear();
         sessionKey = "default"; spontaneousInSession = 0; topicInSession = 0; lastSpontaneousAt = Long.MIN_VALUE;
         store.putMeta("next_id", Long.toString(nextId));
@@ -866,29 +1038,50 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     }
 
     private void demoteBatch(List<MemoryRecord> batchList, long now) {
-        int chunkSize = Math.max(8, cfg.chunkSize);
-        Map<Long, Map<String, Double>> postingsBatch = new LinkedHashMap<>();
+        int chunkSize = Math.max(4, cfg.chunkSize);
+        // group by exact scope key (work + personId) so chunks are scope-homogeneous for post-filtering
+        List<MemoryRecord> sorted = new ArrayList<>(batchList);
+        sorted.sort(Comparator.comparing((MemoryRecord r) -> scopeKeyOf(r.work, r.personId)).thenComparingLong(r -> r.id));
+        Map<Integer, ChunkTokenUpdate> pending = new LinkedHashMap<>();
         int i = 0;
-        while (i < batchList.size()) {
-            int end = Math.min(batchList.size(), i + chunkSize);
+        while (i < sorted.size()) {
+            String scope = scopeKeyOf(sorted.get(i).work, sorted.get(i).personId);
+            int end = i;
+            while (end < sorted.size() && end - i < chunkSize && scope.equals(scopeKeyOf(sorted.get(end).work, sorted.get(end).personId))) end++;
+            if (end == i) end = i + 1;
             List<MemoryRecord> group = new ArrayList<>(end - i);
+            List<float[]> vecs = new ArrayList<>(end - i);
+            ChunkTokenUpdate update = new ChunkTokenUpdate();
             int chunkId = nextChunkId++;
+            String work = sorted.get(i).work, personId = sorted.get(i).personId;
             for (int k = i; k < end; k++) {
-                MemoryRecord r = batchList.get(k);
+                MemoryRecord r = sorted.get(k);
                 if (tombstones.contains(r.id)) continue;
-                group.add(r);
+                DocProfile p = buildProfile(r);
                 hotIndexRemove(r.id);
                 hot.remove(r.id);
                 store.removeHot(r.id);
-                DocProfile p = buildProfile(r);
-                postingsBatch.put(r.id, postingsFor(p));
+                group.add(r);
+                if (p.vec != null && p.vec.length > 0) vecs.add(p.vec);
+                update.addAll(chunkTokenUpdate(r, p, true));
                 ColdMeta m = ColdMeta.of(r, chunkId);
                 store.putColdMeta(m);
             }
-            if (!group.isEmpty()) store.writeChunk(chunkId, group);
+            if (!group.isEmpty()) {
+                store.writeChunk(chunkId, group);
+                float[] centroid = cfg.enableVectorSearch ? Stage2Text.centroid(vecs) : new float[0];
+                if (cfg.enableVectorSearch) { chunkVectors.put(chunkId, centroid); store.putChunkVector(chunkId, centroid); }
+                chunkScopeWork.put(chunkId, work == null ? "" : work);
+                chunkScopePerson.put(chunkId, personId == null ? "" : personId);
+                chunkCache.remove(chunkId);
+                pending.put(chunkId, update);
+            }
             i = end;
         }
-        store.putPostingsBatch(postingsBatch);
+        if (!pending.isEmpty()) {
+            store.putChunkPostingsBatch(pending);
+            store.flushPostings();
+        }
     }
 
     /** Persists counters and checkpoints the SQLite WAL. */
@@ -972,19 +1165,23 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
     private static final class QueryPlan {
         String query = "";
         String normalizedQuery = "";
+        QueryAnalysis qa;
         Map<String, Integer> qLex = new LinkedHashMap<>();
         Map<String, Double> qSalient = new LinkedHashMap<>();
         Set<String> qCounters = new HashSet<>();
         Set<String> qCoverage = new LinkedHashSet<>();
         Set<String> qEntityTokens = new HashSet<>();
         Set<String> detectedWorks = new LinkedHashSet<>();
+        List<String> phraseProbes = new ArrayList<>();
         String explicitWork = "";
         String personFilter = "";
         String personNameFilter = "";
         String coldWork = "";
         int effectiveTerms = 1;
+        long now;
         boolean currentCue, pastCue, openCue, includeHistory, includeOpenLayers;
         double threshold;
+        float[] qVec = new float[0];
         Set<MemoryRecord.Layer> layers = new LinkedHashSet<>();
     }
 
@@ -994,9 +1191,50 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         boolean rehydrated;
         double salRaw;
         double coverage;
+        double coverageW;
+        double lexRaw;
         double lexNorm;
+        double vectorRaw;
+        double vectorCos;
+        double hybrid;
+        double aspectCov;
+        double[] aspectScores = new double[0];
+        double phrase;
+        double scope;
+        double answerType;
+        double slotState;
+        double strength;
+        double recency;
+        double rerankRaw;
         double score;
+        double sortScore;
+        int rankLex, rankVec;
         boolean entityMatch;
+        Map<String, Double> features = new LinkedHashMap<>();
+    }
+
+    private static final class ColdTokenPlan {
+        final List<String> tokens = new ArrayList<>();
+        final Map<String, Double> weights = new LinkedHashMap<>();
+    }
+
+    private static double sigmoid(double raw, int queryTerms) {
+        double mid, slope;
+        if (queryTerms <= 3) { mid = 5; slope = .7; }
+        else if (queryTerms <= 6) { mid = 7; slope = .6; }
+        else if (queryTerms <= 9) { mid = 9; slope = .5; }
+        else if (queryTerms <= 15) { mid = 10; slope = .5; }
+        else { mid = 12; slope = .5; }
+        return 1 / (1 + Math.exp(-slope * (raw - mid)));
+    }
+
+    private static double channelWeight(String token, EngineConfig cfg) {
+        if (token.startsWith("syn:")) return cfg.querySynWeight;
+        if (token.startsWith("st:")) return cfg.queryStemWeight;
+        if (token.startsWith("m:")) return cfg.queryMorphWeight;
+        if (token.startsWith("jn:")) return cfg.queryLooseWeight;
+        if (token.startsWith("s:")) return 0.25;
+        return 1.0;
     }
 
     private QueryPlan plan(RecallQuery q, boolean spontaneous) {
@@ -1004,53 +1242,75 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         QueryPlan p = new QueryPlan();
         p.query = q.text == null ? "" : q.text.strip();
         if (p.query.isEmpty() && ctx != null) p.query = ctx.combinedText();
-        p.normalizedQuery = Tokens.normalize(p.query);
-        String queryForEntities = p.query;
+        p.normalizedQuery = Stage2Text.normalizeIndex(p.query, textCfg);
 
         for (String w : knownWorks) {
-            if (!w.isBlank() && p.normalizedQuery.contains(Tokens.normalize(w))) p.detectedWorks.add(w);
+            if (!w.isBlank() && p.normalizedQuery.contains(Stage2Text.normalizeIndex(w, textCfg))) p.detectedWorks.add(w);
+        }
+        // If both "Title" and a longer "Title: Subtitle" occur in the query, keep only the longest matched title so the
+        // scope/grounding anchors are not polluted by the shorter prefix-title (still allows querying the short title itself).
+        if (p.detectedWorks.size() > 1) {
+            List<String> keep = new ArrayList<>();
+            for (String w : p.detectedWorks) {
+                String nw = Stage2Text.normalizeIndex(w, textCfg);
+                boolean subsumed = false;
+                for (String v : p.detectedWorks) {
+                    if (v.equals(w)) continue;
+                    String nv = Stage2Text.normalizeIndex(v, textCfg);
+                    if (nv.length() > nw.length() && nv.contains(nw)) { subsumed = true; break; }
+                }
+                if (!subsumed) keep.add(w);
+            }
+            p.detectedWorks.clear(); p.detectedWorks.addAll(keep);
         }
         List<String> entitiesInQuery = new ArrayList<>(p.detectedWorks);
         for (String person : knownPersons) {
-            if (!person.isBlank() && p.normalizedQuery.contains(Tokens.normalize(person))) entitiesInQuery.add(person);
+            if (!person.isBlank() && p.normalizedQuery.contains(Stage2Text.normalizeIndex(person, textCfg))) entitiesInQuery.add(person);
         }
 
         p.explicitWork = firstNonBlank(q.work, ctx == null ? "" : ctx.work);
         p.personFilter = firstNonBlank(q.personId, ctx == null ? "" : ctx.personId);
         p.personNameFilter = firstNonBlank(q.person, ctx == null ? "" : ctx.person);
         if (cfg.enableScopeGuard && p.personFilter.isEmpty() && !p.personNameFilter.isEmpty()) {
-            Set<String> ids = personIdsByName.get(Tokens.normalize(p.personNameFilter));
+            Set<String> ids = personIdsByName.get(Stage2Text.normalizeBase(p.personNameFilter));
             if (ids != null && ids.size() == 1) p.personFilter = ids.iterator().next();
         }
         p.coldWork = !p.explicitWork.isEmpty() ? p.explicitWork : (p.detectedWorks.size() == 1 ? p.detectedWorks.iterator().next() : "");
 
-        p.qLex = Tokens.lexicalCounts(p.query);
-        p.qSalient = Tokens.salient(p.query, entitiesInQuery);
+        p.qa = QueryAnalysis.analyze(p.query, new ArrayList<>(p.detectedWorks), new ArrayList<>(knownPersons), textCfg, cfg);
+        p.qLex = Stage2Text.lexicalCounts(p.query, textCfg);
+        p.qSalient = Stage2Text.salient(p.query, entitiesInQuery);
         for (String k : p.qSalient.keySet()) if (k.startsWith("counter:")) p.qCounters.add(k);
         for (String e : entitiesInQuery) {
-            p.qEntityTokens.add("entity:" + Tokens.normalize(e).strip());
-            for (String t : Tokens.lexical(e)) if (!Tokens.isStopword(t)) p.qEntityTokens.add(t);
+            p.qEntityTokens.add("entity:" + Stage2Text.normalizeIndex(e, textCfg).strip());
+            for (String t : Stage2Text.lexical(e, textCfg)) if (!Stage2Text.isStopword(t)) p.qEntityTokens.add(t);
         }
-        int distinct = new LinkedHashSet<>(p.qLex.keySet()).size();
-        p.effectiveTerms = Math.max(1, distinct / 2);
+        int distinctBase = 0;
+        for (String t : p.qLex.keySet()) {
+            if (t.startsWith("st:") || t.startsWith("m:") || t.startsWith("jn:") || t.startsWith("syn:")) continue;
+            distinctBase++;
+        }
+        p.effectiveTerms = Math.max(1, distinctBase / 2);
 
-        // Coverage tokens: remove entity names from the query, then keep content tokens.
-        String covText = Tokens.normalize(queryForEntities);
-        for (String e : entitiesInQuery) covText = covText.replace(Tokens.normalize(e), " ");
+        String covText = p.normalizedQuery;
+        for (String e : entitiesInQuery) covText = covText.replace(Stage2Text.normalizeIndex(e, textCfg), " ");
         if (ctx != null) {
-            if (ctx.work != null && !ctx.work.isBlank()) covText = covText.replace(Tokens.normalize(ctx.work), " ");
-            if (ctx.person != null && !ctx.person.isBlank()) covText = covText.replace(Tokens.normalize(ctx.person), " ");
+            if (ctx.work != null && !ctx.work.isBlank()) covText = covText.replace(Stage2Text.normalizeIndex(ctx.work, textCfg), " ");
+            if (ctx.person != null && !ctx.person.isBlank()) covText = covText.replace(Stage2Text.normalizeIndex(ctx.person, textCfg), " ");
         }
-        p.qCoverage = Tokens.contentTokens(covText, null);
+        p.qCoverage = Stage2Text.contentTokens(covText, null, textCfg);
+        p.qCoverage.removeIf(t -> t.startsWith("syn:"));
 
-        p.currentCue = Tokens.isCurrentCue(p.query);
-        p.pastCue = Tokens.isPastCue(p.query);
-        p.openCue = Tokens.isOpenItemCue(p.query);
+        p.currentCue = p.qa.currentCue;
+        p.pastCue = p.qa.pastCue;
+        p.openCue = p.qa.asksOpen;
         if (q.historyMode == RecallQuery.HistoryMode.INCLUDE_HISTORY) p.includeHistory = true;
         else if (q.historyMode == RecallQuery.HistoryMode.CURRENT_ONLY) p.includeHistory = false;
         else p.includeHistory = p.pastCue && !p.currentCue;
 
-        p.includeOpenLayers = spontaneous || q.includeOpenItems || p.openCue;
+        p.includeOpenLayers = spontaneous || q.includeOpenItems || p.openCue || p.qa.asksPrediction
+                || p.qa.intent == QueryAnalysis.Intent.PREDICTION_QUERY || p.qa.intent == QueryAnalysis.Intent.OPEN_ITEM
+                || p.qa.asksUncertain;
         if (!q.layers.isEmpty()) {
             p.layers.addAll(q.layers);
             p.includeOpenLayers = true;
@@ -1062,6 +1322,18 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             }
         }
         p.threshold = spontaneous ? cfg.minSpontaneousScore : cfg.minRecallScore;
+
+        if (cfg.enableVectorSearch) p.qVec = embedQuery(p.query, entitiesInQuery);
+
+        // ordered phrase probes (adjacent content words / exact substring handled later)
+        java.util.regex.Matcher wm = Pattern.compile("[a-z0-9']{2,}").matcher(p.normalizedQuery);
+        String prev = null;
+        while (wm.find()) {
+            String w = wm.group();
+            if (Stage2Text.isStopword(w) || w.length() < 3) { prev = null; continue; }
+            if (prev != null) p.phraseProbes.add(prev + " " + w);
+            prev = w;
+        }
         return p;
     }
 
@@ -1090,38 +1362,267 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             for (String tag : r.tags) if (tag.startsWith("conflict:")) return false;
         }
         if (r.status == MemoryRecord.Status.ACTIVE) {
-            if (!p.includeHistory && r.validTo > 0) return false; // validTo <= now handled by active check
+            if (!p.includeHistory && r.validTo > 0 && r.validTo <= p.now) return false;
             return true;
         }
         // SUPERSEDED
         return p.includeHistory;
     }
 
-    private List<Integer> coldTokensFor(QueryPlan p) {
-        if (p.query.isEmpty()) return List.of();
-        long coldN = store.countCold();
-        if (coldN <= 0) return List.of();
-        long maxDf = Math.max(cfg.coldMaxDfFloor, Math.min(cfg.coldMaxDfCap, (long) (cfg.coldMaxDfRatio * coldN)));
+    private long hotDf(String token) {
+        long n = 0;
+        Map<Long, Integer> m = lexPostings.get(token);
+        if (m != null) n += m.size();
+        Set<Long> s = salPostings.get(token);
+        if (s != null) n += s.size();
+        return n;
+    }
+
+    private ColdTokenPlan selectColdTokens(QueryPlan p, long coldN) {
+        ColdTokenPlan plan = new ColdTokenPlan();
+        if (p.query.isEmpty() || coldN <= 0) return plan;
         LinkedHashSet<String> candidates = new LinkedHashSet<>();
-        if (cfg.enableSalient) {
-            for (Map.Entry<String, Double> e : p.qSalient.entrySet()) {
-                String k = e.getKey();
-                if (k.startsWith("lex:") || k.startsWith("raw:") || k.startsWith("entity:")) continue;
-                candidates.add(k);
-            }
-        }
         for (String t : p.qLex.keySet()) {
-            if (Tokens.isStopword(t)) continue;
+            if (Stage2Text.isStopword(t)) continue;
             candidates.add(t);
         }
-        if (candidates.isEmpty()) return List.of();
-        Map<String, TokenStat> stats = store.tokenStats(candidates);
-        List<TokenStat> within = new ArrayList<>();
-        for (TokenStat st : stats.values()) if (st.df > 0 && st.df <= maxDf) within.add(st);
-        if (within.isEmpty()) return List.of(); // all tokens are too common/low-value: do not scan huge posting lists
-        within.sort(Comparator.comparingLong((TokenStat s) -> s.df).thenComparingInt(s -> s.id));
-        List<Integer> out = new ArrayList<>();
-        for (TokenStat st : within) { out.add(st.id); if (out.size() >= cfg.coldQueryTokenLimit) break; }
+        if (cfg.enableSalient) {
+            for (String k : p.qSalient.keySet()) {
+                if (k.startsWith("num:") || k.startsWith("counter:") || k.startsWith("kata:")) candidates.add(k);
+            }
+        }
+        if (candidates.isEmpty()) return plan;
+        Map<String, ColdTokenStat> stats = store.coldTokenStats(candidates);
+        long totalN = Math.max(1, hot.size() + coldN);
+        List<Object[]> ranked = new ArrayList<>();
+        for (String t : candidates) {
+            ColdTokenStat st = stats.get(t);
+            long coldDf = st == null ? 0 : st.df;
+            long cf = st == null ? 0 : st.cf;
+            if (cf <= 0) continue;
+            long df = coldDf + hotDf(t);
+            double idf = Math.log(1.0 + (totalN - df + 0.5) / (df + 0.5));
+            double qWeight = idf * channelWeight(t, cfg);
+            if (t.startsWith("kata:") || t.startsWith("num:") || t.startsWith("counter:")) qWeight *= 1.2;
+            ranked.add(new Object[]{t, qWeight, df});
+        }
+        ranked.sort((a, b) -> {
+            int c = Double.compare((double) b[1], (double) a[1]);
+            return c != 0 ? c : String.valueOf(a[0]).compareTo(String.valueOf(b[0]));
+        });
+        for (Object[] r : ranked) {
+            if (plan.tokens.size() >= Math.max(1, cfg.coldQueryTokenLimit)) break;
+            String t = (String) r[0];
+            plan.tokens.add(t);
+            plan.weights.put(t, (double) r[1]);
+        }
+        return plan;
+    }
+
+    private static boolean keyPresent(DocProfile prof, MemoryRecord rec, String k) {
+        if (prof.content.contains(k) || prof.lex.containsKey(k) || prof.salient.containsKey(k) || prof.safeKeys.contains(k)) return true;
+        if (k.startsWith("entity:")) {
+            String name = k.substring(7);
+            if (rec.work != null && !rec.work.isEmpty() && Stage2Text.normalizeBase(rec.work).strip().equals(name)) return true;
+            if (rec.person != null && !rec.person.isEmpty() && Stage2Text.normalizeBase(rec.person).strip().equals(name)) return true;
+        }
+        return false;
+    }
+
+    private static boolean termMatchesProfile(QueryAnalysis.Term t, DocProfile prof, MemoryRecord rec) {
+        return t.matches(k -> keyPresent(prof, rec, k));
+    }
+
+    private static boolean hasNumericProfile(DocProfile prof) {
+        for (String k : prof.salient.keySet()) if (k.startsWith("num:") || k.startsWith("counter:")) return true;
+        for (String w : new String[]{"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+                "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "dozen",
+                "double", "triple", "twice", "thrice", "half", "quarter", "several", "couple", "few", "percent"}) {
+            if (prof.lex.containsKey(w)) return true;
+        }
+        return false;
+    }
+
+    private static double answerTypeSupport(DocProfile prof, MemoryRecord rec, QueryAnalysis qa) {
+        if (qa.answerType == QueryAnalysis.AnswerType.NUMBER || qa.answerType == QueryAnalysis.AnswerType.DURATION)
+            return hasNumericProfile(prof) ? 1.0 : 0.0;
+        return 1.0;
+    }
+
+    private static double phraseScore(String docNorm, QueryPlan p) {
+        if (p.normalizedQuery.length() >= 4 && p.normalizedQuery.length() <= 100 && docNorm.contains(p.normalizedQuery)) return 1.0;
+        if (p.phraseProbes.isEmpty()) return 0.0;
+        int hits = 0;
+        for (String probe : p.phraseProbes) if (docNorm.contains(probe)) hits++;
+        return 0.85 * hits / p.phraseProbes.size();
+    }
+
+    private static double clamp01(double v) { return Math.max(0.0, Math.min(1.0, v)); }
+
+    private Set<String> buildCandidateKeys(MemoryRecord rec, DocProfile prof) {
+        LinkedHashSet<String> keys = new LinkedHashSet<>();
+        keys.addAll(prof.content);
+        keys.addAll(prof.salient.keySet());
+        keys.addAll(prof.safeKeys);
+        for (String tok : prof.lex.keySet()) {
+            keys.add(tok);
+            if (tok.startsWith("st:") || tok.startsWith("m:") || tok.startsWith("jn:") || tok.startsWith("syn:") || tok.startsWith("s:")) {
+                keys.add(tok);
+            } else if (Stage2Text.isLatinWord(tok)) {
+                keys.add(tok);
+                keys.add("lex:" + tok);
+                if (tok.length() >= 3) {
+                    String st = PorterStemmer.stem(tok);
+                    keys.add("st:" + st);
+                    keys.add("lex:st:" + st);
+                }
+            } else {
+                keys.add("lex:" + tok);
+            }
+        }
+        addEntityCandidateKeys(keys, rec.work);
+        addEntityCandidateKeys(keys, rec.person);
+        return keys;
+    }
+
+    private void addEntityCandidateKeys(Set<String> keys, String name) {
+        if (name == null || name.isBlank()) return;
+        String norm = Stage2Text.normalizeBase(name).strip();
+        if (norm.isEmpty()) return;
+        keys.add("entity:" + norm);
+        if (Stage2Text.isLatinWord(norm)) {
+            keys.add(norm); keys.add("lex:" + norm);
+            if (norm.length() >= 3) {
+                String st = PorterStemmer.stem(norm);
+                keys.add("st:" + st); keys.add("lex:st:" + st);
+            }
+        } else {
+            keys.addAll(Stage2Text.contentTokens(name, null, textCfg));
+            for (String t : Stage2Text.lexical(name, textCfg)) {
+                if (t.startsWith("m:") || t.startsWith("jn:") || t.startsWith("st:") || t.startsWith("s:")) keys.add(t);
+                else keys.add("lex:" + t);
+            }
+        }
+    }
+
+    private double bestClusterCoverage(List<PoolDoc> scored, List<QueryAnalysis.Term> terms, Map<String, Double> wmap, double totalW) {
+        if (terms.isEmpty() || totalW <= 1e-9) return 1.0;
+        double best = 0;
+        Map<String, List<PoolDoc>> groups = new LinkedHashMap<>();
+        for (PoolDoc d : scored) {
+            String k = GroundingVerifier.sessionKeyOf(d.rec);
+            k = k.isEmpty() ? "#" + d.rec.id : k;
+            groups.computeIfAbsent(k, x -> new ArrayList<>()).add(d);
+        }
+        for (List<PoolDoc> g : groups.values()) {
+            if (g.size() == 1) {
+                PoolDoc d = g.get(0);
+                double w = 0;
+                for (QueryAnalysis.Term t : terms) if (termMatchesProfile(t, d.prof, d.rec)) w += wmap.getOrDefault(t.id(), 0.0);
+                best = Math.max(best, w / totalW);
+            } else {
+                Set<String> union = new LinkedHashSet<>();
+                double memberSum = 0;
+                for (PoolDoc d : g) {
+                    double w = 0;
+                    for (QueryAnalysis.Term t : terms) if (termMatchesProfile(t, d.prof, d.rec)) { w += wmap.getOrDefault(t.id(), 0.0); union.add(t.id()); }
+                    if (w / totalW >= 0.2) memberSum++;
+                }
+                if (memberSum >= 2) {
+                    double uw = 0; for (String id : union) uw += wmap.getOrDefault(id, 0.0);
+                    best = Math.max(best, uw / totalW);
+                }
+            }
+        }
+        return best;
+    }
+
+    private List<PoolDoc> selectDiverse(List<PoolDoc> scored, int limit, QueryPlan p, GroundingVerifier.Decision gd) {
+        if (limit <= 0 || scored.isEmpty()) return new ArrayList<>();
+        boolean anySession = false;
+        for (PoolDoc d : scored) if (!GroundingVerifier.sessionKeyOf(d.rec).isEmpty()) { anySession = true; break; }
+        boolean multi = p.qa.multiSessionIntent || p.qa.intent == QueryAnalysis.Intent.COUNT;
+        if (!anySession || cfg.enableSessionDiversity == false
+                || (!multi && p.qa.alternatives.size() < 2)) {
+            // Single-fact queries want the globally best evidence; imposing a per-session quota would push
+            // relevant turns out of top-K and only adds noise. Diversity is reserved for multi-session,
+            // aggregation/count and explicit alternative questions.
+            return new ArrayList<>(scored.subList(0, Math.min(limit, scored.size())));
+        }
+        int maxPer = Math.max(1, multi ? cfg.maxPerSessionMulti : cfg.maxPerSessionSingle);
+        LinkedHashMap<String, List<PoolDoc>> groups = new LinkedHashMap<>();
+        for (PoolDoc d : scored) {
+            String k = GroundingVerifier.sessionKeyOf(d.rec);
+            if (k.isEmpty()) k = "#" + d.rec.id;
+            groups.computeIfAbsent(k, x -> new ArrayList<>()).add(d);
+        }
+        if (groups.size() <= 1) return new ArrayList<>(scored.subList(0, Math.min(limit, scored.size())));
+        LinkedHashSet<Long> selected = new LinkedHashSet<>();
+        Map<String, Integer> used = new LinkedHashMap<>();
+        // 1) aspect representatives for decomposed questions
+        if (p.qa.alternatives.size() >= 2) {
+            for (int a = 0; a < p.qa.alternatives.size(); a++) {
+                PoolDoc best = null; double bestS = 0;
+                for (PoolDoc d : scored) {
+                    if (a < d.aspectScores.length && d.aspectScores[a] > bestS) { bestS = d.aspectScores[a]; best = d; }
+                }
+                if (best != null && bestS > 0 && selected.size() < limit && selected.add(best.rec.id)) {
+                    String k = GroundingVerifier.sessionKeyOf(best.rec); if (k.isEmpty()) k = "#" + best.rec.id;
+                    used.merge(k, 1, Integer::sum);
+                }
+            }
+        }
+        List<String> sessionOrder = new ArrayList<>(groups.keySet());
+        // groups already ordered by their first (best) document because scored is sorted
+        if (multi) {
+            int target = Math.min(limit, Math.max(2, Math.min(limit, cfg.diversitySessionTarget)));
+            // first pass: one best turn per session, up to target distinct sessions
+            int put = 0;
+            for (String k : sessionOrder) {
+                if (put >= target || selected.size() >= limit) break;
+                List<PoolDoc> g = groups.get(k);
+                for (PoolDoc d : g) {
+                    if (selected.add(d.rec.id)) { used.merge(k, 1, Integer::sum); put++; break; }
+                }
+            }
+            // subsequent passes: round-robin additional turns up to maxPer session
+            boolean progress = true;
+            while (selected.size() < limit && progress) {
+                progress = false;
+                for (String k : sessionOrder) {
+                    if (selected.size() >= limit) break;
+                    if (used.getOrDefault(k, 0) >= maxPer) continue;
+                    for (PoolDoc d : groups.get(k)) {
+                        if (selected.add(d.rec.id)) { used.merge(k, 1, Integer::sum); progress = true; break; }
+                    }
+                }
+            }
+        } else {
+            // Round-robin passes: keep the globally best evidence first (one per session), then allow additional
+            // turns up to maxPerSessionSingle. This preserves relevance ordering (unlike filling one session's
+            // quota before moving on) while still preventing one session from crowding out all other sessions.
+            boolean progress = true;
+            while (selected.size() < limit && progress) {
+                progress = false;
+                for (String k : sessionOrder) {
+                    if (selected.size() >= limit) break;
+                    if (used.getOrDefault(k, 0) >= maxPer) continue;
+                    for (PoolDoc d : groups.get(k)) {
+                        if (selected.add(d.rec.id)) { used.merge(k, 1, Integer::sum); progress = true; break; }
+                    }
+                }
+            }
+        }
+        // fill remaining if caps left empty slots
+        if (selected.size() < limit) {
+            for (PoolDoc d : scored) {
+                if (selected.size() >= limit) break;
+                selected.add(d.rec.id);
+            }
+        }
+        List<PoolDoc> out = new ArrayList<>();
+        for (PoolDoc d : scored) if (selected.contains(d.rec.id)) { out.add(d); if (out.size() >= limit) break; }
         return out;
     }
 
@@ -1133,15 +1634,50 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         return recallInternal(q == null ? RecallQuery.of("", System.currentTimeMillis()) : q, false);
     }
 
+    private boolean hitEligible(PoolDoc d, QueryPlan p, long now) {
+        MemoryRecord r = d.rec;
+        if (r.status == MemoryRecord.Status.RETRACTED) return false;
+        if (!p.includeHistory) for (String tag : r.tags) if (tag.startsWith("conflict:")) return false;
+        boolean uncertainAllowed = p.qa.asksUncertain || p.qa.asksPrediction || p.qa.intent == QueryAnalysis.Intent.PREDICTION_QUERY
+                || p.qa.intent == QueryAnalysis.Intent.OPEN_ITEM || p.qa.intent == QueryAnalysis.Intent.ASSISTANT_CONTENT || p.qa.assistantContentCue;
+        if (!uncertainAllowed && r.confidence < cfg.groundingLowConfidence) return false;
+        if (!p.qa.pastCue && r.status == MemoryRecord.Status.ACTIVE && r.validTo > 0 && r.validTo <= now) return false;
+        if ((p.qa.userSubject || p.qa.intent == QueryAnalysis.Intent.PREFERENCE) && r.provenance == MemoryRecord.Provenance.AI_INFERRED && !uncertainAllowed) return false;
+        if (!p.qa.subjectNames.isEmpty() && r.person != null && !r.person.isBlank()) {
+            boolean sm = false;
+            String rp = Stage2Text.normalizeBase(r.person);
+            for (String s : p.qa.subjectNames) {
+                String ns = Stage2Text.normalizeBase(s);
+                if ((!rp.isEmpty() && (rp.equals(ns) || rp.contains(ns))) || d.prof.normText.contains(ns)) { sm = true; break; }
+            }
+            if (!sm) return false;
+        }
+        if (p.qa.intent == QueryAnalysis.Intent.PREFERENCE) return true;
+        boolean anyHard = false, allHard = true;
+        int hardCount = 0;
+        for (QueryAnalysis.Term t : p.qa.terms) if (t.hard) {
+            hardCount++;
+            if (termMatchesProfile(t, d.prof, r)) anyHard = true; else allHard = false;
+        }
+        double floor = Math.min(0.5, Math.max(0.19, cfg.groundingMinSoftCoverage * 0.68));
+        if (p.qa.multiSessionIntent || p.qa.alternatives.size() > 1) {
+            return d.coverageW >= floor || anyHard;
+        }
+        if (hardCount > 0 && !allHard) return false;
+        return d.coverageW >= floor || anyHard;
+    }
+
     private RecallResult recallInternal(RecallQuery q, boolean spontaneousCall) {
         long start = System.nanoTime();
         long now = q.now > 0 ? q.now : (q.context != null && q.context.now > 0 ? q.context.now : System.currentTimeMillis());
         if (q.now <= 0) q.now = now;
         QueryPlan p = plan(q, spontaneousCall || q.spontaneous);
+        p.now = now;
         int limit = q.limit > 0 ? q.limit : cfg.defaultRecallLimit;
         RecallResult result = new RecallResult();
         result.query = p.query;
         result.spontaneous = spontaneousCall || q.spontaneous;
+        result.intent = p.qa.intent.name();
 
         boolean browse = p.query.isEmpty();
         if (browse && !q.allowBrowse) {
@@ -1164,48 +1700,79 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
         }
         hotPoolNanos += System.nanoTime() - hp0;
 
-        // ---- pool: cold tier candidates via SQLite postings (id + chunk + prefilter score in one query)
-        int coldCandidates = 0;
+        // ---- pool: cold tier candidates via compressed chunk postings + chunk centroid vectors
+        int coldRehydrated = 0;
         if (cfg.enableRehydration && !browse && store.countCold() > 0) {
+            long coldN = store.countCold();
             long ct0 = System.nanoTime();
-            List<Integer> tokens = coldTokensFor(p);
+            ColdTokenPlan tp = selectColdTokens(p, coldN);
             coldTokenNanos += System.nanoTime() - ct0;
-            if (!tokens.isEmpty()) {
-                ColdQueryFilter f = new ColdQueryFilter();
-                f.work = cfg.enableScopeGuard ? p.coldWork : "";
-                f.allowGlobalWork = true;
-                f.personId = cfg.enableScopeGuard ? p.personFilter : "";
-                f.allowGlobalPerson = true;
-                f.includeHistory = p.includeHistory;
-                f.now = now;
+
+            LinkedHashSet<Integer> lexChunks = new LinkedHashSet<>();
+            if (!tp.tokens.isEmpty()) {
                 long cs0 = System.nanoTime();
-                List<ColdHit> coldHits = store.searchColdPostings(tokens, f, cfg.coldCandidateLimit);
+                List<ColdChunkHit> hits = store.searchColdChunks(tp.tokens, tp.weights,
+                        Math.max(16, Math.max(cfg.coldLexChunkLimit, cfg.coldMaxChunks) * 4));
                 coldSqlNanos += System.nanoTime() - cs0;
-                coldLookups += coldHits.size();
-                coldCandidates = coldHits.size();
-                long ch0 = System.nanoTime();
-                Map<Integer, List<Long>> byChunk = new LinkedHashMap<>();
-                for (ColdHit ch : coldHits) {
-                    if (pool.containsKey(ch.id) || tombstones.contains(ch.id)) continue;
-                    byChunk.computeIfAbsent(ch.chunkId, k -> new ArrayList<>()).add(ch.id);
+                for (ColdChunkHit h : hits) {
+                    if (!chunkScopeAllowed(h.chunkId, p)) continue;
+                    lexChunks.add(h.chunkId);
+                    if (lexChunks.size() >= cfg.coldLexChunkLimit) break;
                 }
-                for (Map.Entry<Integer, List<Long>> ce : byChunk.entrySet()) {
-                    Map<Long, MemoryRecord> chunk = loadChunk(ce.getKey());
-                    for (Long id : ce.getValue()) {
-                        MemoryRecord r = chunk.get(id);
-                        if (r == null) continue;
-                        if (!p.layers.contains(r.layer)) continue;
-                        if (!recordStatusAllowed(r, p)) continue;
-                        if (!recordScopeAllowed(r, p)) continue;
-                        DocProfile prof = buildProfile(r);
-                        PoolDoc d = new PoolDoc(); d.rec = r; d.prof = prof; d.rehydrated = true;
-                        pool.put(id, d);
-                    }
-                }
-                coldHydrateNanos += System.nanoTime() - ch0;
             }
+            result.lexicalChunksSelected = lexChunks.size();
+            lexicalChunksSelectedTotal += lexChunks.size();
+
+            LinkedHashSet<Integer> vecChunks = new LinkedHashSet<>();
+            if (cfg.enableVectorSearch && p.qVec != null && p.qVec.length > 0 && !chunkVectors.isEmpty()) {
+                List<Object[]> scoredVec = new ArrayList<>();
+                for (Map.Entry<Integer, float[]> e : chunkVectors.entrySet()) {
+                    if (!chunkScopeAllowed(e.getKey(), p)) continue;
+                    float[] cv = e.getValue();
+                    if (cv == null || cv.length != p.qVec.length) continue;
+                    double cos = Stage2Text.cosine(p.qVec, cv);
+                    if (cos > 0.015) scoredVec.add(new Object[]{e.getKey(), cos});
+                }
+                scoredVec.sort((a, b) -> {
+                    int c = Double.compare((double) b[1], (double) a[1]);
+                    return c != 0 ? c : Integer.compare((int) a[0], (int) b[0]);
+                });
+                for (Object[] e : scoredVec) {
+                    if (vecChunks.size() >= cfg.coldVectorChunkLimit) break;
+                    vecChunks.add((Integer) e[0]);
+                }
+            }
+            result.vectorChunksSelected = vecChunks.size();
+            vectorChunksSelectedTotal += vecChunks.size();
+
+            LinkedHashSet<Integer> union = new LinkedHashSet<>(lexChunks);
+            int maxChunks = Math.max(cfg.coldMaxChunks, Math.max(cfg.coldLexChunkLimit, cfg.coldVectorChunkLimit));
+            for (Integer cid : vecChunks) {
+                if (union.size() >= maxChunks) break;
+                union.add(cid);
+            }
+
+            long ch0 = System.nanoTime();
+            for (Integer cid : union) {
+                if (tombstones.contains(cid)) continue;
+                ChunkEntry e = loadChunkEntry(cid);
+                for (Map.Entry<Long, MemoryRecord> re : e.records.entrySet()) {
+                    long id = re.getKey();
+                    if (pool.containsKey(id) || tombstones.contains(id)) continue;
+                    MemoryRecord r = re.getValue();
+                    if (!p.layers.contains(r.layer)) continue;
+                    if (!recordStatusAllowed(r, p)) continue;
+                    if (!recordScopeAllowed(r, p)) continue;
+                    DocProfile prof = e.profiles.get(id);
+                    if (prof == null) { prof = buildProfile(r); e.profiles.put(id, prof); }
+                    PoolDoc d = new PoolDoc(); d.rec = r; d.prof = prof; d.rehydrated = true;
+                    pool.put(id, d);
+                    coldRehydrated++;
+                }
+            }
+            coldHydrateNanos += System.nanoTime() - ch0;
         }
-        result.coldCandidates = coldCandidates;
+        result.coldCandidates = coldRehydrated;
         result.poolSize = pool.size();
 
         // ---- browse path (no query text)
@@ -1213,42 +1780,104 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             List<PoolDoc> docs = new ArrayList<>(pool.values());
             for (PoolDoc d : docs) {
                 d.score = retentionScore(d.rec, now) + 0.15 * (d.rec.status == MemoryRecord.Status.ACTIVE ? 1 : 0);
+                d.sortScore = d.score;
             }
-            docs.sort(Comparator.comparingDouble((PoolDoc d) -> -d.score).thenComparingLong(d -> -d.rec.id));
+            docs.sort(Comparator.comparingDouble((PoolDoc d) -> -d.sortScore).thenComparingLong(d -> -d.rec.id));
             for (int i = 0; i < Math.min(limit, docs.size()); i++) result.hits.add(toHit(docs.get(i), "browse"));
             return finishSearch(result, start);
         }
 
-        // ---- BM25 over the pool
+        // ---- scoring
         long sc0 = System.nanoTime();
         List<PoolDoc> docs = new ArrayList<>(pool.values());
-        int n = docs.size();
-        double avgdl = 0; long sumLen = 0;
-        for (PoolDoc d : docs) sumLen += d.prof.lexLength;
-        avgdl = n == 0 ? 1 : Math.max(1e-9, (double) sumLen / n);
-        Set<String> qTerms = new LinkedHashSet<>(p.qLex.keySet());
-        Map<String, Double> idf = new HashMap<>();
-        for (String t : qTerms) {
-            int df = 0;
-            for (PoolDoc d : docs) if (d.prof.lex.containsKey(t)) df++;
-            idf.put(t, Math.log(1 + (n - df + 0.5) / (df + 0.5)));
+        if (docs.isEmpty()) {
+            result.abstained = cfg.enableAbstention;
+            result.abstainReason = cfg.enableAbstention ? "no_matching_memory" : "no_candidates";
+            return finishSearch(result, start);
         }
+        int n = docs.size();
+        long sumLen = 0;
+        for (PoolDoc d : docs) sumLen += d.prof.lexLength;
+        double avgdl = Math.max(1e-9, (double) sumLen / n);
+        long coldNTotal = store.countCold();
+        long totalN = Math.max(1, hot.size() + coldNTotal);
+
+        Map<String, ColdTokenStat> coldStats = coldNTotal > 0 ? store.coldTokenStats(p.qLex.keySet()) : Map.of();
+        Map<String, Double> idf = new HashMap<>();
+        for (String t : p.qLex.keySet()) {
+            ColdTokenStat cs = coldStats.get(t);
+            long df = (cs == null ? 0 : cs.df) + hotDf(t);
+            idf.put(t, Math.log(1.0 + (totalN - df + 0.5) / (df + 0.5)));
+        }
+        double k1 = 1.2, b = 0.75;
         double maxRaw = 0;
         for (PoolDoc d : docs) {
+            long len = Math.max(1, d.prof.lexLength);
             double raw = 0;
-            double len = d.prof.lexLength;
-            for (String t : qTerms) {
+            for (Map.Entry<String, Integer> qe : p.qLex.entrySet()) {
+                String t = qe.getKey();
+                if (Stage2Text.isStopword(t)) continue;
                 Integer tf = d.prof.lex.get(t);
-                if (tf == null) continue;
-                raw += idf.get(t) * tf * (1.2 + 1) / (tf + 1.2 * (1 - 0.75 + 0.75 * len / avgdl));
+                if (tf == null || tf <= 0) continue;
+                double idfT = idf.getOrDefault(t, 0.0);
+                double qw = channelWeight(t, cfg) * (1.0 + Math.log(qe.getValue()));
+                raw += idfT * qw * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * len / avgdl));
             }
-            d.lexNorm = raw;
+            d.lexRaw = raw;
             if (raw > maxRaw) maxRaw = raw;
+            d.vectorRaw = (cfg.enableVectorSearch && p.qVec.length > 0 && d.prof.vec.length == p.qVec.length)
+                    ? Stage2Text.cosine(p.qVec, d.prof.vec) : 0.0;
         }
-        double normMax = Math.max(1e-9, maxRaw);
 
-        // ---- per-document features & score
-        List<PoolDoc> scored = new ArrayList<>();
+        // ranks for RRF
+        List<Integer> order = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) order.add(i);
+        order.sort((a, b2) -> {
+            int c = Double.compare(docs.get(b2).lexRaw, docs.get(a).lexRaw);
+            return c != 0 ? c : Long.compare(docs.get(b2).rec.id, docs.get(a).rec.id);
+        });
+        for (int i = 0; i < n; i++) docs.get(order.get(i)).rankLex = i + 1;
+        order.sort((a, b2) -> {
+            int c = Double.compare(docs.get(b2).vectorRaw, docs.get(a).vectorRaw);
+            return c != 0 ? c : Long.compare(docs.get(b2).rec.id, docs.get(a).rec.id);
+        });
+        for (int i = 0; i < n; i++) docs.get(order.get(i)).rankVec = i + 1;
+
+        String fusion = cfg.enableVectorSearch ? cfg.fusionMode : "bm25";
+        double maxRrf = cfg.rrfBm25Weight / (cfg.rrfK + 1) + (cfg.enableVectorSearch ? cfg.rrfVectorWeight / (cfg.rrfK + 1) : 0);
+        for (PoolDoc d : docs) {
+            double lexNorm = d.lexRaw > 0 ? 0.5 * sigmoid(d.lexRaw, p.effectiveTerms) + 0.5 * d.lexRaw / Math.max(1e-9, maxRaw) : 0;
+            d.lexNorm = lexNorm;
+            d.vectorCos = clamp01(d.vectorRaw);
+            switch (fusion) {
+                case "vector" -> d.hybrid = d.vectorCos;
+                case "convex" -> d.hybrid = (1 - cfg.vectorWeight) * lexNorm + cfg.vectorWeight * d.vectorCos;
+                case "rrf" -> {
+                    double r = cfg.rrfBm25Weight / (cfg.rrfK + d.rankLex);
+                    if (cfg.enableVectorSearch) r += cfg.rrfVectorWeight / (cfg.rrfK + d.rankVec);
+                    d.hybrid = maxRrf > 0 ? r / maxRrf : 0;
+                }
+                default -> d.hybrid = lexNorm;
+            }
+        }
+
+        // QA term weights over the candidate pool (used by lightweight coverage features)
+        Set<QueryAnalysis.Term> qaAllTerms = new LinkedHashSet<>(p.qa.terms);
+        for (QueryAnalysis.Alternative a : p.qa.alternatives) qaAllTerms.addAll(a.terms);
+        Map<String, Double> qaWeights = new LinkedHashMap<>();
+        double qaTotalW = 0;
+        for (QueryAnalysis.Term t : qaAllTerms) {
+            int df = 0;
+            for (PoolDoc d : docs) if (termMatchesProfile(t, d.prof, d.rec)) df++;
+            double idfT = Math.log(1.0 + (n - df + 0.5) / (df + 0.5));
+            double w = Math.max(0.05, idfT) * Math.max(0.1, t.channelWeight);
+            qaWeights.put(t.id(), w);
+        }
+        for (QueryAnalysis.Term t : p.qa.terms) qaTotalW += qaWeights.getOrDefault(t.id(), 0.0);
+        double qaAltTotalW = 0;
+        for (QueryAnalysis.Alternative a : p.qa.alternatives) for (QueryAnalysis.Term t : a.terms) qaAltTotalW += qaWeights.getOrDefault(t.id(), 0.0);
+
+        List<PoolDoc> scored = new ArrayList<>(n);
         for (PoolDoc d : docs) {
             MemoryRecord r = d.rec;
             DocProfile prof = d.prof;
@@ -1257,8 +1886,44 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
                 for (String c : p.qCounters) if (prof.counters.contains(c)) { ok = true; break; }
                 if (!ok) continue;
             }
-            double raw = d.lexNorm;
-            double lex = raw > 0 ? 0.5 * sigmoid(raw, p.effectiveTerms) + 0.5 * raw / normMax : 0;
+            double coverageW;
+            if (qaTotalW > 1e-9) {
+                double mw = 0;
+                for (QueryAnalysis.Term t : p.qa.terms) if (termMatchesProfile(t, prof, r)) mw += qaWeights.getOrDefault(t.id(), 0.0);
+                coverageW = mw / qaTotalW;
+            } else coverageW = 0.5;
+            double coverage = coverageW;
+            // decomposition alternatives (aspects)
+            double aspect = coverageW;
+            if (p.qa.alternatives.size() >= 2 && qaAltTotalW > 1e-9) {
+                d.aspectScores = new double[p.qa.alternatives.size()];
+                double bestAlt = 0;
+                for (int a = 0; a < p.qa.alternatives.size(); a++) {
+                    QueryAnalysis.Alternative alt = p.qa.alternatives.get(a);
+                    double awSum = 0, awMatch = 0;
+                    for (QueryAnalysis.Term t : alt.terms) {
+                        double w = qaWeights.getOrDefault(t.id(), 0.0);
+                        awSum += w;
+                        if (termMatchesProfile(t, prof, r)) awMatch += w;
+                    }
+                    double ac = awSum > 1e-9 ? awMatch / awSum : 0;
+                    d.aspectScores[a] = ac;
+                    if (ac > bestAlt) bestAlt = ac;
+                }
+                aspect = bestAlt;
+            }
+            boolean legacyGateDrop = false;
+            if (cfg.enableCoverageGate && cfg.enableAbstention && !p.qCoverage.isEmpty()) {
+                int matched = 0;
+                for (String t : p.qCoverage) if (prof.content.contains(t) || prof.salient.containsKey(t)) matched++;
+                int need = p.qCoverage.size() >= 4 ? Math.max(2, (int) Math.ceil(p.qCoverage.size() * cfg.minCoverageGate)) : 1;
+                if (cfg.minCoverageQueryTokens > 0 && p.qCoverage.size() >= cfg.minCoverageQueryTokens && matched < need) legacyGateDrop = true;
+                coverage = (double) matched / p.qCoverage.size();
+            }
+            if (legacyGateDrop) continue;
+
+            double raw = d.lexRaw;
+            double lex = d.lexNorm;
             double salRaw = 0;
             if (cfg.enableSalient) {
                 for (Map.Entry<String, Double> e : p.qSalient.entrySet()) {
@@ -1268,90 +1933,147 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
                 }
             }
             double sal = Math.min(1.0, salRaw / 4.0);
-            if (lex == 0 && sal == 0) continue;
+            d.salRaw = salRaw; d.coverage = coverage; d.coverageW = coverageW; d.aspectCov = aspect;
 
-            double coverage = 1.0;
-            if (!p.qCoverage.isEmpty()) {
-                int matched = 0;
-                for (String t : p.qCoverage) {
-                    if (prof.content.contains(t) || prof.salient.containsKey(t)) matched++;
-                }
-                coverage = (double) matched / p.qCoverage.size();
-                if (cfg.enableAbstention) {
-                    int need = p.qCoverage.size() >= 4
-                            ? Math.max(2, (int) Math.ceil(p.qCoverage.size() * cfg.minCoverageGate)) : 1;
-                    if (matched < need) continue;
-                }
-            }
-            d.coverage = coverage; d.salRaw = salRaw; d.lexNorm = lex;
             boolean entityMatch = false;
             for (String et : p.qEntityTokens) {
                 if (prof.salient.containsKey(et) || prof.content.contains(et) || prof.lex.containsKey(et)) { entityMatch = true; break; }
             }
             d.entityMatch = entityMatch;
 
-            double score = 1.00 * lex + 0.35 * sal + 0.12 * r.importance / 100.0 + 0.08 * r.confidence / 100.0
-                    + 0.10 * coverage;
-            if (cfg.enableProvenanceBoost) {
-                if (r.provenance.userAttributed()) score += 0.06;
-                else if (r.provenance == MemoryRecord.Provenance.AI_INFERRED) score -= 0.05;
-                else score += 0.02;
-            }
             boolean workMatch = !r.work.isEmpty() && (r.work.equals(p.explicitWork) || p.detectedWorks.contains(r.work));
             boolean personIdMatch = !p.personFilter.isEmpty() && r.personId.equals(p.personFilter);
             boolean personNameMatch = !p.personNameFilter.isEmpty() && r.person.equals(p.personNameFilter);
-            if (workMatch) score += 0.15;
-            if (personIdMatch) score += 0.15;
-            else if (personNameMatch) score += 0.08;
-            if (entityMatch && !workMatch && !personIdMatch) score += 0.04;
+            boolean subjectMatch = false;
+            if (!p.qa.subjectNames.isEmpty()) {
+                String rp = Stage2Text.normalizeBase(r.person);
+                for (String s : p.qa.subjectNames) {
+                    String ns = Stage2Text.normalizeBase(s);
+                    if ((!rp.isEmpty() && rp.equals(ns)) || prof.normText.contains(ns)) { subjectMatch = true; break; }
+                }
+            }
+            double scope;
+            if (workMatch || personIdMatch) scope = 1.0;
+            else if (personNameMatch || subjectMatch) scope = 0.75;
+            else if (!p.qa.subjectNames.isEmpty() && !r.person.isEmpty() && !subjectMatch) scope = 0.0;
+            else if (entityMatch) scope = 0.45;
+            else scope = 0.2;
+            d.scope = scope;
+
+            d.phrase = phraseScore(prof.normText, p);
+            d.answerType = answerTypeSupport(prof, r, p.qa);
+
+            double slotState = 0.25;
+            if (!r.slotKey.isEmpty()) {
+                if (p.currentCue && r.status == MemoryRecord.Status.ACTIVE && (r.validTo == 0 || r.validTo > now)) slotState += 0.45;
+                if (p.pastCue && (r.status == MemoryRecord.Status.SUPERSEDED || (r.validTo > 0 && r.validTo <= now))) slotState += 0.45;
+            }
+            if (prof.updateCue) slotState += 0.15;
+            if (p.currentCue && r.status == MemoryRecord.Status.ACTIVE && !r.slotKey.isEmpty()) slotState += 0.1;
+            d.slotState = clamp01(slotState);
+
+            double repNorm = Math.min(1.0, Math.log1p(Math.max(0, r.repeatCount - 1)) / Math.log1p(8));
+            double strength = 0.40 * r.importance / 100.0 + 0.25 * r.confidence / 100.0 + 0.18 * r.emotion / 100.0 + 0.17 * repNorm;
+            if (cfg.enableProvenanceBoost) {
+                if (r.provenance.userAttributed()) strength += 0.05;
+                else if (r.provenance == MemoryRecord.Provenance.AI_INFERRED) strength -= 0.15;
+                else strength += 0.02;
+            }
+            d.strength = clamp01(strength);
+
             long at = r.eventAt > 0 ? r.eventAt : r.createdAt;
             double ageDays = Math.max(0, (now - at) / (double) DAY_MS);
-            if (p.currentCue) score += cfg.currentCueBoost * Math.pow(0.5, ageDays / 180.0);
-            else score += 0.10 * Math.pow(0.5, ageDays / Math.max(1.0, cfg.recencyHalfLifeDays));
-            if (prof.updateCue) score += 0.035;
-            if (p.currentCue && r.status == MemoryRecord.Status.ACTIVE && !r.slotKey.isEmpty()) score += 0.12;
-            if (p.includeHistory && r.status == MemoryRecord.Status.SUPERSEDED && p.pastCue) score += 0.08;
-            score += 0.04 * r.emotion / 100.0;
-            if (r.repeatCount > 1) score += 0.03 * Math.min(1.0, Math.log1p(r.repeatCount - 1) / Math.log1p(8));
-            if (p.normalizedQuery.length() >= 3 && p.normalizedQuery.length() <= 60
-                    && Tokens.normalize(r.text).contains(p.normalizedQuery)) score += 0.15;
-            if (cfg.enableAbstention && coverage < cfg.minCoverage && p.qCoverage.size() >= 3) score -= 0.08;
-            d.score = score;
+            double halfLife = p.currentCue ? 180.0 : Math.max(1.0, cfg.recencyHalfLifeDays);
+            d.recency = clamp01(Math.pow(0.5, ageDays / halfLife));
+
+            Map<String, Double> f = d.features;
+            f.put("hybrid", d.hybrid);
+            f.put("bm25", lex);
+            f.put("vector", d.vectorCos);
+            f.put("coverage", clamp01(d.coverageW));
+            f.put("salient", sal);
+            f.put("strength", d.strength);
+            f.put("recency", d.recency);
+            f.put("scope", d.scope);
+            f.put("phrase", d.phrase);
+            f.put("aspect", clamp01(d.aspectCov));
+            f.put("answer_type", d.answerType);
+            f.put("slot_state", d.slotState);
+
+            if (cfg.enableReranker) {
+                d.rerankRaw = reranker.score(f);
+                d.score = LightweightReranker.sigmoid(d.rerankRaw);
+                d.sortScore = d.score;
+            } else {
+                d.rerankRaw = 0;
+                d.score = d.hybrid;
+                d.sortScore = d.hybrid;
+            }
             scored.add(d);
         }
         scoreNanos += System.nanoTime() - sc0;
-        scored.sort(Comparator.comparingDouble((PoolDoc d) -> -d.score)
-                .thenComparingLong(d -> -(d.rec.eventAt > 0 ? d.rec.eventAt : d.rec.createdAt))
-                .thenComparingLong(d -> -d.rec.id));
 
-        double threshold = p.threshold;
-        if (cfg.enableAbstention && (scored.isEmpty() || scored.get(0).score < threshold)) {
-            result.abstained = true;
-            result.abstainReason = scored.isEmpty() ? "no_matching_memory" : "low_relevance";
+        scored.sort((a, b2) -> {
+            int c = Double.compare(b2.sortScore, a.sortScore);
+            if (c != 0) return c;
+            long ea = a.rec.eventAt > 0 ? a.rec.eventAt : a.rec.createdAt;
+            long eb = b2.rec.eventAt > 0 ? b2.rec.eventAt : b2.rec.createdAt;
+            c = Long.compare(eb, ea);
+            return c != 0 ? c : Long.compare(b2.rec.id, a.rec.id);
+        });
+        if (scored.isEmpty()) {
+            result.abstained = cfg.enableAbstention;
+            result.abstainReason = cfg.enableAbstention ? "no_matching_memory" : "no_candidates";
             return finishSearch(result, start);
         }
-        int take = Math.min(limit, scored.size());
-        for (int i = 0; i < take; i++) {
-            PoolDoc d = scored.get(i);
-            result.hits.add(toHit(d, d.rehydrated ? "rehydrated" : "hot"));
-        }
-        return finishSearch(result, start);
-    }
 
-    private static double sigmoid(double raw, int queryTerms) {
-        double mid, slope;
-        if (queryTerms <= 3) { mid = 5; slope = .7; }
-        else if (queryTerms <= 6) { mid = 7; slope = .6; }
-        else if (queryTerms <= 9) { mid = 9; slope = .5; }
-        else if (queryTerms <= 15) { mid = 10; slope = .5; }
-        else { mid = 12; slope = .5; }
-        return 1 / (1 + Math.exp(-slope * (raw - mid)));
+        // ---- grounding / answerability verification (separate from retrieval relevance)
+        if (cfg.enableGrounding && cfg.enableAbstention) {
+            long g0 = System.nanoTime();
+            int gp = Math.min(scored.size(), Math.max(cfg.groundingPool, limit * 3));
+            List<GroundingVerifier.Candidate> gcs = new ArrayList<>(gp);
+            for (int i = 0; i < gp; i++) {
+                PoolDoc d = scored.get(i);
+                gcs.add(GroundingVerifier.candidate(d.rec, buildCandidateKeys(d.rec, d.prof), d.sortScore, textCfg));
+            }
+            GroundingVerifier.Context ctx = new GroundingVerifier.Context();
+            ctx.cfg = cfg; ctx.tc = textCfg; ctx.now = now; ctx.explicitWork = p.explicitWork; ctx.explicitPersonId = p.personFilter;
+            ctx.personIdsByName = personIdsByName; ctx.spontaneous = result.spontaneous;
+            GroundingVerifier.Decision gd = GroundingVerifier.verify(p.qa, gcs, ctx);
+            groundingNanos += System.nanoTime() - g0;
+            result.groundingReason = gd.reason;
+            result.groundingCoverage = gd.coverage;
+            result.groundingBestSingle = gd.bestSingleCoverage;
+            result.groundingUnion = gd.unionCoverage;
+            result.groundingSupportCount = gd.supportCount;
+            if (gd.abstain) {
+                result.abstained = true;
+                result.abstainReason = "grounding:" + gd.reason;
+                groundingAbstentions++;
+                return finishSearch(result, start);
+            }
+        } else if (cfg.enableAbstention) {
+            if (scored.get(0).score < p.threshold) {
+                result.abstained = true;
+                result.abstainReason = "low_relevance";
+                return finishSearch(result, start);
+            }
+        }
+
+        List<PoolDoc> eligible = new ArrayList<>();
+        for (PoolDoc d : scored) if (hitEligible(d, p, now)) eligible.add(d);
+        if (eligible.isEmpty()) eligible = scored;
+        List<PoolDoc> selected = selectDiverse(eligible, Math.min(limit, eligible.size()), p, null);
+        for (PoolDoc d : selected) result.hits.add(toHit(d, d.rehydrated ? "rehydrated" : "hot"));
+        if (!result.hits.isEmpty()) result.bestScore = result.hits.get(0).score;
+        return finishSearch(result, start);
     }
 
     private RecallHit toHit(PoolDoc d, String reason) {
         RecallHit h = new RecallHit(d.rec, d.score);
         h.rehydrated = d.rehydrated; h.lexical = d.lexNorm; h.salient = Math.min(1.0, d.salRaw / 4.0);
-        h.coverage = d.coverage; h.reason = reason;
+        h.coverage = d.coverage; h.vector = d.vectorCos; h.hybrid = d.hybrid; h.aspectCoverage = d.aspectCov;
+        h.rerank = d.rerankRaw; h.features = new LinkedHashMap<>(d.features); h.reason = reason;
         return h;
     }
 
@@ -1784,14 +2506,21 @@ public final class EpisodicMemoryEngine implements AutoCloseable {
             s.coldByLayer.put(l.name(), (int) store.countColdByLayer(l));
         }
         s.coldChunks = store.chunkIds().size(); s.coldChunkBlobBytes = store.chunkBlobBytes();
-        s.coldChunkRawBytes = store.chunkRawBytes(); s.coldPostingRows = store.coldTokenRows(); s.storeBytes = store.storageBytes();
+        s.coldChunkRawBytes = store.chunkRawBytes(); s.coldPostingRows = store.coldChunkPostingPairs();
+        s.coldPostingTokens = store.coldChunkPostingTokens(); s.coldPostingBytes = store.coldChunkPostingBytes();
+        s.coldVectorBytes = (long) chunkVectors.size() * (cfg.enableVectorSearch ? 260L : 0L);
+        s.chunkVectors = chunkVectors.size();
+        s.storeBytes = store.storageBytes();
         s.searches = searches; s.spontaneousCalls = spontaneousCalls; s.topicCalls = topicCalls; s.abstentions = abstentions;
+        s.groundingAbstentions = groundingAbstentions;
         s.merges = merges; s.confirmations = confirmations; s.supersedes = supersedes; s.conflictRejections = conflictRejections;
         s.corrections = corrections; s.deletes = deletes; s.cascadedDeletes = cascadedDeletes;
         s.coldRehydrations = coldRehydrations; s.chunkCacheHits = chunkCacheHits; s.chunkCacheMisses = chunkCacheMisses;
+        s.vectorChunksSelected = vectorChunksSelectedTotal; s.lexicalChunksSelected = lexicalChunksSelectedTotal;
         s.lastSearchNanos = lastSearchNanos; s.maxSearchNanos = maxSearchNanos;
         s.coldTokenMs = coldTokenNanos / 1e6; s.coldSqlMs = coldSqlNanos / 1e6;
         s.coldHydrateMs = coldHydrateNanos / 1e6; s.hotPoolMs = hotPoolNanos / 1e6; s.scoreMs = scoreNanos / 1e6;
+        s.groundingMs = groundingNanos / 1e6;
         s.coldLookups = coldLookups;
         Runtime rt = Runtime.getRuntime();
         s.heapUsedBytes = rt.totalMemory() - rt.freeMemory();

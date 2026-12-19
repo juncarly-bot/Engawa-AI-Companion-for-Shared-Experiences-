@@ -6,10 +6,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Persistence contract for the episodic memory engine. Two implementations are provided:
- * {@link InMemoryStore} (fast, gzip chunks still simulated) and {@link JdbcSqliteStore} (desktop SQLite benchmark,
- * Java 17 + sqlite-jdbc). On Android the same schema {@link SqliteSchema} is executed via SQLiteDatabase and this
- * interface is implemented with Android cursors (see ANDROID_INTEGRATION_SPEC.md); the engine itself never calls JDBC.
+ * Persistence contract for the episodic memory engine. Stage 2 adds compressed chunk-level postings and compact
+ * chunk centroid vectors; the legacy per-memory row-posting methods are retained for API compatibility and
+ * storage comparisons but are not used by the Stage 2 recall path.
  */
 public interface MemoryStore extends AutoCloseable {
     void open();
@@ -46,7 +45,22 @@ public interface MemoryStore extends AutoCloseable {
     long chunkBlobBytes();
     long chunkRawBytes();
 
-    // cold postings (lexical + salient tokens -> memory ids, weighted for candidate prefiltering)
+    // Stage 2 compact chunk-level postings
+    default void putChunkPostingsBatch(Map<Integer, ChunkTokenUpdate> batch) {}
+    default void flushPostings() {}
+    default Map<String, ColdTokenStat> coldTokenStats(Collection<String> tokens) { return Map.of(); }
+    default List<ColdChunkHit> searchColdChunks(List<String> tokens, Map<String, Double> queryWeights, int limit) { return List.of(); }
+    default long coldChunkPostingPairs() { return 0; }
+    default long coldChunkPostingTokens() { return 0; }
+    default long coldChunkPostingBytes() { return 0; }
+
+    // Stage 2 compact chunk centroid vectors (encoded by the store; int8 by default)
+    default void putChunkVector(int chunkId, float[] vec) {}
+    default float[] getChunkVector(int chunkId) { return new float[0]; }
+    default Map<Integer, float[]> allChunkVectors() { return Map.of(); }
+    default void deleteChunkVector(int chunkId) {}
+
+    // legacy per-memory row postings (Stage 1 API compatibility / capacity benchmark uses its own tables)
     void putPostings(long memoryId, Map<String, Double> weightedTokens);
     void putPostingsBatch(Map<Long, Map<String, Double>> batch);
     void removePostings(long memoryId);

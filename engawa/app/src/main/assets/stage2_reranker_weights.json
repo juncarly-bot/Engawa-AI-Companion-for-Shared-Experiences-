@@ -1,0 +1,52 @@
+{
+  "model": "logistic_regression_linear",
+  "trained_on": "constructed independent suite dev split (EN+JA), answerable queries only",
+  "not_trained_on": [
+    "constructed test split",
+    "LoCoMo held-out",
+    "LongMemEval",
+    "synthetic benchmark"
+  ],
+  "l2": 2.0,
+  "features": [
+    "hybrid",
+    "bm25",
+    "vector",
+    "coverage",
+    "salient",
+    "strength",
+    "recency",
+    "scope",
+    "phrase",
+    "aspect",
+    "answer_type",
+    "slot_state"
+  ],
+  "bias": -1.603049,
+  "weights": {
+    "hybrid": 0.012604,
+    "bm25": 0.031068,
+    "vector": 0.017281,
+    "coverage": 0.032831,
+    "salient": 0.010078,
+    "strength": 0.010588,
+    "recency": 0.009897,
+    "scope": 0.002802,
+    "phrase": 0.005914,
+    "aspect": 0.031828,
+    "answer_type": 0.00627,
+    "slot_state": 0.005066
+  },
+  "training_rows": 333,
+  "training_positives": 60,
+  "training_queries": 46,
+  "dev_train_fit": {
+    "logloss": 0.4637,
+    "accuracy_at_0.5": 0.8198,
+    "queries_with_positive": 46,
+    "top1_hit_rate": 0.913,
+    "hit@10_rate": 1.0,
+    "mean_original_best_positive_rank": 1.413
+  },
+  "note": "The Java reranker sorts candidates by reranker.score(features) = bias + sum(w_i * feature_i). Default weights in LightweightReranker.java are the fallback; this file is frozen after dev tuning and passed to the final evaluation with --reranker-weights."
+}

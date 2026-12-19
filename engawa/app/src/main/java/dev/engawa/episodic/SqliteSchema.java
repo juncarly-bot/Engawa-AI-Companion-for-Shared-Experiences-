@@ -1,6 +1,13 @@
 package dev.engawa.episodic;
 
-/** SQLite schema shared by the desktop benchmark store and the Android port (API 34+ framework SQLite). */
+/**
+ * SQLite schema shared by the desktop benchmark store and the Android port (API 34+ framework SQLite).
+ *
+ * <p>Phase 11 (Stage 2): the compact cold index adds {@code cold_chunks.vec} (int8 centroid vector) and
+ * {@code cold_postings(token PRIMARY KEY, df, cf, payload BLOB)} replacing the per-memory {@code postings} rows on
+ * the Stage 2 recall path. The legacy {@code tokens}/{@code postings} tables and small secondary indexes are kept
+ * for Android compatibility and upgrade-in-place from Phase 10 databases; the Stage 2 engine does not write them.
+ */
 public final class SqliteSchema {
     private SqliteSchema() {}
 
@@ -32,7 +39,11 @@ public final class SqliteSchema {
         "CREATE INDEX IF NOT EXISTS idx_cold_status ON cold_meta(status, valid_to)",
 
         "CREATE TABLE IF NOT EXISTS cold_chunks (" +
-            "chunk_id INTEGER PRIMARY KEY, body BLOB NOT NULL, raw_bytes INTEGER NOT NULL, count INTEGER NOT NULL)",
+            "chunk_id INTEGER PRIMARY KEY, body BLOB NOT NULL, raw_bytes INTEGER NOT NULL, count INTEGER NOT NULL, " +
+            "vec BLOB)",
+
+        "CREATE TABLE IF NOT EXISTS cold_postings (" +
+            "token TEXT PRIMARY KEY, df INTEGER NOT NULL, cf INTEGER NOT NULL, payload BLOB NOT NULL) WITHOUT ROWID",
 
         "CREATE TABLE IF NOT EXISTS tokens (" +
             "token_id INTEGER PRIMARY KEY, token TEXT NOT NULL UNIQUE, df INTEGER NOT NULL DEFAULT 0)",
@@ -57,6 +68,7 @@ public final class SqliteSchema {
     };
 
     public static final String[] TABLES = {
-        "postings", "tokens", "cold_chunks", "cold_meta", "hot_memories", "links", "slots", "mentions", "tombstones", "meta"
+        "cold_postings", "postings", "tokens", "cold_chunks", "cold_meta", "hot_memories", "links", "slots", "mentions",
+        "tombstones", "meta"
     };
 }

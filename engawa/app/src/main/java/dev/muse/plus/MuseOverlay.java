@@ -300,11 +300,33 @@ public final class MuseOverlay extends Service {
     private final DecisionTrace decisions = new DecisionTrace();
     // Long-term story and relationship memory; null unless the user enabled it and named a work.
     private NarrativeMemory narrative;
+    // Phase 11: Dynamic World Model session (beliefs, causality, foreshadowing, predictions, deliberation).
+    private WorldModelSession worldModel;
+    private long worldModelEpoch = -1L;
+    private final ReflectionTiming worldReflectionTiming = new ReflectionTiming();
+    /** Phase 11 future personal-adaptation hook (neutral by default). */
+    private PersonalAdaptationPort adaptation = PersonalAdaptationPort.NEUTRAL;
     private final Runnable saveNarrative = () -> {
         if (narrative != null && narrative.dirty()) narrative.save();
         try { if (store != null) EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
+        try { if (worldModel != null) worldModel.flush(); } catch (RuntimeException ignored) {}
     };
     NarrativeMemory narrative() { return narrative; }
+
+    /** Lazy world-model session; gated by the "worldModel" preference (default ON) and narrative-memory consent. */
+    private WorldModelSession worldModel() {
+        if (store == null || !store.prefs.getBoolean("worldModel", true)) return null;
+        long epoch = store.clearEpoch();
+        if (worldModel == null || worldModelEpoch != epoch) {
+            worldModel = new WorldModelSession(store.narrative(), store::clearEpoch, epoch);
+            worldModelEpoch = epoch;
+            worldReflectionTiming.reset();
+        }
+        return worldModel;
+    }
+
+    /** Future personal-adaptation module hook; NEUTRAL keeps current timing and candidates unchanged. */
+    void adaptation(PersonalAdaptationPort port) { adaptation = port == null ? PersonalAdaptationPort.NEUTRAL : port; }
 
     // Life support, diary and the persona's words for device-decided moments (no model call).
     private LifeSupport wellbeing;
@@ -1723,6 +1745,7 @@ public final class MuseOverlay extends Service {
             narrative.indexEntries(store.rows("memory", 2000));
             narrative.save();
         }
+        if (worldModel != null) { worldModel.forgetText(deletedText); worldModel.flush(); }
         if (autonomy != null) autonomy.onMemoryDeleted(deletedText);
         recentSuggestions.clear();
         memoryCandidate = "";
@@ -1935,9 +1958,11 @@ public final class MuseOverlay extends Service {
             long nowMs=SystemClock.uptimeMillis();
             String recentSpeech=lastSpeechAt>0 && nowMs-lastSpeechAt<=10000?lastSpeechText:"";
             boolean conflict=PerceptionRules.conflict(frame.text(),recentSpeech);
+            NarrativeLink.Frame storyFrame=null;
             if(narrative!=null && !conflict){
                 String heardText=store.flag("audioContext")?recentScenes.sounds(SystemClock.uptimeMillis(),frame.capturedAt()):"";
                 var story=storyLink.frame(narrative,frame.app(),frame.text(),heardText,System.currentTimeMillis());
+                storyFrame=story;
                 reactToPredictions(frame.app(),true,story.settled());
                 if(!story.settled().isEmpty())scheduleNarrativeSave();
                 obs=obs.withStory(story);
@@ -1954,7 +1979,47 @@ public final class MuseOverlay extends Service {
             cognitionEvents.expire(eventNow);
             String storyNote = narrative == null || conflict ? "" : NarrativeLink.prompt(narrative, frame.app());
             if (narrative != null && !conflict) storyNote += v3StoryNote(frame);
+            // Phase 11: feed the permitted, consented frame into the Dynamic World Model and append its hedged,
+            // fact/inference-separated context (beliefs, open foreshadowing, causal candidates, predictions).
+            WorldModelSession world = narrative != null && !conflict && obs.permitted() && store.flag("narrativeMemory")
+                    && !Rules.confidential(frame.text()) ? worldModel() : null;
+            long worldNow = System.currentTimeMillis();
+            long worldUptime = SystemClock.uptimeMillis();
+            if (world != null) {
+                java.util.List<String> audioTags = new java.util.ArrayList<>();
+                for (String category : cats) audioTags.add(category);
+                boolean dialogueHint = awareness.mediaDialogue(worldUptime) || (frame.lower() != null && !frame.lower().isBlank());
+                world.observeScreen(worldNow, frame.app(), viewingStatus(), frame.text(), work == null ? "" : work.title(),
+                        storyFrame == null ? java.util.List.of() : storyFrame.people(), audioTags, dialogueHint);
+                String worldNote = world.promptContext(worldNow, worldNow);
+                if (!worldNote.isEmpty()) storyNote += "\n" + worldNote;
+            }
             autonomy.observe(obs.withPacket(packet),frame.image(),storyNote);
+            // Phase 11: non-intrusive spontaneous reflection from world-model deliberation (device-only, no API call).
+            // ReflectionTiming keeps it silent while busy/speaking/tense/power-saving, with cooldown, repeat and rate limits.
+            if (world != null && autonomous() && store.prefs.getBoolean("worldModelReflect", true)
+                    && !speaking && !answering && bubble.isEmpty()
+                    && !awareness.userSpeaking(worldUptime) && !awareness.mediaDialogue(worldUptime)
+                    && !awareness.tense(worldUptime) && !conserveObservationPower()) {
+                java.util.List<WorldModelSession.Reflection> candidates = world.deliberation(worldNow, worldNow);
+                for (WorldModelSession.Reflection reflection : candidates) {
+                    String blocked = worldReflectionTiming.blockReason(worldNow, reflection.targetKey, speaking, answering,
+                            !bubble.isEmpty(), awareness.userSpeaking(worldUptime), awareness.mediaDialogue(worldUptime),
+                            awareness.tense(worldUptime), conserveObservationPower(), adaptation);
+                    if (!blocked.isEmpty()) continue;
+                    if (!echoAllowsSpeechOutput()) break;
+                    // Personal-adaptation hook can down-weight intents without touching the engine.
+                    double weight = adaptation.priorityWeight(reflection.type, reflection.priority);
+                    if (weight <= 0.05) continue;
+                    worldReflectionTiming.spoken(worldNow, reflection.targetKey);
+                    gesture(reflection.nonverbalAnim, true, .7f);
+                    sayFromMemory(reflection.spokenText, frame.app(), "考察");
+                    decisions.add(new DecisionTrace.Entry(worldNow, frame.app(), "", "", mood.label(),
+                            "自発考察（世界モデル）", reflection.spokenText,
+                            "SPEAK（端末内の考察・AI を呼ばない）", "", 0, 0, "", 1));
+                    break;
+                }
+            }
         }
         if(atHome && store.number("lifeFrequency",45)>0){
             long now=SystemClock.elapsedRealtime();

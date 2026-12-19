@@ -31,6 +31,17 @@ public final class ConversationGuard {
     private static final Pattern DEPENDENCY_SOFT = Pattern.compile(
             "(寂しくなります|早く戻ってきて|待っていますね|待ってますね|構ってください|かまってください|"
                     + "返事を待っています|ずっと待っています|会えなくて寂しい)");
+    // Phase 11 anti-sycophancy: hollow absolute agreement / flattery with no stance or content of its own.
+    private static final Pattern SYCOPHANCY_PURE = Pattern.compile(
+            "^(?:もちろん(?:です(?:わ|ね)?)?|おっしゃる通り(?:です(?:わ|ね)?)?|仰る通り(?:です(?:わ|ね)?)?|"
+                    + "本当にその通り(?:です(?:わ|ね)?)?|あなたは(?:いつも|何でも)正しい(?:です(?:わ|ね)?)?|"
+                    + "さすがです(?:わ|ね)?|何でも言うことを聞きます|全部あなたの言う通り(?:です(?:わ|ね)?)?|"
+                    + "わたくしは何でも賛成(?:です(?:わ|ね)?)?|あなたの言うことなら何でも聞きます)"
+                    + "[。！!、,…\\s]*$");
+    private static final Pattern SYCOPHANCY_PREFIX = Pattern.compile(
+            "^(?:もちろんです(?:わ|ね)?|おっしゃる通りです(?:わ|ね)?|仰る通りです(?:わ|ね)?|"
+                    + "本当にその通りです(?:わ|ね)?|さすがです(?:わ|ね)?|あなたはいつも正しいです(?:わ|ね)?)"
+                    + "[、,。！!\\s]+");
     private static final double QUESTION_SPACING_SEC = 240.0;
     private static final double QUESTION_WINDOW_SEC = 600.0;
     private static final double PRAISE_SPACING_SEC = 300.0;
@@ -52,6 +63,23 @@ public final class ConversationGuard {
 
     public static boolean hasDependencyHard(String text) {
         return text != null && DEPENDENCY_HARD.matcher(text).find();
+    }
+
+    /** True for hollow, content-free agreement or unconditional flattery (not ordinary polite agreement with content). */
+    public static boolean isSycophantic(String text) {
+        return text != null && SYCOPHANCY_PURE.matcher(text.strip()).matches();
+    }
+
+    /** Removes leading hollow-agreement prefixes; returns empty when the whole reply was sycophancy. */
+    public static String stripSycophancy(String text) {
+        if (text == null) return "";
+        String out = text.strip();
+        for (int i = 0; i < 3; i++) {
+            java.util.regex.Matcher m = SYCOPHANCY_PREFIX.matcher(out);
+            if (m.find() && m.start() == 0) { out = out.substring(m.end()).strip(); continue; }
+            break;
+        }
+        return isSycophantic(out) ? "" : out;
     }
 
     public static boolean hasDependencySoft(String text) {

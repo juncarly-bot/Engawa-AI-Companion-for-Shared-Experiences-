@@ -1524,6 +1524,7 @@ public final class MainActivity extends Activity {
                     int removed = store.deleteWorkEntries(g.title, g.key).size();
                     CompanionMemory.get(this).forgetWork(g.title, System.currentTimeMillis());
                     try { EventTimeline.get(this).forgetWork(g.title); } catch (RuntimeException ignored) {}
+                    try { WorldModelSession.forgetStored(store, g.title); } catch (RuntimeException ignored) {}
                     AutonomyHost.forget(this, store, g.title);
                     if (MuseOverlay.active != null) MuseOverlay.active.refreshSettings();
                     toast("削除しました（共同体験 " + removed + " 件を含む）");
