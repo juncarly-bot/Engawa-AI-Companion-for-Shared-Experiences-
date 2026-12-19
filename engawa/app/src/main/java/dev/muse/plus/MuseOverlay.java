@@ -1372,6 +1372,8 @@ public final class MuseOverlay extends Service {
     // Phase 7 measurement hooks (no UI): actual observation timestamps and how often each Turbo mode was chosen.
     private final java.util.ArrayDeque<Long> observationStamps=new java.util.ArrayDeque<>();
     private int normalDecisions, burstDecisions, staticDecisions, slowDecisions;
+    /** Consecutive frame-capture failures; transient system capture errors retry quickly, persistent ones back off. */
+    private int captureFailures;
     long[] observationStamps(){ synchronized(observationStamps){ long[] out=new long[observationStamps.size()]; int i=0; for(long t:observationStamps)out[i++]=t; return out; } }
     int[] adaptiveCounts(){ return new int[]{normalDecisions,burstDecisions,staticDecisions,slowDecisions}; }
     private boolean turboEnabled(){ return store.prefs.getBoolean("adaptiveTurbo",true); }
@@ -1816,6 +1818,7 @@ public final class MuseOverlay extends Service {
                 state("待機中");
                 return;
             }
+            captureFailures = 0;
 
             // A periodic check on an unchanged page must not consume the next scene's slot.
             if (evaluateNow) {
@@ -1847,7 +1850,13 @@ public final class MuseOverlay extends Service {
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), packageHint, "", "", mood.label(),
                     "画面を取得できない", "", "縮退（音声・会話は継続）", "", 0, 0, failure, 1));
             state("画面を取得できません。保護・入力中の画面を除き再試行します");
-            if(!main.hasCallbacks(observe))main.postDelayed(observe,conserve?90000:15000);
+            // A transient system capture failure (e.g. ScreenCaptureListenerWrapper consumer not alive right after
+            // service/window startup) should not stall observation for 15 s; retry quickly with bounded backoff so a
+            // persistently protected window still backs off without burning CPU.
+            captureFailures = Math.min(captureFailures + 1, 4);
+            long retry = conserve ? 90000 : (captureFailures == 1 ? 1500 : captureFailures == 2 ? 4000
+                    : captureFailures == 3 ? 8000 : 15000);
+            if(!main.hasCallbacks(observe))main.postDelayed(observe,retry);
         });
     }
     private long lastHomePlay;

@@ -101,7 +101,10 @@ public class Phase10AutonomousDeviceTest {
                         if (s[i] > cueAt + 6500 && s[i] - s[i - 1] >= 2500) { slowAfterBurst = true; break; }
                     }
                 }
-                if (slowAfterBurst) break;
+                // A slow OCR capture can make two stamps >2.5 s apart while still legitimately inside the 5 s burst;
+                // wait until the scheduler also reports leaving the burst (a pinned burst still fails after the
+                // deadline on the assertions below).
+                if (slowAfterBurst && !mode(overlay).startsWith("重要場面/1200")) break;
                 SystemClock.sleep(500);
             }
             long[] afterStamps = stamps(overlay);

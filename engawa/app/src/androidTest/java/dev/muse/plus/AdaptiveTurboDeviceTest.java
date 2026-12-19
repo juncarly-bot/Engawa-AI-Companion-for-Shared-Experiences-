@@ -76,7 +76,16 @@ public class AdaptiveTurboDeviceTest {
             context.startActivity(new Intent().setClassName("dev.muse.fixture", "dev.muse.fixture.Reader")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     .putExtra("text", "静かな夜の灯台"));
-            SystemClock.sleep(45000);
+            // Wait (bounded) for the static-backoff cadence instead of a fixed 45 s sleep: cold ML Kit OCR startup or a
+            // transient system capture retry on a slow CI emulator can otherwise consume most of the fixed window.
+            long staticDeadline = SystemClock.elapsedRealtime() + 120000;
+            while (SystemClock.elapsedRealtime() < staticDeadline) {
+                long[] current = stamps(overlay);
+                boolean staticInterval = false;
+                for (int i = 1; i < current.length; i++) if (current[i] - current[i - 1] >= 8000) { staticInterval = true; break; }
+                if (current.length >= 4 && staticInterval) break;
+                SystemClock.sleep(1000);
+            }
             long[] beforeStamps = stamps(overlay);
             int[] beforeCounts = counts(overlay);
             String beforeMode = mode(overlay);
