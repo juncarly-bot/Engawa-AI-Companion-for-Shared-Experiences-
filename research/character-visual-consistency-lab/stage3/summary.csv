@@ -1,0 +1,5 @@
+version,n,meanEyeCorr,meanAbsGradientError,meanAbsLaplacianError,meanAbsPinkAreaError,meanPairDistance
+original,8,1.0,0.0,0.0,0.0,2.7707
+s1,8,0.4815,2.3327,8.6431,181.125,1.4489
+s2,8,0.4225,1.3649,7.7571,159.0,2.4791
+proof,8,0.8825,0.2403,1.1173,5.375,2.5476

@@ -1,0 +1,160 @@
+path,refs,region,occlusion,eligibility
+expansion/layers/anger_mark.webp,0,unknown,review,original
+expansion/layers/blush_cheeks.webp,0,unknown,review,original
+expansion/layers/book.webp,0,unknown,review,original
+expansion/layers/cup.webp,0,unknown,review,original
+expansion/layers/heart.webp,0,unknown,review,original
+expansion/layers/music_note.webp,0,unknown,review,original
+expansion/layers/sparkle.webp,0,unknown,review,original
+expansion/layers/sweat_drop.webp,0,unknown,review,original
+expansion/layers/tear_drops.webp,0,unknown,review,original
+expansion/poses/angry_big.webp,1,unknown,review,original
+expansion/poses/arms_crossed.webp,3,unknown,review,original
+expansion/poses/book_laugh.webp,1,unknown,review,original
+expansion/poses/book_sad.webp,1,unknown,review,original
+expansion/poses/book_surprise.webp,1,unknown,review,original
+expansion/poses/clap.webp,3,unknown,review,original
+expansion/poses/cover_eyes.webp,1,unknown,occlusion,original
+expansion/poses/dance_excited.webp,2,unknown,review,original
+expansion/poses/dance_happy.webp,2,unknown,review,original
+expansion/poses/dance_small.webp,1,unknown,review,original
+expansion/poses/debate.webp,1,unknown,review,original
+expansion/poses/disbelief.webp,0,unknown,review,original
+expansion/poses/explain.webp,2,unknown,review,original
+expansion/poses/fist_pump.webp,1,unknown,review,original
+expansion/poses/foot_tap.webp,1,unknown,review,original
+expansion/poses/hand_on_chest.webp,3,unknown,review,original
+expansion/poses/head_tilt.webp,2,unknown,review,original
+expansion/poses/hide.webp,1,unknown,occlusion,original
+expansion/poses/hide_edge.webp,1,unknown,edge-contact,original
+expansion/poses/hum.webp,2,unknown,review,original
+expansion/poses/interrupted_reading.webp,0,unknown,review,original
+expansion/poses/laugh_hard.webp,1,unknown,review,original
+expansion/poses/lifted.webp,1,unknown,edge-contact,original
+expansion/poses/moved.webp,1,unknown,review,original
+expansion/poses/music_moved.webp,2,unknown,review,original
+expansion/poses/peek.webp,0,unknown,check-profile,original
+expansion/poses/peek_edge.webp,1,unknown,check-profile,original
+expansion/poses/peek_fingers.webp,1,unknown,occlusion,original
+expansion/poses/pet_shy.webp,1,unknown,review,original
+expansion/poses/point_up.webp,2,unknown,review,original
+expansion/poses/protest.webp,1,unknown,review,original
+expansion/poses/proud.webp,2,unknown,review,original
+expansion/poses/realization.webp,1,unknown,review,original
+expansion/poses/relieved.webp,2,unknown,review,original
+expansion/poses/scared.webp,4,unknown,review,original
+expansion/poses/skeptical.webp,1,unknown,check-profile,original
+expansion/poses/step_back.webp,2,unknown,review,original
+expansion/poses/stomp.webp,3,unknown,review,original
+expansion/poses/sulk.webp,1,unknown,review,original
+expansion/poses/sway_left.webp,0,unknown,review,original
+expansion/poses/sway_right.webp,0,unknown,review,original
+expansion/poses/tea_hot.webp,1,unknown,review,original
+expansion/poses/ticklish.webp,1,unknown,review,original
+expansion/poses/turn_page.webp,1,unknown,review,original
+expansion/poses/walk_left_a.webp,1,unknown,review,original
+expansion/poses/walk_left_b.webp,1,unknown,review,original
+expansion/poses/wipe_tears.webp,3,unknown,occlusion,original
+webp512/blink.webp,0,unknown,review,original
+webp512/blush.webp,0,unknown,review,original
+webp512/excited.webp,0,unknown,review,original
+webp512/expressions/angry.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/blink.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/blush.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/confused.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/cry.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/curious.webp,2,"226,153,390,266",baked,offline only
+webp512/expressions/excited.webp,2,"226,153,390,266",baked,offline only
+webp512/expressions/focus.webp,2,"226,153,390,266",baked,offline only
+webp512/expressions/happy.webp,10,"226,153,390,266",baked,offline only
+webp512/expressions/idle.webp,20,"226,153,390,266",baked,offline only
+webp512/expressions/laugh.webp,3,"226,153,390,266",baked,offline only
+webp512/expressions/laugh_big.webp,2,"226,153,390,266",baked,offline only
+webp512/expressions/pout.webp,4,"226,153,390,266",baked,offline only
+webp512/expressions/relaxed.webp,3,"226,153,390,266",baked,offline only
+webp512/expressions/sad.webp,3,"226,153,390,266",baked,offline only
+webp512/expressions/serious.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/shy.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/sleep.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/sleepy.webp,1,"226,153,390,266",baked,offline only
+webp512/expressions/smug.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/surprise.webp,6,"226,153,390,266",baked,offline only
+webp512/expressions/surprise_mild.webp,3,"226,153,390,266",baked,offline only
+webp512/expressions/talk_large.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/talk_small.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/tear.webp,4,"226,153,390,266",baked,offline only
+webp512/expressions/think.webp,0,"226,153,390,266",baked,offline only
+webp512/expressions/worry.webp,1,"226,153,390,266",baked,offline only
+webp512/focus.webp,0,unknown,review,original
+webp512/happy.webp,0,unknown,review,original
+webp512/idle.webp,0,unknown,review,original
+webp512/laugh.webp,0,unknown,review,original
+webp512/layers/angry_brow.webp,0,unknown,review,original
+webp512/layers/arm_up.webp,0,unknown,review,original
+webp512/layers/arm_wave.webp,0,unknown,review,original
+webp512/layers/blink.webp,0,unknown,review,original
+webp512/layers/body_lean_back.webp,0,unknown,review,original
+webp512/layers/body_lean_forward.webp,0,unknown,review,original
+webp512/layers/ear_down.webp,0,unknown,review,original
+webp512/layers/ear_up.webp,0,unknown,review,original
+webp512/layers/eyes_normal.webp,0,unknown,review,original
+webp512/layers/hair_sway_left.webp,0,unknown,review,original
+webp512/layers/hair_sway_right.webp,0,unknown,review,original
+webp512/layers/pupil_left.webp,0,unknown,review,original
+webp512/layers/pupil_right.webp,0,unknown,review,original
+webp512/layers/smile_eyes.webp,0,unknown,review,original
+webp512/layers/surprise_eyes.webp,0,unknown,review,original
+webp512/layers/talk_large.webp,0,unknown,review,original
+webp512/layers/talk_small.webp,0,unknown,review,original
+webp512/layers/tear_eyes.webp,0,unknown,review,original
+webp512/poses/cheer_end.webp,0,unknown,review,original
+webp512/poses/cheer_jump.webp,0,unknown,review,original
+webp512/poses/cheer_start.webp,0,unknown,review,original
+webp512/poses/doze_sway.webp,0,unknown,review,original
+webp512/poses/greeting.webp,0,unknown,review,original
+webp512/poses/interest_lean.webp,2,unknown,review,original
+webp512/poses/laugh_sway.webp,1,unknown,review,original
+webp512/poses/lose_droop.webp,1,unknown,review,original
+webp512/poses/music_sway.webp,2,unknown,review,original
+webp512/poses/pet_happy.webp,2,unknown,review,original
+webp512/poses/petting_end.webp,1,unknown,review,original
+webp512/poses/petting_start.webp,2,unknown,review,original
+webp512/poses/read.webp,5,unknown,review,original
+webp512/poses/rest.webp,0,unknown,review,original
+webp512/poses/rest_sit.webp,5,unknown,review,original
+webp512/poses/sad_droop.webp,4,unknown,review,original
+webp512/poses/sleep_stand.webp,0,unknown,review,original
+webp512/poses/sleep_start.webp,1,unknown,review,original
+webp512/poses/sleep_wake.webp,0,unknown,review,original
+webp512/poses/stretch.webp,2,unknown,review,original
+webp512/poses/surprise_end.webp,0,unknown,review,original
+webp512/poses/surprise_jump.webp,2,unknown,review,original
+webp512/poses/surprise_peak.webp,0,unknown,review,original
+webp512/poses/surprise_start.webp,0,unknown,review,original
+webp512/poses/tea.webp,0,unknown,review,original
+webp512/poses/tea_raise.webp,1,unknown,review,original
+webp512/poses/tea_relax.webp,2,unknown,review,original
+webp512/poses/tea_sip.webp,2,unknown,occlusion,original
+webp512/poses/tense_lean.webp,2,unknown,review,original
+webp512/poses/think_end.webp,0,unknown,review,original
+webp512/poses/think_idle.webp,0,unknown,review,original
+webp512/poses/think_start.webp,0,unknown,review,original
+webp512/poses/walk_a.webp,1,unknown,review,original
+webp512/poses/walk_b.webp,1,unknown,review,original
+webp512/poses/wave.webp,0,unknown,review,original
+webp512/poses/win_jump.webp,7,unknown,review,original
+webp512/poses/win_sway.webp,6,unknown,review,original
+webp512/poses/yawn.webp,1,unknown,review,original
+webp512/pout.webp,0,unknown,review,original
+webp512/read.webp,0,unknown,review,original
+webp512/rest.webp,0,unknown,review,original
+webp512/sad.webp,0,unknown,review,original
+webp512/serious.webp,0,unknown,review,original
+webp512/sleep.webp,0,unknown,review,original
+webp512/sleepy.webp,0,unknown,review,original
+webp512/surprise.webp,0,unknown,review,original
+webp512/talk_large.webp,0,unknown,review,original
+webp512/talk_small.webp,0,unknown,review,original
+webp512/tea.webp,0,unknown,review,original
+webp512/think.webp,0,unknown,review,original
+webp512/worry.webp,0,unknown,review,original
