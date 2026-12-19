@@ -83,6 +83,9 @@ final class WebpMascot extends Drawable {
     private long lifeStart;
     private boolean speaking, walking, blink, breathing = true, saving;
     private float amplitude = 1f;
+    private float afterglow;
+    private String lastDrawnAssetKey = "", lastRequestedAssetKey = "";
+    private int drawnFrames;
     private String lastValidKey = "expressions/idle";
     private Bitmap idleBitmap;
     // Runtime optimization: only invalidate on input change, cadence caps from RuntimeBudget; flag can restore legacy.
@@ -93,6 +96,19 @@ final class WebpMascot extends Drawable {
     private boolean cadenceEnabled = true;
 
     void setCadenceEnabled(boolean enabled) { this.cadenceEnabled = enabled; }
+
+    /** Phase 12 embodied D afterglow (0..0.38): a subtle additive residual, never touching the sprite path or lips. */
+    void setAfterglow(float value) {
+        float next = clamp(value, 0f, 1f);
+        if (Math.abs(next - afterglow) > 0.0005f) {
+            afterglow = next;
+            invalidateSelf();
+        }
+    }
+
+    String lastDrawnAssetKeyForTest() { return lastDrawnAssetKey; }
+    String lastRequestedAssetKeyForTest() { return lastRequestedAssetKey; }
+    int drawnFramesForTest() { return drawnFrames; }
 
     /** Thermal / power render caps from RuntimeBudget (defaults 38/84/160 ms). */
     void setRenderCaps(int activeMs, int idleMs, int idleStaticMs) {
@@ -189,7 +205,8 @@ final class WebpMascot extends Drawable {
         long now = SystemClock.elapsedRealtime();
         if (cadenceEnabled) {
             String contentKey = expression + "/" + stage + "/" + walk + "/" + speaking + "/" + mouth + "/"
-                    + breathing + "/" + saving + "/" + amplitude + "/" + facing + "/" + Math.round(facingAngle);
+                    + breathing + "/" + saving + "/" + amplitude + "/" + Math.round(afterglow * 1000f) + "/"
+                    + facing + "/" + Math.round(facingAngle);
             String fullKey = contentKey + "/" + blink;
             boolean contentChanged = !contentKey.equals(lastContentKey);
             if (!fullKey.equals(lastUpdateKey)) {
@@ -371,6 +388,11 @@ final class WebpMascot extends Drawable {
         ty = clamp(ty * power, MIN_DY, MAX_DY);
         tangle = clamp(tangle * power, -MAX_ANGLE, MAX_ANGLE);
         tzoom = clamp(tzoom * power, MIN_ZOOM, MAX_ZOOM);
+        if (afterglow > 0f && !saving) {
+            // Lingering emotion after a sequence: additive sway/breath scale only; sprite/lips stay untouched.
+            tangle = clamp(tangle + 0.9f * afterglow * wave(now, 2900), -MAX_ANGLE, MAX_ANGLE);
+            tzoom = clamp(tzoom + 0.006f * afterglow * wave(now, 4100), MIN_ZOOM, MAX_ZOOM);
+        }
 
         // Exponential damping between frames for silky smooth transitions
         float dt = lastDrawAt < 0 ? 1f : Math.min(0.25f, Math.max(0.016f, (now - lastDrawAt) / 1000f));
@@ -397,6 +419,7 @@ final class WebpMascot extends Drawable {
         if (canBlink && !overlayBlink && (GAZE.contains(key) || key.equals("expressions/sleepy"))) {
             key = "expressions/blink";
         }
+        lastRequestedAssetKey = key;
 
         int saved = c.save();
         var bounds = getBounds();
@@ -418,11 +441,15 @@ final class WebpMascot extends Drawable {
         if (crossfade) paint.setAlpha(savedPaintAlpha);
         if (drewBase) {
             lastValidKey = key;
+            lastDrawnAssetKey = key;
+            drawnFrames++;
         } else {
             drewBase = render(c, lastValidKey);
             if (!drewBase && idleBitmap != null && !idleBitmap.isRecycled()) {
                 c.drawBitmap(idleBitmap, null, canvasRect, paint);
                 drewBase = true;
+                lastDrawnAssetKey = "expressions/idle";
+                drawnFrames++;
             }
         }
         if (overlayBlink && drewBase) {

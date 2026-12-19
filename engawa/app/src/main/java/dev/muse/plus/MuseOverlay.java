@@ -187,6 +187,7 @@ public final class MuseOverlay extends Service {
             String activity = viewingStatus();
             life.tick(now, LifeHost.context(store, mood, activity, LocalTime.now().getHour()));
             LifeHost.overlayTicked(now);
+            syncEmbodied();
             applyPosture(now, activity);
             var routine = life.action();
             if (routine != presentedAction) {
@@ -281,7 +282,7 @@ public final class MuseOverlay extends Service {
                 tickDelay = speaking ? 120 : blink ? (nativePack() ? 130 : 250) : saving ? 400 : 160;
             } else if (blink) tickDelay = nativePack() ? 130 : 250;
             else if (speaking) tickDelay = 120;
-            else if (animation != null || routineAnimation != null) tickDelay = 160;
+            else if (animation != null || routineAnimation != null || (embodied != null && embodied.activeId() != null)) tickDelay = 160;
             else if (saving) tickDelay = 400;
             else {
                 tickDelay = 300;
@@ -492,6 +493,14 @@ public final class MuseOverlay extends Service {
             // For checking answer checks on a device: the rule and the deciding sentence (no raw screen beyond it).
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), "答え合わせ",
                     r.prediction().describe(), r.prediction().rule.isEmpty() ? "端末の規則" : r.prediction().rule, "", 0, 0, "", 1));
+            if (embodiedEnabled() && r.prediction() != null) {
+                var p = r.prediction();
+                if (p.status == Predictions.Status.HIT || p.status == Predictions.Status.MISS) {
+                    boolean hit = p.status == Predictions.Status.HIT;
+                    embodiedEvent(hit ? "right" : "wrong", hit ? "nod" : "surprise",
+                            "prediction:" + p.id + ":" + p.status.name(), hit ? "win" : "surprise", true);
+                }
+            }
             if (!r.feeling().present()) continue;
             feel(r.feeling(), app, "予想の答え合わせ");
             if (allowLine && bubble.isEmpty()) {
@@ -523,6 +532,11 @@ public final class MuseOverlay extends Service {
     }
 
     private void playAnimation(String event) {
+        if (embodiedEnabled()) { embodiedSemantic(event, .65f); return; }
+        if (!legacyExpressionEnabled()) return;
+        playAnimationDirect(event);
+    }
+    private void playAnimationDirect(String event) {
         animation = CharacterPack.animation(this, event);
         animationStarted = SystemClock.elapsedRealtime();
     }
@@ -558,8 +572,10 @@ public final class MuseOverlay extends Service {
     }
     void previewExpression(String event) {
         if(!java.util.Set.of("glance","nod","music").contains(event))mood.event(event);
-        playAnimation(event);
-        reactMotion(event);
+        if(embodiedEnabled()){embodiedSemantic(event,.85f);return;}
+        if(!legacyExpressionEnabled())return;
+        playAnimationDirect(event);
+        gestureDirect(event,false,1f,false);
     }
     void refreshCharacterSize() { if (!expanded && surface != null) render(false); }
     void refreshBreathing() {
@@ -616,6 +632,7 @@ public final class MuseOverlay extends Service {
         voice.onSpeaking(value -> {
             speaking = value;
             if(!value)autoVoice=false;
+            if (value && embodiedEnabled()) syncEmbodied();
             if (value && showingBubble!=null) showingBubble.animate().alpha(1).translationY(0).setDuration(80).start();
             if (badge != null && !expanded) {
                 main.removeCallbacks(expressionUpdate);
@@ -725,16 +742,308 @@ public final class MuseOverlay extends Service {
     /** Phase 9: continuous common-event bus, dynamic screen change and three-tier nonverbal presence. */
     private final CognitionEventBus cognitionEvents=new CognitionEventBus();
     private final BodyPresence presence=new BodyPresence();
+    // Phase 12 embodied-intelligence adoption (research/embodied-intelligence-lab d186021): opt-in flags, B arbitration,
+    // hybrid B+D sequences/afterglow; both off leaves the existing expression paths unchanged.
+    private EmbodiedBody embodied;
+    private long embodiedEpoch=-1L;
+    private String embodiedLastOutcome="";
+    private long embodiedLastPeekUntil=-1L;
+    private long embodiedSpeakSeq;
+    private EmbodiedBody.Mode embodiedMode() {
+        if (store == null) return EmbodiedBody.Mode.OFF;
+        if (store.prefs.getBoolean(EmbodiedBody.PREF_HYBRID, false)) return EmbodiedBody.Mode.HYBRID;
+        if (store.prefs.getBoolean(EmbodiedBody.PREF_B, false)) return EmbodiedBody.Mode.B;
+        return EmbodiedBody.Mode.OFF;
+    }
+    private boolean embodiedEnabled() { return embodiedMode() != EmbodiedBody.Mode.OFF; }
+    private boolean legacyExpressionEnabled() { return store == null || store.prefs.getBoolean(EmbodiedBody.PREF_LEGACY, true); }
+    private EmbodiedBody.Preference embodiedPreference() {
+        if (store == null) return EmbodiedBody.Preference.NORMAL;
+        double amplitude = store.number("gestureAmplitude", 75) / 75.0;
+        double expression = store.number("expressionStrength", 60) / 60.0;
+        double frequency = store.number("gestureRate", 75) / 75.0;
+        // Personal adaptation: an explicit low-frequency preference only reduces spontaneous idle; event reactions
+        // (win/loss/reunion/prediction/afterglow) keep their full richness.
+        try { if (!adaptationPort().allowSpontaneous("body", .6)) frequency *= .35; } catch (RuntimeException ignored) {}
+        return new EmbodiedBody.Preference(true, expression, amplitude, frequency);
+    }
+    private EmbodiedBody embodied() {
+        if (store == null) return null;
+        EmbodiedBody.Mode mode=embodiedMode();
+        if (mode == EmbodiedBody.Mode.OFF) {
+            if (embodied != null) { try { embodied.resetAll(); } catch (RuntimeException ignored) {} embodied=null; }
+            embodiedEpoch=-1L; embodiedLastPeekUntil=-1L;
+            if (mascot != null) try { mascot.setAfterglow(0f); } catch (RuntimeException ignored) {}
+            return null;
+        }
+        long epoch=store.clearEpoch();
+        if (embodied == null || embodied.mode()!=mode || embodiedEpoch!=epoch) {
+            if (embodied != null) { try { embodied.resetAll(); } catch (RuntimeException ignored) {} }
+            embodied=new EmbodiedBody(mode, embodiedPreference(), new EmbodiedBody.Presenter() {
+                @Override public boolean present(String animation, String evidenceId, long atMs, float strength, boolean interrupting) {
+                    return presentEmbodied(animation, evidenceId, atMs, strength, interrupting);
+                }
+                @Override public void cancel() { cancelEmbodiedDisplay(); }
+            });
+            embodiedEpoch=epoch; embodiedLastPeekUntil=-1L; embodiedLastOutcome="";
+        } else embodied.updatePreference(embodiedPreference());
+        return embodied;
+    }
+    private void embodiedReset() {
+        if (embodied != null) { try { embodied.resetAll(); } catch (RuntimeException ignored) {} }
+        embodied=null; embodiedEpoch=-1L; embodiedLastPeekUntil=-1L; embodiedLastOutcome="";
+        if (mascot != null) try { mascot.setAfterglow(0f); } catch (RuntimeException ignored) {}
+    }
+    private void embodiedStop() {
+        if (embodied != null) { try { embodied.resetAll(); } catch (RuntimeException ignored) {} }
+        embodied=null; embodiedEpoch=-1L; embodiedLastPeekUntil=-1L; embodiedLastOutcome="";
+        if (mascot != null) try { mascot.setAfterglow(0f); } catch (RuntimeException ignored) {}
+    }
+    private void embodiedClearPending() {
+        if (embodied != null) try { embodied.clearPending(); } catch (RuntimeException ignored) {}
+        embodiedLastOutcome=""; embodiedLastPeekUntil=-1L;
+        if (mascot != null) try { mascot.setAfterglow(0f); } catch (RuntimeException ignored) {}
+    }
+    private boolean presentEmbodied(String animation, String evidenceId, long atMs, float strength, boolean interrupting) {
+        if (store == null || badge == null || expanded || destroyed || characterTouched) return false;
+        PowerManager power=getSystemService(PowerManager.class);
+        if (power == null || !power.isInteractive()) return false;
+        // Lip-sync supremacy: a full-body clip never replaces a speaking mouth. The engine already denies clips while
+        // speaking/user-speaking and offers attention/afterglow channels only; this is the final fail-closed check.
+        if (speaking || autoVoice) return false;
+        if (!EmbodiedBody.known(animation)) return false;
+        lastBodyRequest=animation;
+        if (nativePack() && mascot != null) {
+            if (interrupting) mascot.track.clear();
+            long nowElapsed=SystemClock.elapsedRealtime();
+            if (mascot.track.perform(animation, nowElapsed, strength)) { mascot.invalidateSelf(); return true; }
+            return false;
+        }
+        // Imported PNG packs keep using the existing CharacterPack animation and GestureAnimation path.
+        AnimationSpec spec=CharacterPack.animation(this, animation);
+        if (spec != null) { this.animation=spec; animationStarted=SystemClock.elapsedRealtime(); }
+        String cue=AutonomyBridge.gestureCue(animation);
+        boolean gestured=!cue.isEmpty() && gestureDirect(cue, false, strength, false);
+        return spec != null || gestured;
+    }
+    private void cancelEmbodiedDisplay() {
+        if (nativePack() && mascot != null) { mascot.track.clear(); mascot.invalidateSelf(); }
+        else if (animation != null) animation=null;
+        if (mascot != null) try { mascot.setAfterglow(0f); } catch (RuntimeException ignored) {}
+    }
+    private void syncEmbodied() {
+        if (store == null) return;
+        EmbodiedBody engine=embodied();
+        if (engine == null) return;
+        PowerManager power=getSystemService(PowerManager.class);
+        long nowElapsed=SystemClock.uptimeMillis();
+        // Observation consent off or the overlay not visible/expanded/touched: drop all pending clips so nothing
+        // fires late after stop, expansion, privacy revocation or deletion. ScreenAccess need not be connected for
+        // local chat/touch expression while the companion overlay is visible and observation consent remains on.
+        boolean visible=badge != null && surface != null && !expanded && !destroyed && store.flag("observe")
+                && power != null && power.isInteractive() && !characterTouched;
+        if (!visible) {
+            engine.clearPending(); embodiedLastPeekUntil=-1L;
+            if (mascot != null) mascot.setAfterglow(0f);
+            return;
+        }
+        engine.tick(nowElapsed, viewingStatus(), speaking || autoVoice, awareness.userSpeaking(nowElapsed),
+                power.getCurrentThermalStatus(), conserveObservationPower());
+        if (engine.isLookActive(nowElapsed) && engine.lookUntilMs()!=embodiedLastPeekUntil) {
+            embodiedLastPeekUntil=engine.lookUntilMs();
+            posture.peek(nowElapsed);
+        }
+        if (mascot != null) mascot.setAfterglow((float)engine.residual(nowElapsed));
+    }
+    private void embodiedEvent(String kind, String semantic, String evidence, String emotion, boolean observed) {
+        if (store == null || !embodiedEnabled() || !store.flag("observe") || badge == null || surface == null
+                || expanded || destroyed || characterTouched) return;
+        PowerManager power=getSystemService(PowerManager.class);
+        if (power == null || !power.isInteractive()) return;
+        EmbodiedBody engine=embodied();
+        if (engine == null) return;
+        long now=SystemClock.uptimeMillis();
+        int side=params==null?0:(params.x+badgeSize()/2>maxOffset(true)/2?-1:1);
+        engine.event(new EmbodiedBody.Event(now, evidence, kind, viewingStatus(), semantic, emotion, side, 0,
+                power.getCurrentThermalStatus(), awareness.userSpeaking(now), speaking || autoVoice,
+                conserveObservationPower(), observed));
+        if (mascot != null) mascot.setAfterglow((float)engine.residual(now));
+    }
+    private static String embodiedSemanticFor(String event) {
+        if (event == null || event.isBlank()) return "";
+        String e=event.strip();
+        if (EmbodiedBody.known(e)) return e;
+        return switch (e) {
+            case "glance" -> "curious_lean";
+            case "win", "victory" -> "win";
+            case "loss", "lose", "defeat" -> "lose";
+            case "sad", "sorrow" -> "sad";
+            case "moved", "reunion" -> "moved";
+            case "happy", "joy", "funny", "laugh", "amusement" -> "laugh_shoulder";
+            case "surprise", "startled" -> "surprise";
+            case "tense", "worry", "nervous", "anxious" -> "nervous";
+            case "angry", "anger" -> "angry";
+            case "scared", "fear" -> "scared_watch";
+            case "frustrated", "disappointed", "pout" -> "frustrated";
+            case "relief", "relieved" -> "realization";
+            case "curious", "interesting", "think", "interest" -> "curious_lean";
+            case "explain", "debate", "realization", "book_react", "book_sad" -> e;
+            case "music", "delight" -> "music";
+            case "pet" -> "pet";
+            case "night", "sleep", "sleepy" -> "sleep";
+            case "tea" -> "tea";
+            case "rest" -> "rest";
+            case "read" -> "read";
+            case "nod" -> "nod";
+            case "stretch" -> "stretch";
+            case "walk_left" -> "walk_left";
+            case "sit_down" -> "sit_down";
+            case "stand_up" -> "stand_up";
+            case "lifted" -> "lifted";
+            default -> "";
+        };
+    }
+    private static String embodiedKindForAnimation(String animation) {
+        if (animation == null) return "flash";
+        if (animation.equals("win") || animation.startsWith("victory")) return "win";
+        if (animation.equals("lose")) return "loss";
+        if (animation.equals("sad") || animation.equals("cry") || animation.equals("book_sad")) return "sad";
+        if (animation.equals("moved")) return "reunion";
+        if (animation.startsWith("laugh")) return "funny";
+        if (animation.equals("music") || animation.equals("head_bob") || animation.equals("dance") || animation.equals("dance_excited") || animation.equals("music_end")) return "music";
+        if (animation.equals("book_react") || animation.equals("realization")) return "checked";
+        return "flash";
+    }
+    private static String embodiedEmotionFor(String kind, String semantic) {
+        return switch (kind) {
+            case "win", "right" -> "win";
+            case "loss", "correct" -> "loss";
+            case "sad" -> "sad";
+            case "reunion" -> "moved";
+            case "funny" -> "funny";
+            case "music" -> "music";
+            case "reveal", "checked" -> "interesting";
+            case "sound", "urgent", "wrong" -> "surprise";
+            default -> semantic == null ? "" : semantic;
+        };
+    }
+    private void embodiedSemantic(String rawEvent, float weight) {
+        if (!embodiedEnabled()) return;
+        String semantic=embodiedSemanticFor(rawEvent);
+        if (semantic.isEmpty()) return;
+        String kind=embodiedKindForAnimation(semantic);
+        String emotion=embodiedEmotionFor(kind, semantic);
+        long bucket=SystemClock.uptimeMillis()/400L;
+        embodiedEvent(kind, semantic, "gesture:"+semantic+":"+bucket, emotion, true);
+    }
+    private void embodiedInferredSemantic(String rawEvent, String evidence) {
+        if (!embodiedEnabled()) return;
+        String semantic=embodiedSemanticFor(rawEvent);
+        if (semantic.isEmpty()) return;
+        // Inferred world-model deliberation is not a confirmed fact: emit only a non-confirming gesture id, observed=false.
+        String kind=embodiedKindForAnimation(semantic);
+        if (kind.equals("win") || kind.equals("loss") || kind.equals("sad") || kind.equals("reunion") || kind.equals("checked"))
+            kind="flash";
+        embodiedEvent(kind, semantic, evidence, "", false);
+    }
+    private void embodiedExpressEvent(String animation, float strength) {
+        String semantic=EmbodiedBody.known(animation)?animation:embodiedSemanticFor(animation);
+        if (semantic.isEmpty()) return;
+        String kind=embodiedKindForAnimation(semantic);
+        embodiedEvent(kind, semantic, "express:"+semantic+":"+(SystemClock.uptimeMillis()/400L),
+                embodiedEmotionFor(kind, semantic), true);
+    }
+    private void embodiedFromReflexInputs(BodyReflex.Inputs in, String evidence) {
+        if (in == null || !embodiedEnabled()) return;
+        String activity=in.activity()==null?"":in.activity();
+        boolean read="読書".equals(activity)||"勉強".equals(activity);
+        String cue=in.cue()==null?"":in.cue();
+        String kind="", semantic="", emotion=in.emotion()==null?"":in.emotion();
+        if ("win".equals(cue) || "victory".equals(cue)) { kind="win"; semantic="win"; emotion="win"; }
+        else if ("loss".equals(cue) || "defeat".equals(cue)) { kind="loss"; semantic="lose"; emotion="loss"; }
+        else if (in.acousticCategory()!=null && !in.acousticCategory().isEmpty()) {
+            switch (in.acousticCategory()) {
+                case "爆発音", "警報音" -> { kind="sound"; semantic=""; emotion="surprise"; }
+                case "歓声", "拍手" -> { kind="flash"; semantic=read?"book_react":"nod"; emotion="happy"; }
+                case "笑い声" -> { kind="flash"; semantic=read?"book_react":(in.dialogue()?"nod":"laugh_shoulder"); emotion="funny"; }
+                case "泣き声" -> { kind="sad"; semantic=read?"book_sad":(in.salience()>=.6?"moved":"emotional_silence"); emotion="sad"; }
+                case "音楽", "楽器" -> { kind="music"; semantic=("音楽".equals(activity)||in.salience()>=.55)?"head_bob":"music"; emotion="music"; }
+                case "会話" -> { kind="line"; semantic="nod"; emotion="talk"; }
+                default -> { return; }
+            }
+        } else if (in.speechOnset()) { kind="line"; semantic="nod"; emotion="talk"; }
+        else if (in.numberChanged()) { kind="flash"; semantic=read?"book_react":"nod"; emotion="interesting"; }
+        else if (in.sceneChanged()) { kind="flash"; semantic=read?"book_react":"curious_lean"; emotion="interesting"; }
+        else return; // bare emotion frames do not generate a new body event; idle covers quiet presence
+        String ev=evidence==null||evidence.isEmpty()
+                ? "reflex:"+Integer.toHexString((kind+"|"+semantic+"|"+activity).hashCode())+":"+(SystemClock.uptimeMillis()/400L)
+                : evidence;
+        embodiedEvent(kind, semantic, ev, emotion, true);
+    }
+    private void feedEmbodiedFrame(ScreenAccess.Frame frame, PerceptionRules.Outcome outcome, boolean sceneChanged,
+                                   boolean textChanged, boolean numberChanged) {
+        if (frame == null || !embodiedEnabled()) return;
+        String app=frame.app()==null?"":frame.app();
+        String work=ViewingSession.clean(store.text("workTitle", ""));
+        String activity=viewingStatus();
+        boolean read="読書".equals(activity)||"勉強".equals(activity);
+        long captured=frame.capturedAt();
+        long hash=frame.hash();
+        if (outcome != PerceptionRules.Outcome.NONE) {
+            String name=outcome==PerceptionRules.Outcome.WIN?"win":"loss";
+            boolean fresh=!name.equals(embodiedLastOutcome) || sceneChanged || numberChanged;
+            if (!fresh) return;
+            boolean correction=outcome==PerceptionRules.Outcome.LOSS && "win".equals(embodiedLastOutcome);
+            embodiedLastOutcome=name;
+            String kind=correction?"correct":name;
+            String semantic=outcome==PerceptionRules.Outcome.WIN?"win":"lose";
+            String ev="outcome:"+Integer.toHexString((app+"|"+work+"|"+name+"|"+captured+"|"+hash+"|"+kind).hashCode());
+            embodiedEvent(kind, semantic, ev, outcome==PerceptionRules.Outcome.WIN?"win":"loss", true);
+            return;
+        }
+        embodiedLastOutcome="";
+        if (sceneChanged || numberChanged || textChanged) {
+            String semantic=numberChanged?(read?"book_react":"nod"):(read?"book_react":"curious_lean");
+            String ev="scene:"+Integer.toHexString((app+"|"+work+"|"+captured+"|"+hash+"|"+sceneChanged+"|"+numberChanged+"|"+textChanged).hashCode());
+            embodiedEvent("flash", semantic, ev, "interesting", true);
+        }
+    }
+    private void embodiedWorldHighlight(WorldModelSession.Highlight highlight) {
+        if (highlight == null || !embodiedEnabled()) return;
+        String type=highlight.type==null?"":highlight.type;
+        // Key-person reappearance is emitted directly by v3StoryNote; prediction results are emitted exactly once
+        // by reactToPredictions for the device-settled Predictions.Result (avoids the same-event double reaction).
+        if ("key_person_reappeared".equals(type) || "prediction_hit".equals(type) || "prediction_miss".equals(type)) return;
+        String kind, semantic, emotion;
+        switch (type) {
+            case "foreshadow_payoff" -> { kind="reveal"; semantic="realization"; emotion="interesting"; }
+            case "issue_resolved" -> { kind="checked"; semantic="realization"; emotion="relief"; }
+            case "belief_revised" -> { kind="checked"; semantic="realization"; emotion="interesting"; }
+            case "contradiction" -> { kind="flash"; semantic="debate"; emotion="confused"; }
+            default -> { kind="flash"; semantic=EmbodiedBody.known(highlight.animation)?highlight.animation:""; emotion=""; }
+        }
+        if (semantic.isEmpty()) return;
+        String ev="world:"+type+":"+Integer.toHexString(((highlight.target==null?"":highlight.target)+"|"+(highlight.summary==null?"":highlight.summary)).hashCode());
+        embodiedEvent(kind, semantic, ev, emotion, true);
+    }
     private ScreenChangeAnalyzer.Grid previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;
     private volatile ScreenChangeAnalyzer.Change screenChange=ScreenChangeAnalyzer.Change.NONE;
     /** False until a real luminance grid was analyzed; Change.NONE.kind is STATIC but means "no data" here. */
     private volatile boolean screenChangeValid;
     private void reactMotion(String event){gesture(event,false,1);}
+    private void fastBody(BodyReflex.Inputs in,float weight){
+        fastBody(in,weight,null);
+    }
+    private void fastBody(BodyReflex.Inputs in,float weight,String evidence){
+        if(embodiedEnabled()){embodiedFromReflexInputs(in,evidence);return;}
+        if(!legacyExpressionEnabled())return;
+        fastBodyLegacy(in,weight);
+    }
     /**
      * Fast body reaction from screen/acoustic/emotion input. It never speaks, writes memory or interrupts the current
      * life action; the semantic response still arrives later through performDecision -> express.
      */
-    private void fastBody(BodyReflex.Inputs in,float weight){
+    private void fastBodyLegacy(BodyReflex.Inputs in,float weight){
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive()
                 || conserveObservationPower())return;
         long nowElapsed=SystemClock.elapsedRealtime();
@@ -748,14 +1057,14 @@ public final class MuseOverlay extends Service {
         }
         if(!played){
             String motion=reaction.motionEvent();
-            if(!motion.isEmpty())gesture(motion,true,weight);
+            if(!motion.isEmpty())gestureDirect(motion,true,weight,false);
         }
         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(),packageHint,"","",mood.label(),"即時身体反応",
                 reaction.animation(),reaction.reason()+"（意味理解前）","",0,0,"",1));
     }
-
-    /** Phase 9 item 6: low/mid/high nonverbal presence; keeps the character alive between events without repeats. */
     private void presenceTick(boolean sceneChanged,boolean textChanged,boolean numberChanged,PerceptionRules.Outcome outcome){
+        // Opt-in embodied modes replace legacy presence with the hybrid idle/afterglow engine; legacy flag off suppresses it.
+        if(embodiedEnabled() || !legacyExpressionEnabled())return;
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive())return;
         long now=SystemClock.uptimeMillis();
         BodyPresence.Result result = outcome == PerceptionRules.Outcome.WIN ? BodyPresence.Result.WIN
@@ -769,18 +1078,23 @@ public final class MuseOverlay extends Service {
         if(motion==null)return;
         if(motion.peek())posture.peek(SystemClock.elapsedRealtime());
         lastBodyRequest=motion.animation();
-        express(motion.animation(),(float)motion.intensity());
+        expressDirect(motion.animation(),(float)motion.intensity());
         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(),packageHint,"","",mood.label(),"非言語的な間",
                 motion.animation(),motion.reason()+"（"+motion.tier()+"）","",0,0,"",1));
     }
     private void gesture(String event,boolean reflex,float weight){gesture(event,reflex,weight,false);}
     private void gesture(String event,boolean reflex,float weight,boolean comeback){
+        if(embodiedEnabled()){embodiedSemantic(event,weight);return;}
+        if(!legacyExpressionEnabled())return;
+        gestureDirect(event,reflex,weight,comeback);
+    }
+    private boolean gestureDirect(String event,boolean reflex,float weight,boolean comeback){
         if(badge==null || expanded || characterTouched || !getSystemService(PowerManager.class).isInteractive()
-                || (reflex && (speaking || life.action()==LifeEngine.Action.SLEEP || conserveObservationPower())))return;
+                || (reflex && (speaking || life.action()==LifeEngine.Action.SLEEP || conserveObservationPower())))return false;
         var cue=gestures.choose(event,SystemClock.elapsedRealtime(),reflex,store.number("gestureRate",75),
                 store.number("gestureAmplitude",75),store.number("expressionStrength",60),mood.activation(),weight);
-        if(cue==null)return;
-        if(reflex && animation==null)playAnimation(event);
+        if(cue==null)return false;
+        if(reflex && animation==null)playAnimationDirect(event);
         if(cue.event().equals("win") && cue.intensity()>.5f){
             var celebration=CharacterPack.animation(this,"celebrate");
             if(celebration!=null){animation=celebration;animationStarted=cue.start();}
@@ -788,13 +1102,15 @@ public final class MuseOverlay extends Service {
         if(nativePack()){
             mascot.track.trigger(cue,viewingStatus(),comeback);
             mascot.invalidateSelf();
-            if(!event.equals("nod") || mascot.track.expansion!=null)return;
+            if(!event.equals("nod") || mascot.track.expansion!=null)return true;
         }
         badge.startAnimation(new GestureAnimation(badge,cue));
+        return true;
     }
 
     private void removeSurface() {
         showingBubble=null;
+        if (embodied != null) embodiedReset();
         if (restMove != null) {
             restMove.cancel();
             restMove = null;
@@ -940,6 +1256,7 @@ public final class MuseOverlay extends Service {
     }
     private void render(boolean open) {
         closeEditor();
+        if (open && embodied != null) embodiedReset();
         if (chat != null) {
             carriedDraft = chat.draft();
             chat.stop();
@@ -1341,7 +1658,8 @@ public final class MuseOverlay extends Service {
             // Phase 8: the fast reflex layer reacts to the acoustic category before any semantic decision.
             fastBody(new BodyReflex.Inputs(viewingStatus(),"",top.category(),false,false,false,mood.expression(),
                     top.score(),awareness.mediaDialogue(at),awareness.tense(at),conserveObservationPower(),
-                    life.action()==LifeEngine.Action.SLEEP),(float)Math.max(.45,Math.min(1,top.score())));
+                    life.action()==LifeEngine.Action.SLEEP),(float)Math.max(.45,Math.min(1,top.score())),
+                    "audio:"+app+"|"+top.category()+"|"+Long.toHexString(at)+"|"+Math.round(top.score()*100));
         }
         if(hits!=null && store.flag("audioContext")){
             recentScenes.bind(app);
@@ -1359,6 +1677,7 @@ public final class MuseOverlay extends Service {
         if(mascot!=null)mascot.track.clear();
         cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
+        embodiedClearPending();
         recentScenes.clearAudio();
         awareness.reset();
         awareness.sensor("再生音", false, "停止");
@@ -1377,7 +1696,8 @@ public final class MuseOverlay extends Service {
         if(state!=null && state.available() && state.onset()){
             fastBody(new BodyReflex.Inputs(viewingStatus(),"","",false,false,true,mood.expression(),.5,
                     awareness.mediaDialogue(SystemClock.uptimeMillis()),awareness.tense(SystemClock.uptimeMillis()),
-                    conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),.5f);
+                    conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),.5f,
+                    "vad:"+app+"|"+Long.toHexString(at)+"|"+state.onset());
         }
     }
     SileroVadGate.State vadState(){ return vadState; }
@@ -1621,7 +1941,7 @@ public final class MuseOverlay extends Service {
         }
     }
     private void scheduleNarrativeSave() { main.removeCallbacks(saveNarrative); main.postDelayed(saveNarrative, 30000); }
-    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();PlaybackService.kick();}
+    void userSpeaking(){userAt=SystemClock.uptimeMillis();awareness.userSpeech(userAt);voice.stop();cancelObservation();PlaybackService.kick();if(embodiedEnabled())embodiedEvent("user","","user:"+(SystemClock.uptimeMillis()/400L),"",true);}
 
     // A transition can happen while the IME is still open or before the service binds.
     // Re-arm only a missing observation. Do not reset the debounce timer on static screens.
@@ -1657,6 +1977,7 @@ public final class MuseOverlay extends Service {
         awareness.reset();
         cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
+        embodiedReset();
         session.bind("","",0);
         soundAt=-100000; tenseUntil=0; audioPacing.reset();
         attentionSignals.clear();
@@ -1753,6 +2074,7 @@ public final class MuseOverlay extends Service {
         }
         if (worldModel != null) { worldModel.forgetText(deletedText); worldModel.flush(); }
         if (autonomy != null) autonomy.onMemoryDeleted(deletedText);
+        if (embodied != null) embodiedClearPending();
         recentSuggestions.clear();
         memoryCandidate = "";
         if (deletedText != null && !deletedText.isBlank() && bubble.contains(deletedText.strip())) hideBubble();
@@ -1946,11 +2268,15 @@ public final class MuseOverlay extends Service {
             var outcome=PerceptionRules.outcome(frame.text());
             String reflexCue=outcome==PerceptionRules.Outcome.WIN?"win":outcome==PerceptionRules.Outcome.LOSS?"loss":"";
             long reflexNow=SystemClock.uptimeMillis();
-            fastBody(new BodyReflex.Inputs(viewingStatus(),reflexCue,"",sceneChanged,numberChanged,false,mood.expression(),
-                    outcome!=PerceptionRules.Outcome.NONE||sceneChanged?.75:.4,
-                    awareness.mediaDialogue(reflexNow),awareness.tense(reflexNow),
-                    conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),reflexCue.isEmpty()?.6f:1f);
-            presenceTick(sceneChanged,textChanged,numberChanged,outcome);
+            if (embodiedEnabled()) feedEmbodiedFrame(frame, outcome, sceneChanged, textChanged, numberChanged);
+            else if (legacyExpressionEnabled()) {
+                fastBody(new BodyReflex.Inputs(viewingStatus(),reflexCue,"",sceneChanged,numberChanged,false,mood.expression(),
+                        outcome!=PerceptionRules.Outcome.NONE||sceneChanged?.75:.4,
+                        awareness.mediaDialogue(reflexNow),awareness.tense(reflexNow),
+                        conserveObservationPower(),life.action()==LifeEngine.Action.SLEEP),reflexCue.isEmpty()?.6f:1f,
+                        "frame:"+frame.app()+"|"+frame.hash()+"|"+frame.capturedAt()+"|"+reflexCue+"|"+sceneChanged+"|"+numberChanged);
+                presenceTick(sceneChanged,textChanged,numberChanged,outcome);
+            }
             // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
             if (obs.permitted() && !obs.entities().isEmpty())
@@ -2015,7 +2341,8 @@ public final class MuseOverlay extends Service {
             // held (belief revision, contradiction, prediction hit/miss, foreshadow payoff, key person reappearance).
             if (world != null) {
                 for (WorldModelSession.Highlight highlight : world.drainHighlights(worldNow, worldNow)) {
-                    express(highlight.animation, highlight.priority >= 0.8 ? .86f : .72f);
+                    if (embodiedEnabled()) embodiedWorldHighlight(highlight);
+                    else if (legacyExpressionEnabled()) expressDirect(highlight.animation, highlight.priority >= 0.8 ? .86f : .72f);
                     PerceptionFeed.publish(worldUptime, "world", highlight.type);
                     decisions.add(new DecisionTrace.Entry(worldNow, frame.app(), "", "", mood.label(),
                             "世界モデル: " + highlight.type + "（" + highlight.animation + "）", highlight.summary,
@@ -2043,7 +2370,8 @@ public final class MuseOverlay extends Service {
                     double weight = adaptationPort.priorityWeight(reflection.type, reflection.priority);
                     if (weight <= 0.05) continue;
                     worldReflectionTiming.spoken(worldNow, reflection.targetKey);
-                    gesture(reflection.nonverbalAnim, true, .7f);
+                    if (embodiedEnabled()) embodiedInferredSemantic(reflection.nonverbalAnim, "reflection:" + reflection.targetKey + ":" + worldNow);
+                    else if (legacyExpressionEnabled()) gestureDirect(reflection.nonverbalAnim, true, .7f, false);
                     sayFromMemory(reflection.spokenText, frame.app(), "考察");
                     decisions.add(new DecisionTrace.Entry(worldNow, frame.app(), "", "", mood.label(),
                             "自発考察（世界モデル）", reflection.spokenText,
@@ -2118,8 +2446,21 @@ public final class MuseOverlay extends Service {
         if (!f.present()) return;
         life.interrupt(SystemClock.elapsedRealtime());
         mood.event(f.event(), f.valence(), f.arousal(), f.intensity());
-        playAnimation(f.event());
-        gesture(f.event(), false, (float) Math.max(.35, f.intensity()));
+        if (embodiedEnabled()) {
+            // Reappearance and prediction checks have dedicated world/memory events; skipping here avoids a
+            // duplicate reaction for the same underlying event.
+            if (!"再登場".equals(origin) && !"予想の答え合わせ".equals(origin)) {
+                String semantic=embodiedSemanticFor(f.event());
+                if (!semantic.isEmpty()) {
+                    String kind=embodiedKindForAnimation(semantic);
+                    String ev="feel:"+Integer.toHexString((origin+"|"+f.event()+"|"+f.label()+"|"+app).hashCode());
+                    embodiedEvent(kind, semantic, ev, f.event(), true);
+                }
+            }
+        } else if (legacyExpressionEnabled()) {
+            playAnimationDirect(f.event());
+            gestureDirect(f.event(), false, (float) Math.max(.35, f.intensity()), false);
+        }
         recentScenes.point(SystemClock.uptimeMillis(), "Engawa の気持ち " + f.label());
         decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), app, "", "", mood.label(), origin,
                 String.format(java.util.Locale.ROOT, "%s %.2f %s", f.label(), f.intensity(), f.reason()), "EXPRESSION（記憶に基づく感情）", "", 0, 0, "", 1));
@@ -2137,6 +2478,9 @@ public final class MuseOverlay extends Service {
         bubbleSaved = false;
         mood.event("talk");
         render(false);
+        if (embodiedEnabled()) {
+            embodiedEvent("prepare", "", "speak:" + (++embodiedSpeakSeq), "", true);
+        }
         main.removeCallbacks(dismissBubble);
         main.postDelayed(dismissBubble, Math.min(1000L * store.number("bubbleSeconds", 20), 4000L + text.length() * 160L));
     }
@@ -2272,7 +2616,14 @@ public final class MuseOverlay extends Service {
         }
         if (!event.isEmpty() && (speech || "BODY_GESTURE".equals(d.action())
                 || (bodyAnim != null && !bodyAnim.isEmpty() && !"idle_alive".equals(bodyAnim)))) mood.event(event);
-        express(bodyAnim, speech ? .8f : .65f);
+        if (embodiedEnabled()) {
+            String semantic = EmbodiedBody.known(bodyAnim) ? bodyAnim : embodiedSemanticFor(bodyAnim);
+            if (!semantic.isEmpty()) {
+                String kind = embodiedKindForAnimation(semantic);
+                embodiedEvent(kind, semantic, "decision:" + d.tickId() + "|" + semantic,
+                        embodiedEmotionFor(kind, semantic), true);
+            }
+        } else if (legacyExpressionEnabled()) expressDirect(bodyAnim, speech ? .8f : .65f);
         if (!speech && bubble.isEmpty() && (o.userText() == null || o.userText().isBlank())) maybeSpontaneousMemory(o);
     }
 
@@ -2332,6 +2683,11 @@ public final class MuseOverlay extends Service {
             lastSpontaneousMemoryAt = now;
             spontaneousMemorySession++;
             sayFromMemory(line, o.app(), "思い出");
+            if (embodiedEnabled()) {
+                String key = s.record != null ? "recall:" + s.record.id
+                        : "recall:" + Integer.toHexString(line.hashCode());
+                embodiedEvent("reunion", "moved", key, "moved", true);
+            }
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), o.app(), "", "", mood.label(), "EPISODIC_SPONTANEOUS",
                     s.reason, "SPEAK（長期記憶からの自発的想起・端末内）",
                     "episodic:" + (s.record == null ? 0 : s.record.id), 0, 0, "", 1));
@@ -2340,6 +2696,11 @@ public final class MuseOverlay extends Service {
 
     /** Plays one of the 53 clip ids, or the life behaviour it names (tea, rest). */
     private void express(String animation, float strength) {
+        if (embodiedEnabled()) { embodiedExpressEvent(animation, strength); return; }
+        if (!legacyExpressionEnabled()) return;
+        expressDirect(animation, strength);
+    }
+    private void expressDirect(String animation, float strength) {
         if (animation == null || animation.isEmpty() || "idle_alive".equals(animation) || characterTouched || speaking && !"nod".equals(animation)) return;
         long now = SystemClock.elapsedRealtime();
         var ctx = LifeHost.context(store, mood, viewingStatus(), LocalTime.now().getHour());
@@ -2349,7 +2710,7 @@ public final class MuseOverlay extends Service {
         life.interrupt(now);
         if (nativePack() && mascot != null && mascot.track.perform(animation, now, strength)) { mascot.invalidateSelf(); return; }
         String cue = AutonomyBridge.gestureCue(animation);
-        if (!cue.isEmpty()) gesture(cue, false, strength);
+        if (!cue.isEmpty()) gestureDirect(cue, false, strength, false);
     }
 
     String debugReport() {
@@ -2366,6 +2727,7 @@ public final class MuseOverlay extends Service {
                 + (lastHgb7Shadow.isEmpty() ? "" : "\n" + lastHgb7Shadow)
                 + "\nHGB7 " + (ScreenAccess.active == null ? "inactive" : ScreenAccess.active.hgb7ShadowSummary())
                 + "\n判断v4 " + JudgementV4Gate.shadowSummary()
+                + (embodied == null ? "" : "\n" + embodied.summary())
                 + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
@@ -2381,6 +2743,12 @@ public final class MuseOverlay extends Service {
             WorldModelSession wm = worldModel();
             if (wm != null) wm.noteKeyPersonReappearance(recurring.targetName(),
                     workRef() == null ? "" : workRef().title(), wall);
+            if (embodiedEnabled()) {
+                String name = recurring.targetName() == null ? "" : recurring.targetName();
+                String title = workRef() == null ? "" : workRef().title();
+                embodiedEvent("reunion", "moved", "reappear:" + Integer.toHexString((name + "|" + title).hashCode()),
+                        "moved", true);
+            }
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "再登場（v3経路）",
                     recurring.label(), "EXPRESSION（記憶に基づく感情）", "", 0, 0, "", 1));
         }
@@ -2801,6 +3169,7 @@ public final class MuseOverlay extends Service {
     @Override public void onDestroy() {
         destroyed=true;
         if (active == this) active = null;
+        embodiedStop();
         cancelObservation();
         // stopService is asynchronous. A full wipe may already have replaced this session (LifeHost.reset).
         boolean ownsState = LifeHost.owns(life);
