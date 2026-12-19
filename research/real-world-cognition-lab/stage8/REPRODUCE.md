@@ -14,6 +14,7 @@ wsl -d Ubuntu -- /home/sou/.local/bin/colab --auth adc new -s engawa-s8 --gpu T4
 （開始時: balance 112.42 CU / Active 0 / sessions 空。終了時に `colab stop -s engawa-s8` と `usage`/`sessions` 再確認。）
 - **引継ぎ注記（2026-12-19 14:47–15:00 JST）**: 旧GPUセッション `engawa-s8` がカーネルOOM再起動後に停止されたため、後続作業は T4 セッション **`engawa-s8-lead`** で実施した。`s8_outputs/`・`lvb_frames`(212)・`vmme_frames`(15)・`vmme`(wav/srt)・`s8_prev/`・保存済み予測132件を移行し、新VMで `gpu/s8_restore_data.py`（映画4本・ESC-50・SenseVoiceSmall・yolo11s・pip/aptパッケージ）と `gpu/s8_restore_games.py`（ゲーム13動画、HTTP 429対策で逐次取得）を実行して復元した。Qwen3-VL-4B-Instruct は `device_map={"": "cuda"}, low_cpu_mem_usage=True` でロード（CPU RAM 8.9GBコピー＋bf16→fp16キャストのOOMを回避、VRAM 8.89GB）。
 - **データ修正**: (1) LongVideoBench字幕JSONは `{"start","end","line"}` 形式のため `gpu/s8_fix_lvb_subs.py` で212/212動画の字幕を復旧（`s8_media_prep.py` の `fmt_lvb_subs` も修正済み）。(2) VMME音声タグは `gpu/s8_fix_vmme_tags.py` でフレーム出力→クリップ最大に修正（15動画）。(3) VMME fusionサブセットの実取得数は **15動画・45問**（当初計画の24動画72問から）。
+- **新VM復元手順（セッション消失対策、`engawa-s8-lead` 再作成時に使用）**: `gpu/s8_restore_data.py`（映画4本・ESC-50・SenseVoiceSmall・yolo11s.pt・pip/apt、約212秒）、`gpu/s8_restore_games.py`（ゲーム逐次取得、失敗時 `s8_restore_games2.py` で480p transcodedへフォールバック）、`gpu/s8_recover_pipeline.py`（移行tarアップロード待ち→展開→固定 `media_meta.json` 適用→上記復元を1本の長寿命execで実行）。**注意**: `colab upload` は親ディレクトリを自動作成しない（事前に `mkdir -p` を exec で作る）。`colab exec -f` には必ずローカル側パス（`/mnt/c/...`）を渡す。評価予測は `backup_eval_loop.sh` で5分毎にローカルへpullし、セッション消失に備える。
 
 ## 1. Phase 0（ローカル CPU）
 ```powershell
