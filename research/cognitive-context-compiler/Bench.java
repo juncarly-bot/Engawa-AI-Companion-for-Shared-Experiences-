@@ -12,10 +12,14 @@ class Bench {
   return result;
  }
  static PrintWriter log;
+ static PrintWriter autoLog;
  static void run(String[] q,List<E> rows){
   Request r=new Request(q[5],q[4],Long.parseLong(q[2]),Long.parseLong(q[3]),true,true,false,3,false,false);
+  int level=switch(r.purpose()){case "因果","予想","伏線"->3;case "学習","意見"->4;default->2;};
+  var auto=dynamic(rows,new Request(r.question(),r.purpose(),r.now(),r.cap(),true,true,false,level,false,false),4096);
+  autoLog.println(q[1]+"\t"+level+"\t"+auto.tokens()+"\t"+String.join(",",auto.rows().keySet()));
   for(int cap:new int[]{256,512,1024,2048,4096}){
-   for(char m:"ABCDEFG".toCharArray()){
+   for(char m:"ABCDEFGH".toCharArray()){
     long t=System.nanoTime();Packet packet=compile(rows,r,m,cap,Bench::phase);long ns=System.nanoTime()-t;
     assert packet.tokens()<=cap&&units(packet.full())<=cap;
     List<String> full=new ArrayList<>();
@@ -30,8 +34,8 @@ class Bench {
  public static void main(String[] a)throws Exception{
   Locale.setDefault(Locale.ROOT);
   String[] q=null;List<E> rows=new ArrayList<>();Set<String> grams=null;
-  try(var in=Files.newBufferedReader(Path.of(".build/input"));var writer=new PrintWriter(".build/out")){
-   log=writer;String s;
+  try(var autoWriter=new PrintWriter(".build/auto");var in=Files.newBufferedReader(Path.of(".build/input"));var writer=new PrintWriter(".build/out")){
+   log=writer;autoLog=autoWriter;String s;
    while((s=in.readLine())!=null){
     var x=s.split("\t",-1);
     if(x[0].equals("Q")){

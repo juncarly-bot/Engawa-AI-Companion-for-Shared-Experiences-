@@ -1,0 +1,18 @@
+--- a/engawa/app/src/main/java/dev/muse/plus/ApiCostGate.java
++++ b/engawa/app/src/main/java/dev/muse/plus/ApiCostGate.java
+@@ -40,6 +40,15 @@
+     private final Set<String> knownEntities = new LinkedHashSet<>();
+     private final ArrayDeque<Long> localTimes = new ArrayDeque<>();
+     private int frames, asked, local, duplicates, captions, knownEvents, simpleChanges, periodicAsks, savedTokens;
++
++    /** Optional final check after consent, generation and playback have been re-read. */
++    static boolean acceptContext(boolean enabled, boolean maySend, long capturedEpoch,
++                                 long currentEpoch, long latestMedia, long playbackCap,
++                                 int estimatedUnits, int limit) {
++        return enabled && maySend && capturedEpoch == currentEpoch
++                && latestMedia >= 0 && latestMedia <= playbackCap
++                && estimatedUnits > 0 && estimatedUnits <= limit;
++    }
+ 
+     synchronized Result decide(Inputs in) {
+         if (in == null) return new Result(Decision.LOCAL_ONLY, "no_input", 0, 0);

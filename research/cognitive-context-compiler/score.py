@@ -19,5 +19,5 @@ with open('MODEL_COMPARISON.csv','w') as a,open('ABLATION_RESULTS.csv','w') as b
   row=[name,m,c,n,len(pos),gold,k,full,pct(k,gold),pct(full,gold),pct(total-k,total),len(mult),pct(sum(g<=s for g,s,*_ in mult),len(mult)),round(units,2),round(sorted(x[-1] for x in v)[math.ceil(.95*n)-1]/1e6,4),round(units*.3/1000,5)]
   if name=='all':
    ma.writerow(row)
-   if m in 'CDEFG':ab.writerow(row)
+   if m in "CDEFGH":ab.writerow(row)
   else:by.writerow(row)

@@ -12,5 +12,7 @@ cc=(java -jar .build/ecj.jar -17 -proc:none)
 fi
 "${cc[@]}" -encoding UTF-8 -d .build *.java .build/Phase.java
 java -ea -Xmx192m -cp .build lab.Bench
-python3 score.py
+python3 paired.py
 java -ea -Xmx192m -cp .build lab.Checks
+python3 audit.py
+bash patch_test.sh

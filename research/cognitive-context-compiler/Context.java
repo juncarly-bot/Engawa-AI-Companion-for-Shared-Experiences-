@@ -2,7 +2,6 @@ package lab;
 import java.util.*;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
-import java.util.stream.Collectors;
 
 /** One instance per consent scope, work, profile and clock domain. No I/O. */
 public final class Context {
@@ -55,6 +54,7 @@ public final class Context {
    case 'D'->3*rel+.7*age+.6*e.importance+.25*e.conf;
    case 'E'->3*rel+g;
    case 'F'->3*rel+purpose+.45*age;
+   case 'H'->4*rel+.035*age+.02*e.importance+.02*e.conf+.8*g+(r.purpose.equals("recall")?0:.7*purpose);
    default->3*rel+.72*age+.45*e.importance+.2*e.conf+.8*g+.7*purpose;};
  }
  public interface Baseline {Map<String,String> render(List<E> rows);}
@@ -80,7 +80,8 @@ public final class Context {
    rows.sort(Comparator.<E>comparingDouble(e->score(e,r,mode,graph,newest)).reversed());
    Set<String> seen=new HashSet<>();
    for(E e:rows){
-    if("DG".indexOf(mode)>=0&&!seen.add(e.src+"|"+e.kind+"|"+e.type+"|"+norm(e.text)))continue;
+    if("DGH".indexOf(mode)>=0&&!seen.add(e.src+"|"+e.kind+"|"+e.type+"|"+norm(e.text)))continue;
+    if(mode=='H'&&candidates.size()>=2&&!graph.contains(e.id)&&e.relevance<.075)continue;
     candidates.put(e.id,line(e));
    }
   }
@@ -97,8 +98,8 @@ public final class Context {
  }
  public record Delta(boolean replace,String payload){}
  public static Delta transmit(Packet next,Packet previous,boolean remoteHasExactPrevious,long epoch,long previousEpoch){
-  if(!remoteHasExactPrevious||previous==null||epoch!=previousEpoch||!next.prefix.equals(previous.prefix)
-    ||!next.rows.entrySet().containsAll(previous.rows.entrySet())||next.tokens==0)
+  if(!remoteHasExactPrevious||previous==null||previous.tokens==0||!next.header.equals(previous.header)||epoch!=previousEpoch||!next.prefix.equals(previous.prefix)
+    ||!next.rows.entrySet().containsAll(previous.rows.entrySet())||next.image||previous.image||next.tokens==0)
    return new Delta(true,next.full());
   StringBuilder b=new StringBuilder(next.header);
   next.rows.forEach((id,s)->{if(!previous.rows.containsKey(id))b.append(s);});
