@@ -1,0 +1,20 @@
+{
+  "stage": 3,
+  "state": "public_development_pilot",
+  "audit_target": "33580f3f49411eda05adfb9d476798b6b2dcd220",
+  "handoff": "527ccde",
+  "target": {"independent_works":64,"genres":16,"dev_works":32,"sealed_works":32,"sealed_questions":1280},
+  "public_dev": {
+    "units":41, "descriptive_categories":17, "units_with_40_questions":9,
+    "questions":456, "answerable":352, "abstention":104,
+    "real_static_art":{"items":32,"questions":96},
+    "synthetic_environment":{"scenarios":8,"families":1,"questions":320},
+    "recording_composite":{"sets":1,"source_chapters":5,"utterances":30,"questions":40},
+    "stress_modes":31,"derived_rows_not_counted":9920
+  },
+  "completed":{"cpu_replay":true,"dense_inference":true,"unit_tests":8,"browser_form_load":true},
+  "sealed":{"works":0,"questions":0,"access_boundary_confirmed":false,"submitted_model_frozen":false,"evaluated":false},
+  "human":{"raters":0,"ratings":0,"independently_adjudicated_questions":0},
+  "not_run":["Android device","GPU teacher regeneration","student training","sealed evaluation"],
+  "required":["private evaluator storage and offline runner","independent licensed temporal works","independent annotation and adjudication","blind human ratings","signed model receipt"]
+}

@@ -1,0 +1,46 @@
+33580f3 CPU replay. Initial FAIL entries compare the pre-amendment freeze. See amended below.
+k6 difference 0
+base {'x': ['a', 'b']}
+cap-only future 水門の点検 {'x': ['b', 'a']}
+cap-only future 灯台の当番 {'x': ['a', 'b']}
+episode gate [] ['a', 'b']
+records.jsonl FAIL
+queries.jsonl FAIL
+answers.jsonl FAIL
+teacher_visual_qa.jsonl crlf
+extra_intervals.jsonl crlf
+MANIFEST.json FAIL
+positions ABCDABCDABCDABCDABCDABCDABCDAB cyclic 30
+GPU 30
+literal answer on slide 23
+independent Counter({'order': 126, 'number_span': 21, 'prediction_fact': 20, 'av_visual': 15, 'knowledge_update': 14, 'causal': 14, 'single_hop': 13, 'proper_span': 12, 'opinion_holder': 10, 'keyword_lookup': 10, 'av_audio': 8, 'alias': 5, 'foreshadow': 3, 'temporal': 1}) no gold 0
+Java_b88d60d_FULL 161 0 {'other': (102, 146), 'orig': (12, 21), 'reversed': (12, 21), 'punct': (11, 21), 'short8': (11, 21), 'normalized': (9, 21), 'paraphrase': (4, 21)}
+M_v1_lex 230 10 {'other': (118, 146), 'orig': (21, 21), 'reversed': (21, 21), 'punct': (21, 21), 'short8': (21, 21), 'normalized': (21, 21), 'paraphrase': (7, 21)}
+exact resampling 0.13896940418679551 0.32251858704217634
+Counter({('stage1_tos', False): 77, ('stage1_tos', True): 57, ('stage2_controlled_seed101', False): 50, ('stage2_controlled_seed202', False): 47, ('stage2_controlled_seed42', False): 46, ('stage2_controlled_seed42', True): 14, ('stage2_controlled_seed202', True): 13, ('stage2_controlled_seed101', True): 10})
+on_time [(0, 6), (0, 4), (0, 2), (0, 3), (0, 4), (0, 0)]
+delayed_drop_15pct [(2, 6), (0, 4), (2, 2), (0, 3), (3, 4), (0, 0)]
+exact dev/eval questions 244 1381
+OldB0 0.737624 held 0.725611 order 170 600 no-answer nonempty 70 70 miss [('single_hop', 325), ('alias', 216), ('same_name', 57)]
+Java_b88d60d_FULL 0.864072 held 0.851302 order 256 600 no-answer nonempty 70 70 miss [('single_hop', 155), ('alias', 137), ('same_name', 24)]
+B0_pos 0.740611 held 0.729151 order 170 600 no-answer nonempty 70 70 miss [('single_hop', 325), ('alias', 216), ('same_name', 57)]
+B0_recorded 0.740611 held 0.729151 order 170 600 no-answer nonempty 70 70 miss [('single_hop', 325), ('alias', 216), ('same_name', 57)]
+B0_pos_recorded 0.740611 held 0.729151 order 170 600 no-answer nonempty 70 70 miss [('single_hop', 325), ('alias', 216), ('same_name', 57)]
+B0_work_pos_recorded 0.857721 held 0.845059 order 236 600 no-answer nonempty 70 70 miss [('single_hop', 192), ('alias', 112), ('same_name', 27)]
+P1_v2_no_decay_lex 0.858568 held 0.844293 order 533 600 no-answer nonempty 30 70 miss [('single_hop', 183), ('alias', 113), ('same_name', 31)]
+M_v1_lex 0.885779 held 0.870887 order 533 600 no-answer nonempty 30 70 miss [('single_hop', 140), ('alias', 98), ('same_name', 26)]
+M_v1_no_type 0.885779 held 0.870887 order 533 600 no-answer nonempty 30 70 miss [('single_hop', 140), ('alias', 98), ('same_name', 26)]
+M_v1_no_time_diag 0.885779 held 0.870887 order 533 600 no-answer nonempty 30 70 miss [('single_hop', 140), ('alias', 98), ('same_name', 26)]
+M_v1_causal_1hop 0.885779 held 0.870887 order 533 600 no-answer nonempty 30 70 miss [('single_hop', 140), ('alias', 98), ('same_name', 26)]
+P1_v2_no_decay_dense 0.980249 held 0.980769 order 533 600 no-answer nonempty 30 70 miss [('alias', 30), ('single_hop', 8), ('same_name', 6)]
+M_v1_dense 0.967694 held 0.967051 order 533 600 no-answer nonempty 30 70 miss [('alias', 55), ('single_hop', 16), ('same_name', 2)]
+M_v1_dense 0.967694 held 0.967051 order 533 600 no-answer nonempty 30 70 miss [('alias', 55), ('single_hop', 16), ('same_name', 2)]
+P1_v2_no_decay_dense 0.980249 held 0.980769 order 533 600 no-answer nonempty 30 70 miss [('alias', 30), ('single_hop', 8), ('same_name', 6)]
+physical prefix Counter({'tested': 42, 'changed': 0})
+amended True True True
+stage2_controlled_predictions.jsonl Java_b88d60d_FULL 2993 2993
+stage2_controlled_predictions.jsonl M_v1_lex 2993 2933
+stage2_controlled_predictions.jsonl M_v1_dense 2993 2933
+stage2_controlled_predictions.jsonl P1_v2_no_decay_dense 2993 2993
+stage2_independent_predictions.jsonl Java_b88d60d_FULL 272 272
+stage2_independent_predictions.jsonl M_v1_lex 272 272

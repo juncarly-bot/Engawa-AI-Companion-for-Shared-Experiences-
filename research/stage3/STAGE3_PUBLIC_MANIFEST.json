@@ -1,0 +1,794 @@
+[
+  {
+    "work": "82132d798a48eb48",
+    "split": "dev",
+    "genre": "絵画",
+    "kind": "real_static_art",
+    "file": "82132d798a48eb48.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "b1bca983c4c9d37f4e54be879716f3931999edd414f7d99ed25994a45c1ab891",
+    "source": {
+      "object_id": "436535",
+      "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+      "sha256": "af0e3486621c210b54932d055294051b5601aa3362af4b84ab97e2831f8163bc",
+      "license": "CC0-1.0",
+      "title": "Wheat Field with Cypresses",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:28.356922+00:00"
+    }
+  },
+  {
+    "work": "99c21937aa9e52b9",
+    "split": "dev",
+    "genre": "絵画",
+    "kind": "real_static_art",
+    "file": "99c21937aa9e52b9.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "da66aa22a146ffdbab852fd59225d0c380258e9ce99faed5b290cc899d6f9c05",
+    "source": {
+      "object_id": "436121",
+      "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25460-001.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436121",
+      "sha256": "550fd72d1d630863d393cec1597ffdcfda650c64bb91ca0ce151735cd0989e21",
+      "license": "CC0-1.0",
+      "title": "A Woman Seated beside a Vase of Flowers (Madame Paul Valpinçon?)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:29.947250+00:00"
+    }
+  },
+  {
+    "work": "01e89c6535dd855e",
+    "split": "dev",
+    "genre": "絵画",
+    "kind": "real_static_art",
+    "file": "01e89c6535dd855e.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "f914f951781a4a0a1b7934d58ef4cb4df51155049cb6bad6a6866f581c7fc79b",
+    "source": {
+      "object_id": "437853",
+      "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169568.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437853",
+      "sha256": "6f1c4b129cc7302098a4bfc3c835e5b932c3b0fa8566544bdb54a694ab4c7656",
+      "license": "CC0-1.0",
+      "title": "Venice, from the Porch of Madonna della Salute",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:30.918511+00:00"
+    }
+  },
+  {
+    "work": "a853e2d22272125d",
+    "split": "dev",
+    "genre": "絵画",
+    "kind": "real_static_art",
+    "file": "a853e2d22272125d.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "b67ca8d4c1ab8616f879f15bd3e23bbc9faa7f6fe24deaf9645fa6271b702852",
+    "source": {
+      "object_id": "435882",
+      "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DT47.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435882",
+      "sha256": "0b9fba184d463349df09b8c6e7ecfcff89bc1c1db31e526551250fcadf884f0e",
+      "license": "CC0-1.0",
+      "title": "Still Life with Apples and a Pot of Primroses",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:32.005737+00:00"
+    }
+  },
+  {
+    "work": "11b796c21092b157",
+    "split": "dev",
+    "genre": "版画と素描",
+    "kind": "real_static_art",
+    "file": "11b796c21092b157.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "ee34ececc97c79a3734193547e015276976cd35b85b13f063e236e29fbab7d94",
+    "source": {
+      "object_id": "45434",
+      "url": "https://images.metmuseum.org/CRDImages/as/web-large/DP130155.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45434",
+      "sha256": "b76ccf0710b8e4b32e778a45e5398a0cf4777994523116f994a0430f4ee6a841",
+      "license": "CC0-1.0",
+      "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:39.512883+00:00"
+    }
+  },
+  {
+    "work": "1c7cc37f292d93e9",
+    "split": "dev",
+    "genre": "版画と素描",
+    "kind": "real_static_art",
+    "file": "1c7cc37f292d93e9.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "57782e91f401e39733a78ddd7fb98535e1e0e8fc85aa0df3102c60de99f13fb0",
+    "source": {
+      "object_id": "45065",
+      "url": "https://images.metmuseum.org/CRDImages/as/web-large/DP118786.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45065",
+      "sha256": "60eae3f7d2cae755a319ec93ec7d7855ebc70204bc6415fe4cb718eb4dcf2071",
+      "license": "CC0-1.0",
+      "title": "Onna San no Miya (the Third Princess)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:40.930627+00:00"
+    }
+  },
+  {
+    "work": "842a031d6f2017fb",
+    "split": "dev",
+    "genre": "版画と素描",
+    "kind": "real_static_art",
+    "file": "842a031d6f2017fb.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "9a04e8068c3edae2c2536023ab7667a5977bc560dad19382e59680d07f2a4a4b",
+    "source": {
+      "object_id": "333990",
+      "url": "https://images.metmuseum.org/CRDImages/dp/web-large/DP-42747-001.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333990",
+      "sha256": "ed9daaae21779f6097dae943c029fc96224b60e97c817362c499838382ee6264",
+      "license": "CC0-1.0",
+      "title": "Moulin Rouge: La Goulue",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:08.128427+00:00"
+    }
+  },
+  {
+    "work": "7e69b981e680f889",
+    "split": "dev",
+    "genre": "版画と素描",
+    "kind": "real_static_art",
+    "file": "7e69b981e680f889.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "1ab22b5417d46d00923134d58ddd8359bfc155de978c9e61f0a5c13e621d2fe6",
+    "source": {
+      "object_id": "333813",
+      "url": "https://images.metmuseum.org/CRDImages/dp/web-large/DP805813.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+      "sha256": "22ee3b1778e0a3b50ce37cf7980bba0afb666fe9c7a8cacd90e1e740783ee4a1",
+      "license": "CC0-1.0",
+      "title": "Édouard Manet, Seated, Holding His Hat",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:07.116309+00:00"
+    }
+  },
+  {
+    "work": "78629d822fe0506a",
+    "split": "dev",
+    "genre": "写真",
+    "kind": "real_static_art",
+    "file": "78629d822fe0506a.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "50145ce87d5aec5f62dde8b21345d581ca588cb581d5e218df5ba27d71c5e316",
+    "source": {
+      "object_id": "261941",
+      "url": "https://images.metmuseum.org/CRDImages/ph/web-large/DP223650.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/261941",
+      "sha256": "9796b096b9ef9cfebc80aac22cdd48655199b6ea5d0aa34729da1ca37aa90d41",
+      "license": "CC0-1.0",
+      "title": "[The Great Wave, Sète]",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:04.155998+00:00"
+    }
+  },
+  {
+    "work": "fb5b3cfb3d532f12",
+    "split": "dev",
+    "genre": "写真",
+    "kind": "real_static_art",
+    "file": "fb5b3cfb3d532f12.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "2183a33b2af30ceb799497adc597cf7e2e894190369397f999ad18e8b739075e",
+    "source": {
+      "object_id": "262612",
+      "url": "https://images.metmuseum.org/CRDImages/ph/web-large/DT1173.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/262612",
+      "sha256": "1335f9f03804ce6d18472b6439ae222ac78612600b158135a93265731864e7b5",
+      "license": "CC0-1.0",
+      "title": "View on the Columbia, Cascades",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:04.635085+00:00"
+    }
+  },
+  {
+    "work": "e35870b5a0bd1dea",
+    "split": "dev",
+    "genre": "写真",
+    "kind": "real_static_art",
+    "file": "e35870b5a0bd1dea.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "b42fb66a58bc7ab2774658e0783abcd68258c8da3d7dde1cefe62406b1943b0a",
+    "source": {
+      "object_id": "265556",
+      "url": "https://images.metmuseum.org/CRDImages/ph/web-large/DP204586.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/265556",
+      "sha256": "d93e85476833ff893d245fc087362afe60a7cc0fde81fdcf8679e6dd781a2bdb",
+      "license": "CC0-1.0",
+      "title": "Penny Picture Display, Savannah",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:05.748010+00:00"
+    }
+  },
+  {
+    "work": "2ec0cccff895307a",
+    "split": "dev",
+    "genre": "写真",
+    "kind": "real_static_art",
+    "file": "2ec0cccff895307a.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "77c6f44f48be0d898c656f6bb7ea5a9ca3e00de1953249e4a23ae57a0ba25243",
+    "source": {
+      "object_id": "265726",
+      "url": "https://images.metmuseum.org/CRDImages/ph/web-large/DT1158.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/265726",
+      "sha256": "e33a6dd5d1aa0f94f2e365c2f3a4958fe894cc9397afc074318649da81963074",
+      "license": "CC0-1.0",
+      "title": "[Flower Study, Rose of Sharon]",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:06.221285+00:00"
+    }
+  },
+  {
+    "work": "988c194e24dd9aa8",
+    "split": "dev",
+    "genre": "武具",
+    "kind": "real_static_art",
+    "file": "988c194e24dd9aa8.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "13917037932284388ad1364e259edca046e3794fd67c3034f9602acfe9f1ea84",
+    "source": {
+      "object_id": "21940",
+      "url": "https://images.metmuseum.org/CRDImages/aa/web-large/DP282465.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/21940",
+      "sha256": "ec69d76d7a493263a5d6d0fa49ffe95f789360cda6d1769b69c70e1702b35fe3",
+      "license": "CC0-1.0",
+      "title": "Crossbow of Count Ulrich V of Württemberg (1413–1480)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:54.269290+00:00"
+    }
+  },
+  {
+    "work": "849e86cc758d79dd",
+    "split": "dev",
+    "genre": "武具",
+    "kind": "real_static_art",
+    "file": "849e86cc758d79dd.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "befc5cd2184e91e7b3a45759cc324cdffddc20407a41321286051000764c9d0a",
+    "source": {
+      "object_id": "22860",
+      "url": "https://images.metmuseum.org/CRDImages/aa/web-large/DP237081.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/22860",
+      "sha256": "8613a5d004fa9e5dc397fce64ff34a0751e7ef3cf1272dc285da99344c12c493",
+      "license": "CC0-1.0",
+      "title": "Sallet in the Shape of a Lion's Head",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:54.676909+00:00"
+    }
+  },
+  {
+    "work": "57ae62e6c5a19999",
+    "split": "dev",
+    "genre": "武具",
+    "kind": "real_static_art",
+    "file": "57ae62e6c5a19999.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "7e947778460b9f5efddbe539e28d00ae99e8c0c02fd786a97cda24ea9e25f100",
+    "source": {
+      "object_id": "23944",
+      "url": "https://images.metmuseum.org/CRDImages/aa/web-large/DP-12881-007.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/23944",
+      "sha256": "2af9e43ee02ff7d8f89999c8e5c9c59cc80cdf7cf7806b7df8d50e8ffceb5c39",
+      "license": "CC0-1.0",
+      "title": "Armor of Emperor Ferdinand I (1503–1564)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:52.017344+00:00"
+    }
+  },
+  {
+    "work": "a6be6cb073efbfba",
+    "split": "dev",
+    "genre": "武具",
+    "kind": "real_static_art",
+    "file": "a6be6cb073efbfba.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "5a6df16dd7c15bf6e7c231b7b99f071833fd6200fd851ef0607eb8e278926f00",
+    "source": {
+      "object_id": "21943",
+      "url": "https://images.metmuseum.org/CRDImages/aa/web-large/LC-04_3_52-001-2.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/21943",
+      "sha256": "df2ae2c51092857d2f6a13fc8e49b98a6181091cfd96b8194823e536cfb1cad0",
+      "license": "CC0-1.0",
+      "title": "Rapier",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:55.178608+00:00"
+    }
+  },
+  {
+    "work": "97b9544aa69c6be1",
+    "split": "dev",
+    "genre": "楽器",
+    "kind": "real_static_art",
+    "file": "97b9544aa69c6be1.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "fea34aabd4d38ab4f3fd1783a78cacaca65b8f80db12e38bfd40f7a678fd0778",
+    "source": {
+      "object_id": "501788",
+      "url": "https://images.metmuseum.org/CRDImages/mi/web-large/DP300941.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/501788",
+      "sha256": "92f2316a8c143164d2095222255b023e07ef1e4a7722c5d54518bbd45c9c2d1b",
+      "license": "CC0-1.0",
+      "title": "Grand Piano",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:55.613453+00:00"
+    }
+  },
+  {
+    "work": "41f4abb3c5fc1d9a",
+    "split": "dev",
+    "genre": "楽器",
+    "kind": "real_static_art",
+    "file": "41f4abb3c5fc1d9a.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "dfcc44b25cfdf4a68eae0872edbd5d2e2b452a28e5f5e1f7157bc7d306269090",
+    "source": {
+      "object_id": "503615",
+      "url": "https://images.metmuseum.org/CRDImages/mi/web-large/DP218094.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503615",
+      "sha256": "8b4f5262e76781400bad63837da80d99bf47b8d009c347e1e4d8a2c95cf916da",
+      "license": "CC0-1.0",
+      "title": "Bassoon",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:56.194639+00:00"
+    }
+  },
+  {
+    "work": "c74abc97138198b3",
+    "split": "dev",
+    "genre": "楽器",
+    "kind": "real_static_art",
+    "file": "c74abc97138198b3.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "4a21a98035722b77a7c3ef51e5293e4468a846e8252390413d6d2f0e77e8b092",
+    "source": {
+      "object_id": "503219",
+      "url": "https://images.metmuseum.org/CRDImages/mi/web-large/DP331229.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503219",
+      "sha256": "0e6787d535a2e0103213d82979d87229bc24b709a645e47fd4fe791ab21b3116",
+      "license": "CC0-1.0",
+      "title": "Division Viol",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:56.562131+00:00"
+    }
+  },
+  {
+    "work": "3d09c6171fc27054",
+    "split": "dev",
+    "genre": "楽器",
+    "kind": "real_static_art",
+    "file": "3d09c6171fc27054.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "82d201efb08cbb5a6723cb71fef768fe8770b7006740a2f382fe5935cca2e6f1",
+    "source": {
+      "object_id": "505626",
+      "url": "https://images.metmuseum.org/CRDImages/mi/web-large/DP148476.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/505626",
+      "sha256": "46fc923f891a4f9fe62a7ea1b4780a7aa5caa62c06266acabe46966b303bc9b1",
+      "license": "CC0-1.0",
+      "title": "Koto (箏)",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:57.953483+00:00"
+    }
+  },
+  {
+    "work": "4c490f20788e3556",
+    "split": "dev",
+    "genre": "古代造形",
+    "kind": "real_static_art",
+    "file": "4c490f20788e3556.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "1ce1d5d984b6af709423b2938cade12cc091b4747e7d4a897e26fcfc737ea428",
+    "source": {
+      "object_id": "544227",
+      "url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP248993.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544227",
+      "sha256": "964dd9aa3bc9e498894a97f8c6bc53cfa299587917fe699c894f2f08a0c174d5",
+      "license": "CC0-1.0",
+      "title": "Hippopotamus (\"William\")",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:47.208484+00:00"
+    }
+  },
+  {
+    "work": "b67ed2a4cf8cbbb2",
+    "split": "dev",
+    "genre": "古代造形",
+    "kind": "real_static_art",
+    "file": "b67ed2a4cf8cbbb2.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "3c9e4401596dafc1e5d7c40000cd8def8a353aabfb57bdd44df650c863cdd8f1",
+    "source": {
+      "object_id": "544442",
+      "url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP-24216-003.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544442",
+      "sha256": "a558f285c3ad27327c48a7b28875553a61bfc7c4938ce8bb12316fdfc0913140",
+      "license": "CC0-1.0",
+      "title": "Sphinx of Hatshepsut",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:44.528790+00:00"
+    }
+  },
+  {
+    "work": "4506a5553ac4b218",
+    "split": "dev",
+    "genre": "古代造形",
+    "kind": "real_static_art",
+    "file": "4506a5553ac4b218.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "f3f178708ff1ce6c709c4719b8b8d63116bb6d00567aac6f32635476caf0a7df",
+    "source": {
+      "object_id": "544680",
+      "url": "https://images.metmuseum.org/CRDImages/eg/web-large/DT11781.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544680",
+      "sha256": "a89648d95df84d6c649648ed77a1d5f2d4659a5c9810c8ecbe28c44d9cca4f47",
+      "license": "CC0-1.0",
+      "title": "Pair of Clappers",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:46.808876+00:00"
+    }
+  },
+  {
+    "work": "ae528ceab3855598",
+    "split": "dev",
+    "genre": "古代造形",
+    "kind": "real_static_art",
+    "file": "ae528ceab3855598.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "6ceef20ae3acc6220a2c7e80b03d342e86fc33543175196449cc391500b98ffc",
+    "source": {
+      "object_id": "544232",
+      "url": "https://images.metmuseum.org/CRDImages/eg/web-large/DT531.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/544232",
+      "sha256": "1e6f67781df2fc8a35f97b41d77da0e1655b4e8339b969f6bd46d50d4152ce41",
+      "license": "CC0-1.0",
+      "title": "Pectoral and Necklace of Sithathoryunet with the Name of Senwosret II",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:48.340815+00:00"
+    }
+  },
+  {
+    "work": "42fb2c2c0552fbbd",
+    "split": "dev",
+    "genre": "染織",
+    "kind": "real_static_art",
+    "file": "42fb2c2c0552fbbd.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "50dbf342cbe836a16908dc9242c27f79c1876aba561b8677434a202e896ae65c",
+    "source": {
+      "object_id": "45410",
+      "url": "https://images.metmuseum.org/CRDImages/as/web-large/185516.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45410",
+      "sha256": "f08bc0516c922360c89aabfa9f9a70792b49af5965c8b8044d585db03884e1d7",
+      "license": "CC0-1.0",
+      "title": "Piece of Cloth for Kimono with Pattern of Round Fans (Uchiwa), Bamboo, and Interrupted Stripes",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:40.150771+00:00"
+    }
+  },
+  {
+    "work": "1bebcb6a1fa56e49",
+    "split": "dev",
+    "genre": "染織",
+    "kind": "real_static_art",
+    "file": "1bebcb6a1fa56e49.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "5fbcba67c453fc503a37f23c704da259193fbce418a717040a51359d477dfa5b",
+    "source": {
+      "object_id": "45407",
+      "url": "https://images.metmuseum.org/CRDImages/as/web-large/185510.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/45407",
+      "sha256": "c762319bbab7998c54d7bdf448b5221db39648d2cef457421a31df259b811898",
+      "license": "CC0-1.0",
+      "title": "Piece of Cloth for Kimono with Pattern of Cherry Blossoms, Floral Medallions, Birds, and Vertical Splashes",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:06:41.448465+00:00"
+    }
+  },
+  {
+    "work": "1069d5f6a66dde43",
+    "split": "dev",
+    "genre": "染織",
+    "kind": "real_static_art",
+    "file": "1069d5f6a66dde43.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "028afe6f593d2cbec688c6b6098d24d6d2023145785955633473177e968e8b0c",
+    "source": {
+      "object_id": "445297",
+      "url": "https://images.metmuseum.org/CRDImages/is/web-large/wb-08.167.1.JPG",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/445297",
+      "sha256": "4bc540674c81003d7587cb45f2bbb3cb107d4d6595832b41222cdc34cf28e97e",
+      "license": "CC0-1.0",
+      "title": "'Lotto' Carpet",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:11.939850+00:00"
+    }
+  },
+  {
+    "work": "1a496ce286638445",
+    "split": "dev",
+    "genre": "染織",
+    "kind": "real_static_art",
+    "file": "1a496ce286638445.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "42363920d24acf5a87750df9127100f4cd3dfe992ea42be4d848a8cfcf69ebe6",
+    "source": {
+      "object_id": "463188",
+      "url": "https://images.metmuseum.org/CRDImages/md/web-large/DP-41340-029.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/463188",
+      "sha256": "f4dfd64784fd5fe7c5976971ec16d286df37239edf435a1a13a736d33873a1d6",
+      "license": "CC0-1.0",
+      "title": "Courtiers in a Rose Garden: A Lady and Two Gentlemen",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:12.398991+00:00"
+    }
+  },
+  {
+    "work": "8f1c797f053a5031",
+    "split": "dev",
+    "genre": "工芸",
+    "kind": "real_static_art",
+    "file": "8f1c797f053a5031.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "02fce8809fa81383682cea9493789716c50cbf76cbc496140b16486db0be27fb",
+    "source": {
+      "object_id": "444408",
+      "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP170386.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/444408",
+      "sha256": "4a7c80c525f478d555762e307c70076c5cf15abed29379eeb59a5a58adcee07f",
+      "license": "CC0-1.0",
+      "title": "Astrolabe of ‘Umar ibn Yusuf ibn ‘Umar ibn ‘Ali ibn Rasul al-Muzaffari",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:09.920189+00:00"
+    }
+  },
+  {
+    "work": "bb476b4a1c79dba0",
+    "split": "dev",
+    "genre": "工芸",
+    "kind": "real_static_art",
+    "file": "bb476b4a1c79dba0.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "85aa71d7d74c245d31893e58a71b52074f8312dddd0e9b6ebb32e5ac3aab3282",
+    "source": {
+      "object_id": "444540",
+      "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP170388.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/444540",
+      "sha256": "ac2486171988d1de1547c7e7a5e8744f2a84d44c36b0065aa29e3900e4eb23d1",
+      "license": "CC0-1.0",
+      "title": "Brazier of Rasulid Sultan al-Malik al-Muzaffar Shams al-Din Yusuf ibn 'Umar",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:10.360334+00:00"
+    }
+  },
+  {
+    "work": "9bb080d5baa25e4f",
+    "split": "dev",
+    "genre": "工芸",
+    "kind": "real_static_art",
+    "file": "9bb080d5baa25e4f.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "0ebd6654cb92805c4a71a509b51935d3e5d49deadbb5073e008f735d9e504d84",
+    "source": {
+      "object_id": "444607",
+      "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP235038.JPG",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/444607",
+      "sha256": "b22ba1eaa6f42c34856d141c9a5078f9b471a8545ebbe1cd856a4a742afc7350",
+      "license": "CC0-1.0",
+      "title": "Dragon-Handled Jug with Inscription",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:10.794678+00:00"
+    }
+  },
+  {
+    "work": "77c6c3b1665b6130",
+    "split": "dev",
+    "genre": "工芸",
+    "kind": "real_static_art",
+    "file": "77c6c3b1665b6130.json",
+    "questions": 3,
+    "abstain": 1,
+    "sha256": "fa5b61411b618f66be228f2fb2b86c09fcc008846b2e5777322ac10a44968f29",
+    "source": {
+      "object_id": "444897",
+      "url": "https://images.metmuseum.org/CRDImages/is/web-large/DP170362.jpg",
+      "source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/444897",
+      "sha256": "99d48f0b7766cbd856907f2905a574a6e1d7f56747612a3db1fef8398a855217",
+      "license": "CC0-1.0",
+      "title": "Tile with Floral and Cloud-band Design",
+      "terms": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "acquired": "2026-12-18T12:07:11.552654+00:00"
+    }
+  },
+  {
+    "work": "d9097589fe3d404f",
+    "split": "dev",
+    "genre": "戦略",
+    "kind": "synthetic_environment",
+    "file": "d9097589fe3d404f.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "7807025ea03e011d528d3da58ce2727a1d1d16ed244ccfaedc5f1e5db8d2dc30",
+    "source": {
+      "url": "scenes.tsv#L1",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "419c75adbb367e9a",
+    "split": "dev",
+    "genre": "経営",
+    "kind": "synthetic_environment",
+    "file": "419c75adbb367e9a.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "26b231c0ed1ce60b45520eda77a9a40017b78cede790f4c7e12dc3e0afa030cd",
+    "source": {
+      "url": "scenes.tsv#L2",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "eb1c172b1db70199",
+    "split": "dev",
+    "genre": "探索",
+    "kind": "synthetic_environment",
+    "file": "eb1c172b1db70199.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "9ead800df442a66034dc3b294e6d387eb9977a0836bdbe73b492c30fbc9e477b",
+    "source": {
+      "url": "scenes.tsv#L3",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "5b8de79ba69f104d",
+    "split": "dev",
+    "genre": "パズル",
+    "kind": "synthetic_environment",
+    "file": "5b8de79ba69f104d.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "7cd8e2157cf7a2efc26466a65b14db95b91ad952fc602e26ed8626f77aeb1697",
+    "source": {
+      "url": "scenes.tsv#L4",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "c800006574ce5fb7",
+    "split": "dev",
+    "genre": "科学実習",
+    "kind": "synthetic_environment",
+    "file": "c800006574ce5fb7.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "a72774bd841cc6d847ca21031a6ec78a7257dd3671ec047bc8cc4e457944bec6",
+    "source": {
+      "url": "scenes.tsv#L5",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "d924e69f3004f259",
+    "split": "dev",
+    "genre": "数学教材",
+    "kind": "synthetic_environment",
+    "file": "d924e69f3004f259.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "f2647e3200d97aaccc0be246d8f9670d9fab20c8d792907f5bcea5aad0581cc4",
+    "source": {
+      "url": "scenes.tsv#L6",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "370fc01d7d256a6f",
+    "split": "dev",
+    "genre": "共同調査",
+    "kind": "synthetic_environment",
+    "file": "370fc01d7d256a6f.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "930a03cb55e997a38cd9bac92b3f44423b80d492ee564f1afb15d1719b60bdde",
+    "source": {
+      "url": "scenes.tsv#L7",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "d4370f6df5db1bd0",
+    "split": "dev",
+    "genre": "日常作業",
+    "kind": "synthetic_environment",
+    "file": "d4370f6df5db1bd0.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "41db1f003722b7031cebf97d87c9ae675d57c6b5026e5a459edcba3ae7fb0cd2",
+    "source": {
+      "url": "scenes.tsv#L8",
+      "source": "build.py:story",
+      "acquired": "2026-12-18 UTC",
+      "license": "project-original",
+      "terms": "Engawa evaluation only; no training or external redistribution grant"
+    }
+  },
+  {
+    "work": "db2b81480a2ba7ac",
+    "split": "dev",
+    "genre": "英語朗読",
+    "kind": "recording_composite",
+    "file": "db2b81480a2ba7ac.json",
+    "questions": 40,
+    "abstain": 8,
+    "sha256": "a01974a25b8e9b50cb8296e55ec0ba645287a8b5cdf85875dee6082a9c6b26de",
+    "source": {
+      "source": "audio_sources.json",
+      "license": "CC-BY-4.0",
+      "terms": "See per-clip credit and changes in audio_sources.json",
+      "sha256": "422c2dc5dbc86198e716cb7333f4cb2e97ab8d1f9b47e3e7ab812826578ad5ce"
+    }
+  }
+]

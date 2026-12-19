@@ -1,0 +1,302 @@
+{
+  "260-123286-0000.flac": {
+    "sha256": "d654a43d06f0e8b586b525e8ec83d6e3c0dc83c3f4742f8e25fd291db77248b3",
+    "acquired": "2026-12-18T12:14:49.249074+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0000.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123286-0001.flac": {
+    "sha256": "482a025752a99bedf0d539c055c80c1f0396f3f0b0094fd1d3ff89b3d26beb9e",
+    "acquired": "2026-12-18T12:14:49.252517+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0001.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123286-0003.flac": {
+    "sha256": "07a827233cc275019deb9b43f6531d73cdd08f0e6eeb90b660d5511a1500b95b",
+    "acquired": "2026-12-18T12:14:49.253803+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0003.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123286-0005.flac": {
+    "sha256": "4a8782c6fc11289057c003ad243f3127183d25ff6e8fb014c224e89613f639b1",
+    "acquired": "2026-12-18T12:14:49.258288+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0005.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123286-0010.flac": {
+    "sha256": "a63c9f7c7b5f2db68a243cb837bdb48c99e5c141f5ebaec5f0152879f2ea96fb",
+    "acquired": "2026-12-18T12:14:49.253104+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0010.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123286-0013.flac": {
+    "sha256": "7b2aef83c1e01e2b40acc00e0ea153e497320e200d202aee083d06162aec306d",
+    "acquired": "2026-12-18T12:14:49.256830+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123286/260-123286-0013.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0001.flac": {
+    "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+    "acquired": "2026-12-18T12:14:49.242948+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0001.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0005.flac": {
+    "sha256": "17d8069b77c0cafcdc03d98c2754117efd122d40d3f70277e310fdbbfb2869a9",
+    "acquired": "2026-12-18T12:14:49.246089+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0005.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0006.flac": {
+    "sha256": "2f3da7ce72594375ef4aa623e444fe3fa6c04b0b51a1b2acfd9f6a98c3d13392",
+    "acquired": "2026-12-18T12:14:49.243782+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0006.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0008.flac": {
+    "sha256": "5d72083fbfb180e03ff11c5f2a30c7bd6805b684277984ded8b285bedb89286e",
+    "acquired": "2026-12-18T12:14:49.244854+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0008.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0011.flac": {
+    "sha256": "997314429982ad6e76f5e62f074535fb520187b0d03092c7b94cf0e4f07b6ccb",
+    "acquired": "2026-12-18T12:14:49.246542+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0011.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "260-123440-0013.flac": {
+    "sha256": "6dff6f9ce3d325fe2db9ab4348d6a6f55c7599ca6e0ecd7da51f84642566bc5b",
+    "acquired": "2026-12-18T12:14:49.247575+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/260/123440/260-123440-0013.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0005.flac": {
+    "sha256": "c3cb833d025ef4d1c585833afa150c3b360e8a58303d50e0e8e66bc0cab1673a",
+    "acquired": "2026-12-18T12:14:49.236222+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0005.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0007.flac": {
+    "sha256": "f0f12cbe75ff1e245af978031a38cf5b34bc408b18cb5617019d425c451cc7e2",
+    "acquired": "2026-12-18T12:14:49.234116+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0007.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0008.flac": {
+    "sha256": "ad34d071015bb44b3aa347805e273ce1b0e31f2e709fa32243f8c9e2a47d99d9",
+    "acquired": "2026-12-18T12:14:49.238688+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0008.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0009.flac": {
+    "sha256": "b8cb646d6ac672c9a840c6a0093fdd77ec4f95085335e143d67c871ce4ee724d",
+    "acquired": "2026-12-18T12:14:49.231543+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0009.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0010.flac": {
+    "sha256": "3a989f96d32fd414f653e14967ea67b34cbc921ddc94573df45848338205bc85",
+    "acquired": "2026-12-18T12:14:49.233575+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0010.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "5639-40744-0011.flac": {
+    "sha256": "87be092fd8082c51d4e5911412e057ff0a1947822a106b6c25052631bd3c6b75",
+    "acquired": "2026-12-18T12:14:49.230462+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/5639/40744/5639-40744-0011.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0000.flac": {
+    "sha256": "dabb3c79473619bbc9768e13dfb4aaf9e1cc69d6dbad6272b1bdfc1a22d38cce",
+    "acquired": "2026-12-18T12:14:49.200887+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0000.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0002.flac": {
+    "sha256": "6521d55d3303f486f51e59c30fecfb32d8ad325372fbe6e5078742326d74e988",
+    "acquired": "2026-12-18T12:14:49.199829+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0002.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0003.flac": {
+    "sha256": "414761fc394e0e079a3d36e194568e7f1305bf9cda3e057e2357df7727c8558b",
+    "acquired": "2026-12-18T12:14:49.195100+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0003.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0005.flac": {
+    "sha256": "c94db6c040859e6f0fda8f26594d9bcd66e3d55502afa25c70f523398b25b6ce",
+    "acquired": "2026-12-18T12:14:49.197946+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0005.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0007.flac": {
+    "sha256": "cd7d34d576578379ef74fabd2acb2236fc69ff61375325a93254b5448094df11",
+    "acquired": "2026-12-18T12:14:49.196025+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0007.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-76324-0012.flac": {
+    "sha256": "c81b9fa9f8d46c598fe740c930906a413cae7a0d0be1ad884f3d55c2b182aadc",
+    "acquired": "2026-12-18T12:14:49.197384+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/76324/6930-76324-0012.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0002.flac": {
+    "sha256": "b6990014e4c7fa307366e345f6147915afea516e2d8364bbca95acffc130ef9a",
+    "acquired": "2026-12-18T12:14:49.205694+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0002.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0003.flac": {
+    "sha256": "79c9e335928c75acfcae9f98973358bda9dbd108f7518bb62c20d1ca1c2166d8",
+    "acquired": "2026-12-18T12:14:49.207477+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0003.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0006.flac": {
+    "sha256": "8502424401d3089430e4808b8c18d8390f83a7e22382068bc50a384d3fc6feac",
+    "acquired": "2026-12-18T12:14:49.213552+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0006.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0007.flac": {
+    "sha256": "6ee83ff0bef9b5b9701806482ba75614efe7d1ef1bf5540c6732e62bc36a0a49",
+    "acquired": "2026-12-18T12:14:49.204327+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0007.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0008.flac": {
+    "sha256": "c751d64b1354ab192de68d476b5a54c06b6c755cec01e0ebf59a7f68a1628375",
+    "acquired": "2026-12-18T12:14:49.209772+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0008.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  },
+  "6930-81414-0010.flac": {
+    "sha256": "95c0e69d62052ce6b6925216e4746fb1a279bb7badc8cd4a7c642c5c8f0f9d96",
+    "acquired": "2026-12-18T12:14:49.211532+00:00",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+    "member": "LibriSpeech/test-clean/6930/81414/6930-81414-0010.flac",
+    "license": "CC-BY-4.0",
+    "credit": "LibriSpeech (c) 2014 by Vassil Panayotov",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "FLAC to PCM, excerpts and paired mix"
+  }
+}

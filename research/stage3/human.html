@@ -1,0 +1,67 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:">
+<title>Engawa 共同視聴の比較</title>
+<style>
+body{background:#f5f4ef;color:#193737;font:16px/1.6 system-ui;max-width:900px;margin:auto;padding:22px}
+h1{font-size:25px}fieldset,article{border:1px solid #b7c8c1;padding:16px;background:white;border-radius:12px;margin:12px 0}
+input,button,select{font:inherit;padding:7px;max-width:100%}button{background:#17564e;color:white;border:0;border-radius:6px;cursor:pointer}
+label{display:block;margin:8px 0}video{max-width:100%;max-height:320px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:8px;margin:6px 0}
+.row select{width:100%}#scene{font-weight:bold}#msg{color:#95442d}
+</style>
+<h1>共同視聴の反応を比べる</h1>
+<fieldset><legend>評価の準備</legend>
+<label>匿名の評価者コード <input id="who" maxlength="40" autocomplete="off"></label>
+<label>配布された比較用JSON <input type="file" id="file" accept=".json"></label>
+<label>任意のローカル映像 <input id="clip" type="file" accept="video/*"></label>
+<video id="video" hidden controls></video></fieldset>
+<p id="msg" role="status"></p>
+<form hidden id="panel"><strong id="count"></strong><article id="scene"></article>
+<article id="a"></article><article id="b"></article>
+<p>1 はまったく当てはまらない、5 はとてもよく当てはまる。判断できない項目は「対象外」。</p>
+<div class="row"><b>観点</b><b>A</b><b>B</b></div><div id="grid"></div>
+<label>一緒に体験したいのは <select required id="vote"><option value="">選択</option><option>A</option><option>B</option><option>同等</option><option>判断不能</option></select></label>
+<button>記録して次へ</button></form>
+<button id="save" disabled>記録を端末に保存</button>
+<p>送信機能はありません。ページを閉じる前に保存してください。</p>
+<script>
+const el=id=>document.getElementById(id)
+const dims=['自然に感じる','一緒に見ている感覚がある','状況に合う','感情の強さが適切','発話する・控える判断が適切','非言語表現が魅力的','タイミングがよい','邪魔にならない','記憶が正確','また一緒に使いたい']
+let data=[],answers=[],url
+el('clip').onchange=()=>{
+ if(url)URL.revokeObjectURL(url)
+ const f=el('clip').files[0]
+ if(f){el('video').src=url=URL.createObjectURL(f);el('video').hidden=false}
+}
+function show(){
+ const item=data[answers.length];el('panel').hidden=!item
+ if(!item){el('msg').textContent='全項目を記録しました。保存してください。';return}
+ el('panel').reset();el('count').textContent=(answers.length+1)+' / '+data.length
+ el('scene').textContent=item.scene;el('a').textContent='A　'+item.choices[0];el('b').textContent='B　'+item.choices[1]
+ el('grid').replaceChildren()
+ for(const d of dims){
+ const row=document.createElement('div');row.className='row'
+ const t=document.createElement('span');t.textContent=d;row.append(t)
+ for(const arm of ['A','B']){
+ const s=document.createElement('select');s.required=true;s.setAttribute('aria-label',arm+' '+d)
+ for(const v of ['','1','2','3','4','5','対象外'])s.add(new Option(v||'選択',v))
+ row.append(s)}
+ el('grid').append(row)}
+}
+el('file').onchange=async()=>{
+ try{data=JSON.parse(await el('file').files[0].text())
+ if(!Array.isArray(data)||!data.length||!data.every(x=>x.id&&x.scene&&Array.isArray(x.choices)&&x.choices.length===2))throw Error()
+ el('msg').textContent='';show()}catch{el('panel').hidden=true;el('msg').textContent='比較用JSONを確認してください。'}
+}
+el('panel').onsubmit=e=>{
+ e.preventDefault();const r=el('who').value.trim()
+ if(!r){el('msg').textContent='匿名コードが必要です。';return}
+ const cells=[...el('grid').querySelectorAll('select')].map(s=>s.value==='対象外'?null:Number(s.value))
+ answers.push({type:'human',rater:r,id:data[answers.length].id,vote:el('vote').value,ratings:dims.map((d,i)=>[d,cells[2*i],cells[2*i+1]])})
+ el('save').disabled=false;el('who').disabled=el('file').disabled=true
+ el('video').pause();el('video').removeAttribute('src');el('video').hidden=true;el('clip').value='';el('msg').textContent='';show()
+}
+el('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers)],{type:'application/json'}))
+ a.download='human-ratings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script></html>

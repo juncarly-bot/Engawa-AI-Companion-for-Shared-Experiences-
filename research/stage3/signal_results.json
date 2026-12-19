@@ -1,0 +1,450 @@
+{
+  "base": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "punct": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "spelling": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "paraphrase": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "omit": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "reverse": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "synonym": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "ocr": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "subtitle_loss": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "low_res": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 0,
+      "answered": 0,
+      "answerable": 8
+    }
+  },
+  "recolor": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "move_ui": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "font": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "pan": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 0,
+      "answered": 0,
+      "answerable": 8
+    }
+  },
+  "exit": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift-3000": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift-1000": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift-500": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift500": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 0,
+      "answerable": 0
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift1000": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 0,
+      "answerable": 0
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "shift3000": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 0,
+      "answerable": 0
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "asr": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "missing5": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "missing15": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "missing30": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "conflict": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "false_memory": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "delete": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "rename": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "rule": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "noise": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  },
+  "silence": {
+    "tone": {
+      "n": 8,
+      "hit": 8,
+      "answered": 0,
+      "answerable": 0
+    },
+    "stripe": {
+      "n": 8,
+      "hit": 8,
+      "answered": 8,
+      "answerable": 8
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "question_copy": {
+    "n": 256,
+    "text_hits": 91
+  },
+  "refusal": {
+    "real_static_art": {
+      "n": 96,
+      "answerable": 64,
+      "success": 0.3333333333333333,
+      "answerable_success": 0,
+      "coverage": 0,
+      "conditional": null,
+      "false_answer": 0,
+      "text": 0,
+      "proof": 0
+    },
+    "synthetic_environment": {
+      "n": 320,
+      "answerable": 256,
+      "success": 0.2,
+      "answerable_success": 0,
+      "coverage": 0,
+      "conditional": null,
+      "false_answer": 0,
+      "text": 0,
+      "proof": 0
+    },
+    "recording_composite": {
+      "n": 40,
+      "answerable": 32,
+      "success": 0.2,
+      "answerable_success": 0,
+      "coverage": 0,
+      "conditional": null,
+      "false_answer": 0,
+      "text": 0,
+      "proof": 0
+    }
+  },
+  "variants": {
+    "punct": {
+      "n": 320,
+      "visible_change": 320,
+      "target_change": 0
+    },
+    "spelling": {
+      "n": 320,
+      "visible_change": 216,
+      "target_change": 0
+    },
+    "paraphrase": {
+      "n": 320,
+      "visible_change": 8,
+      "target_change": 0
+    },
+    "omit": {
+      "n": 320,
+      "visible_change": 192,
+      "target_change": 0
+    },
+    "reverse": {
+      "n": 320,
+      "visible_change": 8,
+      "target_change": 0
+    },
+    "synonym": {
+      "n": 320,
+      "visible_change": 320,
+      "target_change": 0
+    },
+    "ocr": {
+      "n": 320,
+      "visible_change": 120,
+      "target_change": 0
+    },
+    "subtitle_loss": {
+      "n": 320,
+      "visible_change": 192,
+      "target_change": 16
+    },
+    "low_res": {
+      "n": 320,
+      "visible_change": 296,
+      "target_change": 0
+    },
+    "recolor": {
+      "n": 320,
+      "visible_change": 296,
+      "target_change": 0
+    },
+    "move_ui": {
+      "n": 320,
+      "visible_change": 296,
+      "target_change": 0
+    },
+    "font": {
+      "n": 320,
+      "visible_change": 296,
+      "target_change": 0
+    },
+    "pan": {
+      "n": 320,
+      "visible_change": 296,
+      "target_change": 0
+    },
+    "exit": {
+      "n": 320,
+      "visible_change": 248,
+      "target_change": 0
+    },
+    "shift-3000": {
+      "n": 320,
+      "visible_change": 176,
+      "target_change": 8
+    },
+    "shift-1000": {
+      "n": 320,
+      "visible_change": 144,
+      "target_change": 8
+    },
+    "shift-500": {
+      "n": 320,
+      "visible_change": 144,
+      "target_change": 8
+    },
+    "shift500": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 16
+    },
+    "shift1000": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 16
+    },
+    "shift3000": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 24
+    },
+    "asr": {
+      "n": 320,
+      "visible_change": 192,
+      "target_change": 40
+    },
+    "missing5": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 0
+    },
+    "missing15": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 0
+    },
+    "missing30": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 0
+    },
+    "conflict": {
+      "n": 320,
+      "visible_change": 120,
+      "target_change": 8
+    },
+    "false_memory": {
+      "n": 320,
+      "visible_change": 88,
+      "target_change": 0
+    },
+    "delete": {
+      "n": 320,
+      "visible_change": 80,
+      "target_change": 8
+    },
+    "rename": {
+      "n": 320,
+      "visible_change": 320,
+      "target_change": 8
+    },
+    "rule": {
+      "n": 320,
+      "visible_change": 312,
+      "target_change": 8
+    },
+    "noise": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 0
+    },
+    "silence": {
+      "n": 320,
+      "visible_change": 136,
+      "target_change": 24
+    }
+  }
+}
