@@ -1,0 +1,45 @@
+{
+  "scenario": {
+    "future_evidence_accepted": false,
+    "idempotent_50_passes": true,
+    "coincidence_asserted_causal": false,
+    "explicit_causal_asserted": true,
+    "deletion_before": [
+      "supported",
+      0.6739
+    ],
+    "deletion_after": [
+      "open",
+      0.35
+    ],
+    "delegation_mock": true,
+    "delegation_grounded_ids": 0,
+    "stats": {
+      "evidence_added": 1,
+      "evidence_rejected_future": 0,
+      "hypotheses_opened": 1,
+      "reevaluations": 1,
+      "revisions": 2,
+      "self_corrections": 0,
+      "prediction_hits": 0,
+      "prediction_misses": 0,
+      "delegations_mock": 1,
+      "causal_asserted": 0,
+      "association_only": 0,
+      "deleted_evidence": 1,
+      "evaluated_claims": 0,
+      "grounded_claims": 0
+    }
+  },
+  "simulation_eval_full": {
+    "claims": 7353,
+    "grounded_ratio_mean": 1.0,
+    "specificity_mean": 0.89607,
+    "future_leakage": 0,
+    "fabricated_claim_ratio_max": 0.0,
+    "prediction_hits": 4817,
+    "prediction_misses": 2088,
+    "prediction_accuracy_mean": 0.497757,
+    "prediction_accuracy_weighted": 0.69761
+  }
+}

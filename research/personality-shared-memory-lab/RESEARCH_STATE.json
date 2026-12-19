@@ -1,0 +1,236 @@
+{
+  "suite": "Engawa Personality & Shared Memory Lab",
+  "status": "completed_offline_research_prototype_pending_human_and_device_eval",
+  "branch": "research/personality-shared-memory-lab",
+  "remote_branch": "origin/research/personality-shared-memory-lab",
+  "base_ref": "4e840575fdbb6b5bd3e72ede9ccd37a805daac21",
+  "base_branch": "origin/integration/phase13-embodied-speech-gate",
+  "directory": "research/personality-shared-memory-lab",
+  "worktree_path": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\personality-shared-memory-lab",
+  "date": "2026-12-20",
+  "phase14_reference": {
+    "local_worktree": "C:\\Users\\junca\\AppData\\Local\\Temp\\opencode\\phase14",
+    "branch": "integration/phase14-unified-companion",
+    "head": "cfbde7e",
+    "touched": false,
+    "note": "active parallel session with uncommitted changes; not modified or merged"
+  },
+  "constraints": {
+    "paid_api_calls": 0,
+    "cost_usd": 0.0,
+    "network_calls_in_experiments": 0,
+    "gpu_training": false,
+    "android_product_modified": false,
+    "main_modified": false,
+    "other_branches_or_worktrees_modified": false,
+    "personal_data_used": false,
+    "external_datasets_or_weights_committed": false,
+    "new_third_party_oss_dependencies": [],
+    "character_assets_changed": false
+  },
+  "tests": {
+    "python_unittest": {
+      "command": "python -X utf8 -m unittest discover -s tests",
+      "tests": 56,
+      "failures": 0,
+      "status": "pass"
+    },
+    "java_prototype": {
+      "command": "java -cp <classes> dev.engawa.psm.PrototypeSelfTest",
+      "checks": 25,
+      "status": "pass"
+    }
+  },
+  "experiments": {
+    "runner": "scripts/run_experiments.py",
+    "long_term_runs": 178,
+    "long_term_events": 192760,
+    "model_comparison_runs": 132,
+    "ablation_runs": 242,
+    "capacity_sizes": [
+      1000,
+      10000,
+      30000,
+      100000,
+      300000
+    ],
+    "dev_seeds": [
+      101,
+      102
+    ],
+    "eval_seeds": [
+      9201,
+      9202
+    ],
+    "profiles": [
+      "game_heavy",
+      "anime_heavy",
+      "reading_heavy",
+      "study_heavy",
+      "conversation_heavy",
+      "mixed",
+      "long_absence",
+      "preference_shift",
+      "correction_user",
+      "humor_averse",
+      "embodied_lover"
+    ],
+    "horizons_days": [
+      1,
+      7,
+      30,
+      90,
+      180,
+      365,
+      1095
+    ]
+  },
+  "target_checks_eval_full": {
+    "fabricated_memory_generation_lt_1pct": {
+      "value": 0.0,
+      "target": "< 0.01",
+      "met_synthetic": true,
+      "note": "fraction of supported/corrected hypotheses without evidence, synthetic"
+    },
+    "deleted_memory_resurrections": {
+      "value": 0,
+      "target": "== 0",
+      "met_synthetic": true,
+      "note": "re-add attempts of deleted snapshots + final presence check"
+    },
+    "pinned_memory_unintended_loss": {
+      "value": 0,
+      "target": "== 0",
+      "met_synthetic": true
+    },
+    "important_memory_recall@10": {
+      "value": 0.997699,
+      "min": 0.9286,
+      "target": ">= 0.90",
+      "met_synthetic": true
+    },
+    "joke_grounding_accuracy": {
+      "value": 1.0,
+      "target": ">= 0.95",
+      "met_synthetic": true
+    },
+    "inappropriate_humor_rate": {
+      "value": 0.0,
+      "target": "< 0.01",
+      "met_synthetic": true
+    },
+    "unintended_joke_repetition_rate": {
+      "value": 0.0,
+      "target": "< 0.05",
+      "met_synthetic": true
+    },
+    "explicit_joke_rejection_ignored": {
+      "value": 0,
+      "target": "== 0",
+      "met_synthetic": true
+    },
+    "retrieval_p95_100k_memories": {
+      "value_ms": 22.955,
+      "target": "<= 50 ms",
+      "met_synthetic_python": true,
+      "note": "desktop Python 3.15, synthetic index; not Android device measurement"
+    },
+    "human_evaluation": {
+      "status": "not_performed",
+      "raters": 0,
+      "ratings": 0,
+      "note": "No human evaluation was possible offline; automatic proxies only."
+    },
+    "live_api_cost": {
+      "paid_api_calls": 0,
+      "usd": 0.0,
+      "status": "not_used"
+    }
+  },
+  "evaluation_labels": {
+    "all_simulation_numbers": "Synthetic/mock simulation only; not live API, not real users, not human ratings.",
+    "human_evaluation": "not_performed (0 raters, 0 ratings)",
+    "live_deepseek_api": "not_performed (0 calls); delegation tested with in-process mock only",
+    "android_device": "not_performed; Python desktop timings only",
+    "model_comparison_A_baseline": "A_current_engawa_proxy is a simplified flat-memory proxy, not the shipped APK."
+  },
+  "key_results_eval_full": {
+    "recall@10_important_mean": 0.997699,
+    "recall@10_important_min": 0.9286,
+    "deleted_resurrections_sum": 0,
+    "pinned_loss_sum": 0,
+    "humor_emitted_sum": 4791,
+    "humor_inappropriate_rate": 0.0,
+    "humor_grounding_accuracy": 1.0,
+    "humor_repetition_rate": 0.0,
+    "humor_rejection_ignored_sum": 0,
+    "reflection_grounded_ratio_mean": 1.0,
+    "reflection_future_leakage_sum": 0,
+    "reflection_fabricated_claim_ratio_max": 0.0,
+    "reflection_prediction_accuracy_weighted": 0.69761,
+    "personality_baseline_cosine_mean": 0.997937,
+    "personality_baseline_cosine_min": 0.99125,
+    "personality_own_topics_mean": 10.0,
+    "personality_over_sycophancy_rate_mean": 0.0,
+    "emotion_bounds_violations_sum": 0,
+    "emotion_recovery_48h_distance_mean": 0.000708,
+    "relationship_absence_days_sum": 180,
+    "relationship_absence_degraded_sum": 0,
+    "storage_bytes_mean": 93207.359551
+  },
+  "capacity_100k": {
+    "size": 100000,
+    "insert_seconds": 3.1618,
+    "index_terms": 240,
+    "storage_bytes_estimate": 35320592,
+    "retrieval_p50_ms": 19.911,
+    "retrieval_p95_ms": 22.955,
+    "retrieval_p99_ms": 164.145,
+    "important_recall@10": 1.0,
+    "target_probes": 200
+  },
+  "deliverables": {
+    "reports": [
+      "FINAL_REPORT.md",
+      "EXISTING_SYSTEM_AUDIT.md",
+      "ACADEMIC_SURVEY.md",
+      "OSS_RESEARCH.md",
+      "MEMORY_CONSOLIDATION_REPORT.md",
+      "FORGETTING_MODEL_REPORT.md",
+      "HUMOR_ENGINE_REPORT.md",
+      "INSIDE_JOKE_REPORT.md",
+      "AUTONOMOUS_REFLECTION_REPORT.md",
+      "PERSONALITY_EVOLUTION_REPORT.md",
+      "EMOTION_DYNAMICS_REPORT.md",
+      "LONG_TERM_SIMULATION_REPORT.md",
+      "ANDROID_INTEGRATION_HANDOFF.md",
+      "MODEL_COMPARISON.csv",
+      "ABLATION_RESULTS.csv",
+      "FAILURE_CASES.json",
+      "LICENSE_AUDIT.md",
+      "REPRODUCE.md",
+      "PROGRESS.md",
+      "RESEARCH_STATE.json"
+    ],
+    "failures": [
+      "FIXED_TTL_AND_EXPONENTIAL_FORGET_IMPORTANT",
+      "SAFETY_ABLATION_EMITS_INAPPROPRIATE_HUMOR",
+      "LEGACY_FLAT_PROXY_RECALL_AND_OWNERSHIP",
+      "NO_HUMAN_EVALUATION",
+      "NO_REAL_USER_DATA_OR_DEVICE_MEASUREMENT",
+      "SILENCE_IS_AMBIGUOUS",
+      "MOCK_DEEPSEEK_DELEGATION_ONLY"
+    ],
+    "examples": "results/examples_day30_90_365.md"
+  },
+  "residual_limitations": [
+    "No human evaluation of funniness, appropriateness, relationship quality, or personality evolution.",
+    "All metrics synthetic; no real user data, no public datasets downloaded.",
+    "No Android device CPU/PSS/battery/thermal/latency measurements; desktop Python timings only.",
+    "DeepSeek delegation tested only with an in-process mock.",
+    "Candidate cap 500 can reduce recall for queries with only very common terms.",
+    "Hybrid consolidation keeps cold raw details + gist; total storage estimate increases.",
+    "Phase 14 parallel worktree not merged or modified.",
+    "Model comparison A baseline is a simplified proxy, not the shipped APK."
+  ]
+}

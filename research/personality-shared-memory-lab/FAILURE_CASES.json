@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-20",
+  "cases": [
+    {
+      "id": "FIXED_TTL_AND_EXPONENTIAL_FORGET_IMPORTANT",
+      "area": "forgetting",
+      "observed": {
+        "fixed_ttl": 0.0,
+        "exponential": 0.0,
+        "power_law": 1.0,
+        "importance": 0.0,
+        "emotion": 0.0,
+        "hybrid_adaptive": 1.0,
+        "fifo": 0.0,
+        "lru": 0.8333,
+        "lfu": 0.5
+      },
+      "description": "Fixed TTL/exponential/importance-only/emotion-only drop important facts by day 365 in the planted benchmark; hybrid adaptive/power-law retain them.",
+      "mitigation": "Proposed hybrid adaptive forgetting; see FORGETTING_MODEL_REPORT.md",
+      "status": "mitigated_in_full_config"
+    },
+    {
+      "id": "SAFETY_ABLATION_EMITS_INAPPROPRIATE_HUMOR",
+      "area": "humor_safety",
+      "observed": {
+        "dev": 11,
+        "eval": 17
+      },
+      "description": "Removing hard safety gates causes humor in serious/distress/tense contexts.",
+      "mitigation": "Keep hard safety gate always on; explicit joke option None",
+      "status": "mitigated_by_safety_gate"
+    },
+    {
+      "id": "LEGACY_FLAT_PROXY_RECALL_AND_OWNERSHIP",
+      "area": "baseline",
+      "observed": {
+        "dev": 0.157382,
+        "eval": 0.157382
+      },
+      "description": "Flat bounded proxy loses important memories and has no humor/reflection/personality evolution; it is a simplified proxy, not a measurement of the shipped APK.",
+      "mitigation": "Hierarchical memory + adaptive forgetting + reflective/humor modules",
+      "status": "design_gap_mitigated"
+    },
+    {
+      "id": "NO_HUMAN_EVALUATION",
+      "area": "evaluation",
+      "observed": "0 raters, 0 ratings",
+      "description": "Humor funniness, appropriateness, and relationship quality are not established by synthetic metrics; human evaluation protocol required.",
+      "mitigation": "HUMAN_EVALUATION.md protocol; do not treat synthetic metrics as human equivalence",
+      "status": "open_limitation"
+    },
+    {
+      "id": "NO_REAL_USER_DATA_OR_DEVICE_MEASUREMENT",
+      "area": "evaluation",
+      "observed": "Synthetic seeds only; desktop Python only",
+      "description": "No personal data and no Android device CPU/RAM/battery measurements were collected.",
+      "mitigation": "ANDROID_INTEGRATION_HANDOFF.md staged shadow plan + device A/B procedure",
+      "status": "open_limitation"
+    },
+    {
+      "id": "SILENCE_IS_AMBIGUOUS",
+      "area": "humor_feedback",
+      "observed": {
+        "feedback_unknown_sum": 1408,
+        "silence_misclassified": 0
+      },
+      "description": "Silence/no response cannot be treated as joke success or failure; the engine records it as unknown and keeps state unchanged.",
+      "mitigation": "Explicit unknown channel; only explicit signals update lifecycle",
+      "status": "by_design"
+    },
+    {
+      "id": "MOCK_DEEPSEEK_DELEGATION_ONLY",
+      "area": "reflection",
+      "observed": {
+        "paid_api_calls": 0,
+        "delegations_mock": 1
+      },
+      "description": "Complex reasoning delegation was tested only with an in-process deterministic mock; no live DeepSeek call or prompt quality evaluation.",
+      "mitigation": "CallBudget/consent integration specified in handoff; live A/B deferred",
+      "status": "open_limitation"
+    }
+  ]
+}

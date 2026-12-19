@@ -1,0 +1,13 @@
+model,split,runs,profiles,events,recall@10_mean,recall@10_min,memory_records_mean,memory_active_mean,storage_bytes_mean,deleted_resurrections_sum,pinned_loss_sum,humor_emitted_mean,inappropriate_emitted_sum,grounding_accuracy,humor_repetition_rate,rejection_ignored_sum,reflection_grounded_ratio_mean,future_leakage_sum,prediction_accuracy_mean,prediction_accuracy_weighted,personality_baseline_cosine_mean,personality_own_topics_mean,personality_disagreement_topics_mean,over_sycophancy_rate_mean,emotion_bounds_violations_sum,emotion_recovery_48h_distance_mean,relationship_absence_degraded_sum,paid_api_calls,api_cost_usd,wall_seconds_sum
+A_current_engawa_proxy,dev,11,11,9670,0.157382,0.1429,600.0,600.0,204465.727273,0,11,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,0.603
+A_current_engawa_proxy,eval,11,11,9670,0.157382,0.1429,600.0,600.0,204131.363636,0,11,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,0.573
+B_hierarchy_only,dev,11,11,9670,0.0719,0.0714,364.818182,39.363636,170481.818182,0,0,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,0.692
+B_hierarchy_only,eval,11,11,9670,0.0719,0.0714,320.181818,33.636364,149100.181818,0,0,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,0.668
+C_hierarchy_adaptive,dev,11,11,9670,1.0,1.0,274.545455,90.909091,138693.818182,0,0,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,1.15
+C_hierarchy_adaptive,eval,11,11,9670,1.0,1.0,226.090909,81.909091,115699.181818,0,0,0.0,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,1.091
+D_memory_humor,dev,11,11,9670,1.0,1.0,272.0,88.818182,137477.181818,0,0,57.727273,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,1.298
+D_memory_humor,eval,11,11,9670,1.0,1.0,237.0,83.272727,121171.090909,0,0,56.272727,0,1.0,0.0,0,0.0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,1e-06,0,0,0.0,1.312
+E_memory_humor_reflection,dev,11,11,9670,1.0,1.0,278.909091,90.0,140708.090909,0,0,59.090909,0,1.0,0.0,0,1.0,0,0.227273,0.238095,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,1.416
+E_memory_humor_reflection,eval,11,11,9670,1.0,1.0,240.545455,84.363636,122704.363636,0,0,48.181818,0,1.0,0.0,0,1.0,0,0.409091,0.428571,1.0,0.0,0.0,0.0,0,0.0,0,0,0.0,1.328
+F_full_integration,dev,11,11,9670,1.0,1.0,270.909091,87.181818,137086.363636,0,0,59.454545,0,1.0,0.0,0,1.0,0,0.181818,0.190476,0.997801,10.0,1.090909,0.0,0,0.000554,0,0,0.0,1.625
+F_full_integration,eval,11,11,9670,0.993509,0.9286,244.454545,84.727273,124553.636364,0,0,47.363636,0,1.0,0.0,0,1.0,0,0.454545,0.47619,0.997954,10.0,1.272727,0.0,0,0.000535,0,0,0.0,1.538

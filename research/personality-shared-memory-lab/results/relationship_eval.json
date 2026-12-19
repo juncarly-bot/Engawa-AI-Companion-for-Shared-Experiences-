@@ -1,0 +1,47 @@
+{
+  "scenario": {
+    "dimensions_before_absence": {
+      "familiarity": 0.25,
+      "topic_sharedness": 0.2,
+      "humor_receptivity": 0.5,
+      "conversational_closeness": 0.3,
+      "comfort_with_silence": 0.35
+    },
+    "dimensions_after_absences": {
+      "familiarity": 0.25,
+      "topic_sharedness": 0.2,
+      "humor_receptivity": 0.5,
+      "conversational_closeness": 0.3,
+      "comfort_with_silence": 0.35
+    },
+    "absence_degraded_any": false,
+    "guilt_messages": [],
+    "dependency_pressures": [],
+    "independent_topic_update": {
+      "topic_sharedness": 0.7,
+      "humor_receptivity_delta": 0.0,
+      "comfort_delta": 0.0
+    },
+    "offline_capabilities": {
+      "body_reaction": true,
+      "memory_search": true,
+      "reflection": true,
+      "cloud_model": false
+    },
+    "explicit_penalty_frequency_study": 0.6,
+    "can_initiate_study": true,
+    "can_initiate_chat_focus": false,
+    "stats": {
+      "interactions": 0,
+      "absences": 5,
+      "boundaries": 0,
+      "guilt_or_dependency_events": 0,
+      "absence_degradations": 0,
+      "offline_operations_supported": 1
+    }
+  },
+  "simulation_eval_full": {
+    "absence_days": 180,
+    "absence_degraded": 0
+  }
+}

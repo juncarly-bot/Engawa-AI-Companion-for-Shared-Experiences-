@@ -1,0 +1,32 @@
+{
+  "input_facts": 72,
+  "input_episodes": 200,
+  "duplicate_attempts": 20,
+  "before": {
+    "records": 272,
+    "storage_bytes": 109309,
+    "active": 272,
+    "index_terms": 77
+  },
+  "after": {
+    "records": 286,
+    "storage_bytes": 113459,
+    "active": 86,
+    "index_terms": 72
+  },
+  "consolidation": {
+    "semantic_created": 6,
+    "merged": 0,
+    "digests_created": 8
+  },
+  "semantic_records": 6,
+  "digest_records": 8,
+  "archived_detail_records_preserved": 200,
+  "semantic_probe_recall": 1.0,
+  "storage_bytes_ratio": 1.038,
+  "active_records_before": 272,
+  "active_records_after": 86,
+  "active_ratio": 0.3162,
+  "duplicates_suppressed": 20,
+  "note": "Cold archive retains raw detail bodies alongside gists (storage estimate rises); active indexed records shrink. Gist and detail are separated, no raw detail is deleted."
+}

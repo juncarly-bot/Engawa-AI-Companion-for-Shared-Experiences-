@@ -1,0 +1,57 @@
+[
+  {
+    "size": 1000,
+    "insert_seconds": 0.0465,
+    "index_terms": 235,
+    "storage_bytes_estimate": 423226,
+    "retrieval_p50_ms": 0.123,
+    "retrieval_p95_ms": 0.207,
+    "retrieval_p99_ms": 0.287,
+    "important_recall@10": 1.0,
+    "target_probes": 20
+  },
+  {
+    "size": 10000,
+    "insert_seconds": 0.2839,
+    "index_terms": 240,
+    "storage_bytes_estimate": 4045070,
+    "retrieval_p50_ms": 1.895,
+    "retrieval_p95_ms": 2.878,
+    "retrieval_p99_ms": 3.568,
+    "important_recall@10": 1.0,
+    "target_probes": 200
+  },
+  {
+    "size": 30000,
+    "insert_seconds": 0.8014,
+    "index_terms": 240,
+    "storage_bytes_estimate": 11742896,
+    "retrieval_p50_ms": 5.701,
+    "retrieval_p95_ms": 7.872,
+    "retrieval_p99_ms": 8.861,
+    "important_recall@10": 1.0,
+    "target_probes": 200
+  },
+  {
+    "size": 100000,
+    "insert_seconds": 3.1618,
+    "index_terms": 240,
+    "storage_bytes_estimate": 35320592,
+    "retrieval_p50_ms": 19.911,
+    "retrieval_p95_ms": 22.955,
+    "retrieval_p99_ms": 164.145,
+    "important_recall@10": 1.0,
+    "target_probes": 200
+  },
+  {
+    "size": 300000,
+    "insert_seconds": 9.4953,
+    "index_terms": 240,
+    "storage_bytes_estimate": 80731163,
+    "retrieval_p50_ms": 4.234,
+    "retrieval_p95_ms": 5.527,
+    "retrieval_p99_ms": 5.715,
+    "important_recall@10": 1.0,
+    "target_probes": 200
+  }
+]

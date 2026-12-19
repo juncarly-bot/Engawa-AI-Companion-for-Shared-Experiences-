@@ -1,0 +1,111 @@
+{
+  "trace": [
+    {
+      "step": "first_positive",
+      "status": "shared",
+      "use_count": 1
+    },
+    {
+      "step": "use_2",
+      "status": "established",
+      "use_count": 2
+    },
+    {
+      "step": "use_3",
+      "status": "established",
+      "use_count": 3
+    },
+    {
+      "step": "use_4",
+      "status": "overused",
+      "use_count": 4
+    },
+    {
+      "step": "after_rest",
+      "status": "dormant",
+      "use_count": 4
+    },
+    {
+      "step": "revived",
+      "status": "revived",
+      "use_count": 5
+    },
+    {
+      "step": "explicit_reject",
+      "status": "retired"
+    }
+  ],
+  "states_observed": [
+    "dormant",
+    "established",
+    "overused",
+    "retired",
+    "revived",
+    "shared"
+  ],
+  "jokes": 1,
+  "stats": {
+    "seeded": 1,
+    "considered": 5,
+    "proposed": 5,
+    "no_proposal": 0,
+    "blocked_safety": 0,
+    "blocked_grounding": 0,
+    "blocked_repeat": 0,
+    "blocked_rejected": 0,
+    "feedback_positive": 5,
+    "feedback_negative": 0,
+    "feedback_reject": 1,
+    "feedback_unknown": 0,
+    "silence_misclassified": 0,
+    "rejected_proposals": 1,
+    "revivals": 1
+  },
+  "usage_log": [
+    {
+      "at": 1700000010.0,
+      "joke_id": "joke:m:cup",
+      "humor_type": "callback_humor",
+      "source_memory": "m:cup",
+      "text": "さっきの『teacup_spill』、なんかツボに入ったね",
+      "score": 0.896,
+      "grounded": true
+    },
+    {
+      "at": 1700691200.0,
+      "joke_id": "joke:m:cup",
+      "humor_type": "callback_humor",
+      "source_memory": "m:cup",
+      "text": "『teacup_spill』を思い出した",
+      "score": 0.7945,
+      "grounded": true
+    },
+    {
+      "at": 1701382400.0,
+      "joke_id": "joke:m:cup",
+      "humor_type": "inside_joke",
+      "source_memory": "m:cup",
+      "text": "また『teacup_spill』のパターンだね",
+      "score": 0.6755,
+      "grounded": true
+    },
+    {
+      "at": 1702073600.0,
+      "joke_id": "joke:m:cup",
+      "humor_type": "inside_joke",
+      "source_memory": "m:cup",
+      "text": "また『teacup_spill』のパターンだね",
+      "score": 0.563,
+      "grounded": true
+    },
+    {
+      "at": 1703974410.0,
+      "joke_id": "joke:m:cup",
+      "humor_type": "inside_joke",
+      "source_memory": "m:cup",
+      "text": "久しぶりに『teacup_spill』の話、覚えてる？",
+      "score": 0.6475,
+      "grounded": true
+    }
+  ]
+}

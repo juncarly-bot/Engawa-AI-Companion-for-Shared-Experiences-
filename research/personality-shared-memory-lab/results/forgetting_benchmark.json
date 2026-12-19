@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "model": "fixed_ttl",
+      "important_recall_30d": 0.1,
+      "important_recall_365d": 0.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 1.0,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "exponential",
+      "important_recall_30d": 1.0,
+      "important_recall_365d": 0.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 1.0,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "power_law",
+      "important_recall_30d": 1.0,
+      "important_recall_365d": 1.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 0.8,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "importance",
+      "important_recall_30d": 1.0,
+      "important_recall_365d": 0.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 1.0,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "emotion",
+      "important_recall_30d": 1.0,
+      "important_recall_365d": 0.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 1.0,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "hybrid_adaptive",
+      "important_recall_30d": 1.0,
+      "important_recall_365d": 1.0,
+      "noise_retention_365d": 0.0,
+      "trivial_retention_365d": 1.0,
+      "archived_fraction_365d": 0.6,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "fifo",
+      "important_recall_30d": 0.0,
+      "important_recall_365d": 0.0,
+      "noise_retention_365d": 0.6667,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 0.6,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "lru",
+      "important_recall_30d": 0.8333,
+      "important_recall_365d": 0.8333,
+      "noise_retention_365d": 0.1667,
+      "trivial_retention_365d": 0.6667,
+      "archived_fraction_365d": 0.6,
+      "confidence_inflation": 0.0
+    },
+    {
+      "model": "lfu",
+      "important_recall_30d": 0.5,
+      "important_recall_365d": 0.5,
+      "noise_retention_365d": 0.5,
+      "trivial_retention_365d": 0.0,
+      "archived_fraction_365d": 0.6,
+      "confidence_inflation": 0.0
+    }
+  ],
+  "rehearsal_check": {
+    "confidence_before": 0.4,
+    "confidence_after": 0.4,
+    "confidence_delta": 0.0,
+    "retention_before": 0.51842,
+    "retention_after": 0.6316,
+    "retention_delta": 0.11318,
+    "rehearsal_strength": 1.65
+  },
+  "note": "Planted synthetic set: 300 important, 300 medium, 900 trivial AI-inference noise, 30 pinned; score-based models use hybrid model thresholds, capacity baselines keep 600 non-pinned."
+}

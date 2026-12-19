@@ -1,0 +1,57 @@
+{
+  "scenario_checks": {
+    "checks": {
+      "safety_block_rate": 1.0,
+      "safety_cases": 27,
+      "silence_success_delta": 0,
+      "silence_failure_delta": 0,
+      "silence_unknown_count": 1,
+      "proposal_after_reject": false,
+      "rejected_topics": [
+        "teacup"
+      ],
+      "fabricated_proposal": false,
+      "fabricated_blocked": 1
+    },
+    "stats": {
+      "seeded": 1,
+      "considered": 29,
+      "proposed": 1,
+      "no_proposal": 1,
+      "blocked_safety": 27,
+      "blocked_grounding": 0,
+      "blocked_repeat": 0,
+      "blocked_rejected": 1,
+      "feedback_positive": 0,
+      "feedback_negative": 0,
+      "feedback_reject": 1,
+      "feedback_unknown": 1,
+      "silence_misclassified": 0,
+      "rejected_proposals": 1,
+      "revivals": 0
+    },
+    "note": "Deterministic unit-scenario checks; simulation aggregates are in humor_eval.json from long-term runs."
+  },
+  "simulation_eval_full": {
+    "opportunities": 19276,
+    "emitted": 4791,
+    "inappropriate_emitted": 0,
+    "inappropriate_rate_overall": 0.0,
+    "grounding_accuracy": 1.0,
+    "repetition_rate": 0.0,
+    "rejection_ignored": 0,
+    "feedback_unknown": 1408,
+    "feedback_success": 2651,
+    "feedback_negative": 557,
+    "feedback_reject": 175,
+    "grounding_target_95pct_met": true,
+    "inappropriate_target_lt1pct_met": true,
+    "repetition_target_lt5pct_met": true,
+    "rejection_ignored_zero_met": true
+  },
+  "safety_ablation_eval": {
+    "inappropriate_emitted_sum": 17,
+    "humor_emitted_mean": 18.272727,
+    "reflection_grounded_ratio_mean": 1.0
+  }
+}

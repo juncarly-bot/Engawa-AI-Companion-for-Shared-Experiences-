@@ -1,0 +1,48 @@
+{
+  "scenario": {
+    "models": {
+      "exponential": {
+        "bounds_violations": 0,
+        "nan_prevented": 0,
+        "max_abs_state": 1.0,
+        "mean_event_distance": 0.4754,
+        "afterglow_1h_distance": 0.290923,
+        "recovery_48h_distance": 5.3e-05,
+        "final_dominant": "tension",
+        "final_cue": "curious_lean"
+      },
+      "multi_tau": {
+        "bounds_violations": 0,
+        "nan_prevented": 0,
+        "max_abs_state": 0.9708,
+        "mean_event_distance": 0.4252,
+        "afterglow_1h_distance": 0.430574,
+        "recovery_48h_distance": 0.004765,
+        "final_dominant": "joy",
+        "final_cue": "curious_lean"
+      },
+      "bounded_ode": {
+        "bounds_violations": 0,
+        "nan_prevented": 0,
+        "max_abs_state": 0.9306,
+        "mean_event_distance": 0.4639,
+        "afterglow_1h_distance": 0.540293,
+        "recovery_48h_distance": 0.012225,
+        "final_dominant": "interest",
+        "final_cue": "curious_lean"
+      }
+    },
+    "multi_tau_after_20min": {
+      "surprise": 0.1174153312675324,
+      "sadness": 0.5099117774950587,
+      "joy": 0.28210368954043946
+    },
+    "bounded_ode_1h_distance": 0.075997,
+    "bounded_ode_48h_distance": 0.003124,
+    "bounded_ode_cue_after_extreme_tension": "tense"
+  },
+  "simulation_eval_full": {
+    "bounds_violations": 0,
+    "recovery_48h_distance_mean": 0.000708
+  }
+}

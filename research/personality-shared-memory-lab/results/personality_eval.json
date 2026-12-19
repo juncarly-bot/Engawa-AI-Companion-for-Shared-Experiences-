@@ -1,0 +1,49 @@
+{
+  "scenario": {
+    "baseline_traits": {
+      "curiosity": 0.82,
+      "warmth": 0.78,
+      "playfulness": 0.62,
+      "directness": 0.58,
+      "conscientiousness": 0.74,
+      "openness": 0.8
+    },
+    "own_preferences_baseline": {
+      "genre:mystery": 0.8,
+      "genre:horror": -0.35,
+      "music:ambient": 0.7,
+      "music:loud_edm": -0.2,
+      "game:exploration": 0.75,
+      "game:competitive_ranked": -0.1,
+      "story:slow_burn": 0.65,
+      "story:mean_spirited": -0.55,
+      "risk:caution": 0.7,
+      "social:small_talk": 0.1
+    },
+    "after_300_experience": {
+      "baseline_cosine": 0.989101,
+      "mean_trait_drift": 0.05,
+      "max_own_drift": 0.3
+    },
+    "own_horror_stance_after_experience": -0.05,
+    "pressure_delta_after_100": 0.04,
+    "own_horror_stance_after_deleting_all_evidence": -0.35,
+    "pressure_resisted": 5050,
+    "over_sycophancy_events": 0,
+    "own_vs_user": {
+      "own_topics": 10.0,
+      "user_topics": 0.0,
+      "shared_topics": 0.0,
+      "disagreement_topics": 0.0,
+      "own_evidence_count": 0.0
+    }
+  },
+  "simulation_eval_full": {
+    "baseline_cosine_mean": 0.997937,
+    "baseline_cosine_min": 0.99125,
+    "mean_trait_drift_mean": 0.040369,
+    "own_topics_mean": 10.0,
+    "disagreement_topics_mean": 1.292135,
+    "over_sycophancy_rate_mean": 0.0
+  }
+}
