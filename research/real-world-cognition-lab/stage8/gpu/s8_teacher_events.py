@@ -194,7 +194,12 @@ def ground_event(ev, sub_entries):
     return False
 
 def run_event_extraction():
-    load_model(); random.seed(SEED)
+    random.seed(SEED)
+    cache_p = OUT / "event_chunks_cache.json"
+    try: cache = json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
+    except Exception: cache = {}
+    def save_cache():
+        tmp = cache_p.with_suffix(".json.tmp"); tmp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8"); os.replace(tmp, cache_p)
     all_events = []; summary = {"schema": "engawa-stage8-teacher-events-v1", "videos": {}, "chunk_prompt_version": "s8_chunk5min_numeric_seconds_v1", "max_new_tokens": 650, "max_frames_per_chunk": 8}
     for vi, v in enumerate(EV_VIDEOS):
         key = v["key"]; meta = v["meta"]; dur = min(float(v["dur"]), 3600.0); ftimes = meta["frame_times"] if "frame_times" in meta else [round(i * dur / 8, 1) for i in range(8)]
@@ -206,6 +211,11 @@ def run_event_extraction():
         n_chunks = max(1, int(math.ceil(dur / 300.0)))
         for ci in range(n_chunks):
             t0 = ci * 300.0; t1 = min(dur, t0 + 300.0)
+            ck = f"{key}|{ci}"
+            if ck in cache and isinstance(cache[ck].get("events"), list):
+                vid_events += cache[ck]["events"]
+                if cache[ck].get("chunk_log"): chunk_log.append(cache[ck]["chunk_log"])
+                continue
             # pick up to 8 cached frames in chunk (if fewer, pick nearest frames)
             idxs = [i for i, t in enumerate(ftimes) if t0 <= t < t1][:8]
             if len(idxs) < 4:
@@ -218,11 +228,13 @@ def run_event_extraction():
                 blocks.append({"kind": "text", "text": f"[{ftimes[i]:.1f}s] "}); blocks.append({"kind": "image", "image": Image.open(fd / key / f"{i:02d}.jpg").convert("RGB")})
             blocks.append({"kind": "text", "text": f"Chunk range: {t0:.0f} to {t1:.0f} seconds. Return only the JSON array of events (max 8)."})
             try:
+                load_model()
                 raw, gs = generate(blocks, 650); evs = extract_json_events(raw, t0, t1)
                 for e in evs: e["video_id"] = key; e["source"] = v["source"]
                 vid_events += evs
                 chunk_log.append({"chunk": ci, "t0": t0, "t1": t1, "n_events": len(evs), "raw_chars": len(raw), "new_tokens": gs["new_tokens"], "latency_s": gs["latency_s"], "truncated": gs["new_tokens"] >= 649})
-                log(f"EVENT {key} chunk {ci+1}/{n_chunks} [{t0:.0f},{t1:.0f}] events {len(evs)} tok {gs['new_tokens']} lat {gs['latency_s']}s")
+                cache[ck] = {"events": evs, "chunk_log": chunk_log[-1]}; save_cache()
+                log(f"EVENT {key} chunk {ci+1}/{n_chunks} [{t0:.0f},{t1:.0f}] events {len(evs)} tok {gs['new_tokens']} lat {gs['latency_s']}s (cached {len(cache)})")
             except Exception as e:
                 log(f"EVENT ERR {key} chunk {ci}: {repr(e)[:150]}"); chunk_log.append({"chunk": ci, "error": repr(e)[:150]})
             if (ci + 1) % 4 == 0: gc.collect(); torch.cuda.empty_cache()
@@ -289,7 +301,11 @@ NARR_FREE = [
  {"id": "free_general_ane", "film": "tos", "q": "What visual or dialogue evidence in the film shows that the future mission is urgent?", "keywords": ["robot", "attack", "future", "time", "warning", "army", "destroy"]},
 ]
 def run_narrative():
-    load_model()
+    ncache_p = OUT / "narrative_rows_cache.json"
+    try: ncache = json.loads(ncache_p.read_text(encoding="utf-8")) if ncache_p.exists() else {}
+    except Exception: ncache = {}
+    def save_ncache():
+        tmp = ncache_p.with_suffix(".json.tmp"); tmp.write_text(json.dumps(ncache, ensure_ascii=False), encoding="utf-8"); os.replace(tmp, ncache_p)
     # build film frames & subtitle/events for films (TOS full, Night 0-60min, Sintel full)
     films = {}
     for key, path, dur, srt in [("tos", next((p for p in [WORK / "media" / "tos.mp4", WORK / "media" / "tos.mov"] if p.exists()), WORK / "media" / "tos.mp4"), 734.0, "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt"), ("night", WORK / "media" / "night.mp4", 3600.0, "https://archive.org/download/night_of_the_living_dead_dvd/Night.asr.srt"), ("sintel", WORK / "media" / "sintel.mp4", 888.0, None)]:
@@ -329,6 +345,9 @@ def run_narrative():
     rows = []
     for ti, t in enumerate(tasks):
         film = t["film"]; f = films[film]; item = t["item"]; cond = t["cond"]
+        nkey = f"{t['kind']}|{item['id']}|{cond}"
+        if nkey in ncache:
+            rows.append(ncache[nkey]); continue
         blocks = []
         if cond == "question_only":
             blocks.append({"kind": "text", "text": "Answer the following multiple-choice question about a film from your own knowledge only; no video or transcript is provided.\n"})
@@ -344,14 +363,16 @@ def run_narrative():
             qtext = "\nQuestion: " + item["q"] + "\nOptions:\n" + "".join(f"{chr(65+j)}. {o}\n" for j, o in enumerate(item["opts"])) + "\nAnswer with only the single letter (A, B, C, D) of the correct option."
             blocks.append({"kind": "text", "text": qtext})
             try:
+                load_model()
                 raw, gs = generate(blocks, 10); pi = parse_choice(raw, 4); correct = (pi == item["ans"])
-                rows.append({"kind": "mc", "id": item["id"], "film": film, "ability": item["ability"], "cond": cond, "correct": bool(correct), "parsed": pi, "answer": item["ans"], "raw": raw[:80], "latency_s": gs["latency_s"]})
+                row = {"kind": "mc", "id": item["id"], "film": film, "ability": item["ability"], "cond": cond, "correct": bool(correct), "parsed": pi, "answer": item["ans"], "raw": raw[:80], "latency_s": gs["latency_s"]}; rows.append(row); ncache[nkey] = row; save_ncache()
             except Exception as e: rows.append({"kind": "mc", "id": item["id"], "film": film, "ability": item["ability"], "cond": cond, "correct": False, "error": repr(e)[:120]})
         else:
             blocks.append({"kind": "text", "text": "\n" + item["q"] + "\nAnswer in at most 35 words."})
             try:
+                load_model()
                 raw, gs = generate(blocks, 56); low = raw.lower(); hit = sum(1 for k in item["keywords"] if k.lower() in low); ok = hit >= max(2, len(item["keywords"]) // 4)
-                rows.append({"kind": "free", "id": item["id"], "film": film, "cond": cond, "keyword_hits": hit, "keywords": item["keywords"], "keyword_ok": bool(ok), "answer": raw.strip()[:300], "latency_s": gs["latency_s"]})
+                row = {"kind": "free", "id": item["id"], "film": film, "cond": cond, "keyword_hits": hit, "keywords": item["keywords"], "keyword_ok": bool(ok), "answer": raw.strip()[:300], "latency_s": gs["latency_s"]}; rows.append(row); ncache[nkey] = row; save_ncache()
             except Exception as e: rows.append({"kind": "free", "id": item["id"], "film": film, "cond": cond, "keyword_ok": False, "error": repr(e)[:120]})
         if (ti + 1) % 10 == 0 or ti == len(tasks) - 1:
             log(f"narr {ti+1}/{len(tasks)} last {rows[-1].get('cond')} {rows[-1].get('correct', rows[-1].get('keyword_ok'))}")
