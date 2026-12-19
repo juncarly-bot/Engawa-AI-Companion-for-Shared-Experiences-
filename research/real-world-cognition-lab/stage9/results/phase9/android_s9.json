@@ -1,0 +1,209 @@
+{
+  "schema": "engawa-stage9-android-proxy-v1",
+  "note": "Colab L4 VM CPU (ONNX Runtime CPU EP) only; NOT Motorola edge 40 / Android device. Models converted for research handoff; licenses as listed.",
+  "device_cpu": {
+    "cpu_count": 12,
+    "platform": "linux"
+  },
+  "models": {
+    "s9_vis_cnn": {
+      "weight": "s9_vis_cnn_hn.pt",
+      "n_params": 482329,
+      "variants": {
+        "fp32": {
+          "bytes": 1943040,
+          "path": "s9_vis_cnn_fp32.onnx",
+          "latency_single_frame": {
+            "mean_ms": 0.819,
+            "p95_ms": 0.836,
+            "n_runs": 15
+          },
+          "parity_max_abs_diff_vs_torch": 0.001055,
+          "task_on_subset": {
+            "precision": 1.0,
+            "recall": 0.9792,
+            "f1": 0.9895,
+            "auroc": 0.9938,
+            "n_clips": 102
+          }
+        },
+        "dyn_int8": {
+          "bytes": 524781,
+          "path": "s9_vis_cnn_dyn_int8.onnx",
+          "latency_single_frame": {
+            "mean_ms": 6.818,
+            "p95_ms": 10.378,
+            "n_runs": 15
+          },
+          "parity_max_abs_diff_vs_torch": 0.192053,
+          "task_on_subset": {
+            "precision": 1.0,
+            "recall": 0.9792,
+            "f1": 0.9895,
+            "auroc": 0.9938,
+            "n_clips": 102
+          }
+        },
+        "static_int8": {
+          "bytes": 533908,
+          "path": "s9_vis_cnn_static_int8.onnx",
+          "latency_single_frame": {
+            "mean_ms": 0.974,
+            "p95_ms": 1.011,
+            "n_runs": 15
+          },
+          "parity_max_abs_diff_vs_torch": 0.139099,
+          "task_on_subset": {
+            "precision": 0.9792,
+            "recall": 0.9792,
+            "f1": 0.9792,
+            "auroc": 0.9946,
+            "n_clips": 102
+          }
+        },
+        "fp16": {
+          "bytes": 989318,
+          "path": "s9_vis_cnn_fp16.onnx",
+          "note": "converted only (CPU runtime not evaluated)"
+        }
+      },
+      "task": {
+        "torch_fp32": {
+          "precision": 1.0,
+          "recall": 0.9792,
+          "f1": 0.9895,
+          "auroc": 0.9938,
+          "n_clips": 102
+        }
+      }
+    },
+    "s9_vis_mobilenet": {
+      "weight": "s9_vis_mobilenet.pt",
+      "n_params": 1519025,
+      "variants": {
+        "fp32": {
+          "bytes": 6085714,
+          "path": "s9_vis_mobilenet_fp32.onnx",
+          "latency_single_frame": {
+            "mean_ms": 0.93,
+            "p95_ms": 0.95,
+            "n_runs": 8
+          },
+          "parity_max_abs_diff_vs_torch": 0.009171,
+          "task_on_subset": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "auroc": 0.9996
+          }
+        },
+        "dyn_int8": {
+          "bytes": 1691188,
+          "path": "s9_vis_mobilenet_dyn_int8.onnx",
+          "latency_single_frame": {
+            "mean_ms": 10.257,
+            "p95_ms": 10.317,
+            "n_runs": 8
+          },
+          "parity_max_abs_diff_vs_torch": 0.999935,
+          "task_on_subset": {
+            "precision": 1.0,
+            "recall": 0.4167,
+            "auroc": 0.9606
+          }
+        },
+        "static_int8": {
+          "bytes": 1719305,
+          "path": "s9_vis_mobilenet_static_int8.onnx",
+          "latency_single_frame": {
+            "mean_ms": 1.198,
+            "p95_ms": 1.226,
+            "n_runs": 8
+          },
+          "parity_max_abs_diff_vs_torch": 0.999996,
+          "task_on_subset": {
+            "precision": 1.0,
+            "recall": 0.1042,
+            "auroc": 0.8362
+          }
+        },
+        "fp16": {
+          "bytes": 3071120,
+          "path": "s9_vis_mobilenet_fp16.onnx",
+          "note": "converted only (CPU runtime not evaluated)"
+        }
+      },
+      "task": {
+        "torch_fp32": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "auroc": 0.9996
+        }
+      }
+    },
+    "s9_audio_student": {
+      "weight": "s9_audio_student_improved.pt",
+      "n_params": 597706,
+      "variants": {
+        "fp32": {
+          "bytes": 2425964,
+          "path": "s9_audio_student_fp32.onnx",
+          "parity_max_abs_diff_vs_torch": 0.000196,
+          "latency_single_window": {
+            "mean_ms": 3.963,
+            "p95_ms": 5.181,
+            "n_runs": 10
+          },
+          "task_on_subset": {
+            "esc_top1": 0.3444,
+            "esc_macro_f1@.5": 0.4012,
+            "fsd_macro_f1@.5": 0.0102
+          }
+        },
+        "dyn_int8": {
+          "bytes": 736804,
+          "path": "s9_audio_student_dyn_int8.onnx",
+          "parity_max_abs_diff_vs_torch": 0.894421,
+          "latency_single_window": {
+            "mean_ms": 16.989,
+            "p95_ms": 17.176,
+            "n_runs": 10
+          },
+          "task_on_subset": {
+            "esc_top1": 0.0,
+            "esc_macro_f1@.5": 0.0,
+            "fsd_macro_f1@.5": 0.0
+          }
+        },
+        "static_int8": {
+          "bytes": 785302,
+          "path": "s9_audio_student_static_int8.onnx",
+          "parity_max_abs_diff_vs_torch": 0.884752,
+          "latency_single_window": {
+            "mean_ms": 3.297,
+            "p95_ms": 4.173,
+            "n_runs": 10
+          },
+          "task_on_subset": {
+            "esc_top1": 0.0,
+            "esc_macro_f1@.5": 0.0,
+            "fsd_macro_f1@.5": 0.0
+          }
+        },
+        "fp16": {
+          "bytes": 1249805,
+          "path": "s9_audio_student_fp16.onnx",
+          "note": "converted only (CPU runtime not evaluated)"
+        }
+      },
+      "task": {
+        "torch_fp32": {
+          "esc_top1": 0.3444,
+          "esc_macro_f1@.5": 0.4012,
+          "fsd_macro_f1@.5": 0.0102
+        }
+      }
+    }
+  },
+  "rss_peak_mb": 14051.9,
+  "elapsed_s": 63.0
+}

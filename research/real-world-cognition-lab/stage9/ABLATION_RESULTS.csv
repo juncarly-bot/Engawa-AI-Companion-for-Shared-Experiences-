@@ -106,6 +106,8 @@ visual_ablation_vs_base,s9_cnn_distill_vs_s9_cnn|sintel_hard,sintel_hard,delta_r
 visual_ablation_vs_base,s9_mobilenet_vs_s9_cnn|sintel_s8,sintel_s8,delta_recall,-0.0208,visual_s9_results.json,delta_precision=0.0279
 visual_ablation_vs_base,s9_mobilenet_vs_s9_cnn|sintel_s9,sintel_s9,delta_recall,0.0105,visual_s9_results.json,delta_precision=-0.0096
 visual_ablation_vs_base,s9_mobilenet_vs_s9_cnn|sintel_hard,sintel_hard,delta_recall,0.0834,visual_s9_results.json,delta_precision=0.0
+teacher_vlm_comparison,qwen3vl_4b,51_clips,detection_accuracy,0.902,teachers_visual_s9.json,type_acc=0.375 latency=2.744s
+teacher_vlm_comparison,qwen3vl_2b,51_clips,detection_accuracy,0.4706,teachers_visual_s9.json,type_acc=0.4583 latency=2.406s
 audio_recipe,student_stage9,ESC50_seed607_mix285,macro_f1_global_val_thr,0.4595,audio_s9.json,event_P=0.3511 R=0.5222
 audio_recipe,student_stage8_recomputed,ESC50_seed607_mix285,macro_f1_global_val_thr,0.4405,audio_s9.json,event_P=None R=None
 audio_esc_by_snr,snr-10,ESC50_mix285,target_top1,0.2286,audio_s9.json,n=35
@@ -114,19 +116,84 @@ audio_esc_by_snr,snr0,ESC50_mix285,target_top1,0.225,audio_s9.json,n=40
 audio_esc_by_snr,snr5,ESC50_mix285,target_top1,0.3,audio_s9.json,n=40
 audio_esc_by_snr,snr10,ESC50_mix285,target_top1,0.525,audio_s9.json,n=40
 audio_esc_by_snr,snr20,ESC50_mix285,target_top1,0.5429,audio_s9.json,n=35
-narrative_window,short_60s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.0 abstain=1.0
+narrative_window,short_60s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.3333 abstain=1.0
 narrative_window,short_60s|v4_predictor,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.0 abstain=1.0
-narrative_window,15min_900s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.7179 abstain=1.0
-narrative_window,15min_900s|v4_predictor,teacher_events,what_correct_among_answered,0.9659,narrative_s9.json,order_acc=0.0 abstain=1.0
-narrative_window,30min_1800s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.8043 abstain=1.0
+narrative_window,15min_900s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.7184 abstain=1.0
+narrative_window,15min_900s|v4_predictor,teacher_events,what_correct_among_answered,0.9908,narrative_s9.json,order_acc=0.0 abstain=1.0
+narrative_window,30min_1800s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.7265 abstain=1.0
 narrative_window,30min_1800s|v4_predictor,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.0 abstain=1.0
-narrative_window,60min_3600s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.828 abstain=1.0
+narrative_window,60min_3600s|det_reasoner,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.7805 abstain=1.0
 narrative_window,60min_3600s|v4_predictor,teacher_events,what_correct_among_answered,1.0,narrative_s9.json,order_acc=0.0 abstain=1.0
-narrative_leakage_control,masked_events_only,future_queries,answered_future_count,0,narrative_s9.json,n=44
-narrative_leakage_control,leaky_all_events,future_queries,answered_future_when_masked_abstains,44,narrative_s9.json,control shows leakage detection
+narrative_leakage_control,masked_events_only,future_queries,answered_future_count,0,narrative_s9.json,n=60
+narrative_leakage_control,leaky_all_events,future_queries,answered_future_when_masked_abstains,60,narrative_s9.json,control shows leakage detection
 speech_gate_independent,legacy,independent_eval_2500_synthetic,accuracy,0.5616,speech_gate_s9.json,macro_f1=0.4888 unsafe_speak=0.034
 speech_gate_independent,distilled_raw,independent_eval_2500_synthetic,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 unsafe_speak=0.0
 speech_gate_independent,distilled_guarded,independent_eval_2500_synthetic,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 unsafe_speak=0.0
+speech_gate_trace_mapping,15min_sintel|legacy,s9_integrated_trace,speak_on_important_rate,0.1063,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.9538 api_per_min=2.905 embodied_per_min=0.743
+speech_gate_trace_mapping,15min_sintel|distilled_raw,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.8769 api_per_min=0.0 embodied_per_min=0.878
+speech_gate_trace_mapping,15min_sintel|distilled_guarded,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.8769 api_per_min=0.0 embodied_per_min=0.878
+speech_gate_vs_legacy,15min_sintel,s9_integrated_trace,api_call_reduction_rate,1.0,speech_gate_s9.json,important_speak_opportunity_loss=1.0 embodied_reduction=-0.1818
+speech_gate_trace_mapping,30min_hgf|legacy,s9_integrated_trace,speak_on_important_rate,0.0375,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.921 api_per_min=1.433 embodied_per_min=0.867
+speech_gate_trace_mapping,30min_hgf|distilled_raw,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.921 api_per_min=0.0 embodied_per_min=1.1
+speech_gate_trace_mapping,30min_hgf|distilled_guarded,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.921 api_per_min=0.0 embodied_per_min=1.1
+speech_gate_vs_legacy,30min_hgf,s9_integrated_trace,api_call_reduction_rate,1.0,speech_gate_s9.json,important_speak_opportunity_loss=1.0 embodied_reduction=-0.2692
+speech_gate_trace_mapping,60min_night|legacy,s9_integrated_trace,speak_on_important_rate,0.0227,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.8935 api_per_min=0.717 embodied_per_min=0.9
+speech_gate_trace_mapping,60min_night|distilled_raw,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.8811 api_per_min=0.0 embodied_per_min=0.983
+speech_gate_trace_mapping,60min_night|distilled_guarded,s9_integrated_trace,speak_on_important_rate,0.0,speech_gate_s9.json,quiet_speak=0.0 false_vis_nonignore=0.8811 api_per_min=0.0 embodied_per_min=0.983
+speech_gate_vs_legacy,60min_night,s9_integrated_trace,api_call_reduction_rate,1.0,speech_gate_s9.json,important_speak_opportunity_loss=1.0 embodied_reduction=-0.0926
+android_variant,s9_vis_cnn|fp32,Colab_VM_CPU,bytes,1943040,android_s9.json,"latency={'mean_ms': 0.819, 'p95_ms': 0.836, 'n_runs': 15}"
+android_variant,s9_vis_cnn|dyn_int8,Colab_VM_CPU,bytes,524781,android_s9.json,"latency={'mean_ms': 6.818, 'p95_ms': 10.378, 'n_runs': 15}"
+android_variant,s9_vis_cnn|static_int8,Colab_VM_CPU,bytes,533908,android_s9.json,"latency={'mean_ms': 0.974, 'p95_ms': 1.011, 'n_runs': 15}"
+android_variant,s9_vis_cnn|fp16,Colab_VM_CPU,bytes,989318,android_s9.json,latency={}
+android_variant,s9_vis_mobilenet|fp32,Colab_VM_CPU,bytes,6085714,android_s9.json,"latency={'mean_ms': 0.93, 'p95_ms': 0.95, 'n_runs': 8}"
+android_variant,s9_vis_mobilenet|dyn_int8,Colab_VM_CPU,bytes,1691188,android_s9.json,"latency={'mean_ms': 10.257, 'p95_ms': 10.317, 'n_runs': 8}"
+android_variant,s9_vis_mobilenet|static_int8,Colab_VM_CPU,bytes,1719305,android_s9.json,"latency={'mean_ms': 1.198, 'p95_ms': 1.226, 'n_runs': 8}"
+android_variant,s9_vis_mobilenet|fp16,Colab_VM_CPU,bytes,3071120,android_s9.json,latency={}
+android_variant,s9_audio_student|fp32,Colab_VM_CPU,bytes,2425964,android_s9.json,"latency={'mean_ms': 3.963, 'p95_ms': 5.181, 'n_runs': 10}"
+android_variant,s9_audio_student|dyn_int8,Colab_VM_CPU,bytes,736804,android_s9.json,"latency={'mean_ms': 16.989, 'p95_ms': 17.176, 'n_runs': 10}"
+android_variant,s9_audio_student|static_int8,Colab_VM_CPU,bytes,785302,android_s9.json,"latency={'mean_ms': 3.297, 'p95_ms': 4.173, 'n_runs': 10}"
+android_variant,s9_audio_student|fp16,Colab_VM_CPU,bytes,1249805,android_s9.json,latency={}
+fusion_compiler,15min_sintel|raw_all,s9_integrated_trace,duplicate_reduction_rate,0.0,fusion_compiler_s9.json,retention=0.5769 tokens=18491 fa_min=28.919
+fusion_compiler,15min_sintel|conf_gate_0.5,s9_integrated_trace,duplicate_reduction_rate,0.134,fusion_compiler_s9.json,retention=0.5769 tokens=16190 fa_min=23.108
+fusion_compiler,15min_sintel|rule_dedup,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.5769 tokens=7736 fa_min=10.541
+fusion_compiler,15min_sintel|gated_fusion,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.5769 tokens=6691 fa_min=7.973
+fusion_compiler,15min_sintel|temporal_attention,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.3846 tokens=4471 fa_min=4.73
+fusion_compiler,15min_sintel|compiled_context,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.5769 tokens=5753 fa_min=6.892
+context_qa,15min_sintel|qa_raw,scripted_18q,answerable_correct,0.4167,fusion_compiler_s9.json,abstain=0.3333 tokens=18491
+context_qa,15min_sintel|qa_gated,scripted_18q,answerable_correct,0.4167,fusion_compiler_s9.json,abstain=0.3333 tokens=6691
+context_qa,15min_sintel|qa_compiled,scripted_18q,answerable_correct,0.4167,fusion_compiler_s9.json,abstain=0.5 tokens=5753
+fusion_compiler,30min_hgf|raw_all,s9_integrated_trace,duplicate_reduction_rate,0.0,fusion_compiler_s9.json,retention=0.625 tokens=47739 fa_min=35.333
+fusion_compiler,30min_hgf|conf_gate_0.5,s9_integrated_trace,duplicate_reduction_rate,0.1558,fusion_compiler_s9.json,retention=0.6071 tokens=41974 fa_min=28.5
+fusion_compiler,30min_hgf|rule_dedup,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.625 tokens=18874 fa_min=7.6
+fusion_compiler,30min_hgf|gated_fusion,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.6071 tokens=17739 fa_min=6.167
+fusion_compiler,30min_hgf|temporal_attention,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.3393 tokens=7289 fa_min=1.333
+fusion_compiler,30min_hgf|compiled_context,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.6071 tokens=11651 fa_min=4.933
+fusion_compiler,30min_hgf|learned_logistic,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.2857 tokens=746 fa_min=0.333
+context_qa,30min_hgf|qa_raw,scripted_18q,answerable_correct,0.1667,fusion_compiler_s9.json,abstain=0.3333 tokens=47739
+context_qa,30min_hgf|qa_gated,scripted_18q,answerable_correct,0.1667,fusion_compiler_s9.json,abstain=0.3333 tokens=17739
+context_qa,30min_hgf|qa_compiled,scripted_18q,answerable_correct,0.1667,fusion_compiler_s9.json,abstain=0.1667 tokens=11651
+fusion_compiler,60min_night|raw_all,s9_integrated_trace,duplicate_reduction_rate,0.0,fusion_compiler_s9.json,retention=0.625 tokens=77551 fa_min=29.667
+fusion_compiler,60min_night|conf_gate_0.5,s9_integrated_trace,duplicate_reduction_rate,0.1651,fusion_compiler_s9.json,retention=0.6161 tokens=66465 fa_min=22.95
+fusion_compiler,60min_night|rule_dedup,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.625 tokens=30802 fa_min=9.317
+fusion_compiler,60min_night|gated_fusion,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.6161 tokens=26509 fa_min=7.15
+fusion_compiler,60min_night|temporal_attention,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.4018 tokens=10278 fa_min=2.717
+fusion_compiler,60min_night|compiled_context,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.6161 tokens=20238 fa_min=6.667
+fusion_compiler,60min_night|learned_logistic,s9_integrated_trace,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,retention=0.2143 tokens=1086 fa_min=0.217
+context_qa,60min_night|qa_raw,scripted_18q,answerable_correct,0.5,fusion_compiler_s9.json,abstain=0.3333 tokens=77551
+context_qa,60min_night|qa_gated,scripted_18q,answerable_correct,0.5,fusion_compiler_s9.json,abstain=0.1667 tokens=26509
+context_qa,60min_night|qa_compiled,scripted_18q,answerable_correct,0.5,fusion_compiler_s9.json,abstain=0.3333 tokens=20238
+async_scheduler,sync_fixed2|15min_sintel,measured_latency_sim,frame_drop_rate,0.00113,async_scheduler_s9.json,max_lag=0.6346 busy=0.0521 queue_drops={}
+async_scheduler,sync_fixed2|30min_hgf,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0448 queue_drops={}
+async_scheduler,sync_fixed2|60min_night,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.039 queue_drops={}
+async_scheduler,async_bounded|15min_sintel,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0509 queue_drops={}
+async_scheduler,async_bounded|30min_hgf,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0448 queue_drops={}
+async_scheduler,async_bounded|60min_night,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.039 queue_drops={}
+async_scheduler,adaptive_event_driven|15min_sintel,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0822 queue_drops={}
+async_scheduler,adaptive_event_driven|30min_hgf,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0789 queue_drops={}
+async_scheduler,adaptive_event_driven|60min_night,measured_latency_sim,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 busy=0.0678 queue_drops={}
+integrated_run,15min_sintel_offline,controlled_injected_timeline,stage_ms,"{""visual_s9"": {""mean"": 3.36, ""p95"": 3.91, ""n"": 1776}, ""ocr"": {""mean"": 264.8, ""p95"": 508.13, ""n"": 111}, ""audio_student_s9"": {""mean"": 5.79, ""p95"": 4.64, ""n"": 354}, ""asr"": {""mean"": 86.58, ""p95"": 88.61, ""n"": 88}}",integrated_s9.json,busy=0.9732
+integrated_run,30min_hgf_offline,controlled_injected_timeline,stage_ms,"{""visual_s9"": {""mean"": 3.16, ""p95"": 3.67, ""n"": 3600}, ""ocr"": {""mean"": 227.58, ""p95"": 301.56, ""n"": 225}, ""audio_student_s9"": {""mean"": 4.13, ""p95"": 4.61, ""n"": 718}, ""asr"": {""mean"": 85.11, ""p95"": 87.78, ""n"": 179}}",integrated_s9.json,busy=0.9712
+integrated_run,60min_night_offline,controlled_injected_timeline,stage_ms,"{""visual_s9"": {""mean"": 3.24, ""p95"": 3.75, ""n"": 7200}, ""ocr"": {""mean"": 178.03, ""p95"": 224.15, ""n"": 450}, ""audio_student_s9"": {""mean"": 4.18, ""p95"": 4.64, ""n"": 1438}, ""asr"": {""mean"": 86.41, ""p95"": 89.25, ""n"": 359}}",integrated_s9.json,busy=0.9681
 final_goal_status,visual_recall,Sintel S9-style injected controlled (held-out),達成,0.9583,final_eval_s9.json,target=>=0.80
 final_goal_status,visual_precision,Sintel S9-style injected controlled (held-out),達成,0.9684,final_eval_s9.json,target=>=0.75
 final_goal_status,visual_recall_hard,Sintel hard corruptions,参考,0.8958,final_eval_s9.json,target=>=0.80 (robustness diagnostic)
@@ -134,3 +201,9 @@ final_goal_status,audio_event_recall,ESC-50 seed607 test mixtures 285 (630 event
 final_goal_status,audio_event_precision,ESC-50 seed607 test mixtures 285,未達,0.3511,final_eval_s9.json,target=>=0.70
 final_goal_status,audio_false_alarms_per_min,ESC-50 seed607 test mixtures,未達,25.558,final_eval_s9.json,target=<=1.0/min
 final_goal_status,audio_onset_mae_s,ESC-50 seed607 test mixtures,部分達成,0.454,final_eval_s9.json,target=<=0.40s (Stage-8 goal)
+final_goal_status,ocr_subtitle_recall,Sintel15/HGF30/Night60 injected subtitle changes (Tesseract OCR),達成,0.9643,final_eval_s9.json,target=>=0.95
+final_goal_status,important_event_retention,"S9 integrated traces, compiled context (mean over timelines pooled)",未達,0.6082,final_eval_s9.json,target=>=0.90
+final_goal_status,duplicate_reduction_rate,S9 integrated traces (raw frame/window candidates -> dedupe),達成,1.0,final_eval_s9.json,target=>=0.70
+final_goal_status,qa_answerable_correct,scripted 18Q x timelines on Compiled Context (v4; keyword scoring proxy),未達,0.3611,final_eval_s9.json,target=>=0.70
+final_goal_status,qa_unanswerable_abstain,scripted 6 unanswerable Q x timelines on Compiled Context (v4),未達,0.3333,final_eval_s9.json,target=>=0.85
+final_goal_status,realtime_frame_drop_rate,discrete-event scheduler simulation with measured Stage-9 latencies (adaptive_event_driven),達成,0.0,final_eval_s9.json,target=<0.001 (0.1%)

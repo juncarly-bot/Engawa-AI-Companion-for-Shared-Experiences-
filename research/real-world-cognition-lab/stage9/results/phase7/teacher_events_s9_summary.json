@@ -1,0 +1,210 @@
+{
+  "schema": "engawa-stage9-teacher-events-v1",
+  "model": {
+    "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "license": "Apache-2.0",
+    "quant": "fp16"
+  },
+  "note": "Qwen3-VL-4B model outputs on sampled frames only (no subtitles), NOT human GT; 5-min chunks, max 8 events/chunk",
+  "videos": {
+    "sintel_15min": {
+      "duration_s": 888.0,
+      "n_chunks": 3,
+      "n_events": 18,
+      "events_per_min": 1.216,
+      "type_counts": {
+        "action": 2,
+        "dialogue": 2,
+        "person": 2,
+        "scene": 9,
+        "state_change": 3
+      },
+      "state_counts": {
+        "observed": 18,
+        "inferred": 0
+      },
+      "events_jsonl_bytes": 7465,
+      "events_zlib_bytes": 1633,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 2124,
+          "latency_s": 34.059,
+          "new_tokens": 650,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 7,
+          "raw_chars": 2170,
+          "latency_s": 33.672,
+          "new_tokens": 650,
+          "truncated": true
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 888.0,
+          "n_events": 5,
+          "raw_chars": 2055,
+          "latency_s": 33.99,
+          "new_tokens": 650,
+          "truncated": true
+        }
+      ]
+    },
+    "night_60min": {
+      "duration_s": 3600.0,
+      "n_chunks": 12,
+      "n_events": 62,
+      "events_per_min": 1.033,
+      "type_counts": {
+        "action": 6,
+        "dialogue": 1,
+        "person": 30,
+        "relation": 1,
+        "scene": 22,
+        "state_change": 2
+      },
+      "state_counts": {
+        "observed": 62,
+        "inferred": 0
+      },
+      "events_jsonl_bytes": 24274,
+      "events_zlib_bytes": 3916,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 6,
+          "raw_chars": 2011,
+          "latency_s": 33.059,
+          "new_tokens": 635,
+          "truncated": false
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 600.0,
+          "n_events": 5,
+          "raw_chars": 1323,
+          "latency_s": 22.418,
+          "new_tokens": 428,
+          "truncated": false
+        },
+        {
+          "chunk": 2,
+          "t0": 600.0,
+          "t1": 900.0,
+          "n_events": 3,
+          "raw_chars": 894,
+          "latency_s": 15.608,
+          "new_tokens": 293,
+          "truncated": false
+        },
+        {
+          "chunk": 3,
+          "t0": 900.0,
+          "t1": 1200.0,
+          "n_events": 6,
+          "raw_chars": 1830,
+          "latency_s": 29.625,
+          "new_tokens": 566,
+          "truncated": false
+        },
+        {
+          "chunk": 4,
+          "t0": 1200.0,
+          "t1": 1500.0,
+          "n_events": 6,
+          "raw_chars": 1868,
+          "latency_s": 31.73,
+          "new_tokens": 602,
+          "truncated": false
+        },
+        {
+          "chunk": 5,
+          "t0": 1500.0,
+          "t1": 1800.0,
+          "n_events": 5,
+          "raw_chars": 1474,
+          "latency_s": 25.635,
+          "new_tokens": 490,
+          "truncated": false
+        },
+        {
+          "chunk": 6,
+          "t0": 1800.0,
+          "t1": 2100.0,
+          "n_events": 5,
+          "raw_chars": 1384,
+          "latency_s": 24.424,
+          "new_tokens": 464,
+          "truncated": false
+        },
+        {
+          "chunk": 7,
+          "t0": 2100.0,
+          "t1": 2400.0,
+          "n_events": 4,
+          "raw_chars": 1341,
+          "latency_s": 23.625,
+          "new_tokens": 447,
+          "truncated": false
+        },
+        {
+          "chunk": 8,
+          "t0": 2400.0,
+          "t1": 2700.0,
+          "n_events": 6,
+          "raw_chars": 1823,
+          "latency_s": 32.436,
+          "new_tokens": 614,
+          "truncated": false
+        },
+        {
+          "chunk": 9,
+          "t0": 2700.0,
+          "t1": 3000.0,
+          "n_events": 5,
+          "raw_chars": 1777,
+          "latency_s": 28.74,
+          "new_tokens": 550,
+          "truncated": false
+        },
+        {
+          "chunk": 10,
+          "t0": 3000.0,
+          "t1": 3300.0,
+          "n_events": 6,
+          "raw_chars": 1943,
+          "latency_s": 30.549,
+          "new_tokens": 587,
+          "truncated": false
+        },
+        {
+          "chunk": 11,
+          "t0": 3300.0,
+          "t1": 3600.0,
+          "n_events": 5,
+          "raw_chars": 1487,
+          "latency_s": 26.757,
+          "new_tokens": 510,
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "validation": {
+    "n_events": 80,
+    "schema_ok": 80,
+    "elapsed_s": 461.9,
+    "vram_peak_gb": 23.29
+  }
+}

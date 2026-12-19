@@ -1,0 +1,230 @@
+{
+  "schema": "engawa-stage9-async-scheduler-sim-v1",
+  "note": "Discrete-event scheduler simulation driven by measured Stage-9 per-call latencies saved from offline L4 runs; NOT Android/real-device measurement and NOT wall-clock realtime capture.",
+  "policies": {
+    "sync_fixed2": {
+      "15min_sintel": {
+        "policy": "sync_fixed2",
+        "timeline": "15min_sintel",
+        "frames": 1776,
+        "duration_s": 888.0,
+        "frame_drop_rate": 0.00113,
+        "late_frames": 2,
+        "max_frame_lag_s": 0.6346,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0521,
+        "stage_exec": {
+          "visual": 1776,
+          "ocr": 111,
+          "audio": 354,
+          "asr": 88
+        },
+        "queue_drops": {},
+        "ocr_executed": 111,
+        "asr_executed": 88,
+        "audio_executed": 354
+      },
+      "30min_hgf": {
+        "policy": "sync_fixed2",
+        "timeline": "30min_hgf",
+        "frames": 3600,
+        "duration_s": 1800.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0448,
+        "stage_exec": {
+          "visual": 3600,
+          "ocr": 225,
+          "audio": 718,
+          "asr": 179
+        },
+        "queue_drops": {},
+        "ocr_executed": 225,
+        "asr_executed": 179,
+        "audio_executed": 718
+      },
+      "60min_night": {
+        "policy": "sync_fixed2",
+        "timeline": "60min_night",
+        "frames": 7200,
+        "duration_s": 3600.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.039,
+        "stage_exec": {
+          "visual": 7200,
+          "ocr": 450,
+          "audio": 1438,
+          "asr": 359
+        },
+        "queue_drops": {},
+        "ocr_executed": 450,
+        "asr_executed": 359,
+        "audio_executed": 1438
+      }
+    },
+    "async_bounded": {
+      "15min_sintel": {
+        "policy": "async_bounded",
+        "timeline": "15min_sintel",
+        "frames": 1776,
+        "duration_s": 888.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0509,
+        "stage_exec": {
+          "visual": 1776,
+          "ocr": 111,
+          "audio": 354,
+          "asr": 88
+        },
+        "queue_drops": {},
+        "ocr_executed": 111,
+        "asr_executed": 88,
+        "audio_executed": 354
+      },
+      "30min_hgf": {
+        "policy": "async_bounded",
+        "timeline": "30min_hgf",
+        "frames": 3600,
+        "duration_s": 1800.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0448,
+        "stage_exec": {
+          "visual": 3600,
+          "ocr": 225,
+          "audio": 718,
+          "asr": 179
+        },
+        "queue_drops": {},
+        "ocr_executed": 225,
+        "asr_executed": 179,
+        "audio_executed": 718
+      },
+      "60min_night": {
+        "policy": "async_bounded",
+        "timeline": "60min_night",
+        "frames": 7200,
+        "duration_s": 3600.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.039,
+        "stage_exec": {
+          "visual": 7200,
+          "ocr": 450,
+          "audio": 1438,
+          "asr": 359
+        },
+        "queue_drops": {},
+        "ocr_executed": 450,
+        "asr_executed": 359,
+        "audio_executed": 1438
+      }
+    },
+    "adaptive_event_driven": {
+      "15min_sintel": {
+        "policy": "adaptive_event_driven",
+        "timeline": "15min_sintel",
+        "frames": 1776,
+        "duration_s": 888.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0822,
+        "stage_exec": {
+          "visual": 1776,
+          "ocr": 151,
+          "asr": 295,
+          "audio": 354
+        },
+        "queue_drops": {},
+        "ocr_executed": 151,
+        "asr_executed": 295,
+        "audio_executed": 354
+      },
+      "30min_hgf": {
+        "policy": "adaptive_event_driven",
+        "timeline": "30min_hgf",
+        "frames": 3600,
+        "duration_s": 1800.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0789,
+        "stage_exec": {
+          "visual": 3600,
+          "ocr": 320,
+          "asr": 652,
+          "audio": 718
+        },
+        "queue_drops": {},
+        "ocr_executed": 320,
+        "asr_executed": 652,
+        "audio_executed": 718
+      },
+      "60min_night": {
+        "policy": "adaptive_event_driven",
+        "timeline": "60min_night",
+        "frames": 7200,
+        "duration_s": 3600.0,
+        "frame_drop_rate": 0.0,
+        "late_frames": 0,
+        "max_frame_lag_s": 0.0,
+        "frame_lag_p95_s": 0.0,
+        "compute_busy_fraction": 0.0678,
+        "stage_exec": {
+          "visual": 7200,
+          "ocr": 608,
+          "asr": 1228,
+          "audio": 1438
+        },
+        "queue_drops": {},
+        "ocr_executed": 608,
+        "asr_executed": 1228,
+        "audio_executed": 1438
+      }
+    }
+  },
+  "timeline_details": {
+    "15min_sintel": {
+      "frames": 1776,
+      "stage_counts": {
+        "visual_s9": 1776,
+        "ocr": 111,
+        "audio_student_s9": 354,
+        "asr": 88
+      }
+    },
+    "30min_hgf": {
+      "frames": 3600,
+      "stage_counts": {
+        "visual_s9": 3600,
+        "ocr": 225,
+        "audio_student_s9": 718,
+        "asr": 179
+      }
+    },
+    "60min_night": {
+      "frames": 7200,
+      "stage_counts": {
+        "visual_s9": 7200,
+        "ocr": 450,
+        "audio_student_s9": 1438,
+        "asr": 359
+      }
+    }
+  }
+}

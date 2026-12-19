@@ -3,7 +3,11 @@ Models: S9-CNN (visual, 482k params, 7ch 90x160), S9-MobileNet (2.5M), S9 audio 
 Variants: ONNX FP32, FP16 (convert only), dynamic INT8, static INT8 QDQ (real-feature calibration).
 Reports bytes, ONNX-vs-PyTorch parity, CPU latency mean/p95, task accuracy on held-out subsets, RAM (process RSS).
 Outputs -> /content/s9_outputs/phase9/android_s9.json + converted models in /content/s9_outputs/phase9/models/"""
-import gc, json, os, time, resource
+import gc, json, os, time, resource, subprocess
+try:
+    import onnxscript  # noqa: F401
+except Exception:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "onnxscript"], check=False, timeout=300)
 from pathlib import Path
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 sys_path = "/content/s9_code"
@@ -11,6 +15,8 @@ import sys; sys.path.insert(0, sys_path)
 import s9_common as C
 OUT9 = C.OUT / "phase9"; MD = OUT9 / "models"; MD.mkdir(parents=True, exist_ok=True)
 device = "cuda" if torch.cuda.is_available() else "cpu"
+try: torch.backends.mha.set_fastpath_enabled(False)
+except Exception: pass
 C.seed_all(939); T0 = time.time()
 
 class S9EventCNN(nn.Module):
@@ -20,7 +26,13 @@ class S9EventCNN(nn.Module):
         self.f = nn.Sequential(blk(in_ch, base, 2), blk(base, base * 2, 2), blk(base * 2, 64, 2), blk(64, 96, 2), blk(96, 96, 1))
         self.head = nn.Sequential(nn.Linear(96 * 6 + 96 + 96, 96), nn.ReLU(inplace=True), nn.Dropout(0.1), nn.Linear(96, 1))
     def forward(self, x):
-        h = self.f(x); grid = F.adaptive_avg_pool2d(h, (2, 3)).flatten(1); mx = F.adaptive_max_pool2d(h, 1).flatten(1); av = F.adaptive_avg_pool2d(h, 1).flatten(1)
+        h = self.f(x); Hh, Ww = h.shape[2], h.shape[3]; reg = []
+        for i in range(2):
+            hs = (i * Hh) // 2; he = ((i + 1) * Hh + 1) // 2
+            for j in range(3):
+                ws = (j * Ww) // 3; we = ((j + 1) * Ww + 2) // 3
+                reg.append(h[:, :, hs:he, ws:we].mean((2, 3)))
+        grid = torch.stack(reg, 1).flatten(1); mx = h.amax((2, 3)); av = h.mean((2, 3))
         return self.head(torch.cat([grid, mx, av], 1)).squeeze(-1)
 class ConformerLite(nn.Module):
     def __init__(self, n_classes=250, d=128, n_heads=4, layers=2, ffn=256, drop=0.1, n_frames=125):
@@ -48,9 +60,14 @@ class Reader(CalibrationDataReader):
     def get_next(self): return next(self.it, None)
 
 def export_and_quantize(name, model, example_inputs, calib_inputs, input_name, f16=False):
-    model.eval()
+    import copy
+    model = copy.deepcopy(model).to("cpu").eval()
     fp32 = MD / f"{name}_fp32.onnx"
-    with torch.no_grad(): torch.onnx.export(model, tuple(example_inputs), str(fp32), opset_version=17, input_names=[input_name], output_names=["out"], dynamic_axes={input_name: {0: "batch"}, "out": {0: "batch"}}, do_constant_folding=True)
+    with torch.no_grad():
+        try:
+            torch.onnx.export(model, tuple(example_inputs), str(fp32), opset_version=17, input_names=[input_name], output_names=["out"], dynamic_axes={input_name: {0: "batch"}, "out": {0: "batch"}}, do_constant_folding=True, dynamo=False)
+        except TypeError:
+            torch.onnx.export(model, tuple(example_inputs), str(fp32), opset_version=17, input_names=[input_name], output_names=["out"], dynamic_axes={input_name: {0: "batch"}, "out": {0: "batch"}}, do_constant_folding=True)
     out = {"fp32": {"bytes": fp32.stat().st_size, "path": fp32.name}}
     # dynamic int8
     try:
@@ -131,7 +148,7 @@ if not vis_path.exists(): vis_path = C.OUT / "phase3" / "s9_vis_cnn.pt"
 if vis_path.exists():
     ck = torch.load(vis_path, map_location="cpu", weights_only=False); vm = S9EventCNN(7, 24).to(device); vm.load_state_dict(ck["state_dict"]); vm.eval()
     d = np.load(C.WORK / "s9_teacher_visual_subset.npz", allow_pickle=True); inp = visual_inputs_from_clips(d["frames"])
-    calib = [inp[i] for i in np.linspace(0, len(inp) - 1, 80).astype(int)]
+    calib = [inp[i][None].astype(np.float32) for i in np.linspace(0, len(inp) - 1, 80).astype(int)]
     recs = export_and_quantize("s9_vis_cnn", vm, [torch.randn(1, 7, 90, 160)], calib, "input", f16=True)
     task = eval_visual(vm, recs); results["models"]["s9_vis_cnn"] = {"weight": vis_path.name, "n_params": int(sum(p.numel() for p in vm.parameters())), "variants": recs, "task": task}
     C.log("s9_vis_cnn done " + json.dumps(task)[:300])
@@ -144,7 +161,7 @@ if mp.exists():
     # 4ch input cur RGB + diff vs prev
     T = 24; cur = fr.reshape(len(d["frames"]), T, 90, 160, 3); prev = np.concatenate([cur[:, :1], cur[:, :-1]], 1); diff = np.abs(cur - prev).mean(-1, keepdims=True)
     inp = np.concatenate([np.transpose(cur, (0, 1, 4, 2, 3)), np.transpose(diff, (0, 1, 4, 2, 3))], 2).reshape(-1, 4, 90, 160).astype(np.float32)
-    calib = [inp[i] for i in np.linspace(0, len(inp) - 1, 60).astype(int)]
+    calib = [inp[i][None].astype(np.float32) for i in np.linspace(0, len(inp) - 1, 60).astype(int)]
     recs = export_and_quantize("s9_vis_mobilenet", mm, [torch.randn(1, 4, 90, 160)], calib, "input", f16=True)
     # task via generic eval: wrap model forward expects 4ch; custom quick metrics
     meta = json.loads(str(d["meta"])); y_clip = np.array([1 if m["event"] in ["notification", "notif_left", "badge", "popup", "subtitle", "subtitle_change", "hud_change", "hud_number"] else 0 for m in meta])
@@ -170,19 +187,31 @@ if ap.exists():
     ck = torch.load(ap, map_location="cpu", weights_only=False); am = ConformerLite(250).to(device); am.load_state_dict(ck["state_dict"]); am.eval()
     az = np.load(C.INPUTS / "baseline_stage8" / "audio_fixture.npz", allow_pickle=True); mel0 = az["mel"].astype(np.float32)
     if mel0.ndim == 3: mel0 = mel0[None]
-    # real-ish calibration: repeat fixture mel + noise perturbations
-    calib = [mel0[0] if mel0.shape[0] == 1 else mel0[0]]
-    calib = [np.clip(c + 0.1 * np.random.RandomState(i).randn(*c.shape).astype(np.float32), -5, 5) for i, c in enumerate(calib * 16)]
+    # real-ish calibration: mel0 must be [1,1,64,501] (integer rank 4)
+    base = mel0[:1].astype(np.float32)
+    calib = [np.clip(base + 0.1 * np.random.RandomState(i).randn(*base.shape).astype(np.float32), -5, 5) for i in range(16)]
     recs = export_and_quantize("s9_audio_student", am, [torch.randn(1, 1, 64, 501)], calib, "mel", f16=True)
     with torch.no_grad(): pt = torch.sigmoid(am(torch.from_numpy(mel0).to(device)))[:, :, :50].cpu().numpy()
-    task = {"torch_fp32": {"parity_ref_shape": list(pt.shape)}}
+    ev = np.load(C.INPUTS / "audio_eval_data.npz", allow_pickle=True)
+    emels = ev["esc_mels"].astype(np.float32); ey = ev["esc_y_clip"]; fmels = ev["fsd_mels"].astype(np.float32); fy = ev["fsd_y"]
+    def macro_f1(y, s, thr=0.5, nc=None):
+        nc = nc or y.shape[1]; pred = (s[:, :nc] >= thr).astype(int); f = []
+        for c in range(nc):
+            tp = int(((pred[:, c] == 1) & (y[:, c] == 1)).sum()); fp = int(((pred[:, c] == 1) & (y[:, c] == 0)).sum()); fn = int(((pred[:, c] == 0) & (y[:, c] == 1)).sum())
+            if (y[:, c].sum() + pred[:, c].sum()) > 0: f.append(2 * tp / max(1, 2 * tp + fp + fn))
+        return round(float(np.mean(f)), 4) if f else None
+    with torch.no_grad():
+        pe = torch.sigmoid(am(torch.from_numpy(emels).to(device))).cpu().numpy(); pf = torch.sigmoid(am(torch.from_numpy(fmels).to(device))).cpu().numpy()
+    task = {"torch_fp32": {"esc_top1": round(float(np.mean(pe[:, :50].max(1).argmax(1) == ey.argmax(1))), 4), "esc_macro_f1@.5": macro_f1(ey, pe[:, :50].max(1)), "fsd_macro_f1@.5": macro_f1(fy, pf[:, 50:].max(1))}}
     for var, info in recs.items():
         if "path" not in info or var == "fp16": continue
         try:
             sess = ort_session(MD / info["path"]); iname = sess.get_inputs()[0].name
             y = sess.run(None, {iname: mel0})[0]; pr = 1 / (1 + np.exp(-y[:, :, :50]))
             y1, lat = bench(MD / info["path"], mel0[:1].astype(np.float32), runs=10)
-            info.update({"parity_max_abs_diff_vs_torch": round(float(np.max(np.abs(pr - pt))), 6), "latency_single_window": lat})
+            oe = sess.run(None, {iname: emels})[0]; of = sess.run(None, {iname: fmels})[0]; se = 1 / (1 + np.exp(-oe)); sf = 1 / (1 + np.exp(-of))
+            info.update({"parity_max_abs_diff_vs_torch": round(float(np.max(np.abs(pr - pt))), 6), "latency_single_window": lat,
+                         "task_on_subset": {"esc_top1": round(float(np.mean(se[:, :50].max(1).argmax(1) == ey.argmax(1))), 4), "esc_macro_f1@.5": macro_f1(ey, se[:, :50].max(1)), "fsd_macro_f1@.5": macro_f1(fy, sf[:, 50:].max(1))}})
         except Exception as e: info["eval_error"] = repr(e)[:200]
     results["models"]["s9_audio_student"] = {"weight": ap.name, "n_params": int(sum(p.numel() for p in am.parameters())), "variants": recs, "task": task}
     C.log("s9_audio done " + json.dumps({k: v.get("bytes") for k, v in recs.items()}))

@@ -525,6 +525,40 @@ s9_mobilenet,visual_important_event_domain,night_hgf_windows_s8style,cross_domai
 s9_mobilenet,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9823,visual_s9_games_domain.json,
 s9_cnn_distill,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,important_macro_recall,1.0,visual_s9_games_domain.json,precision=0.9106 benign=0.0873 thr=0.2
 s9_cnn_distill,visual_important_event_domain,night_hgf_windows_s8style,cross_domain,event_precision,0.9106,visual_s9_games_domain.json,
+Teacher-clip_vit_b32,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,important_macro_recall,1.0,teachers_visual_s9.json,hf=openai/clip-vit-base-patch32 thr=0.04746 auROC=0.3638 elapsed=20.0s
+Teacher-clip_vit_b32,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,event_precision,0.4706,teachers_visual_s9.json,hf=openai/clip-vit-base-patch32 thr=0.04746 auROC=0.3638 elapsed=20.0s
+Teacher-clip_vit_b32,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,benign_macro_trigger_rate,1.0,teachers_visual_s9.json,hf=openai/clip-vit-base-patch32 thr=0.04746 auROC=0.3638 elapsed=20.0s
+Teacher-clip_vit_b32,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,clip_auroc_detection,0.3638,teachers_visual_s9.json,val_auroc=0.4505
+Teacher-siglip_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,important_macro_recall,1.0,teachers_visual_s9.json,hf=google/siglip-base-patch16-224 thr=0.04342 auROC=0.1717 elapsed=20.9s
+Teacher-siglip_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,event_precision,0.4706,teachers_visual_s9.json,hf=google/siglip-base-patch16-224 thr=0.04342 auROC=0.1717 elapsed=20.9s
+Teacher-siglip_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,benign_macro_trigger_rate,1.0,teachers_visual_s9.json,hf=google/siglip-base-patch16-224 thr=0.04342 auROC=0.1717 elapsed=20.9s
+Teacher-siglip_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,clip_auroc_detection,0.1717,teachers_visual_s9.json,val_auroc=0.3785
+Teacher-dinov2_small,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,important_macro_recall,1.0,teachers_visual_s9.json,hf=facebook/dinov2-small thr=0.11 auROC=0.2334 elapsed=9.4s
+Teacher-dinov2_small,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,event_precision,0.4706,teachers_visual_s9.json,hf=facebook/dinov2-small thr=0.11 auROC=0.2334 elapsed=9.4s
+Teacher-dinov2_small,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,benign_macro_trigger_rate,1.0,teachers_visual_s9.json,hf=facebook/dinov2-small thr=0.11 auROC=0.2334 elapsed=9.4s
+Teacher-dinov2_small,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,clip_auroc_detection,0.2334,teachers_visual_s9.json,val_auroc=0.2795
+Teacher-videomae_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,important_macro_recall,0.7709,teachers_visual_s9.json,hf=MCG-NJU/videomae-base thr=0.01512 auROC=0.4093 elapsed=19.5s
+Teacher-videomae_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,event_precision,0.4405,teachers_visual_s9.json,hf=MCG-NJU/videomae-base thr=0.01512 auROC=0.4093 elapsed=19.5s
+Teacher-videomae_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,benign_macro_trigger_rate,0.8704,teachers_visual_s9.json,hf=MCG-NJU/videomae-base thr=0.01512 auROC=0.4093 elapsed=19.5s
+Teacher-videomae_base,visual_teacher_embedding_change,sintel_teacher_subset_102clips,s9_style_controlled,clip_auroc_detection,0.4093,teachers_visual_s9.json,val_auroc=0.3741
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,detection_accuracy,0.902,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,important_recall,0.7917,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,benign_specificity,1.0,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,type_accuracy_on_important,0.375,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,json_valid_rate,0.9804,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,latency_mean_s,2.744,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,latency_p95_s,3.025,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,vram_peak_gb,9.01,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_4b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,brier_detection,0.0926,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.9216
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,detection_accuracy,0.4706,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,important_recall,1.0,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,benign_specificity,0.0,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,type_accuracy_on_important,0.4583,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,json_valid_rate,0.9216,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,latency_mean_s,2.406,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,latency_p95_s,2.717,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,vram_peak_gb,9.01,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
+Teacher-qwen3vl_2b,visual_teacher_vlm,sintel_teacher_subset_51clips,s9_style_controlled,brier_detection,0.479,teachers_visual_s9.json,license=Apache-2.0 n=51 explanation_proxy=0.5686
 S9-Conformer-improved,audio_clean,ESC50_folds4-5,test,top1,0.6913,audio_s9.json,params=597706 train_s=312.8
 S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,macro_f1_default,0.4253,audio_s9.json,thr=0.325
 S9-Conformer-improved,audio_mixture,ESC50_seed607_mix285,test,macro_f1_global_val_thr,0.4595,audio_s9.json,thr=0.325
@@ -553,20 +587,182 @@ SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr5,constructed,segment_recall,
 SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr0,constructed,segment_recall,0.325,vad_s9.json,onset_mae=0.558 offset_mae=0.986 extra_seg_per_min=0.375
 SileroVAD,vad_speech_segments,FSD_speech+ESC_bg_snr-5,constructed,segment_recall,0.275,vad_s9.json,onset_mae=0.59 offset_mae=1.524 extra_seg_per_min=0.5
 SileroVAD,vad_false_alarm,ESC_background_only_30x10s,constructed,segments_per_min,0.2,vad_s9.json,flagged_fraction=0.0007
-Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=16 temporal_order_acc=0.0 abstain=1.0
-Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=13 temporal_order_acc=0.0 abstain=1.0
-Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,1.0,narrative_s9.json,answered=88 temporal_order_acc=0.7179 abstain=1.0
-Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,0.9659,narrative_s9.json,answered=88 temporal_order_acc=0.0 abstain=1.0
-Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=113 temporal_order_acc=0.8043 abstain=1.0
-Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=110 temporal_order_acc=0.0 abstain=1.0
-Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=120 temporal_order_acc=0.828 abstain=1.0
-Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=117 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=20 temporal_order_acc=0.3333 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,short_60s,what_correct_among_answered,1.0,narrative_s9.json,answered=17 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,1.0,narrative_s9.json,answered=111 temporal_order_acc=0.7184 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,15min_900s,what_correct_among_answered,0.9908,narrative_s9.json,answered=109 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=143 temporal_order_acc=0.7265 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,30min_1800s,what_correct_among_answered,1.0,narrative_s9.json,answered=140 temporal_order_acc=0.0 abstain=1.0
+Narrative-det_reasoner,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=162 temporal_order_acc=0.7805 abstain=1.0
+Narrative-v4_predictor,long_horizon_structured_events,teacher_events_windows,60min_3600s,what_correct_among_answered,1.0,narrative_s9.json,answered=159 temporal_order_acc=0.0 abstain=1.0
+Teacher-Qwen3VL-4B,teacher_event_extraction,Sintel15min+Night60min_s9,frames_only_chunks,n_events,80,teacher_events_s9_summary.json,schema_ok=80
 SpeechGate-legacy,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.5616,speech_gate_s9.json,macro_f1=0.4888 speak_rate=0.5112 unsafe_speak=0.034
 SpeechGate-legacy,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.4888,speech_gate_s9.json,unsafe_speak=0.034
 SpeechGate-distilled_raw,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 speak_rate=0.2428 unsafe_speak=0.0
 SpeechGate-distilled_raw,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.8325,speech_gate_s9.json,unsafe_speak=0.0
 SpeechGate-distilled_guarded,speech_gate_synthetic,independent_eval_2500_synthetic,test,accuracy,0.8356,speech_gate_s9.json,macro_f1=0.8325 speak_rate=0.2428 unsafe_speak=0.0
 SpeechGate-distilled_guarded,speech_gate_synthetic,independent_eval_2500_synthetic,test,macro_f1,0.8325,speech_gate_s9.json,unsafe_speak=0.0
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,1943040,android_s9.json,license research; n_params=482329
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,0.819,android_s9.json,p95=0.836
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.001055,android_s9.json,
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy_task,heldout_subset,converted,precision,1.0,android_s9.json,
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy_task,heldout_subset,converted,recall,0.9792,android_s9.json,
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy_task,heldout_subset,converted,f1,0.9895,android_s9.json,
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy_task,heldout_subset,converted,auroc,0.9938,android_s9.json,
+S9-android-s9_vis_cnn-fp32,android_onnx_proxy_task,heldout_subset,converted,n_clips,102,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,524781,android_s9.json,license research; n_params=482329
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,6.818,android_s9.json,p95=10.378
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.192053,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,precision,1.0,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,recall,0.9792,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,f1,0.9895,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,auroc,0.9938,android_s9.json,
+S9-android-s9_vis_cnn-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,n_clips,102,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,533908,android_s9.json,license research; n_params=482329
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,0.974,android_s9.json,p95=1.011
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.139099,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy_task,heldout_subset,converted,precision,0.9792,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy_task,heldout_subset,converted,recall,0.9792,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy_task,heldout_subset,converted,f1,0.9792,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy_task,heldout_subset,converted,auroc,0.9946,android_s9.json,
+S9-android-s9_vis_cnn-static_int8,android_onnx_proxy_task,heldout_subset,converted,n_clips,102,android_s9.json,
+S9-android-s9_vis_cnn-fp16,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,989318,android_s9.json,license research; n_params=482329
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,6085714,android_s9.json,license research; n_params=1519025
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,0.93,android_s9.json,p95=0.95
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.009171,android_s9.json,
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy_task,heldout_subset,converted,precision,1.0,android_s9.json,
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy_task,heldout_subset,converted,recall,0.9167,android_s9.json,
+S9-android-s9_vis_mobilenet-fp32,android_onnx_proxy_task,heldout_subset,converted,auroc,0.9996,android_s9.json,
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,1691188,android_s9.json,license research; n_params=1519025
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,10.257,android_s9.json,p95=10.317
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.999935,android_s9.json,
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,precision,1.0,android_s9.json,
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,recall,0.4167,android_s9.json,
+S9-android-s9_vis_mobilenet-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,auroc,0.9606,android_s9.json,
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,1719305,android_s9.json,license research; n_params=1519025
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,1.198,android_s9.json,p95=1.226
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.999996,android_s9.json,
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy_task,heldout_subset,converted,precision,1.0,android_s9.json,
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy_task,heldout_subset,converted,recall,0.1042,android_s9.json,
+S9-android-s9_vis_mobilenet-static_int8,android_onnx_proxy_task,heldout_subset,converted,auroc,0.8362,android_s9.json,
+S9-android-s9_vis_mobilenet-fp16,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,3071120,android_s9.json,license research; n_params=1519025
+S9-android-s9_audio_student-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,2425964,android_s9.json,license research; n_params=597706
+S9-android-s9_audio_student-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,3.963,android_s9.json,p95=5.181
+S9-android-s9_audio_student-fp32,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.000196,android_s9.json,
+S9-android-s9_audio_student-fp32,android_onnx_proxy_task,heldout_subset,converted,esc_top1,0.3444,android_s9.json,
+S9-android-s9_audio_student-fp32,android_onnx_proxy_task,heldout_subset,converted,esc_macro_f1@.5,0.4012,android_s9.json,
+S9-android-s9_audio_student-fp32,android_onnx_proxy_task,heldout_subset,converted,fsd_macro_f1@.5,0.0102,android_s9.json,
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,736804,android_s9.json,license research; n_params=597706
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,16.989,android_s9.json,p95=17.176
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.894421,android_s9.json,
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,esc_top1,0.0,android_s9.json,
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,esc_macro_f1@.5,0.0,android_s9.json,
+S9-android-s9_audio_student-dyn_int8,android_onnx_proxy_task,heldout_subset,converted,fsd_macro_f1@.5,0.0,android_s9.json,
+S9-android-s9_audio_student-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,785302,android_s9.json,license research; n_params=597706
+S9-android-s9_audio_student-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,latency_single_mean_ms,3.297,android_s9.json,p95=4.173
+S9-android-s9_audio_student-static_int8,android_onnx_proxy,Colab_L4_VM_CPU,converted,parity_max_abs_diff,0.884752,android_s9.json,
+S9-android-s9_audio_student-static_int8,android_onnx_proxy_task,heldout_subset,converted,esc_top1,0.0,android_s9.json,
+S9-android-s9_audio_student-static_int8,android_onnx_proxy_task,heldout_subset,converted,esc_macro_f1@.5,0.0,android_s9.json,
+S9-android-s9_audio_student-static_int8,android_onnx_proxy_task,heldout_subset,converted,fsd_macro_f1@.5,0.0,android_s9.json,
+S9-android-s9_audio_student-fp16,android_onnx_proxy,Colab_L4_VM_CPU,converted,bytes,1249805,android_s9.json,license research; n_params=597706
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.6,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,0.9861,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0903,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.7314,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,6.164,fusion_compiler_s9.json,
+Fusion-compiled_context,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,12547.3333,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.6,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,0.9861,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0903,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.1362,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,0.1516,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,24.8527,fusion_compiler_s9.json,
+Fusion-conf_gate_0.5,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,41543.0,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.6,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,0.9861,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0903,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.6688,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,7.0967,fusion_compiler_s9.json,
+Fusion-gated_fusion,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,16979.6667,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.25,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,0.5625,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0209,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.0,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.9859,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,0.275,fusion_compiler_s9.json,
+Fusion-learned_logistic,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,916.0,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.609,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,1.0,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0972,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.0,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,0.0,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,31.3063,fusion_compiler_s9.json,
+Fusion-raw_all,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,47927.0,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.609,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,1.0,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0972,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.6176,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,9.1527,fusion_compiler_s9.json,
+Fusion-rule_dedup,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,19137.3333,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,important_event_retention,0.3752,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,visual_injected_retention,0.5082,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,audio_injected_retention,0.0417,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,ocr_subtitle_retention,0.9583,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,event_reduction_rate,0.8245,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,duplicate_reduction_rate,1.0,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,false_alarm_per_min,2.9267,fusion_compiler_s9.json,
+Fusion-temporal_attention,fusion_compiler,s9_integrated_traces_mean,simulation,context_tokens_est,7346.0,fusion_compiler_s9.json,
+Async-sync_fixed2,async_scheduler_sim,15min_sintel,simulated,frame_drop_rate,0.00113,async_scheduler_s9.json,max_lag=0.6346 p95=0.0
+Async-sync_fixed2,async_scheduler_sim,30min_hgf,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-sync_fixed2,async_scheduler_sim,60min_night,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-async_bounded,async_scheduler_sim,15min_sintel,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-async_bounded,async_scheduler_sim,30min_hgf,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-async_bounded,async_scheduler_sim,60min_night,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-adaptive_event_driven,async_scheduler_sim,15min_sintel,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-adaptive_event_driven,async_scheduler_sim,30min_hgf,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Async-adaptive_event_driven,async_scheduler_sim,60min_night,simulated,frame_drop_rate,0.0,async_scheduler_s9.json,max_lag=0.0 p95=0.0
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,visual_event_recall,1.0,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,visual_event_precision,0.6024,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,ocr_subtitle_recall,1.0,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,audio_event_recall,0.0,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,audio_event_precision_window,0.0,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,audio_false_alarms_per_min,23.514,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,v4_answerable_answered_correct,0.4167,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,v4_unanswerable_abstained,0.3333,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,events_total,435,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,wall_s,46.26,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,15min_sintel_offline,offline_L4,rtf,0.0521,integrated_s9.json,"busy=0.9732 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,visual_event_recall,1.0,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,visual_event_precision,0.4062,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,ocr_subtitle_recall,0.875,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,audio_event_recall,0.1667,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,audio_event_precision_window,0.0056,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,audio_false_alarms_per_min,23.7,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,v4_answerable_answered_correct,0.1667,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,v4_unanswerable_abstained,0.3333,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,events_total,1040,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,wall_s,83.2,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,30min_hgf_offline,offline_L4,rtf,0.0462,integrated_s9.json,"busy=0.9712 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,visual_event_recall,1.0,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,visual_event_precision,0.5405,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,ocr_subtitle_recall,1.0,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,audio_event_recall,0.125,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,audio_event_precision_window,0.0043,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,audio_false_alarms_per_min,22.95,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,v4_answerable_answered_correct,0.5,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,v4_unanswerable_abstained,0.3333,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,events_total,1753,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,wall_s,145.1,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
+Integrated-S9,integrated_pipeline,60min_night_offline,offline_L4,rtf,0.0403,integrated_s9.json,"busy=0.9681 model={'visual': 's9_cnn', 'visual_weight': 's9_vis_cnn.pt', 'visual_threshold': 0.3, 'visual_post': 'max2', 'audio_weight': 's9_audio_student_improved.pt', 'audio_threshold': 0.325, 'asr_available': True, 'ocr_available': True}"
 Final-S9,stage9_goal,Sintel S9-style injected controlled (held-out),final_eval,visual_recall,0.9583,final_eval_s9.json,"target=>=0.80 status=達成 ci=[0.8977, 0.9837] n=96"
 Final-S9,stage9_goal,Sintel S9-style injected controlled (held-out),final_eval,visual_precision,0.9684,final_eval_s9.json,"target=>=0.75 status=達成 ci=[0.9112, 0.9892] n=95"
 Final-S9,stage9_goal,Sintel hard corruptions,final_eval,visual_recall_hard,0.8958,final_eval_s9.json,target=>=0.80 (robustness diagnostic) status=参考 ci=None n=None
@@ -574,3 +770,9 @@ Final-S9,stage9_goal,ESC-50 seed607 test mixtures 285 (630 events),final_eval,au
 Final-S9,stage9_goal,ESC-50 seed607 test mixtures 285,final_eval,audio_event_precision,0.3511,final_eval_s9.json,"target=>=0.70 status=未達 ci=[0.3212, 0.3822] n=937"
 Final-S9,stage9_goal,ESC-50 seed607 test mixtures,final_eval,audio_false_alarms_per_min,25.558,final_eval_s9.json,target=<=1.0/min status=未達 ci=None n=285
 Final-S9,stage9_goal,ESC-50 seed607 test mixtures,final_eval,audio_onset_mae_s,0.454,final_eval_s9.json,target=<=0.40s (Stage-8 goal) status=部分達成 ci=None n=630
+Final-S9,stage9_goal,Sintel15/HGF30/Night60 injected subtitle changes (Tesseract OCR),final_eval,ocr_subtitle_recall,0.9643,final_eval_s9.json,"target=>=0.95 status=達成 ci=[0.8229, 0.9937] n=28"
+Final-S9,stage9_goal,"S9 integrated traces, compiled context (mean over timelines pooled)",final_eval,important_event_retention,0.6082,final_eval_s9.json,"target=>=0.90 status=未達 ci=[0.5381, 0.6742] n=194"
+Final-S9,stage9_goal,S9 integrated traces (raw frame/window candidates -> dedupe),final_eval,duplicate_reduction_rate,1.0,final_eval_s9.json,target=>=0.70 status=達成 ci=None n=3
+Final-S9,stage9_goal,scripted 18Q x timelines on Compiled Context (v4; keyword scoring proxy),final_eval,qa_answerable_correct,0.3611,final_eval_s9.json,"target=>=0.70 status=未達 ci=[0.2248, 0.5243] n=36"
+Final-S9,stage9_goal,scripted 6 unanswerable Q x timelines on Compiled Context (v4),final_eval,qa_unanswerable_abstain,0.3333,final_eval_s9.json,"target=>=0.85 status=未達 ci=[0.1628, 0.5625] n=18"
+Final-S9,stage9_goal,discrete-event scheduler simulation with measured Stage-9 latencies (adaptive_event_driven),final_eval,realtime_frame_drop_rate,0.0,final_eval_s9.json,target=<0.001 (0.1%) status=達成 ci=None n=3

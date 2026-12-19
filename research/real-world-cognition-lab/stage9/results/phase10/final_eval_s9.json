@@ -74,12 +74,78 @@
       "n": 630,
       "dataset": "ESC-50 seed607 test mixtures",
       "note": "onset MAE on hits"
+    },
+    "ocr_subtitle_recall": {
+      "value": 0.9643,
+      "target": ">=0.95",
+      "status": "達成",
+      "ci": [
+        0.8229,
+        0.9937
+      ],
+      "n": 28,
+      "dataset": "Sintel15/HGF30/Night60 injected subtitle changes (Tesseract OCR)",
+      "note": "per-timeline={'15min_sintel_offline': 1.0, '30min_hgf_offline': 0.875, '60min_night_offline': 1.0}"
+    },
+    "important_event_retention": {
+      "value": 0.6082,
+      "target": ">=0.90",
+      "status": "未達",
+      "ci": [
+        0.5381,
+        0.6742
+      ],
+      "n": 194,
+      "dataset": "S9 integrated traces, compiled context (mean over timelines pooled)",
+      "note": "detector recall limits retention; controlled injected GT"
+    },
+    "duplicate_reduction_rate": {
+      "value": 1.0,
+      "target": ">=0.70",
+      "status": "達成",
+      "ci": null,
+      "n": 3,
+      "dataset": "S9 integrated traces (raw frame/window candidates -> dedupe)",
+      "note": "mean over timelines"
+    },
+    "qa_answerable_correct": {
+      "value": 0.3611,
+      "target": ">=0.70",
+      "status": "未達",
+      "ci": [
+        0.2248,
+        0.5243
+      ],
+      "n": 36,
+      "dataset": "scripted 18Q x timelines on Compiled Context (v4; keyword scoring proxy)",
+      "note": "raw-context answerable correct=0.3611; v4 keyword scoring can be optimistic"
+    },
+    "qa_unanswerable_abstain": {
+      "value": 0.3333,
+      "target": ">=0.85",
+      "status": "未達",
+      "ci": [
+        0.1628,
+        0.5625
+      ],
+      "n": 18,
+      "dataset": "scripted 6 unanswerable Q x timelines on Compiled Context (v4)",
+      "note": "abstention rate"
+    },
+    "realtime_frame_drop_rate": {
+      "value": 0.0,
+      "target": "<0.001 (0.1%)",
+      "status": "達成",
+      "ci": null,
+      "n": 3,
+      "dataset": "discrete-event scheduler simulation with measured Stage-9 latencies (adaptive_event_driven)",
+      "note": "simulation, not Android/wall-clock realtime; sync_fixed2 comparison in async_scheduler_s9.json"
     }
   },
   "counts": {
-    "met": 2,
+    "met": 5,
     "partial": 1,
-    "unmet": 3,
+    "unmet": 6,
     "reference": 1
   }
 }

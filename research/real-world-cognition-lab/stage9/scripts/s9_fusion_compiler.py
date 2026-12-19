@@ -175,13 +175,15 @@ def context_tokens(events):
     txt = " ".join(f"[{e['t']:.1f}s][{e['modality']}] {e.get('type','')} {e.get('text','')} conf={e.get('confidence',0):.2f} state={e.get('state','observed')}" for e in events)
     return int(len(txt) / 3.5) + 4 * len(events), txt
 
-def compile_context(kept, max_per_min=8):
-    """Gated Context Compiler: dedupe already done; drop low-info ASR filler; sort; keep top max_per_min per minute by confidence+modality; attach evidence/uncertainty."""
+def compile_context(kept, max_per_min=14):
+    """Gated Context Compiler: dedupe already done; rank by confidence x modality priority (OCR/screen text, vision, audio > ASR filler);
+    keep top max_per_min per minute; attach evidence/uncertainty/state."""
     out = []
     by_min = defaultdict(list)
     for e in kept: by_min[int(e["t"] // 60)].append(e)
+    prio = {"ocr": 1.5, "vision": 1.25, "audio": 1.2, "asr": 0.7}
     for m, arr in by_min.items():
-        arr = sorted(arr, key=lambda x: -float(x.get("confidence", 0)) * (1.0 + 0.3 * (x["modality"] in ("vision", "audio", "ocr"))))
+        arr = sorted(arr, key=lambda x: -float(x.get("confidence", 0)) * prio.get(x["modality"], 0.8))
         out.extend(arr[:max_per_min])
     out.sort(key=lambda x: x["t"])
     comp = []

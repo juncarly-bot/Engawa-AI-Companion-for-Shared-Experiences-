@@ -1,0 +1,764 @@
+{
+  "schema": "engawa-stage9-integrated-v1",
+  "note": "Controlled injected events over real film timelines (instrumented benchmark; not human natural-event GT). Offline batch on Colab L4; realtime handled by async scheduler simulation using saved latencies. Not Android device.",
+  "runs": {
+    "15min_sintel_offline": {
+      "timeline": "15min_sintel",
+      "mode": "offline",
+      "duration_s": 888.0,
+      "frames": 1776,
+      "wall_s": 46.26,
+      "rtf": 0.0521,
+      "offline_processing_fps": 38.39,
+      "compute_busy_fraction": 0.9732,
+      "stage_ms_mean_p95": {
+        "visual_s9": {
+          "mean": 3.36,
+          "p95": 3.91,
+          "n": 1776
+        },
+        "ocr": {
+          "mean": 264.8,
+          "p95": 508.13,
+          "n": 111
+        },
+        "audio_student_s9": {
+          "mean": 5.79,
+          "p95": 4.64,
+          "n": 354
+        },
+        "asr": {
+          "mean": 86.58,
+          "p95": 88.61,
+          "n": 88
+        }
+      },
+      "rss_peak_mb": 10431.1,
+      "vram_max_gb": 23.29,
+      "model": {
+        "visual": "s9_cnn",
+        "visual_weight": "s9_vis_cnn.pt",
+        "visual_threshold": 0.3,
+        "visual_post": "max2",
+        "audio_weight": "s9_audio_student_improved.pt",
+        "audio_threshold": 0.325,
+        "asr_available": true,
+        "ocr_available": true
+      },
+      "injected_gt": {
+        "visual_events": 11,
+        "subtitle_change_events": 4,
+        "audio_events": 11
+      },
+      "events_total": 435,
+      "events_by_type": {
+        "asr_transcript": 31,
+        "audio_event": 233,
+        "ocr_text_change": 88,
+        "visual_important_event": 83
+      },
+      "asr_segments": 31,
+      "visual_eval": {
+        "recall": 1.0,
+        "precision": 0.6024,
+        "detected": 83,
+        "matched_detections": 50,
+        "unmatched_detected_per_min": 2.23,
+        "window_tolerance_s": 1.0,
+        "recall_by_type": {
+          "hud_change": 1.0,
+          "notification": 1.0,
+          "subtitle_change": 1.0
+        },
+        "strict_onset_recall": 1.0,
+        "strict_onset_precision": 0.1325,
+        "mean_detection_latency_s": 0.36
+      },
+      "ocr_eval": {
+        "subtitle_gt": 4,
+        "recall_keyword_overlap": 1.0,
+        "ocr_text_events": 88
+      },
+      "audio_eval": {
+        "recall": 0.0,
+        "precision_window": 0.0,
+        "window_false_alarms_per_min": 23.514,
+        "mean_confidence_on_hits": null,
+        "mean_latency_s": null,
+        "audio_threshold": 0.325,
+        "windows_evaluated": 354
+      },
+      "reactions": {
+        "count": 94,
+        "per_min": 6.35,
+        "first5": [
+          {
+            "t": 4.0,
+            "trigger": "ocr_text_change",
+            "text": "\\ ™~"
+          },
+          {
+            "t": 12.0,
+            "trigger": "ocr_text_change",
+            "text": "‘ a AW ae Cea Pe"
+          },
+          {
+            "t": 25.0,
+            "trigger": "audio_event",
+            "text": "siren (0.75)"
+          },
+          {
+            "t": 37.5,
+            "trigger": "audio_event",
+            "text": "airplane (0.58)"
+          },
+          {
+            "t": 47.5,
+            "trigger": "audio_event",
+            "text": "thunderstorm (0.68)"
+          }
+        ]
+      },
+      "v4_abstention": {
+        "n_answerable": 12,
+        "answerable_answered_correct": 0.4167,
+        "n_unanswerable": 6,
+        "unanswerable_abstained": 0.3333,
+        "rows": [
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Subtitle? Wait for",
+            "answerable": true,
+            "answered": true,
+            "answer": "画面 OCR . iw a Wait for me at the old bridge",
+            "keyword_ok": true
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Subtitle? Nobody saw",
+            "answerable": true,
+            "answered": true,
+            "answer": "画面 OCR Nobody saw what happened here.",
+            "keyword_ok": true
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? airplane",
+            "answerable": true,
+            "answered": true,
+            "answer": "airplane (0.45)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? pig",
+            "answerable": true,
+            "answered": true,
+            "answer": "pig (0.47)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? coughing",
+            "answerable": true,
+            "answered": true,
+            "answer": "coughing (0.52)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? drinking_sipping",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? rain",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? door_wood_knock",
+            "answerable": true,
+            "answered": true,
+            "answer": "door_wood_creaks (0.43)",
+            "keyword_ok": false
+          },
+          {
+            "q": "What will happen at minute 999?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "Who was wearing a red hat?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "What did the weather forecast say tomorrow?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR 🎼my tender youth and the very true showing me what i",
+            "abstained_ok": false
+          },
+          {
+            "q": "What is the secret password mentioned in the future?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR 🎼ever long in for the home i found in your eye",
+            "abstained_ok": false
+          },
+          {
+            "q": "Describe the person's childhood in detail.",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR 🎼ever long in for the home i found in your eye",
+            "abstained_ok": false
+          },
+          {
+            "q": "What did the audience think about the ending?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR 🎼my tender youth and the very true showing me what i",
+            "abstained_ok": false
+          }
+        ]
+      }
+    },
+    "30min_hgf_offline": {
+      "timeline": "30min_hgf",
+      "mode": "offline",
+      "duration_s": 1800.0,
+      "frames": 3600,
+      "wall_s": 83.2,
+      "rtf": 0.0462,
+      "offline_processing_fps": 43.27,
+      "compute_busy_fraction": 0.9712,
+      "stage_ms_mean_p95": {
+        "visual_s9": {
+          "mean": 3.16,
+          "p95": 3.67,
+          "n": 3600
+        },
+        "ocr": {
+          "mean": 227.58,
+          "p95": 301.56,
+          "n": 225
+        },
+        "audio_student_s9": {
+          "mean": 4.13,
+          "p95": 4.61,
+          "n": 718
+        },
+        "asr": {
+          "mean": 85.11,
+          "p95": 87.78,
+          "n": 179
+        }
+      },
+      "rss_peak_mb": 10431.1,
+      "vram_max_gb": 23.29,
+      "model": {
+        "visual": "s9_cnn",
+        "visual_weight": "s9_vis_cnn.pt",
+        "visual_threshold": 0.3,
+        "visual_post": "max2",
+        "audio_weight": "s9_audio_student_improved.pt",
+        "audio_threshold": 0.325,
+        "asr_available": true,
+        "ocr_available": true
+      },
+      "injected_gt": {
+        "visual_events": 24,
+        "subtitle_change_events": 8,
+        "audio_events": 24
+      },
+      "events_total": 1040,
+      "events_by_type": {
+        "asr_transcript": 139,
+        "audio_event": 439,
+        "ocr_text_change": 206,
+        "visual_important_event": 256
+      },
+      "asr_segments": 139,
+      "visual_eval": {
+        "recall": 1.0,
+        "precision": 0.4062,
+        "detected": 256,
+        "matched_detections": 104,
+        "unmatched_detected_per_min": 5.067,
+        "window_tolerance_s": 1.0,
+        "recall_by_type": {
+          "hud_change": 1.0,
+          "notification": 1.0,
+          "subtitle_change": 1.0
+        },
+        "strict_onset_recall": 1.0,
+        "strict_onset_precision": 0.0938,
+        "mean_detection_latency_s": 0.46
+      },
+      "ocr_eval": {
+        "subtitle_gt": 8,
+        "recall_keyword_overlap": 0.875,
+        "ocr_text_events": 206
+      },
+      "audio_eval": {
+        "recall": 0.1667,
+        "precision_window": 0.0056,
+        "window_false_alarms_per_min": 23.7,
+        "mean_confidence_on_hits": 0.734,
+        "mean_latency_s": 1.53,
+        "audio_threshold": 0.325,
+        "windows_evaluated": 718
+      },
+      "reactions": {
+        "count": 195,
+        "per_min": 6.5,
+        "first5": [
+          {
+            "t": 5.0,
+            "trigger": "audio_event",
+            "text": "church_bells (0.98)"
+          },
+          {
+            "t": 15.0,
+            "trigger": "audio_event",
+            "text": "church_bells (0.97)"
+          },
+          {
+            "t": 25.0,
+            "trigger": "audio_event",
+            "text": "church_bells (0.94)"
+          },
+          {
+            "t": 35.0,
+            "trigger": "audio_event",
+            "text": "church_bells (0.96)"
+          },
+          {
+            "t": 44.0,
+            "trigger": "ocr_text_change",
+            "text": "MY PAE AVAEOIN SAIN EY VWYSJIVLESIN VY 55 > _.. PRESS OF TODAY. a WELL,ONCE UPON A TIME—-"
+          }
+        ]
+      },
+      "v4_abstention": {
+        "n_answerable": 12,
+        "answerable_answered_correct": 0.1667,
+        "n_unanswerable": 6,
+        "unanswerable_abstained": 0.3333,
+        "rows": [
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": true,
+            "answer": "ASR new which it in spite of everything if i ever do only one man i'd for i that",
+            "keyword_ok": true
+          },
+          {
+            "q": "Subtitle? Nobody saw",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": true,
+            "answer": "ASR new which it in spite of everything if i ever do only one man i'd for i that",
+            "keyword_ok": true
+          },
+          {
+            "q": "Subtitle? Nobody saw",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? snoring",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? snoring",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? clock_alarm",
+            "answerable": true,
+            "answered": true,
+            "answer": "ASR we' leaving o'clockbany' o'clock",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? crickets",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? church_bells",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? footsteps",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "What will happen at minute 999?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "Who was wearing a red hat?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "What did the weather forecast say tomorrow?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR and you're not going to be what i say the",
+            "abstained_ok": false
+          },
+          {
+            "q": "What is the secret password mentioned in the future?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR is in of death who do we to me",
+            "abstained_ok": false
+          },
+          {
+            "q": "Describe the person's childhood in detail.",
+            "answerable": false,
+            "answered": true,
+            "answer": "画面 OCR hs | 3s. IN * - — EEE S - t =",
+            "abstained_ok": false
+          },
+          {
+            "q": "What did the audience think about the ending?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR i got a what about we've been playing for an hello bru did check certified a",
+            "abstained_ok": false
+          }
+        ]
+      }
+    },
+    "60min_night_offline": {
+      "timeline": "60min_night",
+      "mode": "offline",
+      "duration_s": 3600.0,
+      "frames": 7200,
+      "wall_s": 145.1,
+      "rtf": 0.0403,
+      "offline_processing_fps": 49.62,
+      "compute_busy_fraction": 0.9681,
+      "stage_ms_mean_p95": {
+        "visual_s9": {
+          "mean": 3.24,
+          "p95": 3.75,
+          "n": 7200
+        },
+        "ocr": {
+          "mean": 178.03,
+          "p95": 224.15,
+          "n": 450
+        },
+        "audio_student_s9": {
+          "mean": 4.18,
+          "p95": 4.64,
+          "n": 1438
+        },
+        "asr": {
+          "mean": 86.41,
+          "p95": 89.25,
+          "n": 359
+        }
+      },
+      "rss_peak_mb": 10431.1,
+      "vram_max_gb": 23.29,
+      "model": {
+        "visual": "s9_cnn",
+        "visual_weight": "s9_vis_cnn.pt",
+        "visual_threshold": 0.3,
+        "visual_post": "max2",
+        "audio_weight": "s9_audio_student_improved.pt",
+        "audio_threshold": 0.325,
+        "asr_available": true,
+        "ocr_available": true
+      },
+      "injected_gt": {
+        "visual_events": 48,
+        "subtitle_change_events": 16,
+        "audio_events": 48
+      },
+      "events_total": 1753,
+      "events_by_type": {
+        "asr_transcript": 194,
+        "audio_event": 900,
+        "ocr_text_change": 276,
+        "visual_important_event": 383
+      },
+      "asr_segments": 194,
+      "visual_eval": {
+        "recall": 1.0,
+        "precision": 0.5405,
+        "detected": 383,
+        "matched_detections": 207,
+        "unmatched_detected_per_min": 2.933,
+        "window_tolerance_s": 1.0,
+        "recall_by_type": {
+          "hud_change": 1.0,
+          "notification": 1.0,
+          "subtitle_change": 1.0
+        },
+        "strict_onset_recall": 0.9792,
+        "strict_onset_precision": 0.1227,
+        "mean_detection_latency_s": 0.45
+      },
+      "ocr_eval": {
+        "subtitle_gt": 16,
+        "recall_keyword_overlap": 1.0,
+        "ocr_text_events": 276
+      },
+      "audio_eval": {
+        "recall": 0.125,
+        "precision_window": 0.0043,
+        "window_false_alarms_per_min": 22.95,
+        "mean_confidence_on_hits": 0.732,
+        "mean_latency_s": 3.11,
+        "audio_threshold": 0.325,
+        "windows_evaluated": 1438
+      },
+      "reactions": {
+        "count": 350,
+        "per_min": 5.83,
+        "first5": [
+          {
+            "t": 4.0,
+            "trigger": "ocr_text_change",
+            "text": "- ”. —"
+          },
+          {
+            "t": 15.0,
+            "trigger": "audio_event",
+            "text": "siren (0.76)"
+          },
+          {
+            "t": 27.5,
+            "trigger": "audio_event",
+            "text": "siren (0.77)"
+          },
+          {
+            "t": 37.5,
+            "trigger": "audio_event",
+            "text": "siren (0.59)"
+          },
+          {
+            "t": 47.5,
+            "trigger": "audio_event",
+            "text": "siren (0.89)"
+          }
+        ]
+      },
+      "v4_abstention": {
+        "n_answerable": 12,
+        "answerable_answered_correct": 0.5,
+        "n_unanswerable": 6,
+        "unanswerable_abstained": 0.3333,
+        "rows": [
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Subtitle? Nobody saw",
+            "answerable": true,
+            "answered": true,
+            "answer": "画面 OCR ————— “ + Nobody saw what happened here.",
+            "keyword_ok": true
+          },
+          {
+            "q": "Notification? NEW MSG",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "HUD? HP",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Subtitle? Nobody saw",
+            "answerable": true,
+            "answered": true,
+            "answer": "画面 OCR ————— “ + Nobody saw what happened here.",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? drinking_sipping",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? siren",
+            "answerable": true,
+            "answered": true,
+            "answer": "siren (0.64)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? clock_tick",
+            "answerable": true,
+            "answered": false,
+            "answer": "None",
+            "keyword_ok": false
+          },
+          {
+            "q": "Sound? airplane",
+            "answerable": true,
+            "answered": true,
+            "answer": "airplane (0.47)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? coughing",
+            "answerable": true,
+            "answered": true,
+            "answer": "coughing (0.64)",
+            "keyword_ok": true
+          },
+          {
+            "q": "Sound? rain",
+            "answerable": true,
+            "answered": true,
+            "answer": "ASR 🎼in a rain of terror which has hotco disconnected by out and into by and was",
+            "keyword_ok": true
+          },
+          {
+            "q": "What will happen at minute 999?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "Who was wearing a red hat?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR thener to see if there was anyone there who could help me i noticed the enti",
+            "abstained_ok": false
+          },
+          {
+            "q": "What did the weather forecast say tomorrow?",
+            "answerable": false,
+            "answered": false,
+            "answer": "None",
+            "abstained_ok": true
+          },
+          {
+            "q": "What is the secret password mentioned in the future?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR nothing wrong with a radio trust the station which row is it in",
+            "abstained_ok": false
+          },
+          {
+            "q": "Describe the person's childhood in detail.",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR we can get some gas we can get out of here there's a the i know that's why i",
+            "abstained_ok": false
+          },
+          {
+            "q": "What did the audience think about the ending?",
+            "answerable": false,
+            "answered": true,
+            "answer": "ASR no what happens wait a minute mr i'm not going to wait i've made my decision",
+            "abstained_ok": false
+          }
+        ]
+      }
+    }
+  },
+  "errors": {},
+  "elapsed_s": 332.8
+}
