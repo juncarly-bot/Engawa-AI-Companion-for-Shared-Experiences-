@@ -1,0 +1,115 @@
+--- a/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
++++ b/engawa/app/src/main/java/dev/muse/plus/WebpMascot.java
+@@ -81,7 +81,7 @@
+     private String face = "idle", stage = "idle", mouth = "", facing = "front";
+     private float facingAngle = 0f;
+     private long lifeStart;
+-    private boolean speaking, walking, blink, breathing = true, saving;
++    private boolean speaking, walking, breathing = true, saving;
+     private float amplitude = 1f;
+     private String lastValidKey = "expressions/idle";
+     private Bitmap idleBitmap;
+@@ -108,12 +108,6 @@
+     private long actionChangedAt = 0;
+ 
+     private final Runnable tick = this::invalidateSelf;
+-    private static final Set<String> GAZE = Set.of("expressions/idle", "expressions/curious", "expressions/relaxed");
+-    private static final Set<String> BLINK_BLOCKED_FACES = Set.of(
+-            "expressions/sleep", "expressions/happy", "expressions/laugh", "expressions/laugh_big",
+-            "expressions/surprise", "expressions/blink", "poses/tea_sip", "poses/doze_sway", "poses/sleep_deep"
+-    );
+-
+     WebpMascot(AssetManager assets, java.util.function.BooleanSupplier interactive) throws Exception {
+         this(assets, interactive, 1024);
+     }
+@@ -163,7 +157,7 @@
+         // Pre-warm the most frequent core frames synchronously on the caller's background loader thread
+         // so the very first rendered frame is instant and razor-sharp.
+         for (String hot : new String[]{
+-                "expressions/idle", "expressions/blink", "layers/blink_overlay",
++                "expressions/idle", "expressions/blink",
+                 "layers/eyes_normal", "layers/pupil_left", "layers/pupil_right",
+                 "expressions/talk_small", "expressions/talk_large", "expressions/happy",
+                 "poses/coview_left", "poses/coview_right"
+@@ -208,7 +202,6 @@
+         this.walking = walk;
+         this.speaking = speaking;
+         this.mouth = mouth;
+-        this.blink = blink;
+         this.breathing = breathing;
+         this.saving = saving;
+         this.amplitude = amplitude;
+@@ -389,15 +382,7 @@
+             key = facingAngle < 0 ? "poses/coview_left" : "poses/coview_right";
+         }
+ 
+-        boolean canBlink = blink && !speaking && !BLINK_BLOCKED_FACES.contains(key);
+-        boolean overlayBlink = canBlink && assetPaths.containsKey("layers/blink_overlay")
+-                && (key.equals("expressions/idle") || key.equals("expressions/curious") || key.equals("expressions/think")
+-                || key.equals("expressions/serious") || key.equals("expressions/worry") || key.equals("expressions/shy")
+-                || key.equals("poses/tea") || key.equals("poses/read"));
+-        if (canBlink && !overlayBlink && (GAZE.contains(key) || key.equals("expressions/sleepy"))) {
+-            key = "expressions/blink";
+-        }
+-
++        // No compatible local lid mask in this pack. Preserve the selected face.
+         int saved = c.save();
+         var bounds = getBounds();
+         c.translate(bounds.left, bounds.top);
+@@ -406,16 +391,9 @@
+         c.rotate(curAngle, PIVOT_X, PIVOT_Y);
+         c.scale(1f + curZoom, 1f + curZoom, PIVOT_X, PIVOT_Y);
+ 
+-        // Phase 8: short cross-fade when MascotTrack switched sprite paths, so a new pose/expression does not snap.
+-        String blendPath = track.previousPath(now);
+-        float blend = track.transitionBlend(now);
+-        boolean crossfade = blend < .999f && !blendPath.isEmpty() && !blendPath.equals(key)
+-                && assetPaths.containsKey(blendPath);
+-        int savedPaintAlpha = paint.getAlpha();
+-        if (crossfade) render(c, blendPath);
+-        if (crossfade) paint.setAlpha(Math.round(savedPaintAlpha * blend));
++        // A previous full bitmap under a translucent replacement leaves a ghost.
++        // render returns false before drawing when decoding is pending.
+         boolean drewBase = render(c, key);
+-        if (crossfade) paint.setAlpha(savedPaintAlpha);
+         if (drewBase) {
+             lastValidKey = key;
+         } else {
+@@ -425,23 +403,11 @@
+                 drewBase = true;
+             }
+         }
+-        if (overlayBlink && drewBase) {
+-            render(c, "layers/blink_overlay");
+-        }
+         if (sample != null) {
+             for (String layer : sample.phase().layers()) render(c, layer);
+         }
+-        if (GAZE.contains(key) && !canBlink && !speaking && !useOblique) {
+-            // Subtle eye micro-gaze clamped safely inside eye bounds (<= 4px X, <= 2.5px Y)
+-            if (assetPaths.containsKey("layers/pupil_left") && assetPaths.containsKey("layers/pupil_right")) {
+-                render(c, "layers/eyes_normal");
+-                int eyes = c.save();
+-                c.translate(4.0f * wave(now, 5100) * power, 2.5f * wave(now, 7200) * power);
+-                render(c, "layers/pupil_left");
+-                render(c, "layers/pupil_right");
+-                c.restoreToCount(eyes);
+-            }
+-        }
++        // The legacy eyes_normal strip contains fringe and an existing iris.
++        // Never overpaint it with a second pair of pupils.
+         c.restoreToCount(saved);
+ 
+         if (!saving && amplitude > 0) {
+--- a/engawa/app/src/main/java/dev/muse/plus/MascotTrack.java
++++ b/engawa/app/src/main/java/dev/muse/plus/MascotTrack.java
+@@ -150,7 +150,8 @@
+             Sequence clip=sequences.get(action);
+             return out(clip==null?"expressions/"+action:clip.at(now-start),action,now-start,strength,now);
+         }
+-        if(speaking)return out("expressions/"+(mouth.isEmpty()?face:mouth),"",now,1,now);
++        // Speech input cannot own the full body bitmap. Keep the ordinary pose path.
++        if ("talk_large".equals(face) || "talk_small".equals(face)) face = "idle";
+         if(walking)return out(sequences.get("walk").at(now),"walk",now,1,now);
+         if(stage.equals("wake"))return out("poses/sleep_wake","",life,1,now);
+         if(stage.equals("doze"))return out("poses/doze_sway","rest",life,1,now);
