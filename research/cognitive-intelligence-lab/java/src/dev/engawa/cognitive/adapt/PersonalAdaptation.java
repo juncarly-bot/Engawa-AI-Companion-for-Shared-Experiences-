@@ -720,6 +720,29 @@ public final class PersonalAdaptation {
         public void defineAiPersonality(String key, Object value) { if (!"user_profile".equals(key)) aiPersonality.put(key, value); }
         public long ignoredNonResponses() { return ignoredNonResponses; }
         public int auditSize() { return audit.size(); }
+
+        /** Persist user-controllable settings only (explicit settings, hidden values, paused flag). */
+        public Map<String, Object> exportUserSettings() {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("explicit", new LinkedHashMap<>(explicit));
+            Map<String, Object> hid = new LinkedHashMap<>();
+            for (Map.Entry<String, Set<String>> e : hidden.entrySet()) hid.put(e.getKey(), new ArrayList<>(e.getValue()));
+            m.put("hidden", hid); m.put("paused", paused);
+            return m;
+        }
+        @SuppressWarnings("unchecked")
+        public void importUserSettings(Map<String, Object> m, long at) {
+            if (m == null) return;
+            Object ex = m.get("explicit");
+            if (ex instanceof Map<?, ?> em) for (Map.Entry<?, ?> e : em.entrySet()) explicit.put(String.valueOf(e.getKey()), String.valueOf(e.getValue()));
+            Object hd = m.get("hidden");
+            if (hd instanceof Map<?, ?> hm) for (Map.Entry<?, ?> e : hm.entrySet()) {
+                Set<String> set = hidden.computeIfAbsent(String.valueOf(e.getKey()), k -> new LinkedHashSet<>());
+                if (e.getValue() instanceof List<?> l) for (Object o : l) set.add(String.valueOf(o));
+            }
+            paused = Boolean.TRUE.equals(m.get("paused"));
+            audit.add(new AuditEntry(at, "import_user_settings", "", "", "restored_explicit_hidden_paused"));
+        }
     }
 
     // small helper to build failed estimate cleanly
