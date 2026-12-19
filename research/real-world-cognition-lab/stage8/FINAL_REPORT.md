@@ -16,9 +16,9 @@
 - **追跡・ReID（Phase 4）**: dev漏洩を除去した clean ReID（02/04/05/09 学習）で test11 rank1 .7401（Stage7 .7494 と同等）、dev 10/13 は .567/.568 と Stage7 公表値の楽観性を確認。融合検出器は test11 F1 .7912/AP50 .7366 と改善するも、選択トラッカーは **test11 IDF1 .6241（目標 .70 未達）/ 再登場 .5625（目標 .60 未達）/ IDSW 62**。Stage6等価 .5874/再登場 .303 から改善。
 - **音響（Phase 5）**: ESC-50 教師数値は Stage7 と完全一致再現（ensemble 混合 Macro-F1 .6890）。FSD50K 5,576実録音（CC0/CC-BYのみ）で教師 ensemble macro-F1 .4704 / mAP .5655。マルチタスク Conformer-lite（597k params, 250出力）はブランチ別損失修正後、ESC clean top1 .6275 / 混合 macro-F1 .4606 / event P .3962・R .5000・onset .471s、FSD eval macro-F1 .2212 / mAP .2356。温度校正で Top-1 ECE .1311→.0434。いずれも目標（.75 / P .70 / R .65 / onset .40s）未達。未知音AUROC .625、弱い音響的手がかりの内心断定は不採用。
 - **ASR（Phase 5）**: Stage7非重複 FLEURS 64本/言語×3言語で SenseVoiceSmall vs Whisper-small を再評価。SenseVoice は SNR0 CER ja **.1066** / en WER **.1291** / zh CER **.1069** で目標 ≤.18 を3言語達成（Whisper は en のみ）。読み上げ音声であり自然会話・話者交代は未実施。ASR経路と環境音経路を分離。
-- **長編動画・教師蒸留（Phase 6/7）**: <!-- PENDING_7 -->
-- **Android 軽量化（Phase 8）**: <!-- PENDING_8 -->
-- **統合評価（Phase 9）**: <!-- PENDING_9 -->
+- **長編動画・教師蒸留（Phase 6/7）**: Long-Video Lab 136/136 と整合する Qwen3-VL-4B fp16 の新規評価基盤で 2,410予測を完走。QA-520 は frames32 **.5692**（296/520）が最良で subs_only .4365 / frames32+subs .5635（字幕付加の利得なし）。ablation 98問で question_only **.3776**（有意な汚染シグナル p=.0059）。VMME 45問は frames32 .5778・理想字幕+4.4pt・実ASR −4.4pt・音響gated .6444 でいずれも有意差なし。教師イベント171件は Common Event v1 スキーマ 1.0 準拠だが字幕 grounding proxy **.275** と内容未検証。ナラティブMC は question_only .875 が frames32 .75 を上回り汚染で能力証拠に使えない。項目6融合シミュレーションは clean で naive .3734 / cross-attn .4008、音響欠落時 naive .1849・cross .0935 と崩壊し、gated が .359 を維持（人工的制御シミュレーション）。ゲームUI proxy は **HGB8 零ショット AUROC .5838 と frame-diff .7075 に転移せず**、OCR数値変化は上端530/下端532に集中（11タイトル13動画1,050フレーム、OCR proxy）。
+- **Android 軽量化（Phase 8）**: ONNX FP32/FP16/動的INT8/静的INT8、TFLite FP32/動的/fullINT8、50%プルーニング、QAT（FX/STE）を810変換・実測。**S8-CNN fp32 326,855B で recall 1.0 / prec .90 / parity 0 が本命**。静的INT8は実特徴校正で破綻を解消（CNN .8958、Stage7失敗の原因解消）、動的INT8はサイズ1/3だが約4.5–6倍遅く不採用、FP16 GRUは CPU ORT 非対応。音響生徒 fp32 2.43MB・ESCマクロF1 .4169（INT8で軽度劣化）、doc static/dynamic 比較実測。3バンドルは **1.39MB(5) / 7.27MB(13) / 20.90MB(30)** で全てサイズ目標達成・構成差別化。ただし測定点は Colab CPU で、**APK統合・Android実機・NNAPI/XNNPACK・熱/バッテリーは未実施**。
+- **統合評価（Phase 9）**: 15/30/60分の映画連続ストリームに制御イベント（視覚オーバーレイ・ESC音響・字幕）を注入し、offline 3本（wall 168/311/552s、RTF .190/.173/.154、ドロップ0）と realtime 3本（2fps実時間ペーシング）を完走。OCR 字幕 recall .875–1.0、視覚注入 recall .27–.44/precision .08–.12、音響 recall 0–.25/誤発火6–20/min、イベント24–31/min と過多、v4 answerable 正答 .25–.42（キーワード判定は過大評価気味）・unanswerable 棄却 .33–.67。realtime は計算 busy 2割弱ながら重いOCR/ASRでフレーム予算超過・ドロップが発生。**意味理解・因果・予測・矛盾検出・欠落耐性・実ライブ/実機は未実施であり、目標未達を明記**。
 - 主要な未達・事故は `FAILURE_ANALYSIS.md` に集約（v1蒸留崩壊、strict Recall@3、追跡目標、音響目標、LVB字幕スキーマバグ、VMMEタグ形状バグ、Qwen fp16 CPUロードOOM、Colabセッション消失、Wikimedia 429、旧セッション競合）。
 
 ---
@@ -89,10 +89,44 @@
 - **音響 Conformer-lite（250クラス、597,706 params）**: fp32 ONNX 2,425,977B ESC macro-F1 .4169 / FSD .1796 / event F1 .2873 / onset .566s、CPU 9.08ms/5s。dynamic INT8 736,828B ESC .4176/FSD .1789 だが **54.0ms（約6倍遅い）**。static INT8 815,969B ESC .3998/FSD .1628 / event F1 .2655 / onset .641s、9.38ms。**fp32 推奨、次点 static INT8、dynamic INT8 は遅く不採用**。fp16 1,249,777B（CPU未評価）。
 - **バンドル**: ultra_light 1,459,823B（1.392MB, 5ファイル）、standard 7,626,028B（7.273MB, 13）、high_accuracy 21,918,674B（20.903MB, 30）。全て目標内・構成差別化（Stage7の同一構成問題を解消）。fixtures は `results/android/fixtures_s8.json`（視覚6種・音響3種、sigmoid後期待値）。イベント出力は Common Event v1（`docs/EVENT_SCHEMA.json`）に準拠し、Android移植手順・前処理・閾値・ライセンス注意を `ANDROID_MODEL_HANDOFF.md` に記載。
 - 判定: サイズ・タスク精度・遅延・パリティ・量子化前後を実測し比較完了（Colab CPUのみ）。**Android実機レイテンシ/RAM/APK統合は未実施**。
-## 11. Phase 9: 統合評価 <!-- PENDING_9 -->
+## 11. Phase 9: 統合評価（`END_TO_END_REPORT.md`）
+- 15分 Sintel / 30分 His Girl Friday 先頭 / 60分 Night of the Living Dead 先頭の 2fps 連続ストリームに視覚オーバーレイ（notification/subtitle_change/hud_change）と ESC 音響イベント（2.5s, SNR5dB）を注入し、フレーム取得→視覚特徴+HGB8→YOLO人物+IoU追跡→OCR（8秒毎）→SenseVoice ASR（10秒毎）→Conformer音響生徒（5秒窓2.5秒毎）→構造化イベント→メモリ→保留v4（スクリプト18問）→反応候補を接続。
+- **Offline**（wall 168.4 / 310.8 / 552.4s、10.55 / 11.58 / 13.03 fps、RTF .1896/.1727/.1535、compute busy ~.99、ドロップ0、RSS 3.1–3.4GB、VRAM 1.07GB）: 視覚注入 recall .2727/.375/.4375・precision .08/.12/.102（strict onset recall 0/.208/.271、平均遅延 3.67/3.28/2.33s）、OCR字幕 recall 1.0/.875/1.0、音響 recall 0/.25/.0833・window誤発火 19.8/20.0/6.0 per min、イベント総数 361/809/903（24–31/minと過多）、v4 answerable正答 .4167/.25/.4167・unanswerable棄却 .333/.50/.667、反応 6.42/6.47/5.48 per min。ステージ平均: visual 45–48ms/frame、OCR 271–513ms/call（p95最大1.54s）、ASR 107–112ms/10s、音響生徒 4.7–4.9ms、YOLO 14ms/2frame、tracking .01–.04ms。
+- **Realtime**（2fps実時間ペーシング）: 15分は wall 888.0s・busy .1868・max backlog 4.556s・dropped 34（イベント出力はofflineと同一361件）。30分・60分の結果は `END_TO_END_REPORT.md` に記載。重いOCR/ASR処理が単一フレーム予算0.5sを超え遅延・ドロップを生む。
+- **判定**: パイプライン接続・offline/realtime計測・注入イベントGT評価を実施したが、**視覚注入検出・音響イベント検出・イベント重要度選別・v4証拠検索・意味理解（状態/危険/目的/進行/因果/予測）・矛盾/欠落耐性は重大な未達**。v4ハーネスのmodality/数字トークンバグを修正（answerable 0→.25–.42）。キーワード一致評価の限界、ASR偶然一致による誤回答、OCR誤読トリガーの反応過多を記録。
 
 ## 12. 目標判定サマリー（計画時目標に対する結果）
-（PENDING_FINAL_TABLE: 視覚/能動/追跡/音響/ASR/長編/Android/統合の達成・未達を一覧で確定）
+| 領域 | 目標 | 結果（実測） | 判定 |
+|---|---|---|---|
+| 視覚 重要イベント | Recall≥.85 | S8-CNN 拡張 macro **.9889**（S7互換 .9852） | 達成（合成制御ベンチ） |
+| 視覚 重要イベント | Precision≥.80 | S8-CNN **.9036** | 達成（合成制御ベンチ） |
+| 視覚 誤発火 | ≤1/min | NEW映画 proxy HGB8 .408 / CNN .937 ep/min（制御） | 達成（測定範囲） |
+| 視覚 Recall@3 | ≥.90 | CNN .7778 / Transformer v1 .8333; v2 TCN .8278、Transformer v2 .8361 | 未達 |
+| 視覚 選択率 | ≤15% | 映画発火率 CNN 2.6% / HGB8 3.2% だが能動サンプリング固定6=16.7%、ActiveGaze=16.1%、固定7=14.3% | 部分（同時達成なし） |
+| 能動的知覚 | 5目標同時 | 固定7 Recall .842/選択率14.3%、固定6 .967/16.7%、ActiveGaze .861/16.1%、ROI精度 .431 | 未達 |
+| 追跡 IDF1 | ≥.70 (test11) | 選択 combo_a **.6241**（Stage7 .5323 +.092） | 未達 |
+| 追跡 再登場 | ≥.60 | **.5625**（Stage7 .440 +.123） | 未達 |
+| 追跡 IDSW | 50%削減 | 62（Stage6等価60） | 未達 |
+| 検出器 | — | fused test11 F1 **.7912** / AP50 **.7366** | 改善達成 |
+| ReID clean | — | test11 rank1 **.7401** / mAP .5593; dev 10/13 .567/.568 | Stage7漏洩を除去 |
+| 音響 混合 Macro-F1 | ≥.75 | 教師 .6890 / 生徒 .4606（global）/ .4606 | 未達 |
+| 音響 イベントP / R | ≥.70 / ≥.65 | 生徒 .3962 / .5000 | 未達 |
+| 音響 onset MAE | ≤.40s | .471s | 未達 |
+| 音響 校正 | ECE改善 | Top-1 ECE .1311→.0434、クラス別 .0378→.0191 | 達成 |
+| 音響 未知音 | 実用検出 | AUROC .6247 | 未達 |
+| ASR SenseVoice | ja SNR0 CER≤.18（独立） | ja .1066 / en .1291 / zh .1069（FLEURS新規64本、読上） | 達成（読上音声） |
+| ASR 自然会話・話者交代 | 検証 | 未実施 | 未実施 |
+| 環境音保持 | 経路分離 | ASR強調なし（構造上保持）。spectral-subで音響Top1の17.5%変化 | 分離設計 |
+| 長編 QA-520 | 520問独立評価 | 2,410予測完了（frames32 .5692、subs併用 .5635、question_only .3776） | 実施（字幕利得なし・汚染あり） |
+| 長編 寄与比較 | 画像・字幕・音響 | LVB字幕 −0.6pt、VMME理想字幕 +4.4pt/実ASR −4.4pt/音響gated +2.2pt（非有意） | 実施（有意利得なし） |
+| 教師イベント | スキーマ・内容 | 171/171=1.0 準拠、grounding proxy .275、レビュー候補40 | スキーマ達成・内容未検証 |
+| ナラティブ | 対照付き | question_only .875 > frames32 .75 | 汚染により不可 |
+| Android 変換 | 量子化前後・parity・遅延 | fp32/dyn/static/fp16 ONNX・TFLite・QAT・pruning 実測、static INT8破綻解消（CNN .8958） | 達成（Colab CPU） |
+| Android バンドル | ≤5/15/30MB | 1.392MB(5) / 7.273MB(13) / 20.903MB(30) 全て達成・構成差別化 | 達成 |
+| Android 実機 | APK・実機 | 未実施 | 未実施 |
+| 統合 15/30/60分 | offline+realtime | offline 3本完走（RTF .154–.190）。realtime 15/30/60 実施（下記） | 実施（精度は重大未達） |
+| 統合 意味的捕捉 | 高捕捉・低誤発火 | 視覚R .27–.44/P .08–.12、音響R 0–.25/誤発火6–20/min、OCR .875–1.0、イベント24–31/min | 未達 |
+| 個人適応 | Few-shot等 | Stage8計画外（次段階） | 未実施 |
 
 ## 13. ライセンス・漏洩・再現性
 - 詳細 `LICENSE_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `REPRODUCE.md`, `DATASET_MANIFEST.json`。
@@ -103,4 +137,6 @@
 - `REPRODUCE.md` に全Phaseのコマンド・環境・復元手順を記載。`gpu/*.py`（実行スクリプト）、`scripts/*.py`（集計・監査・検証）、`results/`（結果JSON/CSV/NPZ/fixture）、`weights/`（モデル重み）、`docs/`（EVENT_SCHEMA.json, v4_predict.py）。`results/SHA256SUMS.txt` に全ファイルのSHA256を記録（検証は `scripts/verify_deliverables_stage8.py --check`）。
 
 ## 15. 結論と次の研究課題
-- （PENDING_FINAL_CONCLUSION）
+- **達成したこと**: Stage7 の監査・データ分離を土台に、実映像19作品・実ゲーム11タイトル13動画・FSD50K 5,576実録音・QA-520・VMME 45問の評価基盤を構築。制御ベンチで S8-CNN が視覚重要イベント recall .9889/precision .9036（合成）を達成し、clean-split ReID で Stage7 dev の楽観性を摘発、融合検出器・S8Tracker で test11 を改善（IDF1 .6241、再登場 .5625）。音響は Stage7 教師を完全再現し FSD50K 実録音・マルチタスク生徒・校正・未知音を評価。ASR は非重複 FLEURS 64本/言語で SenseVoice が3言語 SNR0≤.18 を達成。長編は Qwen3-VL-4B で 2,410予測（QA-520/ablation/VMME融合）を完走し、字幕・ASR・音響タグの単純付加に有意な利得がないこと、question_only 汚染（.3776、ナラティブ .875）を検出。教師イベントはスキーマ1.0だが grounding .275 と内容未検証を明示。Android は ONNX/TFLite/QAT/pruning の変換別タスク精度・parity・遅延を実測し、static INT8 破綻を実特徴校正で解消しつつ動的INT8の低速と劣化を確認、3バンドル（1.39/7.27/20.90MB）を構築。統合は 15/30/60分 offline/realtime を最後まで計測し、ボトルネック（OCR・視覚特徴・イベント過多・低精度検出）を定量化。
+- **未達・残課題（優先順）**: (1) 視覚重要イベントの実映像・注入スケール不変なドメイン適合検出器（ROIヒートマップ/HUD検出・OCR ROI学習）と閾値校正、(2) 音響イベント検出の精密化（誤発火6–20/minの抑制、SED教師、クラス別校正）、(3) イベント重要度選別・重複統合・矛盾検出・モダリティ欠落耐性を備えた世界モデル向けイベント層と v4 の構造化証拠検証、(4) 追跡 IDF1/再登場/IDSW の目標達成と実ゲーム/アニメのドメイン適合、(5) 長編の内容正確性を人手アノテーションで評価し、字幕・音響タグの条件付き利用を設計、(6) Android実機（NNAPI/XNNPACK）でのレイテンシ・RAM・発熱・APK統合と ESC-50 非依存の商用可能音響モデル再学習、(7) 個人適応（Few-shot/Prototype、ユーザー画面・作品への適応、ロールバック、誤フィードバック耐性）は次段階の研究課題。
+- **運用上の教訓**: 重み・評価予測の即時保存とローカルバックアップ、長寿命execでのセッション維持、生ファイル形式の実物検証（字幕JSON・音声タグ形状・fixture）、CPU RAMピークを考慮したGPU直接ロード、公開素材サイトへの配慮ある逐次取得、単一GPU担当セッションの徹底。詳細は `FAILURE_ANALYSIS.md`・`CU_USAGE.md`・`PROGRESS.md`。

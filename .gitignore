@@ -6,3 +6,7 @@ local.properties
 *.keystore
 .env
 .env.*
+
+# python caches
+__pycache__/
+*.pyc

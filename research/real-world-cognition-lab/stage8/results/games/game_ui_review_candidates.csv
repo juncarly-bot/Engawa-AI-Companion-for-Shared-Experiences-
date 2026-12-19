@@ -1,0 +1,201 @@
+video_key,game,t_s,ocr_numeric_tokens,status
+hedgewars,Hedgewars,2,5,pending_human_review
+hedgewars,Hedgewars,4,4,pending_human_review
+hedgewars,Hedgewars,5,,pending_human_review
+hedgewars,Hedgewars,6,4,pending_human_review
+hedgewars,Hedgewars,7,,pending_human_review
+hedgewars,Hedgewars,19,3;5,pending_human_review
+hedgewars,Hedgewars,20,29;5,pending_human_review
+hedgewars,Hedgewars,21,,pending_human_review
+hedgewars,Hedgewars,22,3,pending_human_review
+hedgewars,Hedgewars,23,,pending_human_review
+hedgewars,Hedgewars,24,25;5,pending_human_review
+hedgewars,Hedgewars,25,25,pending_human_review
+hedgewars,Hedgewars,26,,pending_human_review
+hedgewars,Hedgewars,28,3,pending_human_review
+hedgewars,Hedgewars,29,,pending_human_review
+hedgewars,Hedgewars,32,4,pending_human_review
+hedgewars,Hedgewars,34,,pending_human_review
+hedgewars,Hedgewars,41,15,pending_human_review
+hedgewars,Hedgewars,42,,pending_human_review
+hedgewars,Hedgewars,53,5,pending_human_review
+hedgewars,Hedgewars,54,,pending_human_review
+hedgewars,Hedgewars,59,4,pending_human_review
+hedgewars,Hedgewars,60,,pending_human_review
+hedgewars,Hedgewars,63,45,pending_human_review
+hedgewars,Hedgewars,64,,pending_human_review
+hedgewars,Hedgewars,65,43;7,pending_human_review
+hedgewars,Hedgewars,66,4,pending_human_review
+hedgewars,Hedgewars,67,,pending_human_review
+hedgewars,Hedgewars,70,5,pending_human_review
+hedgewars,Hedgewars,71,,pending_human_review
+hedgewars,Hedgewars,83,36,pending_human_review
+hedgewars,Hedgewars,84,,pending_human_review
+hedgewars,Hedgewars,85,34,pending_human_review
+hedgewars,Hedgewars,86,,pending_human_review
+minetest,Minetest/Luanti,1,06;12:3241;202301;30;42;87,pending_human_review
+minetest,Minetest/Luanti,2,,pending_human_review
+minetest,Minetest/Luanti,8,4,pending_human_review
+minetest,Minetest/Luanti,9,,pending_human_review
+minetest,Minetest/Luanti,39,41,pending_human_review
+stk,SuperTuxKart,1,1440;1536;1920;2048;2160;2560;3840;76/56,pending_human_review
+stk,SuperTuxKart,2,0;1440;1536;1600;1920;2048;2160;2560;3840,pending_human_review
+stk,SuperTuxKart,3,,pending_human_review
+stk,SuperTuxKart,4,8/55,pending_human_review
+stk,SuperTuxKart,6,169;76/610/610,pending_human_review
+stk,SuperTuxKart,7,169;76/603/610,pending_human_review
+stk,SuperTuxKart,9,16/610/610;169;4,pending_human_review
+stk,SuperTuxKart,10,0;169,pending_human_review
+stk,SuperTuxKart,11,,pending_human_review
+stk,SuperTuxKart,15,1,pending_human_review
+stk,SuperTuxKart,16,3,pending_human_review
+stk,SuperTuxKart,17,,pending_human_review
+stk,SuperTuxKart,20,2,pending_human_review
+stk,SuperTuxKart,21,00:03.108;2,pending_human_review
+stk,SuperTuxKart,22,00:04.108,pending_human_review
+stk,SuperTuxKart,23,,pending_human_review
+stk,SuperTuxKart,24,00:06.108,pending_human_review
+stk,SuperTuxKart,25,00:07.100,pending_human_review
+stk,SuperTuxKart,26,00:08.100,pending_human_review
+stk,SuperTuxKart,27,00:09.106,pending_human_review
+stk,SuperTuxKart,28,100,pending_human_review
+stk,SuperTuxKart,29,,pending_human_review
+stk,SuperTuxKart,30,00:12.100;2,pending_human_review
+stk,SuperTuxKart,31,,pending_human_review
+stk,SuperTuxKart,32,8,pending_human_review
+stk,SuperTuxKart,33,7,pending_human_review
+stk,SuperTuxKart,34,00:16.108,pending_human_review
+stk,SuperTuxKart,35,4,pending_human_review
+stk,SuperTuxKart,36,00:18.108;7,pending_human_review
+stk,SuperTuxKart,37,,pending_human_review
+stk,SuperTuxKart,38,10;41,pending_human_review
+stk,SuperTuxKart,39,0,pending_human_review
+stk,SuperTuxKart,40,,pending_human_review
+stk,SuperTuxKart,42,00:24.108,pending_human_review
+stk,SuperTuxKart,43,5.117,pending_human_review
+stk,SuperTuxKart,44,179,pending_human_review
+stk,SuperTuxKart,45,1;4,pending_human_review
+stk,SuperTuxKart,46,00:28.108;1,pending_human_review
+stk,SuperTuxKart,47,,pending_human_review
+stk,SuperTuxKart,49,31.100,pending_human_review
+stk,SuperTuxKart,50,00:32.108;4,pending_human_review
+stk,SuperTuxKart,51,4,pending_human_review
+stk,SuperTuxKart,52,,pending_human_review
+stk,SuperTuxKart,53,00:35.092;4%;5,pending_human_review
+stk,SuperTuxKart,54,,pending_human_review
+stk,SuperTuxKart,55,2;7,pending_human_review
+stk,SuperTuxKart,56,00:36.650;35,pending_human_review
+stk,SuperTuxKart,57,0:38.12;100%;2432;4320;52;56;680,pending_human_review
+stk,SuperTuxKart,58,100%;2432;3;38.12;5;52;56;680,pending_human_review
+stk,SuperTuxKart,59,100%;2;2432;4;4320;52;56;680;7,pending_human_review
+stk,SuperTuxKart,60,00:38.12;100%;2432;4320;52;56;680,pending_human_review
+stk,SuperTuxKart,61,00:38:12;100%;204;2432;52;56;680,pending_human_review
+stk,SuperTuxKart,62,0038.12;100%;168;2;2432;52;56,pending_human_review
+stk,SuperTuxKart,63,100%;2;2432;4320;52;56,pending_human_review
+stk,SuperTuxKart,64,100%;2432;52;56;680,pending_human_review
+stk,SuperTuxKart,66,10,pending_human_review
+stk,SuperTuxKart,68,,pending_human_review
+0ad_alpha12,0 A.D.,3,12,pending_human_review
+0ad_alpha12,0 A.D.,5,,pending_human_review
+0ad_alpha12,0 A.D.,9,4,pending_human_review
+0ad_alpha12,0 A.D.,10,32,pending_human_review
+0ad_alpha12,0 A.D.,11,2,pending_human_review
+0ad_alpha12,0 A.D.,12,,pending_human_review
+0ad_alpha12,0 A.D.,14,56,pending_human_review
+0ad_alpha12,0 A.D.,15,,pending_human_review
+0ad_alpha12,0 A.D.,21,7,pending_human_review
+0ad_alpha12,0 A.D.,22,,pending_human_review
+0ad_alpha12,0 A.D.,23,2;4,pending_human_review
+0ad_alpha12,0 A.D.,24,0;1;2;4,pending_human_review
+0ad_alpha12,0 A.D.,25,1;4,pending_human_review
+0ad_alpha12,0 A.D.,27,2,pending_human_review
+0ad_alpha12,0 A.D.,28,4,pending_human_review
+0ad_alpha12,0 A.D.,29,,pending_human_review
+0ad_alpha12,0 A.D.,30,4;6,pending_human_review
+0ad_alpha12,0 A.D.,31,4,pending_human_review
+0ad_alpha12,0 A.D.,32,,pending_human_review
+0ad_alpha12,0 A.D.,33,2,pending_human_review
+0ad_alpha12,0 A.D.,34,4,pending_human_review
+0ad_alpha12,0 A.D.,35,,pending_human_review
+0ad_alpha12,0 A.D.,37,7,pending_human_review
+0ad_alpha12,0 A.D.,38,4,pending_human_review
+0ad_alpha12,0 A.D.,39,,pending_human_review
+0ad_alpha12,0 A.D.,41,3,pending_human_review
+0ad_alpha12,0 A.D.,42,4,pending_human_review
+0ad_alpha12,0 A.D.,43,,pending_human_review
+0ad_alpha12,0 A.D.,44,4,pending_human_review
+0ad_alpha12,0 A.D.,45,,pending_human_review
+0ad_alpha12,0 A.D.,46,3,pending_human_review
+0ad_alpha12,0 A.D.,47,4,pending_human_review
+0ad_alpha12,0 A.D.,48,,pending_human_review
+0ad_alpha12,0 A.D.,49,20%,pending_human_review
+0ad_alpha12,0 A.D.,50,1;4,pending_human_review
+0ad_alpha12,0 A.D.,51,2;3,pending_human_review
+0ad_alpha12,0 A.D.,52,6,pending_human_review
+0ad_alpha12,0 A.D.,53,,pending_human_review
+0ad_alpha12,0 A.D.,54,1;2,pending_human_review
+0ad_alpha12,0 A.D.,55,,pending_human_review
+0ad_alpha12,0 A.D.,56,42,pending_human_review
+0ad_alpha12,0 A.D.,57,2,pending_human_review
+0ad_alpha12,0 A.D.,58,,pending_human_review
+0ad_alpha12,0 A.D.,59,2;4,pending_human_review
+0ad_alpha12,0 A.D.,60,4,pending_human_review
+0ad_alpha12,0 A.D.,62,,pending_human_review
+0ad_alpha12,0 A.D.,63,3,pending_human_review
+0ad_alpha12,0 A.D.,64,,pending_human_review
+0ad_alpha12,0 A.D.,65,4,pending_human_review
+0ad_alpha12,0 A.D.,66,30,pending_human_review
+0ad_alpha12,0 A.D.,67,00;300,pending_human_review
+0ad_alpha12,0 A.D.,68,4,pending_human_review
+0ad_alpha12,0 A.D.,69,2;201212950,pending_human_review
+0ad_alpha12,0 A.D.,70,201212950,pending_human_review
+0ad_alpha12,0 A.D.,71,44,pending_human_review
+0ad_alpha12,0 A.D.,72,,pending_human_review
+0ad_alpha12,0 A.D.,73,10;305,pending_human_review
+0ad_alpha12,0 A.D.,74,10;2;305,pending_human_review
+0ad_alpha12,0 A.D.,75,,pending_human_review
+0ad_alpha12,0 A.D.,76,10;2%;2980;4;5;62012,pending_human_review
+0ad_alpha12,0 A.D.,77,5,pending_human_review
+0ad_alpha12,0 A.D.,78,1;11,pending_human_review
+0ad_alpha12,0 A.D.,79,3;4;41,pending_human_review
+0ad_alpha12,0 A.D.,80,1,pending_human_review
+0ad_alpha12,0 A.D.,81,4,pending_human_review
+0ad_alpha12,0 A.D.,82,,pending_human_review
+0ad_alpha12,0 A.D.,83,2;4;6,pending_human_review
+0ad_alpha12,0 A.D.,84,,pending_human_review
+0ad_alpha12,0 A.D.,88,5,pending_human_review
+0ad_alpha12,0 A.D.,89,4,pending_human_review
+tuxracer_ingo,Tux Racer,5,000;4,pending_human_review
+tuxracer_ingo,Tux Racer,6,03;4,pending_human_review
+tuxracer_ingo,Tux Racer,7,4,pending_human_review
+tuxracer_ingo,Tux Racer,8,,pending_human_review
+tuxracer_ingo,Tux Racer,9,4,pending_human_review
+tuxracer_ingo,Tux Racer,10,,pending_human_review
+tuxracer_ingo,Tux Racer,11,4,pending_human_review
+tuxracer_ingo,Tux Racer,12,008,pending_human_review
+tuxracer_ingo,Tux Racer,13,,pending_human_review
+tuxracer_ingo,Tux Racer,15,4,pending_human_review
+tuxracer_ingo,Tux Racer,16,,pending_human_review
+tuxracer_ingo,Tux Racer,19,2,pending_human_review
+tuxracer_ingo,Tux Racer,20,,pending_human_review
+tuxracer_ingo,Tux Racer,21,017;4,pending_human_review
+tuxracer_ingo,Tux Racer,22,,pending_human_review
+tuxracer_ingo,Tux Racer,24,018,pending_human_review
+tuxracer_ingo,Tux Racer,25,18,pending_human_review
+tuxracer_ingo,Tux Racer,26,,pending_human_review
+tuxracer_ingo,Tux Racer,27,4,pending_human_review
+tuxracer_ingo,Tux Racer,28,019,pending_human_review
+tuxracer_ingo,Tux Racer,29,,pending_human_review
+tuxracer_ingo,Tux Racer,38,023,pending_human_review
+tuxracer_ingo,Tux Racer,39,,pending_human_review
+tuxracer_ingo,Tux Racer,42,4,pending_human_review
+tuxracer_ingo,Tux Racer,43,,pending_human_review
+tuxracer_ingo,Tux Racer,51,028,pending_human_review
+tuxracer_ingo,Tux Racer,52,48,pending_human_review
+tuxracer_ingo,Tux Racer,53,4,pending_human_review
+tuxracer_ingo,Tux Racer,54,,pending_human_review
+tuxracer_ingo,Tux Racer,55,1;30,pending_human_review
+tuxracer_ingo,Tux Racer,56,,pending_human_review
+tuxracer_ingo,Tux Racer,60,4,pending_human_review
+tuxracer_ingo,Tux Racer,62,,pending_human_review
+tuxracer_ingo,Tux Racer,64,4,pending_human_review

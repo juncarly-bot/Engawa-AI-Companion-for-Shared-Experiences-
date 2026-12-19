@@ -1,0 +1,450 @@
+{
+  "schema": "engawa-stage8-games-v1",
+  "note": "OCR numeric-token changes = automatic proxy labels (NOT human GT). Stage8 visual model HGB8 was trained on films+overlays only (no game data). Frames sampled at 1 fps for first 90s per video (up to 120 frames).",
+  "hgb_threshold_universal": 0.38,
+  "videos": {
+    "hedgewars": {
+      "game": "Hedgewars",
+      "title": "Hedgewars gameplay",
+      "n_frames": 90,
+      "positive_rate": 0.382,
+      "frames_with_numeric": 0.2333,
+      "avg_numeric_tokens": 0.28,
+      "ocr_numeric_regions": {
+        "middle": 7,
+        "bottom": 11,
+        "top": 7
+      },
+      "hgb8": {
+        "auroc": 0.5824,
+        "ap": 0.4816,
+        "f1_at_universal_thr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "best_f1_on_proxy_diagnostic": 0.4819,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.5706,
+        "ap": 0.4652,
+        "best_f1_on_proxy_diagnostic": 0.4935,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 58.8
+    },
+    "minetest": {
+      "game": "Minetest/Luanti",
+      "title": "Labyrinth Minetest cave easy",
+      "n_frames": 41,
+      "positive_rate": 0.125,
+      "frames_with_numeric": 0.122,
+      "avg_numeric_tokens": 0.39,
+      "ocr_numeric_regions": {
+        "top": 9,
+        "bottom": 6,
+        "middle": 1
+      },
+      "hgb8": {
+        "auroc": 0.7657,
+        "ap": 0.5966,
+        "f1_at_universal_thr": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714
+        },
+        "best_f1_on_proxy_diagnostic": 0.5714,
+        "best_thr_diagnostic": 0.04
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.6629,
+        "ap": 0.509,
+        "best_f1_on_proxy_diagnostic": 0.5714,
+        "best_thr_diagnostic": 0.13
+      },
+      "ocr_sec": null,
+      "elapsed_s": 45.3
+    },
+    "stk": {
+      "game": "SuperTuxKart",
+      "title": "Benchmark SuperTuxKart Base Profile",
+      "n_frames": 71,
+      "positive_rate": 0.8143,
+      "frames_with_numeric": 0.7042,
+      "avg_numeric_tokens": 2.01,
+      "ocr_numeric_regions": {
+        "top": 99,
+        "middle": 40,
+        "bottom": 8
+      },
+      "hgb8": {
+        "auroc": 0.5344,
+        "ap": 0.8194,
+        "f1_at_universal_thr": {
+          "precision": 0.75,
+          "recall": 0.1053,
+          "f1": 0.1846
+        },
+        "best_f1_on_proxy_diagnostic": 0.7071,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.6289,
+        "ap": 0.8369,
+        "best_f1_on_proxy_diagnostic": 0.8113,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 63.2
+    },
+    "0ad_alpha12": {
+      "game": "0 A.D.",
+      "title": "0 A.D. Alpha 12 Loucetios",
+      "n_frames": 90,
+      "positive_rate": 0.7865,
+      "frames_with_numeric": 0.5889,
+      "avg_numeric_tokens": 0.88,
+      "ocr_numeric_regions": {
+        "bottom": 26,
+        "top": 34,
+        "middle": 31
+      },
+      "hgb8": {
+        "auroc": 0.5195,
+        "ap": 0.7954,
+        "f1_at_universal_thr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "best_f1_on_proxy_diagnostic": 0.6071,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.4887,
+        "ap": 0.7641,
+        "best_f1_on_proxy_diagnostic": 0.8028,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 106.3
+    },
+    "tuxracer_ingo": {
+      "game": "Tux Racer",
+      "title": "Tux Racer gameplay (Ingo's Speedway)",
+      "n_frames": 65,
+      "positive_rate": 0.5312,
+      "frames_with_numeric": 0.3385,
+      "avg_numeric_tokens": 0.4,
+      "ocr_numeric_regions": {
+        "top": 21,
+        "middle": 9,
+        "bottom": 2
+      },
+      "hgb8": {
+        "auroc": 0.3873,
+        "ap": 0.4612,
+        "f1_at_universal_thr": {
+          "precision": 0.3333,
+          "recall": 0.0294,
+          "f1": 0.0541
+        },
+        "best_f1_on_proxy_diagnostic": 0.6739,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.5314,
+        "ap": 0.5653,
+        "best_f1_on_proxy_diagnostic": 0.7021,
+        "best_thr_diagnostic": 0.07
+      },
+      "ocr_sec": null,
+      "elapsed_s": 41.3
+    },
+    "openarena": {
+      "game": "OpenArena",
+      "title": "OpenArena 0.8.8 gameplay",
+      "n_frames": 90,
+      "positive_rate": 0.9888,
+      "frames_with_numeric": 0.9111,
+      "avg_numeric_tokens": 2.77,
+      "ocr_numeric_regions": {
+        "top": 93,
+        "bottom": 150,
+        "middle": 27
+      },
+      "hgb8": {
+        "auroc": 0.1364,
+        "ap": 0.9785,
+        "f1_at_universal_thr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "best_f1_on_proxy_diagnostic": 0.3364,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.6932,
+        "ap": 0.9959,
+        "best_f1_on_proxy_diagnostic": 0.9944,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 98.6
+    },
+    "xonotic": {
+      "game": "Xonotic",
+      "title": "Xonotic 0.8.2 gameplay",
+      "n_frames": 90,
+      "positive_rate": 1.0,
+      "frames_with_numeric": 0.9556,
+      "avg_numeric_tokens": 3.34,
+      "ocr_numeric_regions": {
+        "top": 117,
+        "bottom": 177,
+        "middle": 12
+      },
+      "hgb8": {
+        "auroc": null,
+        "ap": 1.0,
+        "f1_at_universal_thr": {
+          "precision": 1.0,
+          "recall": 0.191,
+          "f1": 0.3208
+        },
+        "best_f1_on_proxy_diagnostic": 0.9829,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": null,
+        "ap": 1.0,
+        "best_f1_on_proxy_diagnostic": 1.0,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 80.9
+    },
+    "supertux": {
+      "game": "SuperTux",
+      "title": "Gameplay of SuperTux (8 Minutes)",
+      "n_frames": 90,
+      "positive_rate": 0.5169,
+      "frames_with_numeric": 0.3222,
+      "avg_numeric_tokens": 0.58,
+      "ocr_numeric_regions": {
+        "middle": 30,
+        "bottom": 20,
+        "top": 7
+      },
+      "hgb8": {
+        "auroc": 0.5268,
+        "ap": 0.5822,
+        "f1_at_universal_thr": {
+          "precision": 1.0,
+          "recall": 0.0435,
+          "f1": 0.0833
+        },
+        "best_f1_on_proxy_diagnostic": 0.3385,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.4479,
+        "ap": 0.5571,
+        "best_f1_on_proxy_diagnostic": 0.6667,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 54.7
+    },
+    "tuxracer_path": {
+      "game": "Tux Racer",
+      "title": "Tux Racer gameplay (Path of Daggers)",
+      "n_frames": 63,
+      "positive_rate": 0.7742,
+      "frames_with_numeric": 0.5079,
+      "avg_numeric_tokens": 0.68,
+      "ocr_numeric_regions": {
+        "top": 29,
+        "middle": 11,
+        "bottom": 6
+      },
+      "hgb8": {
+        "auroc": 0.4747,
+        "ap": 0.7804,
+        "f1_at_universal_thr": {
+          "precision": 0.625,
+          "recall": 0.1042,
+          "f1": 0.1786
+        },
+        "best_f1_on_proxy_diagnostic": 0.8235,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.4092,
+        "ap": 0.743,
+        "best_f1_on_proxy_diagnostic": 0.8624,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 55.5
+    },
+    "0ad_test": {
+      "game": "0 A.D.",
+      "title": "0 A.D. Gameplay-Test 15052019",
+      "n_frames": 90,
+      "positive_rate": 0.7303,
+      "frames_with_numeric": 0.4778,
+      "avg_numeric_tokens": 0.71,
+      "ocr_numeric_regions": {
+        "bottom": 26,
+        "top": 21,
+        "middle": 24
+      },
+      "hgb8": {
+        "auroc": 0.4141,
+        "ap": 0.7184,
+        "f1_at_universal_thr": {
+          "precision": 0.75,
+          "recall": 0.1385,
+          "f1": 0.2338
+        },
+        "best_f1_on_proxy_diagnostic": 0.5536,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.5026,
+        "ap": 0.7658,
+        "best_f1_on_proxy_diagnostic": 0.5294,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 109.8
+    },
+    "redeclipse": {
+      "game": "Red Eclipse",
+      "title": "Red Eclipse 1.5 Gameplay 1",
+      "n_frames": 90,
+      "positive_rate": 0.8989,
+      "frames_with_numeric": 0.7333,
+      "avg_numeric_tokens": 2.16,
+      "ocr_numeric_regions": {
+        "middle": 57,
+        "bottom": 66,
+        "top": 89
+      },
+      "hgb8": {
+        "auroc": 0.6125,
+        "ap": 0.9347,
+        "f1_at_universal_thr": {
+          "precision": 1.0,
+          "recall": 0.0625,
+          "f1": 0.1176
+        },
+        "best_f1_on_proxy_diagnostic": 0.7647,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.7528,
+        "ap": 0.9612,
+        "best_f1_on_proxy_diagnostic": 0.9367,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 111.7
+    },
+    "anarch": {
+      "game": "Anarch",
+      "title": "Anarch Level 1 sample gameplay",
+      "n_frames": 90,
+      "positive_rate": 0.4944,
+      "frames_with_numeric": 0.3778,
+      "avg_numeric_tokens": 0.46,
+      "ocr_numeric_regions": {
+        "middle": 13,
+        "top": 4,
+        "bottom": 28
+      },
+      "hgb8": {
+        "auroc": 0.4566,
+        "ap": 0.5447,
+        "f1_at_universal_thr": {
+          "precision": 0.7143,
+          "recall": 0.1136,
+          "f1": 0.1961
+        },
+        "best_f1_on_proxy_diagnostic": 0.6612,
+        "best_thr_diagnostic": 0.03
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.7167,
+        "ap": 0.6696,
+        "best_f1_on_proxy_diagnostic": 0.7652,
+        "best_thr_diagnostic": 0.05
+      },
+      "ocr_sec": null,
+      "elapsed_s": 86.4
+    },
+    "gigalomania": {
+      "game": "Gigalomania",
+      "title": "Gigalomania Gameplay",
+      "n_frames": 90,
+      "positive_rate": 0.3034,
+      "frames_with_numeric": 0.2111,
+      "avg_numeric_tokens": 0.23,
+      "ocr_numeric_regions": {
+        "bottom": 6,
+        "middle": 15
+      },
+      "hgb8": {
+        "auroc": 0.4492,
+        "ap": 0.3119,
+        "f1_at_universal_thr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "best_f1_on_proxy_diagnostic": 0.359,
+        "best_thr_diagnostic": 0.02
+      },
+      "frame_diff_baseline": {
+        "auroc": 0.6595,
+        "ap": 0.4324,
+        "best_f1_on_proxy_diagnostic": 0.0,
+        "best_thr_diagnostic": 0.02
+      },
+      "ocr_sec": null,
+      "elapsed_s": 32.3
+    }
+  },
+  "aggregate": {
+    "n_videos": 13,
+    "n_titles": 11,
+    "n_frames": 1050,
+    "positive_rate": 0.6543,
+    "hgb8": {
+      "auroc": 0.5838,
+      "ap": 0.7167,
+      "f1_at_universal_thr": {
+        "precision": 0.8,
+        "recall": 0.0757,
+        "f1": 0.1383
+      },
+      "best_f1_on_proxy_diagnostic": 0.6435
+    },
+    "frame_diff_baseline": {
+      "auroc": 0.7075,
+      "ap": 0.7958,
+      "best_f1_on_proxy_diagnostic": 0.7787
+    },
+    "region_distribution": {
+      "top": 530,
+      "middle": 277,
+      "bottom": 532
+    },
+    "note": "Descriptive per-video metrics use only 90 frames (89 transitions); aggregate pools all frames. HGB8 universal threshold from film calibration; diagnostic best-F1 tuned on proxy labels is NOT a deployment estimate."
+  },
+  "elapsed_s": 944.9
+}

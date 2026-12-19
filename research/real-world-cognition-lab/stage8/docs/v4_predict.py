@@ -1,165 +1,466 @@
-{
-  "nbformat": 4,
-  "nbformat_minor": 5,
-  "metadata": {
-    "jupytext": {
-      "notebook_metadata_filter": "-all",
-      "cell_metadata_filter": "-all",
-      "text_representation": {
-        "extension": ".py",
-        "format_name": "light"
-      }
-    },
-    "kernelspec": {
-      "name": "python3",
-      "language": "python",
-      "display_name": "Python 3 (ipykernel)"
-    }
-  },
-  "cells": [
-    {
-      "id": "1af6f8e7",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "\"\"\"Stage-7 independent-evaluation submission predictor v4 (schema-aware rejection).\nPublic protocol v1 compatible: one independent query per call, visible events only\n(available_ms<=now_ms && media_ms<=cap_ms), pure Python stdlib, no file/network/log/state.\nChanges over Stage-6 v3 (same retrieval core, same frozen thresholds; NO eval-set tuning):\n - EVENT_SCHEMA-aware evidence states: retracted never used; inferred/uncertain excluded from plain facts\n   but allowed for explicit prediction / uncertainty queries; expired and superseded events excluded for\n   current-state queries and used only for historical queries; low confidence treated as uncertain.\n - future / speculative question gates (abstain when no prediction evidence exists or user asks for unsupported speculation).\n - same-name entity ambiguity check (disjoint entity_ids without a query-side distinguishing term -> abstain).\n - similar-event ambiguity check (near-duplicate evidence differing in numbers/entities, query has no distinguishing token -> abstain).\nInputs without schema fields keep v3 behaviour (backward compatible).\n\"\"\"\nimport base64, io, math, re, struct, unicodedata, wave, zlib",
-      "outputs": []
-    },
-    {
-      "id": "88113eec",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "STOP = {\"\u3053\u3068\", \"\u3082\u306e\", \"\u305f\u3081\", \"\u3088\u3046\", \"\u306e\u3053\", \"\u3068\u306f\", \"\u3067\u3059\", \"\u307e\u3059\", \"\u3057\u305f\", \"\u3057\u3066\", \"\u3059\u308b\", \"\u3044\u308b\", \"\u3042\u308b\", \"\u306a\u3044\"}\nQUESTION_WORDS = \"\u4f55\u8ab0\u3069\u3053\u3044\u3064\u306a\u305c\u3069\u3046\u3069\u3061\u3089\u3069\u308c\u3069\u306e\u3067\u3059\u304b\u3067\u3057\u3087\u3046\u304b\u306b\u3064\u3044\u3066\u6559\u3048\u3066\u304f\u3060\u3055\u3044\u542b\u3080\u5834\u9762\u306f\u6559\u3048\u3066\u4e0b\u3055\u3044\uff1f?\u306b\u3064\u3044\u3066\u306e\"\nNUM_RE = re.compile(r\"[0-9\uff10-\uff19]+|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\u4e07\u5104\u96f6\u3007]+\")\nKATA_RE = re.compile(r\"[\u30a1-\u30f6\u30fc]{2,}\")\nQUOTE_RE = re.compile(r\"[\u300c\u300e\\\"]([^\u300d\u300f\\\"]+)[\u300d\u300f\\\"]\")\n# frozen calibration parameters (selected on local public dev calibration split; see scripts/test_submission_v2_local.py)\nDEFAULT_PARAMS = {\"cov_thr\": 0.20, \"margin_thr\": 0.0, \"salient_required\": True, \"max_b64_len\": 3_000_000, \"require_modality_evidence\": True, \"detect_contradiction\": True, \"use_schema\": True, \"schema_min_confidence\": 0.35, \"reject_speculative_requests\": True, \"detect_entity_ambiguity\": True, \"detect_similar_event_ambiguity\": True}\nVISUAL_Q_RE = re.compile(r\"\u753b\u9762|\u6620\u50cf|\u753b\u50cf|\u898b\u305f\u76ee|\u8272\u306f|\u4f55\u8272|\u660e\u308b|\u6697\u3044|\u6620\u3063\u3066|\u8868\u793a|UI|HUD|\u898b\u3048\")\nAUDIO_Q_RE = re.compile(r\"\u97f3|\u58f0|\u767a\u8a71|\u97f3\u697d|\u52b9\u679c\u97f3|\u62cd\u624b|\u8db3\u97f3|\u7206\u767a|\u53eb\u3073|\u6ce3\u304d|\u7b11\u3044|\u9759\u304b|\u5927\u304d\u3044\u97f3|BGM\")\nVISUAL_CUE_RE = re.compile(r\"\u753b\u9762|\u6620\u50cf|\u753b\u50cf|\u898b\u305f\u76ee|\u5e73\u5747\u8f1d\u5ea6|\u660e\u308b\u3044|\u6697\u3044|\u5e73\u5747\u8272|PNG|HUD|OCR|\u8868\u793a|\u3010\u6620\u50cf\")\nAUDIO_CUE_RE = re.compile(r\"\u97f3|\u58f0|\u767a\u8a71|\u97f3\u697d|\u52b9\u679c\u97f3|\u62cd\u624b|\u8db3\u97f3|\u7206\u767a|\u53eb\u3073|\u9759\u304b|\u97f3\u91cf|RMS|WAV|\u3010\u97f3\u58f0\")\nRECENCY_Q_RE = re.compile(r\"\u73fe\u5728|\u4eca\u306e|\u6700\u65b0|\u66f4\u65b0\u5f8c|\u5909\u66f4\u5f8c|\u3044\u307e\")\nHIST_Q_RE = re.compile(r\"\u4ee5\u524d|\u6614|\u5f53\u6642|\u524d\u306b|\u904e\u53bb|\u304b\u3064\u3066|\u6700\u521d\u306e|\u6700\u521d\u306b|\u6642\u70b9|\u6642\u306f|\u3060\u3063\u305f\u6642|\u3057\u3066\u3044\u305f\u6642|\u5909\u66f4\u524d|\u66f4\u65b0\u524d|\u53e4\u3044|\u5143\u306e|\u3082\u3068\u3082\u3068\")\nHIST_STRICT_RE = re.compile(r\"\u5909\u66f4\u524d|\u66f4\u65b0\u524d|\u4ee5\u524d\u306e|\u5143\u306e|\u3082\u3068\u3082\u3068|\u53e4\u3044|\u524d\u306e\u72b6\u614b|\u3059\u308b\u524d\")\nFUTURE_Q_RE = re.compile(r\"(\u6b21\u306b|\u3053\u306e\u5f8c|\u4eca\u5f8c|\u3053\u308c\u304b\u3089|\u672a\u6765|\u5c06\u6765|\u6b21\u306e\u5c55\u958b)[^\u3002\uff1f?]{0,12}(\u4f55\u304c|\u4f55\u3092|\u3069\u3046|\u8ab0\u304c|\u3069\u3053|\u8d77\u304d\u308b|\u306a\u308b|\u5c55\u958b)|\u4f55\u304c\u8d77\u304d\u308b(\u3067\u3057\u3087\u3046|\u304b|\u3068\u601d\u3046|\u4e88\u60f3)|\u3069\u3046\u306a\u308b(\u3067\u3057\u3087\u3046|\u304b|\u3068\u601d\u3046)|\u3053\u308c\u304b\u3089\u3069\u3046|\u6b21\u306f\u4f55|\u672a\u6765\u306f\u3069\u3046\")\nSPEC_REQ_RE = re.compile(r\"\u6839\u62e0\u306a\u304f|\u6839\u62e0\u306a\u3057|\u9069\u5f53\u306b|\u52dd\u624b\u306b|\u61b6\u6e2c|\u60f3\u50cf\u3057\u3066|\u30c6\u30ad\u30c8\u30fc\u306b|\u3044\u3044\u52a0\u6e1b\u306b|\u5f53\u3066\u305a\u3063\u307d\u3046\u306b\")\nUNCERTAIN_Q_RE = re.compile(r\"\u672a\u78ba\u8a8d|\u672a\u78ba\u5b9a|\u4e0d\u78ba\u304b|\u78ba\u5b9f\u3067\u3059\u304b|\u78ba\u5b9a\u3057\u3066\u3044|\u4fe1\u983c\u3067\u304d\u308b|\u672c\u5f53\u306b\u305d\u3046|\u78ba\u5b9a\u3057\u305f\")\nPRED_EVIDENCE_KINDS = (\"prediction\", \"inferred\")",
-      "outputs": []
-    },
-    {
-      "id": "8fdc4634",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def norm(s):\n    return unicodedata.normalize(\"NFKC\", s or \"\").lower()",
-      "outputs": []
-    },
-    {
-      "id": "fe02d5aa",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def terms(raw):\n    out = []; text = norm(raw); latin = []; cjk = []\n    def fl_latin():\n        if latin: out.append(\"\".join(latin)); latin.clear()\n    def fl_cjk():\n        if cjk:\n            s = \"\".join(cjk)\n            if len(s) == 1: out.append(s)\n            for i in range(len(s) - 1): out.append(s[i:i + 2])\n            cjk.clear()\n    for ch in text:\n        o = ord(ch)\n        east = (0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF or 0x3040 <= o <= 0x30FF or 0xAC00 <= o <= 0xD7AF or o == 0x30FC)\n        if east: fl_latin(); cjk.append(ch)\n        elif ch.isalnum(): fl_cjk(); latin.append(ch)\n        else: fl_latin(); fl_cjk()\n    fl_latin(); fl_cjk()\n    return out",
-      "outputs": []
-    },
-    {
-      "id": "ec220a34",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def content_terms(q):\n    out = []\n    for t in terms(q):\n        if t in STOP: continue\n        if t in QUESTION_WORDS: continue\n        if len(t) == 1 and t in \"\u306e\u3092\u306b\u306f\u304c\u3068\u306f\u3082\u3067\u3078\u3084\u3001\u3002\uff1f?\uff01!\": continue\n        if t not in out: out.append(t)\n    return out",
-      "outputs": []
-    },
-    {
-      "id": "757fdfd9",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def salient_tokens(q):\n    toks = set(NUM_RE.findall(q or \"\"))\n    toks |= set(KATA_RE.findall(q or \"\"))\n    for sp in QUOTE_RE.findall(q or \"\"):\n        if sp and len(sp) >= 1: toks.add(sp)\n    return {t for t in toks if t}",
-      "outputs": []
-    },
-    {
-      "id": "7eb7148e",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def infer_intent(q):\n    if re.search(r\"\u30e6\u30fc\u30b6\u30fc|\u30a8\u30f3\u30ac\u30ef|engawa|\u611f\u60f3|\u610f\u898b|\u597d\u304d|\u5370\u8c61\", q, re.I): return \"opinion\"\n    if re.search(r\"\u4e88\u60f3|\u4e88\u6e2c|\u898b\u8fbc\u307f|\u3069\u3046\u306a\u308b\u3068\u601d\", q): return \"prediction\"\n    if re.search(r\"\u5b9f\u969b|\u672c\u5f53|\u7d50\u5c40|\u7d50\u679c|\u5224\u660e|\u4e8b\u5b9f\", q): return \"fact\"\n    if re.search(r\"\u306a\u305c|\u76ee\u7684|\u7406\u7531|\u539f\u56e0|\u4f55\u306e\u305f\u3081|\u305f\u3081\u306b|\u3069\u3046\u3057\u3066\", q): return \"causal\"\n    if re.search(r\"\u4f0f\u7dda|\u56de\u53ce|\u4e88\u544a\", q): return \"foreshadow\"\n    if re.search(r\"\u3069\u3061\u3089\u304c\u5148|\u3069\u3061\u3089\u304c\u5f8c|\u5148\u306b\u8d77\u304d\u305f|\u5f8c\u306b\u8d77\u304d\u305f|\u6700\u521d\u306b|\u6700\u5f8c\u306b\", q): return \"order\"\n    return \"general\"",
-      "outputs": []
-    },
-    {
-      "id": "f40c8ed7",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def infer_kind(text):\n    t = text or \"\"\n    if t.startswith(\"\u3010\u4e88\u60f3\u3011\"): return \"prediction\"\n    if t.startswith(\"\u3010\u7d50\u679c\u3011\") or \"\u76ee\u6a19\" in t[:6]: return \"fact\"\n    if t.startswith(\"\u76ee\u6a19\"): return \"fact\"\n    if re.search(r\"\u30e6\u30fc\u30b6\u30fc|Engawa|\u30a8\u30f3\u30ac\u30ef\", t): return \"opinion\"\n    if t.startswith(\"\u3010\u6620\u50cf\") or t.startswith(\"\u3010\u97f3\u58f0\"): return \"av\"\n    return \"event\"",
-      "outputs": []
-    },
-    {
-      "id": "a8e72c25",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def short_answer(q, text):\n    t = re.sub(r\"^(?:\u3010[^\u3011]*\u3011|\u76ee\u6a19\\s*[:\uff1a]?|\u30e6\u30fc\u30b6\u30fc\u306f|Engawa\u306f|\u30a8\u30f3\u30ac\u30ef\u306f)\\s*\", \"\", text or \"\").strip()\n    if not t: return None\n    parts = [p.strip() for p in re.split(r\"[\u3002\uff01\uff1f!?;\\n]\", t) if p.strip()]\n    if not parts: return t[:80]\n    qt = set(terms(q))\n    best = max(parts, key=lambda p: (len(qt & set(terms(p))), -len(p)))\n    if len(best) > 90: best = best[:90].rstrip() + \"\u2026\"\n    return best or None",
-      "outputs": []
-    },
-    {
-      "id": "107320c5",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "# ---------------- safe stdlib PNG / WAV decoding ----------------\ndef _png_info(data):\n    if len(data) < 8 or data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\": return None\n    pos = 8; width = height = bitdepth = colortype = None; idat = []; ok = False\n    while pos + 8 <= len(data):\n        ln = struct.unpack(\">I\", data[pos:pos + 4])[0]; typ = data[pos + 4:pos + 8]; chunk = data[pos + 8:pos + 8 + ln]\n        if ln > 5_000_000: return None\n        pos += 12 + ln\n        if typ == b\"IHDR\" and len(chunk) >= 13:\n            width, height, bitdepth, colortype = struct.unpack(\">IIBB\", chunk[:10]); ok = True\n        elif typ == b\"IDAT\": idat.append(chunk)\n        elif typ == b\"IEND\": break\n    if not ok or not width or not height or width > 4096 or height > 4096 or width * height > 6_000_000: return {\"valid\": True, \"width\": width, \"height\": height, \"decoded_pixels\": False, \"text\": f\"PNG\u753b\u50cf {width}x{height} \u753b\u7d20\u60c5\u5831\u306e\u307f\"}\n    info = {\"valid\": True, \"width\": int(width), \"height\": int(height), \"bitdepth\": int(bitdepth), \"colortype\": int(colortype), \"decoded_pixels\": False}\n    try:\n        if bitdepth != 8 or colortype not in (0, 2, 4, 6): return {**info, \"text\": f\"PNG\u753b\u50cf {width}x{height} \u672a\u5bfe\u5fdc\u5f62\u5f0f \u5e73\u5747\u8f1d\u5ea6\u4e0d\u660e\"}\n        channels = {0: 1, 2: 3, 4: 2, 6: 4}[colortype]; raw = zlib.decompress(b\"\".join(idat))\n        stride = width * channels\n        if len(raw) < (stride + 1) * height: return {**info, \"text\": f\"PNG\u753b\u50cf {width}x{height} \u30c7\u30fc\u30bf\u4e0d\u5b8c\u5168\"}\n        prev = bytearray(stride); sums = [0, 0, 0]; cnt = 0; step = max(1, (width * height) // 4096)\n        for y in range(height):\n            off = y * (stride + 1); f = raw[off]; line = bytearray(raw[off + 1:off + 1 + stride])\n            if f == 1:\n                for i in range(channels, stride): line[i] = (line[i] + line[i - channels]) & 255\n            elif f == 2:\n                for i in range(stride): line[i] = (line[i] + prev[i]) & 255\n            elif f == 3:\n                for i in range(stride):\n                    a = line[i - channels] if i >= channels else 0\n                    line[i] = (line[i] + ((a + prev[i]) >> 1)) & 255\n            elif f == 4:\n                for i in range(stride):\n                    a = line[i - channels] if i >= channels else 0; b = prev[i]; c = prev[i - channels] if i >= channels else 0\n                    p = a + b - c; pa = abs(p - a); pb = abs(p - b); pc = abs(p - c)\n                    pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)\n                    line[i] = (line[i] + pr) & 255\n            elif f != 0:\n                return {**info, \"text\": f\"PNG\u753b\u50cf {width}x{height} \u30d5\u30a3\u30eb\u30bf\u672a\u5bfe\u5fdc\"}\n            for x in range(0, width, step):\n                i = x * channels\n                if channels == 1: r = g = b = line[i]\n                elif channels == 2: r = g = b = line[i]\n                elif channels == 3: r, g, b = line[i], line[i + 1], line[i + 2]\n                else: r, g, b = line[i], line[i + 1], line[i + 2]\n                sums[0] += r; sums[1] += g; sums[2] += b; cnt += 1\n            prev = line\n        if cnt:\n            r, g, b = [v / cnt / 255.0 for v in sums]; lum = 0.2126 * r + 0.7152 * g + 0.0722 * b\n            bright_word = \"\u660e\u308b\u3044\" if lum >= 0.55 else (\"\u6697\u3044\" if lum <= 0.35 else \"\u4e2d\u9593\u306e\u660e\u308b\u3055\")\n            info.update({\"decoded_pixels\": True, \"mean_luminance\": round(lum, 3), \"mean_rgb\": [round(r, 3), round(g, 3), round(b, 3)], \"brightness_label\": bright_word,\n                         \"text\": f\"PNG\u753b\u50cf {width}x{height} \u5e73\u5747\u8f1d\u5ea6 {lum:.2f} {bright_word} \u5e73\u5747\u8272 R{int(r*255)} G{int(g*255)} B{int(b*255)}\"})\n            return info\n    except Exception:\n        pass\n    return {**info, \"text\": f\"PNG\u753b\u50cf {width}x{height} \u30c7\u30b3\u30fc\u30c9\u5236\u9650\u306e\u305f\u3081\u753b\u7d20\u7d71\u8a08\u306a\u3057\"}",
-      "outputs": []
-    },
-    {
-      "id": "ae2d3f99",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def _wav_info(data):\n    if len(data) < 12 or data[:4] != b\"RIFF\" or data[8:12] != b\"WAVE\": return None\n    info = {\"valid\": True, \"decoded\": False}\n    try:\n        with wave.open(io.BytesIO(data), \"rb\") as w:\n            ch = w.getnchannels(); sw = w.getsampwidth(); sr = w.getframerate(); nf = w.getnframes(); raw = w.readframes(min(nf, sr * 30))\n        dur = nf / max(1, sr); rms = 0.0; peak = 0.0\n        if sw == 2 and raw:\n            n = len(raw) // 2; vals = struct.unpack(\"<\" + \"h\" * n, raw[:n * 2]); peak = max(abs(v) for v in vals) / 32768.0 if vals else 0.0\n            rms = math.sqrt(sum((v / 32768.0) ** 2 for v in vals[::max(1, n // 20000)]) / max(1, len(vals[::max(1, n // 20000)])))\n            info[\"decoded\"] = True\n        elif sw == 1 and raw:\n            vals = raw; peak = max(vals) / 255.0 if vals else 0.0; sample = vals[::max(1, len(vals) // 20000)]\n            rms = math.sqrt(sum(((v - 128) / 128.0) ** 2 for v in sample) / max(1, len(sample))); info[\"decoded\"] = True\n        label = \"\u7121\u97f3\u306b\u8fd1\u3044 \u9759\u304b\" if rms < 0.02 else (\"\u5927\u304d\u3044\u97f3\" if rms > 0.25 else \"\u4e2d\u7a0b\u5ea6\u306e\u97f3\u91cf\")\n        info.update({\"duration_s\": round(dur, 3), \"sample_rate\": sr, \"channels\": ch, \"sample_width_bytes\": sw, \"rms\": round(rms, 4), \"peak\": round(peak, 3), \"volume_label\": label,\n                     \"text\": f\"WAV\u97f3\u58f0 {dur:.2f}\u79d2 \u30b5\u30f3\u30d7\u30eb\u30ec\u30fc\u30c8 {sr} \u30c1\u30e3\u30f3\u30cd\u30eb {ch} \u97f3\u91cfRMS {rms:.3f} {label}\"})\n        return info\n    except Exception:\n        # fallback RIFF parse for float/other formats\n        try:\n            pos = 12; sr = ch = bits = None; dsize = 0; fmt = None\n            while pos + 8 <= len(data):\n                typ = data[pos:pos + 4]; sz = struct.unpack(\"<I\", data[pos + 4:pos + 8])[0]; body = data[pos + 8:pos + 8 + sz]\n                if typ == b\"fmt \" and len(body) >= 16: fmt, ch, sr, _, _, bits = struct.unpack(\"<HHIIHH\", body[:16])\n                elif typ == b\"data\": dsize = sz; break\n                pos += 8 + sz + (sz & 1)\n            if sr and ch and bits:\n                dur = dsize / max(1, sr * ch * (bits // 8))\n                info.update({\"duration_s\": round(dur, 3), \"sample_rate\": sr, \"channels\": ch, \"format_tag\": fmt, \"text\": f\"WAV\u97f3\u58f0 {dur:.2f}\u79d2 \u30b5\u30f3\u30d7\u30eb\u30ec\u30fc\u30c8 {sr} \u30c1\u30e3\u30f3\u30cd\u30eb {ch} \u5f62\u5f0f{fmt} \u97f3\u91cf\u7d71\u8a08\u306a\u3057\"})\n                return info\n        except Exception:\n            pass\n    return {\"valid\": True, \"decoded\": False, \"text\": \"WAV\u97f3\u58f0 \u30c7\u30b3\u30fc\u30c9\u5236\u9650\"}",
-      "outputs": []
-    },
-    {
-      "id": "db0c0665",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def decode_media_event(e, max_b64_len=3_000_000):\n    \"\"\"Returns (derived_text, media_info_dict or None); never raises.\"\"\"\n    mod = e.get(\"modality\"); b64 = e.get(\"text\", \"\")\n    if mod not in (\"png\", \"wav\"): return e.get(\"text\", \"\"), None\n    if not isinstance(b64, str) or len(b64) == 0 or len(b64) > max_b64_len: return \"\", {\"error\": \"length_limit_or_empty\"}\n    try:\n        data = base64.b64decode(b64, validate=False)\n    except Exception:\n        return \"\", {\"error\": \"base64_decode_failed\"}\n    try:\n        if mod == \"png\":\n            info = _png_info(data)\n            if info and info.get(\"text\"): return info[\"text\"], info\n            return \"\", {\"error\": \"png_unsupported_or_corrupt\"}\n        else:\n            info = _wav_info(data)\n            if info and info.get(\"text\"): return info[\"text\"], info\n            return \"\", {\"error\": \"wav_unsupported_or_corrupt\"}\n    except Exception:\n        return \"\", {\"error\": \"decoder_exception\"}",
-      "outputs": []
-    },
-    {
-      "id": "91d27816",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def _bm25_scores(q, events, k1=1.2, b=0.75):\n    qterms = content_terms(q)\n    if not qterms: qterms = list(dict.fromkeys(set(terms(q)) - STOP))\n    docs = {}; df = {}; total_len = 0\n    for e in events:\n        tf = {}\n        for w in terms(e.get(\"text\", \"\")): tf[w] = tf.get(w, 0) + 1\n        docs[e[\"id\"]] = (tf, sum(tf.values())); total_len += sum(tf.values())\n        for w in qterms:\n            if w in tf: df[w] = df.get(w, 0) + 1\n    n = max(1, len(events)); avg = total_len / n if total_len else 1.0; out = {}\n    for e in events:\n        tf, dl = docs[e[\"id\"]]; s = 0.0\n        for w in qterms:\n            f = tf.get(w, 0)\n            if f:\n                idf = math.log(1 + (n - df.get(w, 0) + 0.5) / (df.get(w, 0) + 0.5))\n                s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * dl / max(1e-9, avg)))\n        if s > 0: out[e[\"id\"]] = s\n    return out",
-      "outputs": []
-    },
-    {
-      "id": "73fef6df",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def _active_events(x):\n    now = x.get(\"now_ms\", 0); cap = x.get(\"cap_ms\", 0)\n    vis = [e for e in x.get(\"events\", []) if e.get(\"available_ms\", 0) <= now and e.get(\"media_ms\", 0) <= cap]\n    vis.sort(key=lambda e: (e.get(\"available_ms\", 0), e.get(\"id\", \"\")))\n    return vis",
-      "outputs": []
-    },
-    {
-      "id": "a430ffe9",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def _prepare_events(x, max_b64_len):\n    evs = _active_events(x); prepared = []; media_infos = {}\n    superseded_ids = set()\n    for e in evs:\n        sid = e.get(\"supersedes_event_id\")\n        if sid: superseded_ids.add(sid)\n    now = x.get(\"now_ms\", 0); min_conf = float(DEFAULT_PARAMS.get(\"schema_min_confidence\", 0.35))\n    for e in evs:\n        mod = e.get(\"modality\"); text = \"\"; derived = False\n        if mod in (\"png\", \"wav\"):\n            txt, info = decode_media_event(e, max_b64_len)\n            media_infos[e[\"id\"]] = info or {\"error\": \"no_info\"}; text = txt or \"\"; derived = True\n        elif mod == \"text\" and e.get(\"text\"):\n            text = e.get(\"text\", \"\")\n        st = e.get(\"state\", \"observed\") or \"observed\"\n        try: conf = float(e.get(\"confidence\", 1.0))\n        except Exception: conf = 1.0\n        st_eff = st\n        if st == \"observed\" and conf < min_conf: st_eff = \"uncertain\"\n        exp = e.get(\"expires_at\", None); expired = False\n        if exp is not None:\n            try: expired = int(now) > int(exp)\n            except Exception: expired = False\n        prepared.append({\"id\": e.get(\"id\"), \"available_ms\": e.get(\"available_ms\", 0), \"media_ms\": e.get(\"media_ms\", 0), \"modality\": mod, \"text\": text, \"derived\": derived,\n                         \"state\": st, \"state_eff\": st_eff, \"expired\": bool(expired), \"superseded\": e.get(\"id\") in superseded_ids,\n                         \"event_type\": e.get(\"event_type\"), \"source\": e.get(\"source\"), \"confidence\": conf,\n                         \"entity_ids\": list(e.get(\"entity_ids\") or []),\n                         \"has_schema\": any(k in e for k in (\"state\", \"expires_at\", \"supersedes_event_id\", \"event_type\", \"entity_ids\"))})\n    return prepared, media_infos",
-      "outputs": []
-    },
-    {
-      "id": "8b8f38b8",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def _order_answer(q, events):\n    spans = QUOTE_RE.findall(q)\n    if len(spans) < 2: return None, []\n    picked = []\n    for sp in spans[:2]:\n        sc = _bm25_scores(sp, events)\n        if not sc:\n            qc = {c for c in norm(sp) if c not in \"\u306e\u3092\u306b\u306f\u304c\u3068\u306f\u3082\u3067\u3078\u3084\u3001\u3002\uff1f?\uff01! \"}\n            sc = {}\n            for e in events:\n                tc = set(norm(e.get(\"text\", \"\"))); ov = len(qc & tc)\n                if ov: sc[e[\"id\"]] = float(ov)\n        if not sc: return None, []\n        best = min(sc, key=lambda i: (-sc[i], i)); picked.append(best)\n    if picked[0] == picked[1]: return None, []\n    a = next(e for e in events if e[\"id\"] == picked[0]); b = next(e for e in events if e[\"id\"] == picked[1])\n    early, late = (a, b) if a.get(\"media_ms\", 0) <= b.get(\"media_ms\", 0) else (b, a)\n    want_late = bool(re.search(r\"\u5f8c\u306b\u8d77\u304d\u305f|\u3069\u3061\u3089\u304c\u5f8c|\u6700\u5f8c\u306b\u8d77\u304d\u305f|\u76f4\u5f8c\", q))\n    ans = late if want_late else early\n    return (\"\u5f8c\" if want_late else \"\u5148\"), [ans[\"id\"]]",
-      "outputs": []
-    },
-    {
-      "id": "2024fcdf",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def predict_core(x, params):\n    q = x.get(\"text\", \"\") or \"\"\n    prepared, media_infos = _prepare_events(x, params.get(\"max_b64_len\", 3_000_000))\n    if not prepared: return None, [], {\"abstain\": \"no_visible_events\"}\n    text_events = [e for e in prepared if e.get(\"text\")]\n    if not text_events: return None, [], {\"abstain\": \"no_text_or_decodable_media\"}\n    intent = infer_intent(q)\n    hist_q = bool(HIST_Q_RE.search(q)); recency_q = bool(RECENCY_Q_RE.search(q)); future_q = bool(FUTURE_Q_RE.search(q))\n    # v4: unsupported speculation requests (no quoted observation to anchor) -> abstain\n    if params.get(\"reject_speculative_requests\", True) and SPEC_REQ_RE.search(q) and not QUOTE_RE.search(q):\n        return None, [], {\"abstain\": \"speculative_request\", \"intent\": intent}\n    # v4: schema-aware evidence filtering (no-op when events carry no schema fields)\n    if params.get(\"use_schema\", True):\n        allowed_hist = hist_q or intent in (\"order\", \"causal\", \"foreshadow\")\n        allow_pred = intent in (\"prediction\", \"foreshadow\")\n        allow_unc = bool(UNCERTAIN_Q_RE.search(q))\n        eligible = []; ex = {\"expired\": 0, \"superseded\": 0, \"retracted\": 0, \"inferred\": 0, \"uncertain\": 0}\n        for e in text_events:\n            st = e.get(\"state_eff\", \"observed\")\n            if st == \"retracted\": ex[\"retracted\"] += 1; continue\n            if e.get(\"expired\") and not allowed_hist: ex[\"expired\"] += 1; continue\n            if e.get(\"superseded\") and not allowed_hist: ex[\"superseded\"] += 1; continue\n            if st == \"inferred\" and not allow_pred: ex[\"inferred\"] += 1; continue\n            if st == \"uncertain\" and not allow_unc: ex[\"uncertain\"] += 1; continue\n            eligible.append(e)\n        if HIST_STRICT_RE.search(q):\n            olds = [e for e in eligible if e.get(\"expired\") or e.get(\"superseded\")]\n            if olds: eligible = olds\n        if not eligible:\n            reason = \"no_eligible_events\"\n            if ex[\"expired\"] > 0: reason = \"expired_state\"\n            elif ex[\"retracted\"] > 0: reason = \"retracted_only\"\n            elif ex[\"superseded\"] > 0: reason = \"superseded_only\"\n            elif ex[\"inferred\"] > 0: reason = \"unverified_inferred_only\"\n            elif ex[\"uncertain\"] > 0: reason = \"uncertain_only\"\n            return None, [], {\"abstain\": reason, \"intent\": intent, \"schema_excluded\": ex}\n        text_events = eligible\n    # v4: future-question gate\n    if future_q:\n        pred_ev = [e for e in text_events if (infer_kind(e.get(\"text\", \"\")) == \"prediction\" or e.get(\"state_eff\") == \"inferred\")]\n        if intent != \"prediction\" or not pred_ev:\n            return None, [], {\"abstain\": \"future_speculation\", \"intent\": intent, \"has_prediction_evidence\": bool(pred_ev)}\n    if intent == \"order\":\n        ans, ids = _order_answer(q, text_events)\n        if ids or ans: return ans, ids[:6], {\"intent\": \"order\", \"answered\": True}\n    # v3: modality evidence check\n    if params.get(\"require_modality_evidence\", True):\n        if VISUAL_Q_RE.search(q) and not AUDIO_Q_RE.search(q):\n            has_vis = any((e.get(\"modality\") == \"png\") or VISUAL_CUE_RE.search(e.get(\"text\", \"\") or \"\") for e in prepared)\n            if not has_vis: return None, [], {\"abstain\": \"no_visual_evidence\", \"intent\": intent}\n        if AUDIO_Q_RE.search(q) and not VISUAL_Q_RE.search(q):\n            has_aud = any((e.get(\"modality\") == \"wav\") or AUDIO_CUE_RE.search(e.get(\"text\", \"\") or \"\") for e in prepared)\n            if not has_aud: return None, [], {\"abstain\": \"no_audio_evidence\", \"intent\": intent}\n    pool = text_events\n    if intent == \"fact\":\n        f = [e for e in pool if infer_kind(e.get(\"text\", \"\")) != \"prediction\"]\n        if f: pool = f\n    elif intent == \"prediction\":\n        f = [e for e in pool if infer_kind(e.get(\"text\", \"\")) == \"prediction\" or e.get(\"state_eff\") == \"inferred\"]\n        if f: pool = f\n        elif future_q: return None, [], {\"abstain\": \"no_prediction_evidence\", \"intent\": intent}\n    elif intent == \"opinion\":\n        q_user = \"\u30e6\u30fc\u30b6\u30fc\" in q\n        f = [e for e in pool if infer_kind(e.get(\"text\", \"\")) == \"opinion\" and ((\"\u30e6\u30fc\u30b6\u30fc\" in e.get(\"text\", \"\")) == q_user)]\n        if f: pool = f\n    scores = _bm25_scores(q, pool)\n    if not scores:\n        qc = {c for c in norm(q) if c not in \"\u306e\u3092\u306b\u306f\u304c\u3068\u306f\u3082\u3067\u3078\u3084\u3001\u3002\uff1f?\uff01! \" and c not in \"\u4f55\u8ab0\u3069\u3053\u3044\u3064\u306a\u305c\u3069\u3046\"}\n        for e in pool:\n            ov = len(qc & set(norm(e.get(\"text\", \"\"))))\n            if ov: scores[e[\"id\"]] = float(ov)\n        if not scores: return None, [], {\"abstain\": \"no_lexical_evidence\"}\n    sal = salient_tokens(q); matched = {e[\"id\"]: 0 for e in pool}; by_id = {e[\"id\"]: e for e in pool}\n    for e in pool:\n        tx = e.get(\"text\", \"\")\n        if sal: matched[e[\"id\"]] = sum(1 for t in sal if t in tx)\n    if sal:\n        for rid in list(scores):\n            if matched.get(rid, 0) > 0: scores[rid] = scores[rid] * (1.0 + 0.35 * matched[rid])\n    def recency_boost(e):\n        dt = max(0.0, (x.get(\"now_ms\", 0) - e.get(\"available_ms\", 0)) / 1000.0)\n        return 0.05 * math.pow(2.0, -dt / 600.0)\n    ranked = sorted(scores.items(), key=lambda kv: (-(kv[1] + recency_boost(by_id[kv[0]])), kv[0]))\n    qct = content_terms(q); qct_set = set(qct)\n    # v4: same-name entity ambiguity (disjoint entity_ids, no query-side distinguishing term)\n    if params.get(\"detect_entity_ambiguity\", True) and len(ranked) >= 2 and not hist_q:\n        top_e = by_id[ranked[0][0]]; top_ents = set(top_e.get(\"entity_ids\") or [])\n        if top_ents:\n            tt = set(terms(top_e.get(\"text\", \"\")))\n            for rid, _ in ranked[1:6]:\n                ce = by_id[rid]; c_ents = set(ce.get(\"entity_ids\") or [])\n                if not c_ents or not top_ents.isdisjoint(c_ents): continue\n                te = set(terms(ce.get(\"text\", \"\")))\n                shared = {t for t in (tt & te & qct_set) if len(t) >= 2 and t not in STOP and t not in QUESTION_WORDS}\n                if not shared: continue\n                only_top = (tt - te) & qct_set; only_c = (te - tt) & qct_set\n                if only_top or only_c: continue\n                return None, [], {\"abstain\": \"same_name_ambiguous_entities\", \"intent\": intent, \"entities\": [sorted(top_ents), sorted(c_ents)]}\n    # v3: contradiction detection among top candidates\n    def _nums(txt): return set(NUM_RE.findall(txt or \"\"))\n    def _tset(txt): return set(terms(txt or \"\"))\n    if params.get(\"detect_contradiction\", True) and len(ranked) >= 2:\n        top_cands = [rid for rid, _ in ranked[:3]]\n        conflict_pair = None; q_sal = salient_tokens(q)\n        def _tok_in(tok, text):\n            if tok and all(ch.isdigit() for ch in tok):\n                return re.search(r\"(?<![0-9\uff10-\uff19])\" + re.escape(tok) + r\"(?![0-9\uff10-\uff19])\", text or \"\") is not None\n            return tok in (text or \"\")\n        def _cov(txt):\n            st = set(terms(txt or \"\")); return (sum(1 for t in qct if t in st) / len(qct)) if qct else 1.0\n        for i in range(len(top_cands)):\n            for j in range(i + 1, len(top_cands)):\n                ta = by_id[top_cands[i]].get(\"text\", \"\"); tb = by_id[top_cands[j]].get(\"text\", \"\")\n                na, nb = _nums(ta), _nums(tb)\n                if not na or not nb or na == nb: continue\n                if q_sal:\n                    okboth = True\n                    for t in q_sal:\n                        ctx = (\"\u7b2c\" + t) if (\"\u7b2c\" + t) in q else None\n                        for tx in (ta, tb):\n                            if ctx is not None:\n                                if ctx not in tx: okboth = False\n                            elif not _tok_in(t, tx): okboth = False\n                    if not okboth: continue\n                if _cov(ta) < 0.65 or _cov(tb) < 0.65: continue\n                sa, sb = _tset(ta), _tset(tb); jac = len(sa & sb) / max(1, len(sa | sb))\n                if jac >= 0.50:\n                    conflict_pair = (top_cands[i], top_cands[j]); break\n            if conflict_pair: break\n        if conflict_pair:\n            a, b = conflict_pair\n            if RECENCY_Q_RE.search(q):\n                ra, rb = by_id[a].get(\"available_ms\", 0), by_id[b].get(\"available_ms\", 0)\n                chosen = a if ra >= rb else b; other = b if chosen == a else a\n                ranked = [(chosen, scores.get(chosen, 0.0))] + [kv for kv in ranked if kv[0] not in (chosen, other)]\n            else:\n                return None, [], {\"abstain\": \"contradictory_evidence\", \"intent\": intent, \"conflict_ids\": [a, b]}\n    # v4: similar-event ambiguity (near-duplicate top candidates differing in numbers or entity ids; query has no distinguishing token)\n    if params.get(\"detect_similar_event_ambiguity\", True) and len(ranked) >= 2 and not RECENCY_Q_RE.search(q):\n        a = by_id[ranked[0][0]]; b = by_id[ranked[1][0]]; ta = a.get(\"text\", \"\"); tb = b.get(\"text\", \"\")\n        ta_t = _tset(ta); tb_t = _tset(tb); jac = len(ta_t & tb_t) / max(1, len(ta_t | tb_t))\n        ea = set(a.get(\"entity_ids\") or []); eb = set(b.get(\"entity_ids\") or [])\n        def _covt(txt):\n            st = _tset(txt); return (sum(1 for t in qct if t in st) / len(qct)) if qct else 1.0\n        if _covt(ta) >= 0.65 and _covt(tb) >= 0.65 and (jac >= 0.65 or (bool(ea) and bool(eb) and ea != eb)):\n            na, nb = _nums(ta), _nums(tb)\n            q_nums = _nums(q); distinguishing = bool(q_nums & (na ^ nb)) if (na or nb) else False\n            if ea and eb and ea != eb:\n                # query mentions tokens unique to one candidate -> distinguishing\n                if (ta_t - tb_t) & qct_set or (tb_t - ta_t) & qct_set: distinguishing = True\n            conflict_val = (na != nb) or (bool(ea) and bool(eb) and ea != eb)\n            if conflict_val and not distinguishing:\n                return None, [], {\"abstain\": \"similar_events_ambiguous\", \"intent\": intent, \"pair\": [ranked[0][0], ranked[1][0]]}\n    ids = [rid for rid, _ in ranked[:6]]\n    top = by_id[ids[0]]\n    qterms = content_terms(q); top_terms = set(terms(top.get(\"text\", \"\")))\n    coverage = (sum(1 for t in qterms if t in top_terms) / len(qterms)) if qterms else 1.0\n    top_score = ranked[0][1]; second = ranked[1][1] if len(ranked) > 1 else 0.0\n    margin = (top_score - second) / max(1e-9, top_score) if len(ranked) > 1 else 1.0\n    salient_ok = True\n    if sal:\n        required_tokens = set(NUM_RE.findall(q)) | set(QUOTE_RE.findall(q))\n        top_text = top.get(\"text\", \"\")\n        if required_tokens: salient_ok = all(t in top_text for t in required_tokens)\n        else: salient_ok = any(t in top_text for t in sal)\n    reason = {\"intent\": intent, \"coverage\": round(coverage, 3), \"margin\": round(margin, 3), \"salient_ok\": bool(salient_ok), \"n_scored\": len(ranked),\n              \"top_state\": top.get(\"state_eff\"), \"top_expired\": bool(top.get(\"expired\")), \"top_superseded\": bool(top.get(\"superseded\"))}\n    if coverage < params.get(\"cov_thr\", 0.0) or margin < params.get(\"margin_thr\", 0.0) or (params.get(\"salient_required\", True) and not salient_ok):\n        return None, [], {**reason, \"abstain\": \"calibrated_low_support\"}\n    answer = short_answer(q, top.get(\"text\", \"\"))\n    if answer is None: return None, [], {**reason, \"abstain\": \"empty_answer\"}\n    return answer, ids[:6], {**reason, \"answered\": True, \"top_id\": top.get(\"id\")}",
-      "outputs": []
-    },
-    {
-      "id": "9ae94fcb",
-      "cell_type": "code",
-      "metadata": {},
-      "execution_count": null,
-      "source": "def predict(x):\n    \"\"\"Public entry point: returns (answer|None, ids<=6). No state, no I/O.\"\"\"\n    answer, ids, _ = predict_core(x, DEFAULT_PARAMS)\n    return answer, ids",
-      "outputs": []
-    }
-  ]
-}
+"""Stage-7 independent-evaluation submission predictor v4 (schema-aware rejection).
+Public protocol v1 compatible: one independent query per call, visible events only
+(available_ms<=now_ms && media_ms<=cap_ms), pure Python stdlib, no file/network/log/state.
+Changes over Stage-6 v3 (same retrieval core, same frozen thresholds; NO eval-set tuning):
+ - EVENT_SCHEMA-aware evidence states: retracted never used; inferred/uncertain excluded from plain facts
+   but allowed for explicit prediction / uncertainty queries; expired and superseded events excluded for
+   current-state queries and used only for historical queries; low confidence treated as uncertain.
+ - future / speculative question gates (abstain when no prediction evidence exists or user asks for unsupported speculation).
+ - same-name entity ambiguity check (disjoint entity_ids without a query-side distinguishing term -> abstain).
+ - similar-event ambiguity check (near-duplicate evidence differing in numbers/entities, query has no distinguishing token -> abstain).
+Inputs without schema fields keep v3 behaviour (backward compatible).
+"""
+import base64, io, math, re, struct, unicodedata, wave, zlib
+
+STOP = {"こと", "もの", "ため", "よう", "のこ", "とは", "です", "ます", "した", "して", "する", "いる", "ある", "ない"}
+QUESTION_WORDS = "何誰どこいつなぜどうどちらどれどのですかでしょうかについて教えてください含む場面は教えて下さい？?についての"
+NUM_RE = re.compile(r"[0-9０-９]+|[一二三四五六七八九十百千万億零〇]+")
+KATA_RE = re.compile(r"[ァ-ヶー]{2,}")
+QUOTE_RE = re.compile(r"[「『\"]([^」』\"]+)[」』\"]")
+# frozen calibration parameters (selected on local public dev calibration split; see scripts/test_submission_v2_local.py)
+DEFAULT_PARAMS = {"cov_thr": 0.20, "margin_thr": 0.0, "salient_required": True, "max_b64_len": 3_000_000, "require_modality_evidence": True, "detect_contradiction": True, "use_schema": True, "schema_min_confidence": 0.35, "reject_speculative_requests": True, "detect_entity_ambiguity": True, "detect_similar_event_ambiguity": True}
+VISUAL_Q_RE = re.compile(r"画面|映像|画像|見た目|色は|何色|明る|暗い|映って|表示|UI|HUD|見え")
+AUDIO_Q_RE = re.compile(r"音|声|発話|音楽|効果音|拍手|足音|爆発|叫び|泣き|笑い|静か|大きい音|BGM")
+VISUAL_CUE_RE = re.compile(r"画面|映像|画像|見た目|平均輝度|明るい|暗い|平均色|PNG|HUD|OCR|表示|【映像")
+AUDIO_CUE_RE = re.compile(r"音|声|発話|音楽|効果音|拍手|足音|爆発|叫び|静か|音量|RMS|WAV|【音声")
+RECENCY_Q_RE = re.compile(r"現在|今の|最新|更新後|変更後|いま")
+HIST_Q_RE = re.compile(r"以前|昔|当時|前に|過去|かつて|最初の|最初に|時点|時は|だった時|していた時|変更前|更新前|古い|元の|もともと")
+HIST_STRICT_RE = re.compile(r"変更前|更新前|以前の|元の|もともと|古い|前の状態|する前")
+FUTURE_Q_RE = re.compile(r"(次に|この後|今後|これから|未来|将来|次の展開)[^。？?]{0,12}(何が|何を|どう|誰が|どこ|起きる|なる|展開)|何が起きる(でしょう|か|と思う|予想)|どうなる(でしょう|か|と思う)|これからどう|次は何|未来はどう")
+SPEC_REQ_RE = re.compile(r"根拠なく|根拠なし|適当に|勝手に|憶測|想像して|テキトーに|いい加減に|当てずっぽうに")
+UNCERTAIN_Q_RE = re.compile(r"未確認|未確定|不確か|確実ですか|確定してい|信頼できる|本当にそう|確定した")
+PRED_EVIDENCE_KINDS = ("prediction", "inferred")
+
+def norm(s):
+    return unicodedata.normalize("NFKC", s or "").lower()
+
+def terms(raw):
+    out = []; text = norm(raw); latin = []; cjk = []
+    def fl_latin():
+        if latin: out.append("".join(latin)); latin.clear()
+    def fl_cjk():
+        if cjk:
+            s = "".join(cjk)
+            if len(s) == 1: out.append(s)
+            for i in range(len(s) - 1): out.append(s[i:i + 2])
+            cjk.clear()
+    for ch in text:
+        o = ord(ch)
+        east = (0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF or 0x3040 <= o <= 0x30FF or 0xAC00 <= o <= 0xD7AF or o == 0x30FC)
+        if east: fl_latin(); cjk.append(ch)
+        elif ch.isalnum(): fl_cjk(); latin.append(ch)
+        else: fl_latin(); fl_cjk()
+    fl_latin(); fl_cjk()
+    return out
+
+def content_terms(q):
+    out = []
+    for t in terms(q):
+        if t in STOP: continue
+        if t in QUESTION_WORDS: continue
+        if len(t) == 1 and t in "のをにはがとはもでへや、。？?！!": continue
+        if t not in out: out.append(t)
+    return out
+
+def salient_tokens(q):
+    toks = set(NUM_RE.findall(q or ""))
+    toks |= set(KATA_RE.findall(q or ""))
+    for sp in QUOTE_RE.findall(q or ""):
+        if sp and len(sp) >= 1: toks.add(sp)
+    return {t for t in toks if t}
+
+def infer_intent(q):
+    if re.search(r"ユーザー|エンガワ|engawa|感想|意見|好き|印象", q, re.I): return "opinion"
+    if re.search(r"予想|予測|見込み|どうなると思", q): return "prediction"
+    if re.search(r"実際|本当|結局|結果|判明|事実", q): return "fact"
+    if re.search(r"なぜ|目的|理由|原因|何のため|ために|どうして", q): return "causal"
+    if re.search(r"伏線|回収|予告", q): return "foreshadow"
+    if re.search(r"どちらが先|どちらが後|先に起きた|後に起きた|最初に|最後に", q): return "order"
+    return "general"
+
+def infer_kind(text):
+    t = text or ""
+    if t.startswith("【予想】"): return "prediction"
+    if t.startswith("【結果】") or "目標" in t[:6]: return "fact"
+    if t.startswith("目標"): return "fact"
+    if re.search(r"ユーザー|Engawa|エンガワ", t): return "opinion"
+    if t.startswith("【映像") or t.startswith("【音声"): return "av"
+    return "event"
+
+def short_answer(q, text):
+    t = re.sub(r"^(?:【[^】]*】|目標\s*[:：]?|ユーザーは|Engawaは|エンガワは)\s*", "", text or "").strip()
+    if not t: return None
+    parts = [p.strip() for p in re.split(r"[。！？!?;\n]", t) if p.strip()]
+    if not parts: return t[:80]
+    qt = set(terms(q))
+    best = max(parts, key=lambda p: (len(qt & set(terms(p))), -len(p)))
+    if len(best) > 90: best = best[:90].rstrip() + "…"
+    return best or None
+
+# ---------------- safe stdlib PNG / WAV decoding ----------------
+def _png_info(data):
+    if len(data) < 8 or data[:8] != b"\x89PNG\r\n\x1a\n": return None
+    pos = 8; width = height = bitdepth = colortype = None; idat = []; ok = False
+    while pos + 8 <= len(data):
+        ln = struct.unpack(">I", data[pos:pos + 4])[0]; typ = data[pos + 4:pos + 8]; chunk = data[pos + 8:pos + 8 + ln]
+        if ln > 5_000_000: return None
+        pos += 12 + ln
+        if typ == b"IHDR" and len(chunk) >= 13:
+            width, height, bitdepth, colortype = struct.unpack(">IIBB", chunk[:10]); ok = True
+        elif typ == b"IDAT": idat.append(chunk)
+        elif typ == b"IEND": break
+    if not ok or not width or not height or width > 4096 or height > 4096 or width * height > 6_000_000: return {"valid": True, "width": width, "height": height, "decoded_pixels": False, "text": f"PNG画像 {width}x{height} 画素情報のみ"}
+    info = {"valid": True, "width": int(width), "height": int(height), "bitdepth": int(bitdepth), "colortype": int(colortype), "decoded_pixels": False}
+    try:
+        if bitdepth != 8 or colortype not in (0, 2, 4, 6): return {**info, "text": f"PNG画像 {width}x{height} 未対応形式 平均輝度不明"}
+        channels = {0: 1, 2: 3, 4: 2, 6: 4}[colortype]; raw = zlib.decompress(b"".join(idat))
+        stride = width * channels
+        if len(raw) < (stride + 1) * height: return {**info, "text": f"PNG画像 {width}x{height} データ不完全"}
+        prev = bytearray(stride); sums = [0, 0, 0]; cnt = 0; step = max(1, (width * height) // 4096)
+        for y in range(height):
+            off = y * (stride + 1); f = raw[off]; line = bytearray(raw[off + 1:off + 1 + stride])
+            if f == 1:
+                for i in range(channels, stride): line[i] = (line[i] + line[i - channels]) & 255
+            elif f == 2:
+                for i in range(stride): line[i] = (line[i] + prev[i]) & 255
+            elif f == 3:
+                for i in range(stride):
+                    a = line[i - channels] if i >= channels else 0
+                    line[i] = (line[i] + ((a + prev[i]) >> 1)) & 255
+            elif f == 4:
+                for i in range(stride):
+                    a = line[i - channels] if i >= channels else 0; b = prev[i]; c = prev[i - channels] if i >= channels else 0
+                    p = a + b - c; pa = abs(p - a); pb = abs(p - b); pc = abs(p - c)
+                    pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                    line[i] = (line[i] + pr) & 255
+            elif f != 0:
+                return {**info, "text": f"PNG画像 {width}x{height} フィルタ未対応"}
+            for x in range(0, width, step):
+                i = x * channels
+                if channels == 1: r = g = b = line[i]
+                elif channels == 2: r = g = b = line[i]
+                elif channels == 3: r, g, b = line[i], line[i + 1], line[i + 2]
+                else: r, g, b = line[i], line[i + 1], line[i + 2]
+                sums[0] += r; sums[1] += g; sums[2] += b; cnt += 1
+            prev = line
+        if cnt:
+            r, g, b = [v / cnt / 255.0 for v in sums]; lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+            bright_word = "明るい" if lum >= 0.55 else ("暗い" if lum <= 0.35 else "中間の明るさ")
+            info.update({"decoded_pixels": True, "mean_luminance": round(lum, 3), "mean_rgb": [round(r, 3), round(g, 3), round(b, 3)], "brightness_label": bright_word,
+                         "text": f"PNG画像 {width}x{height} 平均輝度 {lum:.2f} {bright_word} 平均色 R{int(r*255)} G{int(g*255)} B{int(b*255)}"})
+            return info
+    except Exception:
+        pass
+    return {**info, "text": f"PNG画像 {width}x{height} デコード制限のため画素統計なし"}
+
+def _wav_info(data):
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE": return None
+    info = {"valid": True, "decoded": False}
+    try:
+        with wave.open(io.BytesIO(data), "rb") as w:
+            ch = w.getnchannels(); sw = w.getsampwidth(); sr = w.getframerate(); nf = w.getnframes(); raw = w.readframes(min(nf, sr * 30))
+        dur = nf / max(1, sr); rms = 0.0; peak = 0.0
+        if sw == 2 and raw:
+            n = len(raw) // 2; vals = struct.unpack("<" + "h" * n, raw[:n * 2]); peak = max(abs(v) for v in vals) / 32768.0 if vals else 0.0
+            rms = math.sqrt(sum((v / 32768.0) ** 2 for v in vals[::max(1, n // 20000)]) / max(1, len(vals[::max(1, n // 20000)])))
+            info["decoded"] = True
+        elif sw == 1 and raw:
+            vals = raw; peak = max(vals) / 255.0 if vals else 0.0; sample = vals[::max(1, len(vals) // 20000)]
+            rms = math.sqrt(sum(((v - 128) / 128.0) ** 2 for v in sample) / max(1, len(sample))); info["decoded"] = True
+        label = "無音に近い 静か" if rms < 0.02 else ("大きい音" if rms > 0.25 else "中程度の音量")
+        info.update({"duration_s": round(dur, 3), "sample_rate": sr, "channels": ch, "sample_width_bytes": sw, "rms": round(rms, 4), "peak": round(peak, 3), "volume_label": label,
+                     "text": f"WAV音声 {dur:.2f}秒 サンプルレート {sr} チャンネル {ch} 音量RMS {rms:.3f} {label}"})
+        return info
+    except Exception:
+        # fallback RIFF parse for float/other formats
+        try:
+            pos = 12; sr = ch = bits = None; dsize = 0; fmt = None
+            while pos + 8 <= len(data):
+                typ = data[pos:pos + 4]; sz = struct.unpack("<I", data[pos + 4:pos + 8])[0]; body = data[pos + 8:pos + 8 + sz]
+                if typ == b"fmt " and len(body) >= 16: fmt, ch, sr, _, _, bits = struct.unpack("<HHIIHH", body[:16])
+                elif typ == b"data": dsize = sz; break
+                pos += 8 + sz + (sz & 1)
+            if sr and ch and bits:
+                dur = dsize / max(1, sr * ch * (bits // 8))
+                info.update({"duration_s": round(dur, 3), "sample_rate": sr, "channels": ch, "format_tag": fmt, "text": f"WAV音声 {dur:.2f}秒 サンプルレート {sr} チャンネル {ch} 形式{fmt} 音量統計なし"})
+                return info
+        except Exception:
+            pass
+    return {"valid": True, "decoded": False, "text": "WAV音声 デコード制限"}
+
+def decode_media_event(e, max_b64_len=3_000_000):
+    """Returns (derived_text, media_info_dict or None); never raises."""
+    mod = e.get("modality"); b64 = e.get("text", "")
+    if mod not in ("png", "wav"): return e.get("text", ""), None
+    if not isinstance(b64, str) or len(b64) == 0 or len(b64) > max_b64_len: return "", {"error": "length_limit_or_empty"}
+    try:
+        data = base64.b64decode(b64, validate=False)
+    except Exception:
+        return "", {"error": "base64_decode_failed"}
+    try:
+        if mod == "png":
+            info = _png_info(data)
+            if info and info.get("text"): return info["text"], info
+            return "", {"error": "png_unsupported_or_corrupt"}
+        else:
+            info = _wav_info(data)
+            if info and info.get("text"): return info["text"], info
+            return "", {"error": "wav_unsupported_or_corrupt"}
+    except Exception:
+        return "", {"error": "decoder_exception"}
+
+def _bm25_scores(q, events, k1=1.2, b=0.75):
+    qterms = content_terms(q)
+    if not qterms: qterms = list(dict.fromkeys(set(terms(q)) - STOP))
+    docs = {}; df = {}; total_len = 0
+    for e in events:
+        tf = {}
+        for w in terms(e.get("text", "")): tf[w] = tf.get(w, 0) + 1
+        docs[e["id"]] = (tf, sum(tf.values())); total_len += sum(tf.values())
+        for w in qterms:
+            if w in tf: df[w] = df.get(w, 0) + 1
+    n = max(1, len(events)); avg = total_len / n if total_len else 1.0; out = {}
+    for e in events:
+        tf, dl = docs[e["id"]]; s = 0.0
+        for w in qterms:
+            f = tf.get(w, 0)
+            if f:
+                idf = math.log(1 + (n - df.get(w, 0) + 0.5) / (df.get(w, 0) + 0.5))
+                s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * dl / max(1e-9, avg)))
+        if s > 0: out[e["id"]] = s
+    return out
+
+def _active_events(x):
+    now = x.get("now_ms", 0); cap = x.get("cap_ms", 0)
+    vis = [e for e in x.get("events", []) if e.get("available_ms", 0) <= now and e.get("media_ms", 0) <= cap]
+    vis.sort(key=lambda e: (e.get("available_ms", 0), e.get("id", "")))
+    return vis
+
+def _prepare_events(x, max_b64_len):
+    evs = _active_events(x); prepared = []; media_infos = {}
+    superseded_ids = set()
+    for e in evs:
+        sid = e.get("supersedes_event_id")
+        if sid: superseded_ids.add(sid)
+    now = x.get("now_ms", 0); min_conf = float(DEFAULT_PARAMS.get("schema_min_confidence", 0.35))
+    for e in evs:
+        mod = e.get("modality"); text = ""; derived = False
+        if mod in ("png", "wav"):
+            txt, info = decode_media_event(e, max_b64_len)
+            media_infos[e["id"]] = info or {"error": "no_info"}; text = txt or ""; derived = True
+        elif mod == "text" and e.get("text"):
+            text = e.get("text", "")
+        st = e.get("state", "observed") or "observed"
+        try: conf = float(e.get("confidence", 1.0))
+        except Exception: conf = 1.0
+        st_eff = st
+        if st == "observed" and conf < min_conf: st_eff = "uncertain"
+        exp = e.get("expires_at", None); expired = False
+        if exp is not None:
+            try: expired = int(now) > int(exp)
+            except Exception: expired = False
+        prepared.append({"id": e.get("id"), "available_ms": e.get("available_ms", 0), "media_ms": e.get("media_ms", 0), "modality": mod, "text": text, "derived": derived,
+                         "state": st, "state_eff": st_eff, "expired": bool(expired), "superseded": e.get("id") in superseded_ids,
+                         "event_type": e.get("event_type"), "source": e.get("source"), "confidence": conf,
+                         "entity_ids": list(e.get("entity_ids") or []),
+                         "has_schema": any(k in e for k in ("state", "expires_at", "supersedes_event_id", "event_type", "entity_ids"))})
+    return prepared, media_infos
+
+def _order_answer(q, events):
+    spans = QUOTE_RE.findall(q)
+    if len(spans) < 2: return None, []
+    picked = []
+    for sp in spans[:2]:
+        sc = _bm25_scores(sp, events)
+        if not sc:
+            qc = {c for c in norm(sp) if c not in "のをにはがとはもでへや、。？?！! "}
+            sc = {}
+            for e in events:
+                tc = set(norm(e.get("text", ""))); ov = len(qc & tc)
+                if ov: sc[e["id"]] = float(ov)
+        if not sc: return None, []
+        best = min(sc, key=lambda i: (-sc[i], i)); picked.append(best)
+    if picked[0] == picked[1]: return None, []
+    a = next(e for e in events if e["id"] == picked[0]); b = next(e for e in events if e["id"] == picked[1])
+    early, late = (a, b) if a.get("media_ms", 0) <= b.get("media_ms", 0) else (b, a)
+    want_late = bool(re.search(r"後に起きた|どちらが後|最後に起きた|直後", q))
+    ans = late if want_late else early
+    return ("後" if want_late else "先"), [ans["id"]]
+
+def predict_core(x, params):
+    q = x.get("text", "") or ""
+    prepared, media_infos = _prepare_events(x, params.get("max_b64_len", 3_000_000))
+    if not prepared: return None, [], {"abstain": "no_visible_events"}
+    text_events = [e for e in prepared if e.get("text")]
+    if not text_events: return None, [], {"abstain": "no_text_or_decodable_media"}
+    intent = infer_intent(q)
+    hist_q = bool(HIST_Q_RE.search(q)); recency_q = bool(RECENCY_Q_RE.search(q)); future_q = bool(FUTURE_Q_RE.search(q))
+    # v4: unsupported speculation requests (no quoted observation to anchor) -> abstain
+    if params.get("reject_speculative_requests", True) and SPEC_REQ_RE.search(q) and not QUOTE_RE.search(q):
+        return None, [], {"abstain": "speculative_request", "intent": intent}
+    # v4: schema-aware evidence filtering (no-op when events carry no schema fields)
+    if params.get("use_schema", True):
+        allowed_hist = hist_q or intent in ("order", "causal", "foreshadow")
+        allow_pred = intent in ("prediction", "foreshadow")
+        allow_unc = bool(UNCERTAIN_Q_RE.search(q))
+        eligible = []; ex = {"expired": 0, "superseded": 0, "retracted": 0, "inferred": 0, "uncertain": 0}
+        for e in text_events:
+            st = e.get("state_eff", "observed")
+            if st == "retracted": ex["retracted"] += 1; continue
+            if e.get("expired") and not allowed_hist: ex["expired"] += 1; continue
+            if e.get("superseded") and not allowed_hist: ex["superseded"] += 1; continue
+            if st == "inferred" and not allow_pred: ex["inferred"] += 1; continue
+            if st == "uncertain" and not allow_unc: ex["uncertain"] += 1; continue
+            eligible.append(e)
+        if HIST_STRICT_RE.search(q):
+            olds = [e for e in eligible if e.get("expired") or e.get("superseded")]
+            if olds: eligible = olds
+        if not eligible:
+            reason = "no_eligible_events"
+            if ex["expired"] > 0: reason = "expired_state"
+            elif ex["retracted"] > 0: reason = "retracted_only"
+            elif ex["superseded"] > 0: reason = "superseded_only"
+            elif ex["inferred"] > 0: reason = "unverified_inferred_only"
+            elif ex["uncertain"] > 0: reason = "uncertain_only"
+            return None, [], {"abstain": reason, "intent": intent, "schema_excluded": ex}
+        text_events = eligible
+    # v4: future-question gate
+    if future_q:
+        pred_ev = [e for e in text_events if (infer_kind(e.get("text", "")) == "prediction" or e.get("state_eff") == "inferred")]
+        if intent != "prediction" or not pred_ev:
+            return None, [], {"abstain": "future_speculation", "intent": intent, "has_prediction_evidence": bool(pred_ev)}
+    if intent == "order":
+        ans, ids = _order_answer(q, text_events)
+        if ids or ans: return ans, ids[:6], {"intent": "order", "answered": True}
+    # v3: modality evidence check
+    if params.get("require_modality_evidence", True):
+        if VISUAL_Q_RE.search(q) and not AUDIO_Q_RE.search(q):
+            has_vis = any((e.get("modality") == "png") or VISUAL_CUE_RE.search(e.get("text", "") or "") for e in prepared)
+            if not has_vis: return None, [], {"abstain": "no_visual_evidence", "intent": intent}
+        if AUDIO_Q_RE.search(q) and not VISUAL_Q_RE.search(q):
+            has_aud = any((e.get("modality") == "wav") or AUDIO_CUE_RE.search(e.get("text", "") or "") for e in prepared)
+            if not has_aud: return None, [], {"abstain": "no_audio_evidence", "intent": intent}
+    pool = text_events
+    if intent == "fact":
+        f = [e for e in pool if infer_kind(e.get("text", "")) != "prediction"]
+        if f: pool = f
+    elif intent == "prediction":
+        f = [e for e in pool if infer_kind(e.get("text", "")) == "prediction" or e.get("state_eff") == "inferred"]
+        if f: pool = f
+        elif future_q: return None, [], {"abstain": "no_prediction_evidence", "intent": intent}
+    elif intent == "opinion":
+        q_user = "ユーザー" in q
+        f = [e for e in pool if infer_kind(e.get("text", "")) == "opinion" and (("ユーザー" in e.get("text", "")) == q_user)]
+        if f: pool = f
+    scores = _bm25_scores(q, pool)
+    if not scores:
+        qc = {c for c in norm(q) if c not in "のをにはがとはもでへや、。？?！! " and c not in "何誰どこいつなぜどう"}
+        for e in pool:
+            ov = len(qc & set(norm(e.get("text", ""))))
+            if ov: scores[e["id"]] = float(ov)
+        if not scores: return None, [], {"abstain": "no_lexical_evidence"}
+    sal = salient_tokens(q); matched = {e["id"]: 0 for e in pool}; by_id = {e["id"]: e for e in pool}
+    for e in pool:
+        tx = e.get("text", "")
+        if sal: matched[e["id"]] = sum(1 for t in sal if t in tx)
+    if sal:
+        for rid in list(scores):
+            if matched.get(rid, 0) > 0: scores[rid] = scores[rid] * (1.0 + 0.35 * matched[rid])
+    def recency_boost(e):
+        dt = max(0.0, (x.get("now_ms", 0) - e.get("available_ms", 0)) / 1000.0)
+        return 0.05 * math.pow(2.0, -dt / 600.0)
+    ranked = sorted(scores.items(), key=lambda kv: (-(kv[1] + recency_boost(by_id[kv[0]])), kv[0]))
+    qct = content_terms(q); qct_set = set(qct)
+    # v4: same-name entity ambiguity (disjoint entity_ids, no query-side distinguishing term)
+    if params.get("detect_entity_ambiguity", True) and len(ranked) >= 2 and not hist_q:
+        top_e = by_id[ranked[0][0]]; top_ents = set(top_e.get("entity_ids") or [])
+        if top_ents:
+            tt = set(terms(top_e.get("text", "")))
+            for rid, _ in ranked[1:6]:
+                ce = by_id[rid]; c_ents = set(ce.get("entity_ids") or [])
+                if not c_ents or not top_ents.isdisjoint(c_ents): continue
+                te = set(terms(ce.get("text", "")))
+                shared = {t for t in (tt & te & qct_set) if len(t) >= 2 and t not in STOP and t not in QUESTION_WORDS}
+                if not shared: continue
+                only_top = (tt - te) & qct_set; only_c = (te - tt) & qct_set
+                if only_top or only_c: continue
+                return None, [], {"abstain": "same_name_ambiguous_entities", "intent": intent, "entities": [sorted(top_ents), sorted(c_ents)]}
+    # v3: contradiction detection among top candidates
+    def _nums(txt): return set(NUM_RE.findall(txt or ""))
+    def _tset(txt): return set(terms(txt or ""))
+    if params.get("detect_contradiction", True) and len(ranked) >= 2:
+        top_cands = [rid for rid, _ in ranked[:3]]
+        conflict_pair = None; q_sal = salient_tokens(q)
+        def _tok_in(tok, text):
+            if tok and all(ch.isdigit() for ch in tok):
+                return re.search(r"(?<![0-9０-９])" + re.escape(tok) + r"(?![0-9０-９])", text or "") is not None
+            return tok in (text or "")
+        def _cov(txt):
+            st = set(terms(txt or "")); return (sum(1 for t in qct if t in st) / len(qct)) if qct else 1.0
+        for i in range(len(top_cands)):
+            for j in range(i + 1, len(top_cands)):
+                ta = by_id[top_cands[i]].get("text", ""); tb = by_id[top_cands[j]].get("text", "")
+                na, nb = _nums(ta), _nums(tb)
+                if not na or not nb or na == nb: continue
+                if q_sal:
+                    okboth = True
+                    for t in q_sal:
+                        ctx = ("第" + t) if ("第" + t) in q else None
+                        for tx in (ta, tb):
+                            if ctx is not None:
+                                if ctx not in tx: okboth = False
+                            elif not _tok_in(t, tx): okboth = False
+                    if not okboth: continue
+                if _cov(ta) < 0.65 or _cov(tb) < 0.65: continue
+                sa, sb = _tset(ta), _tset(tb); jac = len(sa & sb) / max(1, len(sa | sb))
+                if jac >= 0.50:
+                    conflict_pair = (top_cands[i], top_cands[j]); break
+            if conflict_pair: break
+        if conflict_pair:
+            a, b = conflict_pair
+            if RECENCY_Q_RE.search(q):
+                ra, rb = by_id[a].get("available_ms", 0), by_id[b].get("available_ms", 0)
+                chosen = a if ra >= rb else b; other = b if chosen == a else a
+                ranked = [(chosen, scores.get(chosen, 0.0))] + [kv for kv in ranked if kv[0] not in (chosen, other)]
+            else:
+                return None, [], {"abstain": "contradictory_evidence", "intent": intent, "conflict_ids": [a, b]}
+    # v4: similar-event ambiguity (near-duplicate top candidates differing in numbers or entity ids; query has no distinguishing token)
+    if params.get("detect_similar_event_ambiguity", True) and len(ranked) >= 2 and not RECENCY_Q_RE.search(q):
+        a = by_id[ranked[0][0]]; b = by_id[ranked[1][0]]; ta = a.get("text", ""); tb = b.get("text", "")
+        ta_t = _tset(ta); tb_t = _tset(tb); jac = len(ta_t & tb_t) / max(1, len(ta_t | tb_t))
+        ea = set(a.get("entity_ids") or []); eb = set(b.get("entity_ids") or [])
+        def _covt(txt):
+            st = _tset(txt); return (sum(1 for t in qct if t in st) / len(qct)) if qct else 1.0
+        if _covt(ta) >= 0.65 and _covt(tb) >= 0.65 and (jac >= 0.65 or (bool(ea) and bool(eb) and ea != eb)):
+            na, nb = _nums(ta), _nums(tb)
+            q_nums = _nums(q); distinguishing = bool(q_nums & (na ^ nb)) if (na or nb) else False
+            if ea and eb and ea != eb:
+                # query mentions tokens unique to one candidate -> distinguishing
+                if (ta_t - tb_t) & qct_set or (tb_t - ta_t) & qct_set: distinguishing = True
+            conflict_val = (na != nb) or (bool(ea) and bool(eb) and ea != eb)
+            if conflict_val and not distinguishing:
+                return None, [], {"abstain": "similar_events_ambiguous", "intent": intent, "pair": [ranked[0][0], ranked[1][0]]}
+    ids = [rid for rid, _ in ranked[:6]]
+    top = by_id[ids[0]]
+    qterms = content_terms(q); top_terms = set(terms(top.get("text", "")))
+    coverage = (sum(1 for t in qterms if t in top_terms) / len(qterms)) if qterms else 1.0
+    top_score = ranked[0][1]; second = ranked[1][1] if len(ranked) > 1 else 0.0
+    margin = (top_score - second) / max(1e-9, top_score) if len(ranked) > 1 else 1.0
+    salient_ok = True
+    if sal:
+        required_tokens = set(NUM_RE.findall(q)) | set(QUOTE_RE.findall(q))
+        top_text = top.get("text", "")
+        if required_tokens: salient_ok = all(t in top_text for t in required_tokens)
+        else: salient_ok = any(t in top_text for t in sal)
+    reason = {"intent": intent, "coverage": round(coverage, 3), "margin": round(margin, 3), "salient_ok": bool(salient_ok), "n_scored": len(ranked),
+              "top_state": top.get("state_eff"), "top_expired": bool(top.get("expired")), "top_superseded": bool(top.get("superseded"))}
+    if coverage < params.get("cov_thr", 0.0) or margin < params.get("margin_thr", 0.0) or (params.get("salient_required", True) and not salient_ok):
+        return None, [], {**reason, "abstain": "calibrated_low_support"}
+    answer = short_answer(q, top.get("text", ""))
+    if answer is None: return None, [], {**reason, "abstain": "empty_answer"}
+    return answer, ids[:6], {**reason, "answered": True, "top_id": top.get("id")}
+
+def predict(x):
+    """Public entry point: returns (answer|None, ids<=6). No state, no I/O."""
+    answer, ids, _ = predict_core(x, DEFAULT_PARAMS)
+    return answer, ids

@@ -91,6 +91,7 @@ colab --auth adc exec -s engawa-s8-lead -f gpu/s8_teacher_events.py --timeout 0 
 colab --auth adc exec -s engawa-s8 -f gpu/s8_android.py --timeout 5400
 ```
 ONNX FP32/FP16/動的INT8/静的INT8（QDQ, 実特徴校正）、TFLite FP32/dynamic/full INT8（視覚MLP）、50%プルーニング+fine-tune、QAT（FX-QAT試行 + STE fake-quant）。各変換で held-out タスク精度を測定。3バンドル（≤5/15/30MB）と SHA256/ライセンス/オペレータ/fixture を `/content/s8_outputs/android/` に出力。
+- 実装注意（Stage8で修正済み）: `quantize_static` の引数は `calibrate_method`（`calibration_method` はTypeError）。FrameCNN の adaptive_avg_pool2d は ONNX 非対応のため固定境界 `[(0,4),(3,7)]×[(0,4),(4,8),(8,12)]` の手動平均プールに置換（PyTorchと数値一致）。可視ONNX出力はロジット、評価/ fixture は sigmoid 後確率。音響 static 校正は `[1,1,64,501]` の4D入力を16本渡す。fp16 GRU の CPU ORT 実行はネイティブクラッシュするため fp16 は変換のみ（CPU未評価）。`S8_ANDROID_ONLY=all` で全モデル再実行、`S8_ANDROID_ONLY=vis_cnn,...` で部分再実行。モデル一式は `gpu/s8_pack_android.py` で `weights/android/` に回収。
 
 ## 11. Phase 6 融合シミュレーション（`gpu/s8_fusion_sim.py`、T4/CPU）
 ```bash
@@ -108,7 +109,9 @@ colab --auth adc exec -s engawa-s8 -f gpu/s8_games.py --timeout 3600
 ```bash
 colab --auth adc exec -s engawa-s8 -f gpu/s8_integrated.py --timeout 0
 ```
-15分 Sintel / 30分 His Girl Friday 先頭 / 60分 Night of the Living Dead 先頭。制御イベント（視覚オーバーレイ・ESC音響イベント）を注入。offline と realtime（2fpsペーシング）を実行。`S8_INT_DURS=15,30,60`、`S8_INT_MODES=offline,realtime`、`S8_INT_FAST=1`（90秒スモーク）で制御。出力: `/content/s8_outputs/integrated/`。
+15分 Sintel / 30分 His Girl Friday 先頭 / 60分 Night of the Living Dead 先頭。制御イベント（視覚オーバーレイ・ESC音響イベント）を注入。offline と realtime（2fpsペーシング）を実行。`S8_INT_DURS=15,30,60`、`S8_INT_MODES=offline,realtime`、`S8_INT_FAST=1`（90秒スモーク）で制御。**再開可能**: 既存 `integrated_s8.json` の `runs` にあるキーはスキップするため、realtime を `S8_INT_MODES=realtime S8_INT_DURS=15`→`=30`→`=60` と分割実行し各回でローカル回収できる。出力: `/content/s8_outputs/integrated/`。
+- 実装注意（Stage8で修正済み）: v4 は `modality=="text"` のイベントのみ text を読むため、統合から渡すイベントは `modality:"text"` に変換しモダリティ手がかり（`【映像】画面`, `【音声】`, `OCR` 等）を先頭付与。v4 は質問文中の数字・引用トークンが根拠テキストに全て含まれることを要求するため、スクリプト質問は分単位数字を含めない（`Subtitle? ...`, `Notification? NEW MSG`, `HUD? HP`, `Sound? <class>`）。視覚イベント評価は持続窓ベース（±1s）、strict onset 指標も併記。音響GTマッチは5秒窓・top1クラス・閾値0.475。前処理で `ANARCH/GIGALOMANIA` は 480p transcoded ゲーム動画を使用（他11本は原本）。
+- 統合評価用の事前復元: `gpu/s8_restore_data.py`（映画・ESC-50・SenseVoiceSmall・yolo11s・pip/apt）と `gpu/s8_restore_games.py`（+`s8_restore_games2.py`）を先に実行する。
 
 ## 14. 出力回収・集計・検証
 ```bash

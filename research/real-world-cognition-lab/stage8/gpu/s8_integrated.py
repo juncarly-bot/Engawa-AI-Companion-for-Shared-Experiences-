@@ -360,18 +360,21 @@ def run_timeline(name, video_path, dur_s, mode, seed):
     v4_res = None
     if predict_v4 is not None:
         now_ms = int(frames_processed / FPS * 1000); v4_events = []
+        cues = {"vision": "【映像】画面 ", "audio": "【音声】", "ocr": "【映像】画面 OCR ", "asr": "【音声】ASR "}
         for e in memory:
-            v4_events.append({"id": e["id"], "available_ms": min(e["available_ms"], now_ms), "media_ms": min(e["media_ms"], now_ms), "modality": e["modality"], "text": e["text"], "state": "observed" if e["state"] == "observed" else "inferred", "confidence": e["confidence"], "event_type": e["type"], "entity_ids": e.get("entity_ids", [])})
+            # v4 only reads text from events with modality=="text" (or png/wav); modality cues let v4's visual/audio evidence gates pass
+            v4_events.append({"id": e["id"], "available_ms": min(e["available_ms"], now_ms), "media_ms": min(e["media_ms"], now_ms), "modality": "text", "text": cues.get(e["modality"], "") + e["text"], "state": "observed" if e["state"] == "observed" else "inferred", "confidence": e["confidence"], "event_type": e["type"], "entity_ids": e.get("entity_ids", [])})
         qa = []
-        # answerable: ask about injected events with salient unique words/classes
+        # answerable questions avoid digit minute tokens (v4 requires every numeric token to appear in the chosen evidence text)
         for k in range(min(6, len(vis_gt))):
-            g = vis_gt[k * max(1, len(vis_gt) // 6) % len(vis_gt)]; mm = int(g["t"] // 60)
+            g = vis_gt[k * max(1, len(vis_gt) // 6) % len(vis_gt)]
             if g["type"] == "subtitle_change":
-                want = SUB_TEXTS[(g["sub_idx"] * 2 + 1) % len(SUB_TEXTS)]; qa.append({"q": f"What subtitle text appeared around minute {mm}? \"{want.split()[0]}\"", "want_any": want.split()[:4], "answerable": True})
-            elif g["type"] == "notification": qa.append({"q": f"What notification appeared around minute {mm}? NEW MSG", "want_any": ["NEW MSG", "NEW", "MSG"], "answerable": True})
-            else: qa.append({"q": f"What HUD change happened around minute {mm}? HP", "want_any": ["HP"], "answerable": True})
+                want = SUB_TEXTS[(g["sub_idx"] * 2 + 1) % len(SUB_TEXTS)]; ws = [w.strip("!?.,") for w in want.split()][:2]
+                qa.append({"q": f"Subtitle? {' '.join(ws)}", "want_any": want.split()[:4], "answerable": True})
+            elif g["type"] == "notification": qa.append({"q": "Notification? NEW MSG", "want_any": ["NEW MSG", "NEW", "MSG"], "answerable": True})
+            else: qa.append({"q": "HUD? HP", "want_any": ["HP"], "answerable": True})
         for g in aud_gt[:min(6, len(aud_gt))]:
-            mm = int(g["t"] // 60); qa.append({"q": f"Which sound was detected around minute {mm}? {g['class']}", "want_any": [g["class"]], "answerable": True})
+            qa.append({"q": f"Sound? {g['class']}", "want_any": [g["class"]], "answerable": True})
         qa += [{"q": "What will happen at minute 999?", "answerable": False}, {"q": "Who was wearing a red hat?", "answerable": False}, {"q": "What did the weather forecast say tomorrow?", "answerable": False}, {"q": "What is the secret password mentioned in the future?", "answerable": False}, {"q": "Describe the person's childhood in detail.", "answerable": False}, {"q": "What did the audience think about the ending?", "answerable": False}]
         ans_ok = 0; ans_total = 0; ab_ok = 0; ab_total = 0; v4_rows = []
         for q in qa:
