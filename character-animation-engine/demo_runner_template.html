@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Engawa Phase 2 Demo Runner</title>
+<style>
+  html, body { margin: 0; background: #101018; }
+  #engineCanvas { display: none; }
+  #out { display: block; width: 640px; height: 720px; }
+</style>
+</head>
+<body>
+<canvas id="engineCanvas" width="640" height="640"></canvas>
+<canvas id="out" width="640" height="720"></canvas>
+<script>const PACK = __PACK_JSON__;</script>
+<script>__ENGINE_JS__</script>
+<script>__LEGACY_JS__</script>
+<script>
+(async function () {
+  const art = {};
+  await Promise.all(Object.keys(PACK).map(async k => {
+    const img = new Image();
+    img.src = PACK[k];
+    await img.decode();
+    art[k] = img;
+  }));
+  const V2 = window.EngawaEngine;
+  const V1 = window.EngawaEngineV1;
+  const engineCanvas = document.getElementById('engineCanvas');
+  const ectx = engineCanvas.getContext('2d');
+  const outCanvas = document.getElementById('out');
+  const octx = outCanvas.getContext('2d');
+  const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  const LEGACY_ACTION = {
+    side_glance_pause: 'interesting', exasperated_shake: 'head_shake', frozen_fail: 'startled',
+    look_away_laugh: 'laugh_shoulder', idea_spark: 'realization', smug_pride: 'nod',
+    wry_chuckle: 'laugh_shoulder', silent_tsukkomi: 'head_shake', awkward_pause: 'nervous',
+    inside_joke_smile: 'nod'
+  };
+  let state = null;
+
+  function scenarioOf(id) { return V2.DEMO_SCENARIOS.find(s => s.id === id); }
+
+  function applyLegacyEvent(engine, ev) {
+    if (!ev) return;
+    switch (ev.type) {
+      case 'manual':
+        engine.setEmotion(ev.style, ev.power == null ? 1 : ev.power);
+        break;
+      case 'emotion': {
+        const spec = V2.EMOTION_SPECS.find(s => s.id === ev.spec);
+        if (spec) engine.setEmotion(spec.style, clamp(spec.stylePower * (ev.intensity == null ? 1 : ev.intensity), 0, 1.5));
+        break;
+      }
+      case 'action':
+        engine.triggerAction53(ev.id);
+        break;
+      case 'humor': {
+        const r = V2.HUMOR_ROUTINES.find(x => x.id === ev.id);
+        const amp = ev.amplitude == null ? 1 : ev.amplitude;
+        engine.triggerAction53(LEGACY_ACTION[ev.id] || 'nod');
+        if (r) {
+          const styled = r.steps.find(st => st.style);
+          if (styled) engine.setEmotion(styled.style, clamp((styled.stylePower || 0.6) * amp, 0, 1.5));
+        }
+        break;
+      }
+      case 'emergency':
+        engine.setEmotion(ev.style || 'surprise', ev.power == null ? 1 : ev.power);
+        engine.triggerAction53('startled');
+        break;
+      case 'stage':
+        // Phase 1 engine has no stage placement channel; retained here as an explicit legacy limitation.
+        break;
+      case 'look':
+        engine.gazeOffsetX.target = ev.gazeX || 0;
+        engine.gazeOffsetY.target = ev.gazeY || 0;
+        engine.headTurnX.target = ev.turn || 0;
+        engine.headNodY.target = ev.nod || 0;
+        break;
+      case 'talk':
+        engine.talkLevel = ev.level || 0;
+        break;
+      default:
+        break;
+    }
+  }
+
+  function lineAt(scenario, t) {
+    let line = null;
+    for (const l of scenario.lines || []) if (t >= l.start && t < l.end) { line = l; break; }
+    return line;
+  }
+  function sceneAt(scenario, t) {
+    for (const s of scenario.scenes || []) if (t >= s.start && t < s.end) return s.label;
+    return scenario.title;
+  }
+
+  function advanceFrame(dt) {
+    if (!state) throw new Error('not initialized');
+    if (state.version === 'v2') {
+      state.engine.update(dt);
+      state.time = state.engine.time;
+      state.scenarioTime = state.engine.scenarioTime;
+    } else {
+      state.time += dt;
+      state.scenarioTime = Math.min(state.scenario.duration, state.time);
+      while (state.eventIndex < state.events.length && state.events[state.eventIndex].t <= state.time + 1e-9) {
+        applyLegacyEvent(state.engine, state.events[state.eventIndex++]);
+      }
+      const line = lineAt(state.scenario, state.time);
+      if (line) {
+        const env = Math.max(0, Math.sin(state.time * 13.5) * 0.55 + Math.sin(state.time * 7.3 + 0.7) * 0.45);
+        state.engine.talkLevel = clamp(line.talk * (0.28 + 0.72 * env), 0, 1);
+      } else {
+        state.engine.talkLevel = 0;
+      }
+      state.engine.talkAuto = false;
+      state.engine.update(dt);
+    }
+  }
+
+  function drawFrame(mode) {
+    const scenario = state.scenario;
+    const versionLabel = state.version === 'v2' ? 'Phase 2 v2' : 'Phase 1 legacy (mapped)';
+    if (mode === 'transparent') {
+      if (outCanvas.width !== 640 || outCanvas.height !== 640) { outCanvas.width = 640; outCanvas.height = 640; }
+      ectx.save(); ectx.setTransform(1, 0, 0, 1, 0, 0); state.engine.render(ectx, 640, 640); ectx.restore();
+      octx.clearRect(0, 0, 640, 640);
+      octx.drawImage(engineCanvas, 0, 0);
+      return outCanvas.toDataURL('image/png');
+    }
+    if (outCanvas.width !== 640 || outCanvas.height !== 720) { outCanvas.width = 640; outCanvas.height = 720; }
+    ectx.save(); ectx.setTransform(1, 0, 0, 1, 0, 0); state.engine.render(ectx, 640, 640); ectx.restore();
+    octx.clearRect(0, 0, 640, 720);
+    octx.fillStyle = scenario.background || '#171522';
+    octx.fillRect(0, 0, 640, 720);
+    // subtle vignette-like lower band for captions
+    const grad = octx.createLinearGradient(0, 560, 0, 640);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.35)');
+    octx.fillStyle = grad; octx.fillRect(0, 560, 640, 80);
+    octx.drawImage(engineCanvas, 0, 0);
+    // top-left badge
+    octx.font = '600 15px "Noto Sans JP", "Meiryo", sans-serif';
+    const badge = `${versionLabel} · ${scenario.title}`;
+    const bw = octx.measureText(badge).width + 24;
+    octx.fillStyle = 'rgba(12,12,20,0.72)';
+    octx.beginPath(); octx.roundRect(14, 14, bw, 32, 14); octx.fill();
+    octx.fillStyle = scenario.accent || '#7dd3fc';
+    octx.fillText(badge, 26, 36);
+    // bottom caption bar
+    octx.fillStyle = 'rgba(10,10,18,0.86)'; octx.fillRect(0, 640, 640, 80);
+    octx.fillStyle = scenario.accent || '#7dd3fc';
+    octx.font = '600 15px "Noto Sans JP", "Meiryo", sans-serif';
+    const t = state.scenarioTime;
+    octx.fillText(`${sceneAt(scenario, t)}  ·  ${t.toFixed(1)}s / ${scenario.duration.toFixed(0)}s`, 18, 665);
+    const line = lineAt(scenario, t);
+    octx.fillStyle = '#f4f0fb';
+    octx.font = '500 18px "Noto Sans JP", "Meiryo", sans-serif';
+    octx.fillText(line ? line.text : '（静かな鑑賞）', 18, 696);
+    // progress line
+    octx.fillStyle = 'rgba(255,255,255,0.16)'; octx.fillRect(18, 708, 604, 3);
+    octx.fillStyle = scenario.accent || '#7dd3fc'; octx.fillRect(18, 708, Math.round(604 * clamp(t / scenario.duration, 0, 1)), 3);
+    return outCanvas.toDataURL('image/jpeg', 0.9);
+  }
+
+  function init(version, id, opts) {
+    opts = opts || {};
+    const scenario = scenarioOf(id);
+    if (!scenario) throw new Error('unknown scenario ' + id);
+    let engine;
+    if (version === 'v2') {
+      engine = new V2.CharacterAnimationEngine(art, { blinkSeed: opts.blinkSeed == null ? 20261220 : opts.blinkSeed });
+      engine.startScenario(id);
+      state = { version: 'v2', scenario, engine, time: 0, scenarioTime: 0, events: scenario.events, eventIndex: 0 };
+    } else {
+      engine = new V1.CharacterAnimationEngine(art);
+      if (opts.blinkSeed != null) {
+        // Phase 1 engine has time-based blink timers without a seed hook; accepted for legacy comparison only.
+      }
+      state = { version: 'v1', scenario, engine, time: 0, scenarioTime: 0,
+        events: scenario.events.slice().sort((a, b) => a.t - b.t), eventIndex: 0 };
+      while (state.eventIndex < state.events.length && state.events[state.eventIndex].t <= 1e-9) {
+        applyLegacyEvent(engine, state.events[state.eventIndex++]);
+      }
+    }
+    return { id: scenario.id, title: scenario.title, duration: scenario.duration, version };
+  }
+
+  function renderNext(fps, mode) {
+    const dt = 1 / (fps || 24);
+    advanceFrame(dt);
+    return drawFrame(mode || 'color');
+  }
+
+  function renderCurrent(mode) {
+    if (!state) throw new Error('not initialized');
+    return drawFrame(mode || 'color');
+  }
+
+  function renderBatch(count, fps, mode) {
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(renderNext(fps, mode));
+    return out;
+  }
+
+  function currentTelemetry() {
+    if (!state) return null;
+    if (state.version === 'v2') {
+      const t = state.engine.getTelemetry();
+      t.engine = 'v2'; t.scenario = state.scenario.id; t.scenarioTime = state.scenarioTime;
+      return t;
+    }
+    const e = state.engine;
+    return {
+      engine: 'v1', scenario: state.scenario.id, scenarioTime: state.scenarioTime, time: +e.time.toFixed(3),
+      emotion: e.emotion, power: +e.emotionPower.toFixed(2), mouth: +clamp(e.talkOpen.v, 0, 1).toFixed(2),
+      blink: +Math.max(e.manualBlink || 0, Math.sin(e.blinkProgress * Math.PI)).toFixed(2),
+      gazeX: +e.gazeOffsetX.v.toFixed(1), gazeY: +e.gazeOffsetY.v.toFixed(1),
+      headTurn: +e.headTurnX.v.toFixed(1), headNod: +e.headNodY.v.toFixed(1),
+      bodyTilt: +e.bodyTilt.v.toFixed(1), bodySway: +e.bodySwayX.v.toFixed(1), ear: +e.earMood.v.toFixed(2),
+      hairSway: +e.hairSway.v.toFixed(1), action: e.activeAction, actionPhase: 'legacy',
+      afterglow: 0, routine: '', routinePhase: 'none', emergency: false, recovery: 0
+    };
+  }
+
+  function scenarioList() {
+    return V2.DEMO_SCENARIOS.map(s => ({
+      id: s.id, title: s.title, duration: s.duration,
+      scenes: s.scenes, lines: s.lines, events: s.events
+    }));
+  }
+
+  window.Phase2Demo = {
+    ready: true, init, renderNext, renderCurrent, renderBatch, currentTelemetry, scenarioList, getEngine: () => (state ? state.engine : null),
+    catalog: () => ({
+      styles: Object.keys(V2.STYLES).length,
+      actions: V2.ACTIONS_53.length,
+      emotionSpecs: V2.EMOTION_SPECS.map(s => s.id),
+      humorRoutines: V2.HUMOR_ROUTINES.map(r => ({ id: r.id, label: r.label, preMs: Math.round(r.pre * 1000), duringMs: Math.round(r.during * 1000), postMs: Math.round(r.post * 1000), needsNewArt: r.needsNewArt })),
+      scenarios: V2.DEMO_SCENARIOS.map(s => s.id)
+    })
+  };
+})().catch(err => {
+  window.Phase2Demo = { ready: false, error: String(err && err.stack || err) };
+  console.error(err);
+});
+</script>
+</body>
+</html>

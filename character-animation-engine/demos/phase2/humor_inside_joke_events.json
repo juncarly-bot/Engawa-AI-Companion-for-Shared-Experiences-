@@ -1,0 +1,241 @@
+{
+  "schema": "engawa-animation-phase2-demo-events-v1",
+  "id": "humor_inside_joke",
+  "title": "D. ユーモア・内輪ネタ",
+  "durationSec": 34,
+  "background": null,
+  "accent": null,
+  "capture": {
+    "v2Fps": 24,
+    "v2Frames": 815,
+    "legacyFps": 12,
+    "legacyFrames": 407
+  },
+  "scripts": {
+    "v2": "actual Phase 2 JS engine rendered in headless Edge Canvas",
+    "v1": "Phase 1 JS engine (6cfc0c4) driven with the same scenario events mapped to Phase 1 capabilities (no layered routines/stage/emotion phases)"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4.5,
+      "label": "ユーザーの失敗"
+    },
+    {
+      "start": 4.5,
+      "end": 7.5,
+      "label": "一瞬の間"
+    },
+    {
+      "start": 7.5,
+      "end": 12.5,
+      "label": "呆れ"
+    },
+    {
+      "start": 12.5,
+      "end": 17.5,
+      "label": "ツッコミ"
+    },
+    {
+      "start": 17.5,
+      "end": 24,
+      "label": "笑顔"
+    },
+    {
+      "start": 24,
+      "end": 29,
+      "label": "内輪ネタの微笑み"
+    },
+    {
+      "start": 29,
+      "end": 34,
+      "label": "平常状態への復帰"
+    }
+  ],
+  "lines": [
+    {
+      "start": 0.5,
+      "end": 4,
+      "text": "「あれ？大丈夫ですか？」",
+      "talk": 0.45
+    },
+    {
+      "start": 7.8,
+      "end": 12,
+      "text": "「もう、何やってるんですか〜」",
+      "talk": 0.55
+    },
+    {
+      "start": 12.8,
+      "end": 17,
+      "text": "「そこは押しちゃダメですってば！」",
+      "talk": 0.8
+    },
+    {
+      "start": 17.9,
+      "end": 23.2,
+      "text": "「あはは、でも面白かったから許します」",
+      "talk": 0.85
+    },
+    {
+      "start": 24.5,
+      "end": 28.6,
+      "text": "「前に似たようなことありましたね」",
+      "talk": 0.4
+    },
+    {
+      "start": 29.6,
+      "end": 33.2,
+      "text": "「さあ、続きをやりましょうか」",
+      "talk": 0.4
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "manual",
+      "style": "relaxed",
+      "power": 0.55
+    },
+    {
+      "t": 0.3,
+      "type": "action",
+      "id": "idle_alive"
+    },
+    {
+      "t": 4.2,
+      "type": "emergency",
+      "style": "surprise",
+      "power": 0.6,
+      "duration": 0.55,
+      "recovery": 0.55
+    },
+    {
+      "t": 4.5,
+      "type": "humor",
+      "id": "side_glance_pause",
+      "amplitude": 0.55
+    },
+    {
+      "t": 7.5,
+      "type": "emotion",
+      "spec": "exasperated",
+      "intensity": 0.9,
+      "durationScale": 1
+    },
+    {
+      "t": 7.8,
+      "type": "humor",
+      "id": "exasperated_shake",
+      "amplitude": 1.05
+    },
+    {
+      "t": 8.4,
+      "type": "action",
+      "id": "frustrated"
+    },
+    {
+      "t": 12.5,
+      "type": "emotion",
+      "spec": "exasperated",
+      "intensity": 0.95,
+      "durationScale": 0.9
+    },
+    {
+      "t": 12.7,
+      "type": "humor",
+      "id": "silent_tsukkomi",
+      "amplitude": 1
+    },
+    {
+      "t": 13,
+      "type": "action",
+      "id": "head_shake"
+    },
+    {
+      "t": 17.5,
+      "type": "humor",
+      "id": "look_away_laugh",
+      "amplitude": 1
+    },
+    {
+      "t": 18.2,
+      "type": "emotion",
+      "spec": "joy_big",
+      "intensity": 0.8,
+      "durationScale": 1
+    },
+    {
+      "t": 18.6,
+      "type": "action",
+      "id": "laugh_shoulder"
+    },
+    {
+      "t": 24,
+      "type": "emotion",
+      "spec": "joy_small",
+      "intensity": 0.7,
+      "durationScale": 1
+    },
+    {
+      "t": 24.2,
+      "type": "humor",
+      "id": "inside_joke_smile",
+      "amplitude": 0.55
+    },
+    {
+      "t": 27,
+      "type": "humor",
+      "id": "wry_chuckle",
+      "amplitude": 0.55
+    },
+    {
+      "t": 29,
+      "type": "manual",
+      "style": "relaxed",
+      "power": 0.55
+    },
+    {
+      "t": 29.2,
+      "type": "action",
+      "id": "emotional_silence"
+    },
+    {
+      "t": 31.5,
+      "type": "stage",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    }
+  ],
+  "motionIds": {
+    "actions": [
+      "idle_alive",
+      "frustrated",
+      "head_shake",
+      "laugh_shoulder",
+      "emotional_silence"
+    ],
+    "humorRoutines": [
+      "side_glance_pause",
+      "exasperated_shake",
+      "silent_tsukkomi",
+      "look_away_laugh",
+      "inside_joke_smile",
+      "wry_chuckle"
+    ],
+    "emotionScenarios": [
+      "exasperated",
+      "joy_big",
+      "joy_small"
+    ],
+    "emergencies": [
+      {
+        "t": 4.2,
+        "style": "surprise",
+        "duration": 0.55,
+        "recovery": 0.55
+      }
+    ]
+  }
+}

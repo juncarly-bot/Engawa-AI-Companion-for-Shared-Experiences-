@@ -1,0 +1,218 @@
+{
+  "schema": "engawa-animation-phase2-demo-events-v1",
+  "id": "study_focus",
+  "title": "C. 勉強共同体験",
+  "durationSec": 38,
+  "background": null,
+  "accent": null,
+  "capture": {
+    "v2Fps": 24,
+    "v2Frames": 911,
+    "legacyFps": 12,
+    "legacyFrames": 455
+  },
+  "scripts": {
+    "v2": "actual Phase 2 JS engine rendered in headless Edge Canvas",
+    "v1": "Phase 1 JS engine (6cfc0c4) driven with the same scenario events mapped to Phase 1 capabilities (no layered routines/stage/emotion phases)"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 6,
+      "label": "読書中の静かな見守り"
+    },
+    {
+      "start": 6,
+      "end": 13,
+      "label": "集中"
+    },
+    {
+      "start": 13,
+      "end": 19,
+      "label": "問題を解けず困惑"
+    },
+    {
+      "start": 19,
+      "end": 24,
+      "label": "理解した瞬間の喜び"
+    },
+    {
+      "start": 24,
+      "end": 30,
+      "label": "励まし"
+    },
+    {
+      "start": 30,
+      "end": 38,
+      "label": "再び静かな状態へ復帰"
+    }
+  ],
+  "lines": [
+    {
+      "start": 0.8,
+      "end": 5.2,
+      "text": "「静かに見守っていますね。いい集中です」",
+      "talk": 0.25
+    },
+    {
+      "start": 6.5,
+      "end": 12.4,
+      "text": "「その調子です。焦らなくて大丈夫ですよ」",
+      "talk": 0.3
+    },
+    {
+      "start": 13.6,
+      "end": 18.4,
+      "text": "「うーん、ここは少し難しいところですね」",
+      "talk": 0.45
+    },
+    {
+      "start": 19.4,
+      "end": 23.4,
+      "text": "「あっ、そういうことか！」",
+      "talk": 0.8
+    },
+    {
+      "start": 24.4,
+      "end": 29.4,
+      "text": "「すごい、ひらめきましたね！」",
+      "talk": 0.8
+    },
+    {
+      "start": 30.8,
+      "end": 37,
+      "text": "「ゆっくりで大丈夫ですよ。一緒に続けましょう」",
+      "talk": 0.3
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "manual",
+      "style": "relaxed",
+      "power": 0.5
+    },
+    {
+      "t": 0.4,
+      "type": "action",
+      "id": "idle_alive"
+    },
+    {
+      "t": 3,
+      "type": "action",
+      "id": "book_react"
+    },
+    {
+      "t": 6,
+      "type": "emotion",
+      "spec": "focus",
+      "intensity": 0.9,
+      "durationScale": 1
+    },
+    {
+      "t": 6.4,
+      "type": "action",
+      "id": "read"
+    },
+    {
+      "t": 10,
+      "type": "action",
+      "id": "nod"
+    },
+    {
+      "t": 13,
+      "type": "emotion",
+      "spec": "confusion",
+      "intensity": 0.9,
+      "durationScale": 1
+    },
+    {
+      "t": 13.5,
+      "type": "action",
+      "id": "nervous"
+    },
+    {
+      "t": 15.6,
+      "type": "humor",
+      "id": "awkward_pause",
+      "amplitude": 0.55
+    },
+    {
+      "t": 19,
+      "type": "emotion",
+      "spec": "joy_big",
+      "intensity": 0.9,
+      "durationScale": 0.85
+    },
+    {
+      "t": 19.3,
+      "type": "humor",
+      "id": "idea_spark",
+      "amplitude": 1
+    },
+    {
+      "t": 20.2,
+      "type": "action",
+      "id": "realization"
+    },
+    {
+      "t": 24,
+      "type": "emotion",
+      "spec": "joy_small",
+      "intensity": 0.9,
+      "durationScale": 1.25
+    },
+    {
+      "t": 24.3,
+      "type": "action",
+      "id": "clap"
+    },
+    {
+      "t": 26.5,
+      "type": "action",
+      "id": "nod"
+    },
+    {
+      "t": 30,
+      "type": "emotion",
+      "spec": "quiet_empathy",
+      "intensity": 0.85,
+      "durationScale": 1.3
+    },
+    {
+      "t": 30.3,
+      "type": "action",
+      "id": "rest"
+    },
+    {
+      "t": 34,
+      "type": "action",
+      "id": "emotional_silence"
+    }
+  ],
+  "motionIds": {
+    "actions": [
+      "idle_alive",
+      "book_react",
+      "read",
+      "nod",
+      "nervous",
+      "realization",
+      "clap",
+      "rest",
+      "emotional_silence"
+    ],
+    "humorRoutines": [
+      "awkward_pause",
+      "idea_spark"
+    ],
+    "emotionScenarios": [
+      "focus",
+      "confusion",
+      "joy_big",
+      "joy_small",
+      "quiet_empathy"
+    ],
+    "emergencies": []
+  }
+}

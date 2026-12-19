@@ -1,0 +1,16 @@
+{
+  "schema": "engawa-animation-phase2-java-perf-v1",
+  "note": "JVM desktop proxy: update + CanvasAdapter renderer calls (mock Canvas counts ops, no pixels and no Android device). Virtual time only; not a real-device or emulator measurement.",
+  "jvm": "17.0.20.1",
+  "runs": [
+    {"fps":30,"virtualSeconds":1800,"frames":54000,"lowPower":false,"render":true,"frameMsMean":0.00391,"frameMsP50":0.00270,"frameMsP95":0.00850,"frameMsP99":0.01640,"frameMsMax":3.38450,"achievableVirtualFps":255542.3,"renderMsMean":0.00042,"renderOps":2625832,"lipSyncConflicts":0,"invalidActions":0,"actionEvents":1777,"emotionEpisodes":400,"humorRoutines":200,"emergencies":66,"maxPerFramePoseDelta":3.166,"uniqueActions":53,"uniqueEmotions":20,"uniqueRoutines":10,"allFinite":true},
+    {"fps":60,"virtualSeconds":1800,"frames":108000,"lowPower":false,"render":true,"frameMsMean":0.00186,"frameMsP50":0.00090,"frameMsP95":0.00800,"frameMsP99":0.00950,"frameMsMax":1.76160,"achievableVirtualFps":539009.6,"renderMsMean":0.00014,"renderOps":5252799,"lipSyncConflicts":0,"invalidActions":0,"actionEvents":1765,"emotionEpisodes":400,"humorRoutines":200,"emergencies":66,"maxPerFramePoseDelta":1.518,"uniqueActions":53,"uniqueEmotions":20,"uniqueRoutines":10,"allFinite":true},
+    {"fps":30,"virtualSeconds":7200,"frames":216000,"lowPower":false,"render":true,"frameMsMean":0.00147,"frameMsP50":0.00120,"frameMsP95":0.00230,"frameMsP99":0.00590,"frameMsMax":1.90250,"achievableVirtualFps":680390.2,"renderMsMean":0.00014,"renderOps":10503670,"lipSyncConflicts":0,"invalidActions":0,"actionEvents":7106,"emotionEpisodes":1600,"humorRoutines":800,"emergencies":266,"maxPerFramePoseDelta":3.299,"uniqueActions":53,"uniqueEmotions":20,"uniqueRoutines":10,"allFinite":true},
+    {"fps":60,"virtualSeconds":7200,"frames":432000,"lowPower":false,"render":true,"frameMsMean":0.00072,"frameMsP50":0.00060,"frameMsP95":0.00100,"frameMsP99":0.00110,"frameMsMax":1.73470,"achievableVirtualFps":1379790.1,"renderMsMean":0.00013,"renderOps":21008491,"lipSyncConflicts":0,"invalidActions":0,"actionEvents":7059,"emotionEpisodes":1600,"humorRoutines":800,"emergencies":266,"maxPerFramePoseDelta":1.584,"uniqueActions":53,"uniqueEmotions":20,"uniqueRoutines":10,"allFinite":true},
+    {"fps":60,"virtualSeconds":1800,"frames":108000,"lowPower":true,"render":true,"frameMsMean":0.00158,"frameMsP50":0.00120,"frameMsP95":0.00230,"frameMsP99":0.00590,"frameMsMax":1.00640,"achievableVirtualFps":634139.2,"renderMsMean":0.00023,"renderOps":5252847,"lipSyncConflicts":0,"invalidActions":0,"actionEvents":1765,"emotionEpisodes":400,"humorRoutines":200,"emergencies":66,"maxPerFramePoseDelta":1.518,"uniqueActions":53,"uniqueEmotions":20,"uniqueRoutines":10,"allFinite":true}
+  ],
+  "actionStartLatencyMs": {"p50":0.0065,"p95":0.0165,"p99":0.0486,"mean":0.0085,"samples":160},
+  "allocationPerFrameBytes": 448.26,
+  "queueMax": 0,
+  "queueNote": "single action layer + single routine/emergency slot; bounded by design"
+}

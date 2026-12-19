@@ -1,0 +1,53 @@
+{
+  "schema": "engawa-animation-phase2-demo-capture-v1",
+  "capturedAt": "2026-12-19T18:05:01.970Z",
+  "browser": "Edg/159.0.4402.55",
+  "fps": 24,
+  "legacyFps": 12,
+  "demos": [
+    {
+      "id": "game_coplay",
+      "title": "A. ゲーム共同プレイ",
+      "durationSec": 38,
+      "v2Frames": 911,
+      "legacyFrames": 455,
+      "captureV2Ms": 19585,
+      "captureV1Ms": 8949,
+      "v2MsPerFrame": 21.5,
+      "v1MsPerFrame": 19.67
+    },
+    {
+      "id": "anime_coview",
+      "title": "B. アニメ共同鑑賞",
+      "durationSec": 40,
+      "v2Frames": 959,
+      "legacyFrames": 479,
+      "captureV2Ms": 18759,
+      "captureV1Ms": 8511,
+      "v2MsPerFrame": 19.56,
+      "v1MsPerFrame": 17.77
+    },
+    {
+      "id": "study_focus",
+      "title": "C. 勉強共同体験",
+      "durationSec": 38,
+      "v2Frames": 911,
+      "legacyFrames": 455,
+      "captureV2Ms": 19815,
+      "captureV1Ms": 8362,
+      "v2MsPerFrame": 21.75,
+      "v1MsPerFrame": 18.38
+    },
+    {
+      "id": "humor_inside_joke",
+      "title": "D. ユーモア・内輪ネタ",
+      "durationSec": 34,
+      "v2Frames": 815,
+      "legacyFrames": 407,
+      "captureV2Ms": 15091,
+      "captureV1Ms": 7386,
+      "v2MsPerFrame": 18.52,
+      "v1MsPerFrame": 18.15
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "engawa-animation-phase2-demo-events-v1",
+  "id": "anime_coview",
+  "title": "B. アニメ共同鑑賞",
+  "durationSec": 40,
+  "background": null,
+  "accent": null,
+  "capture": {
+    "v2Fps": 24,
+    "v2Frames": 959,
+    "legacyFps": 12,
+    "legacyFrames": 479
+  },
+  "scripts": {
+    "v2": "actual Phase 2 JS engine rendered in headless Edge Canvas",
+    "v1": "Phase 1 JS engine (6cfc0c4) driven with the same scenario events mapped to Phase 1 capabilities (no layered routines/stage/emotion phases)"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "label": "静かな鑑賞"
+    },
+    {
+      "start": 5,
+      "end": 10.5,
+      "label": "人物への関心"
+    },
+    {
+      "start": 10.5,
+      "end": 16,
+      "label": "伏線に気づく"
+    },
+    {
+      "start": 16,
+      "end": 21,
+      "label": "疑い"
+    },
+    {
+      "start": 21,
+      "end": 27.5,
+      "label": "予想外の展開"
+    },
+    {
+      "start": 27.5,
+      "end": 34.5,
+      "label": "感動"
+    },
+    {
+      "start": 34.5,
+      "end": 40,
+      "label": "余韻"
+    }
+  ],
+  "lines": [
+    {
+      "start": 0.8,
+      "end": 4.4,
+      "text": "「静かな始まりですね…」",
+      "talk": 0.3
+    },
+    {
+      "start": 5.4,
+      "end": 10,
+      "text": "「この人、何か秘密がありそうですね」",
+      "talk": 0.5
+    },
+    {
+      "start": 10.8,
+      "end": 15.3,
+      "text": "「あれ、さっきの場面と同じものが…」",
+      "talk": 0.5
+    },
+    {
+      "start": 16.4,
+      "end": 20.4,
+      "text": "「もしかして、あの人の仕業ですか？」",
+      "talk": 0.45
+    },
+    {
+      "start": 21.4,
+      "end": 26.8,
+      "text": "「えっ！？そんなはずじゃ…！」",
+      "talk": 0.8
+    },
+    {
+      "start": 28.2,
+      "end": 33.6,
+      "text": "「……そういうことだったんですね」",
+      "talk": 0.35
+    },
+    {
+      "start": 35,
+      "end": 39.2,
+      "text": "「いいお話でしたね。一緒に観られてよかった」",
+      "talk": 0.35
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "manual",
+      "style": "relaxed",
+      "power": 0.45
+    },
+    {
+      "t": 0.4,
+      "type": "action",
+      "id": "idle_alive"
+    },
+    {
+      "t": 5,
+      "type": "emotion",
+      "spec": "curiosity",
+      "intensity": 0.9,
+      "durationScale": 1
+    },
+    {
+      "t": 5.4,
+      "type": "action",
+      "id": "curious_lean"
+    },
+    {
+      "t": 10.5,
+      "type": "emotion",
+      "spec": "suspicion",
+      "intensity": 0.8,
+      "durationScale": 1
+    },
+    {
+      "t": 11,
+      "type": "humor",
+      "id": "idea_spark",
+      "amplitude": 0.55
+    },
+    {
+      "t": 12.4,
+      "type": "action",
+      "id": "nod"
+    },
+    {
+      "t": 16,
+      "type": "emotion",
+      "spec": "suspicion",
+      "intensity": 0.95,
+      "durationScale": 1.1
+    },
+    {
+      "t": 16.8,
+      "type": "action",
+      "id": "look_around"
+    },
+    {
+      "t": 19,
+      "type": "humor",
+      "id": "side_glance_pause",
+      "amplitude": 0.55
+    },
+    {
+      "t": 21.2,
+      "type": "emergency",
+      "style": "surprise",
+      "power": 1,
+      "duration": 0.95,
+      "recovery": 0.85
+    },
+    {
+      "t": 21.4,
+      "type": "action",
+      "id": "startled"
+    },
+    {
+      "t": 22.6,
+      "type": "emotion",
+      "spec": "surprise",
+      "intensity": 0.8,
+      "durationScale": 0.9
+    },
+    {
+      "t": 27.5,
+      "type": "emotion",
+      "spec": "moved",
+      "intensity": 0.95,
+      "durationScale": 1.15
+    },
+    {
+      "t": 27.8,
+      "type": "action",
+      "id": "moved"
+    },
+    {
+      "t": 30.8,
+      "type": "humor",
+      "id": "inside_joke_smile",
+      "amplitude": 0.55
+    },
+    {
+      "t": 34.5,
+      "type": "emotion",
+      "spec": "quiet_empathy",
+      "intensity": 0.8,
+      "durationScale": 1.3
+    },
+    {
+      "t": 34.8,
+      "type": "action",
+      "id": "emotional_silence"
+    },
+    {
+      "t": 38,
+      "type": "stage",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    }
+  ],
+  "motionIds": {
+    "actions": [
+      "idle_alive",
+      "curious_lean",
+      "nod",
+      "look_around",
+      "startled",
+      "moved",
+      "emotional_silence"
+    ],
+    "humorRoutines": [
+      "idea_spark",
+      "side_glance_pause",
+      "inside_joke_smile"
+    ],
+    "emotionScenarios": [
+      "curiosity",
+      "suspicion",
+      "surprise",
+      "moved",
+      "quiet_empathy"
+    ],
+    "emergencies": [
+      {
+        "t": 21.2,
+        "style": "surprise",
+        "duration": 0.95,
+        "recovery": 0.85
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "styles": 27,
+  "actions": 54,
+  "emotionSpecs": [
+    "joy_small",
+    "joy_big",
+    "comeback_victory",
+    "unexpected_defeat",
+    "anger",
+    "disappointment",
+    "surprise",
+    "tension",
+    "relief",
+    "moved",
+    "confusion",
+    "curiosity",
+    "shyness",
+    "suspicion",
+    "joke_idea",
+    "mischievous_smile",
+    "exasperated",
+    "prediction_miss",
+    "focus",
+    "quiet_empathy"
+  ],
+  "humorRoutines": [
+    {
+      "id": "side_glance_pause",
+      "label": "一瞬の沈黙からの横目",
+      "preMs": 450,
+      "duringMs": 650,
+      "postMs": 550,
+      "needsNewArt": "手を腰に当てる/人差し指を立てる等の腕ポーズや「…」吹き出しは新規原画が必要"
+    },
+    {
+      "id": "exasperated_shake",
+      "label": "呆れた顔と小さな首振り",
+      "preMs": 200,
+      "duringMs": 950,
+      "postMs": 750,
+      "needsNewArt": "肩をすくめる/ため息マークは新規原画が必要"
+    },
+    {
+      "id": "frozen_fail",
+      "label": "予想外の失敗で固まる",
+      "preMs": 80,
+      "duringMs": 620,
+      "postMs": 750,
+      "needsNewArt": "全身の硬直ポーズや漫画的「ガーン」背景は新規原画が必要"
+    },
+    {
+      "id": "look_away_laugh",
+      "label": "視線を外してから笑う",
+      "preMs": 350,
+      "duringMs": 900,
+      "postMs": 750,
+      "needsNewArt": "口元を隠す手や肩を揺らす腕の動きは新規原画が必要"
+    },
+    {
+      "id": "idea_spark",
+      "label": "思いついた瞬間に表情が変わる",
+      "preMs": 120,
+      "duringMs": 400,
+      "postMs": 480,
+      "needsNewArt": "電球アイコンや指を鳴らす手の原画は新規が必要"
+    },
+    {
+      "id": "smug_pride",
+      "label": "得意げな表情",
+      "preMs": 200,
+      "duringMs": 850,
+      "postMs": 750,
+      "needsNewArt": "腕組みや胸を張る全身ポーズは新規原画が必要"
+    },
+    {
+      "id": "wry_chuckle",
+      "label": "冗談を言った後の含み笑い",
+      "preMs": 150,
+      "duringMs": 800,
+      "postMs": 650,
+      "needsNewArt": "肩を震わせる腕・口元を隠す手は新規原画が必要"
+    },
+    {
+      "id": "silent_tsukkomi",
+      "label": "言葉を使わないツッコミ",
+      "preMs": 220,
+      "duringMs": 780,
+      "postMs": 650,
+      "needsNewArt": "手刀ツッコミ・指差し・呆れマークは新規原画が必要"
+    },
+    {
+      "id": "awkward_pause",
+      "label": "予想が外れた際の気まずさ",
+      "preMs": 250,
+      "duringMs": 950,
+      "postMs": 800,
+      "needsNewArt": "後ろ頭を掻く手・冷や汗マークは新規原画が必要"
+    },
+    {
+      "id": "inside_joke_smile",
+      "label": "内輪ネタを思い出したような微笑み",
+      "preMs": 300,
+      "duringMs": 950,
+      "postMs": 850,
+      "needsNewArt": "くすっと笑う口元を隠す手は新規原画が必要"
+    }
+  ],
+  "scenarios": [
+    "game_coplay",
+    "anime_coview",
+    "study_focus",
+    "humor_inside_joke"
+  ]
+}

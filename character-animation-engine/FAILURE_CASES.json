@@ -1,0 +1,189 @@
+{
+  "schema": "engawa-animation-phase2-failure-cases-v1",
+  "branch": "feature/character-animation-engine-v2",
+  "baseCommit": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+  "date": "2026-12-20",
+  "note": "Verified fail-closed / failure behaviour of the Phase 2 animation engine and adapter, plus known limitations and items not run. Each rejection leaves rig state unchanged unless stated.",
+  "verifiedRejections": [
+    {
+      "id": "FC-01",
+      "category": "invalid_action_id",
+      "trigger": "triggerAction53 / adapter.onEmbodiedAction with an ID not in Action53Bridge.ACTIONS (e.g. 'not_an_action')",
+      "expected": "Return null/false; no state change; adapter increments actionsRejected",
+      "evidence": ["CharacterRigStateTest.triggerAction53UnknownIdFailsClosedWithoutSideEffects", "CharacterAnimationPhase14AdapterTest.adapterAcceptsAll53LegacyIdsAndRejectsUnknownAndStopped"]
+    },
+    {
+      "id": "FC-02",
+      "category": "invalid_emotion_spec",
+      "trigger": "EmotionDynamics.trigger / triggerEmotion with an unknown spec ID (e.g. 'unknown_spec')",
+      "expected": "Return null; currently active episode remains untouched",
+      "evidence": ["EmotionDynamicsTest.intensityAndDurationScalesModifyEnvelopeAndClampInvalidInputs", "tests/engine_v2.test.mjs"]
+    },
+    {
+      "id": "FC-03",
+      "category": "invalid_humor_routine",
+      "trigger": "playHumorRoutine / adapter.onHumorRoutine with unknown routine ID",
+      "expected": "Return null/false; active routine is not disturbed",
+      "evidence": ["HumorRoutinesTest.unknownRoutineIsRejectedWithoutDisturbingActiveRoutine", "CharacterAnimationPhase14AdapterTest.humorRoutineAdapterRequiresHumorFlagAndEmergencyCancelsRoutine"]
+    },
+    {
+      "id": "FC-04",
+      "category": "invalid_numeric_input",
+      "trigger": "NaN/Infinity or out-of-range intensityScale / durationScale / power / dt / coordinates passed to triggers, setStageTransform, setLookTarget, setTalkLevel, update/step",
+      "expected": "Non-finite values fall back to safe defaults; scales and targets are clamped; outputs stay finite",
+      "evidence": ["EmotionDynamicsTest.intensityAndDurationScalesModifyEnvelopeAndClampInvalidInputs", "CharacterRigStateTest.stageTransformClampsAndSettles", "tests/engine_v2.test.mjs"]
+    },
+    {
+      "id": "FC-05",
+      "category": "evaluate_before_episode_start",
+      "trigger": "EmotionDynamics.evaluate(now) where now < episode.start",
+      "expected": "Returns inactive baseline (style 'idle', weight 0); the episode is not consumed or advanced",
+      "evidence": ["tests/engine_v2.test.mjs"]
+    },
+    {
+      "id": "FC-06",
+      "category": "invalid_emergency_style",
+      "trigger": "triggerEmergency(style,...) with a style not present in STYLES (or null/empty)",
+      "expected": "Falls back to 'surprise'; duration is clamped to 0.25..4.0s and recovery to 0.2..3.0s",
+      "evidence": ["engine.js triggerEmergency", "CharacterRigState.java triggerEmergency (no dedicated unit test for unknown style string)"]
+    },
+    {
+      "id": "FC-07",
+      "category": "paused_or_stopped_lifecycle",
+      "trigger": "update/step or new motion requests while paused/stopped",
+      "expected": "Time is frozen; step returns false / no-op; adapter rejects actions/routines/OCC/emergency and clears lipsync",
+      "evidence": ["CharacterRigStateTest.pausedAndStoppedFreezeStateAndResetRestoresBaseline", "CharacterAnimationPhase14AdapterTest.runtimeBudgetLifecycleCoversLowPowerThermalBackgroundScreenOffResumeAndStop", "tools/bench_runtime.mjs lifecycle"]
+    },
+    {
+      "id": "FC-08",
+      "category": "release_default_rollback",
+      "trigger": "CharacterAnimationFlags.resolve(debugBuild=false, masterPref=true), null Store, or master pref missing/false",
+      "expected": "Always resolves LEGACY; adapter is inert (lifecycle STOPPED, all motion rejected); product renderer unchanged",
+      "evidence": ["CharacterAnimationPhase14AdapterTest.flagsResolveLegacyByDefaultAndRequireDebugAndMasterPreference", "CharacterAnimationPhase14AdapterTest.disabledAdapterIsInertLegacyFallback"]
+    },
+    {
+      "id": "FC-09",
+      "category": "subfeature_flag_off",
+      "trigger": "Master flag ON but layeredMotion/emotionDynamics/humor OFF and adapter methods called",
+      "expected": "layered OFF routes through Phase 1 Action53Bridge; applyOcc/onHumorRoutine return false without changing rig; lipsync disabled or empty asset sets talk level 0",
+      "evidence": ["CharacterAnimationPhase14AdapterTest.layeredFlagSelectsLayeredRigVersusPhase1ActionBridge", "CharacterAnimationPhase14AdapterTest.occNumericInterfaceOnlyRunsWhenFlaggedAndLeavesReadingImmutable", "CharacterAnimationPhase14AdapterTest.lipsyncBridgeProtectsMouthAndHonorsDisableFlag"]
+    },
+    {
+      "id": "FC-10",
+      "category": "non_distilled_or_non_silent_scheduled_reaction",
+      "trigger": "offerScheduledReaction with Outcome mode != DISTILLED or shouldEmbodySilently()==false, null fields, or unknown clip",
+      "expected": "Returns false; actionsRejected incremented; gate and rig untouched",
+      "evidence": ["CharacterAnimationPhase14AdapterTest.scheduledDistilledReactionUsesSchedulerBridgeAndEvidenceGate"]
+    },
+    {
+      "id": "FC-11",
+      "category": "duplicate_evidence",
+      "trigger": "offerScheduledReaction with a Scheduled whose evidenceId is already committed/attempted in BodyEvidenceGate",
+      "expected": "Returns false; duplicates incremented; no second action is triggered",
+      "evidence": ["CharacterAnimationPhase14AdapterTest.scheduledDistilledReactionUsesSchedulerBridgeAndEvidenceGate"]
+    },
+    {
+      "id": "FC-12",
+      "category": "runtime_budget_degradation",
+      "trigger": "applyRuntimeBudget with background=true, !interactive, observationPaused=true, tier SEVERE/thermal restriction; or consent=false",
+      "expected": "PAUSED for background/SEVERE/thermal/observationPaused (step rejected, lipsync 0); LOW_POWER for LIGHT/MODERATE/conserveBattery; STOPPED for consent withdrawal, resumable via resetSession",
+      "evidence": ["CharacterAnimationPhase14AdapterTest.runtimeBudgetLifecycleCoversLowPowerThermalBackgroundScreenOffResumeAndStop"]
+    },
+    {
+      "id": "FC-13",
+      "category": "emergency_preemption",
+      "trigger": "triggerEmergency during an active humor routine and posture action",
+      "expected": "Routine and action are cancelled immediately; emergency layer overrides style/offsets; after release + recovery the lower layers are absent and idle resumes",
+      "evidence": ["HumorRoutinesTest.routineTakesPriorityOverPostureActionAndEmergencyCancelsRoutine", "CharacterRigStateTest.emergencyInterruptsRoutineAndActionThenRecoversSmoothly", "tests/engine_v2.test.mjs", "CharacterAnimationPhase14AdapterTest.humorRoutineAdapterRequiresHumorFlagAndEmergencyCancelsRoutine"]
+    },
+    {
+      "id": "FC-14",
+      "category": "routine_priority_over_action_body",
+      "trigger": "Action body offsets triggered while a routine is in its pre/during/post window",
+      "expected": "Routine style and offsets take priority (ROUTINE 55 > ACTION 40); action body offsets are suppressed while the routine is active, then become available again after it clears",
+      "evidence": ["HumorRoutinesTest.routineTakesPriorityOverPostureActionAndEmergencyCancelsRoutine"]
+    },
+    {
+      "id": "FC-15",
+      "category": "low_power_mode",
+      "trigger": "setLowPower(true) / RuntimeBudget LIGHT, MODERATE, conserveBattery",
+      "expected": "Hair/ribbon secondary motion and saccade amplitude reduced (~0.55x); lip-sync protection and main layers continue",
+      "evidence": ["CharacterRigStateTest.lowPowerReducesSecondaryMotionWhileKeepingLipSync", "EngawaCharacterRendererTest.lowPowerAndSecondaryOverlaysStayWithinBounds", "CharacterAnimationPhase14AdapterTest.runtimeBudgetLifecycleCoversLowPowerThermalBackgroundScreenOffResumeAndStop"]
+    },
+    {
+      "id": "FC-16",
+      "category": "expresssion_change_during_speech",
+      "trigger": "Emotion switch or emergency while speaking (talk level high)",
+      "expected": "Mouth opening stays protected (mouthOpenEffective >= speech*9.5); eyes/brows still move; after speech ends mouth returns to neutral expression",
+      "evidence": ["CharacterRigStateTest.lipSyncMouthProtectedDuringEmotionChangesAndEmergency", "tests/engine_v2.test.mjs", "CharacterAnimationPhase14AdapterTest.lipsyncBridgeProtectsMouthAndHonorsDisableFlag"]
+    },
+    {
+      "id": "FC-17",
+      "category": "phase1_legacy_comparison_limits",
+      "trigger": "Same scenario events driven on Phase 1 legacy engine (6cfc0c4)",
+      "expected": "Stage events are ignored (no stage channel); routines are mapped to nearest legacy action/style; no layered envelope, emotion phases, afterglow, lipsync protection or low-power control exist",
+      "evidence": ["demo_runner_template.html applyLegacyEvent", "VIDEO_DEMO_GUIDE.md section 7"]
+    },
+    {
+      "id": "FC-18",
+      "category": "phase1_python_demo_is_not_engine_capture",
+      "trigger": "Reference to demo_coviewing_36s.gif generated by render_demo_gif.py",
+      "expected": "Treated as legacy Pillow/NumPy illustration only; not evidence of actual engine rendering, parity, or Android behaviour",
+      "evidence": ["EXISTING_ANIMATION_AUDIT.md", "VIDEO_DEMO_GUIDE.md section 2"]
+    }
+  ],
+  "knownLimitations": [
+    {
+      "id": "KL-01",
+      "description": "Hand/arm gestures, props and manga symbols needed by the 10 humor routines are not drawn; only face/gaze/brow/ear/body/hair motion with existing 27 styles and 54 actions is available. needsNewArt is recorded per routine."
+    },
+    {
+      "id": "KL-02",
+      "description": "The Java renderer approximates mouth/face shapes procedurally; it does not reproduce the exact Stage 2 portrait pixel composition. Visual parity between Java CanvasAdapter drawing and the JS Canvas preview is unverified."
+    },
+    {
+      "id": "KL-03",
+      "description": "20 emotion specs, OCC mapping thresholds and posture offsets are authored heuristics; no human naturalness/recognition evaluation was conducted (0 participants)."
+    },
+    {
+      "id": "KL-04",
+      "description": "JS and Java share catalog values and formulas but no frame-by-frame cross-language parity test exists."
+    },
+    {
+      "id": "KL-05",
+      "description": "The adapter is not wired into MuseOverlay/WebpMascot/CharacterPack or any product class; it is exercised only by JVM tests. Product renderer stays on the existing path."
+    },
+    {
+      "id": "KL-06",
+      "description": "Humor routines are time-driven by scenario events and are not synchronized to live speech prosody/audio."
+    },
+    {
+      "id": "KL-07",
+      "description": "Headless Edge rAF and JVM virtual-time results are desktop CPU proxies, not Android device measurements."
+    },
+    {
+      "id": "KL-08",
+      "description": "Phase 1 research renderer.patch (MascotTrack/WebpMascot known display issues) remains unapplied; those existing issues are outside this branch's scope."
+    },
+    {
+      "id": "KL-09",
+      "description": "Very few frames at the end of each demo: frame counts are floor(duration*fps)-1 so v2 MP4 duration is 0.04s shorter than the scenario (37.96s vs 38s). Frames are real engine renders; captions/background are composited outside the engine."
+    }
+  ],
+  "notRunOrUnverified": [
+    "Android real-device rendering, frame timing, thermal, battery, memory and touch behaviour (no device available).",
+    "Shared emulator tests (not authorized; zero emulator use).",
+    "Release build / signed APK size and behaviour.",
+    "Android instrumented tests (androidTest) execution; only JVM unit tests, lintDebug and assembleDebug ran.",
+    "Long-duration (hours) browser heap leak test.",
+    "Human evaluation of naturalness, humor or emotion recognition.",
+    "On-device integration of CharacterAnimationPhase14Adapter."
+  ],
+  "resolvedDuringPhase2": [
+    "EmotionDynamics.evaluate(now) before episode start originally returned 'onset'; both JS and Java now return inactive baseline without consuming the episode.",
+    "OCC numeric mapping branch order aligned between JS and Java so gated surprise/payoff vectors map deterministically; 18 JS vectors and 15 Java vectors (+ NaN/Inf) pass.",
+    "Lip-sync test now explicitly releases speech and steps 2s before asserting mouth closes; perf conflict metric refined to check protection invariant rather than spring ramp-up.",
+    "Renderer stage-scale assertion uses float tolerance instead of exact string matching; rig bounds test allows action/emotion posture offsets up to 30.",
+    "Demo GIF encoder replaced Pillow full-frame GIF with ffmpeg palettegen/paletteuse to cut GIF size from ~12MB to ~6-7MB per demo."
+  ]
+}

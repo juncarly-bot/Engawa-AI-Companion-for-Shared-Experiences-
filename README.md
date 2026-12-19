@@ -76,6 +76,7 @@ flowchart TD
 | [共同鑑賞](engawa/CO_VIEWING_SYSTEM.md) | 画面観察・共同体験 |
 | [生活システム](engawa/LIFE_SYSTEM.md) | キャラクターの自律行動 |
 | [キャラクター仕様](engawa/CHARACTER_SPEC.md) | 素材形式・アニメーション |
+| [キャラクター表現エンジン Phase 2](character-animation-engine/README.md) | 連続身体性・感情時間モデル・非言語ユーモア・実エンジンデモ・Phase 14 統合ハンドオフ |
 | [エンジン接続仕様](engawa/ENGINE_INTERFACES.md) | 内部インターフェース |
 | [OSS 採用一覧](engawa/OSS_DEPENDENCIES.md) / [調査記録](engawa/OSS_RESEARCH.md) | 既存技術の採用・出典 |
 | [第三者ライセンス](engawa/THIRD_PARTY_NOTICES.md) | OSS の表示・帰属 |

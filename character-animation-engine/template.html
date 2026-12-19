@@ -182,14 +182,14 @@
       <div class="progress"><div id="demoProgress"></div></div>
       <span id="demoClock" style="font-size:12px;color:var(--muted);min-width:64px;text-align:right;">0.0 / 36s</span>
     </div>
-
+    <div class="chips" id="scenarioBar" style="max-width:512px;"></div>
     <div class="telemetry" id="telemetry"></div>
   </div>
 
   <div class="controls-col">
     <div>
-      <h1>Engawa キャラクター表現エンジン</h1>
-      <p class="lead">Stage 1 顔同一性 + Stage 3 原画質感 / 8チャンネル独立連続制御 / 既存53動作ブリッジ</p>
+      <h1>Engawa キャラクター表現エンジン Phase 2</h1>
+      <p class="lead">連続身体性・感情の時間変化・ユーモア / 9チャンネル相当の層別合成（8独立チャンネル + ステージ配置） / 既存53動作ブリッジ</p>
     </div>
 
     <div class="card">
@@ -261,7 +261,27 @@
       <div class="chips" id="quickActions"></div>
     </div>
 
+    <div class="card">
+      <h2>4. ユーモア・ツッコミ動作（10ルーティン・Phase 2）</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <label><span>非言語ルーティン</span><span id="valHumorAmp">1.00</span></label>
+        <select id="selRoutine"></select>
+      </div>
+      <div class="grid2">
+        <div class="row">
+          <label><span>振幅（控えめ〜誇張）</span><span id="valHumorAmp2">1.00</span></label>
+          <input id="rngHumorAmp" type="range" min="0.4" max="1.15" step="0.05" value="1.0">
+        </div>
+        <div class="row">
+          <label><span>&nbsp;</span><span></span></label>
+          <button id="btnRoutine" class="primary">ルーティンを再生</button>
+        </div>
+      </div>
+      <div id="routineNote" class="footer" style="margin-top:8px;"></div>
+    </div>
+
     <div class="footer">
+      Phase 2 デモ: 単色背景版 + 旧エンジン比較は <code>demos/phase2/</code>、手順は <code>VIDEO_DEMO_GUIDE.md</code>。<br>
       東北イタコ © 株式会社SSS LLC。非公式・非商用の研究実装。リポジトリの ASSET_LICENSE.md 条件を維持しています。
     </div>
   </div>
@@ -274,7 +294,7 @@ __ENGINE_JS__
 </script>
 <script>
 (async function boot() {
-  const { STYLES, ACTIONS_53, CharacterAnimationEngine } = window.EngawaEngine;
+  const { STYLES, ACTIONS_53, COVIEWING_DEMO, EMOTION_SPECS, HUMOR_ROUTINES, DEMO_SCENARIOS, CharacterAnimationEngine } = window.EngawaEngine;
   const art = {};
   await Promise.all(Object.keys(PACK).map(async k => {
     const img = new Image();
@@ -326,6 +346,48 @@ __ENGINE_JS__
     quickWrap.appendChild(btn);
   });
 
+  // Phase 2 scenario buttons (game / anime / study / humor demos)
+  const scenarioBar = document.getElementById('scenarioBar');
+  DEMO_SCENARIOS.forEach(sc => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = sc.title;
+    btn.onclick = () => {
+      engine.startScenario(sc.id);
+      updateDemoButton();
+    };
+    scenarioBar.appendChild(btn);
+  });
+
+  // Phase 2 humor routines
+  const selRoutine = document.getElementById('selRoutine');
+  HUMOR_ROUTINES.forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r.id;
+    opt.textContent = `${r.id} — ${r.label} (${(r.pre + r.during + r.post).toFixed(2)}s)`;
+    selRoutine.appendChild(opt);
+  });
+  const showRoutineNote = () => {
+    const r = HUMOR_ROUTINES.find(x => x.id === selRoutine.value);
+    document.getElementById('routineNote').textContent = r
+      ? `pre ${Math.round(r.pre * 1000)}ms / during ${Math.round(r.during * 1000)}ms / post ${Math.round(r.post * 1000)}ms · ${r.styleNote} · 新規原画が必要な要素: ${r.needsNewArt}`
+      : '';
+  };
+  selRoutine.onchange = showRoutineNote;
+  showRoutineNote();
+  const rngHumorAmp = document.getElementById('rngHumorAmp');
+  rngHumorAmp.addEventListener('input', () => {
+    const v = parseFloat(rngHumorAmp.value);
+    document.getElementById('valHumorAmp').textContent = v.toFixed(2);
+    document.getElementById('valHumorAmp2').textContent = v.toFixed(2);
+  });
+  document.getElementById('btnRoutine').onclick = () => {
+    engine.stopDemo();
+    updateDemoButton();
+    const r = engine.playHumorRoutine(selRoutine.value, parseFloat(rngHumorAmp.value));
+    if (r) document.getElementById('sceneLabel').textContent = `ユーモア: ${r.label}`;
+  };
+
   // Wire controls
   const bindRange = (id, labelId, fn) => {
     const el = document.getElementById(id);
@@ -355,7 +417,7 @@ __ENGINE_JS__
   });
 
   bindRange('rngPower', 'valPower', v => engine.setEmotion(engine.emotion, v));
-  bindRange('rngMouth', 'valMouth', v => { engine.talkAuto = false; engine.talkLevel = v; });
+  bindRange('rngMouth', 'valMouth', v => { engine.talkAuto = false; engine.setTalkLevel(v); });
   bindRange('rngBlink', 'valBlink', v => { engine.manualBlink = v; });
   bindRange('rngGazeX', 'valGazeX', v => { engine.gazeOffsetX.target = v; });
   bindRange('rngGazeY', 'valGazeY', v => { engine.gazeOffsetY.target = v; });
@@ -368,18 +430,19 @@ __ENGINE_JS__
 
   const btnDemo = document.getElementById('btnDemo');
   const updateDemoButton = () => {
-    btnDemo.textContent = engine.demoPlaying ? '■ デモ停止' : '▶ 36秒 共同鑑賞デモ';
+    const playing = engine.demoPlaying || !!engine.scenario;
+    btnDemo.textContent = playing ? '■ デモ停止' : '▶ 36秒 共同鑑賞デモ';
   };
   btnDemo.onclick = () => {
-    if (engine.demoPlaying) engine.stopDemo();
+    if (engine.demoPlaying || engine.scenario) engine.stopDemo();
     else engine.startDemo();
     updateDemoButton();
   };
-  document.getElementById('btnBlink').onclick = () => { engine.blinkProgress = 1.0; };
+  document.getElementById('btnBlink').onclick = () => { engine.blinkNow(); };
   const btnTalk = document.getElementById('btnTalk');
   btnTalk.onclick = () => {
     engine.talkAuto = !engine.talkAuto;
-    if (!engine.talkAuto) engine.talkLevel = 0;
+    if (!engine.talkAuto) engine.setTalkLevel(0);
     btnTalk.textContent = '自動口パク: ' + (engine.talkAuto ? 'ON' : 'OFF');
   };
 
@@ -398,18 +461,23 @@ __ENGINE_JS__
     engine.update(dt);
     engine.render(ctx, canvas.width, canvas.height);
 
-    if (engine.demoPlaying) {
-      document.getElementById('sceneLabel').textContent = engine.demoSceneLabel;
-      document.getElementById('subtitleText').textContent = engine.demoSubtitle;
-      document.getElementById('demoProgress').style.width = ((engine.demoTime / engine.demoDuration) * 100).toFixed(1) + '%';
-      document.getElementById('demoClock').textContent = `${engine.demoTime.toFixed(1)} / ${engine.demoDuration}s`;
+    const playing = engine.demoPlaying || !!engine.scenario;
+    if (playing) {
+      document.getElementById('sceneLabel').textContent = engine.demoSceneLabel || '';
+      document.getElementById('subtitleText').textContent = engine.demoSubtitle || '';
+      const denom = engine.scenario ? engine.scenario.duration : engine.demoDuration;
+      const num = engine.scenario ? engine.scenarioTime : engine.demoTime;
+      document.getElementById('demoProgress').style.width = ((num / denom) * 100).toFixed(1) + '%';
+      document.getElementById('demoClock').textContent = `${num.toFixed(1)} / ${denom}s`;
     }
 
     const t = engine.getTelemetry();
     document.getElementById('telemetry').innerHTML =
-      `<div>emotion: ${t.emotion}</div><div>blink: ${t.blink}</div><div>mouth: ${t.mouth}</div>` +
-      `<div>gaze: ${t.gazeX},${t.gazeY}</div><div>brow: ${t.browLift}</div><div>ear: ${t.ear}</div>` +
-      `<div>hair: ${t.hairSway}</div><div>turn: ${t.headTurn}</div><div>tilt: ${t.bodyTilt}</div>`;
+      `<div>emotion: ${t.emotion} (${t.emotionPhase} ${t.emotionWeight})</div><div>blink: ${t.blink} (${t.blinkCount})</div><div>mouth: ${t.mouth} / eff ${t.mouthOpenEffective} ${t.lipsyncProtected ? 'SYNC' : ''}</div>` +
+      `<div>gaze: ${t.gazeX},${t.gazeY}</div><div>brow: ${t.browLift}/${t.browAngle}</div><div>ear: ${t.ear}</div>` +
+      `<div>hair: ${t.hairSway}/${t.hairBounce}</div><div>ribbon: ${t.ribbonSway}</div><div>turn/nod: ${t.headTurn}/${t.headNod}</div>` +
+      `<div>sway/tilt: ${t.bodySway}/${t.bodyTilt}</div><div>stage: ${t.stageX},${t.stageY} x${t.stageScale}</div><div>action: ${t.action} (${t.actionPhase})${t.afterglow > 0 ? ' glow ' + t.afterglow : ''}</div>` +
+      `<div>routine: ${t.routine || '-'} (${t.routinePhase})</div><div>emergency: ${t.emergency ? 'ON' : '-'}${t.recovery > 0 ? ' rec ' + t.recovery : ''}</div><div>reaction x${t.reactionScale}</div>`;
 
     requestAnimationFrame(tick);
   }

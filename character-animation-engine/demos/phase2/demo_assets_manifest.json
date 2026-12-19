@@ -1,0 +1,122 @@
+{
+  "anime_coview": {
+    "v2Frames": 959,
+    "legacyFrames": 479,
+    "files": {
+      "v2_mp4": {
+        "bytes": 1241823,
+        "path": "anime_coview_v2.mp4"
+      },
+      "v2_gif": {
+        "bytes": 6842515,
+        "path": "anime_coview_v2.gif"
+      },
+      "v2_contact": {
+        "bytes": 819976,
+        "path": "anime_coview_v2_contact.png"
+      },
+      "legacy_mp4": {
+        "bytes": 990552,
+        "path": "anime_coview_legacy.mp4"
+      },
+      "compare_png": {
+        "bytes": 1082316,
+        "path": "anime_coview_compare.png"
+      },
+      "compare_mp4": {
+        "bytes": 718202,
+        "path": "anime_coview_compare.mp4"
+      }
+    }
+  },
+  "game_coplay": {
+    "v2Frames": 911,
+    "legacyFrames": 455,
+    "files": {
+      "v2_mp4": {
+        "bytes": 1232098,
+        "path": "game_coplay_v2.mp4"
+      },
+      "v2_gif": {
+        "bytes": 6828319,
+        "path": "game_coplay_v2.gif"
+      },
+      "v2_contact": {
+        "bytes": 835056,
+        "path": "game_coplay_v2_contact.png"
+      },
+      "legacy_mp4": {
+        "bytes": 982250,
+        "path": "game_coplay_legacy.mp4"
+      },
+      "compare_png": {
+        "bytes": 1098532,
+        "path": "game_coplay_compare.png"
+      },
+      "compare_mp4": {
+        "bytes": 722199,
+        "path": "game_coplay_compare.mp4"
+      }
+    }
+  },
+  "humor_inside_joke": {
+    "v2Frames": 815,
+    "legacyFrames": 407,
+    "files": {
+      "v2_mp4": {
+        "bytes": 1076300,
+        "path": "humor_inside_joke_v2.mp4"
+      },
+      "v2_gif": {
+        "bytes": 5955119,
+        "path": "humor_inside_joke_v2.gif"
+      },
+      "v2_contact": {
+        "bytes": 817093,
+        "path": "humor_inside_joke_v2_contact.png"
+      },
+      "legacy_mp4": {
+        "bytes": 865119,
+        "path": "humor_inside_joke_legacy.mp4"
+      },
+      "compare_png": {
+        "bytes": 1086201,
+        "path": "humor_inside_joke_compare.png"
+      },
+      "compare_mp4": {
+        "bytes": 643463,
+        "path": "humor_inside_joke_compare.mp4"
+      }
+    }
+  },
+  "study_focus": {
+    "v2Frames": 911,
+    "legacyFrames": 455,
+    "files": {
+      "v2_mp4": {
+        "bytes": 1132635,
+        "path": "study_focus_v2.mp4"
+      },
+      "v2_gif": {
+        "bytes": 6450537,
+        "path": "study_focus_v2.gif"
+      },
+      "v2_contact": {
+        "bytes": 819510,
+        "path": "study_focus_v2_contact.png"
+      },
+      "legacy_mp4": {
+        "bytes": 856448,
+        "path": "study_focus_legacy.mp4"
+      },
+      "compare_png": {
+        "bytes": 1096487,
+        "path": "study_focus_compare.png"
+      },
+      "compare_mp4": {
+        "bytes": 642138,
+        "path": "study_focus_compare.mp4"
+      }
+    }
+  }
+}

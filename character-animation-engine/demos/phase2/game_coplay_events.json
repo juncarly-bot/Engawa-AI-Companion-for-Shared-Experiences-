@@ -1,0 +1,260 @@
+{
+  "schema": "engawa-animation-phase2-demo-events-v1",
+  "id": "game_coplay",
+  "title": "A. ゲーム共同プレイ",
+  "durationSec": 38,
+  "background": null,
+  "accent": null,
+  "capture": {
+    "v2Fps": 24,
+    "v2Frames": 911,
+    "legacyFps": 12,
+    "legacyFrames": 455
+  },
+  "scripts": {
+    "v2": "actual Phase 2 JS engine rendered in headless Edge Canvas",
+    "v1": "Phase 1 JS engine (6cfc0c4) driven with the same scenario events mapped to Phase 1 capabilities (no layered routines/stage/emotion phases)"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4.5,
+      "label": "通常プレイ"
+    },
+    {
+      "start": 4.5,
+      "end": 9.5,
+      "label": "緊迫"
+    },
+    {
+      "start": 9.5,
+      "end": 14,
+      "label": "ピンチ"
+    },
+    {
+      "start": 14,
+      "end": 19,
+      "label": "無謀な行動へのツッコミ"
+    },
+    {
+      "start": 19,
+      "end": 23,
+      "label": "逆転への手応え"
+    },
+    {
+      "start": 23,
+      "end": 30.5,
+      "label": "逆転勝利"
+    },
+    {
+      "start": 30.5,
+      "end": 38,
+      "label": "喜びの余韻"
+    }
+  ],
+  "lines": [
+    {
+      "start": 0.5,
+      "end": 4,
+      "text": "「いい調子ですね。落ち着いていきましょう」",
+      "talk": 0.55
+    },
+    {
+      "start": 5,
+      "end": 9.2,
+      "text": "「このボス、なかなか手強いですね…」",
+      "talk": 0.35
+    },
+    {
+      "start": 10.2,
+      "end": 13.6,
+      "text": "「あっ、危ない！避けてください！」",
+      "talk": 0.85
+    },
+    {
+      "start": 14.6,
+      "end": 18.6,
+      "text": "「ええっ、そこで突っ込むんですか！？」",
+      "talk": 0.9
+    },
+    {
+      "start": 19.6,
+      "end": 22.6,
+      "text": "「まだ終わりませんよ…落ち着いて」",
+      "talk": 0.45
+    },
+    {
+      "start": 23.6,
+      "end": 29.8,
+      "text": "「やったー！逆転です！すごいすごい！」",
+      "talk": 0.95
+    },
+    {
+      "start": 31.2,
+      "end": 36.8,
+      "text": "「本当に、かっこよかったです…」",
+      "talk": 0.4
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "manual",
+      "style": "relaxed",
+      "power": 0.55
+    },
+    {
+      "t": 0.3,
+      "type": "action",
+      "id": "idle_alive"
+    },
+    {
+      "t": 4.5,
+      "type": "emotion",
+      "spec": "tension",
+      "intensity": 0.85,
+      "durationScale": 1
+    },
+    {
+      "t": 5,
+      "type": "action",
+      "id": "tense"
+    },
+    {
+      "t": 9.6,
+      "type": "emotion",
+      "spec": "tension",
+      "intensity": 1,
+      "durationScale": 1.05
+    },
+    {
+      "t": 10.2,
+      "type": "emergency",
+      "style": "surprise",
+      "power": 0.9,
+      "duration": 0.85,
+      "recovery": 0.7
+    },
+    {
+      "t": 10.4,
+      "type": "action",
+      "id": "trembling"
+    },
+    {
+      "t": 13.4,
+      "type": "emotion",
+      "spec": "exasperated",
+      "intensity": 0.95,
+      "durationScale": 1
+    },
+    {
+      "t": 14.2,
+      "type": "humor",
+      "id": "exasperated_shake",
+      "amplitude": 1
+    },
+    {
+      "t": 14.7,
+      "type": "action",
+      "id": "frustrated"
+    },
+    {
+      "t": 19,
+      "type": "emotion",
+      "spec": "tension",
+      "intensity": 0.9,
+      "durationScale": 1
+    },
+    {
+      "t": 19.5,
+      "type": "action",
+      "id": "curious_lean"
+    },
+    {
+      "t": 21.6,
+      "type": "humor",
+      "id": "smug_pride",
+      "amplitude": 0.55
+    },
+    {
+      "t": 23,
+      "type": "emotion",
+      "spec": "comeback_victory",
+      "intensity": 1,
+      "durationScale": 1
+    },
+    {
+      "t": 23.2,
+      "type": "action",
+      "id": "victory_comeback"
+    },
+    {
+      "t": 25.6,
+      "type": "stage",
+      "x": 0,
+      "y": -3,
+      "scale": 1.035
+    },
+    {
+      "t": 27,
+      "type": "humor",
+      "id": "idea_spark",
+      "amplitude": 1
+    },
+    {
+      "t": 30.5,
+      "type": "emotion",
+      "spec": "joy_small",
+      "intensity": 0.85,
+      "durationScale": 1.25
+    },
+    {
+      "t": 31,
+      "type": "action",
+      "id": "clap"
+    },
+    {
+      "t": 33,
+      "type": "stage",
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    {
+      "t": 35,
+      "type": "action",
+      "id": "laugh_shoulder"
+    }
+  ],
+  "motionIds": {
+    "actions": [
+      "idle_alive",
+      "tense",
+      "trembling",
+      "frustrated",
+      "curious_lean",
+      "victory_comeback",
+      "clap",
+      "laugh_shoulder"
+    ],
+    "humorRoutines": [
+      "exasperated_shake",
+      "smug_pride",
+      "idea_spark"
+    ],
+    "emotionScenarios": [
+      "tension",
+      "exasperated",
+      "comeback_victory",
+      "joy_small"
+    ],
+    "emergencies": [
+      {
+        "t": 10.2,
+        "style": "surprise",
+        "duration": 0.85,
+        "recovery": 0.7
+      }
+    ]
+  }
+}

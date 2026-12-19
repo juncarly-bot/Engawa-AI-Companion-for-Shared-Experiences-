@@ -1,0 +1,39 @@
+{
+  "schema": "engawa-animation-phase2-edge-memory-v1",
+  "measuredAt": "2026-12-19T18:09:23.896Z",
+  "browser": {
+    "Browser": "Edg/159.0.4402.55",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "V8-Version": "15.9.17.4",
+    "WebKit-Version": "537.36 (@981554cd2b984e60274c04ab7a6cbaaa34d644c7)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:19942/devtools/browser/b4d3a89f-970a-4282-a0ec-544abe5c8edd"
+  },
+  "note": "Headless Edge JS heap after forced GC; includes embedded 27 WebP data URLs loaded once in the runner page (not Android ART heap).",
+  "data": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "memory": {
+      "v2": {
+        "heapBaseMB": 3.65,
+        "heapAfter2400FramesMB": 4.06,
+        "growthMB": 0.41,
+        "frames": 2400,
+        "totalMs": 2820.4,
+        "msPerFrame": 1.175,
+        "renderCalls": 2400
+      },
+      "v1": {
+        "heapBaseMB": 3.89,
+        "heapAfter2400FramesMB": 4.04,
+        "growthMB": 0.15,
+        "frames": 2400,
+        "totalMs": 2181.8,
+        "msPerFrame": 0.909,
+        "renderCalls": 2400
+      }
+    },
+    "domNodes": 12,
+    "heapLimitMB": 4192
+  }
+}

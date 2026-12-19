@@ -1,0 +1,218 @@
+{
+  "schema": "engawa-animation-phase2-edge-perf-v1",
+  "measuredAt": "2026-12-19T18:07:54.766Z",
+  "browser": {
+    "Browser": "Edg/159.0.4402.55",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "V8-Version": "15.9.17.4",
+    "WebKit-Version": "537.36 (@981554cd2b984e60274c04ab7a6cbaaa34d644c7)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:19884/devtools/browser/080fa758-b4cd-4446-91f5-57cadcf01150"
+  },
+  "flagSet": "headless=new, --disable-gpu (software raster), --enable-precise-memory-info",
+  "note": "Actual engine JS executed in headless Edge on this PC (CPU software Canvas 2D). Virtual-mode numbers are per-frame JS cost excluding JPEG/GIF encoding; rAF numbers reflect headless frame pacing and are NOT Android device/GUI FPS.",
+  "data": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "canvas": "640x640 RGBA, software Canvas2D in headless browser",
+    "virtual": [
+      {
+        "version": "v2",
+        "scenarioId": "game_coplay",
+        "frames": 2280,
+        "dt": 0.016666666666666666,
+        "lowPower": false,
+        "restarts": 0,
+        "stats": {
+          "frames": 2280,
+          "meanMs": 1.4395,
+          "p50Ms": 1.3,
+          "p95Ms": 2.2,
+          "p99Ms": 3.6,
+          "maxMs": 24.6
+        }
+      },
+      {
+        "version": "v2",
+        "scenarioId": "anime_coview",
+        "frames": 2400,
+        "dt": 0.016666666666666666,
+        "lowPower": false,
+        "restarts": 0,
+        "stats": {
+          "frames": 2400,
+          "meanMs": 1.3913,
+          "p50Ms": 1.3,
+          "p95Ms": 1.9,
+          "p99Ms": 2.8,
+          "maxMs": 28.5
+        }
+      },
+      {
+        "version": "v2",
+        "scenarioId": "study_focus",
+        "frames": 2280,
+        "dt": 0.016666666666666666,
+        "lowPower": false,
+        "restarts": 0,
+        "stats": {
+          "frames": 2280,
+          "meanMs": 1.3082,
+          "p50Ms": 1.3,
+          "p95Ms": 1.6,
+          "p99Ms": 2.2,
+          "maxMs": 28.9
+        }
+      },
+      {
+        "version": "v2",
+        "scenarioId": "humor_inside_joke",
+        "frames": 2040,
+        "dt": 0.016666666666666666,
+        "lowPower": false,
+        "restarts": 0,
+        "stats": {
+          "frames": 2040,
+          "meanMs": 1.1887,
+          "p50Ms": 1.2,
+          "p95Ms": 1.4,
+          "p99Ms": 1.9,
+          "maxMs": 14.9
+        }
+      },
+      {
+        "version": "v2",
+        "scenarioId": "game_coplay",
+        "frames": 3600,
+        "dt": 0.016666666666666666,
+        "lowPower": true,
+        "restarts": 0,
+        "stats": {
+          "frames": 3600,
+          "meanMs": 1.207,
+          "p50Ms": 1.2,
+          "p95Ms": 1.5,
+          "p99Ms": 2.2,
+          "maxMs": 10.6
+        }
+      },
+      {
+        "version": "v2",
+        "scenarioId": "humor_inside_joke",
+        "frames": 3600,
+        "dt": 0.016666666666666666,
+        "lowPower": true,
+        "restarts": 0,
+        "stats": {
+          "frames": 3600,
+          "meanMs": 1.2053,
+          "p50Ms": 1.2,
+          "p95Ms": 1.5,
+          "p99Ms": 2.3,
+          "maxMs": 10.9
+        }
+      },
+      {
+        "version": "v1",
+        "scenarioId": "game_coplay",
+        "frames": 1800,
+        "dt": 0.016666666666666666,
+        "lowPower": false,
+        "restarts": 0,
+        "stats": {
+          "frames": 1800,
+          "meanMs": 1.0344,
+          "p50Ms": 1,
+          "p95Ms": 1.3,
+          "p99Ms": 1.9,
+          "maxMs": 7.1
+        }
+      }
+    ],
+    "renderOnlyStats": {
+      "frames": 600,
+      "meanMs": 0.8668,
+      "p50Ms": 0.8,
+      "p95Ms": 1.2,
+      "p99Ms": 1.5,
+      "maxMs": 2.1
+    },
+    "realtimeV2": {
+      "version": "v2",
+      "scenarioId": "game_coplay",
+      "durationMs": 8016.4,
+      "effectiveFps": 60,
+      "frameInterval": {
+        "frames": 481,
+        "meanMs": 16.6661,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "maxMs": 16.8
+      },
+      "updateRenderCost": {
+        "frames": 481,
+        "meanMs": 1.447,
+        "p50Ms": 1.4,
+        "p95Ms": 1.8,
+        "p99Ms": 2.4,
+        "maxMs": 5.9
+      },
+      "framesOver25ms": 0
+    },
+    "realtimeV2Anime": {
+      "version": "v2",
+      "scenarioId": "anime_coview",
+      "durationMs": 8016.4,
+      "effectiveFps": 60,
+      "frameInterval": {
+        "frames": 481,
+        "meanMs": 16.6661,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "maxMs": 16.8
+      },
+      "updateRenderCost": {
+        "frames": 481,
+        "meanMs": 1.3351,
+        "p50Ms": 1.3,
+        "p95Ms": 1.7,
+        "p99Ms": 2,
+        "maxMs": 2.4
+      },
+      "framesOver25ms": 0
+    },
+    "realtimeV1": {
+      "version": "v1",
+      "scenarioId": "game_coplay",
+      "durationMs": 8016.3,
+      "effectiveFps": 60,
+      "frameInterval": {
+        "frames": 481,
+        "meanMs": 16.6659,
+        "p50Ms": 16.7,
+        "p95Ms": 16.7,
+        "p99Ms": 16.8,
+        "maxMs": 16.8
+      },
+      "updateRenderCost": {
+        "frames": 481,
+        "meanMs": 1.1121,
+        "p50Ms": 1.1,
+        "p95Ms": 1.5,
+        "p99Ms": 1.7,
+        "maxMs": 6.8
+      },
+      "framesOver25ms": 0
+    },
+    "lifecycle": {
+      "lowPowerToggleAdvancedTime": 0.1,
+      "pausedTimeDelta": 0,
+      "pausedFlag": true,
+      "resumedTimeDelta": 0.05,
+      "stoppedTimeDelta": 0,
+      "stoppedFlag": true
+    }
+  }
+}

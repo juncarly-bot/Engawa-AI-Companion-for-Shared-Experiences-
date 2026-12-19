@@ -1,0 +1,152 @@
+{
+  "schema": "engawa-animation-phase2-research-state-v1",
+  "phase": "character-animation-engine-phase2",
+  "updatedAt": "2026-12-20",
+  "branch": "feature/character-animation-engine-v2",
+  "pushDestination": "origin/feature/character-animation-engine-v2",
+  "baseCommits": {
+    "phase14UnifiedCompanion": "9b9745e96f0a9539ba8987e569b0092eb11f888f",
+    "phase1CharacterAnimationEngine": "6cfc0c42fe89d6d7e3efa8c6038bbd023006fd2e",
+    "mergeCommit": "e81ea0e"
+  },
+  "commits": {
+    "implementationCommit": "PENDING_COMMIT_A",
+    "docsMetadataCommit": "see git log -1"
+  },
+  "scopeCompliance": {
+    "independentClone": true,
+    "mainModified": false,
+    "phase14BranchModified": false,
+    "otherBranchesOrTagsModified": false,
+    "forcePush": false,
+    "paidApiCalls": 0,
+    "gpuUsed": false,
+    "emulatorUsed": false,
+    "realDeviceAvailable": false,
+    "newAssetsOrPaidMaterials": 0,
+    "existing53ActionIdsPreserved": true,
+    "productDefaultRendererChanged": false,
+    "museOverlayWebpMascotCharacterPackChanged": false
+  },
+  "catalog": {
+    "styles": 27,
+    "actionDefinitions": 54,
+    "legacyActionIds": 53,
+    "extraActionAlias": "sad_extra",
+    "channelsBase": 8,
+    "emotionSpecs": 20,
+    "emotionPhases": 6,
+    "humorRoutines": 10,
+    "demoScenarios": [
+      { "id": "game_coplay", "title": "A. ゲーム共同プレイ", "seconds": 38, "events": 21 },
+      { "id": "anime_coview", "title": "B. アニメ共同鑑賞", "seconds": 40, "events": 19 },
+      { "id": "study_focus", "title": "C. 勉強共同体験", "seconds": 38, "events": 18 },
+      { "id": "humor_inside_joke", "title": "D. ユーモア・内輪ネタ", "seconds": 34, "events": 19 }
+    ],
+    "priority": { "EMERGENCY": 100, "ROUTINE": 55, "EMOTION": 50, "ACTION": 40, "AMBIENT": 10 }
+  },
+  "implementation": {
+    "js": ["character-animation-engine/engine.js", "character-animation-engine/template.html", "character-animation-engine/demo_runner_template.html"],
+    "javaMovedToApp": [
+      "engawa/app/src/main/java/dev/engawa/anim/CharacterRigState.java",
+      "engawa/app/src/main/java/dev/engawa/anim/Action53Bridge.java",
+      "engawa/app/src/main/java/dev/engawa/anim/CanvasAdapter.java",
+      "engawa/app/src/main/java/dev/engawa/anim/EngawaCharacterRenderer.java"
+    ],
+    "javaNew": [
+      "engawa/app/src/main/java/dev/engawa/anim/EmotionDynamics.java",
+      "engawa/app/src/main/java/dev/engawa/anim/HumorRoutines.java",
+      "engawa/app/src/main/java/dev/engawa/anim/MotionHash.java",
+      "engawa/app/src/main/java/dev/muse/plus/CharacterAnimationFlags.java",
+      "engawa/app/src/main/java/dev/muse/plus/CharacterAnimationPhase14Adapter.java"
+    ],
+    "flags": {
+      "master": "characterAnimationV2",
+      "sub": ["characterAnimationLayeredMotion", "characterAnimationEmotionDynamics", "characterAnimationHumor"],
+      "default": "LEGACY",
+      "releaseBehavior": "always LEGACY (fail closed)"
+    }
+  },
+  "tests": {
+    "jvm": { "total": 664, "passed": 664, "failed": 0, "errors": 0, "skipped": 0, "classes": 124 },
+    "newJvm": { "total": 41, "passed": 41, "breakdown": { "CharacterRigStateTest": 14, "EmotionDynamicsTest": 6, "HumorRoutinesTest": 6, "EngawaCharacterRendererTest": 5, "CharacterAnimationPhase14AdapterTest": 10 } },
+    "js": { "file": "character-animation-engine/tests/engine_v2.test.mjs", "passed": 12, "failed": 0 },
+    "uiSmoke": { "file": "character-animation-engine/tests/ui_smoke.mjs", "exceptions": 0, "scenarioButtons": 4, "routineOptions": 10 },
+    "standaloneEngineTest": "PASS (27 styles, 54 action defs, 8 channels, 36s render 5396 draw ops)",
+    "lint": { "errors": 0, "warnings": 40 },
+    "assembleDebug": {
+      "status": "SUCCESS",
+      "apkBytes": 108936069,
+      "phase14ApkBytes": 108870533,
+      "deltaBytes": 65536,
+      "deltaPercent": 0.0602,
+      "sha256": "c788a530af4cea3df1df2febdc633548fe8ee4f82c7a97b94bf2e988b9d582c5"
+    }
+  },
+  "demos": {
+    "directory": "character-animation-engine/demos/phase2",
+    "totalBytes": 47941601,
+    "capture": "headless Edge 159 CDP, actual JS engine Canvas2D 640x640, v2 24fps, legacy 12fps, captions/background composited outside engine",
+    "items": [
+      { "id": "game_coplay", "v2Mp4Seconds": 37.96, "legacyMp4Seconds": 37.92, "compareMp4Seconds": 38.0, "v2Frames": 911, "legacyFrames": 455 },
+      { "id": "anime_coview", "v2Mp4Seconds": 39.96, "legacyMp4Seconds": 39.92, "compareMp4Seconds": 40.0, "v2Frames": 959, "legacyFrames": 479 },
+      { "id": "study_focus", "v2Mp4Seconds": 37.96, "legacyMp4Seconds": 37.92, "compareMp4Seconds": 38.0, "v2Frames": 911, "legacyFrames": 455 },
+      { "id": "humor_inside_joke", "v2Mp4Seconds": 33.96, "legacyMp4Seconds": 33.92, "compareMp4Seconds": 34.0, "v2Frames": 815, "legacyFrames": 407 }
+    ],
+    "pythonApproximationLegacyGif": "demo_coviewing_36s.gif (not actual engine capture; not used as Phase 2 evidence)"
+  },
+  "performance": {
+    "java": {
+      "harness": "character-animation-engine/perf/CharacterAnimationPerf.java",
+      "result": "character-animation-engine/measurements/java_perf.json",
+      "virtualRuns": 5,
+      "meanMsPerFrameRange": [0.00072, 0.00391],
+      "lipSyncConflicts": 0,
+      "invalidActions": 0,
+      "allFinite": true,
+      "allocationBytesPerFrame": 448.26,
+      "actionStartLatencyP50Ms": 0.0065,
+      "note": "JVM + mock CanvasAdapter, not device pixels"
+    },
+    "edge": {
+      "result": "character-animation-engine/measurements/edge_perf.json",
+      "browser": "Edg/159.0.4402.55 headless, --disable-gpu software Canvas 2D 640x640",
+      "v2MeanMsPerFrameRange": [1.1887, 1.4395],
+      "v2P99Range": [1.9, 3.6],
+      "v1MeanMsPerFrame": 1.0344,
+      "rafEffectiveFps": 60,
+      "framesOver25ms": 0,
+      "lifecycle": { "pauseFreezes": true, "stopFreezes": true, "lowPowerAdvances": true }
+    },
+    "memory": {
+      "result": "character-animation-engine/measurements/edge_memory.json",
+      "v2HeapGrowthMBOver2400Frames": 0.41,
+      "v1HeapGrowthMBOver2400Frames": 0.15,
+      "note": "headless Edge JS heap after GC, includes embedded assets page"
+    }
+  },
+  "newArtRequiredForFuture": [
+    "Hand/arm gestures for humor routines (hands on hips, finger point, hand chop tsukkomi, hiding mouth, shrugging, fist pump, arm crossing, scratching head)",
+    "Manga symbols (ellipsis bubble, lightbulb, exasperated mark, sweat drop, gloom background, sigh mark)"
+  ],
+  "unverifiedOrNotRun": [
+    "Android real-device rendering, FPS, thermal, battery, memory, touch, startup",
+    "Shared emulator tests (not authorized; zero use)",
+    "Android instrumented tests (androidTest)",
+    "Release build and signed APK",
+    "Human evaluation of naturalness/humor/emotion",
+    "JS vs Java full frame-by-frame numeric parity",
+    "Multi-hour browser heap stability",
+    "Adapter wiring into product renderer (MuseOverlay/WebpMascot/CharacterPack)"
+  ],
+  "documents": {
+    "required16": [
+      "FINAL_ANIMATION_REPORT.md", "EXISTING_ANIMATION_AUDIT.md", "OSS_ANIMATION_COMPARISON.md", "ANIMATION_ADOPTION_MATRIX.csv",
+      "ANIMATION_ARCHITECTURE.md", "CHARACTER_MOTION_CATALOG.md", "EMOTION_TO_MOTION_REPORT.md", "NONVERBAL_HUMOR_REPORT.md",
+      "PERFORMANCE_REPORT.md", "PHASE14_INTEGRATION_HANDOFF.md", "VIDEO_DEMO_GUIDE.md", "FAILURE_CASES.json",
+      "LICENSE_AUDIT.md", "REPRODUCE.md", "PROGRESS.md", "RESEARCH_STATE.json"
+    ],
+    "directory": "character-animation-engine/",
+    "readmeLinksDemosCheckMethodCompleteness": true
+  }
+}

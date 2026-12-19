@@ -2,6 +2,7 @@ package dev.engawa.anim;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -19,6 +20,8 @@ public final class Action53Bridge {
     ) {}
 
     public static final Map<String, ActionDef> ACTIONS;
+    /** The 53 unique legacy animation IDs represented by the 54 definitions (excludes the extra sad alias). */
+    public static final List<String> LEGACY_53_IDS;
     static {
         Map<String, ActionDef> m = new LinkedHashMap<>();
         add(m, "pet", "base", Mode.RIG_CONTINUOUS, "blush", 0.9, 0, -3, 4, 0, 0, 0.7);
@@ -76,7 +79,12 @@ public final class Action53Bridge {
         add(m, "lifted", "extra", Mode.PASSTHROUGH_ORIGINAL, "surprise", 0.9, 0, -10, 0, 0, 0, 0.9);
         add(m, "clap", "extra", Mode.RIG_CONTINUOUS, "happy", 0.95, 2, -4, 0, 0, 0, 0.6);
         ACTIONS = Collections.unmodifiableMap(m);
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (String key : m.keySet()) if (!"sad_extra".equals(key)) ids.add(key);
+        LEGACY_53_IDS = Collections.unmodifiableList(ids);
     }
+
+    public static List<String> legacy53Ids() { return LEGACY_53_IDS; }
 
     private static void add(Map<String, ActionDef> m, String id, String pack, Mode mode,
                             String emotion, double power,
