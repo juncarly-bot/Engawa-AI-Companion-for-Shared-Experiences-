@@ -4,7 +4,7 @@
   "base_commit": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
   "base_ref": "feature/phase9-cognition",
   "worktree": "Engawa-dynamic-world-lab",
-  "content_commit": "PENDING_CONTENT_COMMIT",
+  "content_commit": "1f5669032fcc10eff976e651900b0e05d5c132c0",
   "metadata_commit_note": "This file and SHA256SUMS.txt are committed in the final metadata commit. content_commit is the immediately preceding research-content commit (all deliverables except COMMIT_METADATA.json and checksum refreshes). Verified via git log -1 / git ls-remote origin research/dynamic-world-belief-lab after push.",
   "references": {
     "stage7": "3c7b11402918d754f870baec31c1290b8d9d4330",

@@ -3,6 +3,7 @@
 - ブランチ: `research/dynamic-world-belief-lab`（worktree `Engawa-dynamic-world-lab`）
 - 起点: `19bef4615dfadc61d0ce61494bfcbe2c0b885066`（Phase 9 `feature/phase9-cognition`）
 - 状態: **研究完了（コミット・push 済み。Android 本体未統合）**
+- 研究コンテンツコミット: `1f5669032fcc10eff976e651900b0e05d5c132c0`（メタデータコミットで `COMMIT_METADATA.json`・チェックサムを確定）
 
 ## タイムライン（2026-12-19, JST）
 

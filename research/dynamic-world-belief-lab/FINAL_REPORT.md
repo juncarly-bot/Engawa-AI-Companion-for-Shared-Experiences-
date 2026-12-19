@@ -97,5 +97,6 @@ python -X utf8 scripts\update_checksums.py
 python -X utf8 scripts\update_checksums.py --check
 ```
 
-- 研究コンテンツのコミットハッシュ・検証結果は `COMMIT_METADATA.json`、`PROGRESS.md`、`RESEARCH_STATE.json`、`results/verification_report.json` を参照。
+- 研究コンテンツコミット: `1f5669032fcc10eff976e651900b0e05d5c132c0`（本メタデータコミットで `COMMIT_METADATA.json`・`SHA256SUMS.txt` を確定）。
+- 検証結果は `COMMIT_METADATA.json`、`PROGRESS.md`、`RESEARCH_STATE.json`、`results/verification_report.json` を参照。
 - 全成果物の SHA-256 は `SHA256SUMS.txt`（ルート）と `results/SHA256SUMS.txt`（results 配下）に記録。
