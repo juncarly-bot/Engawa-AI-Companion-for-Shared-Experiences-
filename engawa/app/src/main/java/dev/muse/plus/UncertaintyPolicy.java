@@ -15,13 +15,17 @@ final class UncertaintyPolicy {
 
     record Signals(boolean identityUnknown, boolean speakerUnknown, boolean screenUnavailable, boolean audioUnavailable,
                    boolean apiStale, boolean subtitleContradiction, boolean futureUnknown, boolean unverifiedModel,
-                   boolean lowConfidence, Truth truth) {
+                   boolean lowConfidence, boolean heuristicInference, Truth truth) {
         static Signals none(Truth truth) {
-            return new Signals(false, false, false, false, false, false, false, false, false, truth);
+            return new Signals(false, false, false, false, false, false, false, false, false, false, truth);
         }
         Signals state(boolean id, boolean sp, boolean scr, boolean aud, boolean api, boolean sub, boolean fut,
                       boolean model, boolean low) {
-            return new Signals(id, sp, scr, aud, api, sub, fut, model, low, truth);
+            return new Signals(id, sp, scr, aud, api, sub, fut, model, low, heuristicInference, truth);
+        }
+        Signals withHeuristicInference() {
+            return new Signals(identityUnknown, speakerUnknown, screenUnavailable, audioUnavailable, apiStale,
+                    subtitleContradiction, futureUnknown, unverifiedModel, lowConfidence, true, truth);
         }
         Signals withScreenUnavailable() { return state(identityUnknown, speakerUnknown, true, audioUnavailable, apiStale, subtitleContradiction, futureUnknown, unverifiedModel, lowConfidence); }
         Signals withAudioUnavailable() { return state(identityUnknown, speakerUnknown, screenUnavailable, true, apiStale, subtitleContradiction, futureUnknown, unverifiedModel, lowConfidence); }
@@ -56,9 +60,13 @@ final class UncertaintyPolicy {
         if (s.futureUnknown()) reasons.add("future_unknown");
         if (s.unverifiedModel()) reasons.add("unverified_model");
         if (s.lowConfidence()) reasons.add("low_confidence");
+        if (s.heuristicInference()) reasons.add("heuristic_inference");
         boolean hard = s.screenUnavailable() || s.subtitleContradiction() || s.apiStale() || s.futureUnknown()
                 || s.unverifiedModel();
-        boolean soft = s.audioUnavailable() || s.identityUnknown() || s.speakerUnknown() || s.lowConfidence();
+        // F-010: rule-derived packet interpretations (eventType/outcome/emotion) are heuristic even when confidence is
+        // high; they may never become confirmed memory on their own.
+        boolean soft = s.audioUnavailable() || s.identityUnknown() || s.speakerUnknown() || s.lowConfidence()
+                || s.heuristicInference();
         Level level = hard ? Level.ABSTAIN : soft ? Level.UNCERTAIN : Level.CERTAIN;
         boolean abstainSpeech = hard || s.identityUnknown() || s.speakerUnknown();
         boolean allowFact = !hard && !soft && (s.truth() == Truth.OBSERVED || s.truth() == Truth.USER_STATED);
@@ -79,6 +87,9 @@ final class UncertaintyPolicy {
         if (apiStale) s = s.withApiStale();
         if (packet != null && packet.abstainDueToConflict()) s = s.withSubtitleContradiction();
         if (packet != null && packet.uncertainty() >= .75) s = s.withLowConfidence();
+        // Every packet event/outcome/emotion is computed by on-device heuristics (OCR rules etc.). Its raw facts are
+        // observations, but its interpretation must stay unconfirmed: allowConfirmedMemory() is blocked below.
+        if (packet != null && !packet.abstainDueToConflict()) s = s.withHeuristicInference();
         return s;
     }
 

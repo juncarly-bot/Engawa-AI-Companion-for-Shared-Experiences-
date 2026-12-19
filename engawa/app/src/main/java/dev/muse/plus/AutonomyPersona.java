@@ -29,10 +29,14 @@ final class AutonomyPersona {
             new Prior("coffee_vs_tea", 0.40, "お茶への愛着は強いが、相手の好みを否定せず香りや場の違いも楽しむため"),
             new Prior("strict_spoiler_free", 0.75, "未視聴の展開を先に明かさず一緒に驚きを味わいたいと考えるため"));
 
-    /** 16 base + 37 expansion clip definitions ("sad" is in both), as in manifest-light.json and manifest-expansion.json. */
+    /**
+     * 16 base + 38 expansion clip definitions ("sad" is intentionally in both) = 53 unique shipped animation ids,
+     * matching manifest-light.json and manifest-expansion.json. Phase 10 F-008 added the missing 53rd clip "clap"
+     * so the documented count and the unique id count agree.
+     */
     static final List<String> BASE_ANIMATIONS = List.of("idle_alive", "interesting", "laugh", "lose", "music", "pet", "read",
             "rest", "sad", "sleep", "stretch", "surprise", "tea", "tense", "walk", "win");
-    static final List<String> EXPANSION_ANIMATIONS = List.of("angry", "angry_big", "book_react", "book_sad", "cry",
+    static final List<String> EXPANSION_ANIMATIONS = List.of("angry", "angry_big", "book_react", "book_sad", "clap", "cry",
             "curious_lean", "dance", "dance_excited", "debate", "emotional_silence", "explain", "frustrated", "head_bob",
             "head_shake", "hide_peek", "laugh_hard", "laugh_shoulder", "lifted", "look_around", "moved", "music_end",
             "nervous", "nod", "pet_shy", "realization", "sad", "scared_watch", "sit_down", "stand_up", "startled",

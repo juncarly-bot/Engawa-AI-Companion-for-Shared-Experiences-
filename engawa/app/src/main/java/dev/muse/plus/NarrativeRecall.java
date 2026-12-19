@@ -64,14 +64,27 @@ final class NarrativeRecall {
 
     private static long now(Item item) { return Math.max(item.wall(), 0); }
 
-    /** Removes the least valuable 5% of unprotected items. */
+    /**
+     * Removes the least valuable 5% of items. Unprotected items are chosen first; if the protected work alone (or
+     * mostly) fills the pool, the least valuable protected items are evicted too so the capacity stays a hard bound
+     * (F-003: a single protected work must not grow without limit).
+     */
     private void evict(long now) {
+        Comparator<Item> value = Comparator.comparingDouble(it -> it.importance() / 100.0 + (it.approved() ? .5 : 0)
+                + Math.pow(.5, Math.max(0, now - it.wall()) / (30 * 86400000.0)));
         List<Item> order = new ArrayList<>();
-        for (Item it : items.values()) if (!it.work().equals(protectedWork) || protectedWork.isEmpty()) order.add(it);
-        order.sort(Comparator.comparingDouble(it -> it.importance() / 100.0 + (it.approved() ? .5 : 0)
-                + Math.pow(.5, Math.max(0, now - it.wall()) / (30 * 86400000.0))));
+        List<Item> protectedItems = new ArrayList<>();
+        for (Item it : items.values()) {
+            if (!protectedWork.isEmpty() && it.work().equals(protectedWork)) protectedItems.add(it);
+            else order.add(it);
+        }
+        order.sort(value);
+        protectedItems.sort(value);
+        order.addAll(protectedItems);
         int drop = Math.max(1, capacity / 20);
         for (int i = 0; i < Math.min(drop, order.size()); i++) remove(order.get(i).id());
+        // A single put can only add one item, but keep the bound exact even if capacity() was lowered.
+        while (items.size() > capacity && !order.isEmpty()) remove(order.get(0).id());
     }
 
     void remove(long id) {

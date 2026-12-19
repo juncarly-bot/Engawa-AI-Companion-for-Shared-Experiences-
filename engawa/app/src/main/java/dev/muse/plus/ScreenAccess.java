@@ -58,7 +58,14 @@ public final class ScreenAccess extends AccessibilityService {
     private boolean chinese;
     private long lastCapture;
     private boolean captureInFlight;
+    private long privacyGenerationSeen = -1;
     private final Handler main = new Handler(Looper.getMainLooper());
+
+    /** Phase 10 privacy audit: called whenever permissions/consent change or the foreground app switches. */
+    void invalidatePrivacyCaches() {
+        // Caches added by the runtime efficiency work (OCR reuse, playbackSafe, grid buffers) are cleared here.
+        lastCapture = 0;
+    }
 
     @Override protected void onServiceConnected() { active = this; }
     @Override public void onInterrupt() { MuseOverlay.screenInterrupted(); }
@@ -171,10 +178,29 @@ public final class ScreenAccess extends AccessibilityService {
         return t==null ? "" : t.app();
     }
 
+    /** Phase 10 F-007: fail closed when the foreground package is an enabled keyboard/IME. */
+    private boolean isInputMethodPackage(String pkg) {
+        try {
+            var imm = getSystemService(android.view.inputmethod.InputMethodManager.class);
+            if (imm == null) return true;
+            for (var info : imm.getEnabledInputMethodList()) if (pkg.equals(info.getPackageName())) return true;
+            for (var info : imm.getInputMethodList()) if (pkg.equals(info.getPackageName())) return true;
+            return false;
+        } catch (RuntimeException cannotClassify) {
+            return true; // safety classification impossible: do not capture
+        }
+    }
+
     private Target target() {
         PowerManager power = getSystemService(PowerManager.class);
         if (!power.isInteractive() || getSystemService(KeyguardManager.class).isKeyguardLocked()) return null;
         Store store = Store.get(this);
+        long generation = store.privacyGeneration();
+        if (generation != privacyGenerationSeen) {
+            privacyGenerationSeen = generation;
+            invalidatePrivacyCaches();
+        }
+        if (!store.flag("observe")) return null;
         var windows = getWindows();
         // A display capture can include the IME and its private suggestions.
         for (var window : windows) if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null;
@@ -184,6 +210,8 @@ public final class ScreenAccess extends AccessibilityService {
             if (root == null || root.getPackageName() == null) continue;
             String pkg = root.getPackageName().toString();
             if (pkg.equals(getPackageName())) return null;
+            if (isInputMethodPackage(pkg)) return null;
+            // Missing/null/unknown package names fail closed (Rules.permittedPackage returns false).
             if (!store.permitted(pkg)) return null;
             return new Target(window.getId(), pkg);
         }

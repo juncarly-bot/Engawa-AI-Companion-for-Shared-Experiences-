@@ -1265,6 +1265,37 @@
       "loop": false,
       "interruptible": false,
       "returnTo": "idle"
+    },
+    "clap": {
+      "event": "celebrate",
+      "emotion": "joy",
+      "intensity": 2,
+      "phases": [
+        {
+          "phase": "anticipation",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 250
+        },
+        {
+          "phase": "peak",
+          "asset": "expansion:poses/clap.webp",
+          "durationMs": 900,
+          "transform": "bob -8px x2 layer layers/sparkle.webp"
+        },
+        {
+          "phase": "afterglow",
+          "asset": "existing:expressions/happy.webp",
+          "durationMs": 300
+        },
+        {
+          "phase": "return",
+          "asset": "existing:expressions/idle.webp",
+          "durationMs": 400
+        }
+      ],
+      "loop": false,
+      "interruptible": true,
+      "returnTo": "idle"
     }
   },
   "notes": [

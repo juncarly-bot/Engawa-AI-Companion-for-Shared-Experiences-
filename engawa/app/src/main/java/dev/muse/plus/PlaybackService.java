@@ -58,7 +58,11 @@ public final class PlaybackService extends Service {
                 overlay!=null && overlay.audioAllowed(app),
                 checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED);
     }
-    private boolean allowed(){ return PlaybackGate.allowed(inputs()); }
+    private boolean allowed(){
+        // F-007: playback capture is only for the currently permitted foreground app; permission changes fail closed.
+        if(app==null || app.isEmpty() || !Store.get(this).permitted(app))return false;
+        return PlaybackGate.allowed(inputs());
+    }
     private void pause(){
         running=false;session.stop();
         echoGuard.reset();echoDecision=null;
@@ -83,6 +87,7 @@ public final class PlaybackService extends Service {
     }
     private boolean bind(String candidate){
         try {
+            if(candidate==null || candidate.isBlank() || !Store.get(this).permitted(candidate))return false;
             int uid=getPackageManager().getPackageUid(candidate,0);
             String[] names=getPackageManager().getPackagesForUid(uid);
             if(uid==android.os.Process.myUid() || names==null || names.length!=1 || !candidate.equals(names[0]))return false;
@@ -97,6 +102,7 @@ public final class PlaybackService extends Service {
         if(MuseOverlay.active==null || !Store.get(this).flag("observe")){shutdown();stopSelf();return;}
         var access=ScreenAccess.active;
         String next=access==null?"":access.foregroundApp();
+        if(!next.isEmpty() && !Store.get(this).permitted(next))next="";
         if(!app.equals(next)){
             if(running)pause();
             if(!app.isEmpty())MuseOverlay.active.clearAudio();

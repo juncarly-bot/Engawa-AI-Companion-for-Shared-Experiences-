@@ -107,8 +107,20 @@ final class MemoryArchive {
     }
     private void load() {
         Set<Long> saved = new HashSet<>();
-        for (String id : parseIds(store.read(TOMBS))) try { saved.add(Long.parseLong(id)); } catch (NumberFormatException ignored) {}
+        long maxTombstone = 0;
+        for (String id : parseIds(store.read(TOMBS))) try {
+            long parsed = Long.parseLong(id);
+            saved.add(parsed);
+            maxTombstone = Math.max(maxTombstone, parsed);
+        } catch (NumberFormatException ignored) {}
         tombstones.addAll(saved);
+        // F-002: nextId is monotonic. It must never fall back to the highest live id, because the newest rows may have
+        // been tombstoned. Old archives without next_id remain compatible: tombstone ids give the same lower bound.
+        nextId = Math.max(nextId, maxTombstone + 1);
+        String meta = store.read(META);
+        if (meta != null && !meta.isBlank()) try {
+            nextId = Math.max(nextId, new JSONObject(meta).optLong("next_id", 1));
+        } catch (Exception ignored) {}
         String blob = store.read(BLOB);
         if (blob == null || blob.isBlank()) return;
         try {
@@ -122,6 +134,7 @@ final class MemoryArchive {
                 salient.put(item.id(), item.body() + " " + item.work() + " " + item.person(), entities(item));
                 nextId = Math.max(nextId, item.id() + 1);
             }
+            nextId = Math.max(nextId, maxTombstone + 1);
             rebuildActive();
             compressedBytes = blob.length();
         } catch (Exception broken) {
@@ -149,7 +162,14 @@ final class MemoryArchive {
         return out;
     }
 
-    private void writeTombstones() { store.write(TOMBS, ids(tombstones)); }
+    private void writeTombstones() { store.write(TOMBS, ids(tombstones)); writeMeta(all.size()); }
+
+    private void writeMeta(int count) {
+        try {
+            store.write(META, new JSONObject().put("version", 1).put("count", count).put("next_id", nextId)
+                    .put("updated", System.currentTimeMillis()).toString());
+        } catch (org.json.JSONException impossible) { throw new IllegalStateException(impossible); }
+    }
 
     /** Deletes a row by id at the persistence layer without loading the archive; reload filters it out. */
     static void markDeleted(NarrativeMemory.Persistence store, long id) {
@@ -161,9 +181,17 @@ final class MemoryArchive {
 
     synchronized long add(Item raw) {
         if (raw == null || raw.body().isBlank() || raw.deleted()) return -1;
-        Item item = raw.id() > 0 ? raw : new Item(nextId++, raw.kind(), raw.body(), raw.source(), raw.work(),
-                raw.person(), raw.updated(), raw.weight(), raw.confidence(), raw.mediaMs(), raw.importance(), false,
-                raw.validTo());
+        Item item;
+        if (raw.id() > 0) {
+            item = raw;
+            if (tombstones.contains(item.id())) return -1;
+        } else {
+            // Auto-assigned ids skip tombstones and live rows, so a deletion can never block the next save.
+            long id;
+            do { id = nextId++; } while (tombstones.contains(id) || all.containsKey(id));
+            item = new Item(id, raw.kind(), raw.body(), raw.source(), raw.work(), raw.person(), raw.updated(),
+                    raw.weight(), raw.confidence(), raw.mediaMs(), raw.importance(), false, raw.validTo());
+        }
         nextId = Math.max(nextId, item.id() + 1);
         if (tombstones.contains(item.id())) return -1;
         Long existing = keys.get(item.key());
@@ -286,7 +314,13 @@ final class MemoryArchive {
         LinkedHashMap<Long, Item> pool = new LinkedHashMap<>();
         List<String> entities = new ArrayList<>();
         for (Item item : active.values()) if (f.accepts(item)) pool.put(item.id(), item);
-        List<Long> candidates = new ArrayList<>(salient.candidates(query, entities, REHYDRATE_TOP * 3));
+        List<Long> candidates = new ArrayList<>();
+        // F-011: only candidates that survive the work/person/media filter can be rehydrated; if every salient
+        // candidate belongs to another work, the fallback scan must still run for archived rows of the requested work.
+        for (long id : salient.candidates(query, entities, REHYDRATE_TOP * 3)) {
+            Item item = all.get(id);
+            if (item != null && f.accepts(item) && !pool.containsKey(id)) candidates.add(id);
+        }
         boolean fallbackScan = candidates.isEmpty();
         if (fallbackScan) {
             String[] words = NarrativeMemory.prefilterWords(query).toArray(new String[0]);
@@ -330,11 +364,14 @@ final class MemoryArchive {
         java.util.Set<String> counterTokens = new java.util.HashSet<>();
         for (String token : MemorySalientIndex.tokens(query, entities))
             if (token.startsWith("counter:")) counterTokens.add(token);
+        // F-011: the counter hard-gate applies to counter/number-only queries ("3人", "千年前"). A mixed query that
+        // also carries ordinary content words ("千年前 海辺 手紙") must not discard rows matching those words.
+        boolean counterConstraint = !counterTokens.isEmpty() && counterOnlyQuery(query);
         double maxRaw = raw.values().stream().mapToDouble(Double::doubleValue).max().orElse(1);
         int terms = MemoryIndex.effectiveTerms(query);
         List<Hit> hits = new ArrayList<>();
         for (Item item : pool.values()) {
-            if (!counterTokens.isEmpty() && !salient.hasAny(item.id(), counterTokens)) continue;
+            if (counterConstraint && !salient.hasAny(item.id(), counterTokens)) continue;
             double bm25 = raw.getOrDefault(item.id(), 0.0);
             double lex = bm25 > 0 ? .5 * MemoryIndex.normalize(bm25, terms) + .5 * bm25 / Math.max(1e-9, maxRaw) : 0;
             double sal = Math.min(1.0, salientHits.getOrDefault(item.id(), 0.0) / 4.0);
@@ -353,6 +390,22 @@ final class MemoryArchive {
         return new ArrayList<>(hits.subList(0, Math.min(max, hits.size())));
     }
 
+    /** True when the query consists only of digits/kanji numerals, counters and separators. */
+    private static boolean counterOnlyQuery(String query) {
+        if (query == null) return true;
+        String s = java.text.Normalizer.normalize(query, java.text.Normalizer.Form.NFKC);
+        String kanji = "零〇一二三四五六七八九十百千万億";
+        String counters = "人個回話章円秒分年度匹枚本冊時歳台件つ割倍階点文字羽頭着杯ページ";
+        for (int i = 0; i < s.length(); ) {
+            int cp = s.codePointAt(i);
+            i += Character.charCount(cp);
+            if (Character.isDigit(cp) || Character.isWhitespace(cp) || !Character.isLetterOrDigit(cp)) continue;
+            if (cp <= 0xFFFF && (kanji.indexOf((char) cp) >= 0 || counters.indexOf((char) cp) >= 0)) continue;
+            return false;
+        }
+        return true;
+    }
+
     private void recordTiming(long start) {
         lastSearchNanos = System.nanoTime() - start;
         maxSearchNanos = Math.max(maxSearchNanos, lastSearchNanos);
@@ -366,8 +419,7 @@ final class MemoryArchive {
             byte[] compressed = gzip(rows.toString().getBytes(StandardCharsets.UTF_8));
             String blob = Base64.getEncoder().encodeToString(compressed);
             store.write(BLOB, blob);
-            store.write(META, new JSONObject().put("version", 1).put("count", rows.length())
-                    .put("updated", System.currentTimeMillis()).toString());
+            writeMeta(rows.length());
             compressedBytes = blob.length();
             dirty = false;
             return true;

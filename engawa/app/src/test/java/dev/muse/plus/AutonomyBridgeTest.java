@@ -85,8 +85,10 @@ public class AutonomyBridgeTest {
     }
 
     @Test public void everyEngineAnimationHasAPlayableFallbackOrClip() {
-        assertEquals(53, AutonomyPersona.BASE_ANIMATIONS.size() + AutonomyPersona.EXPANSION_ANIMATIONS.size());
-        assertEquals(52, AutonomyPersona.ALL_ANIMATIONS.size());
+        // 16 base + 38 expansion entries, with "sad" present in both, gives 53 unique shipped animation ids (F-008).
+        assertEquals(54, AutonomyPersona.BASE_ANIMATIONS.size() + AutonomyPersona.EXPANSION_ANIMATIONS.size());
+        assertEquals(53, AutonomyPersona.ALL_ANIMATIONS.size());
+        assertEquals("win", AutonomyBridge.gestureCue("clap"));
         assertEquals("win", AutonomyBridge.moodEvent("happy"));
         assertEquals("interesting", AutonomyBridge.moodEvent("curious"));
         assertEquals("", AutonomyBridge.moodEvent("none"));

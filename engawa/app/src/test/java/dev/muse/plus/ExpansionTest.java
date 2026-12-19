@@ -27,7 +27,7 @@ public class ExpansionTest {
         var track=new MascotTrack(new JSONObject(new String(Files.readAllBytes(assets.resolve("manifest-light.json")),java.nio.charset.StandardCharsets.UTF_8))
                 .getJSONObject("sourceManifest").getJSONObject("animations"));
         track.expansion=new Expansion(new JSONObject(new String(Files.readAllBytes(spec),java.nio.charset.StandardCharsets.UTF_8)));
-        assertEquals(37,track.expansion.clips.size());
+        assertEquals(38,track.expansion.clips.size());
         for(var entry:track.expansion.clips.entrySet()){
             var clip=entry.getValue();
             assertTrue(track.preview(entry.getKey(),100));

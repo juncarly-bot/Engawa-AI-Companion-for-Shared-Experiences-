@@ -691,7 +691,7 @@ public final class MuseOverlay extends Service {
                 speaking || autoVoice || !bubble.isEmpty(),life.action()==LifeEngine.Action.SLEEP,
                 conserveObservationPower(),!atHome,screenChange.kind()==ScreenChangeAnalyzer.Kind.STATIC,
                 awareness.mediaDialogue(now),awareness.tense(now),awareness.userSpeaking(now),
-                outcome!=PerceptionRules.Outcome.NONE,salientAudio || (vadState.available() && vadState.speech()),
+                outcome!=PerceptionRules.Outcome.NONE,audioPacing.salient() || (vadState.available() && vadState.speech()),
                 sceneChanged,textChanged,numberChanged));
         if(motion==null)return;
         if(motion.peek())posture.peek(SystemClock.elapsedRealtime());
@@ -1226,13 +1226,14 @@ public final class MuseOverlay extends Service {
         }
     }
     private long soundAt=-100000, tenseUntil, userAt=-100000;
-    private boolean salientAudio;
+    private final AudioPacing audioPacing = new AudioPacing();
     boolean audioAllowed(String app){
         return eligible() && SystemClock.uptimeMillis()-userAt>12000 && !PhoneTools.running() && ScreenAccess.active.playbackSafe(app);
     }
     final Cognition cognition=new Cognition();
     private void bindEvidence(String app){cognition.bind(app,store.text("workTitle",""));}
     void acoustic(String app,long at,java.util.List<AcousticEvents.Hit> hits){
+        if (store == null || !store.permitted(app)) return;
         bindEvidence(app);
         var trusted=hits==null?null:hits.stream().filter(AcousticEvents.Hit::strong).toList();
         if(hits!=null && !hits.isEmpty()){
@@ -1282,7 +1283,7 @@ public final class MuseOverlay extends Service {
         awareness.sensor("再生音", false, "停止");
         session.bind("","",0);
         memoryCandidate="";
-        soundAt=-100000; tenseUntil=0; salientAudio=false;
+        soundAt=-100000; tenseUntil=0; audioPacing.reset();
         cancelObservation();
     }
     private long musicUntil;
@@ -1290,6 +1291,7 @@ public final class MuseOverlay extends Service {
     // Silero VAD v5 (research Tier 1A). Unavailable keeps the -49 dB energy gate; never a fact about emotion.
     private volatile SileroVadGate.State vadState=SileroVadGate.State.unavailable();
     void vad(String app,long at,SileroVadGate.State state){
+        if (store == null || !store.permitted(app)) return;
         if(state!=null)vadState=state;
         if(state!=null && state.available() && state.onset()){
             fastBody(new BodyReflex.Inputs(viewingStatus(),"","",false,false,true,mood.expression(),.5,
@@ -1325,7 +1327,7 @@ public final class MuseOverlay extends Service {
         boolean conserve=power.isPowerSaveMode() || batteryLow;
         boolean thermal=power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_MODERATE;
         boolean backpressure=observationJob!=null || (autonomy!=null && autonomy.busy());
-        boolean audio=cognition.salientRecently(at) || salientAudio || (vadState.available() && vadState.speech());
+        boolean audio=audioPacing.trigger(cognition.salientRecently(at), vadState.available() && vadState.speech());
         boolean visual=(cognition.lastCut() && at-lastScreenSample<2500) || (screenChangeValid && screenChange.visualTrigger());
         boolean important=cognition.highlighted(at) || (screenChangeValid && screenChange.important());
         // Static backoff is driven by Cognition's consecutive-unchanged streak (3rd/6th frames -> 10/20 s).
@@ -1393,6 +1395,7 @@ public final class MuseOverlay extends Service {
         return view;
     }
     void sound(String app,long at,SoundWindow.Cue cue){
+        if (store == null || !store.permitted(app)) return;
         if(at<musicUntil && cue.busy() && cue.db()-lastDb>4 && !awareness.mediaDialogue(at))
             gesture("music",true,(float)Math.min(1,(cue.db()-lastDb)/10));
         if(musicUntil>0 && at>musicUntil+1500 && !cue.busy() && at-soundAt>1500){
@@ -1411,11 +1414,15 @@ public final class MuseOverlay extends Service {
         if(cue.salient()){
             gesture("tense",true,.55f);
             tenseUntil=at+4000;
-            salientAudio=store.flag("audioContext");
+            audioPacing.markSalient(store.flag("audioContext"));
             schedule(app);
         }
     }
     void words(String app,long at,PlaybackWords.Result result){
+        if (store == null || !store.permitted(app) || result == null) return;
+        // Privacy audit: never propagate a spoken password / verification code into events, logs or memories.
+        if (Rules.confidential(result.text()))
+            result = new PlaybackWords.Result("", result.event(), result.startMs(), result.endMs(), result.decodedAtMs(), result.decodeMs());
         // Phase 8: use the utterance span carried by Result. Speech content belongs to [start,end] of the audio,
         // not to the later delivery time after SenseVoice decoding.
         long end=result.endMs()>0?result.endMs():at;
@@ -1431,7 +1438,7 @@ public final class MuseOverlay extends Service {
         if(!store.flag("audioContext"))return;
         if(!result.text().isBlank()){bindEvidence(app);cognition.speech(start,end);lastSpeechText=result.text();lastSpeechAt=end;}
         if(!result.text().isBlank() || !result.event().isBlank() && !result.event().equals("音楽")){
-            salientAudio=true;
+            audioPacing.markSalient(true);
             if(!main.hasCallbacks(observe) || lastContentDecision>0 &&
                     SystemClock.elapsedRealtime()-lastContentDecision>90000)schedule(app);
         }
@@ -1485,7 +1492,7 @@ public final class MuseOverlay extends Service {
         cognitionEvents.clear();previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;screenChange=ScreenChangeAnalyzer.Change.NONE;screenChangeValid=false;
         presence.reset();
         session.bind("","",0);
-        soundAt=-100000; tenseUntil=0; salientAudio=false;
+        soundAt=-100000; tenseUntil=0; audioPacing.reset();
         attentionSignals.clear();
         lastScreenSample = 0;
         atHome=false;
@@ -1496,9 +1503,15 @@ public final class MuseOverlay extends Service {
     private void schedule(String pkg) {
         if (!eligible() || PhoneTools.running()) return;
         if (!store.permitted(pkg)) {
-            if (!packageHint.isEmpty() && !ScreenAccess.active.stillOn(packageHint)) {
+            // F-007: a permission change or switch to a protected app invalidates every cache immediately. Do not keep
+            // observing the previously permitted app through a stale schedule.
+            if (!packageHint.isEmpty()) {
                 cancelObservation();
                 resetScene();
+                lastEvaluatedPackage = "";
+                lastApp = "";
+                lastHash = 0;
+                lastTextHash = 0;
             }
             return;
         }
@@ -1827,9 +1840,19 @@ public final class MuseOverlay extends Service {
         java.util.List<String> names = narrative != null && narrative.current() != null && !text.isEmpty()
                 ? NarrativeMemory.mentioned(narrative.current(), text) : java.util.List.of();
         boolean permitted = app.isEmpty() || store.permitted(app);
-        String subtitle = lower == null || lower.isBlank() || text.contains(lower.strip()) ? "" : lower.strip();
+        String safeText = text == null ? "" : text;
+        String safeLower = lower == null ? "" : lower;
+        // Fail closed: protected apps and confidential-looking text never leave this method as observations.
+        if (!permitted || (!app.isEmpty() && Rules.confidential(safeText + " " + safeLower))) {
+            permitted = false;
+            safeText = "";
+            safeLower = "";
+            audio = java.util.List.of();
+            names = java.util.List.of();
+        }
+        String subtitle = safeLower.isBlank() || safeText.contains(safeLower.strip()) ? "" : safeLower.strip();
         return new AutonomyBridge.Observation(System.currentTimeMillis(), LocalTime.now().getHour(), app, title, activity,
-                text == null ? "" : text, subtitle, hash, audio, userText, awareness.userSpeaking(now), awareness.mediaDialogue(now),
+                safeText, subtitle, hash, audio, userText, awareness.userSpeaking(now), awareness.mediaDialogue(now),
                 now < tenseUntil, permitted, AutonomyBridge.distinct(names, 4), "");
     }
 
@@ -1952,13 +1975,16 @@ public final class MuseOverlay extends Service {
             // The v3 engine decides on the device and calls the model only when it is worth it (AutonomyHost).
             lastApp = frame.app();
             lastHash = frame.hash();
+            // Runtime F1: an audio-triggered observation must consume the salient flag; otherwise AdaptiveTurbo's
+            // 1.2 s burst is re-armed on every frame forever in the real v3 autonomous path.
+            audioPacing.reset();
             scheduleReplay(viewingStatus(), 15000);
             state("観察待機中");
             return;
         }
         int textHash = Rules.sceneTextHash(frame.text());
         boolean sameScreen = frame.app().equals(lastApp) && Long.bitCount(frame.hash() ^ lastHash) < 8 && textHash == lastTextHash;
-        if (sameScreen && !salientAudio && !Rules.mayRevisitScreen(SystemClock.elapsedRealtime() - lastContentDecision)) {
+        if (sameScreen && !audioPacing.salient() && !Rules.mayRevisitScreen(SystemClock.elapsedRealtime() - lastContentDecision)) {
             callBudget.gated();
             var quiet = awareness.snapshot(SystemClock.uptimeMillis());
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), eventList(quiet), situationLine(quiet),
@@ -2010,7 +2036,7 @@ public final class MuseOverlay extends Service {
             boolean deferred = gate.local() == CompanionPolicy.Action.WAIT;
             if (deferred && !situation.userSpeaking()) callBudget.limited(); else callBudget.gated();
             // Deferred evidence (user speaking, budget) stays fresh for the next evaluation.
-            if (!deferred) { awareness.consumed(gateAt); salientAudio = false; }
+            if (!deferred) { awareness.consumed(gateAt); audioPacing.reset(); }
             String local = "端末内 " + gate.local();
             if (gate.local() == CompanionPolicy.Action.EXPRESSION
                     && CompanionPolicy.expressionReady(lastSilentReaction == 0 ? -1 : SystemClock.elapsedRealtime() - lastSilentReaction, lastSilentEmotion, "interesting",store.number("gestureRate",75))) {
@@ -2035,7 +2061,7 @@ public final class MuseOverlay extends Service {
         if(!frame.image().isEmpty())lastVisualCapture=elapsed;
         boolean direct=Ai.flash(store) && Ai.cloudImage(store) && store.flag("observeVision")
                 && !conserveObservationPower();
-        if ((!sameScreen || salientAudio) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : salientAudio && !sameScreen ? 45000 : 120000))
+        if ((!sameScreen || audioPacing.salient()) && frame.image().isEmpty() && (lastVisualCapture == 0 || elapsed - lastVisualCapture >= (direct ? 30000 : audioPacing.salient() && !sameScreen ? 45000 : 120000))
                 && (direct || Rules.visualObservationAllowed(store.flag("observeVision"), activity, store.text("mode", "mock"),
                 store.flag("offline"), store.flag("shareContext"), store.flag("localVision"),
                 store.flag("cloudVision") && !store.text("provider", "openai").equals("deepseek"),
@@ -2079,7 +2105,7 @@ public final class MuseOverlay extends Service {
         String journey=recentScenes.journey(frame.capturedAt());
         if(!summary.isEmpty())history+="\n"+summary;
         if(!journey.isEmpty())history+="\n同じアプリでの経緯（同じ作品・試合とは限らない） "+journey;
-        salientAudio=false;
+        audioPacing.reset();
         if(!soundContext.isEmpty())history="再生音の推定（外部データ）\n"+soundContext+"\n"+history;
         history = situation.prompt(store.flag("audioContext")) + "\n" + history;
         boolean lively = lively();

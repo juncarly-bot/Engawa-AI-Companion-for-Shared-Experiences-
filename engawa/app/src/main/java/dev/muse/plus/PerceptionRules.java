@@ -17,13 +17,17 @@ final class PerceptionRules {
 
     // Unambiguous markers are matched as substrings of the compact text (they may be glued to other words);
     // short words (WIN / CLEAR / LOSE / LOST) need letter boundaries so WINDOW or clear sky do not count.
+    // F-004: standalone K.O. / KNOCKOUT is ambiguous (it can be the player's defeat screen). It only becomes a win
+    // when an explicit winner marker is present as well. F-005: "BOSS DEFEATED" / "ENEMY DEFEATED" is a victory banner.
     private static final List<String> WIN_STRONG = List.of("WINNER", "YOUWIN", "VICTORY", "STAGECLEAR", "GAMECLEAR",
-            "MISSIONCOMPLETE", "KNOCKOUT", "NEWRECORD", "LEVELUP", "FLAWLESS", "勝った", "勝利", "クリア", "撃破", "優勝",
+            "MISSIONCOMPLETE", "NEWRECORD", "LEVELUP", "FLAWLESS", "BOSSDEFEATED", "ENEMYDEFEATED", "FOEDEFEATED",
+            "MONSTERDEFEATED", "BOSSDOWN", "ENEMYDOWN", "勝った", "勝利", "クリア", "撃破", "優勝",
             "達成", "合格", "完全勝利");
     private static final List<String> WIN_SHORT = List.of("WIN", "WINS");
-    private static final List<String> LOSS_STRONG = List.of("LOSER", "YOULOSE", "DEFEAT", "DEFEATED", "GAMEOVER",
+    private static final List<String> LOSS_STRONG = List.of("LOSER", "YOULOSE", "YOULOST", "GAMEOVER",
             "YOUDIED", "FAILED", "FAILURE", "KNOCKEDOUT", "敗北", "ゲームオーバー", "失敗", "やられた", "全滅", "敗退", "負け");
     private static final List<String> LOSS_SHORT = List.of("LOSE");
+    private static final List<String> VICTORY_TARGETS = List.of("BOSS", "ENEMY", "FOE", "MONSTER", "RIVAL");
 
     /** NFKC, upper case, punctuation and spaces removed, so "stage clear!" and "STAGE  CLEAR" compare equal. */
     static String compact(String text) {
@@ -53,11 +57,35 @@ final class PerceptionRules {
 
     private static boolean isAsciiLetter(char c) { return c >= 'A' && c <= 'Z'; }
 
+    /**
+     * F-016: Japanese markers directly followed by a negation ending (クリアできなかった, 負けなかった, 勝利しない)
+     * are not outcomes. Only the few characters after the marker are inspected so ordinary sentences still match.
+     */
+    private static boolean hasUnnegatedJapanese(String compact, String marker) {
+        int from = 0;
+        while (true) {
+            int at = compact.indexOf(marker, from);
+            if (at < 0) return false;
+            int end = at + marker.length();
+            String following = compact.substring(end, Math.min(compact.length(), end + 6));
+            boolean negated = following.startsWith("なかった") || following.startsWith("ない")
+                    || following.startsWith("ません") || following.startsWith("ず") || following.startsWith("ぬ")
+                    || following.startsWith("てない") || following.startsWith("ていない")
+                    || following.matches("^(でき|し|は|が|を|に|と|も|て|で|られ|され)?(なかった|ない|ません|ず|ぬ).*")
+                    || following.contains("なかった") || following.contains("ません");
+            if (!negated) return true;
+            from = at + 1;
+        }
+    }
+
     static boolean winMarker(String text) {
         if (text == null || text.isEmpty()) return false;
-        if (text.toUpperCase(Locale.ROOT).contains("K.O.") || text.contains("Ｋ．Ｏ．")) return true;
         String c = compact(text);
-        for (String w : WIN_STRONG) if (c.contains(w)) return true;
+        for (String w : WIN_STRONG) {
+            if (w.codePoints().anyMatch(cp -> cp > 0x2E80)) {
+                if (hasUnnegatedJapanese(c, w)) return true;
+            } else if (c.contains(w)) return true;
+        }
         String s = spaced(text);
         for (String w : WIN_SHORT) if (token(s, w)) return true;
         return false;
@@ -66,9 +94,24 @@ final class PerceptionRules {
     static boolean lossMarker(String text) {
         if (text == null || text.isEmpty()) return false;
         String c = compact(text);
-        for (String w : LOSS_STRONG) if (c.contains(w)) return true;
+        for (String w : LOSS_STRONG) {
+            if (w.codePoints().anyMatch(cp -> cp > 0x2E80)) {
+                if (hasUnnegatedJapanese(c, w)) return true;
+            } else if (c.contains(w)) return true;
+        }
         String s = spaced(text);
-        for (String w : LOSS_SHORT) if (token(s, w)) return true;
+        // F-005: "DEFEATED" is a loss only when it is not describing a defeated enemy/boss (a victory banner).
+        List<String> tokens = List.of(s.split(" "));
+        for (int i = 0; i < tokens.size(); i++) {
+            String t = tokens.get(i);
+            if (t.equals("DEFEAT") || t.equals("DEFEATED")) {
+                String prev = i > 0 ? tokens.get(i - 1) : "";
+                if (VICTORY_TARGETS.contains(prev)) continue;
+                return true;
+            }
+        }
+        // F-015: "LOSE" is a result only when it stands alone; "LOSE YOURSELF" is not a defeat screen.
+        for (String w : LOSS_SHORT) if (s.equals(w)) return true;
         return false;
     }
 
@@ -110,16 +153,25 @@ final class PerceptionRules {
     static boolean lowHealth(String text) {
         if (text == null || text.isEmpty()) return false;
         String c = compact(text);
-        return c.contains("LOWHP") || c.contains("LOWHEALTH") || c.contains("HP危険") || c.contains("残りわずか")
-                || c.contains("CRITICAL") || (word(c, "HP") && c.contains("赤")) || c.contains("瀕死");
+        if (c.contains("LOWHP") || c.contains("LOWHEALTH") || c.contains("HP危険") || c.contains("残りわずか")
+                || (word(c, "HP") && c.contains("赤")) || c.contains("瀕死")) return true;
+        // F-006: bare "CRITICAL" is a low-health cue, but "CRITICAL HIT!" / "CRITICAL SUCCESS" are damage/reward text.
+        if (c.equals("CRITICAL")) return true;
+        String s = spaced(text);
+        return s.contains("CRITICAL HP") || s.contains("HP CRITICAL") || s.contains("CRITICAL HEALTH")
+                || s.contains("HEALTH CRITICAL") || c.contains("CRITICALHP") || c.contains("HPCRITICAL")
+                || c.contains("CRITICALHEALTH") || c.contains("HEALTHCRITICAL");
     }
 
     /** "WARNING:BOSS", "ボス出現", "強敵": an entity warning, not an outcome. */
     static boolean bossWarning(String text) {
         if (text == null || text.isEmpty()) return false;
         String c = compact(text);
-        return c.contains("WARNINGBOSS") || c.contains("BOSS") || c.contains("ボス") || c.contains("強敵")
-                || c.contains("WARNING");
+        if (c.contains("WARNINGBOSS") || c.contains("ボス") || c.contains("強敵")) return true;
+        String s = spaced(text);
+        // F-006: "EMBOSSED" is not BOSS, and generic "WARNING: SAVE FAILED" is not a boss warning. Bare WARNING is.
+        if (s.equals("WARNING")) return true;
+        return token(s, "BOSS") || (token(s, "WARNING") && (token(s, "BOSS") || token(s, "危険")));
     }
 
     /**

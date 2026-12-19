@@ -188,6 +188,7 @@ final class AutonomyBridge {
     static String gestureCue(String animation) {
         return switch (animation == null ? "" : animation) {
             case "victory", "victory_comeback", "victory_double_jump", "win" -> "win";
+            case "clap" -> "win";
             case "laugh", "laugh_hard", "laugh_shoulder" -> "funny";
             case "surprise", "startled" -> "surprise";
             case "sad", "cry", "book_sad", "emotional_silence" -> "sad";

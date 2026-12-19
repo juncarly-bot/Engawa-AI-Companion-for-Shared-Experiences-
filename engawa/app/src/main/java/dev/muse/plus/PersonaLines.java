@@ -156,8 +156,10 @@ final class PersonaLines {
 
     /** Neutral speech for other personas: strips the ojousama endings. */
     static String plain(String text) {
-        return text.replace("姉として、", "").replace("ですわね", "ですね").replace("ですわ", "です").replace("ませんこと", "ませんか").replace("ですの", "です")
-                .replace("ましたわ", "ました").replace("ますわ", "ます").replace("わたくし", "わたし").replace("かしら", "かな");
+        return text.replace("姉として、", "").replace("ですわね", "ですね").replace("ですわ", "です").replace("ませんこと", "ませんか")
+                .replace("ましたの", "ました").replace("ましたわ", "ました").replace("ますの", "ます").replace("ますわ", "ます")
+                .replace("でしたわ", "でした").replace("ですの", "です").replace("ませんの", "ません")
+                .replace("わたくし", "わたし").replace("かしら", "かな");
     }
 
     static List<String> kinds() {

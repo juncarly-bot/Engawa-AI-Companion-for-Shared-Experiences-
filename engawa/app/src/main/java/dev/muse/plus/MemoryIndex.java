@@ -54,6 +54,10 @@ final class MemoryIndex {
         int[] cps = run.codePoints().toArray();
         if (cps.length == 1) out.add(run);
         for (int i = 0; i + 1 < cps.length; i++) out.add(new String(cps, i, 2));
+        // F-018: index Han unigrams too so a single-kanji query (鍵, 剣, 雨…) matches inside a longer CJK run.
+        if (cps.length > 1) for (int cp : cps) {
+            if (Character.UnicodeScript.of(cp) == Character.UnicodeScript.HAN) out.add(new String(Character.toChars(cp)));
+        }
         cjk.setLength(0);
     }
 

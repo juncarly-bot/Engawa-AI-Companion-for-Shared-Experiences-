@@ -18,6 +18,12 @@ final class Store extends SQLiteOpenHelper {
     private final Context appContext;
     /** Phase 9: lazily created Stage 4/5 memory archive over the existing narrative table (no new DB schema). */
     private MemoryArchive archive;
+    /** Phase 10 privacy audit: bumped whenever a permission/consent preference changes so caches fail closed. */
+    private final java.util.concurrent.atomic.AtomicLong privacyGeneration = new java.util.concurrent.atomic.AtomicLong();
+    static final java.util.Set<String> PRIVACY_KEYS = java.util.Set.of("allow", "deny", "ordinaryApps", "observe",
+            "audioContext", "playbackWords", "yamnet", "shareContext", "observeVision", "cloudVision", "localVision",
+            "ocrStaticReuse", "ocrChinese");
+    long privacyGeneration() { return privacyGeneration.get(); }
     Context context() { return appContext; }
 
     /** Migrates existing memory rows once, flushes the gzip archive and returns the shared archive. */
@@ -51,6 +57,9 @@ final class Store extends SQLiteOpenHelper {
         super(context, name, null, VERSION);
         appContext = context;
         prefs = context.getSharedPreferences("muse", Context.MODE_PRIVATE);
+        prefs.registerOnSharedPreferenceChangeListener((p, key) -> {
+            if (key == null || PRIVACY_KEYS.contains(key)) privacyGeneration.incrementAndGet();
+        });
     }
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE entries (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, weight INTEGER NOT NULL, updated INTEGER NOT NULL, confidence INTEGER NOT NULL DEFAULT 100, disabled INTEGER NOT NULL DEFAULT 0, UNIQUE(kind,body,source))");
@@ -87,6 +96,9 @@ final class Store extends SQLiteOpenHelper {
         String normalized = body.strip().replaceAll("\\s+", " ");
         if (normalized.isEmpty()) return -1;
         normalized = normalized.substring(0, Math.min(normalized.length(), 4000));
+        // Privacy audit: automatic logs/feedback/AI memories must never persist secret or authentication text.
+        // Explicit user-authored entries and backups keep their data so a user can still store personal notes.
+        if (!"chat".equals(kind) && !"user".equals(source) && !"import".equals(source) && Rules.confidential(normalized)) return -1;
         ContentValues values = new ContentValues();
         values.put("kind", kind);
         values.put("body", normalized);

@@ -12,7 +12,7 @@ import static org.junit.Assert.*;
 public class PerceptionRulesTest {
     @Test public void stylizedWinAndLossMarkersAreDetected() {
         for (String win : new String[]{"K.O. WINNER", "WINNER!", "YOU WIN", "STAGE CLEAR!", "ステージクリア", "勝利",
-                "VICTORY", "mission complete", "Knockout", "NEW RECORD", "LEVEL UP", "フルコンボ 撃破"})
+                "VICTORY", "mission complete", "KNOCKOUT WINNER", "NEW RECORD", "LEVEL UP", "フルコンボ 撃破"})
             assertEquals(win, PerceptionRules.Outcome.WIN, PerceptionRules.outcome(win));
         for (String loss : new String[]{"GAME OVER", "DEFEAT!", "YOU LOSE", "敗北", "ゲームオーバー", "全滅", "やられた…", "FAILED"})
             assertEquals(loss, PerceptionRules.Outcome.LOSS, PerceptionRules.outcome(loss));

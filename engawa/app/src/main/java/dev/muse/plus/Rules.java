@@ -25,20 +25,93 @@ final class Rules {
         }
         return uri;
     }
+    /**
+     * F-007 privacy gate. Wildcard allow (ordinaryApps mode) must still exclude credentials, 2FA, SMS/OTP, IME and
+     * financial apps. Always-denied classes (password managers, authenticators, SMS, IME, sensitive system packages)
+     * cannot be enabled even by an explicit allow entry; financial/securities/crypto/payment/email/government apps
+     * require an explicit allow entry. A malformed or blank package name fails closed.
+     */
     static boolean permittedPackage(String name, String allow, String deny) {
-        if (name == null || name.isBlank()) return false;
-        String lower = name.toLowerCase(Locale.ROOT);
-        if (lower.matches(".*(bank|wallet|creditcard|authenticat|payjp|rakuten.pay|paypal|passkey|keychain|permissioncontroller|credential|incognito|securities|mufg|smbc|mizuhobank|moneyforward|japanpost.jp|com.google.android.gms|com.android.vending|wallet|password|authenticator|payment|paypay|broker|finance|bitwarden|1password|keepass|keyguard).*")
-                || lower.equals("com.android.systemui") || lower.equals("com.android.settings")) return false;
+        if (name == null) return false;
+        String clean = Normalizer.normalize(name, Normalizer.Form.NFKC).trim();
+        if (clean.isEmpty() || clean.chars().anyMatch(Character::isWhitespace)) return false;
+        String lower = clean.toLowerCase(Locale.ROOT);
+        if (alwaysDenied(lower)) return false;
         Set<String> allowed = packages(allow);
-        return (allowed.contains(name) || "*".equals(allow)) && !packages(deny).contains(name);
+        Set<String> denied = packages(deny);
+        if (denied.contains("*") || denied.contains(lower)) return false;
+        boolean wildcard = allowed.contains("*");
+        boolean explicit = allowed.contains(lower);
+        if (!wildcard && !explicit) return false;
+        if (!explicit && wildcardSensitive(lower)) return false;
+        return true;
     }
+
+    private static Set<String> packageTokens(String lower) {
+        Set<String> out = new HashSet<>();
+        for (String token : lower.split("[^a-z0-9]+")) if (!token.isEmpty()) out.add(token);
+        return out;
+    }
+
+    /** Credential / 2FA / SMS / IME / system classes that stay excluded even under an explicit allow entry. */
+    private static boolean alwaysDenied(String lower) {
+        if (lower.equals("com.android.systemui") || lower.equals("com.android.settings")
+                || lower.startsWith("com.google.android.gms") || lower.startsWith("com.android.vending")
+                || lower.contains("permissioncontroller") || lower.contains("keyguard")
+                || lower.contains("incognito") || lower.contains("credential")) return true;
+        Set<String> tokens = packageTokens(lower);
+        if (lower.contains("password") || lower.contains("passwd") || lower.contains("passkey") || lower.contains("keychain")
+                || lower.contains("1password") || lower.contains("onepassword") || lower.contains("bitwarden")
+                || lower.contains("lastpass") || lower.contains("dashlane") || lower.contains("keepass")
+                || lower.contains("enpass") || lower.contains("nordpass") || lower.contains("samsungpass")
+                || lower.contains("protonpass") || lower.contains("roboform") || lower.contains("msecure")
+                || lower.contains("authenticat") || lower.contains("authy") || lower.contains("freeotp")
+                || lower.contains("andotp") || lower.contains("twofactor") || lower.contains("two.factor")
+                || lower.contains("aegis") || lower.contains("wallet")
+                || tokens.contains("totp") || tokens.contains("2fa") || tokens.contains("mfa") || tokens.contains("otp")
+                || tokens.contains("pin")) return true;
+        // SMS / OTP messaging apps.
+        if (tokens.contains("sms") || tokens.contains("mms") || lower.contains("messaging") || lower.contains(".messages")
+                || lower.contains("com.android.mms")) return true;
+        // Keyboards / IMEs can observe every keystroke.
+        if (lower.contains("inputmethod") || lower.contains("input_method") || lower.contains("keyboard")
+                || lower.contains("swiftkey") || lower.contains("gboard") || lower.contains("fleksy")
+                || lower.contains("samsungkeyboard") || tokens.contains("ime") || lower.contains(".ime.")) return true;
+        return false;
+    }
+
+    /** Finance / payments / securities / crypto / email / government classes excluded under wildcard allow. */
+    private static boolean wildcardSensitive(String lower) {
+        Set<String> tokens = packageTokens(lower);
+        String[] substrings = {
+                "bank", "creditcard", "credit_card", "payjp", "rakuten.pay", "paypay", "paypal", "venmo", "cash.app",
+                "cashapp", "payment", "finance", "moneyforward", "mufg", "smbc", "mizuhobank", "mizuho", "japanpost.jp",
+                "rakuten.bank", "aozora", "resona", "securities", "broker", "brokerage", "trading", "investment",
+                "crypto", "bitcoin", "coinbase", "binance", "bitflyer", "coincheck", "kraken", "metamask", "phantom",
+                "ledger", "trezor", "robinhood", "schwab", "fidelity", "webull", "etrade", "tdameritrade",
+                "interactivebrokers", "nomura", "daiwa", "merpay", "dbarai", "d-barai", "au.pay", "linepay", "line.pay",
+                "alipay", "tencent.mm", "wechat", "weixin", "mynaportal", "myna", "jp.go.", "gov.",
+                "com.google.android.gm", "outlook", "gmail", "com.android.email", "email.provider", "yahoo.mobile.client.android.mail",
+                "stripe", "squareup", "sbi", "jcb", "visa", "mastercard", "amex"
+        };
+        for (String part : substrings) if (lower.contains(part)) return true;
+        for (String token : new String[]{"bank", "banking", "stocks", "stock", "invest", "broker", "mail", "email"})
+            if (tokens.contains(token)) return true;
+        return false;
+    }
+
     private static final java.util.regex.Pattern PRIVATE = java.util.regex.Pattern.compile(
-            "(?iu)パスワード|暗証番号|認証コード|確認コード|ログインしてください|カード番号|口座残高|お支払い方法|ワンタイム|password|verification code|one.time code|credit card number|验证码|密码");
-    static boolean confidential(String text) { return PRIVATE.matcher(text).find(); }
+            "(?iu)パスワード|暗証番号|認証コード|確認コード|ログインしてください|カード番号|口座残高|お支払い方法|ワンタイム|"
+                    + "二段階認証|2要素認証|リカバリーコード|バックアップコード|秘密鍵|シードフレーズ|セキュリティコード|パスコード|口座番号|カード情報|"
+                    + "password|verification code|one.time code|credit card number|passcode|recovery code|backup code|seed phrase|"
+                    + "private key|security code|two.factor code|2fa code|totp|(?<![a-z])pin(?![a-z])|验证码|密码");
+    static boolean confidential(String text) { return text != null && PRIVATE.matcher(text).find(); }
 
     private static Set<String> packages(String list) {
-        return new HashSet<>(java.util.Arrays.asList(list.split("[,\\s]+")));
+        Set<String> out = new HashSet<>();
+        if (list == null) return out;
+        for (String part : list.split("[,\\s]+")) if (!part.isBlank()) out.add(part.strip().toLowerCase(Locale.ROOT));
+        return out;
     }
     static boolean quiet(int hour, int start, int end) {
         return start != end && (start < end ? hour >= start && hour < end : hour >= start || hour < end);

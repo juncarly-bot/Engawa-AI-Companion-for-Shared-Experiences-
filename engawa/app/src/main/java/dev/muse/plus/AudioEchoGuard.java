@@ -46,6 +46,9 @@ final class AudioEchoGuard {
             return new Decision(Source.ENGAWA_VOICE, false, false, true, true, .85, "Engawa自身の音声");
         }
         if (!in.micAvailable()) {
+            // F-001: losing the microphone must clear any stale user-speech hysteresis so it cannot resurrect later.
+            userActive = false;
+            userUntil = Long.MIN_VALUE;
             Source source = in.playbackActive() || in.playbackSpeechProb() >= .35 ? Source.PLAYBACK : Source.AMBIENT;
             lastSource = source;
             return new Decision(source, false, true, false, true, 0, "マイク未取得（再生音のみ）");
@@ -62,13 +65,16 @@ final class AudioEchoGuard {
         }
         boolean echoLikely = echoProb >= .55 && (!in.aecAvailable() || in.correlation() >= ECHO_CORRELATION
                 || route == Route.SPEAKER);
+        // F-001: the 900 ms hold must actually expire even when the microphone probability stays between EXIT and ENTER.
+        if (userActive && nowMs > userUntil) userActive = false;
         if (in.micSpeechProb() >= ENTER_MIC && !echoLikely) {
             userActive = true;
             userUntil = nowMs + 900;
         } else if (in.micSpeechProb() <= EXIT_MIC || echoLikely || tailActive && in.micSpeechProb() < .75) {
             userActive = false;
+            userUntil = Long.MIN_VALUE;
         }
-        boolean userSpeaking = userActive && nowMs <= Math.max(userUntil, nowMs) && !echoLikely;
+        boolean userSpeaking = userActive && nowMs <= userUntil && !echoLikely;
         if (userSpeaking) {
             lastSource = Source.USER_MIC;
             return new Decision(Source.USER_MIC, true, false, false, true, echoProb,
