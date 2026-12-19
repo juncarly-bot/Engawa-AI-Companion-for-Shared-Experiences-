@@ -303,6 +303,7 @@ public class EmbodiedBodyDeviceTest {
         final AtomicInteger starts = new AtomicInteger(), draws = new AtomicInteger(), duplicateHits = new AtomicInteger();
         final AtomicInteger stopViolations = new AtomicInteger(), forbiddenViolations = new AtomicInteger();
         final AtomicInteger lipBodyCalls = new AtomicInteger(), lipDrawMisses = new AtomicInteger();
+        final AtomicInteger lipFramesWhileSpeaking = new AtomicInteger();
         final AtomicLong drawNanos = new AtomicLong(), maxDrawNanos = new AtomicLong();
         final AtomicLong maxDrawInterval = new AtomicLong(), lastDrawAt = new AtomicLong();
         final AtomicReference<String> activity = new AtomicReference<>("ゲーム");
@@ -346,10 +347,13 @@ public class EmbodiedBodyDeviceTest {
                     @Override public void run() {
                         if (finished.get()) return;
                         long nowEl = SystemClock.elapsedRealtime();
+                        // Sample speech once per frame so tick, update and the lip check see one consistent state
+                        // (the speech window is toggled from the test thread).
+                        final boolean sp = speaking.get();
                         PowerManager pm = context.getSystemService(PowerManager.class);
-                        engine.tick(nowEl, activity.get(), speaking.get(), false, pm.getCurrentThermalStatus(), pm.isPowerSaveMode());
-                        mascot.update("idle", "idle", 0, false, speaking.get(),
-                                speaking.get() ? (draws.get() % 2 == 0 ? "talk_small" : "talk_large") : "", false, true, false, 1f);
+                        engine.tick(nowEl, activity.get(), sp, false, pm.getCurrentThermalStatus(), pm.isPowerSaveMode());
+                        mascot.update("idle", "idle", 0, false, sp,
+                                sp ? (draws.get() % 2 == 0 ? "talk_small" : "talk_large") : "", false, true, false, 1f);
                         mascot.setAfterglow((float) engine.residual(nowEl));
                         long ds = System.nanoTime();
                         bitmap.eraseColor(0);
@@ -360,7 +364,10 @@ public class EmbodiedBodyDeviceTest {
                         int dr = draws.incrementAndGet();
                         long prev = lastDrawAt.getAndSet(SystemClock.elapsedRealtime());
                         if (prev > 0) maxDrawInterval.accumulateAndGet(SystemClock.elapsedRealtime() - prev, Math::max);
-                        if (speaking.get() && dr > 4 && !mascot.lastDrawnAssetKeyForTest().contains("talk")) lipDrawMisses.incrementAndGet();
+                        if (sp && dr > 4) {
+                            lipFramesWhileSpeaking.incrementAndGet();
+                            if (!mascot.lastDrawnAssetKeyForTest().contains("talk")) lipDrawMisses.incrementAndGet();
+                        }
                         handler.postDelayed(this, 100);
                     }
                 };
@@ -473,7 +480,7 @@ public class EmbodiedBodyDeviceTest {
             long elapsedMs = SystemClock.elapsedRealtime() - start;
             // Capture final state on the display thread then stop the draw loop.
             final EmbodiedBody.Stats[] finalStats = new EmbodiedBody.Stats[1];
-            final int[] finalStarts = {0}, finalDraws = {0}, finalLipBody = {0}, finalLipMiss = {0};
+            final int[] finalStarts = {0}, finalDraws = {0}, finalLipBody = {0}, finalLipMiss = {0}, finalLipFrames = {0};
             final int[] finalStopViol = {0}, finalForbiddenViol = {0};
             ins.runOnMainSync(() -> {
                 finished.set(true);
@@ -483,6 +490,7 @@ public class EmbodiedBodyDeviceTest {
                 finalDraws[0] = draws.get();
                 finalLipBody[0] = lipBodyCalls.get();
                 finalLipMiss[0] = lipDrawMisses.get();
+                finalLipFrames[0] = lipFramesWhileSpeaking.get();
                 finalStopViol[0] = stopViolations.get();
                 finalForbiddenViol[0] = forbiddenViolations.get();
             });
@@ -505,7 +513,7 @@ public class EmbodiedBodyDeviceTest {
                             + "duplicates=%d detectedDupes=%d conflicts=%d blocked=%d earlyCuts=%d deferred=%d invalidId=%d "
                             + "maxQueue=%d maxGate=%d residualPeak=%.3f attemptsAfterStop=%d stopViolations=%d forbiddenViolations=%d "
                             + "probes=%d draws=%d renderLoopFps=%.3f drawMeanMs=%.3f drawMaxMs=%.3f maxDrawIntervalMs=%d "
-                            + "lipBodyCallsWhileSpeaking=%d lipDrawMisses=%d eventP50Ms=%.4f eventP95Ms=%.4f eventMaxMs=%d "
+                            + "lipBodyCallsWhileSpeaking=%d lipDrawMisses=%d lipFramesWhileSpeaking=%d eventP50Ms=%.4f eventP95Ms=%.4f eventMaxMs=%d "
                             + "warmPssKb=%d finalPssKb=%d warmJavaKb=%d finalJavaKb=%d warmNativeKb=%d finalNativeKb=%d "
                             + "actualApiCalls=0 actualCostUsd=0.0",
                     android.os.Build.MODEL, android.os.Build.VERSION.SDK_INT, minutes, elapsedMs, seq, finalStarts[0],
@@ -513,17 +521,19 @@ public class EmbodiedBodyDeviceTest {
                     st.earlyCuts, st.deferred, st.invalidId, st.maxQueue, st.maxGate, st.peakResidual,
                     st.attemptsAfterStop, finalStopViol[0], finalForbiddenViol[0], probes, finalDraws[0], fps,
                     finalDraws[0] == 0 ? 0 : drawNanos.get() / 1e6 / finalDraws[0], maxDrawNanos.get() / 1e6,
-                    maxDrawInterval.get(), finalLipBody[0], finalLipMiss[0], p50 / 1e6, p95 / 1e6, maxEventMs.get(),
+                    maxDrawInterval.get(), finalLipBody[0], finalLipMiss[0], finalLipFrames[0], p50 / 1e6, p95 / 1e6, maxEventMs.get(),
                     warmPss, finalPss, warmJava, finalJava, warmNative, finalNative);
             Phase7Metrics.write("embodied_final", line);
             System.out.println("EngawaEmbodied final " + line);
             assertTrue("real-time trial elapsed " + elapsedMs + " ms for " + minutes + " min", elapsedMs >= deadlineMs - 1500);
-            assertTrue("events submitted", seq >= minutes * 20 - 30);
+            // Event cadence is 3.0-5.8 s (mean 4.4 s), so at least 10 events/min are submitted by design.
+            assertTrue("events submitted: " + seq + " for " + minutes + " min", seq >= minutes * 10);
             assertTrue("real renderer accepted body presentations: " + finalStarts[0], finalStarts[0] > 0);
             assertTrue("compound/afterglow beats presented: " + st.sequenceClips, st.sequenceClips > 0);
             assertTrue("same-event duplicates were detected and not replayed", st.duplicates > 0);
             assertEquals("no presenter call while speaking (lip sync)", 0, finalLipBody[0]);
             assertEquals("no lip sprite miss in the render loop", 0, finalLipMiss[0]);
+            assertTrue("speech frames were sampled for lip sync: " + finalLipFrames[0], finalLipFrames[0] > 0);
             assertEquals("no starts while stopped", 0, finalStopViol[0]);
             assertEquals("no delayed tail after clearPending/deletion", 0, finalForbiddenViol[0]);
             assertEquals("no presenter attempts after stop", 0, st.attemptsAfterStop);
