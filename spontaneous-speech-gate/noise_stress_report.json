@@ -1,0 +1,114 @@
+{
+  "sigma_0.00": {
+    "accuracy": 0.975,
+    "macro_f1": 0.9682,
+    "ece": 0.0544,
+    "per_class": {
+      "IGNORE": {
+        "precision": 0.9833,
+        "recall": 0.9916,
+        "f1": 0.9874,
+        "support": 714
+      },
+      "SILENT_EMBODIED": {
+        "precision": 0.9761,
+        "recall": 0.9742,
+        "f1": 0.9752,
+        "support": 1008
+      },
+      "SPEAK": {
+        "precision": 0.9489,
+        "recall": 0.9353,
+        "f1": 0.942,
+        "support": 278
+      }
+    },
+    "speak_rate": 0.137,
+    "silent_embodied_rate": 0.503,
+    "unsafe_speak_rate": 0.0
+  },
+  "sigma_0.05": {
+    "accuracy": 0.96,
+    "macro_f1": 0.9538,
+    "ece": 0.0421,
+    "per_class": {
+      "IGNORE": {
+        "precision": 0.9732,
+        "recall": 0.9678,
+        "f1": 0.9705,
+        "support": 714
+      },
+      "SILENT_EMBODIED": {
+        "precision": 0.9531,
+        "recall": 0.9683,
+        "f1": 0.9606,
+        "support": 1008
+      },
+      "SPEAK": {
+        "precision": 0.9511,
+        "recall": 0.9101,
+        "f1": 0.9301,
+        "support": 278
+      }
+    },
+    "speak_rate": 0.133,
+    "silent_embodied_rate": 0.512,
+    "unsafe_speak_rate": 0.0
+  },
+  "sigma_0.10": {
+    "accuracy": 0.919,
+    "macro_f1": 0.9157,
+    "ece": 0.0142,
+    "per_class": {
+      "IGNORE": {
+        "precision": 0.9519,
+        "recall": 0.8866,
+        "f1": 0.9181,
+        "support": 714
+      },
+      "SILENT_EMBODIED": {
+        "precision": 0.9001,
+        "recall": 0.9474,
+        "f1": 0.9232,
+        "support": 1008
+      },
+      "SPEAK": {
+        "precision": 0.9124,
+        "recall": 0.8993,
+        "f1": 0.9058,
+        "support": 278
+      }
+    },
+    "speak_rate": 0.137,
+    "silent_embodied_rate": 0.5305,
+    "unsafe_speak_rate": 0.0
+  },
+  "sigma_0.15": {
+    "accuracy": 0.8835,
+    "macro_f1": 0.8787,
+    "ece": 0.0376,
+    "per_class": {
+      "IGNORE": {
+        "precision": 0.9554,
+        "recall": 0.8095,
+        "f1": 0.8764,
+        "support": 714
+      },
+      "SILENT_EMBODIED": {
+        "precision": 0.8415,
+        "recall": 0.9484,
+        "f1": 0.8918,
+        "support": 1008
+      },
+      "SPEAK": {
+        "precision": 0.8996,
+        "recall": 0.8381,
+        "f1": 0.8678,
+        "support": 278
+      }
+    },
+    "speak_rate": 0.1295,
+    "silent_embodied_rate": 0.568,
+    "unsafe_speak_rate": 0.0
+  }
+}
