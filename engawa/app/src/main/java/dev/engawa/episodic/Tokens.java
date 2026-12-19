@@ -26,7 +26,8 @@ public final class Tokens {
     private Tokens() {}
 
     private static final String KANJI_NUM = "零〇一二三四五六七八九十百千万億";
-    private static final String COUNTERS = "人個回話章円秒分年度匹枚本冊時歳台件つ割倍階点文字羽頭着杯";
+    // Phase 11: align with QueryAnalysis.JP_COUNTERS (月/週 were parsed as counters in queries but missing here).
+    private static final String COUNTERS = "人個回話章円秒分年度匹枚本冊時歳台件つ割倍階点文字羽頭着杯月週";
     private static final String MULTI_COUNTERS = "ページ";
     private static final Set<String> EN_COUNTERS = new HashSet<>(Arrays.asList(
             "year", "years", "day", "days", "week", "weeks", "month", "months", "hour", "hours",
