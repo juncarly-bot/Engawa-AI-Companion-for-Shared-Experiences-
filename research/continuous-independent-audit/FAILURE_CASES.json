@@ -289,6 +289,157 @@
       "evidence": [
         "PRIVACY_AUDIT.md#ps-08"
       ]
+    },
+    {
+      "case_id": "SRC-01",
+      "category": "memory_quality",
+      "subcategory": "false_memory_confidence",
+      "severity": "Medium",
+      "status": "confirmed_by_source",
+      "title": "AI-extracted memories are stored with confidence 100 and never receive the inference confidence penalty",
+      "component": "ChatPanel.extract / Store.add / MemoryRank / LegacyMemoryMigrator",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/ChatPanel.java:293-303",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:102-104",
+        "engawa/app/src/main/java/dev/muse/plus/MemoryRank.java:29-46",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:322-326",
+        "engawa/app/src/main/java/dev/muse/plus/LegacyMemoryMigrator.java:36-54"
+      ],
+      "summary": "ChatPanel.extract() calls store.add(kind, body, \"ai\", weight), which dispatches to the overload that hardcodes confidence 100. The extraction prompt has no confidence field and no validation. MemoryRank.confidencePenalty() gives 0 penalty at 100 and label() omits the confidence number; migrated AI_INFERRED episodic records inherit confidence 100.",
+      "synthetic_repro": [
+        "Return extraction JSON {\"kind\":\"summary\",\"body\":\"synthetic summary\",\"weight\":3} through ChatPanel.extract() (or call store.add(\"summary\", body, \"ai\", 3)).",
+        "Read the stored rows: source=\"ai\", confidence=100.",
+        "MemoryRank.confidencePenalty(\"ai\", 100) == 0; MemoryRank.label(\"summary\", \"ai\", 100) == \"関係性記憶・AI の推測\" with no confidence value."
+      ],
+      "probe": null,
+      "observed": "Every newly extracted AI memory is persisted at maximum confidence despite being an unverified model inference.",
+      "expected": "AI-inferred memories should carry a calibrated/model-reported confidence (or a conservative default) and be penalized/labelled accordingly; low-confidence guesses should not be stored as certain memories.",
+      "impact": "False-memory risk: hallucinated extraction is ranked with zero confidence penalty and shown without a confidence qualifier; legacy-to-episodic migration propagates the inflated confidence.",
+      "recommended_fix": "Extend the extraction schema/prompt to include confidence (clamped 0-100), default to a conservative value (e.g. 50-60) when missing/invalid, optionally reject guesses below a threshold, and add a unit test asserting AI extraction rows are not stored at 100.",
+      "verification": "Static source trace at 10dacab; add a ChatPanel/store unit test for confidence default.",
+      "evidence": [
+        "AUDIT_REPORT.md#src-01",
+        "FAILURE_CASES.json (this entry)"
+      ]
+    },
+    {
+      "case_id": "SRC-02",
+      "category": "memory_persistence",
+      "subcategory": "long_term_memory_loss_process_kill",
+      "severity": "Medium",
+      "status": "confirmed_by_source",
+      "title": "Narrative auto-save debounce is reset on every change (can starve); process kill loses unsaved narrative and timeline updates",
+      "component": "MuseOverlay.scheduleNarrativeSave / NarrativeMemory.save / EventTimeline.trackEvent",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:1592-1595",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:1942",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:1972",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2106",
+        "engawa/app/src/main/java/dev/muse/plus/NarrativeMemory.java:799-804",
+        "engawa/app/src/main/java/dev/muse/plus/EventTimeline.java:2202"
+      ],
+      "summary": "scheduleNarrativeSave() removes the pending saveNarrative callback and posts a fresh 30 s delay on every call. It is called for every settled story step, round result, model thought and user comment. Continuous co-viewing that produces a call more often than every 30 s postpones the save indefinitely; even without starvation, process kill loses up to the pending window. No onTaskRemoved/onTrimMemory flush exists. EventTimeline flushes only every 50 accepted events or on destroy/refresh.",
+      "synthetic_repro": [
+        "Start a MuseOverlay with narrativeMemory=true and workTitle set; trigger scheduleNarrativeSave() via a settled story event or user comment, then repeatedly trigger another change every 20 s while advancing the Robolectric main looper clock below the 30 s mark each time.",
+        "Observe saveNarrative never runs; store.narrative() contains no updated work/bond/predictions row.",
+        "Kill the process before screen-off/refresh/destroy -> narrative and timeline updates since the last save are lost."
+      ],
+      "probe": null,
+      "observed": "Debounce timer is reset rather than coalesced with a maximum delay; no lifecycle flush on task removal/memory pressure.",
+      "expected": "Narrative/relationship memory should persist within a bounded interval during active co-viewing and flush on lifecycle events; process kill should lose at most a small documented window.",
+      "impact": "Long-term memory loss (work graph, bond, predictions, user opinions, timeline events) after process death, worst during high activity. Distinct from resurrection issues PS-02/PS-03.",
+      "recommended_fix": "Use a throttle that guarantees a save by a fixed deadline (do not remove an already pending timer), save immediately for high-value settled events, flush in onTaskRemoved/onTrimMemory/onPause, and consider writing narrative + timeline in one transaction. Add a timer-advancing Robolectric test asserting a write occurs within the bound under repeated scheduling.",
+      "verification": "Static source trace at 10dacab; timer test recommended.",
+      "evidence": [
+        "AUDIT_REPORT.md#src-02"
+      ]
+    },
+    {
+      "case_id": "SRC-03",
+      "category": "sqlite_integrity",
+      "subcategory": "nontransactional_deletion",
+      "severity": "Medium",
+      "status": "confirmed_by_source",
+      "title": "Work deletion, clearAll and NarrativeMemory.save use multiple autocommit statements; crash mid-way leaves partial deletion/orphans",
+      "component": "Store.deleteWorkEntries / Store.clearAll / NarrativeMemory.save / MainActivity work delete",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:275-291",
+        "engawa/app/src/main/java/dev/muse/plus/Store.java:359-375",
+        "engawa/app/src/main/java/dev/muse/plus/NarrativeMemory.java:799-804",
+        "engawa/app/src/main/java/dev/muse/plus/MainActivity.java:1522-1528"
+      ],
+      "summary": "deleteWorkEntries deletes matching memory rows one-by-one (each autocommitting, with archive/sink side effects per row) before diary forgetting, while MainActivity called NarrativeMemory.deleteWork first. clearAll executes deletes of entries/narrative/api_usage and VACUUM as separate autocommit statements, then async sink/timeline reset, then prefs commit. NarrativeMemory.save writes work:<key>, bond and predictions as three separate statements. A crash/kill between statements leaves partially applied deletion with no recovery marker.",
+      "synthetic_repro": [
+        "Source trace: kill the process or inject an exception after the first statement of deleteWorkEntries/clearAll/NarrativeMemory.save.",
+        "Example: NarrativeMemory.deleteWork(g.key) removes work:<key> and writes bond/predictions before store.deleteWorkEntries(g.title, g.key) deletes tagged rows; kill in between -> graph gone, tagged rows/diary refs remain and can be recalled.",
+        "Example: clearAll deletes entries, then crashes before narrative/api_usage deletes or prefs commit -> entries empty while other personal data remains and user saw failure/no completion."
+      ],
+      "probe": null,
+      "observed": "Deletion operations are not atomic across rows/tables/prefs.",
+      "expected": "Each logical deletion should commit atomically (or be driven by a durable idempotent wipe marker) so restart always completes or rolls back cleanly.",
+      "impact": "Orphaned memories/diary lines after partial work deletion, inconsistent post-wipe state, wider window for PS-02/PS-03 resurrection.",
+      "recommended_fix": "Wrap multi-statement deletes in one SQLite transaction (Store has the same DB for entries/narrative), move diary/archive/sink notifications after commit, persist a durable wipe marker before clearAll and reconcile on startup, clear prefs only after DB commit with retry; save narrative rows in one transaction. Add fault-injection tests.",
+      "verification": "Static source trace at 10dacab; fault-injection test recommended.",
+      "evidence": [
+        "AUDIT_REPORT.md#src-03"
+      ]
+    },
+    {
+      "case_id": "SRC-04",
+      "category": "android_lifecycle",
+      "subcategory": "activity_leak",
+      "severity": "Low",
+      "status": "confirmed_by_source",
+      "title": "PhoneTools static AlertDialog and pending callback can outlive a destroyed MainActivity",
+      "component": "PhoneTools static state / MainActivity.onDestroy / MuseOverlay.onDestroy",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/PhoneTools.java:20-23",
+        "engawa/app/src/main/java/dev/muse/plus/PhoneTools.java:52-58",
+        "engawa/app/src/main/java/dev/muse/plus/PhoneTools.java:67-82",
+        "engawa/app/src/main/java/dev/muse/plus/PhoneTools.java:124-133",
+        "engawa/app/src/main/java/dev/muse/plus/MainActivity.java:125-136",
+        "engawa/app/src/main/java/dev/muse/plus/MuseOverlay.java:2716"
+      ],
+      "summary": "PhoneTools keeps static confirmation dialog, pending callback, proposal job and running/generation state. conversation() stores the caller's result callback and creates an AlertDialog with the caller Context (Activity/ChatPanel view context). MainActivity.onDestroy only stops chat/voice/recognizer/voice; it does not call PhoneTools.stop(). Only MuseOverlay.onDestroy and confirmDelete call stop(). Timers (20 s timeout, 450 ms prepare, 1150 ms verify) are not removed in stop(), relying on generation mismatch to no-op.",
+      "synthetic_repro": [
+        "From the Veranda chat on MainActivity with the overlay not active, request a button-press tool so the confirmation AlertDialog is shown.",
+        "Finish the Activity (back/home/rotation) before pressing or cancelling; the static dialog/pending callback retains the destroyed Activity/ChatPanel until a 20 s timeout posts stop() and dismisses it."
+      ],
+      "probe": null,
+      "observed": "Static PhoneTools references to Activity-context dialog and UI callback are not cleared by MainActivity.onDestroy.",
+      "expected": "All dialogs/callbacks tied to an Activity should be dismissed and cleared when that Activity is destroyed, and no stale UI callback should run.",
+      "impact": "Activity window/context leak and a bounded stale callback window; low frequency.",
+      "recommended_fix": "Call PhoneTools.stop() from MainActivity.onDestroy(), remove MAIN callbacks in stop(), clear pending/proposal/confirmation, and use an application/overlay context for dialogs or a lifecycle token for callbacks.",
+      "verification": "Static source trace at 10dacab; activity recreation test on device recommended.",
+      "evidence": [
+        "AUDIT_REPORT.md#src-04"
+      ]
+    },
+    {
+      "case_id": "SRC-05",
+      "category": "thread_safety",
+      "subcategory": "latent_race",
+      "severity": "Low",
+      "status": "confirmed_by_source",
+      "title": "Ai.current global job pointer is unsynchronized; main-thread confinement is assumed but not enforced",
+      "component": "Ai.run / Job.cancel / Ai.cancelAll",
+      "locations": [
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:24-60",
+        "engawa/app/src/main/java/dev/muse/plus/Ai.java:103"
+      ],
+      "summary": "Ai.current is a plain static field. run() checks current != null, then assigns current = job; timeout checks current != job on main; Job.cancel() sets current = null from whatever caller invokes cancel. All current product callers happen to call Ai.run from the main thread (ChatPanel, AutonomyHost main.post, PhoneTools MAIN, MuseOverlay main), so no race is currently reachable, but the invariant is undocumented and unenforced.",
+      "synthetic_repro": [
+        "Call Ai.run from two background threads concurrently (not done by current product code): both can observe current == null and start jobs, and Job.cancel can clear the other job's pointer."
+      ],
+      "probe": null,
+      "observed": "Unsynchronized check-then-set on static job pointer; latent duplicate in-flight requests if a background caller is added.",
+      "expected": "Job slot updates should be atomic and thread-safe regardless of caller thread, or explicitly asserted main-thread only.",
+      "impact": "Latent duplicate in-flight requests/leaked job pointer; no current user-visible failure found.",
+      "recommended_fix": "Use AtomicReference<Job> with compareAndSet in run(), timeout and cancel; assert Looper.myLooper() == Looper.getMainLooper() in run(); add a concurrency test.",
+      "verification": "Static source trace at 10dacab.",
+      "evidence": [
+        "AUDIT_REPORT.md#src-05"
+      ]
     }
   ]
 }

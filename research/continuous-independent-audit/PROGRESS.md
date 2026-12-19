@@ -20,8 +20,8 @@
 | A1 | Reconcile Phase 10 report discrepancy (41/43 vs frozen 34/43) and capture baseline evidence | done | `REGRESSION_REPORT.md`, `evidence/frozen-lab-rerun-10dacab/` |
 | A2 | Independent probes for E2E-001 (v3 long-absence resume + narrative recall) and E2E-003 (delayed save after delete-all) | done | `REGRESSION_REPORT.md`, `probes/`, `evidence/e2e-probes/` |
 | A3 | Critical privacy/safety re-verification with synthetic data | done | `PRIVACY_AUDIT.md`, `FAILURE_CASES.json`, `probes/AuditPrivacyProbeTest.java`, `probes/run_privacy_probes.py`, `evidence/privacy-probes/` |
-| A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | in_progress | `AUDIT_REPORT.md`, `FAILURE_CASES.json` |
-| A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | pending | `RESEARCH_ADOPTION_MATRIX.csv` |
+| A4 | Source audit: async races, thread safety, leaks, SQLite integrity, memory resurrection, duplicates, mis-speech, emotion/animation, loops, background work, lifecycle, process-kill, timeout/offline/missing key | done | `AUDIT_REPORT.md`, `FAILURE_CASES.json`, `evidence/jvm-tests/` |
+| A5 | Cross-research audit matrix (branches, evidence quality, adoption A–E) | in_progress | `RESEARCH_ADOPTION_MATRIX.csv` |
 | A6 | API cost audit (code + logs; measured vs estimated; 1h/3h/6h monthly) | pending | `API_COST_AUDIT.md` |
 | A7 | Motorola edge 40 device QA protocol for 30/60/120 min sessions | pending | `DEVICE_TEST_PROTOCOL.md` |
 | A8 | Final state, reproduction instructions, review pass | pending | `RESEARCH_STATE.json`, `REPRODUCE.md` |
@@ -51,8 +51,18 @@
   A5 research matrix will include them. Phase 13 development is active in another division's worktree
   (`Engawa-phase13`); this audit session does not modify it.
 
+- A4 done: `AUDIT_REPORT.md` covers all requested source-audit categories with file:line, repro, severity,
+  fix; `FAILURE_CASES.json` now has PS-01..08 + SRC-01..05. Full product JVM suite on clean `7eb2ffc`
+  extraction: **471/471 pass** (93 classes, 0 failures/errors/skipped; 1m46s; evidence `evidence/jvm-tests/`).
+  This reconciles the claimed 467 at `10dacab` (`828cc70` added 4 tests: 471-4=467). CI run 50449448237 at
+  `7eb2ffc` re-checked: 4/4 jobs success. Confirmed new source findings: SRC-01 AI-extracted memory confidence
+  hardcoded 100 (Medium), SRC-02 narrative save debounce starvation/process-kill loss (Medium), SRC-03
+  non-transactional multi-step deletion (Medium), SRC-04 PhoneTools Activity leak (Low), SRC-05 Ai.current
+  latent thread-safety (Low). No unbounded loops/static growth, secret logging, duplicate-response or
+  emotion/animation allowlist defect found.
+
 ## Next action
 
-1. A4 source audit (`AUDIT_REPORT.md`, extend `FAILURE_CASES.json`).
-2. A5 research adoption matrix (add `7f4e7ff` cognitive-intelligence-lab and Phase 12); A6 API cost audit;
-   A7 device protocol; A8 final state/reproduce.
+1. A5 research adoption matrix (`RESEARCH_ADOPTION_MATRIX.csv`), including `research/cognitive-intelligence-lab`
+   @ `7f4e7ff` and Phase 12 `7389280` plus all listed research branches; then A6 API cost audit (`API_COST_AUDIT.md`),
+   A7 `DEVICE_TEST_PROTOCOL.md`, A8 `REPRODUCE.md` + final reconciliation.

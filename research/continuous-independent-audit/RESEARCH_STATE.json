@@ -47,14 +47,18 @@
       "artifact": "PRIVACY_AUDIT.md; FAILURE_CASES.json; probes/AuditPrivacyProbeTest.java; probes/run_privacy_probes.py; evidence/privacy-probes/",
       "result": "Synthetic Robolectric probes on 10dacab (sources identical at 7eb2ffc): 4 tests / 4 pass documenting confirmed residuals PS-01..PS-08. High: keyword-only PII filter; async episodic erase lost on process death with no startup reconciliation; stale post-wipe saveNarrative resurrects work/bond/predictions. Medium: non-atomic confirmDelete; wildcard-allowed dialer/WhatsApp/Telegram/LINE; unfiltered recalled user/chat/import secrets in prompt context. Low: screen-off prefs/timeline rewrite; work-deletion title heuristic/legacy residue. No secret logging or cleartext external endpoint found; AutonomyHost clearEpoch guard verified."
     },
-    "A4": {"status": "in_progress"},
-    "A5": {"status": "pending"},
+    "A4": {
+      "status": "done",
+      "artifact": "AUDIT_REPORT.md; FAILURE_CASES.json (PS-01..08 + SRC-01..05); evidence/jvm-tests/",
+      "result": "All requested source-audit categories covered with file:line/repro/fix. Product JVM suite on clean 7eb2ffc extraction: 471/471 pass (93 classes, 0 failures/errors/skipped, 1m46s) = claimed 467 at 10dacab plus 4 tests added by 828cc70. CI run 50449448237 at 7eb2ffc: 4/4 jobs success. New source findings: SRC-01 AI-extracted confidence hardcoded 100 (Medium); SRC-02 narrative save debounce starvation/process-kill loss (Medium); SRC-03 non-transactional multi-step deletion (Medium); SRC-04 PhoneTools Activity leak (Low); SRC-05 Ai.current latent thread safety (Low). Verified no unbounded loops/static growth, secret logging, duplicate-response or emotion/animation allowlist defect."
+    },
+    "A5": {"status": "in_progress"},
     "A6": {"status": "pending"},
     "A7": {"status": "pending"},
     "A8": {"status": "pending"}
   },
-  "completed_items": ["A0", "A1", "A2", "A3"],
-  "next_item": "A4",
+  "completed_items": ["A0", "A1", "A2", "A3", "A4"],
+  "next_item": "A5",
   "notes": [
     "Frozen E2E lab committed report shows 34/43 for Phase 10; a dirty run by another division shows 41/43. Re-run cleanly from frozen lab inputs.",
     "Stage 8 research branch is paused and untouched by this audit session.",

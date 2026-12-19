@@ -1,0 +1,779 @@
+{
+  "target": "7eb2ffc (Phase 10/11 latest; product sources identical to 10dacab)",
+  "commit": "7eb2ffcc5d624779d0073b30ad4cf8853ee1c6db",
+  "command": "gradlew.bat --offline --no-daemon --console=plain :app:testDebugUnitTest in clean git-archive extraction of engawa/ at 7eb2ffc (only Robolectric test dependency/testOptions added for the A2 extraction; no product files changed; the two audit test files present in that extraction are excluded from the product counts below)",
+  "build": "BUILD SUCCESSFUL in 1m 46s; gradle exit 0",
+  "product_tests": {
+    "classes": 93,
+    "tests": 471,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "excluded_audit_tests_in_extraction": [
+    {
+      "name": "dev.muse.plus.AuditE2EProbeTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 11.224
+    },
+    {
+      "name": "dev.muse.plus.AuditProbeExplore2Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.251
+    }
+  ],
+  "reconciliation": "Claimed 467 tests corresponds to baseline 10dacab. 828cc70 added 4 tests after 10dacab: Phase10CoViewingDiagnosticsTest (1) and Phase10LongHorizonTest (3); 471 - 4 = 467. Direct measured result on 7eb2ffc: 471/471 pass.",
+  "log": "latest-jvm-tests.log",
+  "classes": [
+    {
+      "name": "dev.engawa.episodic.EpisodicEngineJVMTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.497
+    },
+    {
+      "name": "dev.muse.plus.AdaptiveTurboIntervalTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.008
+    },
+    {
+      "name": "dev.muse.plus.AnimationSpecTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.036
+    },
+    {
+      "name": "dev.muse.plus.ApiCostGateTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.009
+    },
+    {
+      "name": "dev.muse.plus.ApiUsageDetailTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.041
+    },
+    {
+      "name": "dev.muse.plus.ApiUsageTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.053
+    },
+    {
+      "name": "dev.muse.plus.AstraInterfaceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.074
+    },
+    {
+      "name": "dev.muse.plus.AstraPerceptionInterfaceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.059
+    },
+    {
+      "name": "dev.muse.plus.AudioEchoGuardTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.008
+    },
+    {
+      "name": "dev.muse.plus.AudioFanoutTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.048
+    },
+    {
+      "name": "dev.muse.plus.AudioPipelineStatsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    },
+    {
+      "name": "dev.muse.plus.AudioVideoClockTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.003
+    },
+    {
+      "name": "dev.muse.plus.AutonomyBridgeTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.324
+    },
+    {
+      "name": "dev.muse.plus.AutonomyCostTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 1.781
+    },
+    {
+      "name": "dev.muse.plus.AutonomyParityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.219
+    },
+    {
+      "name": "dev.muse.plus.AutonomyScenarioTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 1.811
+    },
+    {
+      "name": "dev.muse.plus.AutonomyStateTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 10.885
+    },
+    {
+      "name": "dev.muse.plus.BodyMotionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.031
+    },
+    {
+      "name": "dev.muse.plus.BodyPerformanceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.011
+    },
+    {
+      "name": "dev.muse.plus.BodyPresenceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.004
+    },
+    {
+      "name": "dev.muse.plus.CloudConsentTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.CoViewingDirectorTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.005
+    },
+    {
+      "name": "dev.muse.plus.CoViewingScenarioBenchTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.014
+    },
+    {
+      "name": "dev.muse.plus.CognitionEventBusTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.017
+    },
+    {
+      "name": "dev.muse.plus.CognitionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.062
+    },
+    {
+      "name": "dev.muse.plus.CognitionVisualHygieneTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.003
+    },
+    {
+      "name": "dev.muse.plus.CompanionScenarioTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.023
+    },
+    {
+      "name": "dev.muse.plus.CompanionSupportTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.013
+    },
+    {
+      "name": "dev.muse.plus.CompanionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.016
+    },
+    {
+      "name": "dev.muse.plus.ContextEngineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.001
+    },
+    {
+      "name": "dev.muse.plus.DeepSeekProtocolTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.034
+    },
+    {
+      "name": "dev.muse.plus.DeviceOnlyPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.0
+    },
+    {
+      "name": "dev.muse.plus.DiaryTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.103
+    },
+    {
+      "name": "dev.muse.plus.EmotionContinuityTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.005
+    },
+    {
+      "name": "dev.muse.plus.EvalLineEndingsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.046
+    },
+    {
+      "name": "dev.muse.plus.EventDetectorTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.003
+    },
+    {
+      "name": "dev.muse.plus.ExpansionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.052
+    },
+    {
+      "name": "dev.muse.plus.ExperienceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    },
+    {
+      "name": "dev.muse.plus.ExpressionTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.048
+    },
+    {
+      "name": "dev.muse.plus.LifeContinuityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.02
+    },
+    {
+      "name": "dev.muse.plus.LifeEngineTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.LifeSupportTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.036
+    },
+    {
+      "name": "dev.muse.plus.MascotTrackTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.008
+    },
+    {
+      "name": "dev.muse.plus.MediaTimelineTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    },
+    {
+      "name": "dev.muse.plus.MemoryArchiveTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.064
+    },
+    {
+      "name": "dev.muse.plus.MemoryBenchmarkTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 5.226
+    },
+    {
+      "name": "dev.muse.plus.MemoryMigrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.027
+    },
+    {
+      "name": "dev.muse.plus.MiruAttentionSignalsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.007
+    },
+    {
+      "name": "dev.muse.plus.MiruEmotionDynamicsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    },
+    {
+      "name": "dev.muse.plus.MoodMathTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.0
+    },
+    {
+      "name": "dev.muse.plus.NarrativeBench",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 19.785
+    },
+    {
+      "name": "dev.muse.plus.NarrativeLinkTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.02
+    },
+    {
+      "name": "dev.muse.plus.NarrativeScenarioTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 1.11
+    },
+    {
+      "name": "dev.muse.plus.ObservationDecisionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.PerceptionBackendsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.025
+    },
+    {
+      "name": "dev.muse.plus.PerceptionConflictAbstentionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.238
+    },
+    {
+      "name": "dev.muse.plus.PerceptionHygieneTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.44
+    },
+    {
+      "name": "dev.muse.plus.PerceptionLongRunTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.407
+    },
+    {
+      "name": "dev.muse.plus.PerceptionPacketEventTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.004
+    },
+    {
+      "name": "dev.muse.plus.PerceptionPacketTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.004
+    },
+    {
+      "name": "dev.muse.plus.PerceptionRulesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.PersonalityGuardTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.243
+    },
+    {
+      "name": "dev.muse.plus.PetStrokeTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.001
+    },
+    {
+      "name": "dev.muse.plus.Phase10CoViewingDiagnosticsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.364
+    },
+    {
+      "name": "dev.muse.plus.Phase10E2ETest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.711
+    },
+    {
+      "name": "dev.muse.plus.Phase10LongHorizonTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.829
+    },
+    {
+      "name": "dev.muse.plus.Phase10RegressionTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.04
+    },
+    {
+      "name": "dev.muse.plus.Phase8EvalTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.871
+    },
+    {
+      "name": "dev.muse.plus.Phase8LongRunTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.454
+    },
+    {
+      "name": "dev.muse.plus.Phase9LongRunTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.291
+    },
+    {
+      "name": "dev.muse.plus.PhoneRequestTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.PlaybackGateTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.011
+    },
+    {
+      "name": "dev.muse.plus.PredictionCasesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 2.087
+    },
+    {
+      "name": "dev.muse.plus.PredictionsTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.042
+    },
+    {
+      "name": "dev.muse.plus.RetiredModelsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.059
+    },
+    {
+      "name": "dev.muse.plus.RoundReactionTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.002
+    },
+    {
+      "name": "dev.muse.plus.RulesTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.007
+    },
+    {
+      "name": "dev.muse.plus.RuntimeOptimizationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.003
+    },
+    {
+      "name": "dev.muse.plus.ScreenChangeAnalyzerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.018
+    },
+    {
+      "name": "dev.muse.plus.SettingsMigrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.018
+    },
+    {
+      "name": "dev.muse.plus.SharedAudioTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.027
+    },
+    {
+      "name": "dev.muse.plus.SharedLifeTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.004
+    },
+    {
+      "name": "dev.muse.plus.SileroVadGateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.024
+    },
+    {
+      "name": "dev.muse.plus.Stage7AdoptionPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.007
+    },
+    {
+      "name": "dev.muse.plus.Stage7JudgementHgbTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.247
+    },
+    {
+      "name": "dev.muse.plus.StoryGraphTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.025
+    },
+    {
+      "name": "dev.muse.plus.TimelineProfileTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.247
+    },
+    {
+      "name": "dev.muse.plus.TogetherTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.008
+    },
+    {
+      "name": "dev.muse.plus.UncertaintyPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.0
+    },
+    {
+      "name": "dev.muse.plus.UsageBudgetTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.0
+    },
+    {
+      "name": "dev.muse.plus.VerandaSceneTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.038
+    },
+    {
+      "name": "dev.muse.plus.VictoryTearsPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.001
+    },
+    {
+      "name": "dev.muse.plus.VisualStatsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 0.006
+    }
+  ]
+}
