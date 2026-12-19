@@ -48,6 +48,11 @@ DeepSeek API を呼ぶ**前**に、端末内（CPU・数µs・\$0）で以下 3 
 - 本蒸留の教師は、`CompanionPolicy`・Phase 12/13・Stage 8 仕様から構成した**ドメイン教師オラクル（合成セッション）**であり、実機（Motorola edge 40）の人手評価済み共同鑑賞ログでの再蒸留は未実施です。
 - 製品導入時はまず `Mode.SHADOW`（既定 OFF・比較ログのみ）で実セッションデータを収集し、人手フィードバックを教師へ加えて再蒸留（CPU数秒）する運用を推奨します。
 
+### 4. DeepSeek 委譲ブリッジ (`DeepSeekContextBridge.java`)
+- `IGNORE` / `SILENT_EMBODIED` 時は API ペイロードを生成せず、0ms・\$0 で `EmbodiedHint` を返却。
+- `SPEAK` 通過時のみ、**prefix cache 維持用の不変システムプロンプト**＋**PII 除去（カード番号・電話番号・OTP・メール）済みの極小 canonical JSON**（FAST: 約130字 / DELIBERATE: 約224字）を生成し、`FAST`（20s / 64 tokens）と `DELIBERATE`（40s / 120 tokens）を自動振分。
+- 外部の DeepSeek に開発タスクを委譲するコピー用プロンプト集は [DEEPSEEK_TASK_PROMPTS.md](DEEPSEEK_TASK_PROMPTS.md) に格納。
+
 ## 再現手順
 ```bash
 # 1. 蒸留学習・評価・Java重み書き出し（CPU数秒）
@@ -56,7 +61,8 @@ python spontaneous-speech-gate/distill.py
 # 2. センサーノイズ耐性評価
 python spontaneous-speech-gate/stress_eval.py
 
-# 3. Android移植Java層のコンパイル・一致テスト・24時間ベンチマーク
-javac -d spontaneous-speech-gate/android/.build spontaneous-speech-gate/android/*.java
-java -cp spontaneous-speech-gate/android/.build dev.engawa.policy.SpontaneousSpeechGateTest spontaneous-speech-gate/java_parity_vectors.json
+# 3. Android移植Java層のコンパイル・一致テスト・24時間ベンチマーク・DeepSeekブリッジテスト
+javac -encoding UTF-8 -d spontaneous-speech-gate/android/.build spontaneous-speech-gate/android/*.java
+java -Dfile.encoding=UTF-8 -cp spontaneous-speech-gate/android/.build dev.engawa.policy.DeepSeekContextBridgeTest
+java -Dfile.encoding=UTF-8 -cp spontaneous-speech-gate/android/.build dev.engawa.policy.SpontaneousSpeechGateTest spontaneous-speech-gate/java_parity_vectors.json
 ```
