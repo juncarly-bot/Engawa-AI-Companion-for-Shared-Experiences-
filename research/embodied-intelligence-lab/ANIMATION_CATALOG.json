@@ -1,0 +1,1991 @@
+[
+  {
+    "id": "pet",
+    "pack": "base",
+    "meaning": "撫でられる",
+    "emotion": "affection",
+    "level": 1,
+    "durationMs": 2650,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/petting_start.webp",
+    "end": "webp512/poses/petting_end.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/petting_start.webp",
+        "ms": 350
+      },
+      {
+        "path": "webp512/poses/pet_happy.webp",
+        "ms": 900
+      },
+      {
+        "path": "webp512/poses/pet_happy.webp",
+        "ms": 900
+      },
+      {
+        "path": "webp512/poses/petting_end.webp",
+        "ms": 500
+      }
+    ]
+  },
+  {
+    "id": "win",
+    "pack": "base",
+    "meaning": "勝利",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 1960,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/win_sway.webp",
+    "end": "webp512/poses/win_sway.webp",
+    "connect": [
+      "clap"
+    ],
+    "activity": "game",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 300
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 380
+      },
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 300
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 380
+      },
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 600
+      }
+    ]
+  },
+  {
+    "id": "surprise",
+    "pack": "base",
+    "meaning": "驚き",
+    "emotion": "surprise",
+    "level": 1,
+    "durationMs": 2020,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/surprise_mild.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise_mild.webp",
+        "ms": 220
+      },
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 160
+      },
+      {
+        "path": "webp512/poses/surprise_jump.webp",
+        "ms": 520
+      },
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 420
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 700
+      }
+    ]
+  },
+  {
+    "id": "sad",
+    "pack": "base",
+    "meaning": "悲しみ",
+    "emotion": "sadness",
+    "level": 1,
+    "durationMs": 2800,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/sad.webp",
+    "end": "webp512/poses/sad_droop.webp",
+    "connect": [
+      "emotional_silence"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/sad.webp",
+        "ms": 600
+      },
+      {
+        "path": "webp512/expressions/tear.webp",
+        "ms": 600
+      },
+      {
+        "path": "webp512/poses/sad_droop.webp",
+        "ms": 1600
+      }
+    ]
+  },
+  {
+    "id": "interesting",
+    "pack": "base",
+    "meaning": "関心",
+    "emotion": "curiosity",
+    "level": 1,
+    "durationMs": 2850,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/curious.webp",
+    "end": "webp512/expressions/excited.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/curious.webp",
+        "ms": 500
+      },
+      {
+        "path": "webp512/expressions/focus.webp",
+        "ms": 450
+      },
+      {
+        "path": "webp512/poses/interest_lean.webp",
+        "ms": 1100
+      },
+      {
+        "path": "webp512/expressions/excited.webp",
+        "ms": 800
+      }
+    ]
+  },
+  {
+    "id": "sleep",
+    "pack": "base",
+    "meaning": "睡眠",
+    "emotion": "calm",
+    "level": 1,
+    "durationMs": 3800,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/expressions/sleepy.webp",
+    "end": "webp512/expressions/sleep.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "rest",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/sleepy.webp",
+        "ms": 700
+      },
+      {
+        "path": "webp512/poses/sleep_start.webp",
+        "ms": 700
+      },
+      {
+        "path": "webp512/expressions/sleep.webp",
+        "ms": 2400
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "pack": "base",
+    "meaning": "お茶",
+    "emotion": "calm",
+    "level": 1,
+    "durationMs": 3000,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/tea_raise.webp",
+    "end": "webp512/poses/tea_relax.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "rest",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/tea_raise.webp",
+        "ms": 500
+      },
+      {
+        "path": "webp512/poses/tea_sip.webp",
+        "ms": 1600
+      },
+      {
+        "path": "webp512/poses/tea_relax.webp",
+        "ms": 900
+      }
+    ]
+  },
+  {
+    "id": "read",
+    "pack": "base",
+    "meaning": "読書",
+    "emotion": "focus",
+    "level": 1,
+    "durationMs": 2600,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/read.webp",
+    "end": "webp512/poses/read.webp",
+    "connect": [
+      "book_react"
+    ],
+    "activity": "reading/study",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/read.webp",
+        "ms": 2600
+      }
+    ]
+  },
+  {
+    "id": "rest",
+    "pack": "base",
+    "meaning": "休む",
+    "emotion": "calm",
+    "level": 1,
+    "durationMs": 3200,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/rest_sit.webp",
+    "end": "webp512/poses/rest_sit.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "rest",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/rest_sit.webp",
+        "ms": 3200
+      }
+    ]
+  },
+  {
+    "id": "laugh",
+    "pack": "base",
+    "meaning": "笑う",
+    "emotion": "amusement",
+    "level": 1,
+    "durationMs": 640,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/laugh_sway.webp",
+    "end": "webp512/poses/laugh_sway.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/laugh_sway.webp",
+        "ms": 640
+      }
+    ]
+  },
+  {
+    "id": "music",
+    "pack": "base",
+    "meaning": "音楽",
+    "emotion": "delight",
+    "level": 1,
+    "durationMs": 1140,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/music_sway.webp",
+    "end": "webp512/poses/music_sway.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "music",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/music_sway.webp",
+        "ms": 1140
+      }
+    ]
+  },
+  {
+    "id": "tense",
+    "pack": "base",
+    "meaning": "緊張",
+    "emotion": "tension",
+    "level": 1,
+    "durationMs": 750,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/tense_lean.webp",
+    "end": "webp512/poses/tense_lean.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/tense_lean.webp",
+        "ms": 750
+      }
+    ]
+  },
+  {
+    "id": "lose",
+    "pack": "base",
+    "meaning": "敗北",
+    "emotion": "disappointment",
+    "level": 1,
+    "durationMs": 2800,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/lose_droop.webp",
+    "end": "webp512/poses/sad_droop.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "game",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/lose_droop.webp",
+        "ms": 1200
+      },
+      {
+        "path": "webp512/poses/sad_droop.webp",
+        "ms": 1600
+      }
+    ]
+  },
+  {
+    "id": "walk",
+    "pack": "base",
+    "meaning": "移動",
+    "emotion": "neutral",
+    "level": 1,
+    "durationMs": 420,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/walk_a.webp",
+    "end": "webp512/poses/walk_b.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/walk_a.webp",
+        "ms": 210
+      },
+      {
+        "path": "webp512/poses/walk_b.webp",
+        "ms": 210
+      }
+    ]
+  },
+  {
+    "id": "stretch",
+    "pack": "base",
+    "meaning": "伸び",
+    "emotion": "relaxed",
+    "level": 1,
+    "durationMs": 2400,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/yawn.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/yawn.webp",
+        "ms": 700
+      },
+      {
+        "path": "webp512/poses/stretch.webp",
+        "ms": 1100
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 600
+      }
+    ]
+  },
+  {
+    "id": "idle_alive",
+    "pack": "base",
+    "meaning": "待機",
+    "emotion": "neutral",
+    "level": 1,
+    "durationMs": 3130,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/expressions/idle.webp",
+    "end": "webp512/expressions/blink.webp",
+    "connect": [
+      "look_around"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 3000
+      },
+      {
+        "path": "webp512/expressions/blink.webp",
+        "ms": 130
+      }
+    ]
+  },
+  {
+    "id": "victory",
+    "pack": "extra",
+    "meaning": "祝う",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 2020,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/excited.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "clap"
+    ],
+    "activity": "game",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/expressions/excited.webp",
+        "ms": 180,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 220,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 420,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/clap.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "victory_comeback",
+    "pack": "extra",
+    "meaning": "逆転",
+    "emotion": "joy",
+    "level": 3,
+    "durationMs": 3580,
+    "loop": false,
+    "interruptible": false,
+    "start": "webp512/expressions/surprise.webp",
+    "end": "webp512/expressions/laugh_big.webp",
+    "connect": [
+      "victory_double_jump"
+    ],
+    "activity": "game",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 220,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/fist_pump.webp",
+        "ms": 300,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 380,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 380,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/dance_excited.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "expansion/poses/proud.webp",
+        "ms": 900,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/laugh_big.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "victory_double_jump",
+    "pack": "extra",
+    "meaning": "二段跳び",
+    "emotion": "joy",
+    "level": 3,
+    "durationMs": 2300,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/win_sway.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "game",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 200,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 360,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/poses/win_sway.webp",
+        "ms": 180,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/poses/win_jump.webp",
+        "ms": 360,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/clap.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "laugh_shoulder",
+    "pack": "extra",
+    "meaning": "肩笑い",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 2000,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/expressions/laugh.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/laugh.webp",
+        "ms": 200,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/expressions/laugh.webp",
+        "ms": 900,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 400,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "laugh_hard",
+    "pack": "extra",
+    "meaning": "大笑い",
+    "emotion": "joy",
+    "level": 3,
+    "durationMs": 2830,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/surprise_mild.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise_mild.webp",
+        "ms": 180,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/laugh_big.webp",
+        "ms": 250,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/laugh_hard.webp",
+        "ms": 1100,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/relieved.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "angry",
+    "pack": "extra",
+    "meaning": "怒り",
+    "emotion": "anger",
+    "level": 2,
+    "durationMs": 2850,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/pout.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/pout.webp",
+        "ms": 250,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/angry.webp",
+        "ms": 300,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/protest.webp",
+        "ms": 800,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/arms_crossed.webp",
+        "ms": 1000,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "angry_big",
+    "pack": "extra",
+    "meaning": "激怒",
+    "emotion": "anger",
+    "level": 3,
+    "durationMs": 3630,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/surprise.webp",
+    "end": "expansion/poses/arms_crossed.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 180,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/angry_big.webp",
+        "ms": 350,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/stomp.webp",
+        "ms": 900,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/sulk.webp",
+        "ms": 1400,
+        "phase": "afterglow"
+      },
+      {
+        "path": "expansion/poses/arms_crossed.webp",
+        "ms": 800,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "frustrated",
+    "pack": "extra",
+    "meaning": "悔しさ",
+    "emotion": "anger",
+    "level": 2,
+    "durationMs": 2500,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/stomp.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/stomp.webp",
+        "ms": 500,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/stomp.webp",
+        "ms": 700,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/tear.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "head_shake",
+    "pack": "extra",
+    "meaning": "否定",
+    "emotion": "anger",
+    "level": 1,
+    "durationMs": 1400,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/pout.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/pout.webp",
+        "ms": 200,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/expressions/pout.webp",
+        "ms": 800,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 400,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "sad",
+    "pack": "extra",
+    "meaning": "悲しみ",
+    "emotion": "sadness",
+    "level": 2,
+    "durationMs": 3700,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/sad.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "emotional_silence"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/sad.webp",
+        "ms": 400,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/tear.webp",
+        "ms": 600,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/sad_droop.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/wipe_tears.webp",
+        "ms": 900,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "cry",
+    "pack": "extra",
+    "meaning": "涙",
+    "emotion": "sadness",
+    "level": 3,
+    "durationMs": 4500,
+    "loop": false,
+    "interruptible": false,
+    "start": "webp512/expressions/tear.webp",
+    "end": "webp512/expressions/sad.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/expressions/tear.webp",
+        "ms": 400,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/cry.webp",
+        "ms": 700,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/wipe_tears.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/poses/sad_droop.webp",
+        "ms": 1400,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/sad.webp",
+        "ms": 800,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "moved",
+    "pack": "extra",
+    "meaning": "感動",
+    "emotion": "sadness",
+    "level": 2,
+    "durationMs": 3300,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/hand_on_chest.webp",
+    "end": "webp512/expressions/relaxed.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/hand_on_chest.webp",
+        "ms": 500,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/moved.webp",
+        "ms": 900,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/hand_on_chest.webp",
+        "ms": 1200,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/relaxed.webp",
+        "ms": 700,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "emotional_silence",
+    "pack": "extra",
+    "meaning": "静かな余韻",
+    "emotion": "sadness",
+    "level": 1,
+    "durationMs": 3800,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/relaxed.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/relaxed.webp",
+        "ms": 3000,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 800,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "startled",
+    "pack": "extra",
+    "meaning": "反射驚き",
+    "emotion": "surprise",
+    "level": 3,
+    "durationMs": 2490,
+    "loop": false,
+    "interruptible": false,
+    "start": "webp512/poses/tense_lean.webp",
+    "end": "expansion/poses/scared.webp",
+    "connect": [
+      "curious_lean"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "webp512/poses/tense_lean.webp",
+        "ms": 300,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 140,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/surprise_jump.webp",
+        "ms": 450,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/step_back.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "expansion/poses/scared.webp",
+        "ms": 900,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "scared_watch",
+    "pack": "extra",
+    "meaning": "警戒",
+    "emotion": "fear",
+    "level": 2,
+    "durationMs": 4000,
+    "loop": true,
+    "interruptible": true,
+    "start": "expansion/poses/scared.webp",
+    "end": "webp512/expressions/worry.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/scared.webp",
+        "ms": 600,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/cover_eyes.webp",
+        "ms": 700,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/peek_fingers.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/scared.webp",
+        "ms": 900,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/worry.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "hide_peek",
+    "pack": "extra",
+    "meaning": "隠れ見る",
+    "emotion": "fear",
+    "level": 2,
+    "durationMs": 3000,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/hide_edge.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/hide_edge.webp",
+        "ms": 400,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/hide.webp",
+        "ms": 900,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/peek_edge.webp",
+        "ms": 1100,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "trembling",
+    "pack": "extra",
+    "meaning": "震え",
+    "emotion": "fear",
+    "level": 2,
+    "durationMs": 1000,
+    "loop": true,
+    "interruptible": true,
+    "start": "expansion/poses/scared.webp",
+    "end": "expansion/poses/scared.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/scared.webp",
+        "ms": 1000,
+        "phase": "peak"
+      }
+    ]
+  },
+  {
+    "id": "nervous",
+    "pack": "extra",
+    "meaning": "不安",
+    "emotion": "fear",
+    "level": 1,
+    "durationMs": 1700,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/expressions/confused.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/confused.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "curious_lean",
+    "pack": "extra",
+    "meaning": "覗く",
+    "emotion": "interest",
+    "level": 2,
+    "durationMs": 3050,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/curious.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/curious.webp",
+        "ms": 350,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/expressions/focus.webp",
+        "ms": 400,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/interest_lean.webp",
+        "ms": 1000,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/head_tilt.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "realization",
+    "pack": "extra",
+    "meaning": "納得",
+    "emotion": "interest",
+    "level": 3,
+    "durationMs": 3100,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/head_tilt.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "nod"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/head_tilt.webp",
+        "ms": 400,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/realization.webp",
+        "ms": 500,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/point_up.webp",
+        "ms": 800,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/explain.webp",
+        "ms": 900,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "explain",
+    "pack": "extra",
+    "meaning": "説明",
+    "emotion": "interest",
+    "level": 2,
+    "durationMs": 3100,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/point_up.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/point_up.webp",
+        "ms": 500,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/explain.webp",
+        "ms": 1400,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/proud.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "debate",
+    "pack": "extra",
+    "meaning": "議論",
+    "emotion": "interest",
+    "level": 2,
+    "durationMs": 2900,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/skeptical.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/skeptical.webp",
+        "ms": 500,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/debate.webp",
+        "ms": 1100,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/arms_crossed.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "nod",
+    "pack": "extra",
+    "meaning": "相槌",
+    "emotion": "interest",
+    "level": 1,
+    "durationMs": 1100,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/happy.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 700,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 400,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "book_react",
+    "pack": "extra",
+    "meaning": "本への反応",
+    "emotion": "interest",
+    "level": 2,
+    "durationMs": 3300,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/read.webp",
+    "end": "webp512/poses/read.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "reading/study",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/read.webp",
+        "ms": 600,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/book_surprise.webp",
+        "ms": 500,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/book_laugh.webp",
+        "ms": 900,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/turn_page.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/poses/read.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "book_sad",
+    "pack": "extra",
+    "meaning": "読書中の悲しみ",
+    "emotion": "sadness",
+    "level": 2,
+    "durationMs": 3000,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/read.webp",
+    "end": "webp512/poses/read.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "reading/study",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/read.webp",
+        "ms": 600,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/book_sad.webp",
+        "ms": 900,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/wipe_tears.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/poses/read.webp",
+        "ms": 700,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "dance",
+    "pack": "extra",
+    "meaning": "踊り",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 4800,
+    "loop": true,
+    "interruptible": true,
+    "start": "expansion/poses/foot_tap.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "music",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/foot_tap.webp",
+        "ms": 800,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/dance_small.webp",
+        "ms": 800,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/dance_happy.webp",
+        "ms": 1600,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/hum.webp",
+        "ms": 1000,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "dance_excited",
+    "pack": "extra",
+    "meaning": "高揚した踊り",
+    "emotion": "joy",
+    "level": 3,
+    "durationMs": 4100,
+    "loop": true,
+    "interruptible": true,
+    "start": "expansion/poses/dance_happy.webp",
+    "end": "expansion/poses/hum.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "music",
+    "avoid": "speaking, sleep, focus, low power",
+    "cooldownMs": 9000,
+    "frames": [
+      {
+        "path": "expansion/poses/dance_happy.webp",
+        "ms": 800,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/dance_excited.webp",
+        "ms": 1400,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/music_moved.webp",
+        "ms": 1100,
+        "phase": "afterglow"
+      },
+      {
+        "path": "expansion/poses/hum.webp",
+        "ms": 800,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "music_end",
+    "pack": "extra",
+    "meaning": "曲の終わり",
+    "emotion": "joy",
+    "level": 1,
+    "durationMs": 2500,
+    "loop": false,
+    "interruptible": true,
+    "start": "expansion/poses/music_moved.webp",
+    "end": "webp512/expressions/relaxed.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "music",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/music_moved.webp",
+        "ms": 800,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/hand_on_chest.webp",
+        "ms": 1000,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/relaxed.webp",
+        "ms": 700,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "head_bob",
+    "pack": "extra",
+    "meaning": "拍子",
+    "emotion": "joy",
+    "level": 1,
+    "durationMs": 1000,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/poses/music_sway.webp",
+    "end": "webp512/poses/music_sway.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "music",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/music_sway.webp",
+        "ms": 1000,
+        "phase": "peak"
+      }
+    ]
+  },
+  {
+    "id": "walk_left",
+    "pack": "extra",
+    "meaning": "左移動",
+    "emotion": "life",
+    "level": 1,
+    "durationMs": 420,
+    "loop": true,
+    "interruptible": true,
+    "start": "expansion/poses/walk_left_a.webp",
+    "end": "expansion/poses/walk_left_b.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "expansion/poses/walk_left_a.webp",
+        "ms": 210,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/walk_left_b.webp",
+        "ms": 210,
+        "phase": "peak"
+      }
+    ]
+  },
+  {
+    "id": "sit_down",
+    "pack": "extra",
+    "meaning": "着席",
+    "emotion": "life",
+    "level": 1,
+    "durationMs": 2500,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/idle.webp",
+    "end": "webp512/poses/rest_sit.webp",
+    "connect": [
+      "stand_up"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 300,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/poses/rest_sit.webp",
+        "ms": 600,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/rest_sit.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/poses/rest_sit.webp",
+        "ms": 400,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "stand_up",
+    "pack": "extra",
+    "meaning": "起立",
+    "emotion": "life",
+    "level": 1,
+    "durationMs": 1500,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/rest_sit.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/rest_sit.webp",
+        "ms": 300,
+        "phase": "anticipation"
+      },
+      {
+        "path": "webp512/poses/stretch.webp",
+        "ms": 700,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "look_around",
+    "pack": "extra",
+    "meaning": "見回す",
+    "emotion": "life",
+    "level": 1,
+    "durationMs": 2400,
+    "loop": true,
+    "interruptible": true,
+    "start": "webp512/expressions/idle.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 2400,
+        "phase": "peak"
+      }
+    ]
+  },
+  {
+    "id": "tea_hot",
+    "pack": "extra",
+    "meaning": "熱いお茶",
+    "emotion": "surprise",
+    "level": 2,
+    "durationMs": 2800,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/tea_sip.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "rest",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/tea_sip.webp",
+        "ms": 500,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/tea_hot.webp",
+        "ms": 800,
+        "phase": "onset"
+      },
+      {
+        "path": "webp512/poses/tea_relax.webp",
+        "ms": 1000,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "pet_shy",
+    "pack": "extra",
+    "meaning": "照れ",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 2850,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/poses/petting_start.webp",
+    "end": "webp512/expressions/happy.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/poses/petting_start.webp",
+        "ms": 350,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/pet_shy.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/blush.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "ticklish",
+    "pack": "extra",
+    "meaning": "くすぐり",
+    "emotion": "joy",
+    "level": 3,
+    "durationMs": 2700,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/surprise_mild.webp",
+    "end": "webp512/expressions/laugh.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise_mild.webp",
+        "ms": 200,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/ticklish.webp",
+        "ms": 1200,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/relieved.webp",
+        "ms": 800,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/laugh.webp",
+        "ms": 500,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "lifted",
+    "pack": "extra",
+    "meaning": "持ち上げ",
+    "emotion": "surprise",
+    "level": 3,
+    "durationMs": 2500,
+    "loop": false,
+    "interruptible": false,
+    "start": "webp512/expressions/surprise.webp",
+    "end": "webp512/expressions/pout.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/surprise.webp",
+        "ms": 200,
+        "phase": "onset"
+      },
+      {
+        "path": "expansion/poses/lifted.webp",
+        "ms": 1000,
+        "phase": "peak"
+      },
+      {
+        "path": "expansion/poses/step_back.webp",
+        "ms": 700,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/pout.webp",
+        "ms": 600,
+        "phase": "return"
+      }
+    ]
+  },
+  {
+    "id": "clap",
+    "pack": "extra",
+    "meaning": "拍手",
+    "emotion": "joy",
+    "level": 2,
+    "durationMs": 1850,
+    "loop": false,
+    "interruptible": true,
+    "start": "webp512/expressions/happy.webp",
+    "end": "webp512/expressions/idle.webp",
+    "connect": [
+      "idle_alive"
+    ],
+    "activity": "shared",
+    "avoid": "speaking, exclusive clip, stopped",
+    "cooldownMs": 4200,
+    "frames": [
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 250,
+        "phase": "anticipation"
+      },
+      {
+        "path": "expansion/poses/clap.webp",
+        "ms": 900,
+        "phase": "peak"
+      },
+      {
+        "path": "webp512/expressions/happy.webp",
+        "ms": 300,
+        "phase": "afterglow"
+      },
+      {
+        "path": "webp512/expressions/idle.webp",
+        "ms": 400,
+        "phase": "return"
+      }
+    ]
+  }
+]
