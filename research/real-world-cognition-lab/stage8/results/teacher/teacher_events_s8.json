@@ -1,0 +1,56 @@
+{
+  "schema": "engawa-stage8-teacher-events-v1",
+  "videos": {
+    "6qLYX6bzsl4": {
+      "source": "lvb",
+      "duration_s": 307.4,
+      "n_chunks": 2,
+      "n_events": 10,
+      "events_per_min": 1.952,
+      "type_counts": {
+        "action": 3,
+        "dialogue": 4,
+        "relation": 1,
+        "scene": 1,
+        "state_change": 1
+      },
+      "state_counts": {
+        "observed": 10,
+        "inferred": 0
+      },
+      "subtitle_chars": 310,
+      "events_jsonl_bytes": 3110,
+      "events_zlib_bytes": 725,
+      "compression_ratio_vs_subtitle_chars": 2.339,
+      "events_per_min_expected_note": "chunk cap 8 events / 5min",
+      "grounding_proxy_checked": 10,
+      "grounding_proxy_hits": 5,
+      "grounding_proxy_rate": 0.5,
+      "chunks": [
+        {
+          "chunk": 0,
+          "t0": 0.0,
+          "t1": 300.0,
+          "n_events": 7,
+          "raw_chars": 1793,
+          "new_tokens": 650,
+          "latency_s": 36.6,
+          "truncated": true
+        },
+        {
+          "chunk": 1,
+          "t0": 300.0,
+          "t1": 307.43,
+          "n_events": 3,
+          "raw_chars": 852,
+          "new_tokens": 255,
+          "latency_s": 14.28,
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "chunk_prompt_version": "s8_chunk5min_numeric_seconds_v1",
+  "max_new_tokens": 650,
+  "max_frames_per_chunk": 8
+}

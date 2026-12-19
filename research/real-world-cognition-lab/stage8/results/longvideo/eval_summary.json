@@ -1,0 +1,1014 @@
+{
+  "n_predictions": 2410,
+  "summary": {
+    "lvb|adaptive32::all": {
+      "n": 98,
+      "correct": 53,
+      "accuracy": 0.5408,
+      "invalid": 1
+    },
+    "lvb|adaptive32|bucket::3600": {
+      "n": 55,
+      "correct": 27,
+      "accuracy": 0.4909,
+      "invalid": 1
+    },
+    "lvb|adaptive32|bucket::600": {
+      "n": 43,
+      "correct": 26,
+      "accuracy": 0.6047,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::KA-Knowledge-Art": {
+      "n": 11,
+      "correct": 7,
+      "accuracy": 0.6364,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::KC-Knowledge-Computer-Science": {
+      "n": 9,
+      "correct": 7,
+      "accuracy": 0.7778,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::KG-Knowledge-Geography": {
+      "n": 11,
+      "correct": 3,
+      "accuracy": 0.2727,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::KH-Knowledge-History": {
+      "n": 10,
+      "correct": 3,
+      "accuracy": 0.3,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::KS-Knowledge-STEM": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 8,
+      "correct": 7,
+      "accuracy": 0.875,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 7,
+      "correct": 5,
+      "accuracy": 0.7143,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 9,
+      "correct": 2,
+      "accuracy": 0.2222,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::NP-News-Programs": {
+      "n": 13,
+      "correct": 7,
+      "accuracy": 0.5385,
+      "invalid": 0
+    },
+    "lvb|adaptive32|topic::Recreational: MR-Movie-Recaps": {
+      "n": 11,
+      "correct": 8,
+      "accuracy": 0.7273,
+      "invalid": 1
+    },
+    "lvb|frames16::all": {
+      "n": 98,
+      "correct": 51,
+      "accuracy": 0.5204,
+      "invalid": 1
+    },
+    "lvb|frames16|bucket::3600": {
+      "n": 55,
+      "correct": 24,
+      "accuracy": 0.4364,
+      "invalid": 1
+    },
+    "lvb|frames16|bucket::600": {
+      "n": 43,
+      "correct": 27,
+      "accuracy": 0.6279,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::KA-Knowledge-Art": {
+      "n": 11,
+      "correct": 4,
+      "accuracy": 0.3636,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::KC-Knowledge-Computer-Science": {
+      "n": 9,
+      "correct": 7,
+      "accuracy": 0.7778,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::KG-Knowledge-Geography": {
+      "n": 11,
+      "correct": 5,
+      "accuracy": 0.4545,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::KH-Knowledge-History": {
+      "n": 10,
+      "correct": 5,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::KS-Knowledge-STEM": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 8,
+      "correct": 7,
+      "accuracy": 0.875,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 7,
+      "correct": 4,
+      "accuracy": 0.5714,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 9,
+      "correct": 2,
+      "accuracy": 0.2222,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::NP-News-Programs": {
+      "n": 13,
+      "correct": 7,
+      "accuracy": 0.5385,
+      "invalid": 0
+    },
+    "lvb|frames16|topic::Recreational: MR-Movie-Recaps": {
+      "n": 11,
+      "correct": 6,
+      "accuracy": 0.5455,
+      "invalid": 1
+    },
+    "lvb|frames32::all": {
+      "n": 520,
+      "correct": 296,
+      "accuracy": 0.5692,
+      "invalid": 1
+    },
+    "lvb|frames32_subs::all": {
+      "n": 520,
+      "correct": 293,
+      "accuracy": 0.5635,
+      "invalid": 1
+    },
+    "lvb|frames32_subs|bucket::3600": {
+      "n": 291,
+      "correct": 154,
+      "accuracy": 0.5292,
+      "invalid": 1
+    },
+    "lvb|frames32_subs|bucket::600": {
+      "n": 229,
+      "correct": 139,
+      "accuracy": 0.607,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::KA-Knowledge-Art": {
+      "n": 59,
+      "correct": 34,
+      "accuracy": 0.5763,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::KC-Knowledge-Computer-Science": {
+      "n": 46,
+      "correct": 22,
+      "accuracy": 0.4783,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::KG-Knowledge-Geography": {
+      "n": 61,
+      "correct": 31,
+      "accuracy": 0.5082,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::KH-Knowledge-History": {
+      "n": 55,
+      "correct": 30,
+      "accuracy": 0.5455,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::KS-Knowledge-STEM": {
+      "n": 49,
+      "correct": 32,
+      "accuracy": 0.6531,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 43,
+      "correct": 31,
+      "accuracy": 0.7209,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 38,
+      "correct": 23,
+      "accuracy": 0.6053,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 45,
+      "correct": 21,
+      "accuracy": 0.4667,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::NP-News-Programs": {
+      "n": 64,
+      "correct": 37,
+      "accuracy": 0.5781,
+      "invalid": 0
+    },
+    "lvb|frames32_subs|topic::Recreational: MR-Movie-Recaps": {
+      "n": 60,
+      "correct": 32,
+      "accuracy": 0.5333,
+      "invalid": 1
+    },
+    "lvb|frames32_time::all": {
+      "n": 98,
+      "correct": 53,
+      "accuracy": 0.5408,
+      "invalid": 1
+    },
+    "lvb|frames32_time|bucket::3600": {
+      "n": 55,
+      "correct": 27,
+      "accuracy": 0.4909,
+      "invalid": 1
+    },
+    "lvb|frames32_time|bucket::600": {
+      "n": 43,
+      "correct": 26,
+      "accuracy": 0.6047,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::KA-Knowledge-Art": {
+      "n": 11,
+      "correct": 7,
+      "accuracy": 0.6364,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::KC-Knowledge-Computer-Science": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5556,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::KG-Knowledge-Geography": {
+      "n": 11,
+      "correct": 4,
+      "accuracy": 0.3636,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::KH-Knowledge-History": {
+      "n": 10,
+      "correct": 3,
+      "accuracy": 0.3,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::KS-Knowledge-STEM": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 8,
+      "correct": 7,
+      "accuracy": 0.875,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 7,
+      "correct": 5,
+      "accuracy": 0.7143,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 9,
+      "correct": 2,
+      "accuracy": 0.2222,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::NP-News-Programs": {
+      "n": 13,
+      "correct": 7,
+      "accuracy": 0.5385,
+      "invalid": 0
+    },
+    "lvb|frames32_time|topic::Recreational: MR-Movie-Recaps": {
+      "n": 11,
+      "correct": 9,
+      "accuracy": 0.8182,
+      "invalid": 1
+    },
+    "lvb|frames32|bucket::3600": {
+      "n": 291,
+      "correct": 154,
+      "accuracy": 0.5292,
+      "invalid": 1
+    },
+    "lvb|frames32|bucket::600": {
+      "n": 229,
+      "correct": 142,
+      "accuracy": 0.6201,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::KA-Knowledge-Art": {
+      "n": 59,
+      "correct": 33,
+      "accuracy": 0.5593,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::KC-Knowledge-Computer-Science": {
+      "n": 46,
+      "correct": 24,
+      "accuracy": 0.5217,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::KG-Knowledge-Geography": {
+      "n": 61,
+      "correct": 32,
+      "accuracy": 0.5246,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::KH-Knowledge-History": {
+      "n": 55,
+      "correct": 24,
+      "accuracy": 0.4364,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::KS-Knowledge-STEM": {
+      "n": 49,
+      "correct": 29,
+      "accuracy": 0.5918,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 43,
+      "correct": 30,
+      "accuracy": 0.6977,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 38,
+      "correct": 25,
+      "accuracy": 0.6579,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 45,
+      "correct": 21,
+      "accuracy": 0.4667,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::NP-News-Programs": {
+      "n": 64,
+      "correct": 44,
+      "accuracy": 0.6875,
+      "invalid": 0
+    },
+    "lvb|frames32|topic::Recreational: MR-Movie-Recaps": {
+      "n": 60,
+      "correct": 34,
+      "accuracy": 0.5667,
+      "invalid": 1
+    },
+    "lvb|frames64::all": {
+      "n": 98,
+      "correct": 54,
+      "accuracy": 0.551,
+      "invalid": 0
+    },
+    "lvb|frames64|bucket::3600": {
+      "n": 55,
+      "correct": 26,
+      "accuracy": 0.4727,
+      "invalid": 0
+    },
+    "lvb|frames64|bucket::600": {
+      "n": 43,
+      "correct": 28,
+      "accuracy": 0.6512,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::KA-Knowledge-Art": {
+      "n": 11,
+      "correct": 7,
+      "accuracy": 0.6364,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::KC-Knowledge-Computer-Science": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::KG-Knowledge-Geography": {
+      "n": 11,
+      "correct": 5,
+      "accuracy": 0.4545,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::KH-Knowledge-History": {
+      "n": 10,
+      "correct": 3,
+      "accuracy": 0.3,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::KS-Knowledge-STEM": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 8,
+      "correct": 6,
+      "accuracy": 0.75,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 7,
+      "correct": 6,
+      "accuracy": 0.8571,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 9,
+      "correct": 2,
+      "accuracy": 0.2222,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::NP-News-Programs": {
+      "n": 13,
+      "correct": 8,
+      "accuracy": 0.6154,
+      "invalid": 0
+    },
+    "lvb|frames64|topic::Recreational: MR-Movie-Recaps": {
+      "n": 11,
+      "correct": 7,
+      "accuracy": 0.6364,
+      "invalid": 0
+    },
+    "lvb|question_only::all": {
+      "n": 98,
+      "correct": 37,
+      "accuracy": 0.3776,
+      "invalid": 4
+    },
+    "lvb|question_only|bucket::3600": {
+      "n": 55,
+      "correct": 17,
+      "accuracy": 0.3091,
+      "invalid": 3
+    },
+    "lvb|question_only|bucket::600": {
+      "n": 43,
+      "correct": 20,
+      "accuracy": 0.4651,
+      "invalid": 1
+    },
+    "lvb|question_only|topic::KA-Knowledge-Art": {
+      "n": 11,
+      "correct": 4,
+      "accuracy": 0.3636,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::KC-Knowledge-Computer-Science": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::KG-Knowledge-Geography": {
+      "n": 11,
+      "correct": 3,
+      "accuracy": 0.2727,
+      "invalid": 1
+    },
+    "lvb|question_only|topic::KH-Knowledge-History": {
+      "n": 10,
+      "correct": 1,
+      "accuracy": 0.1,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::KS-Knowledge-STEM": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 8,
+      "correct": 5,
+      "accuracy": 0.625,
+      "invalid": 1
+    },
+    "lvb|question_only|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 7,
+      "correct": 3,
+      "accuracy": 0.4286,
+      "invalid": 1
+    },
+    "lvb|question_only|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 9,
+      "correct": 0,
+      "accuracy": 0.0,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::NP-News-Programs": {
+      "n": 13,
+      "correct": 5,
+      "accuracy": 0.3846,
+      "invalid": 0
+    },
+    "lvb|question_only|topic::Recreational: MR-Movie-Recaps": {
+      "n": 11,
+      "correct": 6,
+      "accuracy": 0.5455,
+      "invalid": 1
+    },
+    "lvb|subs_only::all": {
+      "n": 520,
+      "correct": 227,
+      "accuracy": 0.4365,
+      "invalid": 15
+    },
+    "lvb|subs_only|bucket::3600": {
+      "n": 291,
+      "correct": 126,
+      "accuracy": 0.433,
+      "invalid": 10
+    },
+    "lvb|subs_only|bucket::600": {
+      "n": 229,
+      "correct": 101,
+      "accuracy": 0.441,
+      "invalid": 5
+    },
+    "lvb|subs_only|topic::KA-Knowledge-Art": {
+      "n": 59,
+      "correct": 30,
+      "accuracy": 0.5085,
+      "invalid": 1
+    },
+    "lvb|subs_only|topic::KC-Knowledge-Computer-Science": {
+      "n": 46,
+      "correct": 16,
+      "accuracy": 0.3478,
+      "invalid": 1
+    },
+    "lvb|subs_only|topic::KG-Knowledge-Geography": {
+      "n": 61,
+      "correct": 26,
+      "accuracy": 0.4262,
+      "invalid": 1
+    },
+    "lvb|subs_only|topic::KH-Knowledge-History": {
+      "n": 55,
+      "correct": 22,
+      "accuracy": 0.4,
+      "invalid": 1
+    },
+    "lvb|subs_only|topic::KS-Knowledge-STEM": {
+      "n": 49,
+      "correct": 23,
+      "accuracy": 0.4694,
+      "invalid": 4
+    },
+    "lvb|subs_only|topic::LC-Lifestyle-Cooking-Recipes": {
+      "n": 43,
+      "correct": 23,
+      "accuracy": 0.5349,
+      "invalid": 0
+    },
+    "lvb|subs_only|topic::LT-Lifestyle-Travel-Guides": {
+      "n": 38,
+      "correct": 13,
+      "accuracy": 0.3421,
+      "invalid": 1
+    },
+    "lvb|subs_only|topic::LV-Lifestyle-Life-Vlogs": {
+      "n": 45,
+      "correct": 18,
+      "accuracy": 0.4,
+      "invalid": 2
+    },
+    "lvb|subs_only|topic::NP-News-Programs": {
+      "n": 64,
+      "correct": 32,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "lvb|subs_only|topic::Recreational: MR-Movie-Recaps": {
+      "n": 60,
+      "correct": 24,
+      "accuracy": 0.4,
+      "invalid": 4
+    },
+    "vmme|asr_only::all": {
+      "n": 45,
+      "correct": 24,
+      "accuracy": 0.5333,
+      "invalid": 0
+    },
+    "vmme|asr_only|bucket::medium": {
+      "n": 9,
+      "correct": 7,
+      "accuracy": 0.7778,
+      "invalid": 0
+    },
+    "vmme|asr_only|bucket::short": {
+      "n": 36,
+      "correct": 17,
+      "accuracy": 0.4722,
+      "invalid": 0
+    },
+    "vmme|asr_only|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|asr_only|topic::Film & Television": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|asr_only|topic::Knowledge": {
+      "n": 24,
+      "correct": 13,
+      "accuracy": 0.5417,
+      "invalid": 0
+    },
+    "vmme|asr_only|topic::Life Record": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|asr_only|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32::all": {
+      "n": 45,
+      "correct": 26,
+      "accuracy": 0.5778,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr::all": {
+      "n": 45,
+      "correct": 26,
+      "accuracy": 0.5778,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|bucket::medium": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|bucket::short": {
+      "n": 36,
+      "correct": 22,
+      "accuracy": 0.6111,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|topic::Film & Television": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|topic::Knowledge": {
+      "n": 24,
+      "correct": 16,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|topic::Life Record": {
+      "n": 6,
+      "correct": 2,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_asr|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal::all": {
+      "n": 45,
+      "correct": 28,
+      "accuracy": 0.6222,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated::all": {
+      "n": 45,
+      "correct": 29,
+      "accuracy": 0.6444,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|bucket::medium": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5556,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|bucket::short": {
+      "n": 36,
+      "correct": 24,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|topic::Film & Television": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|topic::Knowledge": {
+      "n": 24,
+      "correct": 16,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_gated|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random::all": {
+      "n": 45,
+      "correct": 28,
+      "accuracy": 0.6222,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|bucket::medium": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5556,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|bucket::short": {
+      "n": 36,
+      "correct": 23,
+      "accuracy": 0.6389,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|topic::Film & Television": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|topic::Knowledge": {
+      "n": 24,
+      "correct": 16,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_random|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw::all": {
+      "n": 45,
+      "correct": 28,
+      "accuracy": 0.6222,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|bucket::medium": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5556,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|bucket::short": {
+      "n": 36,
+      "correct": 23,
+      "accuracy": 0.6389,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|topic::Film & Television": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|topic::Knowledge": {
+      "n": 24,
+      "correct": 16,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal_audio_raw|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|bucket::medium": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5556,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|bucket::short": {
+      "n": 36,
+      "correct": 23,
+      "accuracy": 0.6389,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|topic::Film & Television": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|topic::Knowledge": {
+      "n": 24,
+      "correct": 16,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32_subs_ideal|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32|bucket::medium": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444,
+      "invalid": 0
+    },
+    "vmme|frames32|bucket::short": {
+      "n": 36,
+      "correct": 22,
+      "accuracy": 0.6111,
+      "invalid": 0
+    },
+    "vmme|frames32|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "invalid": 0
+    },
+    "vmme|frames32|topic::Film & Television": {
+      "n": 6,
+      "correct": 2,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|frames32|topic::Knowledge": {
+      "n": 24,
+      "correct": 15,
+      "accuracy": 0.625,
+      "invalid": 0
+    },
+    "vmme|frames32|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|frames32|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    },
+    "vmme|subs_only_ideal::all": {
+      "n": 45,
+      "correct": 24,
+      "accuracy": 0.5333,
+      "invalid": 1
+    },
+    "vmme|subs_only_ideal|bucket::medium": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|subs_only_ideal|bucket::short": {
+      "n": 36,
+      "correct": 18,
+      "accuracy": 0.5,
+      "invalid": 1
+    },
+    "vmme|subs_only_ideal|topic::Artistic Performance": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|subs_only_ideal|topic::Film & Television": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6667,
+      "invalid": 0
+    },
+    "vmme|subs_only_ideal|topic::Knowledge": {
+      "n": 24,
+      "correct": 13,
+      "accuracy": 0.5417,
+      "invalid": 1
+    },
+    "vmme|subs_only_ideal|topic::Life Record": {
+      "n": 6,
+      "correct": 3,
+      "accuracy": 0.5,
+      "invalid": 0
+    },
+    "vmme|subs_only_ideal|topic::Sports Competition": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333,
+      "invalid": 0
+    }
+  },
+  "note": "Qwen3-VL-4B-Instruct fp16 T4; LVB QA-520 independent of Long-Video Teacher Lab; VMME fusion subset new videos; resumable raw predictions in eval_predictions.json"
+}

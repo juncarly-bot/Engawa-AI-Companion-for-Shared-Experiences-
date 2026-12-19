@@ -1,0 +1,10 @@
+{
+  "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "license": "Apache-2.0",
+  "quant": "fp16",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "load_s": 164.0,
+  "loader": "device_map_cuda_low_cpu_mem"
+}
