@@ -842,6 +842,20 @@ final class NarrativeMemory {
         store.write("work:" + g.key, g.toJson());
     }
 
+    /**
+     * Phase 12: deletion hook used by Store.delete when no overlay/NarrativeMemory instance is running.
+     * Purges stored predictions whose recorded text repeats the deleted memory body and writes the cleaned row.
+     */
+    static void forgetStoredText(Persistence store, String deletedText) {
+        if (store == null || deletedText == null || deletedText.isBlank()) return;
+        try {
+            String raw = store.read("predictions");
+            if (raw == null || raw.isEmpty()) return;
+            Predictions p = Predictions.fromJson(raw);
+            if (p.forgetText(deletedText) > 0) store.write("predictions", p.toJson());
+        } catch (RuntimeException ignored) {}
+    }
+
     void clearAll() {
         for (String key : new ArrayList<>(works.keySet())) store.delete("work:" + key);
         works.clear();

@@ -38,6 +38,20 @@ final class WorldModelSession {
             "quiet_nod", "nod",
             "thinking_pause", "head_bob");
 
+    /**
+     * A notable world-model transition for proactive body reactions (existing bundled animations only).
+     * Types: belief_revised / contradiction / prediction_hit / prediction_miss / foreshadow_payoff /
+     * issue_resolved / key_person_reappeared.
+     */
+    static final class Highlight {
+        final String type, target, animation, summary;
+        final double priority;
+        Highlight(String type, String target, String animation, String summary, double priority) {
+            this.type = type; this.target = target == null ? "" : target; this.animation = animation;
+            this.summary = summary == null ? "" : summary; this.priority = priority;
+        }
+    }
+
     /** A single deliberated candidate ready for speech/nonverbal channels. */
     static final class Reflection {
         final String type, targetKey, spokenText, nonverbalAnim, memorySummary;
@@ -66,6 +80,8 @@ final class WorldModelSession {
     private long lastScreenAt, lastDialogueAt, lastAudioAt;
     private final Map<String, String> lastPresence = new LinkedHashMap<>();
     private final Map<String, Long> lastPresenceAt = new LinkedHashMap<>();
+    private int seenRevisions, seenContradictions, seenResolutions, seenForesight;
+    private final List<Highlight> externalHighlights = new ArrayList<>();
 
     WorldModelSession(NarrativeMemory.Persistence store) {
         this(store, () -> 0L, 0L);
@@ -120,6 +136,7 @@ final class WorldModelSession {
             }
             model.ingestAll(events);
             for (Ev e : events) seq = Math.max(seq, suffixNum(e.eventId));
+            syncHighlightCursors();
         } catch (Exception unreadable) {
             // Fail closed: a corrupt world log starts a fresh model; the old row is replaced on next flush.
             model = new WorldModel("full");
@@ -165,7 +182,16 @@ final class WorldModelSession {
         lastScreenAt = lastDialogueAt = lastAudioAt = 0;
         lastPresence.clear();
         lastPresenceAt.clear();
+        externalHighlights.clear();
+        seenRevisions = seenContradictions = seenResolutions = seenForesight = 0;
         try { if (store != null) store.delete(KEY); } catch (Exception ignored) {}
+    }
+
+    private void syncHighlightCursors() {
+        seenRevisions = model.beliefs.revisions.size();
+        seenContradictions = model.beliefs.contradictions.size();
+        seenResolutions = model.prediction.resolutions.size();
+        seenForesight = model.foresight.resolutions.size();
     }
 
     /** Forgets events belonging to one work; the world model is rebuilt from the remaining visible history. */
@@ -178,6 +204,7 @@ final class WorldModelSession {
             boolean match = work.equals(ew) || (e.text != null && e.text.contains(work));
             if (match) removed++; else keep.add(e);
         }
+        externalHighlights.removeIf(h -> h.target.contains(work) || h.summary.contains(work));
         if (removed > 0) rebuild(keep);
         return removed;
     }
@@ -194,6 +221,8 @@ final class WorldModelSession {
                     || (e.a("value") != null && e.a("value").contains(needle));
             if (match) removed++; else keep.add(e);
         }
+        final String needleKey = needle;
+        externalHighlights.removeIf(h -> h.target.contains(needleKey) || h.summary.contains(needleKey));
         if (removed > 0) rebuild(keep);
         return removed;
     }
@@ -202,7 +231,17 @@ final class WorldModelSession {
         model = new WorldModel("full");
         log.clear();
         for (Ev e : events) if (log.put(e.eventId, e) == null) model.ingest(e);
+        syncHighlightCursors();
         dirty = true;
+    }
+
+    /** Used when the overlay is not running (partial memory deletion through Store). */
+    static void forgetStoredText(Store store, String text) {
+        if (store == null || text == null || text.isBlank()) return;
+        try {
+            WorldModelSession session = new WorldModelSession(store.narrative(), store::clearEpoch, store.clearEpoch());
+            if (session.forgetText(text) > 0) session.flush();
+        } catch (RuntimeException ignored) {}
     }
 
     // ------------------------------------------------------------------ ingestion
@@ -396,6 +435,10 @@ final class WorldModelSession {
      * prediction ledger id (event id), which is the key used by {@code PredictionEngine.predictions}.
      */
     synchronized String recordPrediction(String predictor, String proposition, double probability, long targetMs, long nowMs) {
+        return recordPrediction(predictor, proposition, probability, targetMs, nowMs, "");
+    }
+
+    synchronized String recordPrediction(String predictor, String proposition, double probability, long targetMs, long nowMs, String work) {
         String propId = PredictionEngine.propId(proposition, null);
         Ev e = base("prediction", proposition == null ? "" : proposition, nowMs, "inference:engawa", 0.75, "predicted");
         e.attrs.put("predictor", predictor == null || predictor.isBlank() ? "engawa" : predictor);
@@ -404,12 +447,17 @@ final class WorldModelSession {
         e.attrs.put("proposition_id", propId);
         e.attrs.put("probability", Math.max(0.01, Math.min(0.99, probability)));
         if (targetMs > 0) e.attrs.put("target_ms", targetMs);
+        if (work != null && !work.isBlank()) e.attrs.put("work", clip(work, 80));
         Ev added = addEvent("pred", e);
         return added == null ? "" : added.eventId;
     }
 
     /** Resolves a prediction by ledger id (preferred) and/or proposition text, scoring Brier / error memory. */
     synchronized Ev resolvePrediction(String predictionId, String proposition, boolean occurs, long nowMs) {
+        return resolvePrediction(predictionId, proposition, occurs, nowMs, "");
+    }
+
+    synchronized Ev resolvePrediction(String predictionId, String proposition, boolean occurs, long nowMs, String work) {
         Ev e = base("payoff", (occurs ? "予想通り: " : "予想と違った: ") + (proposition == null ? "" : proposition), nowMs,
                 "sensor:screen", 0.9, "observed");
         e.attrs.put("kind", "prediction_outcome");
@@ -419,7 +467,110 @@ final class WorldModelSession {
         }
         if (predictionId != null && !predictionId.isBlank()) e.attrs.put("resolves_prediction", predictionId);
         e.attrs.put("occurs", occurs);
+        if (work != null && !work.isBlank()) e.attrs.put("work", clip(work, 80));
         return addEvent("payoff", e);
+    }
+
+    /**
+     * Bridges a settled device-side prediction (NarrativeMemory/Predictions HIT or MISS) into the world-model
+     * ledger so it produces the same prediction_hit / prediction_miss highlights and error-memory deliberation.
+     */
+    synchronized void recordPredictionOutcome(String proposition, boolean hit, int confidence, long nowMs, String work) {
+        if (proposition == null || proposition.isBlank()) return;
+        double p = confidence > 0 ? Math.max(0.55, Math.min(0.95, confidence / 100.0)) : 0.7;
+        String id = recordPrediction("engawa", proposition, p, nowMs + 1, nowMs, work);
+        if (!id.isBlank()) resolvePrediction(id, proposition, hit, nowMs + 1, work);
+    }
+
+    /** Marks a key person's reappearance (from NarrativeLink/NarrativeMemory) for a proactive body reaction. */
+    synchronized void noteKeyPersonReappearance(String person, String work, long nowMs) {
+        if (person == null || person.isBlank()) return;
+        addExternalHighlight(new Highlight("key_person_reappeared", clip(person, 40), "curious_lean",
+                clip(person, 40) + " が再登場", 0.82));
+    }
+
+    private void addExternalHighlight(Highlight h) {
+        if (externalHighlights.size() >= 8) externalHighlights.remove(0);
+        externalHighlights.add(h);
+    }
+
+    /**
+     * Returns notable belief/prediction/foreshadow transitions since the last call, mapped to existing bundled
+     * animation IDs (realization / debate / nod / emotional_silence / curious_lean). Spoiler-safe: only events
+     * with available_ms <= nowMs are considered, and initial acquisitions are not treated as revisions.
+     */
+    synchronized List<Highlight> drainHighlights(long nowMs, long capMs) {
+        List<Highlight> out = new ArrayList<>();
+        if (log.isEmpty() && externalHighlights.isEmpty()) return out;
+        long now = nowMs;
+        long cap = capMs <= 0 ? nowMs : capMs;
+        // External highlights (e.g. key person reappearance) are already produced by trusted device paths.
+        if (!externalHighlights.isEmpty()) {
+            out.addAll(externalHighlights);
+            externalHighlights.clear();
+        }
+        try {
+            List<Map<String, Object>> revisions = model.beliefs.revisions;
+            if (seenRevisions > revisions.size()) seenRevisions = revisions.size();
+            int revAdded = 0;
+            for (int i = seenRevisions; i < revisions.size() && revAdded < 3; i++) {
+                Map<String, Object> r = revisions.get(i);
+                long at = r.get("at_ms") instanceof Number n ? n.longValue() : now;
+                if (at > now) continue;
+                Object prev = r.get("prev_value"), next = r.get("new_value");
+                String prevStatus = String.valueOf(r.get("prev_status")), newStatus = String.valueOf(r.get("new_status"));
+                boolean valueChanged = prev != null && next != null && !String.valueOf(prev).equals(String.valueOf(next));
+                boolean resolvedFromUnknown = prev == null && next != null && "UNRESOLVED".equals(prevStatus);
+                boolean becameUnknown = prev != null && next == null && "UNRESOLVED".equals(newStatus);
+                boolean confirmed = "CONFIRMED_FACT".equals(newStatus) || "confirmed_fact".equals(newStatus);
+                if (!valueChanged && !resolvedFromUnknown && !becameUnknown && !confirmed) continue;
+                String variable = String.valueOf(r.get("variable"));
+                String summary = clip(variable, 48) + ": " + clip(String.valueOf(prev), 24) + " → " + clip(String.valueOf(next), 24);
+                out.add(new Highlight("belief_revised", variable, "realization", summary, 0.72));
+                revAdded++;
+            }
+            seenRevisions = revisions.size();
+            List<Map<String, Object>> contradictions = model.beliefs.contradictions;
+            if (seenContradictions > contradictions.size()) seenContradictions = contradictions.size();
+            for (int i = seenContradictions; i < contradictions.size() && out.size() < 6; i++) {
+                Map<String, Object> c = contradictions.get(i);
+                String variable = String.valueOf(c.get("variable"));
+                long detected = c.get("detected_ms") instanceof Number n ? n.longValue() : now;
+                if (detected > now || detected > cap + 1 && cap != now) { /* available time still governs */ }
+                String summary = clip(variable, 48) + ": " + clip(String.valueOf(c.get("existing_value")), 20)
+                        + " / " + clip(String.valueOf(c.get("new_value")), 20);
+                out.add(new Highlight("contradiction", variable, "debate", summary, 0.78));
+            }
+            seenContradictions = contradictions.size();
+            List<Map<String, Object>> resolutions = model.prediction.resolutions;
+            if (seenResolutions > resolutions.size()) seenResolutions = resolutions.size();
+            for (int i = seenResolutions; i < resolutions.size() && out.size() < 8; i++) {
+                Map<String, Object> r = resolutions.get(i);
+                String status = String.valueOf(r.getOrDefault("status", ""));
+                boolean hit = "hit".equals(status);
+                long resolved = r.get("resolved_ms") instanceof Number n ? n.longValue() : now;
+                if (resolved > now) continue;
+                String prop = clip(String.valueOf(r.getOrDefault("proposition", "")), 56);
+                out.add(new Highlight(hit ? "prediction_hit" : "prediction_miss", prop,
+                        hit ? "nod" : "emotional_silence",
+                        (hit ? "予想的中: " : "予想外れ: ") + prop, hit ? 0.82 : 0.78));
+            }
+            seenResolutions = resolutions.size();
+            List<Map<String, Object>> fres = model.foresight.resolutions;
+            if (seenForesight > fres.size()) seenForesight = fres.size();
+            for (int i = seenForesight; i < fres.size() && out.size() < 10; i++) {
+                Map<String, Object> r = fres.get(i);
+                long resolved = r.get("resolved_ms") instanceof Number n ? n.longValue() : now;
+                if (resolved > now) continue;
+                boolean issue = "issue".equals(String.valueOf(r.getOrDefault("kind", "hint")));
+                String question = clip(String.valueOf(r.getOrDefault("question", "")), 60);
+                out.add(new Highlight(issue ? "issue_resolved" : "foreshadow_payoff",
+                        question, issue ? "nod" : "realization",
+                        (issue ? "問いが解決: " : "伏線回収: ") + question, 0.80));
+            }
+            seenForesight = fres.size();
+        } catch (Exception ignored) {}
+        return out;
     }
 
     // ------------------------------------------------------------------ outputs

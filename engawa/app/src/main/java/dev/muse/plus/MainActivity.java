@@ -664,6 +664,23 @@ public final class MainActivity extends Activity {
         Ui.spaced(memoryBookCard, Ui.text(this, rel.isBlank() ? "まだ記憶がありません。チャットや思い出から一緒に育ちます。" : rel, 13, Ui.TEXT), 6);
         Ui.spaced(root, memoryBookCard, 14);
 
+        // 4c. Phase 12: opt-in personal adaptation (inspect / correct / delete / pause), kept next to the profile book.
+        LinearLayout adaptCard = Ui.card(this);
+        adaptCard.addView(Ui.title(this, "あなたに合わせた接し方", 16));
+        AdaptiveProfile adaptation = store.adaptation();
+        Ui.spaced(adaptCard, Ui.text(this, adaptation.summaryLine(), 13, Ui.TEXT), 6);
+        Ui.spaced(adaptCard, Ui.text(this, adaptation.enabled()
+                ? "端末内の統計だけで学びます。内容は確認・訂正・削除・停止できます。"
+                : "オフのあいだは学習も個別調整も行いません。オンにすると、明示した好みと端末内の統計だけを使います。", 12, Ui.MUTED), 4);
+        Ui.spaced(adaptCard, Ui.pillButton(this, adaptation.enabled() ? "学習内容を確認・訂正" : "個人適応をオンにする",
+                Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+                    if (!adaptation.enabled()) {
+                        adaptation.setEnabled(true, System.currentTimeMillis());
+                        profile();
+                    } else adaptationSettings();
+                }), 8);
+        Ui.spaced(root, adaptCard, 14);
+
         // 5. Gentle Character Customization Button
         LinearLayout editActions = Ui.row(this);
         Button editBtn = Ui.pillButton(this, "プロフィール・話し方を整える", Ui.SURFACE, Ui.WOOD, Ui.BORDER, this::characterOptions);
@@ -691,6 +708,113 @@ public final class MainActivity extends Activity {
                 new Handler(Looper.getMainLooper()).post(() -> portrait.setImageResource(R.drawable.ic_tab_profile));
             }
         }, "ProfileArt").start();
+    }
+
+    /** Phase 12: concise inspect / correct / delete / pause UI for the opt-in personal adaptation profile. */
+    private void adaptationSettings() {
+        base("個人適応", true);
+        button("人物に戻る", this::profile);
+        AdaptiveProfile ap = store.adaptation();
+        long now = System.currentTimeMillis();
+
+        LinearLayout stateCard = Ui.card(this);
+        stateCard.addView(Ui.title(this, "端末内で学んだ接し方", 16));
+        Ui.spaced(stateCard, Ui.text(this, ap.paused()
+                ? "学習を一時停止中です。すでに学んだ設定は使われます。"
+                : "学習中です。明示した設定・訂正は、学習した推定より常に優先されます。", 12, Ui.MUTED), 4);
+        Ui.spaced(stateCard, Ui.pillButton(this, ap.paused() ? "学習を再開する" : "学習を一時停止する",
+                Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+                    long t = System.currentTimeMillis();
+                    if (ap.paused()) ap.resume(t); else ap.pause(t);
+                    adaptationSettings();
+                }), 8);
+        Ui.spaced(stateCard, Ui.pillButton(this, "個人適応をオフにする", Ui.SURFACE, Ui.WOOD, Ui.BORDER, () -> {
+            ap.setEnabled(false, System.currentTimeMillis());
+            profile();
+        }), 6);
+        Ui.spaced(stateCard, Ui.pillButton(this, "学習内容をすべて消す", Ui.SURFACE, Ui.DANGER, 0xFFE8B4BF, () ->
+                new AlertDialog.Builder(this).setTitle("学習内容をすべて消す")
+                        .setMessage("個人適応で学んだ好み・明示設定・根拠をすべて消します。記憶や会話そのものは消えません。")
+                        .setNegativeButton("やめる", null)
+                        .setPositiveButton("消す", (d, w) -> {
+                            ap.eraseAll(System.currentTimeMillis());
+                            toast("個人適応の学習内容を消しました");
+                            adaptationSettings();
+                        }).show()), 8);
+        Ui.spaced(root, stateCard, 12);
+
+        for (String domain : new String[]{AdaptiveProfile.DOMAIN_FREQ, AdaptiveProfile.DOMAIN_DETAIL, AdaptiveProfile.DOMAIN_FOCUS}) {
+            LinearLayout card = Ui.card(this);
+            AdaptiveProfile.Item current = null;
+            for (AdaptiveProfile.Item it : ap.items()) if (it.domain().equals(domain)) { current = it; break; }
+            card.addView(Ui.title(this, AdaptiveProfile.labelOf(domain), 15));
+            String currentText = current == null || current.value().isBlank() ? "未設定（学んだ設定もありません）"
+                    : current.valueLabel() + "（" + current.source() + "）";
+            Ui.spaced(card, Ui.text(this, "いま: " + currentText + " ／ タップで訂正できます", 12, Ui.MUTED), 4);
+            LinearLayout row = Ui.row(this);
+            for (String value : AdaptiveProfile.valuesFor(domain)) {
+                boolean selected = current != null && value.equals(current.value());
+                Button chip = Ui.pillButton(this, AdaptiveProfile.valueLabel(domain, value),
+                        selected ? Ui.ACCENT_SOFT : Ui.SURFACE, selected ? Ui.ACCENT : Ui.WOOD,
+                        selected ? Ui.ACCENT : Ui.BORDER, () -> {
+                            ap.setExplicit(domain, value, System.currentTimeMillis());
+                            adaptationSettings();
+                        });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 40), 1);
+                if (row.getChildCount() > 0) lp.leftMargin = Ui.dp(this, 6);
+                row.addView(chip, lp);
+            }
+            Ui.spaced(card, row, 8);
+            if (current != null && current.explicit()) {
+                Ui.spaced(card, Ui.subtleRowButton(this, "明示設定を解除して自動学習に戻す", () -> {
+                    ap.clearExplicit(domain, System.currentTimeMillis());
+                    adaptationSettings();
+                }), 6);
+            }
+            Ui.spaced(root, card, 12);
+        }
+
+        LinearLayout topicCard = Ui.card(this);
+        topicCard.addView(Ui.title(this, "好き・苦手（根拠つき）", 15));
+        List<AdaptiveProfile.Item> topics = new ArrayList<>();
+        for (AdaptiveProfile.Item it : ap.items()) if (it.domain().startsWith(AdaptiveProfile.TOPIC_PREFIX)) topics.add(it);
+        if (topics.isEmpty()) {
+            Ui.spaced(topicCard, Ui.text(this, "まだ好みは学習していません。チャットで「音楽が好き」のように話すか、下から明示できます。", 12, Ui.MUTED), 6);
+        } else {
+            int shown = 0;
+            for (AdaptiveProfile.Item it : topics) {
+                if (shown++ >= 8) break;
+                String basis = it.basis().isEmpty() ? "根拠: 設定" : "根拠: " + it.basis().get(0);
+                String label = "・" + it.label() + ": " + it.valueLabel() + "（" + it.source() + "）\n" + basis;
+                Ui.spaced(topicCard, Ui.subtleRowButton(this, label, () ->
+                        new AlertDialog.Builder(this).setTitle(it.label())
+                                .setItems(new String[]{"好き・興味に訂正", "苦手・嫌いに訂正", "この好みを忘れる", "閉じる"}, (d, which) -> {
+                                    long t = System.currentTimeMillis();
+                                    if (which == 0) ap.setExplicit(it.domain(), "like", t);
+                                    else if (which == 1) ap.setExplicit(it.domain(), "dislike", t);
+                                    else if (which == 2) ap.delete(it.domain(), null, t);
+                                    if (which != 3) adaptationSettings();
+                                }).show()), 6);
+            }
+            if (topics.size() > 8) Ui.spaced(topicCard, Ui.text(this, "ほか " + (topics.size() - 8) + " 件（端末内に保存）", 12, Ui.MUTED), 4);
+        }
+        topicCard.addView(Ui.divider(this));
+        Ui.spaced(topicCard, Ui.subtleRowButton(this, "話題の好みを明示的に追加", () -> {
+            EditText input = Ui.input(this, "話題（例: 音楽）", "");
+            new AlertDialog.Builder(this).setTitle("好きな話題・苦手な話題を追加").setView(input)
+                    .setNegativeButton("やめる", null)
+                    .setNeutralButton("苦手", (d, w) -> {
+                        ap.declareTopic(input.getText().toString(), false, System.currentTimeMillis());
+                        adaptationSettings();
+                    })
+                    .setPositiveButton("好き", (d, w) -> {
+                        ap.declareTopic(input.getText().toString(), true, System.currentTimeMillis());
+                        adaptationSettings();
+                    }).show();
+        }), 8);
+        Ui.spaced(root, topicCard, 12);
+        Ui.spaced(root, Ui.text(this, "端末内の統計（EMA）と明示設定だけを使い、沈黙や無反応は好みとして学習しません。", 12, Ui.MUTED), 8);
+        Ui.spaced(root, new View(this), 16);
     }
 
     private void characterOptions() {

@@ -340,6 +340,27 @@ final class Predictions {
     void forgetScope(String scope) { items.removeIf(p -> p.scope.equals(scope)); }
     void clear() { items.clear(); }
 
+    /**
+     * Phase 12 deletion integrity: removes predicted expectations/basis/evidence that repeat deleted memory text so
+     * quoted screen/memory content and its derived prediction do not survive deletion.
+     */
+    int forgetText(String deletedText) {
+        if (deletedText == null || deletedText.isBlank()) return 0;
+        String needle = deletedText.replaceAll("\\s+", " ").strip();
+        if (needle.length() < 2) return 0;
+        int before = items.size();
+        items.removeIf(p -> repeats(p.title, needle) || repeats(p.subject, needle) || repeats(p.expect, needle)
+                || repeats(p.basis, needle) || repeats(p.evidence, needle) || repeats(p.said, needle));
+        return before - items.size();
+    }
+
+    private static boolean repeats(String text, String needle) {
+        if (text == null || text.isBlank()) return false;
+        String t = text.replaceAll("\\s+", " ").strip();
+        if (t.contains(needle) || needle.contains(t)) return true;
+        return t.length() >= 4 && needle.length() >= 4 && needle.contains(t.substring(0, Math.min(t.length(), 12)));
+    }
+
     List<Prediction> madeOrSettledBetween(long from, long to) {
         List<Prediction> out = new ArrayList<>();
         for (Prediction p : items) if (!p.disabled && (p.made >= from && p.made < to || p.resolvedWall >= from && p.resolvedWall < to)) out.add(p);

@@ -128,6 +128,11 @@ final class Ai {
         boolean share = local || store.flag("shareContext");
         String model = deepseek ? "deepseek-flash" : localMode ? store.text("localModel", "qwen3.5")
                 : store.text("cloudModel", "gpt-4.1-mini");
+        // Phase 12: Stage 9 model contract entry point. The flag is opt-in and no Stage 9 model is bundled or
+        // verified in this build, so the decision always keeps the existing model selection unchanged.
+        Stage9ModelContract.Decision stage9 = Stage9ModelContract.decide(
+                store.flag(Stage9ModelContract.PREF_ENABLE), Stage9ModelContract.Capability.CHAT);
+        if (stage9.candidateUsed()) model = stage9.selectedId();
         if (model.isBlank() || gemini && !model.matches("[A-Za-z0-9._-]+")) {
             throw new IllegalArgumentException("モデル名を確認してください");
         }

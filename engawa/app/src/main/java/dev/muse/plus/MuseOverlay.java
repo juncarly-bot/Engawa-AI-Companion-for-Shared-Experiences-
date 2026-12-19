@@ -328,6 +328,12 @@ public final class MuseOverlay extends Service {
     /** Future personal-adaptation module hook; NEUTRAL keeps current timing and candidates unchanged. */
     void adaptation(PersonalAdaptationPort port) { adaptation = port == null ? PersonalAdaptationPort.NEUTRAL : port; }
 
+    /** Opt-in adaptation from Store (neutral while disabled); explicit override wins when set. */
+    private PersonalAdaptationPort adaptationPort() {
+        if (adaptation != PersonalAdaptationPort.NEUTRAL) return adaptation;
+        return store == null ? PersonalAdaptationPort.NEUTRAL : store.adaptation();
+    }
+
     // Life support, diary and the persona's words for device-decided moments (no model call).
     private LifeSupport wellbeing;
     private UsageReader usage;
@@ -1959,10 +1965,12 @@ public final class MuseOverlay extends Service {
             String recentSpeech=lastSpeechAt>0 && nowMs-lastSpeechAt<=10000?lastSpeechText:"";
             boolean conflict=PerceptionRules.conflict(frame.text(),recentSpeech);
             NarrativeLink.Frame storyFrame=null;
+            java.util.List<Predictions.Result> settledPredictions=java.util.List.of();
             if(narrative!=null && !conflict){
                 String heardText=store.flag("audioContext")?recentScenes.sounds(SystemClock.uptimeMillis(),frame.capturedAt()):"";
                 var story=storyLink.frame(narrative,frame.app(),frame.text(),heardText,System.currentTimeMillis());
                 storyFrame=story;
+                settledPredictions=story.settled();
                 reactToPredictions(frame.app(),true,story.settled());
                 if(!story.settled().isEmpty())scheduleNarrativeSave();
                 obs=obs.withStory(story);
@@ -1991,13 +1999,36 @@ public final class MuseOverlay extends Service {
                 boolean dialogueHint = awareness.mediaDialogue(worldUptime) || (frame.lower() != null && !frame.lower().isBlank());
                 world.observeScreen(worldNow, frame.app(), viewingStatus(), frame.text(), work == null ? "" : work.title(),
                         storyFrame == null ? java.util.List.of() : storyFrame.people(), audioTags, dialogueHint);
+                // Phase 12: device-decided prediction HIT/MISS results feed the world-model ledger for linked highlights.
+                for (Predictions.Result settled : settledPredictions) {
+                    Predictions.Prediction prediction = settled.prediction();
+                    if (prediction == null || prediction.expect == null || prediction.expect.isBlank()) continue;
+                    if (prediction.status != Predictions.Status.HIT && prediction.status != Predictions.Status.MISS) continue;
+                    world.recordPredictionOutcome(prediction.expect, prediction.status == Predictions.Status.HIT,
+                            prediction.confidence, worldNow, work == null ? "" : work.title());
+                }
                 String worldNote = world.promptContext(worldNow, worldNow);
                 if (!worldNote.isEmpty()) storyNote += "\n" + worldNote;
             }
             autonomy.observe(obs.withPacket(packet),frame.image(),storyNote);
+            // Phase 12: notable world-model transitions react with existing bundled animations even when speech is
+            // held (belief revision, contradiction, prediction hit/miss, foreshadow payoff, key person reappearance).
+            if (world != null) {
+                for (WorldModelSession.Highlight highlight : world.drainHighlights(worldNow, worldNow)) {
+                    express(highlight.animation, highlight.priority >= 0.8 ? .86f : .72f);
+                    PerceptionFeed.publish(worldUptime, "world", highlight.type);
+                    decisions.add(new DecisionTrace.Entry(worldNow, frame.app(), "", "", mood.label(),
+                            "世界モデル: " + highlight.type + "（" + highlight.animation + "）", highlight.summary,
+                            "BODY_EXPRESSION（既存アニメーション）", "", 0, 0, "", 1));
+                }
+            }
             // Phase 11: non-intrusive spontaneous reflection from world-model deliberation (device-only, no API call).
             // ReflectionTiming keeps it silent while busy/speaking/tense/power-saving, with cooldown, repeat and rate limits.
+            PersonalAdaptationPort adaptationPort = adaptationPort();
+            String adaptActivity = viewingStatus();
+            double adaptFocus = ("読書".equals(adaptActivity) || "勉強".equals(adaptActivity)) ? 0.85 : 0.3;
             if (world != null && autonomous() && store.prefs.getBoolean("worldModelReflect", true)
+                    && adaptationPort.allowDuringFocus("observation", adaptFocus)
                     && !speaking && !answering && bubble.isEmpty()
                     && !awareness.userSpeaking(worldUptime) && !awareness.mediaDialogue(worldUptime)
                     && !awareness.tense(worldUptime) && !conserveObservationPower()) {
@@ -2005,11 +2036,11 @@ public final class MuseOverlay extends Service {
                 for (WorldModelSession.Reflection reflection : candidates) {
                     String blocked = worldReflectionTiming.blockReason(worldNow, reflection.targetKey, speaking, answering,
                             !bubble.isEmpty(), awareness.userSpeaking(worldUptime), awareness.mediaDialogue(worldUptime),
-                            awareness.tense(worldUptime), conserveObservationPower(), adaptation);
+                            awareness.tense(worldUptime), conserveObservationPower(), adaptationPort);
                     if (!blocked.isEmpty()) continue;
                     if (!echoAllowsSpeechOutput()) break;
                     // Personal-adaptation hook can down-weight intents without touching the engine.
-                    double weight = adaptation.priorityWeight(reflection.type, reflection.priority);
+                    double weight = adaptationPort.priorityWeight(reflection.type, reflection.priority);
                     if (weight <= 0.05) continue;
                     worldReflectionTiming.spoken(worldNow, reflection.targetKey);
                     gesture(reflection.nonverbalAnim, true, .7f);
@@ -2347,6 +2378,9 @@ public final class MuseOverlay extends Service {
         Appraisal.Feeling recurring = narrative.reappearance(frame.text(), wall);
         if (recurring.present()) {
             feel(recurring, frame.app(), "再登場");
+            WorldModelSession wm = worldModel();
+            if (wm != null) wm.noteKeyPersonReappearance(recurring.targetName(),
+                    workRef() == null ? "" : workRef().title(), wall);
             decisions.add(new DecisionTrace.Entry(System.currentTimeMillis(), frame.app(), "", "", mood.label(), "再登場（v3経路）",
                     recurring.label(), "EXPRESSION（記憶に基づく感情）", "", 0, 0, "", 1));
         }

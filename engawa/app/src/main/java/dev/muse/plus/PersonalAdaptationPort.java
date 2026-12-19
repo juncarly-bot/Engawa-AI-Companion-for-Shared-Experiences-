@@ -16,6 +16,12 @@ public interface PersonalAdaptationPort {
     /** Whether a spontaneous candidate of this intent/confidence may be considered at all. */
     default boolean allowSpontaneous(String intent, double confidence) { return true; }
 
+    /**
+     * Whether a spontaneous candidate of this intent may be shown while the user is in a focused activity
+     * (reading/studying; {@code focus} >= 0.72). Neutral default allows everything (Phase 10/11 behaviour).
+     */
+    default boolean allowDuringFocus(String intent, double focus) { return true; }
+
     /** Optional short, already-sanitised speaking-style hint (never raw user data). Empty = none. */
     default String toneHint() { return ""; }
 

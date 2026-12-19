@@ -83,9 +83,15 @@ final class AutonomyHost {
             // Feature flags default ON at runtime; AutonomyParityTest calls the engine directly so parity stays exact.
             boolean budgets = store.prefs.getBoolean("personalityLabBudgets", true);
             boolean pending = store.prefs.getBoolean("personalityLabPendingQueue", true);
-            if (engine != null && (budgets || pending)) engine.personalityLayer(new PersonalityLayer(budgets, pending));
-            else if (engine != null && store.prefs.getBoolean("personalityLabSilence", true))
-                engine.personalityLayer(new PersonalityLayer(false, false));
+            if (engine != null && (budgets || pending)) {
+                PersonalityLayer layer = new PersonalityLayer(budgets, pending);
+                layer.adaptation(store.adaptation());
+                engine.personalityLayer(layer);
+            } else if (engine != null && store.prefs.getBoolean("personalityLabSilence", true)) {
+                PersonalityLayer layer = new PersonalityLayer(false, false);
+                layer.adaptation(store.adaptation());
+                engine.personalityLayer(layer);
+            }
         });
     }
 
@@ -188,22 +194,48 @@ final class AutonomyHost {
         });
     }
 
-    /** Forgets a deleted work in the running engine, or in the saved state when the overlay is not running. */
+    /**
+     * Forgets a deleted work in the running engine, or in the saved state when the overlay is not running.
+     * The stored-state path is synchronous so a following reload (or app restart) can never observe stale opinions.
+     */
     static void forget(Context context, Store store, String title) {
         var overlay = MuseOverlay.active;
         if (overlay != null && overlay.autonomy() != null) { overlay.autonomy().forgetWork(title); return; }
-        Context app = context.getApplicationContext();
-        long epoch = store.clearEpoch();
-        new Thread(() -> {
-            try {
-                if (store.clearEpoch() != epoch) return;
-                String saved = store.narrative().read(KEY);
-                if (saved == null) return;
-                var engine = AutonomyState.load(config(app), null, saved);
-                if (AutonomyState.forgetWork(engine, title) > 0 && store.clearEpoch() == epoch)
-                    store.narrative().write(KEY, AutonomyState.save(engine, retention(store)));
-            } catch (RuntimeException ignored) { /* nothing saved to change */ }
-        }, "engawa-autonomy-forget").start();
+        forgetStoredWork(store, title);
+    }
+
+    /**
+     * Synchronous stored-state purge for work deletion and for Store.deleteWorkEntries (overlay may not be running).
+     * Writes back whenever the serialized state changed, which includes opinion-ledger/interest removal without any
+     * memory node count change.
+     */
+    static void forgetStoredWork(Store store, String title) {
+        if (store == null || title == null || title.isBlank()) return;
+        try {
+            long epoch = store.clearEpoch();
+            String saved = store.narrative().read(KEY);
+            if (saved == null || saved.isEmpty()) return;
+            var engine = AutonomyState.load(config(store.context()), null, saved);
+            AutonomyState.forgetWork(engine, title);
+            // FULL preserves exactly what was already persisted (the loaded engine holds no new screen text) and
+            // avoids the untouched-engine early return of limited retention discarding an opinions-only state.
+            String cleaned = AutonomyState.save(engine, AutonomyState.Retention.FULL);
+            if (!cleaned.equals(saved) && store.clearEpoch() == epoch) store.narrative().write(KEY, cleaned);
+        } catch (RuntimeException ignored) { /* nothing saved to change */ }
+    }
+
+    /** Synchronous stored-state purge for a deleted memory row (Store deletion hook, overlay-independent). */
+    static void forgetStoredText(Store store, String deletedText) {
+        if (store == null || deletedText == null || deletedText.isBlank()) return;
+        try {
+            long epoch = store.clearEpoch();
+            String saved = store.narrative().read(KEY);
+            if (saved == null || saved.isEmpty()) return;
+            var engine = AutonomyState.load(config(store.context()), null, saved);
+            AutonomyState.forgetText(engine, deletedText);
+            String cleaned = AutonomyState.save(engine, AutonomyState.Retention.FULL);
+            if (!cleaned.equals(saved) && store.clearEpoch() == epoch) store.narrative().write(KEY, cleaned);
+        } catch (RuntimeException ignored) { /* nothing saved to change */ }
     }
 
     /** Debug summary without screen text. */

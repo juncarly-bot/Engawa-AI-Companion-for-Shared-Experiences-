@@ -378,7 +378,25 @@ final class AutonomyState {
         }
         for (var t : e.topicBuffer.topics) if ("STAGED".equals(t.status) && work.equals(t.work)) t.status = "DROPPED";
         e.memory.viewingCap.remove(work);
+        // Phase 12 deletion integrity: opinions, their evidence ledger and interest/goal derivations of the work
+        // must not survive work deletion (no separate count increment to keep the memory-removal contract).
+        e.opinion.records.removeIf(o -> mentions(o.topicKey, work) || mentions(o.subject, work) || mentions(o.claim, work) || mentions(o.basis, work));
+        e.opinion.active.entrySet().removeIf(en -> mentions(en.getKey(), work)
+                || en.getValue() == null || mentions(en.getValue().subject, work) || mentions(en.getValue().claim, work)
+                || mentions(en.getValue().basis, work));
+        e.opinion.ledger.entrySet().removeIf(en -> {
+            if (mentions(en.getKey(), work)) return true;
+            if (en.getValue() == null) return false;
+            en.getValue().removeIf(le -> mentions(le.summary(), work));
+            return en.getValue().isEmpty();
+        });
+        e.interest.interests.entrySet().removeIf(en -> mentions(en.getKey(), work) || mentions(en.getValue().topic, work));
+        e.interest.goals.removeIf(g -> mentions(g.topic, work) || mentions(g.description, work));
         return removed;
+    }
+
+    private static boolean mentions(String text, String needle) {
+        return text != null && needle != null && !needle.isBlank() && text.contains(needle);
     }
 
     /**
@@ -404,7 +422,40 @@ final class AutonomyState {
             String text = t.text == null ? "" : t.text;
             if (text.contains(needle) || needle.contains(text) || sharesFragment(text, needle)) { t.status = "DROPPED"; removed++; }
         }
+        // Phase 12: opinions/ledger/interest derived from the deleted text are removed as well.
+        java.util.Set<String> droppedTopics = new java.util.LinkedHashSet<>();
+        for (var it = e.opinion.records.iterator(); it.hasNext(); ) {
+            var o = it.next();
+            if (matchesText(o.subject, needle) || matchesText(o.claim, needle) || matchesText(o.basis, needle)
+                    || matchesText(o.topicKey, needle)) {
+                droppedTopics.add(o.topicKey);
+                it.remove();
+            }
+        }
+        for (var it = e.opinion.active.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            if (en.getValue() == null || matchesText(en.getKey(), needle) || matchesText(en.getValue().subject, needle)
+                    || matchesText(en.getValue().claim, needle) || matchesText(en.getValue().basis, needle)) {
+                droppedTopics.add(en.getKey());
+                it.remove();
+            }
+        }
+        final java.util.Set<String> dropped = droppedTopics;
+        e.opinion.ledger.entrySet().removeIf(en -> {
+            if (dropped.contains(en.getKey()) || matchesText(en.getKey(), needle)) return true;
+            if (en.getValue() == null) return false;
+            en.getValue().removeIf(le -> matchesText(le.summary(), needle));
+            return en.getValue().isEmpty();
+        });
+        e.interest.interests.entrySet().removeIf(en -> matchesText(en.getKey(), needle) || matchesText(en.getValue().topic, needle));
+        e.interest.goals.removeIf(g -> matchesText(g.topic, needle) || matchesText(g.description, needle));
         return removed;
+    }
+
+    private static boolean matchesText(String text, String needle) {
+        if (text == null || text.isBlank()) return false;
+        String t = text.replaceAll("\\s+", " ").strip();
+        return t.contains(needle) || needle.contains(t) || sharesFragment(t, needle);
     }
 
     private static boolean sharesFragment(String a, String b) {

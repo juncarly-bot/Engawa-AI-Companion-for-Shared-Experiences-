@@ -50,6 +50,7 @@ final class PersonalityLayer {
         if (ConversationGuard.hasDependencyHard(text)) return "PERSONALITY_DEPENDENCY";
         if (ConversationGuard.isSycophantic(text)) return "PERSONALITY_SYCOPHANCY";
         if (!adaptation.allowSpontaneous(intent == null ? "" : intent, 0.5)) return "PERSONALITY_ADAPTATION_HOLD";
+        if (focus >= .72 && !adaptation.allowDuringFocus(intent == null ? "" : intent, focus)) return "PERSONALITY_FOCUS_QUIET";
         if (text.strip().startsWith("さっき気になっていたのですが、")) return "PERSONALITY_TEMPLATE_PREFIX";
         if (!budgetsEnabled) return null;
         if (!userReply && "question".equals(intent)

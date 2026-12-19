@@ -174,6 +174,7 @@ final class ChatPanel {
         if (message.isEmpty()) return;
         if (message.length() > 4000) { status.setText("メッセージは4000文字までです"); return; }
         stop();
+        try { store.adaptation().observeUserMessage(message, System.currentTimeMillis()); } catch (RuntimeException ignored) {}
         if (MuseOverlay.active != null) { MuseOverlay.active.userSpeaking(); MuseOverlay.active.userText(message); }
         int attempt = generation;
         PhoneRequest action=PhoneRequest.parse(message);
@@ -235,9 +236,12 @@ final class ChatPanel {
             if (judged != null && judged.fromV4() && judged.answer() != null && !judged.answer().isBlank())
                 v4Candidate = "\n[共通イベント根拠の端末内回答候補]\n" + judged.answer();
         } catch (RuntimeException ignored) {}
+        String adaptationHint = "";
+        try { adaptationHint = store.adaptation().toneHint(); } catch (RuntimeException ignored) {}
         String context = moment + previous + (relation.isBlank() ? "" : "\n[記憶の関係]\n" + relation)
                 + "\n" + diary + related
-                + (eventContext.isBlank() ? "" : "\n[共通イベント]\n" + eventContext) + v4Candidate;
+                + (eventContext.isBlank() ? "" : "\n[共通イベント]\n" + eventContext) + v4Candidate
+                + (adaptationHint.isBlank() ? "" : "\n[接し方の好み（ユーザー設定・端末内学習）]\n" + adaptationHint);
         boolean remember = save.isChecked();
         if (remember) try {
             var memory = CompanionMemory.get(store.context());
