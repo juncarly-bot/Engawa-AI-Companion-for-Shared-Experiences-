@@ -1,0 +1,11 @@
+method,decision,reason
+Java Stage3,A,existing optional search
+legacy_rank,A,500 window
+adaptive,C,retention shadow only
+hierarchy,C,requires deletion edges and counterexamples
+importance_decay,C,365 synthetic .6364
+recall_reinforced,D,exposure feedback loop if sole signal
+lexical,B,cheap candidate generation
+tiny_hash,D,feature mismatch
+tiny_full,E,parity and device budget
+source_ids,B,require atomic propagation

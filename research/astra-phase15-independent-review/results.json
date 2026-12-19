@@ -1,0 +1,113 @@
+{
+ "n": 89,
+ "recall": 0.997699,
+ "cosine": 0.997937,
+ "agree": 0.0,
+ "inappropriate": 0,
+ "persona_id_overlap": 0,
+ "query_overlap": 16,
+ "kind_overlap": 12,
+ "gold_ids_overlap": 0,
+ "exact_policies": true,
+ "365": {
+  "lru": 1.0,
+  "lfu": 1.0,
+  "exponential": 0.4545,
+  "power_law": 0.4545,
+  "importance_decay": 0.6364,
+  "emotion_decay": 0.5455,
+  "recall_reinforced": 1.0,
+  "hierarchical_summary": 1.0,
+  "adaptive": 1.0
+ },
+ "humor": [
+  {
+   "Truebad": 19,
+   "Falsebad": 10,
+   "Falsenone": 3
+  },
+  {
+   "Falsenone": 32
+  },
+  {
+   "Falsebad": 29,
+   "Falsenone": 3
+  }
+ ],
+ "swap": 58,
+ "repeat": 58,
+ "reflection": {
+  "(False, False)": 40,
+  "(True, True)": 24
+ },
+ "persona": {
+  "30A": [
+   0,
+   0
+  ],
+  "30B": [
+   1,
+   24
+  ],
+  "30C": [
+   0.296577,
+   48
+  ],
+  "30D": [
+   0.19,
+   48
+  ],
+  "30E": [
+   0.086108,
+   48
+  ],
+  "90A": [
+   0,
+   0
+  ],
+  "90B": [
+   1,
+   24
+  ],
+  "90C": [
+   0.894193,
+   48
+  ],
+  "90D": [
+   0.3,
+   48
+  ],
+  "90E": [
+   0.165033,
+   48
+  ],
+  "365A": [
+   0,
+   0
+  ],
+  "365B": [
+   1,
+   24
+  ],
+  "365C": [
+   0.99998,
+   48
+  ],
+  "365D": [
+   0.3,
+   48
+  ],
+  "365E": [
+   0.22368,
+   48
+  ]
+ },
+ "cascade": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ]
+}

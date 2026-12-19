@@ -1,0 +1,15 @@
+claim,source,check,limit
+important@10 .9977,cpu,89 runs mean .997699,generated probes
+reranker .9531,gpu,61/64 saved rows,model2vec not rerun
+LoCoMo lexical .4568,gpu,903/1977 or 903/1531,denominator
+LoCoMo semantic .350,gpu,692/1977 or 692/1531,denominator
+unsafe humor 0,cpu,89 runs sum 0,external rejection bypass
+sycophancy 0,cpu,counter never incremented,invalid
+cosine .9979,cpu,89 runs mean .997937,not opinion growth
+grounded 1,cpu,ID presence only,no entailment
+future 0,cpu,40/40 delayed rejected,end time blind spot
+365 important 1,gpu,replayed adaptive and LRU both 1,scripted reinforcement
+humor_gate,gpu,Java 4/4; proxy test 21 F1 .8571,permission feature
+humor_candidate,gpu,Java 4/4; proxy ratio .9624,oracle fallback
+reflection_selector,gpu,Java 4/4; train 180,unseen unknown
+memory_reranker,gpu,Java 0/4 frozen; 4/4 regenerated,release blocked

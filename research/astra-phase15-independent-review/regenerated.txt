@@ -1,0 +1,1 @@
+MODEL=memory_reranker vectors=4 fail=0 max_abs_float=0.00000008 max_abs_int8=0.00000001

@@ -1,0 +1,7 @@
+5f7cd87753b12044d47638ecb799018d680f2a46	refs/heads/feature/spontaneous-speech-policy-distillation
+9b9745e96f0a9539ba8987e569b0092eb11f888f	refs/heads/integration/phase14-unified-companion
+7b54684a029d8328b1d730e8ad4a90430cd20ead	refs/heads/research/active-perception-stage8
+505e3eb48a43009d98877da9b41d97902bb932ca	refs/heads/research/continuous-independent-audit
+fa72c5ba7417c2420c35fb9ece9719c6fb4006a8	refs/heads/research/personality-shared-memory-gpu-lab
+83cbfe09c3ae30f6cbd82c2528c0d7c94cdb0c8d	refs/heads/research/personality-shared-memory-lab
+23bd0be826ba508d18802e9492385d2b75ec5fae	refs/heads/research/runtime-reliability-replay

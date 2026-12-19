@@ -1,0 +1,21 @@
+origin,capability,class,condition
+phase14,Stage3,A,optional not default
+phase14,HybridSpontaneousSpeechPolicy,A,keep SHADOW
+phase14,EmbodiedReactionScheduler,A,respect cooldown
+phase14,RuntimeBudget,A,existing tiers
+phase14,StanceLedger and TruthMaintenanceLayer,A,extend evidence refs
+cpu,adaptive forgetting,C,shadow retention only
+cpu,hierarchy,C,retain counterevidence
+cpu,derived_from to source_ids,B,transaction and epoch
+cpu,inside joke state,B,all routes veto
+cpu,reflection updates,B,via existing truth layer
+cpu,second emotion engine,D,use existing OccAppraisal
+cpu,independent opinion bounds,B,no pressure update
+gpu,topic_cooldown,B,all candidates
+gpu,summary string hit as correctness,D,source required
+gpu,humor_gate,C,remove permission oracle
+gpu,humor_candidate,C,blind naturalness
+gpu,memory_reranker,E,freeze parity and embedding
+gpu,reflection_selector,E,held out test absent
+gpu,proxy oracle fallback,D,no runtime labels
+gpu,large teacher,E,no allocation

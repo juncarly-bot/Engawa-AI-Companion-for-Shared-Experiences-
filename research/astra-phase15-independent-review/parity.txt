@@ -1,0 +1,4 @@
+MODEL=humor_candidate vectors=4 fail=0 max_abs_float=0.00000018 max_abs_int8=0.00000003
+MODEL=humor_gate vectors=4 fail=0 max_abs_float=0.00000007 max_abs_int8=0.00000004
+MODEL=reflection_selector vectors=4 fail=0 max_abs_float=0.00000007 max_abs_int8=0.00000002
+MODEL=memory_reranker vectors=4 fail=4 max_abs_float=1.86571966 max_abs_int8=1.86632023

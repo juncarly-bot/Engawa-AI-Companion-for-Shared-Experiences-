@@ -1,0 +1,9 @@
+level,task,n,phase14_anchor,prototype_test,missing
+0,観測,8,EventTimeline,支持ID,知覚の正解
+1,感想,8,OccAppraisal,支持ID,自然な発話
+2,過去参照,8,CompanionMemory,先行事象供給,自力検索と接続
+3,原因,8,TruthMaintenanceLayer,仮説供給,因果の識別
+4,競合,8,StanceLedger,候補一つ供給,対立説の独立生成
+5,反証,8,TruthMaintenanceLayer,反証で再開,反証抽出
+6,伏線,8,EventTimeline,反証で再開,長編統合
+7,価値判断,8,StanceLedger,反証で再開,価値判断の妥当性
