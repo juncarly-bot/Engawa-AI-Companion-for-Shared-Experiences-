@@ -1,0 +1,893 @@
+{
+  "schema": "engawa-stage8-dataset-manifest-v1",
+  "stage": 8,
+  "date": "2026-12-19",
+  "branch": "research/active-perception-stage8",
+  "base": {
+    "stage7_commit": "3c7b11402918d754f870baec31c1290b8d9d4330",
+    "long_video_lab_commit": "669436f50eaf28488fe5e989f98cbc404ee7902d",
+    "episodic_memory_commit": "49727d0",
+    "personality_lab_commit": "251edd1"
+  },
+  "raw_media_committed": false,
+  "raw_media_note": "All raw video/audio live only in ephemeral Colab /content/s8_work. Repository stores metadata, SHA256 lists, derived features/weights/metrics/fixtures only.",
+  "external_paid_api": false,
+  "astra_sealed_data_accessed": false,
+  "real_videos": {
+    "summary": {
+      "n_works": 19,
+      "n_downloaded": 19,
+      "total_duration_s": 32624.1,
+      "total_duration_min": 543.7,
+      "total_bytes": 3667400550,
+      "domains": [
+        "animation_2d_musical_dialogue",
+        "animation_3d",
+        "educational_science",
+        "live_action_film_dialogue",
+        "live_action_silent_film",
+        "sci_fi_film_dialogue"
+      ],
+      "elapsed_s": 376.4,
+      "note": "Raw media kept only on ephemeral Colab VM /content/s8_work/media; not committed. Licenses from source pages at acquisition (2026-12-19)."
+    },
+    "works": [
+      {
+        "key": "spring",
+        "title": "Spring",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4",
+        "page": "https://spring.blender.org/",
+        "license": "CC-BY-4.0 (Blender Animation Studio)",
+        "sha256": "8279ee99de5ca137a98a7f69e803f780ef17f8cc2cb10829b0d9a0b890dfc7c4",
+        "bytes": 48274047,
+        "duration_s": 464.13,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "new_independent"
+      },
+      {
+        "key": "bbb",
+        "title": "Big Buck Bunny",
+        "domain": "animation_3d",
+        "url": "https://media.w3.org/2010/05/bunny/movie.mp4",
+        "page": "https://peach.blender.org/",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "4deeba5c85bffc43af78857bb7bbfeb8dd09d34d11759e644a0f63815013fac1",
+        "bytes": 249224577,
+        "duration_s": 596.48,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "train_old"
+      },
+      {
+        "key": "tos",
+        "title": "Tears of Steel",
+        "domain": "sci_fi_film_dialogue",
+        "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+        "page": "https://mango.blender.org/",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "efa9062d9cdb7a338e40ad530dfdf234806743f29ae6a1a136b97ece4e588e8f",
+        "bytes": 372178639,
+        "duration_s": 734.17,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "train_old"
+      },
+      {
+        "key": "agent327",
+        "title": "Agent 327: Operation Barbershop",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/cosmos-laundromat-first-cycle.-official-blender-foundation-release./Agent%20327_%20Operation%20Barbershop.mp4",
+        "page": "https://agent327.blender.org/",
+        "license": "CC-BY-4.0 (Blender Foundation)",
+        "sha256": "4fabf690bb4726cf865609fd235b9ba0c3257fd979697d99a6dfadeab10c599a",
+        "bytes": 14153962,
+        "duration_s": 231.59,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "new_independent"
+      },
+      {
+        "key": "cosmos",
+        "title": "Cosmos Laundromat: First Cycle",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/cosmos-laundromat-first-cycle.-official-blender-foundation-release./Cosmos%20Laundromat%20-%20First%20Cycle.%20Official%20Blender%20Foundation%20release..mp4",
+        "page": "https://cosmoslaundromat.blender.org/",
+        "license": "CC-BY-4.0 (Blender Foundation)",
+        "sha256": "9a164eef562f6536d3528a5c1b52e50419685a8dcfdaa20416da1e9bc3ce30a4",
+        "bytes": 62046125,
+        "duration_s": 730.66,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "new_independent"
+      },
+      {
+        "key": "spritefright",
+        "title": "Sprite Fright",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/sprite-fright-2021/Sprite%20Fright%20%282021%29.mp4",
+        "page": "https://studio.blender.org/films/sprite-fright/",
+        "license": "CC-BY-4.0 (Blender Studio)",
+        "sha256": "ad35bba475230ee6054d7f6e737c8a1a65908e8b2c122ce5d3360fd3b2ef53e6",
+        "bytes": 60602625,
+        "duration_s": 629.84,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "new_independent"
+      },
+      {
+        "key": "sita",
+        "title": "Sita Sings the Blues",
+        "domain": "animation_2d_musical_dialogue",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/Sita_Sings_the_Blues.webm.480p.vp9.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm",
+        "license": "CC0 (Wikimedia Commons page; original film CC BY-SA 3.0 Nina Paley)",
+        "sha256": "6727500f3cafbb67df10caf86a718f2e5916fe5e1ad3008e55523892040ff8fb",
+        "bytes": 590465565,
+        "duration_s": 4891.22,
+        "has_audio": false,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "sintel",
+        "title": "Sintel",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4",
+        "page": "https://durian.blender.org/",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "93df4e31869e879354a5055a8549fb9335df0f5f73f4963c9bf0db2c888bb704",
+        "bytes": 77410288,
+        "duration_s": 888.06,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "new_independent"
+      },
+      {
+        "key": "ed",
+        "title": "Elephants Dream",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+        "page": "https://orange.blender.org/",
+        "license": "CC-BY-2.5 (Blender Foundation)",
+        "sha256": "fd6dc0e9da3a2f63487957325983f197f23c6ff1cd2b29bb71e64db567e0994c",
+        "bytes": 47065346,
+        "duration_s": 653.79,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": "train_old"
+      },
+      {
+        "key": "caminandes1",
+        "title": "Caminandes 1: Llama Drama",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4",
+        "page": "https://archive.org/details/Caminandes1LlamaDrama",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "90cbebdd3ce684a7f8716d45dee1f52d2b1608fd22966637b4d26af1a6db0ebf",
+        "bytes": 35103580,
+        "duration_s": 90.0,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "general",
+        "title": "The General (1926)",
+        "domain": "live_action_silent_film",
+        "url": "https://archive.org/download/TheGeneral720p1926/TheGeneral720p.ogv",
+        "page": "https://archive.org/details/TheGeneral720p1926",
+        "license": "Public Domain (published 1926; archive.org item)",
+        "sha256": "60d8f96795ec3aebbd49e11e6c120c9d141fd3192132eed6b0f1162996ef8b34",
+        "bytes": 478989016,
+        "duration_s": 6405.53,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "caminandes2",
+        "title": "Caminandes 2: Gran Dillama",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4",
+        "page": "https://archive.org/details/Caminandes2GranDillama",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "468e6743c674689a728726bbe4bb4b2a65bd8702a89f021af26a8bb4d450eebd",
+        "bytes": 125974946,
+        "duration_s": 146.04,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "nasa_ice",
+        "title": "NASA Weekly Arctic Sea Ice Age 1984-2019",
+        "domain": "educational_science",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/NASA-WeeklyArcticSeaIceAge-1984-2019.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:NASA-WeeklyArcticSeaIceAge-1984-2019.webm",
+        "license": "Public Domain (NASA; Wikimedia Commons)",
+        "sha256": "59d65eb3ce7dd5c28c42bd81c3c2dabfeccbe5b8bfcf154cb946d3fce8b67c39",
+        "bytes": 36101567,
+        "duration_s": 125.74,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "nasa_comet",
+        "title": "NASA Interstellar Comet 2I/Borisov Hubble",
+        "domain": "educational_science",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Video-NASA-InterstellarComet-2IBorisov-HubbleST-20191016.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Video-NASA-InterstellarComet-2IBorisov-HubbleST-20191016.webm",
+        "license": "Public Domain (NASA; Wikimedia Commons)",
+        "sha256": "69e6a390039213fcffb1d5dff7cf39b6d4450b82ea61986bfc5c69437479b9c7",
+        "bytes": 15515148,
+        "duration_s": 102.89,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "nasa_oceans",
+        "title": "Draining the Oceans (NASA video)",
+        "domain": "educational_science",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Draining_the_Oceans_video_by_NASA.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Draining_the_Oceans_video_by_NASA.webm",
+        "license": "CC-BY-3.0 (NASA; Wikimedia Commons)",
+        "sha256": "88d1e16ee7dcd54fa0ede28918f44d384c1c1d1e639cd9e1e1b69114a4df2294",
+        "bytes": 59988442,
+        "duration_s": 51.43,
+        "has_audio": false,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "caminandes3",
+        "title": "Caminandes 3: Llamigos",
+        "domain": "animation_3d",
+        "url": "https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4",
+        "page": "https://archive.org/details/CaminandesLlamigos",
+        "license": "CC-BY-3.0 (Blender Foundation)",
+        "sha256": "826513349ecf02d83b22f414514704e3bba10ff28fb45408a6cdf6cc57bacc06",
+        "bytes": 138945811,
+        "duration_s": 150.1,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "hgf",
+        "title": "His Girl Friday (1940)",
+        "domain": "live_action_film_dialogue",
+        "url": "https://archive.org/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday_512kb.mp4",
+        "page": "https://archive.org/details/HisGirlFriday",
+        "license": "Public Domain (archive.org item license)",
+        "sha256": "78d45753dac2771e765e608d9894219a3532f24cac3ab1438aa8b06dcf0f0f27",
+        "bytes": 384258272,
+        "duration_s": 5291.84,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "night",
+        "title": "Night of the Living Dead (1968)",
+        "domain": "live_action_film_dialogue",
+        "url": "https://archive.org/download/PhantasmagoriaTheater-NightOfTheLivingDead1968321-3/PhantasmagoriaTheater-NightOfTheLivingDead1968321_512kb.mp4",
+        "page": "https://archive.org/details/PhantasmagoriaTheater-NightOfTheLivingDead1968321-3",
+        "license": "Public Domain (archive.org item license)",
+        "sha256": "a5f1f65ff7c94c6395661329f35c63e4af501807bbae4f94920d476141eeb9a9",
+        "bytes": 416743290,
+        "duration_s": 5740.5,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      },
+      {
+        "key": "plan9",
+        "title": "Plan 9 from Outer Space (1959)",
+        "domain": "live_action_film_dialogue",
+        "url": "https://archive.org/download/plan-9-from-outer-space/plan-9-from-outer-space.mp4",
+        "page": "https://archive.org/details/plan-9-from-outer-space",
+        "license": "CC0/Public Domain (archive.org item)",
+        "sha256": "9009e4d0132892e88e6b1dbbc351732726d091ba5f76e32329d3f07fd586b3ea",
+        "bytes": 454359304,
+        "duration_s": 4700.11,
+        "has_audio": true,
+        "downloaded": true,
+        "stage7_usage": null
+      }
+    ]
+  },
+  "real_games": {
+    "summary": {
+      "n_videos": 13,
+      "n_titles": 11,
+      "titles": [
+        "0 A.D.",
+        "Anarch",
+        "Gigalomania",
+        "Hedgewars",
+        "Minetest/Luanti",
+        "OpenArena",
+        "Red Eclipse",
+        "SuperTux",
+        "SuperTuxKart",
+        "Tux Racer",
+        "Xonotic"
+      ],
+      "total_duration_s": 2450.9,
+      "total_bytes": 954028407,
+      "stage7_titles": [
+        "0 A.D.",
+        "Hedgewars",
+        "Minetest/Luanti",
+        "SuperTux",
+        "SuperTuxKart"
+      ],
+      "stage8_new_titles": [
+        "Anarch",
+        "Gigalomania",
+        "OpenArena",
+        "Red Eclipse",
+        "Tux Racer",
+        "Xonotic"
+      ]
+    },
+    "videos": [
+      {
+        "key": "hedgewars",
+        "game": "Hedgewars",
+        "title": "Hedgewars gameplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Hedgewars_gameplay.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Hedgewars_gameplay.webm",
+        "license_short": "GPLv2",
+        "artist": "Hedgewars Project (http://hedgewars.org/)",
+        "sha256": "18ed02d048fafa3c07c1248d1ef4af93af856c7938678dc406231a61ab42841f",
+        "bytes": 29955556,
+        "duration_s": 244.91,
+        "downloaded": true,
+        "stage7_split": "dev"
+      },
+      {
+        "key": "minetest",
+        "game": "Minetest/Luanti",
+        "title": "Labyrinth Minetest cave easy",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Labyrinth_Minetest_5.6.1_Labyrinth_cave_easy_2023.01.06_-_12.32.52.03.webm",
+        "license_short": "CC BY-SA 4.0",
+        "artist": "Game Minetest: * Spiel: Perttu Ahola und weitere (The Minetest Team)\nMod Labyrin",
+        "sha256": "8cb885e8790a67423209310aab3242a8dd93803c7844c52a1b96bb09797ef880",
+        "bytes": 21458278,
+        "duration_s": 41.37,
+        "downloaded": true,
+        "stage7_split": "dev"
+      },
+      {
+        "key": "stk",
+        "game": "SuperTuxKart",
+        "title": "Benchmark SuperTuxKart Base Profile",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm/Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm.480p.vp9.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Benchmark_SuperTux_Kart_Base_Profile_2025.07.04_-_10.19.10.02.webm",
+        "license_short": "CC BY-SA 4.0",
+        "artist": "SuperTux Kart-Autoren",
+        "sha256": "4ea7cd3431ac60af3527dac933fd65463d55ea879b15227eca8764fedc693d35",
+        "bytes": 13722610,
+        "duration_s": 70.83,
+        "downloaded": true,
+        "stage7_split": "test_unseen"
+      },
+      {
+        "key": "0ad_alpha12",
+        "game": "0 A.D.",
+        "title": "0 A.D. Alpha 12 Loucetios",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/0_A.D._Alpha_12_Loucetios.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:0_A.D._Alpha_12_Loucetios.webm",
+        "license_short": "CC BY-SA 3.0",
+        "artist": "Wildfire Games, an international group of volunteer game developers",
+        "sha256": "b562a247eacdde12e93420bfe2fe158b262ad09c8438d1d9a966acacac69ad98",
+        "bytes": 42631186,
+        "duration_s": 188.18,
+        "downloaded": true,
+        "stage7_split": "test_unseen"
+      },
+      {
+        "key": "tuxracer_ingo",
+        "game": "Tux Racer",
+        "title": "Tux Racer gameplay (Ingo's Speedway)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Tux_Racer_gameplay_%28Ingo%27s_Speedway%29.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Tux_Racer_gameplay_(Ingo%27s_Speedway).webm",
+        "license_short": "GPL",
+        "artist": "Sunspire Studios",
+        "sha256": "2bd3de57b4bcfd359e42c69cb84ada87b9532d9bf2db0ce39430ae30ae174aa2",
+        "bytes": 8947103,
+        "duration_s": 64.97,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "openarena",
+        "game": "OpenArena",
+        "title": "OpenArena 0.8.8 gameplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/OpenArena_0.8.8_gameplay.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:OpenArena_0.8.8_gameplay.webm",
+        "license_short": "GPLv3",
+        "artist": "Drummyfish, OpenArena developers",
+        "sha256": "b5365144c0a4a3270877b1796ee980ce2ccbbec215c9450b642181bc9778f77c",
+        "bytes": 31476031,
+        "duration_s": 99.01,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "xonotic",
+        "game": "Xonotic",
+        "title": "Xonotic 0.8.2 gameplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Xonotic_0-8-2_gameplay.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Xonotic_0-8-2_gameplay.webm",
+        "license_short": "GPLv3",
+        "artist": "Drummyfish, Xonotic developers",
+        "sha256": "36ef854b29293c027dd161185dc0a2e9d03ec7854ea9039800164b03956d3a83",
+        "bytes": 48552136,
+        "duration_s": 183.01,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "supertux",
+        "game": "SuperTux",
+        "title": "Gameplay of SuperTux (8 Minutes)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Gameplay_of_SuperTux_%288_Minutes%29.webm/Gameplay_of_SuperTux_%288_Minutes%29.webm.360p.mpeg4.mov",
+        "page": "https://commons.wikimedia.org/wiki/File:Gameplay_of_SuperTux_(8_Minutes).webm",
+        "license_short": "GPL",
+        "artist": "PantheraLeo1359531",
+        "sha256": "c2714e27b1dc22db0a81bbf1d0cc3369dd2c37da379aa65719f930d8bb2da460",
+        "bytes": 97369329,
+        "duration_s": 475.43,
+        "downloaded": true,
+        "stage7_split": "dev"
+      },
+      {
+        "key": "tuxracer_path",
+        "game": "Tux Racer",
+        "title": "Tux Racer gameplay (Path of Daggers)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Tux_Racer_gameplay_%28Path_of_Daggers%29.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Tux_Racer_gameplay_(Path_of_Daggers).webm",
+        "license_short": "GPL",
+        "artist": "Sunspire Studios",
+        "sha256": "d214d3c227100d84c780d9bbb68469f628478bd20291423124069b5f9237a9b2",
+        "bytes": 32378214,
+        "duration_s": 62.73,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "0ad_test",
+        "game": "0 A.D.",
+        "title": "0 A.D. Gameplay-Test 15052019",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm.1080p.vp9.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:0_A.D._-_Gameplay-Test_15052019_Full-HD.webm",
+        "license_short": "CC BY-SA 4.0",
+        "artist": "PantheraLeo1359531",
+        "sha256": "9c2979da8800d61bc75f0ba2c5f47b83bd48e822c9b74dfee13ad4bf5fa5f2d7",
+        "bytes": 92308332,
+        "duration_s": 144.82,
+        "downloaded": true,
+        "stage7_split": "test_unseen"
+      },
+      {
+        "key": "redeclipse",
+        "game": "Red Eclipse",
+        "title": "Red Eclipse 1.5 Gameplay 1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Red_Eclipse_1%2C5_Gameplay_1.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_Eclipse_1,5_Gameplay_1.webm",
+        "license_short": "CC BY 3.0",
+        "artist": "Premitre",
+        "sha256": "6855afdb4115783651a34ef9c5645c682bc5bb2adba0379bd065550f2a15359a",
+        "bytes": 156155138,
+        "duration_s": 137.81,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "anarch",
+        "game": "Anarch",
+        "title": "Anarch Level 1 sample gameplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Anarch_-_Level_1_sample_gameplay.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Anarch_-_Level_1_sample_gameplay.webm",
+        "license_short": "Public domain",
+        "artist": "Captured by KittyTeggie",
+        "sha256": "aa7dd1ecd6599cd1792f10cbe9075345373adba77aba3a49db0379905949bb9c",
+        "bytes": 164702570,
+        "duration_s": 96.54,
+        "downloaded": true,
+        "stage7_split": null
+      },
+      {
+        "key": "gigalomania",
+        "game": "Gigalomania",
+        "title": "Gigalomania Gameplay",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Gigalomania_-_Gameplay_%28PC%E2%A7%B8UHD%29_%28kgLUlxtxfh8%29.webm",
+        "page": "https://commons.wikimedia.org/wiki/File:Gigalomania_-_Gameplay_(PC%E2%A7%B8UHD)_(kgLUlxtxfh8).webm",
+        "license_short": "GPLv2",
+        "artist": "https://www.youtube.com/@SergiuHellDragoonHQ",
+        "sha256": "c4c14399c2743380bf53b680686e7f8ed71ecb678adce4edc0450194ebc7d529",
+        "bytes": 214371924,
+        "duration_s": 641.33,
+        "downloaded": true,
+        "stage7_split": null
+      }
+    ]
+  },
+  "semantic_qa_520": {
+    "schema": "engawa-stage8-qa520-v1",
+    "source": "LongVideoBench validation split (public, CC-BY-NC-SA-4.0, research/non-commercial)",
+    "dataset_url": "https://huggingface.co/datasets/longvideobench/LongVideoBench",
+    "mirror_annotation": "https://huggingface.co/datasets/Jialuo21/LongVideoBench",
+    "subtitle_mirror": "https://huggingface.co/datasets/lccshunli/LongVideoBench",
+    "selection_rule": "Available val videos on public HF mirrors, excluding the 15 video ids used by Long-Video Teacher Lab; all questions from <=10min bucket sorted by video size, then questions from 10-60min bucket (cheapest videos first) until >=520; capped at 520.",
+    "n_questions": 520,
+    "n_videos": 212,
+    "n_videos_with_subtitles": 212,
+    "total_video_bytes": 13976943250,
+    "by_duration_group": {
+      "600": 229,
+      "3600": 291
+    },
+    "excluded_long_video_lab_ids": [
+      "60-ADf8OL9A",
+      "TFbGLEZ4qt0",
+      "JIoE18JYGcM",
+      "9m4wi5gPdHg",
+      "HAED3riiZkw",
+      "JLBsG65WoVU",
+      "T15Kv6dtYO0",
+      "_Y1pW77M3Pg",
+      "GuEptwLiAvs",
+      "E7FSg22MdKE",
+      "IGmuaY1jB1w",
+      "QPth_xqBXGY",
+      "51dUUxFOjDE",
+      "LfUsGv-ESbc",
+      "61SYvhojGvg"
+    ],
+    "annotation_file": "results/data/qa520_questions.json",
+    "manifest_file": "results/data/qa520_manifest.json"
+  },
+  "fsd50k_subset": {
+    "dataset": "FSD50K (Fonseca et al. 2022), Freesound clips, 200 classes",
+    "source": "Zenodo record 4060432 metadata; audio via HuggingFace mirror Fhrozen/FSD50k (individual CC0/CC-BY-3.0 clips only)",
+    "total_dataset_clips": {
+      "dev": 40966,
+      "eval": 10231
+    },
+    "license_counts_full": {
+      "dev": {
+        "http://creativecommons.org/licenses/by/3.0/": 20017,
+        "http://creativecommons.org/licenses/by-nc/3.0/": 4616,
+        "http://creativecommons.org/publicdomain/zero/1.0/": 14959,
+        "http://creativecommons.org/licenses/sampling+/1.0/": 1374
+      },
+      "eval": {
+        "http://creativecommons.org/publicdomain/zero/1.0/": 4914,
+        "http://creativecommons.org/licenses/by/3.0/": 3489,
+        "http://creativecommons.org/licenses/by-nc/3.0/": 1425,
+        "http://creativecommons.org/licenses/sampling+/1.0/": 403
+      }
+    },
+    "downloaded_commercial_friendly_only": [
+      "CC0 1.0",
+      "CC-BY 3.0"
+    ],
+    "selected": {
+      "dev": 3300,
+      "eval": 2300
+    },
+    "downloaded_ok": {
+      "dev": 3276,
+      "eval": 2300
+    },
+    "failed": 24,
+    "total_bytes": 4026185448,
+    "total_duration_h": 12.68,
+    "class_coverage_selected": {
+      "dev": 300,
+      "eval": 329
+    },
+    "note": "Non-commercial (CC-BY-NC 3.0) and Sampling+ clips were NOT downloaded; only CC0/CC-BY-3.0 for Android-friendly licensing.",
+    "per_clip_manifest": "results/data/fsd50k_selected_manifest.csv (split,fname,labels,mids,license,bytes,sr,duration_s,sha256,url)",
+    "manifest_rows": 5576,
+    "manifest_sha256": "6afe6f74e7179dd75a82d6c2c425f9606a77acb09ac682a411bcc714f1a57b72",
+    "selected_license_counts": {
+      "http://creativecommons.org/licenses/by/3.0/": 2787,
+      "http://creativecommons.org/publicdomain/zero/1.0/": 2789
+    }
+  },
+  "vmme_fusion_subset": {
+    "schema": "engawa-stage8-vmme-fusion-v1",
+    "source": "Video-MME public evaluation set (lmms-eval/Video-MME annotations + vid-modeling/videomme mirror; research use)",
+    "selection_rule": "available mirror videos intersected with VMME annotations; domain-stratified + size-preferring candidates; kept videos with audio track, subtitle SRT and duration>=60s; capped at 24",
+    "n_videos": 15,
+    "n_questions": 45,
+    "license": "Video-MME public evaluation set (research use)",
+    "videos": [
+      {
+        "videoID": "xk8PdL_PdSo",
+        "duration_s": 293.76,
+        "domain": "Life Record",
+        "duration_cat": "medium",
+        "sha256": "b5317d42f0c466f221ce820b58e4c41481abf650b97ccf8386b56d29259faeeb",
+        "bytes": 17346916,
+        "has_audio": true
+      },
+      {
+        "videoID": "_rC5V5vEprs",
+        "duration_s": 311.1,
+        "domain": "Knowledge",
+        "duration_cat": "medium",
+        "sha256": "55251041b8aee89af09f66065a3714e344076e5e362a00f7ccc999ad4c53f266",
+        "bytes": 10453965,
+        "has_audio": true
+      },
+      {
+        "videoID": "6DO8yOVYXr0",
+        "duration_s": 105.79,
+        "domain": "Sports Competition",
+        "duration_cat": "short",
+        "sha256": "88f3bf6cfe3e7a25ddfe65632b21bbc0a64fe2b0308bc05905e1816994fccea0",
+        "bytes": 9752384,
+        "has_audio": true
+      },
+      {
+        "videoID": "Z7PlUGbsXlQ",
+        "duration_s": 118.38,
+        "domain": "Film & Television",
+        "duration_cat": "short",
+        "sha256": "a8a00b9eb47953b31d5d649e87221860dcca60113aecefe0942eb809ef12e654",
+        "bytes": 8874830,
+        "has_audio": true
+      },
+      {
+        "videoID": "2iHmlBmLKUE",
+        "duration_s": 67.52,
+        "domain": "Life Record",
+        "duration_cat": "short",
+        "sha256": "1939a9b6d2e5fff425eedbd0465b0f29c98a70108cdc7140238a7d067562f41a",
+        "bytes": 6175560,
+        "has_audio": true
+      },
+      {
+        "videoID": "mVIXU0x9ocI",
+        "duration_s": 106.77,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "a0c95955a639f96cda23068309ab21abf30a2a2077437402470c98cb21987731",
+        "bytes": 6132140,
+        "has_audio": true
+      },
+      {
+        "videoID": "2QTiAmvygC4",
+        "duration_s": 86.12,
+        "domain": "Artistic Performance",
+        "duration_cat": "short",
+        "sha256": "2a3705480760e693417fa45e0a2d0b9e372834668adf434fe0eb919d593c4620",
+        "bytes": 5718887,
+        "has_audio": true
+      },
+      {
+        "videoID": "7fnVcXfPe5c",
+        "duration_s": 276.06,
+        "domain": "Knowledge",
+        "duration_cat": "medium",
+        "sha256": "0d2d244b3bac76a89959a7eec02ea52919e4ada6cd42b5dae9c25b32f9a7a000",
+        "bytes": 5601334,
+        "has_audio": true
+      },
+      {
+        "videoID": "LCtOpCi5r2s",
+        "duration_s": 86.05,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "a92c063a5f65e5d274382d90d02dd32c2854c6521ba1111203165480f37fda50",
+        "bytes": 5369420,
+        "has_audio": true
+      },
+      {
+        "videoID": "UZvydHZKyww",
+        "duration_s": 91.02,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "615749322254b066f3f9009bef2790313fb7f579e4eb643edef09671c9fa35dd",
+        "bytes": 4672238,
+        "has_audio": true
+      },
+      {
+        "videoID": "pcm_E7UoKLo",
+        "duration_s": 84.06,
+        "domain": "Artistic Performance",
+        "duration_cat": "short",
+        "sha256": "6343f1a838e472af23d7fe02a217f2944fb8d1eccf17bf01bc22b2d7dabf9f60",
+        "bytes": 4507617,
+        "has_audio": true
+      },
+      {
+        "videoID": "K0mjUgHKfJo",
+        "duration_s": 108.92,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "4c478e03ede5c5b9160c3944a6128aaeebebe8976cce08e4a25ccb127ab383f3",
+        "bytes": 4301347,
+        "has_audio": true
+      },
+      {
+        "videoID": "24i4ncHuf6A",
+        "duration_s": 111.46,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "aafe4b8da66e84e4c661f82df35ab14b3a7c45df8df9f41fd2a0ed3c343149fb",
+        "bytes": 3127891,
+        "has_audio": true
+      },
+      {
+        "videoID": "HmnKbBmYii8",
+        "duration_s": 65.41,
+        "domain": "Film & Television",
+        "duration_cat": "short",
+        "sha256": "83328e618b30a4f135985a83b33a643c7aade8fb1e8d11ded83e2792b14b1686",
+        "bytes": 2555249,
+        "has_audio": true
+      },
+      {
+        "videoID": "CezlmUwMXNo",
+        "duration_s": 85.05,
+        "domain": "Knowledge",
+        "duration_cat": "short",
+        "sha256": "2e5c9577dcc7d6a10ad2f51413e7833752c08e49f9bf1d3cc2f56f6ca393bcaa",
+        "bytes": 2109631,
+        "has_audio": true
+      }
+    ]
+  },
+  "reference_datasets": [
+    {
+      "name": "ESC-50",
+      "url": "https://github.com/karoldvl/ESC-50",
+      "license": "CC BY-NC 4.0 (non-commercial research only)",
+      "purpose": "Stage7-comparable audio evaluation & frame-distillation training (2000 real clips, 50 classes)"
+    },
+    {
+      "name": "FLEURS test split",
+      "url": "https://huggingface.co/datasets/google/fleurs",
+      "license": "CC-BY-4.0",
+      "purpose": "ASR re-evaluation: 64 new clips/lang disjoint from Stage7 (ja/en/zh), BGM and real FSD noise mixtures"
+    },
+    {
+      "name": "Tears of Steel official SRT",
+      "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt",
+      "license": "CC-BY-3.0 (Blender Foundation)",
+      "purpose": "Film audio ASR evaluation + narrative suite subtitles"
+    },
+    {
+      "name": "Night of the Living Dead ASR SRT (archive.org)",
+      "url": "https://archive.org/download/night_of_the_living_dead_dvd/Night.asr.srt",
+      "license": "Public domain film; SRT is machine-ASR generated (not human-verified transcript)",
+      "purpose": "Narrative suite subtitles + teacher event extraction subtitles"
+    },
+    {
+      "name": "MOT17 (FRCNN)",
+      "url": "https://huggingface.co/datasets/Lekim89/MOT17",
+      "license": "MOT17 research/non-commercial only",
+      "purpose": "Tracking/ReID (train 02,04,05,09; dev 10,13; independent test 11)"
+    },
+    {
+      "name": "LongVideoBench validation",
+      "url": "https://huggingface.co/datasets/longvideobench/LongVideoBench",
+      "license": "CC-BY-NC-SA-4.0 research/non-commercial",
+      "purpose": "QA-520 semantic long-video QA and teacher event extraction (mirrors Jialuo21/LongVideoBench, lccshunli/LongVideoBench subtitles.tar)"
+    },
+    {
+      "name": "Video-MME public eval",
+      "url": "https://huggingface.co/datasets/lmms-eval/Video-MME",
+      "license": "research use (public evaluation set)",
+      "purpose": "Audio-capable fusion subset (15 videos / 45 questions actually acquired with audio+SRT; mirror vid-modeling/videomme)"
+    },
+    {
+      "name": "FSD50K",
+      "url": "https://zenodo.org/records/4060432",
+      "license": "Per-clip CC0 / CC-BY 3.0 / CC-BY-NC 3.0 / Sampling+ (only CC0 & CC-BY 3.0 downloaded)",
+      "purpose": "5,576 real recorded clips, 200-class multi-label audio training/eval + per-clip license manifest"
+    },
+    {
+      "name": "Wikimedia Commons gameplay videos",
+      "url": "https://commons.wikimedia.org/",
+      "license": "Per-file GPL / CC BY 3.0 / CC BY-SA 3.0-4.0 / Public Domain (recorded via API extmetadata)",
+      "purpose": "Real game screen understanding (11 titles, 13 videos)"
+    }
+  ],
+  "derived_benchmarks": [
+    {
+      "name": "Stage8 controlled visual events (S7 protocol + extended)",
+      "file": "results/visual/visual_results.json",
+      "type": "programmatic overlays/motions on real film frames (synthetic animation events, NOT human GT)",
+      "n_clips": 1768,
+      "clip_counts": {
+        "train": 476,
+        "calib": 170,
+        "new": 765,
+        "extra": 357
+      },
+      "important_types": 8,
+      "benign_types": 9
+    },
+    {
+      "name": "Stage8 multimodal fusion simulation",
+      "file": "results/fusion/fusion_sim_s8.json",
+      "type": "constructed simulation from real per-modality model outputs (not human multimodal GT)"
+    },
+    {
+      "name": "Stage8 integrated instrumented timelines",
+      "file": "results/integrated/integrated_s8.json",
+      "type": "real films + injected controlled visual/audio events (instrumented benchmark; injected events are exact GT for injected events only)"
+    },
+    {
+      "name": "Stage8 narrative suite (AI-authored)",
+      "file": "results/teacher/narrative_s8.json",
+      "type": "AI-authored questions on famous public films; NOT human GT; contamination controls included"
+    },
+    {
+      "name": "Stage8 teacher structured events",
+      "file": "results/teacher/teacher_events_s8.json",
+      "type": "Qwen3-VL-4B generated events (model output, not human GT); human-review candidates CSV separated"
+    },
+    {
+      "name": "Stage8 relation review candidates",
+      "file": "results/tracking/relation_review_candidates.csv",
+      "type": "heuristic scene-graph geometric relations; pending human review (no relation GT)"
+    }
+  ],
+  "stage7_audit": {
+    "sha256_verified_files": 157,
+    "sha256_entries": 157,
+    "phase0_audit_file": "results/phase0_audit_stage8.json",
+    "long_video_lab_sha256_verified": 136,
+    "long_video_commit": "669436f50eaf28488fe5e989f98cbc404ee7902d"
+  },
+  "leakage_controls": {
+    "stage8_new_films": [
+      "sintel",
+      "spring",
+      "cosmos",
+      "spritefright",
+      "agent327"
+    ],
+    "extra_domain_eval": [
+      "sita",
+      "night",
+      "hgf"
+    ],
+    "visual_train_films": [
+      "bbb",
+      "tos"
+    ],
+    "visual_calibration_film": [
+      "ed"
+    ],
+    "reid_train_sequences": [
+      "02",
+      "04",
+      "05",
+      "09"
+    ],
+    "tracking_dev_sequences": [
+      "10",
+      "13"
+    ],
+    "tracking_independent_test": [
+      "11"
+    ],
+    "qa520_excluded_long_video_lab_ids": 15,
+    "flEURS_disjoint_from_stage7": true,
+    "fsd50k_official_dev_eval_split": "uploader-disjoint official split (train dev subset / test eval subset)"
+  }
+}

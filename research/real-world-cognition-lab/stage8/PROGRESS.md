@@ -1,0 +1,43 @@
+# Stage 8 進捗ログ（PROGRESS）
+
+- ブランチ: `research/active-perception-stage8`（起点 `3c7b114`）
+- 開始: 2026-12-19 10:39 JST 頃（残高 112.42 CU / Active 0 / sessions 空）
+- 予算: 上限 35 CU、予備 ≥28 CU（残高 ≥77.42 CU）
+
+## ログ（JST）
+- **10:39–10:43** Colab CLI 動作確認、残高 112.42 CU・Active 0・sessions 空を確認。T4 セッション `engawa-s8` で環境プローブ（torch 2.14.1+cu130, torchvision, transformers 5.24.1, TF 2.22, cv2, librosa, soundfile, sklearn, timm, ffmpeg, disk 253GB）。HF/Zenodo/Commons/archive.org 到達確認。プローブ後一度停止（0.06 CU）。
+- **10:39–10:43** `research/active-perception-stage8` ワークツリー作成（`Engawa-active-perception-stage8`）。参考研究（Stage7, Long-Video Lab, Episodic Memory, Personality Lab）の RESEARCH_STATE / FINAL_REPORT を確認。
+- **10:43–10:46** Phase 0 監査スクリプト作成・実行: Stage7 157/157 SHA256 一致、主要指標12チェック一致、Long-Video Lab 136/136一致・字幕 +17.78pt・音響タグ −2.22pt を生JSONから再計算、重み復元/量子化監査。`BASELINE_AUDIT.md`, `results/phase0_audit_stage8.json`。
+- **10:39–10:55** Phase 1 データ取得（`gpu/s8_data_prep.py`、T4セッションをデータダウンロードに使用）:
+  - 実映像19作品（543.7分、3.67GB）すべてダウンロード・ffprobe・SHA256記録。
+  - 実ゲーム11タイトル13動画（40.8分、0.95GB）取得。Commons APIライセンス取得が `games` パートで空欄になったため、ローカルでAPI再取得し `results/data/games_meta.json` を補完（13/13ライセンス記録）。
+  - QA-520: LongVideoBench val から Long-Video Lab 使用15動画を除外、520問・212動画（全動画字幕あり）を決定論選択。subtitles.tar 展開。
+  - FSD50K: CC0/CC-BY 3.0 のみ dev 3,276 + eval 2,300 = **5,576実録音クリップ**取得（4.03GB、12.68時間、SHA256記録、失敗24件は503等）。
+  - 注意: `colab exec` クライアントが10分で打ち切られたが、VMカーネル側の処理は継続し完走（出力7ファイルで確認）。
+- **10:55–** Phase 2 視覚注意・重要イベント（`gpu/s8_visual.py`）実行開始。
+  - 一旦実行したが、追加3作品（Sita/Night/HGF）を映画全体デコードしていたため中断・最適化（12秒ウィンドウのみ抽出）して再実行（カーネル再起動）。
+  - 映画読み込み: bbb 37s, tos 101s, ed 9s, sintel 22s, spring 27s, cosmos 67s, spritefright 50s, agent327 21s、追加3作品は各2–5s。ベース特徴抽出は約20s/映画。
+- **10:44–10:54** 並行してローカルで `LICENSE_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `RESEARCH_PLAN.md`, `REPRODUCE.md`, `DATASET_MANIFEST.json` 初版、集計スクリプト類を作成。Stage7 の `EVENT_SCHEMA.json`, `v4_predict.py`, ReID/YOLO/MLP 重みを VM の `/content/s8_prev/` にアップロード。
+- **11:04** 残高 112.00 CU（消費 0.42 CU）。T4 セッション稼働中。
+- **11:17–11:40** 視覚注意 初回実行は特徴抽出・学習完走後に S7-HGB7 JSON 再評価の `isnan` 未定義エラーで失敗（約22分・0.5CU消費）。Transformer の位置埋め込み長不足も発見。両方修正し、HGB/CNN の即時保存を追加して再実行（1,194秒）。
+  - 結果: S8-CNN（79.6k params）が拡張制御8種で macro recall **.9889** / precision **.9036** / 良性誤発火 .0938（cut .556、その他は低い）、S7互換サブセット recall .9852/precision .9925。S8-HGB .375/.799、S7-HGB7再評価 .3528/.457。NEW映画 proxy F1 は HGB8 .7108（FA .408 ep/min）、CNN .3825。蒸留v1 MLP/TCN/GRU/Transformer は低性能（特徴スケール未処理等）。
+  - 追加: 蒸留 v2（標準化+ハードラベル+OLD val分割）で TCN recall .597/precision .799 まで改善するも CNN に遠く及ばず（`visual_distill_v2.json`）。能動的知覚シミュレーション（ローカル）: 固定7フレームは選択率14.3%・recall .842、固定6はrecall .967・選択率16.7%、ActiveGaze recall .861/選択率16.1%/crop領域精度.431。全目標同時達成は未達と記録。
+- **11:41–12:27** Phase 5 音響イベント。初回（12:16終了, 2,171秒）は教師再現（Stage7と完全一致）・埋め込み抽出は成功したが、マルチタスク生徒の損失設計ミスで生徒 val macro-F1 .145 と崩壊、校正計算の IndexError も発生。ブランチ別損失・校正修正・未知音AUROC修正を行い、キャッシュ利用で再実行（468秒）。
+  - 最終: ESC教師再現 AST/CLAP/ensemble clean top1 .9187/.9463/.9587、混合 Macro-F1 default/val .6053/.6890（Stage7一致）。FSD教師 ensemble test macro-F1 .4704 (val thr) / mAP .5655。生徒 MTL: ESC clean top1 .6275/macro .6106、混合 default .4368/global .4405/per-class .4606、event P .3962/R .500/onset .471s、FSD eval macro .2212/mAP .2356、未知AUROC .625、ECE top1 .131→.043（温度校正）。
+- **12:27–12:28** 蒸留 v2（上記）と出力回収。PROGRESS/REPORTS 更新。
+- **12:29–13:02** ASR 再評価（`gpu/s8_asr.py`）完了（FLEURS新規64本×3言語、TOS映画音声、環境音保持）。`results/asr/asr_s8.json`回収。
+- **13:02–13:23** Phase 4: clean ReID 再学習（`gpu/s8_reid_train.py`）・検出器/トラッカー選択/シーングラフ（`gpu/s8_tracking.py`）完了。`results/reid/`, `results/tracking/`回収。
+- **13:24–13:30** Phase 6/7 準備: QA-520動画212本（13.98GB, 53.67h, 520問）とVMME融合サブセット15動画45問を取得。`results/longvideo_prep/`.
+- **13:39–14:22** `gpu/s8_media_prep.py`（64フレーム/字幕/VMME ASR・OCR・音声タグ）実行・完了。ただし2件のバグを発見:
+  - LVB字幕パーサが実際のJSONスキーマ `{"start","end","line"}` ではなく `{"timestamp","text"}` を想定しており、212/212動画で字幕0セグメントになっていた。
+  - VMME音声タグが音響生徒のフレーム出力 `[T,200]` をそのままスカラー変換しようとして `TypeError`（全15動画タグ空）。
+- **14:24–14:31** 並行セッション（前GPU担当）がQwen3-VL-4B fp16をCPUロード→`.to("cuda")`でカーネル再起動（RAM 12.7GB中、bf16→fp16キャスト＋CPUコピーでOOMと推定）。`lv_eval_main.log`に記録。以後 `device_map={"": "cuda"}, low_cpu_mem_usage=True` で直接GPUロードに修正（37秒・VRAM 8.89GBで成功）。
+- **14:35** VMME音声タグ修正（`gpu/s8_fix_vmme_tags.py`: clip-level maxへ修正、15動画完了）→ `media_meta.json`（615KB）回収。
+- **14:40** LVB字幕修正（`gpu/s8_fix_lvb_subs.py`: 212/212動画で字幕復旧、中央値10,116文字、`lvb_subtitle_stats.json`）。`s8_media_prep.py`のパーサも修正。
+- **14:41** `gpu/s8_longvideo_eval.py` を修正版で再起動（Qwen3-VL-4B fp16, device_map cuda、resume 12件、残2,398件: main 1,560 + ablation 500 + vmme 350前後）。残高 107.16 CU（消費 5.26 CU）。並行して未実行の融合シミュレーション/Android/ゲーム/統合スクリプトのバグ修正（fusionのgate次元不一致、androidのTFLite logits/prob不一致・fp16フォールバック、integratedの持続イベント評価を窓ベースへ修正、teacher_eventsのjsonschemaガード）。
+- **14:47–14:53 セッション引き継ぎ**: 旧「Stage 8 active perception research」OpenCodeセッションが並行稼働していたため、ユーザー承認（「旧セッションを中断して引き継ぐ」）のもと旧セッションを安全に中断（`tools.opencode.session.interrupt`）。旧セッションは旧Colab `engawa-s8` を停止し、新T4 `engawa-s8-lead`（usw1b2）へ outputs+frames+vmme を移行済みだった。当GPU研究所セッションが `engawa-s8-lead` を引き継ぎ、新VMを再起動して状態確認:
+  - 移行済み: `s8_outputs/` 全成果物、`s8_work/{lvb_frames(212本×64), vmme_frames(15本×64), vmme(15 wav+srt)}`、`s8_prev/`、`eval_predictions.json` 132件（うち frames32 126件は有効な保存済み予測）。
+  - 冪等性修正: 移行された `media_meta.json` は旧スナップショット（LVB字幕空・VMMEタグ修正済み）だったため、ローカルで修正済みの `media_meta.json`（LVB字幕212/212）をアップロードして置換。
+  - 新VM（fresh Colab）に無かったもの: 4映画（tos/night/hgf/sintel, SHA256一致で再取得）、ESC-50 2,000本（統合の音響注入用）、SenseVoiceSmall（HFから再取得）、yolo11s.pt、pipパッケージ（pytesseract/decord/ultralytics/funasr/modelscope/onnx系）と tesseract-ocr。`gpu/s8_restore_data.py` で復元（249秒、映画4本SHA一致、ESC 2000 wav、SenseVoice ok、yolo ok、Qwen3-VL-4Bキャッシュ8.3GB確認）。
+  - ゲーム13動画はWikimediaへの4並列アクセスがHTTP 429になったため `gpu/s8_restore_games.py` で逐次再取得（リトライ・間隔付き）。
+- **14:53** 旧セッションの未保存成果物確認: 旧VMの移行tarに含まれる `longvideo_prep/{media_meta,vmme_audio_tags_fixed,vmme_meta}.json`, `lvb_subtitle_stats.json` はローカルと一致。旧VMで追加生成された `gpu/s8_pack_migration*.py` は移行補助スクリプトのみで研究成果物の欠落なし。旧セッションが修正した `gpu/s8_fix_vmme_tags.py` はローカルに保全済み。旧セッションのOpenCode会話ログは中断済みで新規作業なし。

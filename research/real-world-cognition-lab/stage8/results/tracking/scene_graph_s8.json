@@ -1,0 +1,65 @@
+{
+  "schema": "engawa-stage8-scene-graph-v1",
+  "note": "Relations are geometric/visual heuristics on COCO detections + IoU tracker; no human-annotated relation GT exists here -> relation Precision/Recall NOT evaluated (review candidates exported). All geometric relations marked observed; conversation/subject-change proxies marked inferred. Raw frames are ephemeral (not committed).",
+  "videos": {
+    "night": {
+      "domain": "film_live_action",
+      "duration_s": 60.0,
+      "frames": 120,
+      "unique_tracks": 0,
+      "events_total": 0,
+      "yolo_ms_per_frame_mean": 12.7,
+      "tracker_ms_per_frame_mean": 0.015,
+      "total_processing_ms_per_frame": 12.7,
+      "wall_s": 2.7
+    },
+    "sintel": {
+      "domain": "animation_3d",
+      "duration_s": 60.0,
+      "frames": 120,
+      "unique_tracks": 32,
+      "events_total": 61,
+      "yolo_ms_per_frame_mean": 11.5,
+      "tracker_ms_per_frame_mean": 0.12,
+      "total_processing_ms_per_frame": 11.6,
+      "wall_s": 2.6
+    },
+    "0ad_test": {
+      "domain": "game_rts",
+      "duration_s": 90.0,
+      "frames": 180,
+      "unique_tracks": 62,
+      "events_total": 123,
+      "yolo_ms_per_frame_mean": 11.7,
+      "tracker_ms_per_frame_mean": 0.063,
+      "total_processing_ms_per_frame": 11.8,
+      "wall_s": 27.1
+    },
+    "supertux": {
+      "domain": "game_platformer",
+      "duration_s": 90.0,
+      "frames": 180,
+      "unique_tracks": 37,
+      "events_total": 37,
+      "yolo_ms_per_frame_mean": 14.7,
+      "tracker_ms_per_frame_mean": 0.054,
+      "total_processing_ms_per_frame": 14.8,
+      "wall_s": 4.6
+    }
+  },
+  "event_counts_by_type": {
+    "conversation_subject_proxy_changed": 32,
+    "interacts_with": 4,
+    "near": 54,
+    "present_in_segment": 131
+  },
+  "provenance_counts": {
+    "inferred": 32,
+    "observed": 189
+  },
+  "n_events": 221,
+  "relation_eval": {
+    "status": "not_evaluated_no_human_relation_gt",
+    "human_review_candidates": 58
+  }
+}

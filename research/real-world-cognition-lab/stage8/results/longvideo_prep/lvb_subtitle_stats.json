@@ -1,0 +1,15 @@
+{
+  "fix_time": "2026-12-19 05:40:21",
+  "n_videos": 212,
+  "n_with_subs": 212,
+  "n_missing_files": 0,
+  "min_chars": 14,
+  "median_chars": 10115.5,
+  "max_chars": 15024,
+  "sample": {
+    "video_id": "0mEN5Jf2hU0",
+    "n_raw": 25,
+    "n_segments": 25,
+    "head": "[00:03] symmetry within this molecule making it\nchiral.\n[00:06] Okay to make sure you fully understand\neverything we just covered try these two\n[00:12] questions and we'll go over the answers\nin just a little bit. For question one\n[00:16] identify the chiral centers. To find the \nanswer to question one let's check each\n[00:27] carbon and see if there are four\ndifferent groups. Hmm nope not enough\n"
+  }
+}

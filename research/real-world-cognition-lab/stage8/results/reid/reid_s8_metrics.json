@@ -1,0 +1,135 @@
+{
+  "dataset": {
+    "n_crops": 13028,
+    "n_ids": 266,
+    "train_sequences": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-05-FRCNN",
+      "MOT17-09-FRCNN"
+    ],
+    "dev_unseen": [
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "test_unseen": "MOT17-11-FRCNN",
+    "max_per_id": 70,
+    "per_sequence": {
+      "MOT17-02-FRCNN": {
+        "crops": 3216,
+        "ids": 50
+      },
+      "MOT17-04-FRCNN": {
+        "crops": 5118,
+        "ids": 79
+      },
+      "MOT17-05-FRCNN": {
+        "crops": 3159,
+        "ids": 112
+      },
+      "MOT17-09-FRCNN": {
+        "crops": 1535,
+        "ids": 25
+      }
+    },
+    "filters": "GT class=1, vis>=0.3, w>=12,h>=24, 1.2<=h/w<=5.5, >=4 crops/id, resized 64x128"
+  },
+  "model": "MobileNetV3-small full fine-tune (clean split: train 02,04,05,09 only; dev 10,13 & test 11 unseen)",
+  "n_train_crops": 11327,
+  "n_train_ids": 227,
+  "epochs": 26,
+  "total_steps": 2288,
+  "params": 1166467,
+  "train_seconds": 191.1,
+  "best_val": {
+    "rank1": 0.9698,
+    "mAP": 0.8785,
+    "n_query": 232
+  },
+  "heldout_gt": {
+    "MOT17-10-FRCNN": {
+      "rank1": 0.5673,
+      "mAP": 0.3334,
+      "n_query": 1745,
+      "gallery": 7722
+    },
+    "MOT17-13-FRCNN": {
+      "rank1": 0.5678,
+      "mAP": 0.3377,
+      "n_query": 1592,
+      "gallery": 7011
+    },
+    "MOT17-11-FRCNN": {
+      "rank1": 0.7401,
+      "mAP": 0.5593,
+      "n_query": 1285,
+      "gallery": 5682
+    }
+  },
+  "weights_bytes": 4807443,
+  "curve": [
+    {
+      "epoch": 19,
+      "loss": 0.9051,
+      "train_id_acc": 0.9998,
+      "elapsed_s": 107.5
+    },
+    {
+      "epoch": 20,
+      "loss": 0.9023,
+      "train_id_acc": 1.0,
+      "elapsed_s": 112.9,
+      "val": {
+        "rank1": 0.9655,
+        "mAP": 0.8765,
+        "n_query": 232
+      }
+    },
+    {
+      "epoch": 21,
+      "loss": 0.901,
+      "train_id_acc": 1.0,
+      "elapsed_s": 119.0
+    },
+    {
+      "epoch": 22,
+      "loss": 0.8995,
+      "train_id_acc": 1.0,
+      "elapsed_s": 124.1
+    },
+    {
+      "epoch": 23,
+      "loss": 0.8998,
+      "train_id_acc": 1.0,
+      "elapsed_s": 130.0
+    },
+    {
+      "epoch": 24,
+      "loss": 0.8981,
+      "train_id_acc": 1.0,
+      "elapsed_s": 135.0
+    },
+    {
+      "epoch": 25,
+      "loss": 0.8983,
+      "train_id_acc": 1.0,
+      "elapsed_s": 140.9,
+      "val": {
+        "rank1": 0.9655,
+        "mAP": 0.8787,
+        "n_query": 232
+      }
+    },
+    {
+      "epoch": 26,
+      "loss": 0.8984,
+      "train_id_acc": 1.0,
+      "elapsed_s": 146.5,
+      "val": {
+        "rank1": 0.9655,
+        "mAP": 0.8795,
+        "n_query": 232
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "xk8PdL_PdSo": {
+    "raw": "[00:00] Music(0.98), Musical_instrument(0.98), Human_voice(0.93)\n[00:30] Human_voice(0.91), Speech(0.86), Music(0.75)\n[01:00] Human_voice(0.95), Speech(0.91), Male_speech_and_man_speaking(0.60)\n[01:30] Human_voice(0.94), Speech(0.85), Female_speech_and_woman_speaking(0.52)\n[02:00] Speech(0.86), Human_voice(0.85), Guitar(0.66)\n[02:30] Human_voice(0.94), Speech(0.92), Female_speech_and_woman_speaking(0.80)\n[03:00] Human_voice(0.94), Speech(0.89), Female_speech_and_woman_speaking(0.59)\n[03:30] Human_voice(0.95), Speech(0.87), Animal(0.51)\n[04:00] Human_voice(0.94), Speech(0.85), Musical_instrument(0.57)\n[04:30] Human_voice(0.89), Speech(0.80), Vehicle(0.50)",
+    "gated": "[00:00] Music(0.98), Musical_instrument(0.98), Human_voice(0.93)\n[00:30] Human_voice(0.91), Speech(0.86), Music(0.75)\n[01:00] Human_voice(0.95), Speech(0.91), Male_speech_and_man_speaking(0.60)\n[01:30] Human_voice(0.94), Speech(0.85), Female_speech_and_woman_speaking(0.52)\n[02:00] Speech(0.86), Human_voice(0.85), Guitar(0.66)\n[02:30] Human_voice(0.94), Speech(0.92), Female_speech_and_woman_speaking(0.80)\n[03:00] Human_voice(0.94), Speech(0.89), Female_speech_and_woman_speaking(0.59)\n[03:30] Human_voice(0.95), Speech(0.87), Animal(0.51)\n[04:00] Human_voice(0.94), Speech(0.85), Musical_instrument(0.57)\n[04:30] Human_voice(0.89), Speech(0.80), Vehicle(0.50)"
+  },
+  "_rC5V5vEprs": {
+    "raw": "[00:00] Music(0.97), Musical_instrument(0.97), Human_voice(0.95)\n[00:30] Human_voice(0.96), Speech(0.94), Female_speech_and_woman_speaking(0.72)\n[01:00] Human_voice(0.95), Speech(0.89), Male_speech_and_man_speaking(0.63)\n[01:30] Human_voice(0.95), Speech(0.91), Male_speech_and_man_speaking(0.57)\n[02:00] Human_voice(0.95), Speech(0.90), Male_speech_and_man_speaking(0.71)\n[02:30] Human_voice(0.95), Speech(0.90), Music(0.57)\n[03:00] Human_voice(0.95), Speech(0.87), Male_speech_and_man_speaking(0.48)\n[03:30] Human_voice(0.94), Speech(0.88), Female_speech_and_woman_speaking(0.52)\n[04:00] Human_voice(0.96), Speech(0.91), Female_speech_and_woman_speaking(0.75)\n[04:30] Human_voice(0.96), Speech(0.92), Female_speech_and_woman_speaking(0.56)\n[05:00] Music(0.99), Musical_instrument(0.99), Guitar(0.71)",
+    "gated": "[00:00] Music(0.97), Musical_instrument(0.97), Human_voice(0.95)\n[00:30] Human_voice(0.96), Speech(0.94), Female_speech_and_woman_speaking(0.72)\n[01:00] Human_voice(0.95), Speech(0.89), Male_speech_and_man_speaking(0.63)\n[01:30] Human_voice(0.95), Speech(0.91), Male_speech_and_man_speaking(0.57)\n[02:00] Human_voice(0.95), Speech(0.90), Male_speech_and_man_speaking(0.71)\n[02:30] Human_voice(0.95), Speech(0.90), Music(0.57)\n[03:00] Human_voice(0.95), Speech(0.87)\n[03:30] Human_voice(0.94), Speech(0.88), Female_speech_and_woman_speaking(0.52)\n[04:00] Human_voice(0.96), Speech(0.91), Female_speech_and_woman_speaking(0.75)\n[04:30] Human_voice(0.96), Speech(0.92), Female_speech_and_woman_speaking(0.56)\n[05:00] Music(0.99), Musical_instrument(0.99), Guitar(0.71)"
+  },
+  "6DO8yOVYXr0": {
+    "raw": "[00:00] Human_voice(0.90), Human_group_actions(0.82), Crowd(0.79)\n[00:30] Human_voice(0.85), Human_group_actions(0.72), Rail_transport(0.64)\n[01:00] Human_group_actions(0.90), Human_voice(0.89), Crowd(0.81)\n[01:30] Human_voice(0.93), Speech(0.74), Human_group_actions(0.69)",
+    "gated": "[00:00] Human_voice(0.90), Human_group_actions(0.82), Crowd(0.79)\n[00:30] Human_voice(0.85), Human_group_actions(0.72), Rail_transport(0.64)\n[01:00] Human_group_actions(0.90), Human_voice(0.89), Crowd(0.81)\n[01:30] Human_voice(0.93), Speech(0.74), Human_group_actions(0.69)"
+  },
+  "Z7PlUGbsXlQ": {
+    "raw": "[00:00] Human_voice(0.84), Animal(0.75), Speech(0.73)\n[00:30] Human_voice(0.85), Speech(0.72), Toilet_flush(0.51)\n[01:00] Human_voice(0.82), Speech(0.69), Vehicle(0.64)\n[01:30] Human_voice(0.79), Speech(0.69), Music(0.51)",
+    "gated": "[00:00] Human_voice(0.84), Animal(0.75), Speech(0.73)\n[00:30] Human_voice(0.85), Speech(0.72), Toilet_flush(0.51)\n[01:00] Human_voice(0.82), Speech(0.69), Vehicle(0.64)\n[01:30] Human_voice(0.79), Speech(0.69), Music(0.51)"
+  },
+  "2iHmlBmLKUE": {
+    "raw": "[00:00] Human_voice(0.92), Speech(0.84), Musical_instrument(0.81)\n[00:30] Human_voice(0.91), Music(0.78), Musical_instrument(0.78)\n[01:00] Human_voice(0.88), Speech(0.61), Laughter(0.36)",
+    "gated": "[00:00] Human_voice(0.92), Speech(0.84), Musical_instrument(0.81)\n[00:30] Human_voice(0.91), Music(0.78), Musical_instrument(0.78)\n[01:00] Human_voice(0.88), Speech(0.61)"
+  },
+  "mVIXU0x9ocI": {
+    "raw": "[00:00] Human_voice(0.94), Music(0.68), Musical_instrument(0.66)\n[00:30] Human_voice(0.91), Music(0.83), Musical_instrument(0.82)\n[01:00] Human_voice(0.87), Music(0.75), Musical_instrument(0.73)\n[01:30] Music(0.98), Musical_instrument(0.98), Human_voice(0.84)",
+    "gated": "[00:00] Human_voice(0.94), Music(0.68), Musical_instrument(0.66)\n[00:30] Human_voice(0.91), Music(0.83), Musical_instrument(0.82)\n[01:00] Human_voice(0.87), Music(0.75), Musical_instrument(0.73)\n[01:30] Music(0.98), Musical_instrument(0.98), Human_voice(0.84)"
+  },
+  "2QTiAmvygC4": {
+    "raw": "[00:00] Human_voice(0.91), Speech(0.81), Music(0.78)\n[00:30] Human_voice(0.83), Music(0.81), Musical_instrument(0.80)\n[01:00] Music(0.77), Musical_instrument(0.76), Human_voice(0.66)",
+    "gated": "[00:00] Human_voice(0.91), Speech(0.81), Music(0.78)\n[00:30] Human_voice(0.83), Music(0.81), Musical_instrument(0.80)\n[01:00] Music(0.77), Musical_instrument(0.76), Human_voice(0.66)"
+  },
+  "7fnVcXfPe5c": {
+    "raw": "[00:00] Human_voice(0.93), Speech(0.90), Female_speech_and_woman_speaking(0.73)\n[00:30] Human_voice(0.94), Speech(0.89), Music(0.68)\n[01:00] Human_voice(0.93), Speech(0.88), Female_speech_and_woman_speaking(0.64)\n[01:30] Human_voice(0.92), Speech(0.88), Male_speech_and_man_speaking(0.66)\n[02:00] Human_voice(0.94), Speech(0.92), Music(0.74)\n[02:30] Human_voice(0.94), Speech(0.90), Music(0.72)\n[03:00] Human_voice(0.93), Speech(0.89), Female_speech_and_woman_speaking(0.66)\n[03:30] Human_voice(0.93), Speech(0.87), Male_speech_and_man_speaking(0.61)\n[04:00] Human_voice(0.95), Speech(0.93), Music(0.84)\n[04:30] Music(0.94), Musical_instrument(0.94), Guitar(0.62)",
+    "gated": "[00:00] Human_voice(0.93), Speech(0.90), Female_speech_and_woman_speaking(0.73)\n[00:30] Human_voice(0.94), Speech(0.89), Music(0.68)\n[01:00] Human_voice(0.93), Speech(0.88), Female_speech_and_woman_speaking(0.64)\n[01:30] Human_voice(0.92), Speech(0.88), Male_speech_and_man_speaking(0.66)\n[02:00] Human_voice(0.94), Speech(0.92), Music(0.74)\n[02:30] Human_voice(0.94), Speech(0.90), Music(0.72)\n[03:00] Human_voice(0.93), Speech(0.89), Female_speech_and_woman_speaking(0.66)\n[03:30] Human_voice(0.93), Speech(0.87), Male_speech_and_man_speaking(0.61)\n[04:00] Human_voice(0.95), Speech(0.93), Music(0.84)\n[04:30] Music(0.94), Musical_instrument(0.94), Guitar(0.62)"
+  },
+  "LCtOpCi5r2s": {
+    "raw": "[00:00] Music(0.89), Musical_instrument(0.89), Human_voice(0.81)\n[00:30] Human_voice(0.86), Music(0.85), Musical_instrument(0.83)\n[01:00] Music(0.97), Musical_instrument(0.97), Human_voice(0.87)",
+    "gated": "[00:00] Music(0.89), Musical_instrument(0.89), Human_voice(0.81)\n[00:30] Human_voice(0.86), Music(0.85), Musical_instrument(0.83)\n[01:00] Music(0.97), Musical_instrument(0.97), Human_voice(0.87)"
+  },
+  "UZvydHZKyww": {
+    "raw": "[00:00] Human_voice(0.95), Speech(0.92), Male_speech_and_man_speaking(0.61)\n[00:30] Human_voice(0.96), Speech(0.93), Female_speech_and_woman_speaking(0.53)\n[01:00] Human_voice(0.95), Speech(0.91), Music(0.67)",
+    "gated": "[00:00] Human_voice(0.95), Speech(0.92), Male_speech_and_man_speaking(0.61)\n[00:30] Human_voice(0.96), Speech(0.93), Female_speech_and_woman_speaking(0.53)\n[01:00] Human_voice(0.95), Speech(0.91), Music(0.67)"
+  },
+  "pcm_E7UoKLo": {
+    "raw": "[00:00] Human_voice(0.95), Speech(0.91), Female_speech_and_woman_speaking(0.65)\n[00:30] Human_voice(0.96), Speech(0.93), Male_speech_and_man_speaking(0.60)\n[01:00] Human_voice(0.93), Speech(0.91), Male_speech_and_man_speaking(0.67)",
+    "gated": "[00:00] Human_voice(0.95), Speech(0.91), Female_speech_and_woman_speaking(0.65)\n[00:30] Human_voice(0.96), Speech(0.93), Male_speech_and_man_speaking(0.60)\n[01:00] Human_voice(0.93), Speech(0.91), Male_speech_and_man_speaking(0.67)"
+  },
+  "K0mjUgHKfJo": {
+    "raw": "[00:00] Human_voice(0.96), Speech(0.92), Female_speech_and_woman_speaking(0.82)\n[00:30] Human_voice(0.96), Speech(0.91), Male_speech_and_man_speaking(0.67)\n[01:00] Human_voice(0.96), Speech(0.87), Female_speech_and_woman_speaking(0.55)\n[01:30] Human_voice(0.96), Speech(0.93), Music(0.92)",
+    "gated": "[00:00] Human_voice(0.96), Speech(0.92), Female_speech_and_woman_speaking(0.82)\n[00:30] Human_voice(0.96), Speech(0.91), Male_speech_and_man_speaking(0.67)\n[01:00] Human_voice(0.96), Speech(0.87), Female_speech_and_woman_speaking(0.55)\n[01:30] Human_voice(0.96), Speech(0.93), Music(0.92)"
+  },
+  "24i4ncHuf6A": {
+    "raw": "[00:00] Human_voice(0.92), Speech(0.88), Musical_instrument(0.55)\n[00:30] Human_voice(0.93), Speech(0.80), Laughter(0.47)\n[01:00] Human_voice(0.94), Speech(0.86), Musical_instrument(0.59)\n[01:30] Musical_instrument(0.95), Music(0.95), Human_voice(0.91)",
+    "gated": "[00:00] Human_voice(0.92), Speech(0.88), Musical_instrument(0.55)\n[00:30] Human_voice(0.93), Speech(0.80)\n[01:00] Human_voice(0.94), Speech(0.86), Musical_instrument(0.59)\n[01:30] Musical_instrument(0.95), Music(0.95), Human_voice(0.91)"
+  },
+  "HmnKbBmYii8": {
+    "raw": "[00:00] Human_voice(0.94), Speech(0.90), Female_speech_and_woman_speaking(0.74)\n[00:30] Music(0.97), Musical_instrument(0.97), Human_voice(0.81)\n[01:00] Music(0.57), Musical_instrument(0.55), Brass_instrument(0.15)",
+    "gated": "[00:00] Human_voice(0.94), Speech(0.90), Female_speech_and_woman_speaking(0.74)\n[00:30] Music(0.97), Musical_instrument(0.97), Human_voice(0.81)\n[01:00] Music(0.57), Musical_instrument(0.55)"
+  },
+  "CezlmUwMXNo": {
+    "raw": "[00:00] Human_voice(0.93), Speech(0.81), Music(0.73)\n[00:30] Human_voice(0.92), Speech(0.82), Music(0.70)\n[01:00] Human_voice(0.89), Speech(0.76), Music(0.71)",
+    "gated": "[00:00] Human_voice(0.93), Speech(0.81), Music(0.73)\n[00:30] Human_voice(0.92), Speech(0.82), Music(0.70)\n[01:00] Human_voice(0.89), Speech(0.76), Music(0.71)"
+  }
+}

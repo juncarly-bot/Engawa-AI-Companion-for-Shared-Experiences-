@@ -1,0 +1,68 @@
+{
+  "bbb": {
+    "n_frames": 1193,
+    "duration_min": 9.94,
+    "n_ref_cuts": 122,
+    "extra_windows": false
+  },
+  "tos": {
+    "n_frames": 1468,
+    "duration_min": 12.23,
+    "n_ref_cuts": 119,
+    "extra_windows": false
+  },
+  "ed": {
+    "n_frames": 1308,
+    "duration_min": 10.9,
+    "n_ref_cuts": 83,
+    "extra_windows": false
+  },
+  "sintel": {
+    "n_frames": 1776,
+    "duration_min": 14.8,
+    "n_ref_cuts": 96,
+    "extra_windows": false
+  },
+  "spring": {
+    "n_frames": 928,
+    "duration_min": 7.73,
+    "n_ref_cuts": 37,
+    "extra_windows": false
+  },
+  "cosmos": {
+    "n_frames": 1461,
+    "duration_min": 12.18,
+    "n_ref_cuts": 51,
+    "extra_windows": false
+  },
+  "spritefright": {
+    "n_frames": 1260,
+    "duration_min": 10.5,
+    "n_ref_cuts": 39,
+    "extra_windows": false
+  },
+  "agent327": {
+    "n_frames": 463,
+    "duration_min": 3.86,
+    "n_ref_cuts": 31,
+    "extra_windows": false
+  },
+  "sita": {
+    "n_frames": 168,
+    "duration_min": 1.4,
+    "n_ref_cuts": 0,
+    "extra_windows": true
+  },
+  "night": {
+    "n_frames": 168,
+    "duration_min": 1.4,
+    "n_ref_cuts": 0,
+    "extra_windows": true
+  },
+  "hgf": {
+    "n_frames": 168,
+    "duration_min": 1.4,
+    "n_ref_cuts": 0,
+    "extra_windows": true
+  }
+}

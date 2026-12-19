@@ -1,0 +1,391 @@
+{
+  "detectors": {
+    "public_frcnn": {
+      "source": "MOT17 public FRCNN det.txt",
+      "license": "MOT17 research only",
+      "chosen_threshold_devF1": 0.45,
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.8453,
+          "recall": 0.5849,
+          "f1": 0.6914,
+          "tp": 7510,
+          "fp": 1374,
+          "fn": 5329,
+          "detA": 0.5284,
+          "threshold": 0.45,
+          "ap50": 0.5616
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.8923,
+          "recall": 0.5677,
+          "f1": 0.6939,
+          "tp": 6609,
+          "fp": 798,
+          "fn": 5033,
+          "detA": 0.5313,
+          "threshold": 0.45,
+          "ap50": 0.5824
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.9758,
+          "recall": 0.5894,
+          "f1": 0.7349,
+          "tp": 5562,
+          "fp": 138,
+          "fn": 3874,
+          "detA": 0.5809,
+          "threshold": 0.45,
+          "ap50": 0.6059
+        }
+      }
+    },
+    "yolo11s_ft": {
+      "source": "s7_yolo11s_mot17_best.pt (fine-tuned on 02,04,05,09,10,13; 11 held out)",
+      "license": "Ultralytics AGPL-3.0; MOT17 research only",
+      "mean_ms": 17.08,
+      "chosen_threshold_devF1": 0.25,
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.8397,
+          "recall": 0.716,
+          "f1": 0.7729,
+          "tp": 9193,
+          "fp": 1755,
+          "fn": 3646,
+          "detA": 0.6299,
+          "threshold": 0.25,
+          "ap50": 0.8053
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.7899,
+          "recall": 0.7422,
+          "f1": 0.7653,
+          "tp": 8641,
+          "fp": 2298,
+          "fn": 3001,
+          "detA": 0.6199,
+          "threshold": 0.25,
+          "ap50": 0.8076
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.8632,
+          "recall": 0.5886,
+          "f1": 0.6999,
+          "tp": 5554,
+          "fp": 880,
+          "fn": 3882,
+          "detA": 0.5384,
+          "threshold": 0.25,
+          "ap50": 0.6291
+        }
+      }
+    },
+    "fused_frcnn_yolo": {
+      "source": "WBF-like fuse (IoU>=0.55) of public FRCNN + yolo11s_ft",
+      "license": "MOT17 research only + AGPL-3.0 weights (research)",
+      "chosen_threshold_devF1": 0.3,
+      "dev": {
+        "MOT17-10-FRCNN": {
+          "precision": 0.8032,
+          "recall": 0.7433,
+          "f1": 0.7721,
+          "tp": 9543,
+          "fp": 2338,
+          "fn": 3296,
+          "detA": 0.6288,
+          "threshold": 0.3,
+          "ap50": 0.7847
+        },
+        "MOT17-13-FRCNN": {
+          "precision": 0.8188,
+          "recall": 0.7686,
+          "f1": 0.7929,
+          "tp": 8948,
+          "fp": 1980,
+          "fn": 2694,
+          "detA": 0.6569,
+          "threshold": 0.3,
+          "ap50": 0.8283
+        }
+      },
+      "test": {
+        "MOT17-11-FRCNN": {
+          "precision": 0.9127,
+          "recall": 0.6983,
+          "f1": 0.7912,
+          "tp": 6589,
+          "fp": 630,
+          "fn": 2847,
+          "detA": 0.6546,
+          "threshold": 0.3,
+          "ap50": 0.7366
+        }
+      }
+    }
+  },
+  "threshold_grid": {
+    "public_frcnn": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.6844,
+        "dev_precision": 0.8045,
+        "dev_recall": 0.5955,
+        "dev_detA": 0.5202
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.6868,
+        "dev_precision": 0.8202,
+        "dev_recall": 0.591,
+        "dev_detA": 0.5231
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.6884,
+        "dev_precision": 0.8314,
+        "dev_recall": 0.5875,
+        "dev_detA": 0.5248
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.6893,
+        "dev_precision": 0.8389,
+        "dev_recall": 0.5853,
+        "dev_detA": 0.5258
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.69,
+        "dev_precision": 0.8462,
+        "dev_recall": 0.5827,
+        "dev_detA": 0.5267
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.6906,
+        "dev_precision": 0.8521,
+        "dev_recall": 0.581,
+        "dev_detA": 0.5274
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.6912,
+        "dev_precision": 0.858,
+        "dev_recall": 0.5791,
+        "dev_detA": 0.5281
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.6921,
+        "dev_precision": 0.8637,
+        "dev_recall": 0.5778,
+        "dev_detA": 0.5292
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.6926,
+        "dev_precision": 0.8688,
+        "dev_recall": 0.5763,
+        "dev_detA": 0.5298
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.6926,
+        "dev_precision": 0.8731,
+        "dev_recall": 0.5745,
+        "dev_detA": 0.5298
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.6921,
+        "dev_precision": 0.8815,
+        "dev_recall": 0.5703,
+        "dev_detA": 0.5292
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.6917,
+        "dev_precision": 0.8919,
+        "dev_recall": 0.5655,
+        "dev_detA": 0.5287
+      }
+    ],
+    "yolo11s_ft": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.602,
+        "dev_precision": 0.4578,
+        "dev_recall": 0.8802,
+        "dev_detA": 0.4307
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.6959,
+        "dev_precision": 0.6011,
+        "dev_recall": 0.8286,
+        "dev_detA": 0.5337
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.7378,
+        "dev_precision": 0.692,
+        "dev_recall": 0.792,
+        "dev_detA": 0.5845
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.7594,
+        "dev_precision": 0.7604,
+        "dev_recall": 0.7599,
+        "dev_detA": 0.6122
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.7691,
+        "dev_precision": 0.8148,
+        "dev_recall": 0.7291,
+        "dev_detA": 0.6249
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.769,
+        "dev_precision": 0.8586,
+        "dev_recall": 0.6966,
+        "dev_detA": 0.6246
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.7611,
+        "dev_precision": 0.8937,
+        "dev_recall": 0.663,
+        "dev_detA": 0.6143
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.7484,
+        "dev_precision": 0.919,
+        "dev_recall": 0.6313,
+        "dev_detA": 0.5979
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.7297,
+        "dev_precision": 0.9386,
+        "dev_recall": 0.5968,
+        "dev_detA": 0.5745
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.7047,
+        "dev_precision": 0.9516,
+        "dev_recall": 0.5595,
+        "dev_detA": 0.5441
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.6273,
+        "dev_precision": 0.9728,
+        "dev_recall": 0.4635,
+        "dev_detA": 0.4576
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.4825,
+        "dev_precision": 0.9821,
+        "dev_recall": 0.3222,
+        "dev_detA": 0.3204
+      }
+    ],
+    "fused_frcnn_yolo": [
+      {
+        "thr": 0.05,
+        "dev_f1": 0.6779,
+        "dev_precision": 0.5573,
+        "dev_recall": 0.8656,
+        "dev_detA": 0.5128
+      },
+      {
+        "thr": 0.1,
+        "dev_f1": 0.7404,
+        "dev_precision": 0.6683,
+        "dev_recall": 0.8302,
+        "dev_detA": 0.5877
+      },
+      {
+        "thr": 0.15,
+        "dev_f1": 0.7639,
+        "dev_precision": 0.7243,
+        "dev_recall": 0.8083,
+        "dev_detA": 0.6179
+      },
+      {
+        "thr": 0.2,
+        "dev_f1": 0.7761,
+        "dev_precision": 0.7621,
+        "dev_recall": 0.7907,
+        "dev_detA": 0.6341
+      },
+      {
+        "thr": 0.25,
+        "dev_f1": 0.7811,
+        "dev_precision": 0.7896,
+        "dev_recall": 0.7729,
+        "dev_detA": 0.6409
+      },
+      {
+        "thr": 0.3,
+        "dev_f1": 0.7825,
+        "dev_precision": 0.811,
+        "dev_recall": 0.7559,
+        "dev_detA": 0.6429
+      },
+      {
+        "thr": 0.35,
+        "dev_f1": 0.7805,
+        "dev_precision": 0.8288,
+        "dev_recall": 0.7376,
+        "dev_detA": 0.6402
+      },
+      {
+        "thr": 0.4,
+        "dev_f1": 0.777,
+        "dev_precision": 0.842,
+        "dev_recall": 0.7212,
+        "dev_detA": 0.6355
+      },
+      {
+        "thr": 0.45,
+        "dev_f1": 0.7719,
+        "dev_precision": 0.854,
+        "dev_recall": 0.7041,
+        "dev_detA": 0.6286
+      },
+      {
+        "thr": 0.5,
+        "dev_f1": 0.7645,
+        "dev_precision": 0.8627,
+        "dev_recall": 0.6865,
+        "dev_detA": 0.619
+      },
+      {
+        "thr": 0.6,
+        "dev_f1": 0.7436,
+        "dev_precision": 0.878,
+        "dev_recall": 0.6451,
+        "dev_detA": 0.592
+      },
+      {
+        "thr": 0.7,
+        "dev_f1": 0.7153,
+        "dev_precision": 0.89,
+        "dev_recall": 0.5984,
+        "dev_detA": 0.5569
+      }
+    ]
+  }
+}

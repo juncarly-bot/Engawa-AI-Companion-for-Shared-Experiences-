@@ -1,0 +1,866 @@
+{
+  "schema": "engawa-stage8-visual-distill-v2",
+  "note": "v2 fixes feature standardization + hard event-window labels + val split threshold selection (OLD train clips); NEW clips/films untouched for training/threshold.",
+  "val_split": {
+    "train": 128,
+    "val": 32
+  },
+  "models": {
+    "mlp_v2": {
+      "n_params": 158401,
+      "val_best": {
+        "ep": 10,
+        "val_f1": 0.9032,
+        "thr": 0.925,
+        "t": 0.3
+      },
+      "threshold_from_old_val": 0.925,
+      "new_clips_persistence_window": {
+        "macro_recall_persistence_window": 0.2028,
+        "event_precision": 0.9365,
+        "event_f1": 0.3334,
+        "recall_at3": 0.5333,
+        "recall_by_event": {
+          "notification": 0.5333,
+          "notif_left": 0.1111,
+          "badge": 0.0667,
+          "popup": 0.0889,
+          "subtitle": 0.2222,
+          "subtitle_change": 0.4889,
+          "hud_change": 0.0444,
+          "hud_number": 0.0667
+        },
+        "triggered_benign": 4
+      },
+      "new_clips_strict_onset_window": {
+        "macro_recall_persistence_window": 0.1639,
+        "event_precision": 0.9365,
+        "event_f1": 0.279,
+        "recall_at3": 0.5333,
+        "recall_by_event": {
+          "notification": 0.5333,
+          "notif_left": 0.0889,
+          "badge": 0.0667,
+          "popup": 0.0667,
+          "subtitle": 0.0667,
+          "subtitle_change": 0.4,
+          "hud_change": 0.0444,
+          "hud_number": 0.0444
+        },
+        "triggered_benign": 4
+      },
+      "new_films_proxy": {
+        "mean_f1": 0.0239,
+        "mean_selection": 0.06,
+        "pooled_fp_episodes_per_min": 0.102,
+        "per_film": {
+          "sintel": {
+            "f1": 0.0296,
+            "precision": 0.028,
+            "recall": 0.0312,
+            "fp_episodes_per_min": 0.068,
+            "selection": 0.0602
+          },
+          "spring": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "fp_episodes_per_min": 0.129,
+            "selection": 0.0054
+          },
+          "cosmos": {
+            "f1": 0.0099,
+            "precision": 0.0066,
+            "recall": 0.0196,
+            "fp_episodes_per_min": 0.082,
+            "selection": 0.1034
+          },
+          "spritefright": {
+            "f1": 0.0441,
+            "precision": 0.0309,
+            "recall": 0.0769,
+            "fp_episodes_per_min": 0.095,
+            "selection": 0.077
+          },
+          "agent327": {
+            "f1": 0.0357,
+            "precision": 0.04,
+            "recall": 0.0323,
+            "fp_episodes_per_min": 0.259,
+            "selection": 0.054
+          }
+        }
+      },
+      "new_clip_threshold_sweep_diagnostic": [
+        {
+          "thr": 0.1,
+          "macro_recall_persistence_window": 0.7083,
+          "event_precision": 0.6149,
+          "event_f1": 0.6583,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.8889,
+            "notif_left": 0.6222,
+            "badge": 0.5556,
+            "popup": 0.5333,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.6222,
+            "hud_number": 0.6222
+          },
+          "triggered_benign": 134
+        },
+        {
+          "thr": 0.2,
+          "macro_recall_persistence_window": 0.6139,
+          "event_precision": 0.6271,
+          "event_f1": 0.6204,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.8444,
+            "notif_left": 0.5333,
+            "badge": 0.3778,
+            "popup": 0.4222,
+            "subtitle": 0.8,
+            "subtitle_change": 0.8889,
+            "hud_change": 0.5333,
+            "hud_number": 0.5111
+          },
+          "triggered_benign": 110
+        },
+        {
+          "thr": 0.3,
+          "macro_recall_persistence_window": 0.5639,
+          "event_precision": 0.6627,
+          "event_f1": 0.6093,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.8,
+            "notif_left": 0.5111,
+            "badge": 0.3111,
+            "popup": 0.3333,
+            "subtitle": 0.7333,
+            "subtitle_change": 0.8889,
+            "hud_change": 0.4667,
+            "hud_number": 0.4667
+          },
+          "triggered_benign": 86
+        },
+        {
+          "thr": 0.4,
+          "macro_recall_persistence_window": 0.5194,
+          "event_precision": 0.6895,
+          "event_f1": 0.5925,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.8,
+            "notif_left": 0.4667,
+            "badge": 0.2667,
+            "popup": 0.2667,
+            "subtitle": 0.6667,
+            "subtitle_change": 0.8667,
+            "hud_change": 0.3556,
+            "hud_number": 0.4667
+          },
+          "triggered_benign": 68
+        },
+        {
+          "thr": 0.5,
+          "macro_recall_persistence_window": 0.4639,
+          "event_precision": 0.6973,
+          "event_f1": 0.5571,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.8,
+            "notif_left": 0.4222,
+            "badge": 0.2222,
+            "popup": 0.1556,
+            "subtitle": 0.6,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2667,
+            "hud_number": 0.4
+          },
+          "triggered_benign": 56
+        },
+        {
+          "thr": 0.6,
+          "macro_recall_persistence_window": 0.4306,
+          "event_precision": 0.7099,
+          "event_f1": 0.536,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.7556,
+            "notif_left": 0.3556,
+            "badge": 0.1778,
+            "popup": 0.1556,
+            "subtitle": 0.5333,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2222,
+            "hud_number": 0.4
+          },
+          "triggered_benign": 47
+        },
+        {
+          "thr": 0.7,
+          "macro_recall_persistence_window": 0.3833,
+          "event_precision": 0.7481,
+          "event_f1": 0.5069,
+          "recall_at3": 0.5333,
+          "recall_by_event": {
+            "notification": 0.7333,
+            "notif_left": 0.3333,
+            "badge": 0.1333,
+            "popup": 0.1111,
+            "subtitle": 0.4889,
+            "subtitle_change": 0.7556,
+            "hud_change": 0.2,
+            "hud_number": 0.3111
+          },
+          "triggered_benign": 33
+        }
+      ]
+    },
+    "tcn_v2": {
+      "n_params": 62849,
+      "val_best": {
+        "ep": 40,
+        "val_f1": 0.9412,
+        "thr": 0.75,
+        "t": 1.4
+      },
+      "threshold_from_old_val": 0.75,
+      "new_clips_persistence_window": {
+        "macro_recall_persistence_window": 0.5972,
+        "event_precision": 0.7991,
+        "event_f1": 0.6836,
+        "recall_at3": 0.8278,
+        "recall_by_event": {
+          "notification": 0.9556,
+          "notif_left": 0.6,
+          "badge": 0.3111,
+          "popup": 0.3333,
+          "subtitle": 0.8667,
+          "subtitle_change": 0.9333,
+          "hud_change": 0.4444,
+          "hud_number": 0.3333
+        },
+        "triggered_benign": 47
+      },
+      "new_clips_strict_onset_window": {
+        "macro_recall_persistence_window": 0.5194,
+        "event_precision": 0.7991,
+        "event_f1": 0.6296,
+        "recall_at3": 0.8278,
+        "recall_by_event": {
+          "notification": 0.9556,
+          "notif_left": 0.4444,
+          "badge": 0.2444,
+          "popup": 0.2444,
+          "subtitle": 0.7333,
+          "subtitle_change": 0.9333,
+          "hud_change": 0.3111,
+          "hud_number": 0.2889
+        },
+        "triggered_benign": 47
+      },
+      "new_films_proxy": {
+        "mean_f1": 0.0228,
+        "mean_selection": 0.0508,
+        "pooled_fp_episodes_per_min": 0.102,
+        "per_film": {
+          "sintel": {
+            "f1": 0.0132,
+            "precision": 0.0179,
+            "recall": 0.0104,
+            "fp_episodes_per_min": 0.068,
+            "selection": 0.0315
+          },
+          "spring": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "fp_episodes_per_min": 0.129,
+            "selection": 0.0054
+          },
+          "cosmos": {
+            "f1": 0.0255,
+            "precision": 0.0189,
+            "recall": 0.0392,
+            "fp_episodes_per_min": 0.082,
+            "selection": 0.0726
+          },
+          "spritefright": {
+            "f1": 0.0414,
+            "precision": 0.0283,
+            "recall": 0.0769,
+            "fp_episodes_per_min": 0.095,
+            "selection": 0.0841
+          },
+          "agent327": {
+            "f1": 0.0339,
+            "precision": 0.0357,
+            "recall": 0.0323,
+            "fp_episodes_per_min": 0.259,
+            "selection": 0.0605
+          }
+        }
+      },
+      "new_clip_threshold_sweep_diagnostic": [
+        {
+          "thr": 0.1,
+          "macro_recall_persistence_window": 0.7583,
+          "event_precision": 0.6855,
+          "event_f1": 0.7201,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.8,
+            "badge": 0.4889,
+            "popup": 0.6222,
+            "subtitle": 0.9111,
+            "subtitle_change": 1.0,
+            "hud_change": 0.6889,
+            "hud_number": 0.5556
+          },
+          "triggered_benign": 117
+        },
+        {
+          "thr": 0.2,
+          "macro_recall_persistence_window": 0.7278,
+          "event_precision": 0.7071,
+          "event_f1": 0.7173,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.7778,
+            "badge": 0.4667,
+            "popup": 0.5556,
+            "subtitle": 0.9111,
+            "subtitle_change": 0.9778,
+            "hud_change": 0.6222,
+            "hud_number": 0.5111
+          },
+          "triggered_benign": 99
+        },
+        {
+          "thr": 0.3,
+          "macro_recall_persistence_window": 0.7083,
+          "event_precision": 0.7319,
+          "event_f1": 0.7199,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.7556,
+            "badge": 0.4444,
+            "popup": 0.4444,
+            "subtitle": 0.9111,
+            "subtitle_change": 0.9778,
+            "hud_change": 0.6222,
+            "hud_number": 0.5111
+          },
+          "triggered_benign": 85
+        },
+        {
+          "thr": 0.4,
+          "macro_recall_persistence_window": 0.6833,
+          "event_precision": 0.7407,
+          "event_f1": 0.7109,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.7333,
+            "badge": 0.4444,
+            "popup": 0.4222,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.5778,
+            "hud_number": 0.4667
+          },
+          "triggered_benign": 77
+        },
+        {
+          "thr": 0.5,
+          "macro_recall_persistence_window": 0.675,
+          "event_precision": 0.7431,
+          "event_f1": 0.7074,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.7333,
+            "badge": 0.4444,
+            "popup": 0.4222,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.5333,
+            "hud_number": 0.4444
+          },
+          "triggered_benign": 74
+        },
+        {
+          "thr": 0.6,
+          "macro_recall_persistence_window": 0.6528,
+          "event_precision": 0.7675,
+          "event_f1": 0.7055,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 0.9778,
+            "notif_left": 0.6889,
+            "badge": 0.4222,
+            "popup": 0.4222,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.5111,
+            "hud_number": 0.3778
+          },
+          "triggered_benign": 63
+        },
+        {
+          "thr": 0.7,
+          "macro_recall_persistence_window": 0.6167,
+          "event_precision": 0.788,
+          "event_f1": 0.6919,
+          "recall_at3": 0.8278,
+          "recall_by_event": {
+            "notification": 0.9556,
+            "notif_left": 0.6444,
+            "badge": 0.3333,
+            "popup": 0.3778,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.4667,
+            "hud_number": 0.3333
+          },
+          "triggered_benign": 53
+        }
+      ]
+    },
+    "gru_v2": {
+      "n_params": 51137,
+      "val_best": {
+        "ep": 20,
+        "val_f1": 0.9412,
+        "thr": 0.575,
+        "t": 0.5
+      },
+      "threshold_from_old_val": 0.575,
+      "new_clips_persistence_window": {
+        "macro_recall_persistence_window": 0.3389,
+        "event_precision": 0.8898,
+        "event_f1": 0.4908,
+        "recall_at3": 0.6972,
+        "recall_by_event": {
+          "notification": 0.5333,
+          "notif_left": 0.3556,
+          "badge": 0.1111,
+          "popup": 0.0444,
+          "subtitle": 0.5778,
+          "subtitle_change": 0.7111,
+          "hud_change": 0.1111,
+          "hud_number": 0.2667
+        },
+        "triggered_benign": 13
+      },
+      "new_clips_strict_onset_window": {
+        "macro_recall_persistence_window": 0.2917,
+        "event_precision": 0.8898,
+        "event_f1": 0.4393,
+        "recall_at3": 0.6972,
+        "recall_by_event": {
+          "notification": 0.5333,
+          "notif_left": 0.2889,
+          "badge": 0.0444,
+          "popup": 0.0222,
+          "subtitle": 0.5556,
+          "subtitle_change": 0.6667,
+          "hud_change": 0.0667,
+          "hud_number": 0.1556
+        },
+        "triggered_benign": 13
+      },
+      "new_films_proxy": {
+        "mean_f1": 0.0295,
+        "mean_selection": 0.0381,
+        "pooled_fp_episodes_per_min": 0.082,
+        "per_film": {
+          "sintel": {
+            "f1": 0.05,
+            "precision": 0.0625,
+            "recall": 0.0417,
+            "fp_episodes_per_min": 0.068,
+            "selection": 0.036
+          },
+          "spring": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "fp_episodes_per_min": 0.0,
+            "selection": 0.0
+          },
+          "cosmos": {
+            "f1": 0.0121,
+            "precision": 0.0088,
+            "recall": 0.0196,
+            "fp_episodes_per_min": 0.082,
+            "selection": 0.078
+          },
+          "spritefright": {
+            "f1": 0.04,
+            "precision": 0.0328,
+            "recall": 0.0513,
+            "fp_episodes_per_min": 0.095,
+            "selection": 0.0484
+          },
+          "agent327": {
+            "f1": 0.0455,
+            "precision": 0.0769,
+            "recall": 0.0323,
+            "fp_episodes_per_min": 0.259,
+            "selection": 0.0281
+          }
+        }
+      },
+      "new_clip_threshold_sweep_diagnostic": [
+        {
+          "thr": 0.1,
+          "macro_recall_persistence_window": 0.6667,
+          "event_precision": 0.6875,
+          "event_f1": 0.6769,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 1.0,
+            "notif_left": 0.7556,
+            "badge": 0.3111,
+            "popup": 0.4667,
+            "subtitle": 0.9778,
+            "subtitle_change": 1.0,
+            "hud_change": 0.4,
+            "hud_number": 0.4222
+          },
+          "triggered_benign": 105
+        },
+        {
+          "thr": 0.2,
+          "macro_recall_persistence_window": 0.5583,
+          "event_precision": 0.7368,
+          "event_f1": 0.6353,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.9778,
+            "notif_left": 0.5556,
+            "badge": 0.2444,
+            "popup": 0.2667,
+            "subtitle": 0.8444,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.2889,
+            "hud_number": 0.3333
+          },
+          "triggered_benign": 70
+        },
+        {
+          "thr": 0.3,
+          "macro_recall_persistence_window": 0.4972,
+          "event_precision": 0.7727,
+          "event_f1": 0.6051,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.8222,
+            "notif_left": 0.5333,
+            "badge": 0.2222,
+            "popup": 0.2444,
+            "subtitle": 0.7111,
+            "subtitle_change": 0.9111,
+            "hud_change": 0.2222,
+            "hud_number": 0.3111
+          },
+          "triggered_benign": 50
+        },
+        {
+          "thr": 0.4,
+          "macro_recall_persistence_window": 0.4361,
+          "event_precision": 0.8022,
+          "event_f1": 0.565,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.6889,
+            "notif_left": 0.4889,
+            "badge": 0.1778,
+            "popup": 0.2,
+            "subtitle": 0.6444,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.1556,
+            "hud_number": 0.2889
+          },
+          "triggered_benign": 36
+        },
+        {
+          "thr": 0.5,
+          "macro_recall_persistence_window": 0.3917,
+          "event_precision": 0.8601,
+          "event_f1": 0.5382,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.6222,
+            "notif_left": 0.4,
+            "badge": 0.1333,
+            "popup": 0.1111,
+            "subtitle": 0.6444,
+            "subtitle_change": 0.8,
+            "hud_change": 0.1333,
+            "hud_number": 0.2889
+          },
+          "triggered_benign": 20
+        },
+        {
+          "thr": 0.6,
+          "macro_recall_persistence_window": 0.3167,
+          "event_precision": 0.8899,
+          "event_f1": 0.4671,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.4889,
+            "notif_left": 0.3556,
+            "badge": 0.0667,
+            "popup": 0.0444,
+            "subtitle": 0.5333,
+            "subtitle_change": 0.6889,
+            "hud_change": 0.0889,
+            "hud_number": 0.2667
+          },
+          "triggered_benign": 12
+        },
+        {
+          "thr": 0.7,
+          "macro_recall_persistence_window": 0.2472,
+          "event_precision": 0.939,
+          "event_f1": 0.3914,
+          "recall_at3": 0.6972,
+          "recall_by_event": {
+            "notification": 0.4,
+            "notif_left": 0.2,
+            "badge": 0.0222,
+            "popup": 0.0444,
+            "subtitle": 0.4,
+            "subtitle_change": 0.6444,
+            "hud_change": 0.0444,
+            "hud_number": 0.2222
+          },
+          "triggered_benign": 5
+        }
+      ]
+    },
+    "transformer_v2": {
+      "n_params": 96257,
+      "val_best": {
+        "ep": 30,
+        "val_f1": 0.9143,
+        "thr": 0.625,
+        "t": 1.1
+      },
+      "threshold_from_old_val": 0.625,
+      "new_clips_persistence_window": {
+        "macro_recall_persistence_window": 0.4056,
+        "event_precision": 0.8323,
+        "event_f1": 0.5454,
+        "recall_at3": 0.8361,
+        "recall_by_event": {
+          "notification": 0.4667,
+          "notif_left": 0.2444,
+          "badge": 0.2444,
+          "popup": 0.2222,
+          "subtitle": 0.7556,
+          "subtitle_change": 0.8444,
+          "hud_change": 0.2222,
+          "hud_number": 0.2444
+        },
+        "triggered_benign": 26
+      },
+      "new_clips_strict_onset_window": {
+        "macro_recall_persistence_window": 0.3583,
+        "event_precision": 0.8323,
+        "event_f1": 0.501,
+        "recall_at3": 0.8361,
+        "recall_by_event": {
+          "notification": 0.4444,
+          "notif_left": 0.2222,
+          "badge": 0.1778,
+          "popup": 0.1778,
+          "subtitle": 0.6667,
+          "subtitle_change": 0.8,
+          "hud_change": 0.1778,
+          "hud_number": 0.2
+        },
+        "triggered_benign": 26
+      },
+      "new_films_proxy": {
+        "mean_f1": 0.0276,
+        "mean_selection": 0.0386,
+        "pooled_fp_episodes_per_min": 0.102,
+        "per_film": {
+          "sintel": {
+            "f1": 0.0576,
+            "precision": 0.093,
+            "recall": 0.0417,
+            "fp_episodes_per_min": 0.068,
+            "selection": 0.0242
+          },
+          "spring": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "fp_episodes_per_min": 0.129,
+            "selection": 0.0011
+          },
+          "cosmos": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "fp_episodes_per_min": 0.082,
+            "selection": 0.0452
+          },
+          "spritefright": {
+            "f1": 0.0263,
+            "precision": 0.027,
+            "recall": 0.0256,
+            "fp_episodes_per_min": 0.095,
+            "selection": 0.0294
+          },
+          "agent327": {
+            "f1": 0.0541,
+            "precision": 0.0465,
+            "recall": 0.0645,
+            "fp_episodes_per_min": 0.259,
+            "selection": 0.0929
+          }
+        }
+      },
+      "new_clip_threshold_sweep_diagnostic": [
+        {
+          "thr": 0.1,
+          "macro_recall_persistence_window": 0.5111,
+          "event_precision": 0.6786,
+          "event_f1": 0.5831,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.6889,
+            "notif_left": 0.3778,
+            "badge": 0.2667,
+            "popup": 0.3333,
+            "subtitle": 0.8667,
+            "subtitle_change": 0.9556,
+            "hud_change": 0.2889,
+            "hud_number": 0.3111
+          },
+          "triggered_benign": 81
+        },
+        {
+          "thr": 0.2,
+          "macro_recall_persistence_window": 0.475,
+          "event_precision": 0.7281,
+          "event_f1": 0.5749,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.5778,
+            "notif_left": 0.3556,
+            "badge": 0.2667,
+            "popup": 0.2889,
+            "subtitle": 0.8222,
+            "subtitle_change": 0.9333,
+            "hud_change": 0.2889,
+            "hud_number": 0.2667
+          },
+          "triggered_benign": 59
+        },
+        {
+          "thr": 0.3,
+          "macro_recall_persistence_window": 0.4556,
+          "event_precision": 0.7665,
+          "event_f1": 0.5715,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.5556,
+            "notif_left": 0.3111,
+            "badge": 0.2444,
+            "popup": 0.2667,
+            "subtitle": 0.8222,
+            "subtitle_change": 0.9111,
+            "hud_change": 0.2667,
+            "hud_number": 0.2667
+          },
+          "triggered_benign": 46
+        },
+        {
+          "thr": 0.4,
+          "macro_recall_persistence_window": 0.4333,
+          "event_precision": 0.7944,
+          "event_f1": 0.5608,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.5333,
+            "notif_left": 0.3111,
+            "badge": 0.2444,
+            "popup": 0.2444,
+            "subtitle": 0.7556,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2667,
+            "hud_number": 0.2667
+          },
+          "triggered_benign": 37
+        },
+        {
+          "thr": 0.5,
+          "macro_recall_persistence_window": 0.4306,
+          "event_precision": 0.8023,
+          "event_f1": 0.5604,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.5333,
+            "notif_left": 0.3111,
+            "badge": 0.2444,
+            "popup": 0.2444,
+            "subtitle": 0.7556,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2667,
+            "hud_number": 0.2444
+          },
+          "triggered_benign": 34
+        },
+        {
+          "thr": 0.6,
+          "macro_recall_persistence_window": 0.4111,
+          "event_precision": 0.8291,
+          "event_f1": 0.5497,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.4889,
+            "notif_left": 0.2444,
+            "badge": 0.2444,
+            "popup": 0.2444,
+            "subtitle": 0.7556,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2222,
+            "hud_number": 0.2444
+          },
+          "triggered_benign": 27
+        },
+        {
+          "thr": 0.7,
+          "macro_recall_persistence_window": 0.3833,
+          "event_precision": 0.8483,
+          "event_f1": 0.528,
+          "recall_at3": 0.8361,
+          "recall_by_event": {
+            "notification": 0.4667,
+            "notif_left": 0.2222,
+            "badge": 0.2222,
+            "popup": 0.2,
+            "subtitle": 0.6889,
+            "subtitle_change": 0.8444,
+            "hud_change": 0.2,
+            "hud_number": 0.2222
+          },
+          "triggered_benign": 22
+        }
+      ]
+    }
+  }
+}

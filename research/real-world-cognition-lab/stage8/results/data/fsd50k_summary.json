@@ -1,0 +1,43 @@
+{
+  "dataset": "FSD50K (Fonseca et al. 2022), Freesound clips, 200 classes",
+  "source": "Zenodo record 4060432 metadata; audio via HuggingFace mirror Fhrozen/FSD50k (individual CC0/CC-BY-3.0 clips only)",
+  "total_dataset_clips": {
+    "dev": 40966,
+    "eval": 10231
+  },
+  "license_counts_full": {
+    "dev": {
+      "http://creativecommons.org/licenses/by/3.0/": 20017,
+      "http://creativecommons.org/licenses/by-nc/3.0/": 4616,
+      "http://creativecommons.org/publicdomain/zero/1.0/": 14959,
+      "http://creativecommons.org/licenses/sampling+/1.0/": 1374
+    },
+    "eval": {
+      "http://creativecommons.org/publicdomain/zero/1.0/": 4914,
+      "http://creativecommons.org/licenses/by/3.0/": 3489,
+      "http://creativecommons.org/licenses/by-nc/3.0/": 1425,
+      "http://creativecommons.org/licenses/sampling+/1.0/": 403
+    }
+  },
+  "downloaded_commercial_friendly_only": [
+    "CC0 1.0",
+    "CC-BY 3.0"
+  ],
+  "selected": {
+    "dev": 3300,
+    "eval": 2300
+  },
+  "downloaded_ok": {
+    "dev": 3276,
+    "eval": 2300
+  },
+  "failed": 24,
+  "total_bytes": 4026185448,
+  "total_duration_h": 12.68,
+  "class_coverage_selected": {
+    "dev": 300,
+    "eval": 329
+  },
+  "elapsed_s": 416.0,
+  "note": "Non-commercial (CC-BY-NC 3.0) and Sampling+ clips were NOT downloaded; only CC0/CC-BY-3.0 for Android-friendly licensing."
+}

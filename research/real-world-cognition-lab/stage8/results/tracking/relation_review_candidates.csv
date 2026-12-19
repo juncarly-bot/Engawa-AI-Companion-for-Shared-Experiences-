@@ -1,0 +1,59 @@
+candidate_id,video_id,t_s,claim,status
+rev_sintel_77_24_25,sintel,68.5,person_24 near person_25 (dist=0.110 diag),pending_human_review
+rev_0ad_test_131_41_42,0ad_test,65.5,person_41 near person_42 (dist=0.101 diag),pending_human_review
+rev_0ad_test_131_39_40,0ad_test,65.5,person_39 near person_40 (dist=0.132 diag),pending_human_review
+rev_0ad_test_65_26_22,0ad_test,32.5,person_26 near person_22 (dist=0.085 diag),pending_human_review
+rev_sintel_38_10_11,sintel,49.0,person_10 near person_11 (dist=0.056 diag),pending_human_review
+rev_0ad_test_12_9_8,0ad_test,6.0,person_9 near person_8 (dist=0.060 diag),pending_human_review
+rev_0ad_test_11_4_7,0ad_test,5.5,person_4 near person_7 (dist=0.041 diag),pending_human_review
+rev_0ad_test_67_26_24,0ad_test,33.5,person_26 near person_24 (dist=0.049 diag),pending_human_review
+rev_0ad_test_14_11_12,0ad_test,7.0,person_11 near person_12 (dist=0.165 diag),pending_human_review
+rev_0ad_test_68_29_27,0ad_test,34.0,person_29 near person_27 (dist=0.023 diag),pending_human_review
+rev_sintel_72_24_23,sintel,66.0,"person_24 interacts with dog_23 (iou=0.68, inside=True)",pending_human_review
+rev_0ad_test_63_22_24,0ad_test,31.5,person_22 near person_24 (dist=0.020 diag),pending_human_review
+rev_sintel_79_27_28,sintel,69.5,person_27 near person_28 (dist=0.072 diag),pending_human_review
+rev_0ad_test_65_26_27,0ad_test,32.5,person_26 near person_27 (dist=0.047 diag),pending_human_review
+rev_sintel_114_31_29,sintel,87.0,"person_31 interacts with bottle_29 (iou=0.31, inside=True)",pending_human_review
+rev_0ad_test_14_9_7,0ad_test,7.0,person_9 near person_7 (dist=0.058 diag),pending_human_review
+rev_0ad_test_67_26_25,0ad_test,33.5,person_26 near person_25 (dist=0.059 diag),pending_human_review
+rev_0ad_test_67_26_30,0ad_test,33.5,person_26 near person_30 (dist=0.043 diag),pending_human_review
+rev_0ad_test_67_27_25,0ad_test,33.5,person_27 near person_25 (dist=0.012 diag),pending_human_review
+rev_0ad_test_68_28_27,0ad_test,34.0,person_28 near person_27 (dist=0.074 diag),pending_human_review
+rev_0ad_test_14_12_13,0ad_test,7.0,person_12 near person_13 (dist=0.088 diag),pending_human_review
+rev_sintel_52_12_16,sintel,56.0,person_12 near person_16 (dist=0.138 diag),pending_human_review
+rev_0ad_test_11_4_5,0ad_test,5.5,person_4 near person_5 (dist=0.004 diag),pending_human_review
+rev_sintel_42_12_14,sintel,51.0,person_12 near person_14 (dist=0.105 diag),pending_human_review
+rev_0ad_test_167_60_61,0ad_test,83.5,person_60 near person_61 (dist=0.159 diag),pending_human_review
+rev_0ad_test_16_5_11,0ad_test,8.0,person_5 near person_11 (dist=0.058 diag),pending_human_review
+rev_0ad_test_14_11_9,0ad_test,7.0,person_11 near person_9 (dist=0.113 diag),pending_human_review
+rev_sintel_28_9_8,sintel,44.0,"person_9 interacts with backpack_8 (iou=0.69, inside=True)",pending_human_review
+rev_0ad_test_11_3_5,0ad_test,5.5,person_3 near person_5 (dist=0.158 diag),pending_human_review
+rev_0ad_test_131_40_41,0ad_test,65.5,person_40 near person_41 (dist=0.088 diag),pending_human_review
+rev_0ad_test_11_4_8,0ad_test,5.5,person_4 near person_8 (dist=0.022 diag),pending_human_review
+rev_0ad_test_65_27_22,0ad_test,32.5,person_27 near person_22 (dist=0.040 diag),pending_human_review
+rev_0ad_test_66_28_25,0ad_test,33.0,person_28 near person_25 (dist=0.077 diag),pending_human_review
+rev_0ad_test_16_4_11,0ad_test,8.0,person_4 near person_11 (dist=0.059 diag),pending_human_review
+rev_sintel_80_26_28,sintel,70.0,person_26 near person_28 (dist=0.135 diag),pending_human_review
+rev_sintel_51_14_16,sintel,55.5,person_14 near person_16 (dist=0.092 diag),pending_human_review
+rev_sintel_29_8_9,sintel,44.5,person_8 near person_9 (dist=0.090 diag),pending_human_review
+rev_0ad_test_67_27_30,0ad_test,33.5,person_27 near person_30 (dist=0.091 diag),pending_human_review
+rev_sintel_42_13_12,sintel,51.0,person_13 near person_12 (dist=0.149 diag),pending_human_review
+rev_0ad_test_11_3_7,0ad_test,5.5,person_3 near person_7 (dist=0.150 diag),pending_human_review
+rev_sintel_1_1_2,sintel,30.5,person_1 near person_2 (dist=0.010 diag),pending_human_review
+rev_sintel_78_26_25,sintel,69.0,person_26 near person_25 (dist=0.106 diag),pending_human_review
+rev_0ad_test_66_28_29,0ad_test,33.0,person_28 near person_29 (dist=0.050 diag),pending_human_review
+rev_0ad_test_61_22_23,0ad_test,30.5,person_22 near person_23 (dist=0.025 diag),pending_human_review
+rev_0ad_test_67_25_30,0ad_test,33.5,person_25 near person_30 (dist=0.102 diag),pending_human_review
+rev_0ad_test_14_9_3,0ad_test,7.0,person_9 near person_3 (dist=0.097 diag),pending_human_review
+rev_0ad_test_11_7_8,0ad_test,5.5,person_7 near person_8 (dist=0.020 diag),pending_human_review
+rev_0ad_test_11_5_7,0ad_test,5.5,person_5 near person_7 (dist=0.044 diag),pending_human_review
+rev_0ad_test_11_3_4,0ad_test,5.5,person_3 near person_4 (dist=0.155 diag),pending_human_review
+rev_0ad_test_67_24_30,0ad_test,33.5,person_24 near person_30 (dist=0.092 diag),pending_human_review
+rev_0ad_test_67_25_24,0ad_test,33.5,person_25 near person_24 (dist=0.010 diag),pending_human_review
+rev_0ad_test_165_54_56,0ad_test,82.5,person_54 near person_56 (dist=0.008 diag),pending_human_review
+rev_sintel_59_16_19,sintel,59.5,"person_16 interacts with dog_19 (iou=0.38, inside=True)",pending_human_review
+rev_0ad_test_67_27_24,0ad_test,33.5,person_27 near person_24 (dist=0.002 diag),pending_human_review
+rev_0ad_test_11_3_8,0ad_test,5.5,person_3 near person_8 (dist=0.151 diag),pending_human_review
+rev_0ad_test_66_25_29,0ad_test,33.0,person_25 near person_29 (dist=0.028 diag),pending_human_review
+rev_0ad_test_14_11_7,0ad_test,7.0,person_11 near person_7 (dist=0.062 diag),pending_human_review
+rev_0ad_test_11_5_8,0ad_test,5.5,person_5 near person_8 (dist=0.025 diag),pending_human_review
