@@ -18,7 +18,7 @@ December 20, 2026 · Android 14 or later · In development
 
 ## How a reaction works
 
-1. **Observe.** On-device screen differences and Japanese or Chinese ML Kit OCR provide visual clues. SenseVoiceSmall via sherpa-onnx transcribes playback speech. YAMNet classifies sound events separately.
+1. **Observe.** On-device screen differences and ML Kit OCR in Japanese or Chinese mode, both supporting Latin text such as English provide visual clues. SenseVoiceSmall via sherpa-onnx transcribes playback speech. YAMNet classifies sound events separately.
 2. **Remember.** SQLite stores shared episodes. Optional [Phase 13 cognition](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/70581056cbc60aff52919bf7e546b9afe5d3bd6c/engawa/PHASE13_ANDROID_REPORT.md) tracks evidence, open questions and predictions so later corrections can change an interpretation.
 3. **Decide.** The existing policy controls actual responses. A 627-parameter model compares three choices using 22 features. In debug-only `SHADOW` mode it only updates counters. Release builds use `LEGACY`.
 4. **React.** Local gestures can run without cloud calls. DeepSeek requests depend on permissions and budget and may incur charges. The [Phase 12 trial](https://github.com/kizoku777/Engawa-AI-Companion-for-Shared-Experiences-/blob/b7cb0f60e0e334beb173037961c72da8a6b9b2ed/engawa/EMBODIED_INTELLIGENCE_INTEGRATION.md) recorded no missed mouth drawings across 1,259 speaking frames in 30 minutes on an Android 15 emulator.
