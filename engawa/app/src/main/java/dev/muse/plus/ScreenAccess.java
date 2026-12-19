@@ -59,12 +59,68 @@ public final class ScreenAccess extends AccessibilityService {
     private long lastCapture;
     private boolean captureInFlight;
     private long privacyGenerationSeen = -1;
+    // Phase 10 Stage 7 HGB7 shadow mode (never drives decisions; only compared against ScreenChangeAnalyzer).
+    private Hgb7Shadow hgb7Shadow;
+    private boolean hgb7Loaded;
+    private volatile long hgb7Hash;
+    private volatile double hgb7Prob = Double.NaN;
+    private long hgb7Comparisons, hgb7Agreements, hgb7LegacyPositive, hgb7ModelPositive;
     private final Handler main = new Handler(Looper.getMainLooper());
 
     /** Phase 10 privacy audit: called whenever permissions/consent change or the foreground app switches. */
     void invalidatePrivacyCaches() {
         // Caches added by the runtime efficiency work (OCR reuse, playbackSafe, grid buffers) are cleared here.
         lastCapture = 0;
+        if (hgb7Shadow != null) hgb7Shadow.reset();
+        hgb7Prob = Double.NaN;
+        hgb7Hash = 0;
+    }
+
+    /** Called on the main thread after ScreenChangeAnalyzer produced its decision for this frame hash. */
+    String compareHgb7Shadow(long frameHash, boolean legacyTrigger) {
+        double p = hgb7Prob;
+        if (!Double.isFinite(p) || hgb7Hash == 0 || hgb7Hash != frameHash) return "";
+        boolean modelTrigger = p >= HgbScreenChangeModel.DEFAULT_THRESHOLD;
+        hgb7Comparisons++;
+        if (legacyTrigger) hgb7LegacyPositive++;
+        if (modelTrigger) hgb7ModelPositive++;
+        if (legacyTrigger == modelTrigger) hgb7Agreements++;
+        return "hgb7Shadow p=" + String.format(java.util.Locale.ROOT, "%.3f", p) + " model=" + modelTrigger
+                + " legacy=" + legacyTrigger + " agree=" + hgb7Agreements + "/" + hgb7Comparisons
+                + " legacyPos=" + hgb7LegacyPositive + " modelPos=" + hgb7ModelPositive;
+    }
+
+    String hgb7ShadowSummary() {
+        return "hgb7 shadow comparisons=" + hgb7Comparisons + " agreements=" + hgb7Agreements
+                + " legacyPositive=" + hgb7LegacyPositive + " modelPositive=" + hgb7ModelPositive;
+    }
+
+    private void evaluateHgb7Shadow(Bitmap scaled, long hash) {
+        try {
+            if (!Store.get(this).prefs.getBoolean("hgb7Shadow", false)) {
+                hgb7Prob = Double.NaN;
+                hgb7Hash = 0;
+                return;
+            }
+            if (!hgb7Loaded) {
+                hgb7Loaded = true;
+                HgbScreenChangeModel model = HgbScreenChangeModel.loadAsset(this);
+                if (model != null) hgb7Shadow = new Hgb7Shadow(model);
+            }
+            if (hgb7Shadow == null || scaled == null) return;
+            Bitmap small = scaled.getWidth() == Hgb7Shadow.W && scaled.getHeight() == Hgb7Shadow.H ? scaled
+                    : Bitmap.createScaledBitmap(scaled, Hgb7Shadow.W, Hgb7Shadow.H, true);
+            int[] px = new int[Hgb7Shadow.W * Hgb7Shadow.H];
+            small.getPixels(px, 0, Hgb7Shadow.W, 0, 0, Hgb7Shadow.W, Hgb7Shadow.H);
+            if (small != scaled) small.recycle();
+            double p = hgb7Shadow.feed(px, Hgb7Shadow.W, Hgb7Shadow.H);
+            if (Double.isFinite(p)) {
+                hgb7Hash = hash;
+                hgb7Prob = p;
+            }
+        } catch (RuntimeException | OutOfMemoryError ignored) {
+            hgb7Prob = Double.NaN;
+        }
     }
 
     @Override protected void onServiceConnected() { active = this; }
@@ -263,6 +319,8 @@ public final class ScreenAccess extends AccessibilityService {
                         Math.max(1, pixels.getHeight() * 1280 / edge), true);
                 if (pixels != scaled) pixels.recycle();
                 long hash = differenceHash(scaled);
+                // Stage 7 HGB7 shadow evaluation on the same captured frame (opt-in, shadow only).
+                evaluateHgb7Shadow(scaled, hash);
                 // ~1 ms, 0 MB extra model: border red / centre gold / Laplacian motion / brightness (research Tier 1C).
                 VisualStats.Stats stats = visualStats(scaled);
                 ScreenChangeAnalyzer.Grid grid = screenGrid(scaled);

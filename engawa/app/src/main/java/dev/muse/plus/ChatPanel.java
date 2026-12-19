@@ -224,8 +224,20 @@ final class ChatPanel {
         String diary = ContextData.diary(store, message);
         String relation = "";
         try { relation = CompanionMemory.get(store.context()).relationshipSummary(); } catch (RuntimeException ignored) {}
+        // Phase 5 / Stage 7: shared event timeline context and switchable v4 event judgement (legacy/shadow/v4).
+        String eventContext = "", v4Candidate = "";
+        try {
+            long nowMs = android.os.SystemClock.uptimeMillis();
+            EventTimeline timeline = EventTimeline.get(store.context());
+            eventContext = timeline.promptContext(nowMs, Long.MAX_VALUE, 8);
+            String work = ViewingSession.clean(store.text("workTitle", ""));
+            var judged = JudgementV4Gate.evaluate(store, message, nowMs, Long.MAX_VALUE, work, "");
+            if (judged != null && judged.fromV4() && judged.answer() != null && !judged.answer().isBlank())
+                v4Candidate = "\n[共通イベント根拠の端末内回答候補]\n" + judged.answer();
+        } catch (RuntimeException ignored) {}
         String context = moment + previous + (relation.isBlank() ? "" : "\n[記憶の関係]\n" + relation)
-                + "\n" + diary + related;
+                + "\n" + diary + related
+                + (eventContext.isBlank() ? "" : "\n[共通イベント]\n" + eventContext) + v4Candidate;
         boolean remember = save.isChecked();
         if (remember) try {
             var memory = CompanionMemory.get(store.context());

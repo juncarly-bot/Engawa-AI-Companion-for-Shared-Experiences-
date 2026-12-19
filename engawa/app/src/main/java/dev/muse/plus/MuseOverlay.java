@@ -273,7 +273,10 @@ public final class MuseOverlay extends Service {
     private final DecisionTrace decisions = new DecisionTrace();
     // Long-term story and relationship memory; null unless the user enabled it and named a work.
     private NarrativeMemory narrative;
-    private final Runnable saveNarrative = () -> { if (narrative != null && narrative.dirty()) narrative.save(); };
+    private final Runnable saveNarrative = () -> {
+        if (narrative != null && narrative.dirty()) narrative.save();
+        try { if (store != null) EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
+    };
     NarrativeMemory narrative() { return narrative; }
 
     // Life support, diary and the persona's words for device-decided moments (no model call).
@@ -1251,6 +1254,13 @@ public final class MuseOverlay extends Service {
             }
         }
         awareness.acoustic(at,trusted);
+        if (store.flag("audioContext") && hits != null) {
+            for (int i = 0; i < Math.min(3, hits.size()); i++) {
+                var hit = hits.get(i);
+                trackEvent("audio_event", "audio_model", at, hit.score(), hit.category(), java.util.List.of(), "observed", "",
+                        ViewingSession.clean(store.text("workTitle", "")), app);
+            }
+        }
         if(autonomous() && trusted!=null)synchronized(heard){
             for(var hit:trusted)if(heard.size()<12)heard.add(new AutonomyTypes.AudioEvent(hit.category(),hit.score(),hit.duration()/1000.0));
         }
@@ -1437,6 +1447,12 @@ public final class MuseOverlay extends Service {
         if("音楽".equals(result.event()) && !awareness.mediaDialogue(SystemClock.uptimeMillis()))
             gesture("music",true,.55f);
         if(!store.flag("audioContext"))return;
+        if(!Rules.confidential(result.text()) && (!result.text().isBlank() || !result.event().isBlank())) {
+            String timelineText = !result.text().isBlank() ? result.text() : ("音声イベント " + result.event());
+            trackEvent(result.text().isBlank() ? "audio_event" : "asr_segment",
+                    result.text().isBlank() ? "audio_model" : "asr", start, result.text().isBlank() ? 0.5 : 0.72,
+                    timelineText, java.util.List.of(), "observed", "", ViewingSession.clean(store.text("workTitle", "")), app);
+        }
         if(!result.text().isBlank()){bindEvidence(app);cognition.speech(start,end);lastSpeechText=result.text();lastSpeechAt=end;}
         if(!result.text().isBlank() || !result.event().isBlank() && !result.event().equals("音楽")){
             audioPacing.markSalient(true);
@@ -1690,6 +1706,25 @@ public final class MuseOverlay extends Service {
             screenChangeValid=false;
             previousGrid=ScreenChangeAnalyzer.Grid.EMPTY;
         }
+        String timelineWork = ViewingSession.clean(store.text("workTitle", ""));
+        if (store.permitted(frame.app()) && !Rules.confidential(frame.text())) {
+            String safeText = frame.text() == null ? "" : frame.text().strip();
+            String sub = frame.lower() == null ? "" : frame.lower().strip();
+            if (!sub.isEmpty() && safeText.contains(sub)) sub = "";
+            boolean sceneCut = screenChangeValid && screenChange.kind() == ScreenChangeAnalyzer.Kind.SCENE_CUT;
+            trackEvent(sceneCut ? "scene_cut" : "visual_object", safeText.isBlank() ? "heuristic" : "ocr", frame.capturedAt(),
+                    safeText.isBlank() ? 0.4 : 0.7, safeText, java.util.List.of(), "observed", sub, timelineWork, frame.app());
+            var timelineOutcome = PerceptionRules.outcome(frame.text());
+            if (timelineOutcome != PerceptionRules.Outcome.NONE)
+                trackEvent("game_event", "heuristic", frame.capturedAt(), 0.8,
+                        timelineOutcome == PerceptionRules.Outcome.WIN ? "勝利" : "敗北", java.util.List.of(), "observed", "",
+                        timelineWork, frame.app());
+        }
+        if (store.prefs.getBoolean("hgb7Shadow", false) && ScreenAccess.active != null) {
+            String shadow = ScreenAccess.active.compareHgb7Shadow(frame.hash(),
+                    screenChangeValid && (screenChange.visualTrigger() || screenChange.important()));
+            if (!shadow.isEmpty()) lastHgb7Shadow = shadow;
+        }
         recentScenes.add(recentScenes.bind(frame.app()), frame.capturedAt(), frame.text(), frame.hash(), SystemClock.uptimeMillis());
         var signals=awareness.frame(frame.capturedAt(), frame.app(), frame.text(), frame.hash());
         long eventNow=SystemClock.uptimeMillis();
@@ -1715,6 +1750,10 @@ public final class MuseOverlay extends Service {
             presenceTick(sceneChanged,textChanged,numberChanged,outcome);
             // Story memory on the device for every frame (answer checks by PredictionJudge), then the engine with what it adds.
             var obs=observation(frame.app(),frame.text(),frame.lower(),frame.hash(),"",work);
+            if (obs.permitted() && !obs.entities().isEmpty())
+                trackEvent("person_track", "heuristic", frame.capturedAt(), 0.6, String.join("、", obs.entities()),
+                        obs.entities().stream().map(n -> "person:" + n).toList(), "observed", "",
+                        ViewingSession.clean(store.text("workTitle", "")), frame.app());
             var cats=new java.util.TreeSet<String>();
             for(var a:obs.audio())if(a.score()>=.4)cats.add(a.category());
             // PerceptionPacket v1 conflict gate: contradictory sight or speech settles nothing. Audio colour such as
@@ -1960,6 +1999,29 @@ public final class MuseOverlay extends Service {
         if (!speech && bubble.isEmpty() && (o.userText() == null || o.userText().isBlank())) maybeSpontaneousMemory(o);
     }
 
+    // Phase 5: common event timeline ingestion + Stage 7 HGB7 shadow summary (numbers/text-free diagnostics).
+    private long timelineEventSeq;
+    private String lastHgb7Shadow = "";
+
+    private void trackEvent(String type, String source, long mediaMs, double confidence, String text,
+                            java.util.List<String> entities, String state, String subtitle, String workId, String app) {
+        try {
+            long now = SystemClock.uptimeMillis();
+            if (mediaMs <= 0 || mediaMs > now) mediaMs = now;
+            org.json.JSONObject attrs = new org.json.JSONObject();
+            attrs.put("work_id", workId == null ? "" : workId);
+            attrs.put("text", text == null ? "" : (text.length() > 200 ? text.substring(0, 200) : text));
+            if (subtitle != null && !subtitle.isBlank()) attrs.put("subtitle", subtitle.length() > 120 ? subtitle.substring(0, 120) : subtitle);
+            if (app != null && !app.isBlank()) attrs.put("app", app);
+            String session = (app == null ? "" : app) + "|" + (workId == null ? "" : workId);
+            CommonEvent event = new CommonEvent("live_" + (timelineEventSeq++), session.isBlank() ? "live" : session, type,
+                    mediaMs, now, source, Math.max(0, Math.min(1, confidence)), entities, attrs, java.util.List.of(), null,
+                    "android-live-v1", state == null ? "observed" : state, null, null);
+            EventTimeline timeline = EventTimeline.get(this);
+            if (timeline.offer(event, now, Long.MAX_VALUE) == EventTimeline.Offer.ACCEPTED && timelineEventSeq % 50 == 0) timeline.flush();
+        } catch (Exception ignored) {}
+    }
+
     private long lastSpontaneousMemoryAt;
     private int spontaneousMemorySession;
     private String spontaneousMemoryWork = "";
@@ -2023,6 +2085,10 @@ public final class MuseOverlay extends Service {
                 + "\n画面変化 " + screenChange.describe() + "\n非言語 " + presence.summary()
                 + "\n" + cognitionEvents.stats(SystemClock.uptimeMillis()).summary()
                 + "\n連続感情 " + mood.continuitySummary()
+                + "\n共通イベント " + EventTimeline.get(this).stats()
+                + (lastHgb7Shadow.isEmpty() ? "" : "\n" + lastHgb7Shadow)
+                + "\nHGB7 " + (ScreenAccess.active == null ? "inactive" : ScreenAccess.active.hgb7ShadowSummary())
+                + "\n判断v4 " + JudgementV4Gate.shadowSummary()
                 + (autonomy == null ? "" : "\n" + autonomy.costSummary());
     }
     java.util.List<DecisionTrace.Entry> recentDecisions(int limit) { return decisions.latest(limit); }
@@ -2417,6 +2483,7 @@ public final class MuseOverlay extends Service {
         destroyed=true;
         if (active == this) active = null;
         cancelObservation();
+        try { EventTimeline.get(this).flush(); } catch (RuntimeException ignored) {}
         if (autonomy != null) autonomy.close();
         main.removeCallbacksAndMessages(null);
         PhoneTools.stop();

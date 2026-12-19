@@ -305,8 +305,13 @@ final class AutonomyHost {
                                     System.currentTimeMillis(), 4, null);
                     }
                 } catch (RuntimeException ignored) {}
+                String timelineNote = "";
+                try {
+                    timelineNote = EventTimeline.get(store.context()).promptContext(android.os.SystemClock.uptimeMillis(), Long.MAX_VALUE, 6);
+                } catch (RuntimeException ignored) {}
                 String prompt = AutonomyBridge.canonical(context) + predictionNote
-                        + (memoryNote == null || memoryNote.isBlank() ? "" : "\n記憶（参考・推測は未確認）:\n" + memoryNote);
+                        + (memoryNote == null || memoryNote.isBlank() ? "" : "\n記憶（参考・推測は未確認）:\n" + memoryNote)
+                        + (timelineNote == null || timelineNote.isBlank() ? "" : "\n共通イベント（推測は未確認）:\n" + timelineNote);
                 String raw = call(new Ai.Request("think", prompt, "", "", picture,
                         picture.isEmpty() ? ApiUsage.SPONTANEOUS : ApiUsage.SCREEN));
                 var seen = current;
