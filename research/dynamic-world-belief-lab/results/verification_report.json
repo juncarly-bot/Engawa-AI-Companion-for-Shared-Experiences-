@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "missing_files": [],
+  "json_files_checked": 33,
+  "json_errors": [],
+  "checks": {
+    "synth_full_test_accuracy": 1.0,
+    "synth_full_leak_count": 0,
+    "synth_full_causal": [
+      1.0,
+      1.0
+    ],
+    "synth_full_brier": 0.14432,
+    "synth_full_state_ece": 0.01,
+    "synth_all_variants_leak_zero": true,
+    "stage7_all_variants_leak_zero": true,
+    "stage7_full_test": {
+      "accuracy": 1.0,
+      "paraphrase_accuracy": 1.0,
+      "future_leak_count": 0,
+      "guard_audit_failures": 0
+    },
+    "aozora_all_variants_leak_zero": true,
+    "aozora_full": {
+      "n": 60,
+      "accuracy": 1.0,
+      "abstain_recall": 1.0,
+      "paraphrase_accuracy": 1.0
+    },
+    "longvideo_all_variants_visibility_zero": true,
+    "longvideo_full": {
+      "teacher_causal_coverage": 0.5,
+      "causal_edges_total": 4,
+      "causal_asserted_total": 0,
+      "hints_registered": 1,
+      "predictions_registered": 1,
+      "relations_total": 613
+    },
+    "java_tests_ok": true,
+    "java_suite": "JAVA_TEST_SUMMARY passed=44 failed=0",
+    "schema_validation_ok": true
+  }
+}

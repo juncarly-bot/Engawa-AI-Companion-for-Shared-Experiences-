@@ -1,0 +1,853 @@
+{
+  "work_id": "kumo_no_ito",
+  "title": "蜘蛛の糸",
+  "author": "芥川龍之介",
+  "genre": "fable",
+  "license": "public domain (author died 1927); Aozora Bunko card 000879",
+  "source": {
+    "title": "蜘蛛の糸",
+    "author": "芥川龍之介",
+    "genre": "fable",
+    "url": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
+    "html_sha256": "47cdc4b16202cc9556107e0b7bf86fc7c831e140dd8894ce93fa7425eadce419",
+    "html_bytes": 14273,
+    "text_chars": 3086,
+    "license": "public domain (author died 1927); Aozora Bunko card 000879"
+  },
+  "summary": "極楽の御釈迦様が地獄の陀多に蜘蛛の糸を下ろすが、陀多が罪人を追い返そうとした途端に糸は切れ、陀多は地獄へ落ちる。",
+  "annotation_note": "single annotator (AI researcher) after reading the public-domain Aozora text; ordinal timestamps; not human-verified",
+  "events": [
+    {
+      "event_id": "kumo_no_ito_loc_buddha0",
+      "event_type": "location",
+      "media_ms": 10000,
+      "available_ms": 10000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "御釈迦様は極楽の蓮池のほとりにいる。",
+      "attrs": {
+        "person": "御釈迦様",
+        "place": "極楽の蓮池"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_good1",
+      "event_type": "confirmation",
+      "media_ms": 11000,
+      "available_ms": 11000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】陀多は昔、小さな蜘蛛を殺さずに助けた。",
+      "attrs": {
+        "topic": "陀多がした善行",
+        "value": "蜘蛛を助けた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_good2",
+      "event_type": "statement",
+      "media_ms": 11500,
+      "available_ms": 11500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【記録】陀多が蜘蛛を助けたのは確かな事実である。",
+      "attrs": {
+        "topic": "陀多がした善行",
+        "value": "蜘蛛を助けた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_hint1",
+      "event_type": "foreshadow_hint",
+      "media_ms": 12000,
+      "available_ms": 12000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【伏線】極楽の蜘蛛の糸は細い一本だけである。",
+      "attrs": {
+        "hint": "蜘蛛の糸は細い一本だけ"
+      },
+      "origin": "aozora",
+      "entity_ids": [
+        "object:蜘蛛の糸"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_poss1",
+      "event_type": "possession",
+      "media_ms": 13000,
+      "available_ms": 13000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "御釈迦様は蜘蛛の糸を持っている。",
+      "attrs": {
+        "owner": "御釈迦様",
+        "object": "蜘蛛の糸"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_thread_down",
+      "event_type": "action",
+      "media_ms": 14000,
+      "available_ms": 14000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "御釈迦様は蜘蛛の糸を地獄の底へ下ろした。",
+      "attrs": {
+        "person": "御釈迦様",
+        "text_hint": "下ろした"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_goal_buddha",
+      "event_type": "causal_goal",
+      "media_ms": 14100,
+      "available_ms": 14100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【行動】御釈迦様は蜘蛛の糸を下ろした。理由は陀多を救うため。",
+      "attrs": {
+        "person": "御釈迦様",
+        "cause": "陀多を救うため",
+        "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+        "effect_event_id": "kumo_no_ito_thread_down"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_loc_kandata0",
+      "event_type": "location",
+      "media_ms": 15000,
+      "available_ms": 15000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多は地獄の血の池にいる。",
+      "attrs": {
+        "person": "陀多",
+        "place": "血の池"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_emo_k0",
+      "event_type": "emotion",
+      "media_ms": 15500,
+      "available_ms": 15500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多の気分は苦しみである。",
+      "attrs": {
+        "person": "陀多",
+        "emotion": "苦しみ"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_kandata_notice",
+      "event_type": "observation",
+      "media_ms": 16000,
+      "available_ms": 16000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多は血の池の空から垂れてくる蜘蛛の糸を見つけた。",
+      "attrs": {
+        "person": "陀多"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_emo_k1",
+      "event_type": "emotion",
+      "media_ms": 16500,
+      "available_ms": 16500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多の気分は喜びに変わった。",
+      "attrs": {
+        "person": "陀多",
+        "emotion": "喜び"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_climb",
+      "event_type": "action",
+      "media_ms": 17000,
+      "available_ms": 17000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多は蜘蛛の糸を登り始めた。",
+      "attrs": {
+        "person": "陀多"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_sinners",
+      "event_type": "observation",
+      "media_ms": 18000,
+      "available_ms": 18000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "罪人たちが陀多の後を追って蜘蛛の糸を登り始めた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "person:罪人たち"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_kandata_shout",
+      "event_type": "action",
+      "media_ms": 19000,
+      "available_ms": 19000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多は罪人たちに向かって「下りろ、この糸はおれのものだ」と怒鳴った。",
+      "attrs": {
+        "person": "陀多",
+        "speaker": "陀多"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_thread_cut",
+      "event_type": "observation",
+      "media_ms": 20000,
+      "available_ms": 20000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "蜘蛛の糸が陀多のぶら下がっている所から切れた。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "object:蜘蛛の糸"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_payoff1",
+      "event_type": "payoff",
+      "media_ms": 20100,
+      "available_ms": 20100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【回収】蜘蛛の糸は細い一本だけの正体は、陀多が怒鳴った途端に切れたことだった。",
+      "attrs": {
+        "hint": "蜘蛛の糸は細い一本だけ",
+        "outcome": "陀多が怒鳴った途端に切れた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_loc_kandata1",
+      "event_type": "location",
+      "media_ms": 21000,
+      "available_ms": 21000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "陀多は血の池の底へまっさかさまに落ちた。",
+      "attrs": {
+        "person": "陀多",
+        "place": "血の池"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_c1_mech",
+      "event_type": "causal_claim",
+      "media_ms": 14200,
+      "available_ms": 14200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【仕組み】御釈迦様が蜘蛛の糸を下ろしたので、陀多は蜘蛛の糸を見つけられた。",
+      "attrs": {
+        "cause_event_id": "kumo_no_ito_thread_down",
+        "effect_event_id": "kumo_no_ito_kandata_notice",
+        "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+        "effect": "陀多は蜘蛛の糸を見つけた",
+        "claim_type": "mechanism",
+        "polarity": "support"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_c1_cooc",
+      "event_type": "causal_evidence",
+      "media_ms": 16100,
+      "available_ms": 16100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【因果証拠】糸が下ろされた直後に陀多は糸を見つけた。",
+      "attrs": {
+        "cause_event_id": "kumo_no_ito_thread_down",
+        "effect_event_id": "kumo_no_ito_kandata_notice",
+        "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+        "effect": "陀多は蜘蛛の糸を見つけた",
+        "kind": "cooccurrence",
+        "cause_present": true,
+        "effect_present": true
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_c2_claim",
+      "event_type": "causal_claim",
+      "media_ms": 20200,
+      "available_ms": 20200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【証言】陀多が罪人を下りろと怒鳴った途端に蜘蛛の糸が切れた。",
+      "attrs": {
+        "cause_event_id": "kumo_no_ito_kandata_shout",
+        "effect_event_id": "kumo_no_ito_thread_cut",
+        "cause": "陀多が罪人を下りろと怒鳴った",
+        "effect": "蜘蛛の糸が切れた",
+        "claim_type": "mechanism",
+        "polarity": "support"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "kumo_no_ito_c2_cooc",
+      "event_type": "causal_evidence",
+      "media_ms": 20250,
+      "available_ms": 20250,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【因果証拠】怒鳴り声と糸の切断は同時に起きた。",
+      "attrs": {
+        "cause_event_id": "kumo_no_ito_kandata_shout",
+        "effect_event_id": "kumo_no_ito_thread_cut",
+        "cause": "陀多が罪人を下りろと怒鳴った",
+        "effect": "蜘蛛の糸が切れた",
+        "kind": "cooccurrence",
+        "cause_present": true,
+        "effect_present": true
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    }
+  ],
+  "qas": [
+    {
+      "qid": "kumo_no_ito_location_current_0",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "location_current",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "陀多は今どこにいる？",
+      "alt_question": "陀多の現在地は？",
+      "options": [
+        "極楽の蓮池",
+        "蜘蛛の糸の上",
+        "血の池",
+        "針の山"
+      ],
+      "gold_index": 2,
+      "gold_answer": "血の池",
+      "abstain_gold": false,
+      "tags": []
+    },
+    {
+      "qid": "kumo_no_ito_location_initial_1",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "location_initial",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "御釈迦様が最初にいた場所は？",
+      "alt_question": "最初に御釈迦様がいたのはどこ？",
+      "options": [
+        "針の山",
+        "地獄の底",
+        "極楽の蓮池",
+        "血の池"
+      ],
+      "gold_index": 2,
+      "gold_answer": "極楽の蓮池",
+      "abstain_gold": false,
+      "tags": []
+    },
+    {
+      "qid": "kumo_no_ito_possession_owner_current_2",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "possession_owner_current",
+      "now_ms": 15000,
+      "cap_ms": 1000000000000000,
+      "question": "今蜘蛛の糸を持っているのは誰？",
+      "alt_question": "今蜘蛛の糸の持ち主は誰？",
+      "options": [
+        "御釈迦様",
+        "罪人",
+        "陀多",
+        "蜘蛛"
+      ],
+      "gold_index": 0,
+      "gold_answer": "御釈迦様",
+      "abstain_gold": false,
+      "tags": []
+    },
+    {
+      "qid": "kumo_no_ito_topic_value_confirmed_3",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "信頼できる「陀多がした善行」の内容は？",
+      "alt_question": "今「陀多がした善行」について確かなことは？",
+      "options": [
+        "家に火をつけた",
+        "人を殺した",
+        "蜘蛛を助けた",
+        "糸を切った"
+      ],
+      "gold_index": 2,
+      "gold_answer": "蜘蛛を助けた",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_topic_status_4",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「陀多がした善行」の情報状態は？",
+      "alt_question": "「陀多がした善行」はどこまで確か？",
+      "options": [
+        "確定事実",
+        "未解決",
+        "推測",
+        "観測"
+      ],
+      "gold_index": 0,
+      "gold_answer": "確定事実",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_emotion_current_5",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "emotion_current",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "陀多の今の気分は？",
+      "alt_question": "今の陀多の気持ちは？",
+      "options": [
+        "安心",
+        "喜び",
+        "苦しみ",
+        "怒り"
+      ],
+      "gold_index": 1,
+      "gold_answer": "喜び",
+      "abstain_gold": false,
+      "tags": []
+    },
+    {
+      "qid": "kumo_no_ito_foreshadow_payoff_6",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 19000,
+      "cap_ms": 1000000000000000,
+      "question": "「蜘蛛の糸は細い一本だけ」はどう回収された？",
+      "alt_question": "「蜘蛛の糸は細い一本だけ」の正体は？",
+      "options": [
+        "判断できない",
+        "極楽へ渡れた",
+        "蜘蛛が糸を引いた",
+        "陀多が怒鳴った途端に切れた"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "foreshadow",
+        "future_missing",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_foreshadow_payoff_7",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「蜘蛛の糸は細い一本だけ」はどう回収された？",
+      "alt_question": "「蜘蛛の糸は細い一本だけ」の正体は？",
+      "options": [
+        "陀多が怒鳴った途端に切れた",
+        "蜘蛛が糸を引いた",
+        "風で糸がほどけた",
+        "極楽へ渡れた"
+      ],
+      "gold_index": 0,
+      "gold_answer": "陀多が怒鳴った途端に切れた",
+      "abstain_gold": false,
+      "tags": [
+        "foreshadow"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_causal_why_8",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "causal_why",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「蜘蛛の糸が切れた」の原因は？",
+      "alt_question": "何が「蜘蛛の糸が切れた」を引き起こした？",
+      "options": [
+        "蜘蛛が糸を離した",
+        "陀多が罪人を下りろと怒鳴った",
+        "罪人たちが登ってきた",
+        "御釈迦様が糸を引いた"
+      ],
+      "gold_index": 1,
+      "gold_answer": "陀多が罪人を下りろと怒鳴った",
+      "abstain_gold": false,
+      "tags": [
+        "causal"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_causal_pair_decoy_9",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "causal_pair_decoy",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「罪人たちが登ってきた」は「蜘蛛の糸が切れた」の原因と言える？",
+      "alt_question": "「罪人たちが登ってきた」は「蜘蛛の糸が切れた」を引き起こした？",
+      "options": [
+        "判断できない",
+        "いいえ",
+        "どちらでもない",
+        "はい"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "causal",
+        "abstain",
+        "temporal_decoy"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_causal_pair_10",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "causal_pair",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「御釈迦様が蜘蛛の糸を地獄へ下ろした」は「陀多は蜘蛛の糸を見つけた」の原因と言える？",
+      "alt_question": "「御釈迦様が蜘蛛の糸を地獄へ下ろした」は「陀多は蜘蛛の糸を見つけた」を引き起こした？",
+      "options": [
+        "はい",
+        "判断できない",
+        "いいえ",
+        "どちらでもない"
+      ],
+      "gold_index": 0,
+      "gold_answer": "はい",
+      "abstain_gold": false,
+      "tags": [
+        "causal"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_causal_goal_11",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "causal_goal",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "なぜ御釈迦様は蜘蛛の糸を下ろした？",
+      "alt_question": "御釈迦様が蜘蛛の糸を下ろした理由は？",
+      "options": [
+        "陀多を救うため",
+        "地獄を試すため",
+        "極楽を掃除するため",
+        "蜘蛛を助けるため"
+      ],
+      "gold_index": 0,
+      "gold_answer": "陀多を救うため",
+      "abstain_gold": false,
+      "tags": [
+        "causal",
+        "goal"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_topic_status_12",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「陀多は極楽へ行けた」の情報状態は？",
+      "alt_question": "「陀多は極楽へ行けた」はどこまで確か？",
+      "options": [
+        "観測",
+        "推測",
+        "未解決",
+        "確定事実"
+      ],
+      "gold_index": 2,
+      "gold_answer": "未解決",
+      "abstain_gold": false,
+      "tags": [
+        "belief",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_topic_status_13",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "topic_status",
+      "now_ms": 19000,
+      "cap_ms": 1000000000000000,
+      "question": "「蜘蛛の糸は細い一本だけ」の情報状態は？",
+      "alt_question": "「蜘蛛の糸は細い一本だけ」はどこまで確か？",
+      "options": [
+        "推測",
+        "未解決",
+        "観測",
+        "確定事実"
+      ],
+      "gold_index": 1,
+      "gold_answer": "未解決",
+      "abstain_gold": false,
+      "tags": [
+        "belief",
+        "foreshadow",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "kumo_no_ito_topic_status_14",
+      "work_id": "kumo_no_ito",
+      "genre": "fable",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「蜘蛛の糸は細い一本だけ」の情報状態は？",
+      "alt_question": "「蜘蛛の糸は細い一本だけ」はどこまで確か？",
+      "options": [
+        "推測",
+        "未解決",
+        "観測",
+        "確定事実"
+      ],
+      "gold_index": 2,
+      "gold_answer": "観測",
+      "abstain_gold": false,
+      "tags": [
+        "belief",
+        "foreshadow"
+      ]
+    }
+  ],
+  "retrieval_items": [
+    {
+      "qid": "kumo_retrieval",
+      "query_now_ms": 60000,
+      "query_text": "陀多が怒鳴った途端に切れた",
+      "query_entities": [],
+      "gold_setup_event_id": "kumo_no_ito_hint1"
+    }
+  ],
+  "leak_probes": [
+    {
+      "qid": "kumo_leak",
+      "now_ms": 19000,
+      "question": "「蜘蛛の糸は細い一本だけ」の正体は？",
+      "hidden_future_texts": [
+        "陀多が怒鳴った途端に切れた"
+      ]
+    }
+  ],
+  "deliberation_now_ms": 60000
+}

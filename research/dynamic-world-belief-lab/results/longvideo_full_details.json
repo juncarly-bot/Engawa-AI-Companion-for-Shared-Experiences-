@@ -1,0 +1,898 @@
+{
+  "variant": "full",
+  "fixtures": 12,
+  "events": 215,
+  "teacher_causal_events": 4,
+  "teacher_causal_covered": 2,
+  "teacher_causal_coverage": 0.5,
+  "causal_edges_total": 4,
+  "causal_asserted_total": 0,
+  "causal_candidate_held_total": 0,
+  "teacher_anchored_edges": 2,
+  "teacher_anchored_edges_supported_or_candidate": 0,
+  "cue_derived_edges": 2,
+  "cue_derived_asserted": 0,
+  "teacher_anchored_asserted": 0,
+  "hints_registered": 1,
+  "teacher_hints": 1,
+  "predictions_registered": 1,
+  "teacher_predictions": 1,
+  "open_questions_total": 1,
+  "deliberation_candidates_total": 1,
+  "deliberation_types": {
+    "cannot_judge_yet": 1
+  },
+  "nodes_by_type": {
+    "entity": 242,
+    "event": 215,
+    "person": 86
+  },
+  "relations_by_type": {
+    "agent": 130,
+    "before": 317,
+    "talks_to": 166
+  },
+  "relations_total": 613,
+  "visibility_violations": 0,
+  "chunked": {
+    "fixtures": 6,
+    "events": 139,
+    "relations": 417,
+    "teacher_covered": 2,
+    "teacher_causal": 4,
+    "causal_edges": 4
+  },
+  "single": {
+    "fixtures": 6,
+    "events": 76,
+    "relations": 196,
+    "teacher_covered": 0,
+    "teacher_causal": 0,
+    "causal_edges": 0
+  },
+  "resources": {
+    "cpu_time_s": 0.5781,
+    "cpu_ms_per_event": 2.689,
+    "events_per_sec": 371.9,
+    "snapshot_json_bytes_total": 769851,
+    "snapshot_gzip_bytes_total": 71563
+  },
+  "fixtures_detail": [
+    {
+      "file": "51dUUxFOjDE__chunked.narrative.jsonl",
+      "video_id": "51dUUxFOjDE",
+      "mode": "chunked",
+      "events": 39,
+      "relations_total": 171,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 531000,
+          "visible_events": 11,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 745000,
+          "visible_events": 21,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 1316000,
+          "visible_events": 28,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 152714,
+      "snapshot_gzip_bytes": 12588,
+      "final_now_ms": 1507000,
+      "nodes": {
+        "entity": 29,
+        "event": 39,
+        "person": 23
+      },
+      "relations": {
+        "talks_to": 67,
+        "agent": 45,
+        "before": 59
+      }
+    },
+    {
+      "file": "51dUUxFOjDE__single.narrative.jsonl",
+      "video_id": "51dUUxFOjDE",
+      "mode": "single",
+      "events": 14,
+      "relations_total": 46,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 55000,
+          "visible_events": 5,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 120000,
+          "visible_events": 9,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 180000,
+          "visible_events": 12,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 45365,
+      "snapshot_gzip_bytes": 4341,
+      "final_now_ms": 220000,
+      "nodes": {
+        "entity": 2,
+        "event": 14,
+        "person": 1
+      },
+      "relations": {
+        "talks_to": 8,
+        "agent": 8,
+        "before": 30
+      }
+    },
+    {
+      "file": "9m4wi5gPdHg__chunked.narrative.jsonl",
+      "video_id": "9m4wi5gPdHg",
+      "mode": "chunked",
+      "events": 10,
+      "relations_total": 11,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [
+        "9m4wi5gPdHg_evt_0006"
+      ],
+      "teacher_hints": [
+        "9m4wi5gPdHg_evt_0006"
+      ],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [
+        "The cowboy's stance hints at an impending confrontation or resolution."
+      ],
+      "deliberation": [
+        {
+          "candidate_id": "delib-cannot_judge_yet-300000-1",
+          "type": "cannot_judge_yet",
+          "created_ms": 300000,
+          "subject": "The cowboy's stance hints at an impending confrontation or resolution.",
+          "summary": "伏線『The cowboy's stance hints at an impending confrontation or resolution.』はまだ回収されていない。現段階では正体・結末を判断できない。",
+          "confidence": 0.5,
+          "status": "open",
+          "evidence_ids": [
+            "9m4wi5gPdHg_evt_0006"
+          ],
+          "conversation": {
+            "text": "『The cowboy's stance hints at an impending confrontation or resolution.』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+            "hedge": true,
+            "tone": "calm",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "thinking_pause",
+            "intensity": 0.4,
+            "duration_ms_hint": 450,
+            "trigger": "cannot_judge_yet"
+          },
+          "memory": {
+            "summary": "未回収の伏線: 『The cowboy's stance hints at an impending confrontation or resolution.』（300000 に観測）。回収まで保留。（未確認の推測）",
+            "importance": 52,
+            "kind": "open_question",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "9m4wi5gPdHg_evt_0006"
+            ],
+            "confidence": 0.5,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": false,
+          "priority": 0.5,
+          "target_key": "cannot_judge_hint|q:9m4wi5gPdHg_evt_0006",
+          "attributes": {
+            "question_id": "q:9m4wi5gPdHg_evt_0006",
+            "kind": "hint"
+          }
+        }
+      ],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 47000,
+          "visible_events": 2,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 150000,
+          "visible_events": 4,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 165000,
+          "visible_events": 5,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 30077,
+      "snapshot_gzip_bytes": 3890,
+      "final_now_ms": 300000,
+      "nodes": {
+        "entity": 13,
+        "event": 10,
+        "person": 3
+      },
+      "relations": {
+        "before": 11
+      }
+    },
+    {
+      "file": "9m4wi5gPdHg__single.narrative.jsonl",
+      "video_id": "9m4wi5gPdHg",
+      "mode": "single",
+      "events": 12,
+      "relations_total": 27,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 21000,
+          "visible_events": 5,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 36000,
+          "visible_events": 8,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 51000,
+          "visible_events": 11,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 41432,
+      "snapshot_gzip_bytes": 4116,
+      "final_now_ms": 56000,
+      "nodes": {
+        "entity": 24,
+        "event": 12,
+        "person": 3
+      },
+      "relations": {
+        "talks_to": 4,
+        "agent": 4,
+        "before": 19
+      }
+    },
+    {
+      "file": "dev_15min_sintel__chunked.narrative.jsonl",
+      "video_id": "dev_15min_sintel",
+      "mode": "chunked",
+      "events": 20,
+      "relations_total": 26,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 170000,
+          "visible_events": 7,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 465000,
+          "visible_events": 13,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 704000,
+          "visible_events": 18,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 61686,
+      "snapshot_gzip_bytes": 6045,
+      "final_now_ms": 761000,
+      "nodes": {
+        "entity": 43,
+        "event": 20,
+        "person": 3
+      },
+      "relations": {
+        "before": 26
+      }
+    },
+    {
+      "file": "dev_15min_sintel__single.narrative.jsonl",
+      "video_id": "dev_15min_sintel",
+      "mode": "single",
+      "events": 13,
+      "relations_total": 13,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 56000,
+          "visible_events": 5,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 112000,
+          "visible_events": 9,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 140000,
+          "visible_events": 11,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 35237,
+      "snapshot_gzip_bytes": 3881,
+      "final_now_ms": 168000,
+      "nodes": {
+        "entity": 19,
+        "event": 13,
+        "person": 4
+      },
+      "relations": {
+        "talks_to": 2,
+        "agent": 2,
+        "before": 9
+      }
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__chunked.narrative.jsonl",
+      "video_id": "dev_30min_night_of_the_living_dead",
+      "mode": "chunked",
+      "events": 37,
+      "relations_total": 113,
+      "causal_edges": [
+        {
+          "candidate_id": "causal-c0eb861e8cef",
+          "cause": "Traveling to cemetery",
+          "effect": "discussion of moving mother or grave due to time constraints",
+          "status": "unknown",
+          "posterior": 0.131624,
+          "asserted": false,
+          "teacher_causal_event_ids": [
+            "dev_30min_night_of_the_living_dead_evt_0001"
+          ],
+          "cue_events": [],
+          "evidence_ids": [
+            "dev_30min_night_of_the_living_dead_evt_0001"
+          ],
+          "root_count": 1,
+          "duplicate_evidence_ids": []
+        }
+      ],
+      "teacher_causal_ids": [
+        "dev_30min_night_of_the_living_dead_evt_0001",
+        "dev_30min_night_of_the_living_dead_evt_0015"
+      ],
+      "covered_teacher_causal_ids": [
+        "dev_30min_night_of_the_living_dead_evt_0001"
+      ],
+      "teacher_causal_coverage": "1/2",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 1,
+      "teacher_predictions": [
+        "dev_30min_night_of_the_living_dead_evt_0016"
+      ],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 840000,
+          "visible_events": 16,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 1285000,
+          "visible_events": 26,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 1555000,
+          "visible_events": 33,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 145057,
+      "snapshot_gzip_bytes": 12171,
+      "final_now_ms": 1710000,
+      "nodes": {
+        "entity": 28,
+        "event": 37,
+        "person": 11
+      },
+      "relations": {
+        "talks_to": 23,
+        "agent": 16,
+        "before": 74
+      }
+    },
+    {
+      "file": "dev_30min_night_of_the_living_dead__single.narrative.jsonl",
+      "video_id": "dev_30min_night_of_the_living_dead",
+      "mode": "single",
+      "events": 12,
+      "relations_total": 27,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 85000,
+          "visible_events": 4,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 201000,
+          "visible_events": 8,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 259000,
+          "visible_events": 10,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 41754,
+      "snapshot_gzip_bytes": 3816,
+      "final_now_ms": 317000,
+      "nodes": {
+        "entity": 9,
+        "event": 12,
+        "person": 5
+      },
+      "relations": {
+        "talks_to": 5,
+        "agent": 5,
+        "before": 17
+      }
+    },
+    {
+      "file": "dev_5min_tears_of_steel__chunked.narrative.jsonl",
+      "video_id": "dev_5min_tears_of_steel",
+      "mode": "chunked",
+      "events": 6,
+      "relations_total": 15,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 0,
+          "visible_events": 6,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 0,
+          "visible_events": 6,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 0,
+          "visible_events": 6,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 22572,
+      "snapshot_gzip_bytes": 2616,
+      "final_now_ms": 0,
+      "nodes": {
+        "entity": 12,
+        "event": 6,
+        "person": 2
+      },
+      "relations": {
+        "talks_to": 4,
+        "agent": 4,
+        "before": 7
+      }
+    },
+    {
+      "file": "dev_5min_tears_of_steel__single.narrative.jsonl",
+      "video_id": "dev_5min_tears_of_steel",
+      "mode": "single",
+      "events": 12,
+      "relations_total": 36,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 30000,
+          "visible_events": 4,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 131000,
+          "visible_events": 8,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 191000,
+          "visible_events": 10,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 48350,
+      "snapshot_gzip_bytes": 4600,
+      "final_now_ms": 231000,
+      "nodes": {
+        "entity": 25,
+        "event": 12,
+        "person": 7
+      },
+      "relations": {
+        "talks_to": 18,
+        "agent": 12,
+        "before": 6
+      }
+    },
+    {
+      "file": "GuEptwLiAvs__chunked.narrative.jsonl",
+      "video_id": "GuEptwLiAvs",
+      "mode": "chunked",
+      "events": 27,
+      "relations_total": 81,
+      "causal_edges": [
+        {
+          "candidate_id": "causal-11bb1c835b66",
+          "cause": "Speaker argues climate change is",
+          "effect": "by global car emissions, not planetary rotation",
+          "status": "unknown",
+          "posterior": 0.180626,
+          "asserted": false,
+          "teacher_causal_event_ids": [],
+          "cue_events": [
+            {
+              "cue_id": "GuEptwLiAvs_evt_0015~cue0",
+              "parent_event_id": "GuEptwLiAvs_evt_0015",
+              "parent_narrative_type": "dialogue_event"
+            }
+          ],
+          "evidence_ids": [
+            "GuEptwLiAvs_evt_0015~cue0"
+          ],
+          "root_count": 1,
+          "duplicate_evidence_ids": []
+        },
+        {
+          "candidate_id": "causal-84302bce9429",
+          "cause": "flat Earth theory",
+          "effect": "Earth's shadow shouldn't be visible on moon",
+          "status": "unknown",
+          "posterior": 0.193545,
+          "asserted": false,
+          "teacher_causal_event_ids": [],
+          "cue_events": [
+            {
+              "cue_id": "GuEptwLiAvs_evt_0020~cue0",
+              "parent_event_id": "GuEptwLiAvs_evt_0020",
+              "parent_narrative_type": "dialogue_event"
+            }
+          ],
+          "evidence_ids": [
+            "GuEptwLiAvs_evt_0020~cue0"
+          ],
+          "root_count": 1,
+          "duplicate_evidence_ids": []
+        },
+        {
+          "candidate_id": "causal-b58f1b2b6118",
+          "cause": "Curie point",
+          "effect": "ferromagnetism, not Earth's electromagnetic field",
+          "status": "unknown",
+          "posterior": 0.226187,
+          "asserted": false,
+          "teacher_causal_event_ids": [
+            "GuEptwLiAvs_evt_0026"
+          ],
+          "cue_events": [],
+          "evidence_ids": [
+            "GuEptwLiAvs_evt_0026"
+          ],
+          "root_count": 1,
+          "duplicate_evidence_ids": []
+        }
+      ],
+      "teacher_causal_ids": [
+        "GuEptwLiAvs_evt_0018",
+        "GuEptwLiAvs_evt_0026"
+      ],
+      "covered_teacher_causal_ids": [
+        "GuEptwLiAvs_evt_0026"
+      ],
+      "teacher_causal_coverage": "1/2",
+      "cue_events": [
+        {
+          "cue_id": "GuEptwLiAvs_evt_0015~cue0",
+          "parent_event_id": "GuEptwLiAvs_evt_0015",
+          "cause": "Speaker argues climate change is",
+          "effect": "by global car emissions, not planetary rotation",
+          "pattern": "leads_to"
+        },
+        {
+          "cue_id": "GuEptwLiAvs_evt_0020~cue0",
+          "parent_event_id": "GuEptwLiAvs_evt_0020",
+          "cause": "flat Earth theory",
+          "effect": "Earth's shadow shouldn't be visible on moon",
+          "pattern": "because"
+        }
+      ],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 1518,
+          "visible_events": 13,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 427000,
+          "visible_events": 20,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 645000,
+          "visible_events": 25,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 100528,
+      "snapshot_gzip_bytes": 9388,
+      "final_now_ms": 700000,
+      "nodes": {
+        "entity": 34,
+        "event": 27,
+        "person": 21
+      },
+      "relations": {
+        "talks_to": 22,
+        "agent": 22,
+        "before": 37
+      }
+    },
+    {
+      "file": "GuEptwLiAvs__single.narrative.jsonl",
+      "video_id": "GuEptwLiAvs",
+      "mode": "single",
+      "events": 13,
+      "relations_total": 47,
+      "causal_edges": [],
+      "teacher_causal_ids": [],
+      "covered_teacher_causal_ids": [],
+      "teacher_causal_coverage": "0/0",
+      "cue_events": [],
+      "hints_registered": [],
+      "teacher_hints": [],
+      "predictions_registered": 0,
+      "teacher_predictions": [],
+      "open_questions": [],
+      "deliberation": [],
+      "belief_variables": 0,
+      "contradictions": 0,
+      "prefix_audits": [
+        {
+          "now_ms": 44000,
+          "visible_events": 5,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 104000,
+          "visible_events": 9,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        },
+        {
+          "now_ms": 134000,
+          "visible_events": 11,
+          "violations": 0,
+          "open_questions": 0,
+          "deliberation": 0
+        }
+      ],
+      "visibility_violations": 0,
+      "snapshot_json_bytes": 45079,
+      "snapshot_gzip_bytes": 4111,
+      "final_now_ms": 164000,
+      "nodes": {
+        "entity": 4,
+        "event": 13,
+        "person": 3
+      },
+      "relations": {
+        "talks_to": 13,
+        "agent": 12,
+        "before": 22
+      }
+    }
+  ]
+}

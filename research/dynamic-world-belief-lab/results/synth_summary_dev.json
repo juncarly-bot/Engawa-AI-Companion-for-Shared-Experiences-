@@ -1,0 +1,5330 @@
+{
+  "rule_graph": {
+    "variant": "rule_graph",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 1920,
+      "accuracy": 0.8889,
+      "answerable_n": 1840,
+      "answerable_accuracy": 0.913,
+      "answered_n": 1760,
+      "answered_accuracy": 0.9545,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 240,
+      "abstain_recall": 0.75,
+      "false_abstention_n": 80,
+      "false_abstention_rate": 0.0435,
+      "abstention_precision": 0.75,
+      "abstention_recall": 0.75,
+      "abstention_f1": 0.75,
+      "paraphrase_accuracy": 0.8889,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 0.0,
+        "causal_pair_refuted": 0.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 0.0,
+        "topic_status": 0.6,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 1.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 1.0,
+        "topic_value_tie": 0.0
+      },
+      "by_genre": {
+        "fantasy": 0.8889,
+        "mystery": 0.8889,
+        "scifi": 0.8889,
+        "slice_of_life": 0.8889
+      },
+      "by_tag": {
+        "abstain": 0.75,
+        "belief": 0.7143,
+        "causal": 0.8462,
+        "common_cause": 0.5,
+        "condition": 1.0,
+        "contradiction": 0.25,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 1.0,
+        "prediction": 1.0,
+        "refuted": 0.5,
+        "state": 0.8857,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.0499,
+      "state_brier_conf": 0.0828,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.7,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 200,
+          "mean_conf": 0.868,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 1160,
+          "mean_conf": 0.9236379310344828,
+          "accuracy": 0.896551724137931
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.0521,
+      "prediction_brier": 0.20278,
+      "prediction_brier_raw": 0.20278,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": 0.1741,
+      "prediction_bss_vs_half": 0.1889,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 13,
+          "mean_conf": 0.17200000000000001,
+          "accuracy": 0.07692307692307693
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 13,
+          "mean_conf": 0.2483846153846154,
+          "accuracy": 0.23076923076923078
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 20,
+          "mean_conf": 0.34992999999999996,
+          "accuracy": 0.2
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 36,
+          "mean_conf": 0.46152777777777776,
+          "accuracy": 0.4444444444444444
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 34,
+          "mean_conf": 0.5444470588235294,
+          "accuracy": 0.5588235294117647
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 18,
+          "mean_conf": 0.6525333333333333,
+          "accuracy": 0.5555555555555556
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 20,
+          "mean_conf": 0.74656,
+          "accuracy": 0.75
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 6,
+          "mean_conf": 0.8404333333333334,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1346,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 80,
+          "mean_conf": 0.55,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 440,
+          "mean_conf": 0.85,
+          "accuracy": 0.9090909090909091
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.20278,
+      "brier_raw": 0.20278,
+      "ece": 0.0521,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.17218,
+          "brier_raw": 0.17218,
+          "mean_prob": 0.4581,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.21777,
+          "brier_raw": 0.21777,
+          "mean_prob": 0.516,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.20135,
+          "brier_raw": 0.20135,
+          "mean_prob": 0.5098,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.21982,
+          "brier_raw": 0.21982,
+          "mean_prob": 0.4988,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 440,
+      "tp": 400,
+      "fp": 40,
+      "fn": 0,
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1": 0.9524,
+      "held_decoy_abstention_rate": 0.5,
+      "refuted_correct_rate": 0.5,
+      "causal_ece": 0.1346
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 0,
+      "extra_examples": []
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": 0.0,
+      "max_inflation": 0.0,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.0,
+          "p_wrong_after": 0.0,
+          "inflation": 0.0
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.0,
+          "p_wrong_after": 0.0,
+          "inflation": 0.0
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.0,
+          "p_wrong_after": 0.0,
+          "inflation": 0.0
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 160,
+      "recall": 0.6667,
+      "emitted": 240,
+      "matched_emitted": 160,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.6667,
+      "precision_lenient": 0.8,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 40,
+          "recall": 0.5
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 6.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 6,
+          "labels_hit": 4,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-84f9b3623156"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 6,
+          "labels_hit": 4,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-ecb17535ab36"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 6,
+          "labels_hit": 4,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-d90387f5f655"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 0,
+      "recovered_n": 0,
+      "recovery_rate_among_wrong": 0.0,
+      "never_wrong_n": 80,
+      "mean_recovery_ms": 0.0,
+      "median_recovery_ms": null,
+      "mean_recovery_steps": 0.0,
+      "final_correct_rate_all": 1.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 0,
+          "recovered": 0,
+          "final_correct": 40
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 0,
+          "recovered": 0,
+          "final_correct": 40
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 41.9375,
+      "queries": 2440,
+      "cpu_ms_per_query": 17.1875,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 407680.7,
+      "snapshot_gzip_bytes_mean": 28447.7,
+      "tracemalloc_peak_mb": 4.04,
+      "peak_rss_mb": 62.3
+    }
+  },
+  "bayes": {
+    "variant": "bayes",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 1960,
+      "accuracy": 0.9074,
+      "answerable_n": 1840,
+      "answerable_accuracy": 0.913,
+      "answered_n": 1800,
+      "answered_accuracy": 0.9333,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 280,
+      "abstain_recall": 0.875,
+      "false_abstention_n": 40,
+      "false_abstention_rate": 0.0217,
+      "abstention_precision": 0.875,
+      "abstention_recall": 0.875,
+      "abstention_f1": 0.875,
+      "paraphrase_accuracy": 0.9074,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 0.0,
+        "topic_status": 0.8,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 0.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 0.0,
+        "topic_value_tie": 0.0
+      },
+      "by_genre": {
+        "fantasy": 0.9074,
+        "mystery": 0.9074,
+        "scifi": 0.9074,
+        "slice_of_life": 0.9074
+      },
+      "by_tag": {
+        "abstain": 0.875,
+        "belief": 0.6429,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 0.0,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 0.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 0.8571,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.1664,
+      "state_brier_conf": 0.0711,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 120,
+          "mean_conf": 0.524458010487595,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.7,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 880,
+          "mean_conf": 0.8379500000000001,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 360,
+          "mean_conf": 0.9315436335724859,
+          "accuracy": 0.8888888888888888
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.276,
+      "prediction_brier": 0.28287,
+      "prediction_brier_raw": 0.28287,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": -0.152,
+      "prediction_bss_vs_half": -0.1315,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 38,
+          "mean_conf": 0.02570100800154625,
+          "accuracy": 0.39473684210526316
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 13,
+          "mean_conf": 0.15447794227990608,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 10,
+          "mean_conf": 0.25759733365155335,
+          "accuracy": 0.6
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 15,
+          "mean_conf": 0.35884888893774874,
+          "accuracy": 0.2
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 6,
+          "mean_conf": 0.4459819074106503,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 11,
+          "mean_conf": 0.5441157401801017,
+          "accuracy": 0.8181818181818182
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 8,
+          "mean_conf": 0.6529518790869263,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 13,
+          "mean_conf": 0.7546091655964253,
+          "accuracy": 0.46153846153846156
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 14,
+          "mean_conf": 0.8416668113378469,
+          "accuracy": 0.6428571428571429
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 32,
+          "mean_conf": 0.9627038486695683,
+          "accuracy": 0.6875
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1597,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 40,
+          "mean_conf": 0.072548,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 40,
+          "mean_conf": 0.4014480000000001,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 40,
+          "mean_conf": 0.68521,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 280,
+          "mean_conf": 0.8897745714285715,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 120,
+          "mean_conf": 0.9514813333333334,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.28287,
+      "brier_raw": 0.28287,
+      "ece": 0.276,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.69981,
+          "brier_raw": 0.69981,
+          "mean_prob": 0.391,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.13491,
+          "brier_raw": 0.13491,
+          "mean_prob": 0.5211,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.22352,
+          "brier_raw": 0.22352,
+          "mean_prob": 0.5226,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.07322,
+          "brier_raw": 0.07322,
+          "mean_prob": 0.4959,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.1597
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 0,
+      "extra_examples": []
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": 0.44228,
+      "max_inflation": 0.44228,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.55658,
+          "p_wrong_after": 0.99886,
+          "inflation": 0.44228
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.55658,
+          "p_wrong_after": 0.99886,
+          "inflation": 0.44228
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.55658,
+          "p_wrong_after": 0.99886,
+          "inflation": 0.44228
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 320,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.625,
+      "precision_lenient": 0.7143,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 8.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 0,
+      "recovery_rate_among_wrong": 0.0,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 0.0,
+      "median_recovery_ms": null,
+      "mean_recovery_steps": 0.0,
+      "final_correct_rate_all": 0.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 43.9062,
+      "queries": 2440,
+      "cpu_ms_per_query": 17.9944,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 418676.0,
+      "snapshot_gzip_bytes_mean": 29694.3,
+      "tracemalloc_peak_mb": 4.37,
+      "peak_rss_mb": 67.1
+    }
+  },
+  "bayes_decay": {
+    "variant": "bayes_decay",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 1960,
+      "accuracy": 0.9074,
+      "answerable_n": 1840,
+      "answerable_accuracy": 0.913,
+      "answered_n": 1800,
+      "answered_accuracy": 0.9333,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 280,
+      "abstain_recall": 0.875,
+      "false_abstention_n": 40,
+      "false_abstention_rate": 0.0217,
+      "abstention_precision": 0.875,
+      "abstention_recall": 0.875,
+      "abstention_f1": 0.875,
+      "paraphrase_accuracy": 0.9074,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 0.0,
+        "topic_status": 0.8,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 0.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 0.0,
+        "topic_value_tie": 0.0
+      },
+      "by_genre": {
+        "fantasy": 0.9074,
+        "mystery": 0.9074,
+        "scifi": 0.9074,
+        "slice_of_life": 0.9074
+      },
+      "by_tag": {
+        "abstain": 0.875,
+        "belief": 0.6429,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 0.0,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 0.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 0.8571,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.1802,
+      "state_brier_conf": 0.0763,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 120,
+          "mean_conf": 0.5220569550636887,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 440,
+          "mean_conf": 0.7789996823147342,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 480,
+          "mean_conf": 0.8362685320401363,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 360,
+          "mean_conf": 0.9273089162520628,
+          "accuracy": 0.8888888888888888
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.2184,
+      "prediction_brier": 0.26423,
+      "prediction_brier_raw": 0.26423,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": -0.0761,
+      "prediction_bss_vs_half": -0.0569,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 39,
+          "mean_conf": 0.03533067182579704,
+          "accuracy": 0.38461538461538464
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 11,
+          "mean_conf": 0.16062131458167409,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 10,
+          "mean_conf": 0.2485790421467821,
+          "accuracy": 0.4
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 12,
+          "mean_conf": 0.35706699667634473,
+          "accuracy": 0.4166666666666667
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 8,
+          "mean_conf": 0.44368099173937503,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 12,
+          "mean_conf": 0.5541059081201065,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 15,
+          "mean_conf": 0.6567389385459581,
+          "accuracy": 0.4666666666666667
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 11,
+          "mean_conf": 0.7553569169326857,
+          "accuracy": 0.6363636363636364
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 13,
+          "mean_conf": 0.8568472818254826,
+          "accuracy": 0.6153846153846154
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 29,
+          "mean_conf": 0.9593865919247782,
+          "accuracy": 0.7586206896551724
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1908,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 40,
+          "mean_conf": 0.075848,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 40,
+          "mean_conf": 0.334243,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.573493,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.796556,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 280,
+          "mean_conf": 0.8382871428571428,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 80,
+          "mean_conf": 0.9193655,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.26423,
+      "brier_raw": 0.26423,
+      "ece": 0.2184,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.66211,
+          "brier_raw": 0.66211,
+          "mean_prob": 0.3888,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.1362,
+          "brier_raw": 0.1362,
+          "mean_prob": 0.5223,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.18505,
+          "brier_raw": 0.18505,
+          "mean_prob": 0.5239,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.07354,
+          "brier_raw": 0.07354,
+          "mean_prob": 0.4959,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.1908
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 0,
+      "extra_examples": []
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": 0.43751,
+      "max_inflation": 0.43751,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 280,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.7143,
+      "precision_lenient": 0.8333,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 7.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 0,
+      "recovery_rate_among_wrong": 0.0,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 0.0,
+      "median_recovery_ms": null,
+      "mean_recovery_steps": 0.0,
+      "final_correct_rate_all": 0.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 38.0469,
+      "queries": 2440,
+      "cpu_ms_per_query": 15.593,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 419072.3,
+      "snapshot_gzip_bytes_mean": 30113.3,
+      "tracemalloc_peak_mb": 4.27,
+      "peak_rss_mb": 67.2
+    }
+  },
+  "multi_hypothesis": {
+    "variant": "multi_hypothesis",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 2040,
+      "accuracy": 0.9444,
+      "answerable_n": 1840,
+      "answerable_accuracy": 0.9348,
+      "answered_n": 1760,
+      "answered_accuracy": 0.9773,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 320,
+      "abstain_recall": 1.0,
+      "false_abstention_n": 80,
+      "false_abstention_rate": 0.0435,
+      "abstention_precision": 0.8,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.8889,
+      "paraphrase_accuracy": 0.9444,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 0.0,
+        "topic_status": 1.0,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 0.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 0.0,
+        "topic_value_tie": 1.0
+      },
+      "by_genre": {
+        "fantasy": 0.9444,
+        "mystery": 0.9444,
+        "scifi": 0.9444,
+        "slice_of_life": 0.9444
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 0.7857,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 0.5,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 0.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 0.9143,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1320,
+      "state_ece": 0.1588,
+      "state_brier_conf": 0.0636,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.5,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 440,
+          "mean_conf": 0.7789996823147342,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 480,
+          "mean_conf": 0.8362685320401363,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 360,
+          "mean_conf": 0.9273089162520628,
+          "accuracy": 0.8888888888888888
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.2184,
+      "prediction_brier": 0.26423,
+      "prediction_brier_raw": 0.26423,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": -0.0761,
+      "prediction_bss_vs_half": -0.0569,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 39,
+          "mean_conf": 0.03533067182579704,
+          "accuracy": 0.38461538461538464
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 11,
+          "mean_conf": 0.16062131458167409,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 10,
+          "mean_conf": 0.2485790421467821,
+          "accuracy": 0.4
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 12,
+          "mean_conf": 0.35706699667634473,
+          "accuracy": 0.4166666666666667
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 8,
+          "mean_conf": 0.44368099173937503,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 12,
+          "mean_conf": 0.5541059081201065,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 15,
+          "mean_conf": 0.6567389385459581,
+          "accuracy": 0.4666666666666667
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 11,
+          "mean_conf": 0.7553569169326857,
+          "accuracy": 0.6363636363636364
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 13,
+          "mean_conf": 0.8568472818254826,
+          "accuracy": 0.6153846153846154
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 29,
+          "mean_conf": 0.9593865919247782,
+          "accuracy": 0.7586206896551724
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1908,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 40,
+          "mean_conf": 0.075848,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 40,
+          "mean_conf": 0.334243,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.573493,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.796556,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 280,
+          "mean_conf": 0.8382871428571428,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 80,
+          "mean_conf": 0.9193655,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.26423,
+      "brier_raw": 0.26423,
+      "ece": 0.2184,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.66211,
+          "brier_raw": 0.66211,
+          "mean_prob": 0.3888,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.1362,
+          "brier_raw": 0.1362,
+          "mean_prob": 0.5223,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.18505,
+          "brier_raw": 0.18505,
+          "mean_prob": 0.5239,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.07354,
+          "brier_raw": 0.07354,
+          "mean_prob": 0.4959,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.1908
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 0,
+      "extra_examples": []
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": 0.43751,
+      "max_inflation": 0.43751,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.56134,
+          "p_wrong_after": 0.99885,
+          "inflation": 0.43751
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 320,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.625,
+      "precision_lenient": 0.7143,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 8.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 8,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 40,
+      "recovered_n": 0,
+      "recovery_rate_among_wrong": 0.0,
+      "never_wrong_n": 40,
+      "mean_recovery_ms": 0.0,
+      "median_recovery_ms": null,
+      "mean_recovery_steps": 0.0,
+      "final_correct_rate_all": 0.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 0,
+          "recovered": 0,
+          "final_correct": 0
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 45.9531,
+      "queries": 2440,
+      "cpu_ms_per_query": 18.8332,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 418062.3,
+      "snapshot_gzip_bytes_mean": 30066.0,
+      "tracemalloc_peak_mb": 4.4,
+      "peak_rss_mb": 67.2
+    }
+  },
+  "evidence_graph": {
+    "variant": "evidence_graph",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 2080,
+      "accuracy": 0.963,
+      "answerable_n": 1840,
+      "answerable_accuracy": 0.9565,
+      "answered_n": 1800,
+      "answered_accuracy": 0.9778,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 320,
+      "abstain_recall": 1.0,
+      "false_abstention_n": 40,
+      "false_abstention_rate": 0.0217,
+      "abstention_precision": 0.8889,
+      "abstention_recall": 1.0,
+      "abstention_f1": 0.9412,
+      "paraphrase_accuracy": 0.963,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 0.0,
+        "topic_status": 1.0,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 1.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 0.0,
+        "topic_value_tie": 1.0
+      },
+      "by_genre": {
+        "fantasy": 0.963,
+        "mystery": 0.963,
+        "scifi": 0.963,
+        "slice_of_life": 0.963
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 0.8571,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 0.5,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 0.5,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 0.9429,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1360,
+      "state_ece": 0.1455,
+      "state_brier_conf": 0.05,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.5,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 120,
+          "mean_conf": 0.6328843869658897,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 200,
+          "mean_conf": 0.7228007754915668,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 520,
+          "mean_conf": 0.845574811199345,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 480,
+          "mean_conf": 0.9205730273610111,
+          "accuracy": 1.0
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.0988,
+      "prediction_brier": 0.1257,
+      "prediction_brier_raw": 0.1257,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": 0.4881,
+      "prediction_bss_vs_half": 0.4972,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 19,
+          "mean_conf": 0.05255336095183247,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 13,
+          "mean_conf": 0.14221159618323712,
+          "accuracy": 0.15384615384615385
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 20,
+          "mean_conf": 0.24719575185646483,
+          "accuracy": 0.1
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 12,
+          "mean_conf": 0.33567009028277256,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 15,
+          "mean_conf": 0.4422101119141526,
+          "accuracy": 0.26666666666666666
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 18,
+          "mean_conf": 0.564881292058337,
+          "accuracy": 0.3888888888888889
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 15,
+          "mean_conf": 0.6646005558292517,
+          "accuracy": 0.7333333333333333
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 14,
+          "mean_conf": 0.7351945696759162,
+          "accuracy": 0.7857142857142857
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 13,
+          "mean_conf": 0.8468348270331643,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 21,
+          "mean_conf": 0.9448176032429697,
+          "accuracy": 1.0
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1597,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 40,
+          "mean_conf": 0.11101000000000001,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.502296,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 40,
+          "mean_conf": 0.618723,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.796556,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 360,
+          "mean_conf": 0.9288885555555555,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.1257,
+      "brier_raw": 0.1257,
+      "ece": 0.0988,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.12773,
+          "brier_raw": 0.12773,
+          "mean_prob": 0.4628,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.12327,
+          "brier_raw": 0.12327,
+          "mean_prob": 0.5339,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.17509,
+          "brier_raw": 0.17509,
+          "mean_prob": 0.516,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.07671,
+          "brier_raw": 0.07671,
+          "mean_prob": 0.4806,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.1597
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 0,
+      "extra_examples": []
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": -0.00132,
+      "max_inflation": -0.00132,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 280,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.7143,
+      "precision_lenient": 0.8333,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 7.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||空港の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||格納庫の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 7,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal_retract||魔法学院の倉庫の鍵の場所"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 40,
+      "recovery_rate_among_wrong": 0.5,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 16000.0,
+      "median_recovery_ms": 16000.0,
+      "mean_recovery_steps": 5.0,
+      "final_correct_rate_all": 0.5,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 0,
+          "final_correct": 0
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 46.0,
+      "queries": 2440,
+      "cpu_ms_per_query": 18.8525,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 424743.3,
+      "snapshot_gzip_bytes_mean": 30527.7,
+      "tracemalloc_peak_mb": 4.3,
+      "peak_rss_mb": 67.2
+    }
+  },
+  "contradiction": {
+    "variant": "contradiction",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 2160,
+      "accuracy": 1.0,
+      "answerable_n": 1840,
+      "answerable_accuracy": 1.0,
+      "answered_n": 1840,
+      "answered_accuracy": 1.0,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 320,
+      "abstain_recall": 1.0,
+      "false_abstention_n": 0,
+      "false_abstention_rate": 0.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstention_f1": 1.0,
+      "paraphrase_accuracy": 1.0,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 1.0,
+        "topic_status": 1.0,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 1.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 1.0,
+        "topic_value_tie": 1.0
+      },
+      "by_genre": {
+        "fantasy": 1.0,
+        "mystery": 1.0,
+        "scifi": 1.0,
+        "slice_of_life": 1.0
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 1.0,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 1.0,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 1.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 1.0,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.1686,
+      "state_brier_conf": 0.039,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.5,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 80,
+          "mean_conf": 0.6349631050669895,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 240,
+          "mean_conf": 0.7316842280298548,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 520,
+          "mean_conf": 0.845574811199345,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 520,
+          "mean_conf": 0.9189904867947796,
+          "accuracy": 1.0
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.0988,
+      "prediction_brier": 0.1257,
+      "prediction_brier_raw": 0.1257,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": 0.4881,
+      "prediction_bss_vs_half": 0.4972,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 19,
+          "mean_conf": 0.05255336095183247,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 13,
+          "mean_conf": 0.14221159618323712,
+          "accuracy": 0.15384615384615385
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 20,
+          "mean_conf": 0.24719575185646483,
+          "accuracy": 0.1
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 12,
+          "mean_conf": 0.33567009028277256,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 15,
+          "mean_conf": 0.4422101119141526,
+          "accuracy": 0.26666666666666666
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 18,
+          "mean_conf": 0.564881292058337,
+          "accuracy": 0.3888888888888889
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 15,
+          "mean_conf": 0.6646005558292517,
+          "accuracy": 0.7333333333333333
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 14,
+          "mean_conf": 0.7351945696759162,
+          "accuracy": 0.7857142857142857
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 13,
+          "mean_conf": 0.8468348270331643,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 21,
+          "mean_conf": 0.9448176032429697,
+          "accuracy": 1.0
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.1597,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 40,
+          "mean_conf": 0.11101000000000001,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 40,
+          "mean_conf": 0.502296,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 40,
+          "mean_conf": 0.618723,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 40,
+          "mean_conf": 0.796556,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 360,
+          "mean_conf": 0.9288885555555555,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.1257,
+      "brier_raw": 0.1257,
+      "ece": 0.0988,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.12773,
+          "brier_raw": 0.12773,
+          "mean_prob": 0.4628,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.12327,
+          "brier_raw": 0.12327,
+          "mean_prob": 0.5339,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.17509,
+          "brier_raw": 0.17509,
+          "mean_prob": 0.516,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.07671,
+          "brier_raw": 0.07671,
+          "mean_prob": 0.4806,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25,
+      "mean_prob": 0.5
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.1597
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 120,
+      "detection_rate": 1.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 40,
+      "extra_examples": [
+        {
+          "scenario_id": "dev000",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "灯台",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev001",
+          "variable": "topic:古い回路基板の本当の持ち主",
+          "existing": "作動",
+          "new": "却下",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev002",
+          "variable": "topic:いにしえの鍵の本当の持ち主",
+          "existing": "鉱山町",
+          "new": "魔法学院",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev003",
+          "variable": "topic:手作りクッキーの本当の持ち主",
+          "existing": "公園",
+          "new": "賛成",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev004",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "峠",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        }
+      ]
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": -0.00132,
+      "max_inflation": -0.00132,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 240,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.8333,
+      "precision_lenient": 1.0,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 6.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 80,
+      "recovery_rate_among_wrong": 1.0,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 38000.0,
+      "median_recovery_ms": 38000.0,
+      "mean_recovery_steps": 3.0,
+      "final_correct_rate_all": 1.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 44.8906,
+      "queries": 2440,
+      "cpu_ms_per_query": 18.3978,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 425881.3,
+      "snapshot_gzip_bytes_mean": 30564.3,
+      "tracemalloc_peak_mb": 4.36,
+      "peak_rss_mb": 67.2
+    }
+  },
+  "calibrated": {
+    "variant": "calibrated",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 2160,
+      "accuracy": 1.0,
+      "answerable_n": 1840,
+      "answerable_accuracy": 1.0,
+      "answered_n": 1840,
+      "answered_accuracy": 1.0,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 320,
+      "abstain_recall": 1.0,
+      "false_abstention_n": 0,
+      "false_abstention_rate": 0.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstention_f1": 1.0,
+      "paraphrase_accuracy": 1.0,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 1.0,
+        "topic_status": 1.0,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 1.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 1.0,
+        "topic_value_tie": 1.0
+      },
+      "by_genre": {
+        "fantasy": 1.0,
+        "mystery": 1.0,
+        "scifi": 1.0,
+        "slice_of_life": 1.0
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 1.0,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 1.0,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 1.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 1.0,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.01,
+      "state_brier_conf": 0.0001,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 1400,
+          "mean_conf": 0.99,
+          "accuracy": 1.0
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.0571,
+      "prediction_brier": 0.11762,
+      "prediction_brier_raw": 0.1257,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": 0.521,
+      "prediction_bss_vs_half": 0.5295,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 34,
+          "mean_conf": 0.03172917274401821,
+          "accuracy": 0.058823529411764705
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 22,
+          "mean_conf": 0.13932614738896068,
+          "accuracy": 0.13636363636363635
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 8,
+          "mean_conf": 0.2340041499896916,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 11,
+          "mean_conf": 0.33511906412057296,
+          "accuracy": 0.18181818181818182
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 6,
+          "mean_conf": 0.419425211314242,
+          "accuracy": 0.5
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 16,
+          "mean_conf": 0.5499196384703339,
+          "accuracy": 0.375
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 8,
+          "mean_conf": 0.6557782443129547,
+          "accuracy": 0.625
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 15,
+          "mean_conf": 0.7451044265822798,
+          "accuracy": 0.7333333333333333
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 11,
+          "mean_conf": 0.8493489506969641,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 29,
+          "mean_conf": 0.9666545863464724,
+          "accuracy": 1.0
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.01,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 120,
+          "mean_conf": 0.01,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 400,
+          "mean_conf": 0.99,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.11762,
+      "brier_raw": 0.1257,
+      "ece": 0.0571,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.11329,
+          "brier_raw": 0.12773,
+          "mean_prob": 0.4233,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.11808,
+          "brier_raw": 0.12327,
+          "mean_prob": 0.5046,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.17879,
+          "brier_raw": 0.17509,
+          "mean_prob": 0.4882,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.06033,
+          "brier_raw": 0.07671,
+          "mean_prob": 0.4543,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25378,
+      "mean_prob": 0.4385
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.01
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 120,
+      "detection_rate": 1.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 40,
+      "extra_examples": [
+        {
+          "scenario_id": "dev000",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "灯台",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev001",
+          "variable": "topic:古い回路基板の本当の持ち主",
+          "existing": "作動",
+          "new": "却下",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev002",
+          "variable": "topic:いにしえの鍵の本当の持ち主",
+          "existing": "鉱山町",
+          "new": "魔法学院",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev003",
+          "variable": "topic:手作りクッキーの本当の持ち主",
+          "existing": "公園",
+          "new": "賛成",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev004",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "峠",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        }
+      ]
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": -0.00132,
+      "max_inflation": -0.00132,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 200,
+      "recall": 0.8333,
+      "emitted": 240,
+      "matched_emitted": 200,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.8333,
+      "precision_lenient": 1.0,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 6.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 6,
+          "labels_hit": 5,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 80,
+      "recovery_rate_among_wrong": 1.0,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 38000.0,
+      "median_recovery_ms": 38000.0,
+      "mean_recovery_steps": 3.0,
+      "final_correct_rate_all": 1.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 47.0469,
+      "queries": 2440,
+      "cpu_ms_per_query": 19.2815,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 425878.3,
+      "snapshot_gzip_bytes_mean": 30569.7,
+      "tracemalloc_peak_mb": 4.38,
+      "peak_rss_mb": 67.2
+    }
+  },
+  "full": {
+    "variant": "full",
+    "split": "dev",
+    "qa": {
+      "n": 2160,
+      "correct": 2160,
+      "accuracy": 1.0,
+      "answerable_n": 1840,
+      "answerable_accuracy": 1.0,
+      "answered_n": 1840,
+      "answered_accuracy": 1.0,
+      "abstain_gold_n": 320,
+      "abstain_gold_correct": 320,
+      "abstain_recall": 1.0,
+      "false_abstention_n": 0,
+      "false_abstention_rate": 0.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "abstention_f1": 1.0,
+      "paraphrase_accuracy": 1.0,
+      "paraphrase_n": 2160,
+      "by_qtype": {
+        "causal_common": 1.0,
+        "causal_goal": 1.0,
+        "causal_indirect": 1.0,
+        "causal_necessary": 1.0,
+        "causal_pair": 1.0,
+        "causal_pair_decoy": 1.0,
+        "causal_pair_held": 1.0,
+        "causal_pair_refuted": 1.0,
+        "causal_sufficient": 1.0,
+        "causal_sufficient_refuted": 1.0,
+        "causal_why": 1.0,
+        "emotion_current": 1.0,
+        "foreshadow_payoff": 1.0,
+        "issue_open": 1.0,
+        "issue_resolution": 1.0,
+        "location_current": 1.0,
+        "location_delayed_after": 1.0,
+        "location_delayed_before": 1.0,
+        "location_expired_missing": 1.0,
+        "location_future_after": 1.0,
+        "location_future_missing": 1.0,
+        "location_initial": 1.0,
+        "member_of": 1.0,
+        "order_earlier": 1.0,
+        "order_later": 1.0,
+        "possession_initial": 1.0,
+        "possession_object_current": 1.0,
+        "possession_owner_current": 1.0,
+        "prediction_initial": 1.0,
+        "prediction_latest": 1.0,
+        "prediction_outcome": 1.0,
+        "relation_category": 1.0,
+        "relation_yes": 1.0,
+        "retracted_content": 1.0,
+        "topic_status": 1.0,
+        "topic_value_action": 1.0,
+        "topic_value_confirmed": 1.0,
+        "topic_value_dedup": 1.0,
+        "topic_value_inferred": 1.0,
+        "topic_value_observation": 1.0,
+        "topic_value_observed": 1.0,
+        "topic_value_retracted": 1.0,
+        "topic_value_tie": 1.0
+      },
+      "by_genre": {
+        "fantasy": 1.0,
+        "mystery": 1.0,
+        "scifi": 1.0,
+        "slice_of_life": 1.0
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 1.0,
+        "causal": 1.0,
+        "common_cause": 1.0,
+        "condition": 1.0,
+        "contradiction": 1.0,
+        "delayed": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "indirect": 1.0,
+        "noise_probe": 1.0,
+        "prediction": 1.0,
+        "refuted": 1.0,
+        "state": 1.0,
+        "temporal_decoy": 1.0
+      }
+    },
+    "calibration": {
+      "state_n": 1400,
+      "state_ece": 0.01,
+      "state_brier_conf": 0.0001,
+      "state_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 1400,
+          "mean_conf": 0.99,
+          "accuracy": 1.0
+        }
+      ],
+      "prediction_n": 160,
+      "prediction_ece": 0.0571,
+      "prediction_brier": 0.11762,
+      "prediction_brier_raw": 0.1257,
+      "prediction_brier_prior_baseline": 0.24554,
+      "prediction_brier_half_baseline": 0.25,
+      "prediction_bss_vs_prior": 0.521,
+      "prediction_bss_vs_half": 0.5295,
+      "prediction_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 34,
+          "mean_conf": 0.03172917274401821,
+          "accuracy": 0.058823529411764705
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 22,
+          "mean_conf": 0.13932614738896068,
+          "accuracy": 0.13636363636363635
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 8,
+          "mean_conf": 0.2340041499896916,
+          "accuracy": 0.25
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 11,
+          "mean_conf": 0.33511906412057296,
+          "accuracy": 0.18181818181818182
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 6,
+          "mean_conf": 0.419425211314242,
+          "accuracy": 0.5
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 16,
+          "mean_conf": 0.5499196384703339,
+          "accuracy": 0.375
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 8,
+          "mean_conf": 0.6557782443129547,
+          "accuracy": 0.625
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 15,
+          "mean_conf": 0.7451044265822798,
+          "accuracy": 0.7333333333333333
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 11,
+          "mean_conf": 0.8493489506969641,
+          "accuracy": 1.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 29,
+          "mean_conf": 0.9666545863464724,
+          "accuracy": 1.0
+        }
+      ],
+      "causal_n": 520,
+      "causal_ece": 0.01,
+      "causal_reliability": [
+        {
+          "bin": 0,
+          "lo": 0.0,
+          "hi": 0.1,
+          "count": 120,
+          "mean_conf": 0.01,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 1,
+          "lo": 0.1,
+          "hi": 0.2,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 2,
+          "lo": 0.2,
+          "hi": 0.3,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 3,
+          "lo": 0.3,
+          "hi": 0.4,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 4,
+          "lo": 0.4,
+          "hi": 0.5,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 5,
+          "lo": 0.5,
+          "hi": 0.6,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 6,
+          "lo": 0.6,
+          "hi": 0.7,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 7,
+          "lo": 0.7,
+          "hi": 0.8,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 8,
+          "lo": 0.8,
+          "hi": 0.9,
+          "count": 0,
+          "mean_conf": 0.0,
+          "accuracy": 0.0
+        },
+        {
+          "bin": 9,
+          "lo": 0.9,
+          "hi": 1.0,
+          "count": 400,
+          "mean_conf": 0.99,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "forecast": {
+      "n": 160,
+      "brier": 0.11762,
+      "brier_raw": 0.1257,
+      "ece": 0.0571,
+      "by_stress": {
+        "misleading_echo": {
+          "n": 40,
+          "brier": 0.11329,
+          "brier_raw": 0.12773,
+          "mean_prob": 0.4233,
+          "mean_y": 0.425
+        },
+        "none": {
+          "n": 40,
+          "brier": 0.11808,
+          "brier_raw": 0.12327,
+          "mean_prob": 0.5046,
+          "mean_y": 0.5
+        },
+        "stale_noise": {
+          "n": 40,
+          "brier": 0.17879,
+          "brier_raw": 0.17509,
+          "mean_prob": 0.4882,
+          "mean_y": 0.45
+        },
+        "true_echo": {
+          "n": 40,
+          "brier": 0.06033,
+          "brier_raw": 0.07671,
+          "mean_prob": 0.4543,
+          "mean_y": 0.475
+        }
+      }
+    },
+    "forecast_early_missing_info": {
+      "n": 40,
+      "brier": 0.25378,
+      "mean_prob": 0.4385
+    },
+    "causal": {
+      "true_edges": 400,
+      "asserted": 400,
+      "tp": 400,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "held_decoy_abstention_rate": 1.0,
+      "refuted_correct_rate": 1.0,
+      "causal_ece": 0.01
+    },
+    "retrieval": {
+      "n": 80,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "by_kind": {
+        "entity_link": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 0.5
+        },
+        "lexical": {
+          "n": 40,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "all_visible": true
+    },
+    "contradiction": {
+      "planted": 120,
+      "detected": 120,
+      "detection_rate": 1.0,
+      "legit_transitions": 280,
+      "false_alarm_count": 0,
+      "false_alarm_rate": 0.0,
+      "extra_records": 40,
+      "extra_examples": [
+        {
+          "scenario_id": "dev000",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "灯台",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev001",
+          "variable": "topic:古い回路基板の本当の持ち主",
+          "existing": "作動",
+          "new": "却下",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev002",
+          "variable": "topic:いにしえの鍵の本当の持ち主",
+          "existing": "鉱山町",
+          "new": "魔法学院",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev003",
+          "variable": "topic:手作りクッキーの本当の持ち主",
+          "existing": "公園",
+          "new": "賛成",
+          "resolution": "revised_to_new"
+        },
+        {
+          "scenario_id": "dev004",
+          "variable": "topic:光る砂の本当の持ち主",
+          "existing": "峠",
+          "new": "開放中",
+          "resolution": "revised_to_new"
+        }
+      ]
+    },
+    "duplicate_evidence": {
+      "n": 40,
+      "mean_p_wrong_inflation": -0.00132,
+      "max_inflation": -0.00132,
+      "examples": [
+        {
+          "qid": "dev000_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev001_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        },
+        {
+          "qid": "dev002_dup_probe",
+          "p_wrong_before": 0.65303,
+          "p_wrong_after": 0.65172,
+          "inflation": -0.00132
+        }
+      ]
+    },
+    "deliberation": {
+      "labels": 240,
+      "matched": 240,
+      "recall": 1.0,
+      "emitted": 280,
+      "matched_emitted": 240,
+      "legit_extra_allowed": 40,
+      "precision_strict": 0.8571,
+      "precision_lenient": 1.0,
+      "by_type": {
+        "cannot_judge_yet": {
+          "labels": 80,
+          "matched": 80,
+          "recall": 1.0
+        },
+        "earlier_prediction_wrong": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "possible_concealment": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "related_to_previous_event": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        },
+        "statement_action_contradiction": {
+          "labels": 40,
+          "matched": 40,
+          "recall": 1.0
+        }
+      },
+      "channel_completeness": 1.0,
+      "spoiler_unsafe": 0,
+      "mean_candidates": 7.0,
+      "scenarios": [
+        {
+          "scenario_id": "dev000",
+          "candidates": 7,
+          "labels_hit": 6,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|コハル|神社の門の状態|施錠中|旧港"
+            },
+            {
+              "type": "earlier_prediction_wrong",
+              "target": "prediction_error|dev000_predB0"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|シオリ|美術館友の会の会合の可否|開放中|灯台"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-14025eb2eafe"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev000_hint1|dev000_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:商店街の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev000_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev001",
+          "candidates": 7,
+          "labels_hit": 6,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|セナ|地下プラントの門の状態|実験棟|却下"
+            },
+            {
+              "type": "earlier_prediction_wrong",
+              "target": "prediction_error|dev001_predB0"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|イオ|航行委員会の会合の可否|発電ブロック|実験棟"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-75783b2fe564"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev001_hint1|dev001_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:観測デッキの橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev001_hint1"
+            }
+          ]
+        },
+        {
+          "scenario_id": "dev002",
+          "candidates": 7,
+          "labels_hit": 6,
+          "labels_total": 6,
+          "extra": 1,
+          "raw": [
+            {
+              "type": "statement_action_contradiction",
+              "target": "stmt_action|ミレ|風の谷の門の状態|湖の塔|王都"
+            },
+            {
+              "type": "earlier_prediction_wrong",
+              "target": "prediction_error|dev002_predB0"
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|ルーン|鉱山ギルドの会合の可否|古戦場|味方"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-035747493e92"
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|dev002_hint1|dev002_related_new"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:古戦場の橋の点検結果"
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:dev002_hint1"
+            }
+          ]
+        }
+      ]
+    },
+    "recovery": {
+      "n_probes": 80,
+      "wrong_onset_n": 80,
+      "recovered_n": 80,
+      "recovery_rate_among_wrong": 1.0,
+      "never_wrong_n": 0,
+      "mean_recovery_ms": 38000.0,
+      "median_recovery_ms": 38000.0,
+      "mean_recovery_steps": 3.0,
+      "final_correct_rate_all": 1.0,
+      "by_kind": {
+        "duplicate_echo": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        },
+        "retraction": {
+          "n": 40,
+          "wrong_onset": 40,
+          "recovered": 40,
+          "final_correct": 40
+        }
+      }
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 80,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 43.25,
+      "queries": 2440,
+      "cpu_ms_per_query": 17.7254,
+      "events": 6040,
+      "snapshot_json_bytes_mean": 425872.3,
+      "snapshot_gzip_bytes_mean": 30564.0,
+      "tracemalloc_peak_mb": 4.45,
+      "peak_rss_mb": 67.2
+    }
+  }
+}

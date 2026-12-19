@@ -1,0 +1,72 @@
+{
+  "compiled": true,
+  "suite": {
+    "passed": 44,
+    "failed": 0,
+    "ok": true,
+    "summary": "JAVA_TEST_SUMMARY passed=44 failed=0",
+    "failures": []
+  },
+  "parity": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "belief_probes",
+        "ok": true,
+        "n": 30,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "causal_edges",
+        "ok": true,
+        "n": 13,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "forecasts",
+        "ok": true,
+        "n": 5,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "predictions",
+        "ok": true,
+        "n": 5,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "foresight",
+        "ok": true,
+        "n": 1,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "deliberation_targets",
+        "ok": true,
+        "n": 7,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "retrieval",
+        "ok": true,
+        "n": 1,
+        "diffs": 0,
+        "examples": []
+      },
+      {
+        "name": "summary",
+        "ok": true,
+        "n": 3,
+        "diffs": 0,
+        "examples": []
+      }
+    ]
+  },
+  "compile_output_tail": ""
+}

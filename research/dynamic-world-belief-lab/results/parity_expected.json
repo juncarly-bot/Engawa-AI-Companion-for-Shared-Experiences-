@@ -1,0 +1,646 @@
+{
+  "variant": "full",
+  "belief_probes": [
+    {
+      "variable": "topic:旧港の橋の点検結果",
+      "now_ms": 220000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.5047646,
+      "duplicate_count": 0,
+      "map_value": "旧港",
+      "posterior": {
+        "旧港": 0.5047646,
+        "開催": 0.4952354
+      }
+    },
+    {
+      "variable": "topic:旧港の橋の点検結果",
+      "now_ms": 400000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.5038701,
+      "duplicate_count": 0,
+      "map_value": "旧港",
+      "posterior": {
+        "旧港": 0.5038701,
+        "開催": 0.4961299
+      }
+    },
+    {
+      "variable": "topic:青い栞の本当の持ち主",
+      "now_ms": 151000,
+      "value": "灯台",
+      "status": "observed",
+      "confidence": 0.65303478,
+      "duplicate_count": 0,
+      "map_value": "灯台",
+      "posterior": {
+        "灯台": 0.65303478,
+        "開放中": 0.34696522
+      }
+    },
+    {
+      "variable": "topic:青い栞の本当の持ち主",
+      "now_ms": 159000,
+      "value": "灯台",
+      "status": "observed",
+      "confidence": 0.65171542,
+      "duplicate_count": 4,
+      "map_value": "灯台",
+      "posterior": {
+        "灯台": 0.65171542,
+        "開放中": 0.34828458
+      }
+    },
+    {
+      "variable": "topic:青い栞の本当の持ち主",
+      "now_ms": 180000,
+      "value": "開放中",
+      "status": "confirmed_fact",
+      "confidence": 0.94516989,
+      "duplicate_count": 4,
+      "map_value": "開放中",
+      "posterior": {
+        "灯台": 0.05483011,
+        "開放中": 0.94516989
+      }
+    },
+    {
+      "variable": "topic:青い栞の本当の持ち主",
+      "now_ms": 260000,
+      "value": "開放中",
+      "status": "confirmed_fact",
+      "confidence": 0.93059001,
+      "duplicate_count": 4,
+      "map_value": "開放中",
+      "posterior": {
+        "灯台": 0.06940999,
+        "開放中": 0.93059001
+      }
+    },
+    {
+      "variable": "topic:海岸の倉庫の鍵の場所",
+      "now_ms": 180000,
+      "value": "峠",
+      "status": "observed",
+      "confidence": 0.6635574,
+      "duplicate_count": 0,
+      "map_value": "峠",
+      "posterior": {
+        "峠": 0.6635574,
+        "開催": 0.3364426
+      }
+    },
+    {
+      "variable": "topic:海岸の倉庫の鍵の場所",
+      "now_ms": 220000,
+      "value": "開催",
+      "status": "observed",
+      "confidence": 0.82206832,
+      "duplicate_count": 0,
+      "map_value": "開催",
+      "posterior": {
+        "__unknown__": 0.17793168,
+        "開催": 0.82206832
+      }
+    },
+    {
+      "variable": "topic:海岸の倉庫の鍵の場所",
+      "now_ms": 400000,
+      "value": "開催",
+      "status": "observed",
+      "confidence": 0.77610149,
+      "duplicate_count": 0,
+      "map_value": "開催",
+      "posterior": {
+        "__unknown__": 0.22389851,
+        "開催": 0.77610149
+      }
+    },
+    {
+      "variable": "topic:灯台の催しの場所",
+      "now_ms": 260000,
+      "value": "美術館",
+      "status": "confirmed_fact",
+      "confidence": 0.95263071,
+      "duplicate_count": 0,
+      "map_value": "美術館",
+      "posterior": {
+        "__unknown__": 0.04736929,
+        "美術館": 0.95263071
+      }
+    },
+    {
+      "variable": "topic:銀の鈴の保管場所",
+      "now_ms": 260000,
+      "value": "施錠中",
+      "status": "observed",
+      "confidence": 0.81173331,
+      "duplicate_count": 0,
+      "map_value": "施錠中",
+      "posterior": {
+        "__unknown__": 0.18826669,
+        "施錠中": 0.81173331
+      }
+    },
+    {
+      "variable": "topic:ヨルの来訪理由",
+      "now_ms": 260000,
+      "value": "美術館",
+      "status": "inferred",
+      "confidence": 0.63496311,
+      "duplicate_count": 0,
+      "map_value": "美術館",
+      "posterior": {
+        "__unknown__": 0.36503689,
+        "美術館": 0.63496311
+      }
+    },
+    {
+      "variable": "topic:虹色のガラスのうわさの出所",
+      "now_ms": 260000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.0,
+      "duplicate_count": 0,
+      "map_value": null,
+      "posterior": {}
+    },
+    {
+      "variable": "topic:灯台の催しの場所",
+      "now_ms": 400000,
+      "value": "美術館",
+      "status": "confirmed_fact",
+      "confidence": 0.92777932,
+      "duplicate_count": 0,
+      "map_value": "美術館",
+      "posterior": {
+        "__unknown__": 0.07222068,
+        "美術館": 0.92777932
+      }
+    },
+    {
+      "variable": "topic:銀の鈴の保管場所",
+      "now_ms": 400000,
+      "value": "施錠中",
+      "status": "observed",
+      "confidence": 0.77610149,
+      "duplicate_count": 0,
+      "map_value": "施錠中",
+      "posterior": {
+        "__unknown__": 0.22389851,
+        "施錠中": 0.77610149
+      }
+    },
+    {
+      "variable": "topic:ヨルの来訪理由",
+      "now_ms": 400000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.61559735,
+      "duplicate_count": 0,
+      "map_value": "美術館",
+      "posterior": {
+        "__unknown__": 0.38440265,
+        "美術館": 0.61559735
+      }
+    },
+    {
+      "variable": "topic:虹色のガラスのうわさの出所",
+      "now_ms": 400000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.0,
+      "duplicate_count": 0,
+      "map_value": null,
+      "posterior": {}
+    },
+    {
+      "variable": "topic:美術館の門の状態",
+      "now_ms": 400000,
+      "value": "灯台",
+      "status": "observed",
+      "confidence": 0.83631167,
+      "duplicate_count": 0,
+      "map_value": "灯台",
+      "posterior": {
+        "__unknown__": 0.16368833,
+        "灯台": 0.83631167
+      }
+    },
+    {
+      "variable": "topic:美術館友の会の会合の可否",
+      "now_ms": 400000,
+      "value": "神社",
+      "status": "observed",
+      "confidence": 0.83114785,
+      "duplicate_count": 0,
+      "map_value": "神社",
+      "posterior": {
+        "__unknown__": 0.16885215,
+        "神社": 0.83114785
+      }
+    },
+    {
+      "variable": "location:アキ",
+      "now_ms": 130000,
+      "value": "旧港",
+      "status": "observed",
+      "confidence": 0.90214503,
+      "duplicate_count": 0,
+      "map_value": "旧港",
+      "posterior": {
+        "__unknown__": 0.09785497,
+        "旧港": 0.90214503
+      }
+    },
+    {
+      "variable": "location:リク",
+      "now_ms": 260000,
+      "value": "旧港",
+      "status": "observed",
+      "confidence": 0.84078579,
+      "duplicate_count": 0,
+      "map_value": "旧港",
+      "posterior": {
+        "__unknown__": 0.15921421,
+        "旧港": 0.84078579
+      }
+    },
+    {
+      "variable": "location:リク",
+      "now_ms": 370000,
+      "value": "海岸",
+      "status": "observed",
+      "confidence": 0.85317476,
+      "duplicate_count": 0,
+      "map_value": "海岸",
+      "posterior": {
+        "__unknown__": 0.14682524,
+        "海岸": 0.85317476
+      }
+    },
+    {
+      "variable": "location:ヒナ",
+      "now_ms": 320000,
+      "value": null,
+      "status": "unresolved",
+      "confidence": 0.0,
+      "duplicate_count": 0,
+      "map_value": null,
+      "posterior": {}
+    },
+    {
+      "variable": "location:ヒナ",
+      "now_ms": 380000,
+      "value": "灯台",
+      "status": "observed",
+      "confidence": 0.84543211,
+      "duplicate_count": 0,
+      "map_value": "灯台",
+      "posterior": {
+        "__unknown__": 0.15456789,
+        "灯台": 0.84543211
+      }
+    },
+    {
+      "variable": "location:ヨル",
+      "now_ms": 860000,
+      "value": "美術館",
+      "status": "observed",
+      "confidence": 0.86089994,
+      "duplicate_count": 0,
+      "map_value": "美術館",
+      "posterior": {
+        "__unknown__": 0.13910006,
+        "美術館": 0.86089994
+      }
+    },
+    {
+      "variable": "emotion:アキ",
+      "now_ms": 250000,
+      "value": "心配",
+      "status": "observed",
+      "confidence": 0.82484381,
+      "duplicate_count": 0,
+      "map_value": "心配",
+      "posterior": {
+        "__unknown__": 0.17515619,
+        "心配": 0.82484381
+      }
+    },
+    {
+      "variable": "possession:銀の鈴",
+      "now_ms": 250000,
+      "value": "リク",
+      "status": "observed",
+      "confidence": 0.888205,
+      "duplicate_count": 0,
+      "map_value": "リク",
+      "posterior": {
+        "__unknown__": 0.111795,
+        "リク": 0.888205
+      }
+    },
+    {
+      "variable": "member_of:アキ",
+      "now_ms": 250000,
+      "value": "美術館友の会",
+      "status": "observed",
+      "confidence": 0.78110994,
+      "duplicate_count": 0,
+      "map_value": "美術館友の会",
+      "posterior": {
+        "__unknown__": 0.21889006,
+        "美術館友の会": 0.78110994
+      }
+    },
+    {
+      "variable": "relation:アキ|リク",
+      "now_ms": 200000,
+      "value": "cooperates",
+      "status": "observed",
+      "confidence": 0.70409974,
+      "duplicate_count": 0,
+      "map_value": "cooperates",
+      "posterior": {
+        "__unknown__": 0.29590026,
+        "cooperates": 0.70409974
+      }
+    },
+    {
+      "variable": "relation:アキ|リク",
+      "now_ms": 420000,
+      "value": "conflicts",
+      "status": "observed",
+      "confidence": 0.7143971,
+      "duplicate_count": 0,
+      "map_value": "conflicts",
+      "posterior": {
+        "__unknown__": 0.2856029,
+        "conflicts": 0.7143971
+      }
+    }
+  ],
+  "causal_edges": [
+    {
+      "cause": "アキが現場を離れた",
+      "effect": "ヒナが計画を止めた",
+      "status": "supported",
+      "posterior": 0.920835,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "アキが現場を離れた",
+      "effect": "リクが証言を変えた",
+      "status": "supported",
+      "posterior": 0.907919,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "ヨルが道具を貸した",
+      "effect": "天候が急変した",
+      "status": "candidate",
+      "posterior": 0.502296,
+      "asserted": false,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "refuted"
+    },
+    {
+      "cause": "リクが約束を破った",
+      "effect": "ヒナが記録を消した",
+      "status": "supported",
+      "posterior": 0.930839,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "supported_candidate",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "リクが証言を変えた",
+      "effect": "ヒナが計画を止めた",
+      "status": "candidate",
+      "posterior": 0.618723,
+      "asserted": false,
+      "confounded": true,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "妹を探すため",
+      "effect": "アキが旧港へ向かった",
+      "status": "stated_goal",
+      "posterior": 0.796556,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "海岸の警報が鳴った",
+      "effect": "銀の鈴が隠された",
+      "status": "supported",
+      "posterior": 0.918276,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "海岸の道が塞がれた",
+      "effect": "峠で混乱が起きた",
+      "status": "refuted",
+      "posterior": 0.11101,
+      "asserted": false,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "refuted"
+    },
+    {
+      "cause": "灯台の橋が崩れた",
+      "effect": "旧港で停電が起きた",
+      "status": "supported",
+      "posterior": 0.955057,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "美術館の予定が変更された",
+      "effect": "アキが依頼を引き受けた",
+      "status": "supported",
+      "posterior": 0.974315,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "supported_candidate"
+    },
+    {
+      "cause": "美術館の門が施錠された",
+      "effect": "銀の鈴が隠された",
+      "status": "supported",
+      "posterior": 0.919928,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "虹色のガラスが壊れた",
+      "effect": "鉄の指輪が盗まれた",
+      "status": "supported",
+      "posterior": 0.927129,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    },
+    {
+      "cause": "青い栞が見つかった",
+      "effect": "虹色のガラスが壊れた",
+      "status": "supported",
+      "posterior": 0.905699,
+      "asserted": true,
+      "confounded": false,
+      "necessary": "unknown",
+      "sufficient": "unknown"
+    }
+  ],
+  "forecasts": [
+    {
+      "pid": "test000:f1",
+      "now_ms": 480000,
+      "prob": 0.97498245,
+      "raw_prob": 0.97498245,
+      "resolved": false,
+      "revision_count": 2,
+      "independent_n": 3
+    },
+    {
+      "pid": "test000:f2",
+      "now_ms": 480000,
+      "prob": 0.89239188,
+      "raw_prob": 0.89239188,
+      "resolved": false,
+      "revision_count": 3,
+      "independent_n": 4
+    },
+    {
+      "pid": "test000:f3",
+      "now_ms": 480000,
+      "prob": 0.81847049,
+      "raw_prob": 0.81847049,
+      "resolved": false,
+      "revision_count": 2,
+      "independent_n": 3
+    },
+    {
+      "pid": "test000:f4",
+      "now_ms": 480000,
+      "prob": 0.82784868,
+      "raw_prob": 0.82784868,
+      "resolved": false,
+      "revision_count": 4,
+      "independent_n": 4
+    },
+    {
+      "pid": "test000:f1",
+      "now_ms": 20000,
+      "prob": 0.5,
+      "raw_prob": 0.5,
+      "resolved": false,
+      "revision_count": 2,
+      "independent_n": 0
+    }
+  ],
+  "predictions": [
+    {
+      "predictor": "A",
+      "now_ms": 300000,
+      "which": "initial",
+      "prediction_id": null,
+      "proposition": null,
+      "status": null,
+      "actual": null,
+      "brier": null,
+      "probability": null
+    },
+    {
+      "predictor": "A",
+      "now_ms": 300000,
+      "which": "latest",
+      "prediction_id": null,
+      "proposition": null,
+      "status": null,
+      "actual": null,
+      "brier": null,
+      "probability": null
+    },
+    {
+      "predictor": "B",
+      "now_ms": 300000,
+      "which": "initial",
+      "prediction_id": null,
+      "proposition": null,
+      "status": null,
+      "actual": null,
+      "brier": null,
+      "probability": null
+    },
+    {
+      "predictor": "B",
+      "now_ms": 300000,
+      "which": "latest",
+      "prediction_id": null,
+      "proposition": null,
+      "status": null,
+      "actual": null,
+      "brier": null,
+      "probability": null
+    },
+    {
+      "predictor": "B",
+      "now_ms": 400000,
+      "which": "latest",
+      "prediction_id": null,
+      "proposition": null,
+      "status": null,
+      "actual": null,
+      "brier": null,
+      "probability": null
+    }
+  ],
+  "foresight": {
+    "open_hint_texts": [
+      "灯台の奇妙な物音"
+    ],
+    "resolved_text": "風で古い鐘が鳴っていた"
+  },
+  "deliberation_targets": [
+    "cannot_judge_yet :: cannot_judge_causal|*",
+    "cannot_judge_yet :: cannot_judge_hint|q:test000_hint1",
+    "cannot_judge_yet :: cannot_judge|topic:旧港の橋の点検結果",
+    "earlier_prediction_wrong :: prediction_error|test000_predB0",
+    "possible_concealment :: conceal|ヒナ|美術館友の会の会合の可否|海岸|神社",
+    "related_to_previous_event :: related|test000_hint1|test000_related_new",
+    "statement_action_contradiction :: stmt_action|アキ|美術館の門の状態|開催|灯台"
+  ],
+  "retrieval": {
+    "top1": "test000_payoff1",
+    "gold_in_top10": true
+  },
+  "summary": {
+    "error_count_400000": 1,
+    "event_count": 151,
+    "graph_nodes": 151
+  }
+}

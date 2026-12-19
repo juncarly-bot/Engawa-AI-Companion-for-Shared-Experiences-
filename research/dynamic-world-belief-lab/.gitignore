@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.class
+java/build/
+java/classes/
+.pytest_cache/
+.mypy_cache/
+*.db
+*.db-wal
+*.db-shm

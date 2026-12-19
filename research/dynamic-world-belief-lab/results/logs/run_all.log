@@ -1,0 +1,37 @@
+[2026-12-19 11:56:48] === synthetic benchmark start ===
+[2026-12-19 12:09:14] === synthetic benchmark done ===
+[2026-12-19 12:09:14] === stage7 replay start ===
+[2026-12-19 12:09:15] stage7: fitting calibrator on Stage-7 dev (raw contradiction variant)
+[2026-12-19 12:09:19] stage7: rule_graph test acc=1.0 paraphrase=1.0 ece=0.0893 leaks=0 guard=0
+[2026-12-19 12:09:21] stage7: bayes test acc=1.0 paraphrase=1.0 ece=0.1361 leaks=0 guard=0
+[2026-12-19 12:09:23] stage7: bayes_decay test acc=1.0 paraphrase=1.0 ece=0.1512 leaks=0 guard=0
+[2026-12-19 12:09:25] stage7: multi_hypothesis test acc=1.0 paraphrase=1.0 ece=0.1512 leaks=0 guard=0
+[2026-12-19 12:09:27] stage7: evidence_graph test acc=1.0 paraphrase=1.0 ece=0.1293 leaks=0 guard=0
+[2026-12-19 12:09:29] stage7: contradiction test acc=1.0 paraphrase=1.0 ece=0.1293 leaks=0 guard=0
+[2026-12-19 12:09:31] stage7: calibrated test acc=1.0 paraphrase=1.0 ece=0.018 leaks=0 guard=0
+[2026-12-19 12:09:33] stage7: full test acc=1.0 paraphrase=1.0 ece=0.018 leaks=0 guard=0
+[2026-12-19 12:09:33] === aozora start ===
+[2026-12-19 12:09:33] aozora: bm25 acc=0.85 abstainR=0.7 paraphrase=0.85 leaks=0 cpu_ms=2.0833
+[2026-12-19 12:09:34] aozora: rule_graph acc=0.85 abstainR=0.7 paraphrase=0.85 leaks=0 cpu_ms=2.3438
+[2026-12-19 12:09:34] aozora: bayes acc=0.9 abstainR=0.9 paraphrase=0.9 leaks=0 cpu_ms=1.8229
+[2026-12-19 12:09:34] aozora: bayes_decay acc=0.9 abstainR=0.9 paraphrase=0.9 leaks=0 cpu_ms=2.3438
+[2026-12-19 12:09:34] aozora: multi_hypothesis acc=0.9333 abstainR=1.0 paraphrase=0.9333 leaks=0 cpu_ms=2.3438
+[2026-12-19 12:09:34] aozora: evidence_graph acc=1.0 abstainR=1.0 paraphrase=1.0 leaks=0 cpu_ms=1.8229
+[2026-12-19 12:09:34] aozora: contradiction acc=1.0 abstainR=1.0 paraphrase=1.0 leaks=0 cpu_ms=1.8229
+[2026-12-19 12:09:34] aozora: calibrated acc=1.0 abstainR=1.0 paraphrase=1.0 leaks=0 cpu_ms=2.0833
+[2026-12-19 12:09:35] aozora: full acc=1.0 abstainR=1.0 paraphrase=1.0 leaks=0 cpu_ms=2.8646
+[2026-12-19 12:09:35] === long-video start ===
+[2026-12-19 12:09:35] longvideo: bm25 teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.3983
+[2026-12-19 12:09:36] longvideo: rule_graph teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.5436
+[2026-12-19 12:09:37] longvideo: bayes teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.689
+[2026-12-19 12:09:37] longvideo: bayes_decay teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.5436
+[2026-12-19 12:09:38] longvideo: multi_hypothesis teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.3983
+[2026-12-19 12:09:38] longvideo: evidence_graph teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.5436
+[2026-12-19 12:09:39] longvideo: contradiction teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.689
+[2026-12-19 12:09:40] longvideo: calibrated teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.8343
+[2026-12-19 12:09:40] longvideo: full teacher_cov=0.5 asserted=0 held=0 hints=1 leaks=0 cpu_ms/event=2.689
+[2026-12-19 12:09:40] === java tests + parity start ===
+[2026-12-19 12:09:48] java tests rc=0
+[2026-12-19 12:09:48] === visualization demo start ===
+[2026-12-19 12:09:49] visualize rc=0
+[2026-12-19 12:09:49] === all done in 781.1s ===

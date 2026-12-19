@@ -1,0 +1,78 @@
+[2026-12-19 11:22:07] fitting calibrators on dev (raw variant=contradiction)
+[2026-12-19 11:22:18] calibrators fitted in 10.6s cpu: state=isotonic, causal=isotonic, prediction=isotonic
+[2026-12-19 11:22:18] evaluate synth split=dev variant=rule_graph calibrators=no
+[2026-12-19 11:23:01]   -> acc=0.8843 causalP/R=0.9091/1.0 brier=0.20278 stateECE=0.0499 retr@10=1.0 delib=0.6667 leak=0 cpu=41.8125s
+[2026-12-19 11:23:01] evaluate synth split=dev variant=bayes calibrators=no
+[2026-12-19 11:23:44]   -> acc=0.9028 causalP/R=1.0/1.0 brier=0.28287 stateECE=0.1664 retr@10=1.0 delib=0.8333 leak=0 cpu=40.1719s
+[2026-12-19 11:23:44] evaluate synth split=dev variant=bayes_decay calibrators=no
+[2026-12-19 11:24:28]   -> acc=0.9028 causalP/R=1.0/1.0 brier=0.26423 stateECE=0.1802 retr@10=1.0 delib=0.8333 leak=0 cpu=42.5s
+[2026-12-19 11:24:28] evaluate synth split=dev variant=multi_hypothesis calibrators=no
+[2026-12-19 11:25:13]   -> acc=0.9398 causalP/R=1.0/1.0 brier=0.26423 stateECE=0.1588 retr@10=1.0 delib=0.8333 leak=0 cpu=42.0469s
+[2026-12-19 11:25:13] evaluate synth split=dev variant=evidence_graph calibrators=no
+[2026-12-19 11:25:57]   -> acc=0.9583 causalP/R=1.0/1.0 brier=0.1257 stateECE=0.1455 retr@10=1.0 delib=0.8333 leak=0 cpu=42.7344s
+[2026-12-19 11:25:57] evaluate synth split=dev variant=contradiction calibrators=no
+[2026-12-19 11:26:41]   -> acc=0.9954 causalP/R=1.0/1.0 brier=0.1257 stateECE=0.1686 retr@10=1.0 delib=0.8333 leak=0 cpu=43.5625s
+[2026-12-19 11:26:41] evaluate synth split=dev variant=calibrated calibrators=yes
+[2026-12-19 11:27:32]   -> acc=0.9954 causalP/R=1.0/1.0 brier=0.10189 stateECE=0.01 retr@10=1.0 delib=0.8333 leak=0 cpu=48.25s
+[2026-12-19 11:27:32] evaluate synth split=dev variant=full calibrators=yes
+[2026-12-19 11:28:31]   -> acc=0.9954 causalP/R=1.0/1.0 brier=0.10189 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=51.0781s
+[2026-12-19 11:28:31] evaluate synth split=test variant=rule_graph calibrators=no
+[2026-12-19 11:29:10]   -> acc=0.8827 causalP/R=0.9091/1.0 brier=0.24535 stateECE=0.0498 retr@10=1.0 delib=0.6667 leak=0 cpu=34.7031s
+[2026-12-19 11:29:10] evaluate synth split=test variant=bayes calibrators=no
+[2026-12-19 11:29:49]   -> acc=0.9012 causalP/R=1.0/1.0 brier=0.35299 stateECE=0.1663 retr@10=1.0 delib=0.8333 leak=0 cpu=36.75s
+[2026-12-19 11:29:49] evaluate synth split=test variant=bayes_decay calibrators=no
+[2026-12-19 11:30:32]   -> acc=0.9012 causalP/R=1.0/1.0 brier=0.32181 stateECE=0.1802 retr@10=1.0 delib=0.8333 leak=0 cpu=39.4531s
+[2026-12-19 11:30:32] evaluate synth split=test variant=multi_hypothesis calibrators=no
+[2026-12-19 11:31:11]   -> acc=0.9383 causalP/R=1.0/1.0 brier=0.32181 stateECE=0.1588 retr@10=1.0 delib=0.8333 leak=0 cpu=35.5781s
+[2026-12-19 11:31:11] evaluate synth split=test variant=evidence_graph calibrators=no
+[2026-12-19 11:31:45]   -> acc=0.9568 causalP/R=1.0/1.0 brier=0.14836 stateECE=0.1456 retr@10=1.0 delib=0.8333 leak=0 cpu=33.9688s
+[2026-12-19 11:31:45] evaluate synth split=test variant=contradiction calibrators=no
+[2026-12-19 11:32:21]   -> acc=0.9938 causalP/R=1.0/1.0 brier=0.14836 stateECE=0.1686 retr@10=1.0 delib=0.8333 leak=0 cpu=34.9062s
+[2026-12-19 11:32:21] evaluate synth split=test variant=calibrated calibrators=yes
+[2026-12-19 11:32:58]   -> acc=0.9938 causalP/R=1.0/1.0 brier=0.153 stateECE=0.01 retr@10=1.0 delib=0.8333 leak=0 cpu=36.5938s
+[2026-12-19 11:32:58] evaluate synth split=test variant=full calibrators=yes
+[2026-12-19 11:33:32]   -> acc=0.9938 causalP/R=1.0/1.0 brier=0.153 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=33.4062s
+[2026-12-19 11:33:32] evaluate synth split=test variant=bm25 calibrators=no
+[2026-12-19 11:34:02]   -> acc=0.8827 causalP/R=0.9091/1.0 brier=0.24535 stateECE=0.0498 retr@10=0.2333 delib=0.5 leak=0 cpu=29.1562s
+[2026-12-19 11:34:02] evaluate synth split=test variant=full_without_causal_guard calibrators=yes
+[2026-12-19 11:34:35]   -> acc=0.9753 causalP/R=0.9091/1.0 brier=0.153 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=31.2812s
+[2026-12-19 11:34:35] done
+[2026-12-19 11:56:49] fitting calibrators on dev (raw variant=contradiction)
+[2026-12-19 11:57:09] calibrators fitted in 19.4s cpu: state=isotonic, causal=isotonic, prediction=platt
+[2026-12-19 11:57:09] evaluate synth split=dev variant=rule_graph calibrators=no
+[2026-12-19 11:57:53]   -> acc=0.8889 causalP/R=0.9091/1.0 brier=0.20278 stateECE=0.0499 retr@10=1.0 delib=0.6667 leak=0 cpu=41.9375s
+[2026-12-19 11:57:53] evaluate synth split=dev variant=bayes calibrators=no
+[2026-12-19 11:58:40]   -> acc=0.9074 causalP/R=1.0/1.0 brier=0.28287 stateECE=0.1664 retr@10=1.0 delib=0.8333 leak=0 cpu=43.9062s
+[2026-12-19 11:58:40] evaluate synth split=dev variant=bayes_decay calibrators=no
+[2026-12-19 11:59:19]   -> acc=0.9074 causalP/R=1.0/1.0 brier=0.26423 stateECE=0.1802 retr@10=1.0 delib=0.8333 leak=0 cpu=38.0469s
+[2026-12-19 11:59:19] evaluate synth split=dev variant=multi_hypothesis calibrators=no
+[2026-12-19 12:00:09]   -> acc=0.9444 causalP/R=1.0/1.0 brier=0.26423 stateECE=0.1588 retr@10=1.0 delib=0.8333 leak=0 cpu=45.9531s
+[2026-12-19 12:00:09] evaluate synth split=dev variant=evidence_graph calibrators=no
+[2026-12-19 12:01:03]   -> acc=0.963 causalP/R=1.0/1.0 brier=0.1257 stateECE=0.1455 retr@10=1.0 delib=0.8333 leak=0 cpu=46.0s
+[2026-12-19 12:01:03] evaluate synth split=dev variant=contradiction calibrators=no
+[2026-12-19 12:01:56]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.1257 stateECE=0.1686 retr@10=1.0 delib=0.8333 leak=0 cpu=44.8906s
+[2026-12-19 12:01:56] evaluate synth split=dev variant=calibrated calibrators=yes
+[2026-12-19 12:02:49]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.11762 stateECE=0.01 retr@10=1.0 delib=0.8333 leak=0 cpu=47.0469s
+[2026-12-19 12:02:49] evaluate synth split=dev variant=full calibrators=yes
+[2026-12-19 12:03:37]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.11762 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=43.25s
+[2026-12-19 12:03:37] evaluate synth split=test variant=rule_graph calibrators=no
+[2026-12-19 12:04:09]   -> acc=0.8889 causalP/R=0.9091/1.0 brier=0.24535 stateECE=0.0498 retr@10=1.0 delib=0.6667 leak=0 cpu=28.0312s
+[2026-12-19 12:04:09] evaluate synth split=test variant=bayes calibrators=no
+[2026-12-19 12:04:39]   -> acc=0.9074 causalP/R=1.0/1.0 brier=0.35299 stateECE=0.1663 retr@10=1.0 delib=0.8333 leak=0 cpu=28.8438s
+[2026-12-19 12:04:39] evaluate synth split=test variant=bayes_decay calibrators=no
+[2026-12-19 12:05:16]   -> acc=0.9074 causalP/R=1.0/1.0 brier=0.32181 stateECE=0.1802 retr@10=1.0 delib=0.8333 leak=0 cpu=33.9688s
+[2026-12-19 12:05:16] evaluate synth split=test variant=multi_hypothesis calibrators=no
+[2026-12-19 12:05:51]   -> acc=0.9444 causalP/R=1.0/1.0 brier=0.32181 stateECE=0.1588 retr@10=1.0 delib=0.8333 leak=0 cpu=30.1562s
+[2026-12-19 12:05:51] evaluate synth split=test variant=evidence_graph calibrators=no
+[2026-12-19 12:06:24]   -> acc=0.963 causalP/R=1.0/1.0 brier=0.14836 stateECE=0.1456 retr@10=1.0 delib=0.8333 leak=0 cpu=29.8438s
+[2026-12-19 12:06:24] evaluate synth split=test variant=contradiction calibrators=no
+[2026-12-19 12:06:59]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.14836 stateECE=0.1686 retr@10=1.0 delib=0.8333 leak=0 cpu=29.2969s
+[2026-12-19 12:06:59] evaluate synth split=test variant=calibrated calibrators=yes
+[2026-12-19 12:07:33]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.14432 stateECE=0.01 retr@10=1.0 delib=0.8333 leak=0 cpu=33.1875s
+[2026-12-19 12:07:33] evaluate synth split=test variant=full calibrators=yes
+[2026-12-19 12:08:06]   -> acc=1.0 causalP/R=1.0/1.0 brier=0.14432 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=32.1406s
+[2026-12-19 12:08:06] evaluate synth split=test variant=bm25 calibrators=no
+[2026-12-19 12:08:38]   -> acc=0.8889 causalP/R=0.9091/1.0 brier=0.24535 stateECE=0.0498 retr@10=0.2333 delib=0.5 leak=0 cpu=29.875s
+[2026-12-19 12:08:38] evaluate synth split=test variant=full_without_causal_guard calibrators=yes
+[2026-12-19 12:09:14]   -> acc=0.9815 causalP/R=0.9091/1.0 brier=0.14432 stateECE=0.01 retr@10=1.0 delib=1.0 leak=0 cpu=32.1875s
+[2026-12-19 12:09:14] done

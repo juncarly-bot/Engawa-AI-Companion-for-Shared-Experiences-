@@ -1,0 +1,17 @@
+variant,split,accuracy,paraphrase_accuracy,ece,ece_raw,future_leak_count,guard_audit_n,guard_audit_failures,cpu_ms_per_qa
+rule_graph,dev,1.0,1.0,0.0893,0.0893,0,0,0,1.7969
+rule_graph,test,1.0,1.0,0.0893,0.0893,0,240,0,2.3438
+bayes,dev,1.0,1.0,0.1361,0.1361,0,0,0,1.5365
+bayes,test,1.0,1.0,0.1361,0.1361,0,240,0,2.5391
+bayes_decay,dev,1.0,1.0,0.1512,0.1512,0,0,0,1.7708
+bayes_decay,test,1.0,1.0,0.1512,0.1512,0,240,0,2.474
+multi_hypothesis,dev,1.0,1.0,0.1512,0.1512,0,0,0,1.849
+multi_hypothesis,test,1.0,1.0,0.1512,0.1512,0,240,0,2.5391
+evidence_graph,dev,1.0,1.0,0.1293,0.1293,0,0,0,1.9531
+evidence_graph,test,1.0,1.0,0.1293,0.1293,0,240,0,2.6042
+contradiction,dev,1.0,1.0,0.1293,0.1293,0,0,0,1.9531
+contradiction,test,1.0,1.0,0.1293,0.1293,0,240,0,2.8646
+calibrated,dev,1.0,1.0,0.018,0.1293,0,0,0,2.1094
+calibrated,test,1.0,1.0,0.018,0.1293,0,240,0,2.9297
+full,dev,1.0,1.0,0.018,0.1293,0,0,0,1.901
+full,test,1.0,1.0,0.018,0.1293,0,240,0,2.3438

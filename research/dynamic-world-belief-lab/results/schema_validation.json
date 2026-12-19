@@ -1,0 +1,39 @@
+{
+  "schemas": {
+    "belief.schema.json": {
+      "ok": true,
+      "title": "Engawa Belief State, Contradiction and Revision v1"
+    },
+    "causal_edge.schema.json": {
+      "ok": true,
+      "title": "Engawa Causal Candidate Edge v1"
+    },
+    "event.schema.json": {
+      "ok": true,
+      "title": "Engawa Dynamic World Model — Normalised Observation Event v1"
+    },
+    "outputs.schema.json": {
+      "ok": true,
+      "title": "Engawa Prediction, Forecast, Open Question and Deliberation Candidate v1"
+    },
+    "scene_graph.schema.json": {
+      "ok": true,
+      "title": "Engawa Dynamic Scene Graph v1"
+    }
+  },
+  "datasets": {
+    "synth_dev_events": 6040,
+    "synth_test_events": 4530,
+    "aozora_chumon_no_oi_ryoriten_events": 33,
+    "aozora_hashire_melos_events": 44,
+    "aozora_kumo_no_ito_events": 21,
+    "aozora_yabu_no_naka_events": 27,
+    "long_video_events": 215,
+    "stage7_events_converted": 1134
+  },
+  "snapshots": {
+    "checked": 9
+  },
+  "errors": [],
+  "ok": true
+}

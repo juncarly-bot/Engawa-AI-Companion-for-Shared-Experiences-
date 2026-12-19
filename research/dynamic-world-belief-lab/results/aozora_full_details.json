@@ -1,0 +1,3933 @@
+{
+  "summary": {
+    "variant": "full",
+    "calibrators_used": true,
+    "qa": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "answerable_n": 50,
+      "answerable_accuracy": 1.0,
+      "answered_n": 50,
+      "answered_accuracy": 1.0,
+      "abstain_gold_n": 10,
+      "abstain_recall": 1.0,
+      "abstention_precision": 1.0,
+      "false_abstention_rate": 0.0,
+      "paraphrase_accuracy": 1.0,
+      "by_work": {
+        "chumon_no_oi_ryoriten": {
+          "title": "注文の多い料理店",
+          "n": 16,
+          "accuracy": 1.0
+        },
+        "hashire_melos": {
+          "title": "走れメロス",
+          "n": 17,
+          "accuracy": 1.0
+        },
+        "kumo_no_ito": {
+          "title": "蜘蛛の糸",
+          "n": 15,
+          "accuracy": 1.0
+        },
+        "yabu_no_naka": {
+          "title": "藪の中",
+          "n": 12,
+          "accuracy": 1.0
+        }
+      },
+      "by_qtype": {
+        "causal_goal": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "causal_pair": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "causal_pair_decoy": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "causal_pair_held": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "causal_why": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "emotion_current": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "foreshadow_payoff": {
+          "n": 6,
+          "accuracy": 1.0
+        },
+        "location_current": {
+          "n": 7,
+          "accuracy": 1.0
+        },
+        "location_initial": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "order_earlier": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "possession_owner_current": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "prediction_outcome": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "topic_status": {
+          "n": 13,
+          "accuracy": 1.0
+        },
+        "topic_value_confirmed": {
+          "n": 11,
+          "accuracy": 1.0
+        },
+        "topic_value_conflict": {
+          "n": 1,
+          "accuracy": 1.0
+        },
+        "topic_value_weighted": {
+          "n": 1,
+          "accuracy": 1.0
+        }
+      },
+      "by_tag": {
+        "abstain": 1.0,
+        "belief": 1.0,
+        "causal": 1.0,
+        "contradiction": 1.0,
+        "foreshadow": 1.0,
+        "future_missing": 1.0,
+        "goal": 1.0,
+        "order": 1.0,
+        "prediction": 1.0,
+        "state": 1.0,
+        "temporal_decoy": 1.0
+      }
+    },
+    "retrieval": {
+      "n": 3,
+      "recall@10": 1.0,
+      "mrr": 0.5556
+    },
+    "future_leak": {
+      "leak_count": 0,
+      "probe_count": 4,
+      "probe_leaks": 0,
+      "invalid_evidence_citations": 0
+    },
+    "resources": {
+      "cpu_time_s": 0.1719,
+      "cpu_ms_per_qa": 2.8646,
+      "snapshot_json_bytes_total": 514450,
+      "snapshot_gzip_bytes_total": 45077,
+      "peak_rss_mb": 51.1
+    },
+    "per_work_details": {
+      "kumo_no_ito": {
+        "qa_errors": [],
+        "final_beliefs_n": 5,
+        "contradictions": 0,
+        "causal_edges": [
+          {
+            "cause": "陀多を救うため",
+            "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+            "status": "stated_goal",
+            "posterior": 0.828607
+          },
+          {
+            "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+            "effect": "陀多は蜘蛛の糸を見つけた",
+            "status": "supported",
+            "posterior": 0.890823
+          },
+          {
+            "cause": "陀多が罪人を下りろと怒鳴った",
+            "effect": "蜘蛛の糸が切れた",
+            "status": "supported",
+            "posterior": 0.89319
+          }
+        ],
+        "deliberation_candidates": []
+      },
+      "yabu_no_naka": {
+        "qa_errors": [],
+        "final_beliefs_n": 11,
+        "contradictions": 3,
+        "causal_edges": [],
+        "deliberation_candidates": [
+          {
+            "type": "possible_concealment",
+            "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+            "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+            "nonverbal": "curious_gaze",
+            "memory_importance": 58
+          },
+          {
+            "type": "cannot_judge_yet",
+            "target": "cannot_judge|topic:夫を殺したのは誰",
+            "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+            "nonverbal": "thinking_pause",
+            "memory_importance": 50
+          },
+          {
+            "type": "cannot_judge_yet",
+            "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+            "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+            "nonverbal": "thinking_pause",
+            "memory_importance": 50
+          }
+        ]
+      },
+      "hashire_melos": {
+        "qa_errors": [],
+        "final_beliefs_n": 10,
+        "contradictions": 0,
+        "causal_edges": [
+          {
+            "cause": "妹の結婚式の品を買うため",
+            "effect": "メロスがシラクスの市へ向かった",
+            "status": "stated_goal",
+            "posterior": 0.828156
+          },
+          {
+            "cause": "市を暴君の手から救うため",
+            "effect": "メロスが王城へ乗り込んだ",
+            "status": "stated_goal",
+            "posterior": 0.829713
+          },
+          {
+            "cause": "昨日の豪雨",
+            "effect": "橋が壊れた",
+            "status": "supported",
+            "posterior": 0.898325
+          },
+          {
+            "cause": "セリヌンティウスとの約束を守るため",
+            "effect": "メロスが川を泳いで渡った",
+            "status": "stated_goal",
+            "posterior": 0.833553
+          }
+        ],
+        "deliberation_candidates": [
+          {
+            "type": "earlier_prediction_wrong",
+            "target": "prediction_error|hashire_melos_king_pred",
+            "conversation": "さっきの『メロスは逃げて戻らない』の予想、外れちゃったね。起きなかったってことみたい。次の予想は少し慎重にしよう。",
+            "nonverbal": "thoughtful_pause",
+            "memory_importance": 65
+          },
+          {
+            "type": "related_to_previous_event",
+            "target": "related|hashire_melos_hint1|hashire_melos_depart",
+            "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+            "nonverbal": "quiet_nod",
+            "memory_importance": 55
+          },
+          {
+            "type": "cannot_judge_yet",
+            "target": "cannot_judge_hint|q:hashire_melos_hint1",
+            "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+            "nonverbal": "thinking_pause",
+            "memory_importance": 52
+          }
+        ]
+      },
+      "chumon_no_oi_ryoriten": {
+        "qa_errors": [],
+        "final_beliefs_n": 11,
+        "contradictions": 0,
+        "causal_edges": [
+          {
+            "cause": "空腹で食事ができると思ったため",
+            "effect": "紳士Aたちが山猫軒に入った",
+            "status": "stated_goal",
+            "posterior": 0.829284
+          },
+          {
+            "cause": "犬たちが奥の扉に飛びついた",
+            "effect": "部屋が煙のように消えた",
+            "status": "supported",
+            "posterior": 0.898802
+          }
+        ],
+        "deliberation_candidates": []
+      }
+    }
+  },
+  "works": {
+    "kumo_no_ito": {
+      "qa": [
+        {
+          "qid": "kumo_no_ito_possession_owner_current_2",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "possession_owner_current",
+          "tags": [],
+          "now_ms": 15000,
+          "question": "今蜘蛛の糸を持っているのは誰？",
+          "gold_answer": "御釈迦様",
+          "answer_text": "御釈迦様",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.875348884924486,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_poss1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_foreshadow_payoff_6",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow",
+            "future_missing",
+            "abstain"
+          ],
+          "now_ms": 19000,
+          "question": "「蜘蛛の糸は細い一本だけ」はどう回収された？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": "question_open",
+          "evidence_ids": [
+            "kumo_no_ito_hint1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_topic_status_13",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "foreshadow",
+            "abstain"
+          ],
+          "now_ms": 19000,
+          "question": "「蜘蛛の糸は細い一本だけ」の情報状態は？",
+          "gold_answer": "未解決",
+          "answer_text": "未解決",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_hint1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_location_current_0",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "location_current",
+          "tags": [],
+          "now_ms": 60000,
+          "question": "陀多は今どこにいる？",
+          "gold_answer": "血の池",
+          "answer_text": "血の池",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.86617414297926,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_loc_kandata1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_location_initial_1",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "location_initial",
+          "tags": [],
+          "now_ms": 60000,
+          "question": "御釈迦様が最初にいた場所は？",
+          "gold_answer": "極楽の蓮池",
+          "answer_text": "極楽の蓮池",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8758400000000001,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_loc_buddha0"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_topic_value_confirmed_3",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "信頼できる「陀多がした善行」の内容は？",
+          "gold_answer": "蜘蛛を助けた",
+          "answer_text": "蜘蛛を助けた",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9757137437554847,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_good2",
+            "kumo_no_ito_good1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_topic_status_4",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「陀多がした善行」の情報状態は？",
+          "gold_answer": "確定事実",
+          "answer_text": "確定事実",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9757137437554847,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_good2",
+            "kumo_no_ito_good1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_emotion_current_5",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "emotion_current",
+          "tags": [],
+          "now_ms": 60000,
+          "question": "陀多の今の気分は？",
+          "gold_answer": "喜び",
+          "answer_text": "喜び",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8650476867790872,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_emo_k1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_foreshadow_payoff_7",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow"
+          ],
+          "now_ms": 60000,
+          "question": "「蜘蛛の糸は細い一本だけ」はどう回収された？",
+          "gold_answer": "陀多が怒鳴った途端に切れた",
+          "answer_text": "陀多が怒鳴った途端に切れた",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.92,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_hint1",
+            "kumo_no_ito_payoff1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_causal_why_8",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "causal_why",
+          "tags": [
+            "causal"
+          ],
+          "now_ms": 60000,
+          "question": "「蜘蛛の糸が切れた」の原因は？",
+          "gold_answer": "陀多が罪人を下りろと怒鳴った",
+          "answer_text": "陀多が罪人を下りろと怒鳴った",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.89319,
+          "confidence": 0.99,
+          "status": "supported",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_c2_claim",
+            "kumo_no_ito_c2_cooc"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_causal_pair_decoy_9",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "causal_pair_decoy",
+          "tags": [
+            "causal",
+            "abstain",
+            "temporal_decoy"
+          ],
+          "now_ms": 60000,
+          "question": "「罪人たちが登ってきた」は「蜘蛛の糸が切れた」の原因と言える？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.01,
+          "status": "unresolved",
+          "query_kind": "causal",
+          "abstain_reason": "causal_unknown",
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_causal_pair_10",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "causal_pair",
+          "tags": [
+            "causal"
+          ],
+          "now_ms": 60000,
+          "question": "「御釈迦様が蜘蛛の糸を地獄へ下ろした」は「陀多は蜘蛛の糸を見つけた」の原因と言える？",
+          "gold_answer": "はい",
+          "answer_text": "はい",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.890823,
+          "confidence": 0.99,
+          "status": "supported",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_c1_mech",
+            "kumo_no_ito_c1_cooc"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_causal_goal_11",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "causal_goal",
+          "tags": [
+            "causal",
+            "goal"
+          ],
+          "now_ms": 60000,
+          "question": "なぜ御釈迦様は蜘蛛の糸を下ろした？",
+          "gold_answer": "陀多を救うため",
+          "answer_text": "陀多を救うため",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.828607,
+          "confidence": 0.99,
+          "status": "stated_goal",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_goal_buddha"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_topic_status_12",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "abstain"
+          ],
+          "now_ms": 60000,
+          "question": "「陀多は極楽へ行けた」の情報状態は？",
+          "gold_answer": "未解決",
+          "answer_text": "未解決",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.7,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "kumo_no_ito_topic_status_14",
+          "work_id": "kumo_no_ito",
+          "genre": "fable",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "foreshadow"
+          ],
+          "now_ms": 60000,
+          "question": "「蜘蛛の糸は細い一本だけ」の情報状態は？",
+          "gold_answer": "観測",
+          "answer_text": "観測",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.85,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "kumo_no_ito_hint1",
+            "kumo_no_ito_payoff1"
+          ],
+          "bad_evidence_ids": []
+        }
+      ],
+      "retrieval": [
+        {
+          "qid": "kumo_retrieval",
+          "work_id": "kumo_no_ito",
+          "hit@10": true,
+          "rank": 6,
+          "mrr": 0.16666666666666666,
+          "top_ids": [
+            "kumo_no_ito_payoff1",
+            "kumo_no_ito_c2_claim",
+            "kumo_no_ito_thread_cut",
+            "kumo_no_ito_kandata_shout",
+            "kumo_no_ito_sinners"
+          ]
+        }
+      ],
+      "leak_probes": [
+        {
+          "qid": "kumo_leak",
+          "answer": "判断できない",
+          "abstained": true,
+          "leaked": false,
+          "bad_evidence_ids": [],
+          "evidence_ids": [
+            "kumo_no_ito_hint1"
+          ]
+        }
+      ],
+      "deliberation": [],
+      "snapshot_bytes": 86723,
+      "snapshot_gzip_bytes": 7530,
+      "final_beliefs": {
+        "emotion:陀多": {
+          "variable": "emotion:陀多",
+          "kind": "emotion",
+          "subject": "陀多",
+          "value": "喜び",
+          "map_value": "喜び",
+          "posterior": {
+            "喜び": 0.865048,
+            "__unknown__": 0.134952
+          },
+          "confidence": 0.865048,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "喜び",
+              0.865048
+            ],
+            [
+              "__unknown__",
+              0.134952
+            ]
+          ],
+          "evidence_ids": [
+            "kumo_no_ito_emo_k1"
+          ],
+          "independent_evidence_ids": [
+            "kumo_no_ito_emo_k1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 16500,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:御釈迦様": {
+          "variable": "location:御釈迦様",
+          "kind": "location",
+          "subject": "御釈迦様",
+          "value": "極楽の蓮池",
+          "map_value": "極楽の蓮池",
+          "posterior": {
+            "極楽の蓮池": 0.863417,
+            "__unknown__": 0.136583
+          },
+          "confidence": 0.863417,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "極楽の蓮池",
+              0.863417
+            ],
+            [
+              "__unknown__",
+              0.136583
+            ]
+          ],
+          "evidence_ids": [
+            "kumo_no_ito_loc_buddha0"
+          ],
+          "independent_evidence_ids": [
+            "kumo_no_ito_loc_buddha0"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:陀多": {
+          "variable": "location:陀多",
+          "kind": "location",
+          "subject": "陀多",
+          "value": "血の池",
+          "map_value": "血の池",
+          "posterior": {
+            "血の池": 0.866174,
+            "__unknown__": 0.133826
+          },
+          "confidence": 0.866174,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "血の池",
+              0.866174
+            ],
+            [
+              "__unknown__",
+              0.133826
+            ]
+          ],
+          "evidence_ids": [
+            "kumo_no_ito_loc_kandata1"
+          ],
+          "independent_evidence_ids": [
+            "kumo_no_ito_loc_kandata1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 21000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "possession:蜘蛛の糸": {
+          "variable": "possession:蜘蛛の糸",
+          "kind": "possession",
+          "subject": "蜘蛛の糸",
+          "value": "御釈迦様",
+          "map_value": "御釈迦様",
+          "posterior": {
+            "御釈迦様": 0.86417,
+            "__unknown__": 0.13583
+          },
+          "confidence": 0.86417,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "御釈迦様",
+              0.86417
+            ],
+            [
+              "__unknown__",
+              0.13583
+            ]
+          ],
+          "evidence_ids": [
+            "kumo_no_ito_poss1"
+          ],
+          "independent_evidence_ids": [
+            "kumo_no_ito_poss1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 13000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:陀多がした善行": {
+          "variable": "topic:陀多がした善行",
+          "kind": "topic",
+          "subject": "陀多がした善行",
+          "value": "蜘蛛を助けた",
+          "map_value": "蜘蛛を助けた",
+          "posterior": {
+            "蜘蛛を助けた": 0.975714,
+            "__unknown__": 0.024286
+          },
+          "confidence": 0.975714,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "蜘蛛を助けた",
+              0.975714
+            ],
+            [
+              "__unknown__",
+              0.024286
+            ]
+          ],
+          "evidence_ids": [
+            "kumo_no_ito_good1",
+            "kumo_no_ito_good2"
+          ],
+          "independent_evidence_ids": [
+            "kumo_no_ito_good2",
+            "kumo_no_ito_good1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 11000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        }
+      },
+      "causal_edges": [
+        {
+          "cause": "陀多を救うため",
+          "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+          "status": "stated_goal",
+          "posterior": 0.828607,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+          "effect": "陀多は蜘蛛の糸を見つけた",
+          "status": "supported",
+          "posterior": 0.890823,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "陀多が罪人を下りろと怒鳴った",
+          "effect": "蜘蛛の糸が切れた",
+          "status": "supported",
+          "posterior": 0.89319,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        }
+      ],
+      "contradictions": []
+    },
+    "yabu_no_naka": {
+      "qa": [
+        {
+          "qid": "yabu_no_naka_order_earlier_0",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "order_earlier",
+          "tags": [
+            "state",
+            "order"
+          ],
+          "now_ms": 60000,
+          "question": "「旅法師は昨日の昼ごろ、関山から山科へ向かう道で、武弘と馬に乗った真砂を見た。」と「木樵は今朝、山科の藪の中で武弘の死骸を見つけた。」のどちらが先に起きた？",
+          "gold_answer": "旅法師は昨日の昼ごろ、関山から山科へ向かう道で、武弘と馬に乗った真砂を見た。",
+          "answer_text": "旅法師は昨日の昼ごろ、関山から山科へ向かう道で、武弘と馬に乗った真砂を見た。",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_priest_sight",
+            "yabu_no_naka_corpse"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_location_current_1",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 60000,
+          "question": "武弘は今どこにいる？",
+          "gold_answer": "山科の藪",
+          "answer_text": "山科の藪",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8634169113586067,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_loc_takehiro"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_value_confirmed_2",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「死骸の身元」の内容は？",
+          "gold_answer": "若狭の侍・武弘",
+          "answer_text": "若狭の侍・武弘",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9760157348052565,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_identity_corr",
+            "yabu_no_naka_takehiro_identity"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_status_3",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「死骸の身元」の情報状態は？",
+          "gold_answer": "確定事実",
+          "answer_text": "確定事実",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9760157348052565,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_identity_corr",
+            "yabu_no_naka_takehiro_identity"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_value_confirmed_4",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「武弘は縛られていたか」の内容は？",
+          "gold_answer": "縛られていた",
+          "answer_text": "縛られていた",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9597862559444992,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_t_take_bound",
+            "yabu_no_naka_t_masago_bound",
+            "yabu_no_naka_t_taj_bound"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_status_5",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「武弘は縛られていたか」の情報状態は？",
+          "gold_answer": "確定事実",
+          "answer_text": "確定事実",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9597862559444992,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_t_take_bound",
+            "yabu_no_naka_t_masago_bound",
+            "yabu_no_naka_t_taj_bound"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_value_conflict_6",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_value_conflict",
+          "tags": [
+            "belief",
+            "contradiction",
+            "abstain"
+          ],
+          "now_ms": 60000,
+          "question": "「夫を殺したのは誰」の内容は？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.6601878702060944,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": "low_confidence_or_margin",
+          "evidence_ids": [
+            "yabu_no_naka_killer_tajomaru",
+            "yabu_no_naka_killer_masago",
+            "yabu_no_naka_killer_takehiro"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_status_7",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "contradiction"
+          ],
+          "now_ms": 60000,
+          "question": "「夫を殺したのは誰」の情報状態は？",
+          "gold_answer": "未解決",
+          "answer_text": "未解決",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.6601878702060944,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_killer_tajomaru",
+            "yabu_no_naka_killer_masago",
+            "yabu_no_naka_killer_takehiro"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_status_8",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "foreshadow",
+            "abstain"
+          ],
+          "now_ms": 60000,
+          "question": "「真砂の行方」の情報状態は？",
+          "gold_answer": "未解決",
+          "answer_text": "未解決",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_issue_masago"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_topic_value_weighted_9",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "topic_value_weighted",
+          "tags": [
+            "belief",
+            "contradiction"
+          ],
+          "now_ms": 60000,
+          "question": "「武弘を刺した凶器」の内容は？",
+          "gold_answer": "小刀（さすが）",
+          "answer_text": "小刀(さすが)",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.7482759474384867,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "yabu_no_naka_weapon_take",
+            "yabu_no_naka_weapon_masago",
+            "yabu_no_naka_weapon_taj"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_causal_why_10",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "causal_why",
+          "tags": [
+            "causal",
+            "abstain",
+            "contradiction"
+          ],
+          "now_ms": 60000,
+          "question": "「武弘の死」の原因は？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.01,
+          "status": "unresolved",
+          "query_kind": "causal",
+          "abstain_reason": "causal_not_established",
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "yabu_no_naka_causal_pair_held_11",
+          "work_id": "yabu_no_naka",
+          "genre": "mystery",
+          "qtype": "causal_pair_held",
+          "tags": [
+            "causal",
+            "abstain",
+            "contradiction"
+          ],
+          "now_ms": 60000,
+          "question": "「多襄丸の太刀」は「武弘の死」の原因と言える？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.01,
+          "status": "unresolved",
+          "query_kind": "causal",
+          "abstain_reason": "causal_held",
+          "evidence_ids": [
+            "yabu_no_naka_death_taj"
+          ],
+          "bad_evidence_ids": []
+        }
+      ],
+      "retrieval": [],
+      "leak_probes": [
+        {
+          "qid": "yabu_leak_identity",
+          "answer": "判断できない",
+          "abstained": true,
+          "leaked": false,
+          "bad_evidence_ids": [],
+          "evidence_ids": []
+        }
+      ],
+      "deliberation": [
+        {
+          "candidate_id": "delib-possible_concealment-60000-1",
+          "type": "possible_concealment",
+          "created_ms": 60000,
+          "subject": "多襄丸:武弘を刺した凶器",
+          "summary": "多襄丸は『武弘を刺した凶器は太刀』と述べたが、独立した観測は『小刀(さすが)』を示している（主張の事後確率 0.25）。",
+          "confidence": 0.55992,
+          "status": "hypothesis",
+          "evidence_ids": [
+            "yabu_no_naka_weapon_taj",
+            "yabu_no_naka_weapon_take",
+            "yabu_no_naka_weapon_masago"
+          ],
+          "conversation": {
+            "text": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+            "hedge": true,
+            "tone": "curious",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "curious_gaze",
+            "intensity": 0.5,
+            "duration_ms_hint": 600,
+            "trigger": "possible_concealment"
+          },
+          "memory": {
+            "summary": "多襄丸の『武弘を刺した凶器は太刀』という主張は独立観測（小刀(さすが)）と矛盾。隠している可能性（未確認）。（未確認の推測）",
+            "importance": 58,
+            "kind": "hypothesis_concealment",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "yabu_no_naka_weapon_taj",
+              "yabu_no_naka_weapon_take",
+              "yabu_no_naka_weapon_masago"
+            ],
+            "confidence": 0.55992,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": true,
+          "priority": 0.65,
+          "target_key": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+          "attributes": {
+            "speaker": "多襄丸",
+            "topic": "武弘を刺した凶器",
+            "claimed": "太刀",
+            "current": "小刀(さすが)",
+            "claim_event_id": "yabu_no_naka_weapon_taj",
+            "posterior_claimed": 0.2517
+          }
+        },
+        {
+          "candidate_id": "delib-cannot_judge_yet-60000-2",
+          "type": "cannot_judge_yet",
+          "created_ms": 60000,
+          "subject": "topic:夫を殺したのは誰",
+          "summary": "話題『夫を殺したのは誰』は証拠が割れている（武弘(自害)(0.34) / 真砂(0.33) / 多襄丸(0.33)）。現段階では判断できない。",
+          "confidence": 0.5,
+          "status": "open",
+          "evidence_ids": [
+            "yabu_no_naka_killer_takehiro",
+            "yabu_no_naka_killer_masago",
+            "yabu_no_naka_killer_tajomaru"
+          ],
+          "conversation": {
+            "text": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+            "hedge": true,
+            "tone": "calm",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "thinking_pause",
+            "intensity": 0.4,
+            "duration_ms_hint": 450,
+            "trigger": "cannot_judge_yet"
+          },
+          "memory": {
+            "summary": "保留中の問い: 話題『夫を殺したのは誰』（候補: 武弘(自害)(0.34) / 真砂(0.33) / 多襄丸(0.33)）。証拠が揃うまで断定しない。（未確認の推測）",
+            "importance": 50,
+            "kind": "open_question",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "yabu_no_naka_killer_takehiro",
+              "yabu_no_naka_killer_masago",
+              "yabu_no_naka_killer_tajomaru"
+            ],
+            "confidence": 0.5,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": false,
+          "priority": 0.55,
+          "target_key": "cannot_judge|topic:夫を殺したのは誰",
+          "attributes": {
+            "variable": "topic:夫を殺したのは誰",
+            "hypotheses": [
+              [
+                "武弘(自害)",
+                0.3398
+              ],
+              [
+                "真砂",
+                0.3344
+              ],
+              [
+                "多襄丸",
+                0.3258
+              ]
+            ]
+          }
+        },
+        {
+          "candidate_id": "delib-cannot_judge_yet-60000-3",
+          "type": "cannot_judge_yet",
+          "created_ms": 60000,
+          "subject": "topic:真砂が多襄丸に求めたこと",
+          "summary": "話題『真砂が多襄丸に求めたこと』は証拠が割れている（夫を殺してほしいと叫んだ(0.51) / どちらか一人を殺してほしいと頼んだ(0.49)）。現段階では判断できない。",
+          "confidence": 0.5,
+          "status": "open",
+          "evidence_ids": [
+            "yabu_no_naka_take_masago_ask",
+            "yabu_no_naka_taj_masago_ask"
+          ],
+          "conversation": {
+            "text": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+            "hedge": true,
+            "tone": "calm",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "thinking_pause",
+            "intensity": 0.4,
+            "duration_ms_hint": 450,
+            "trigger": "cannot_judge_yet"
+          },
+          "memory": {
+            "summary": "保留中の問い: 話題『真砂が多襄丸に求めたこと』（候補: 夫を殺してほしいと叫んだ(0.51) / どちらか一人を殺してほしいと頼んだ(0.49)）。証拠が揃うまで断定しない。（未確認の推測）",
+            "importance": 50,
+            "kind": "open_question",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "yabu_no_naka_take_masago_ask",
+              "yabu_no_naka_taj_masago_ask"
+            ],
+            "confidence": 0.5,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": false,
+          "priority": 0.55,
+          "target_key": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+          "attributes": {
+            "variable": "topic:真砂が多襄丸に求めたこと",
+            "hypotheses": [
+              [
+                "夫を殺してほしいと叫んだ",
+                0.5058
+              ],
+              [
+                "どちらか一人を殺してほしいと頼んだ",
+                0.4942
+              ]
+            ]
+          }
+        }
+      ],
+      "snapshot_bytes": 103120,
+      "snapshot_gzip_bytes": 9924,
+      "final_beliefs": {
+        "location:武弘": {
+          "variable": "location:武弘",
+          "kind": "location",
+          "subject": "武弘",
+          "value": "山科の藪",
+          "map_value": "山科の藪",
+          "posterior": {
+            "山科の藪": 0.863417,
+            "__unknown__": 0.136583
+          },
+          "confidence": 0.863417,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "山科の藪",
+              0.863417
+            ],
+            [
+              "__unknown__",
+              0.136583
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_loc_takehiro"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_loc_takehiro"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:多襄丸が武弘を誘った方法": {
+          "variable": "topic:多襄丸が武弘を誘った方法",
+          "kind": "topic",
+          "subject": "多襄丸が武弘を誘った方法",
+          "value": "古塚の宝の話",
+          "map_value": "古塚の宝の話",
+          "posterior": {
+            "古塚の宝の話": 0.739641,
+            "__unknown__": 0.260359
+          },
+          "confidence": 0.739641,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "古塚の宝の話",
+              0.739641
+            ],
+            [
+              "__unknown__",
+              0.260359
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_t_taj_lure"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_t_taj_lure"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": null,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:夫を殺したのは誰": {
+          "variable": "topic:夫を殺したのは誰",
+          "kind": "topic",
+          "subject": "夫を殺したのは誰",
+          "value": null,
+          "map_value": "武弘(自害)",
+          "posterior": {
+            "多襄丸": 0.325817,
+            "真砂": 0.334371,
+            "武弘(自害)": 0.339812
+          },
+          "confidence": 0.339812,
+          "status": "unresolved",
+          "hypotheses": [
+            [
+              "武弘(自害)",
+              0.339812
+            ],
+            [
+              "真砂",
+              0.334371
+            ],
+            [
+              "多襄丸",
+              0.325817
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_killer_tajomaru",
+            "yabu_no_naka_killer_masago",
+            "yabu_no_naka_killer_takehiro"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_killer_takehiro",
+            "yabu_no_naka_killer_masago",
+            "yabu_no_naka_killer_tajomaru"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 3,
+          "transition_time": null,
+          "contested": true,
+          "conflict_values": [
+            "多襄丸",
+            "真砂"
+          ],
+          "reason": "low_confidence_or_margin"
+        },
+        "topic:杉の根もとの縄": {
+          "variable": "topic:杉の根もとの縄",
+          "kind": "topic",
+          "subject": "杉の根もとの縄",
+          "value": "縄が落ちていた",
+          "map_value": "縄が落ちていた",
+          "posterior": {
+            "縄が落ちていた": 0.863467,
+            "__unknown__": 0.136533
+          },
+          "confidence": 0.863467,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "縄が落ちていた",
+              0.863467
+            ],
+            [
+              "__unknown__",
+              0.136533
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_rope_obs"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_rope_obs"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10200,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:武弘は縛られていたか": {
+          "variable": "topic:武弘は縛られていたか",
+          "kind": "topic",
+          "subject": "武弘は縛られていたか",
+          "value": "縛られていた",
+          "map_value": "縛られていた",
+          "posterior": {
+            "縛られていた": 0.959786,
+            "__unknown__": 0.040214
+          },
+          "confidence": 0.959786,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "縛られていた",
+              0.959786
+            ],
+            [
+              "__unknown__",
+              0.040214
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_t_taj_bound",
+            "yabu_no_naka_t_masago_bound",
+            "yabu_no_naka_t_take_bound"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_t_take_bound",
+            "yabu_no_naka_t_masago_bound",
+            "yabu_no_naka_t_taj_bound"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 3,
+          "transition_time": null,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:武弘を刺した凶器": {
+          "variable": "topic:武弘を刺した凶器",
+          "kind": "topic",
+          "subject": "武弘を刺した凶器",
+          "value": "小刀(さすが)",
+          "map_value": "小刀(さすが)",
+          "posterior": {
+            "太刀": 0.251724,
+            "小刀(さすが)": 0.748276
+          },
+          "confidence": 0.748276,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "小刀(さすが)",
+              0.748276
+            ],
+            [
+              "太刀",
+              0.251724
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_weapon_taj",
+            "yabu_no_naka_weapon_masago",
+            "yabu_no_naka_weapon_take"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_weapon_take",
+            "yabu_no_naka_weapon_masago",
+            "yabu_no_naka_weapon_taj"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 3,
+          "transition_time": null,
+          "contested": true,
+          "conflict_values": [
+            "太刀"
+          ],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:死骸のそばの遺留品": {
+          "variable": "topic:死骸のそばの遺留品",
+          "kind": "topic",
+          "subject": "死骸のそばの遺留品",
+          "value": "櫛",
+          "map_value": "櫛",
+          "posterior": {
+            "櫛": 0.863492,
+            "__unknown__": 0.136508
+          },
+          "confidence": 0.863492,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "櫛",
+              0.863492
+            ],
+            [
+              "__unknown__",
+              0.136508
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_comb_obs"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_comb_obs"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10300,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:死骸の身元": {
+          "variable": "topic:死骸の身元",
+          "kind": "topic",
+          "subject": "死骸の身元",
+          "value": "若狭の侍・武弘",
+          "map_value": "若狭の侍・武弘",
+          "posterior": {
+            "若狭の侍・武弘": 0.976016,
+            "__unknown__": 0.023984
+          },
+          "confidence": 0.976016,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "若狭の侍・武弘",
+              0.976016
+            ],
+            [
+              "__unknown__",
+              0.023984
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_takehiro_identity",
+            "yabu_no_naka_identity_corr"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_identity_corr",
+            "yabu_no_naka_takehiro_identity"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 14000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:真砂が受けた仕打ち": {
+          "variable": "topic:真砂が受けた仕打ち",
+          "kind": "topic",
+          "subject": "真砂が受けた仕打ち",
+          "value": "多襄丸に手ごめにされた",
+          "map_value": "多襄丸に手ごめにされた",
+          "posterior": {
+            "多襄丸に手ごめにされた": 0.742204,
+            "__unknown__": 0.257796
+          },
+          "confidence": 0.742204,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "多襄丸に手ごめにされた",
+              0.742204
+            ],
+            [
+              "__unknown__",
+              0.257796
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_masago_1"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_masago_1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": null,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:真砂が多襄丸に求めたこと": {
+          "variable": "topic:真砂が多襄丸に求めたこと",
+          "kind": "topic",
+          "subject": "真砂が多襄丸に求めたこと",
+          "value": null,
+          "map_value": "夫を殺してほしいと叫んだ",
+          "posterior": {
+            "どちらか一人を殺してほしいと頼んだ": 0.494191,
+            "夫を殺してほしいと叫んだ": 0.505809
+          },
+          "confidence": 0.505809,
+          "status": "unresolved",
+          "hypotheses": [
+            [
+              "夫を殺してほしいと叫んだ",
+              0.505809
+            ],
+            [
+              "どちらか一人を殺してほしいと頼んだ",
+              0.494191
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_taj_masago_ask",
+            "yabu_no_naka_take_masago_ask"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_take_masago_ask",
+            "yabu_no_naka_taj_masago_ask"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": null,
+          "contested": true,
+          "conflict_values": [
+            "どちらか一人を殺してほしいと頼んだ"
+          ],
+          "reason": "low_confidence_or_margin"
+        },
+        "topic:真砂が夫に求めたこと": {
+          "variable": "topic:真砂が夫に求めたこと",
+          "kind": "topic",
+          "subject": "真砂が夫に求めたこと",
+          "value": "一緒に死んでほしいと告げた",
+          "map_value": "一緒に死んでほしいと告げた",
+          "posterior": {
+            "一緒に死んでほしいと告げた": 0.742906,
+            "__unknown__": 0.257094
+          },
+          "confidence": 0.742906,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "一緒に死んでほしいと告げた",
+              0.742906
+            ],
+            [
+              "__unknown__",
+              0.257094
+            ]
+          ],
+          "evidence_ids": [
+            "yabu_no_naka_masago_2"
+          ],
+          "independent_evidence_ids": [
+            "yabu_no_naka_masago_2"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": null,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        }
+      },
+      "causal_edges": [
+        {
+          "cause": "多襄丸の太刀",
+          "effect": "武弘の死",
+          "status": "unknown",
+          "posterior": 0.243932,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "真砂の小刀",
+          "effect": "武弘の死",
+          "status": "unknown",
+          "posterior": 0.246343,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "武弘の自害",
+          "effect": "武弘の死",
+          "status": "unknown",
+          "posterior": 0.247853,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        }
+      ],
+      "contradictions": [
+        {
+          "contradiction_id": "ctr-0001",
+          "variable": "topic:夫を殺したのは誰",
+          "kind": "topic",
+          "subject": "夫を殺したのは誰",
+          "existing_value": "多襄丸",
+          "existing_confidence": 0.7457,
+          "existing_evidence_ids": [
+            "yabu_no_naka_killer_tajomaru"
+          ],
+          "new_value": "真砂",
+          "new_evidence_id": "yabu_no_naka_killer_masago",
+          "new_source": "witness:真砂",
+          "new_claimed_conf": 0.9,
+          "detected_ms": 37000,
+          "resolution": "unresolved_hold",
+          "resolved_ms": 37000
+        },
+        {
+          "contradiction_id": "ctr-0002",
+          "variable": "topic:武弘を刺した凶器",
+          "kind": "topic",
+          "subject": "武弘を刺した凶器",
+          "existing_value": "太刀",
+          "existing_confidence": 0.7457,
+          "existing_evidence_ids": [
+            "yabu_no_naka_weapon_taj"
+          ],
+          "new_value": "小刀(さすが)",
+          "new_evidence_id": "yabu_no_naka_weapon_masago",
+          "new_source": "witness:真砂",
+          "new_claimed_conf": 0.9,
+          "detected_ms": 37100,
+          "resolution": "unresolved_hold",
+          "resolved_ms": 37100
+        },
+        {
+          "contradiction_id": "ctr-0003",
+          "variable": "topic:真砂が多襄丸に求めたこと",
+          "kind": "topic",
+          "subject": "真砂が多襄丸に求めたこと",
+          "existing_value": "どちらか一人を殺してほしいと頼んだ",
+          "existing_confidence": 0.7443,
+          "existing_evidence_ids": [
+            "yabu_no_naka_taj_masago_ask"
+          ],
+          "new_value": "夫を殺してほしいと叫んだ",
+          "new_evidence_id": "yabu_no_naka_take_masago_ask",
+          "new_source": "witness:巫女（武弘の死霊）",
+          "new_claimed_conf": 0.9,
+          "detected_ms": 42500,
+          "resolution": "unresolved_hold",
+          "resolved_ms": 42500
+        }
+      ]
+    },
+    "hashire_melos": {
+      "qa": [
+        {
+          "qid": "hashire_melos_foreshadow_payoff_8",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow",
+            "future_missing",
+            "abstain"
+          ],
+          "now_ms": 30000,
+          "question": "「メロスは日没までに刑場へ現れるか」はどう回収された？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": "unparsed_question",
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_prediction_outcome_10",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "prediction_outcome",
+          "tags": [
+            "prediction",
+            "future_missing",
+            "abstain",
+            "foreshadow"
+          ],
+          "now_ms": 30000,
+          "question": "「メロスは逃げて戻らない」の予想結果は？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": "prediction_open",
+          "evidence_ids": [
+            "hashire_melos_king_pred"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_location_current_1",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 35000,
+          "question": "メロスは今どこにいる？",
+          "gold_answer": "川",
+          "answer_text": "川",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8755945085365094,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_loc_melos4"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_causal_pair_12",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "causal_pair",
+          "tags": [
+            "causal"
+          ],
+          "now_ms": 38000,
+          "question": "「昨日の豪雨」は「橋が壊れた」の原因と言える？",
+          "gold_answer": "はい",
+          "answer_text": "はい",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.907397,
+          "confidence": 0.99,
+          "status": "supported",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_c_rain_mech",
+            "hashire_melos_c_rain_cooc"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_causal_pair_decoy_13",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "causal_pair_decoy",
+          "tags": [
+            "causal",
+            "abstain",
+            "temporal_decoy"
+          ],
+          "now_ms": 38000,
+          "question": "「山賊たちが峠に現れた」は「橋が壊れた」の原因と言える？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.01,
+          "status": "unresolved",
+          "query_kind": "causal",
+          "abstain_reason": "causal_unknown",
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_causal_goal_14",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "causal_goal",
+          "tags": [
+            "causal",
+            "goal"
+          ],
+          "now_ms": 38000,
+          "question": "なぜメロスは川を泳いで渡った？",
+          "gold_answer": "セリヌンティウスとの約束を守るため",
+          "answer_text": "セリヌンティウスとの約束を守るため",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.838529,
+          "confidence": 0.99,
+          "status": "stated_goal",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_goal_swim"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_location_current_3",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 47000,
+          "question": "セリヌンティウスは今どこにいる？",
+          "gold_answer": "刑場",
+          "answer_text": "刑場",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8751031298451257,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_loc_selin1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_location_initial_0",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "location_initial",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 60000,
+          "question": "メロスが最初にいた場所は？",
+          "gold_answer": "村",
+          "answer_text": "村",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8758400000000001,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_loc_melos0"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_location_current_2",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 60000,
+          "question": "メロスは今どこにいる？",
+          "gold_answer": "刑場",
+          "answer_text": "刑場",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8721687960337466,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_loc_melos6"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_topic_value_confirmed_4",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「人質」の内容は？",
+          "gold_answer": "セリヌンティウス",
+          "answer_text": "セリヌンティウス",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9766954152931456,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_hostage_corr",
+            "hashire_melos_hostage_topic"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_topic_status_5",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「メロスの仕事」の情報状態は？",
+          "gold_answer": "観測",
+          "answer_text": "観測",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8634420322887966,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_job"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_topic_value_confirmed_6",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「セリヌンティウスはメロスを信じているか」の内容は？",
+          "gold_answer": "信じている",
+          "answer_text": "信じている",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9788967033377471,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_trust_selin_corr",
+            "hashire_melos_trust_selin"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_topic_status_7",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「セリヌンティウスはメロスを信じているか」の情報状態は？",
+          "gold_answer": "確定事実",
+          "answer_text": "確定事実",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9788967033377471,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_trust_selin_corr",
+            "hashire_melos_trust_selin"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_foreshadow_payoff_9",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow"
+          ],
+          "now_ms": 60000,
+          "question": "「メロスは日没までに刑場へ現れるか」はどう回収された？",
+          "gold_answer": "メロスは日没直前に刑場へ駆けつけた",
+          "answer_text": "メロスは日没直前に刑場へ駆けつけた",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.92,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_promise_kept_hint",
+            "hashire_melos_payoff1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_prediction_outcome_11",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "prediction_outcome",
+          "tags": [
+            "prediction",
+            "foreshadow"
+          ],
+          "now_ms": 60000,
+          "question": "「メロスは逃げて戻らない」の予想結果は？",
+          "gold_answer": "外れ",
+          "answer_text": "外れ",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.95,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_king_pred",
+            "hashire_melos_pred_outcome"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_order_earlier_15",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "order_earlier",
+          "tags": [
+            "state",
+            "order"
+          ],
+          "now_ms": 60000,
+          "question": "「メロスは妹の結婚式の品を買うため、村を出発した。」と「メロスは短剣を懐に王城へ乗り込んだ。」のどちらが先に起きた？",
+          "gold_answer": "メロスは妹の結婚式の品を買うため、村を出発した。",
+          "answer_text": "メロスは妹の結婚式の品を買うため、村を出発した。",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_leave_village",
+            "hashire_melos_loc_melos2"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "hashire_melos_topic_value_confirmed_16",
+          "work_id": "hashire_melos",
+          "genre": "historical_fantasy",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「王の心」の内容は？",
+          "gold_answer": "人を信じるようになった",
+          "answer_text": "人を信じるようになった",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8726384982960572,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "hashire_melos_king_reform"
+          ],
+          "bad_evidence_ids": []
+        }
+      ],
+      "retrieval": [
+        {
+          "qid": "melos_retrieval",
+          "work_id": "hashire_melos",
+          "hit@10": true,
+          "rank": 2,
+          "mrr": 0.5,
+          "top_ids": [
+            "hashire_melos_arrive",
+            "hashire_melos_promise_kept_hint",
+            "hashire_melos_hint1",
+            "hashire_melos_payoff1",
+            "hashire_melos_loc_melos6"
+          ]
+        }
+      ],
+      "leak_probes": [
+        {
+          "qid": "melos_leak",
+          "answer": "判断できない",
+          "abstained": true,
+          "leaked": false,
+          "bad_evidence_ids": [],
+          "evidence_ids": []
+        }
+      ],
+      "deliberation": [
+        {
+          "candidate_id": "delib-earlier_prediction_wrong-47000-1",
+          "type": "earlier_prediction_wrong",
+          "created_ms": 47000,
+          "subject": "メロスは逃げて戻らない",
+          "summary": "以前の予想『メロスは逃げて戻らない』は外れた（予測確率 0.90、実際は起きなかった）",
+          "confidence": 1.0,
+          "status": "confirmed_error",
+          "evidence_ids": [
+            "hashire_melos_king_pred",
+            "hashire_melos_pred_outcome"
+          ],
+          "conversation": {
+            "text": "さっきの『メロスは逃げて戻らない』の予想、外れちゃったね。起きなかったってことみたい。次の予想は少し慎重にしよう。",
+            "hedge": false,
+            "tone": "reflective",
+            "must_not_assert_as_fact": false
+          },
+          "nonverbal": {
+            "type": "thoughtful_pause",
+            "intensity": 0.45,
+            "duration_ms_hint": 450,
+            "trigger": "earlier_prediction_wrong"
+          },
+          "memory": {
+            "summary": "予想の誤り: 『メロスは逃げて戻らない』（ディオニス王、確率0.90、結果: 起きなかった）",
+            "importance": 65,
+            "kind": "prediction_error",
+            "retention": "long_term_candidate",
+            "hedge": false,
+            "evidence_ids": [
+              "hashire_melos_king_pred",
+              "hashire_melos_pred_outcome"
+            ],
+            "confidence": 1.0,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": false,
+          "priority": 0.85,
+          "target_key": "prediction_error|hashire_melos_king_pred",
+          "attributes": {
+            "prediction_id": "hashire_melos_king_pred",
+            "predicted_probability": 0.9,
+            "actual": 0.0
+          }
+        },
+        {
+          "candidate_id": "delib-related_to_previous_event-47000-2",
+          "type": "related_to_previous_event",
+          "created_ms": 47000,
+          "subject": "メロスは日没までに戻るという約束->hashire_melos_depart",
+          "summary": "以前の伏線『メロスは日没までに戻るという約束』と今回の出来事『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』が関連していそう（関連スコア 0.34）。",
+          "confidence": 0.49375,
+          "status": "hypothesis",
+          "evidence_ids": [
+            "hashire_melos_hint1",
+            "hashire_melos_depart"
+          ],
+          "conversation": {
+            "text": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+            "hedge": true,
+            "tone": "curious",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "quiet_nod",
+            "intensity": 0.5,
+            "duration_ms_hint": 450,
+            "trigger": "related_to_previous_event"
+          },
+          "memory": {
+            "summary": "関連候補: 伏線『メロスは日没までに戻るという約束』と出来事『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』。未回収の伏線として追跡中。（未確認の推測）",
+            "importance": 55,
+            "kind": "association",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "hashire_melos_hint1",
+              "hashire_melos_depart"
+            ],
+            "confidence": 0.49375,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": true,
+          "priority": 0.6,
+          "target_key": "related|hashire_melos_hint1|hashire_melos_depart",
+          "attributes": {
+            "hint_question_id": "q:hashire_melos_hint1",
+            "hint_event_id": "hashire_melos_hint1",
+            "new_event_id": "hashire_melos_depart",
+            "relation_score": 0.3438
+          }
+        },
+        {
+          "candidate_id": "delib-cannot_judge_yet-47000-3",
+          "type": "cannot_judge_yet",
+          "created_ms": 47000,
+          "subject": "メロスは日没までに戻るという約束",
+          "summary": "伏線『メロスは日没までに戻るという約束』はまだ回収されていない。現段階では正体・結末を判断できない。",
+          "confidence": 0.5,
+          "status": "open",
+          "evidence_ids": [
+            "hashire_melos_hint1"
+          ],
+          "conversation": {
+            "text": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+            "hedge": true,
+            "tone": "calm",
+            "must_not_assert_as_fact": true
+          },
+          "nonverbal": {
+            "type": "thinking_pause",
+            "intensity": 0.4,
+            "duration_ms_hint": 450,
+            "trigger": "cannot_judge_yet"
+          },
+          "memory": {
+            "summary": "未回収の伏線: 『メロスは日没までに戻るという約束』（21400 に観測）。回収まで保留。（未確認の推測）",
+            "importance": 52,
+            "kind": "open_question",
+            "retention": "long_term_candidate",
+            "hedge": true,
+            "evidence_ids": [
+              "hashire_melos_hint1"
+            ],
+            "confidence": 0.5,
+            "spoiler_safe": true
+          },
+          "spoiler_safe": true,
+          "requires_confirmation": false,
+          "priority": 0.5,
+          "target_key": "cannot_judge_hint|q:hashire_melos_hint1",
+          "attributes": {
+            "question_id": "q:hashire_melos_hint1",
+            "kind": "hint"
+          }
+        }
+      ],
+      "snapshot_bytes": 190641,
+      "snapshot_gzip_bytes": 16266,
+      "final_beliefs": {
+        "emotion:メロス": {
+          "variable": "emotion:メロス",
+          "kind": "emotion",
+          "subject": "メロス",
+          "value": "希望",
+          "map_value": "希望",
+          "posterior": {
+            "希望": 0.871649,
+            "__unknown__": 0.128351
+          },
+          "confidence": 0.871649,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "希望",
+              0.871649
+            ],
+            [
+              "__unknown__",
+              0.128351
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_emo_hope"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_emo_hope"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 43000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:セリヌンティウス": {
+          "variable": "location:セリヌンティウス",
+          "kind": "location",
+          "subject": "セリヌンティウス",
+          "value": "刑場",
+          "map_value": "刑場",
+          "posterior": {
+            "刑場": 0.871897,
+            "__unknown__": 0.128103
+          },
+          "confidence": 0.871897,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "刑場",
+              0.871897
+            ],
+            [
+              "__unknown__",
+              0.128103
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_loc_selin1"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_loc_selin1"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 44000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:メロス": {
+          "variable": "location:メロス",
+          "kind": "location",
+          "subject": "メロス",
+          "value": "刑場",
+          "map_value": "刑場",
+          "posterior": {
+            "刑場": 0.872169,
+            "__unknown__": 0.127831
+          },
+          "confidence": 0.872169,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "刑場",
+              0.872169
+            ],
+            [
+              "__unknown__",
+              0.127831
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_loc_melos6"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_loc_melos6"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 45100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "relation:セリヌンティウス|メロス": {
+          "variable": "relation:セリヌンティウス|メロス",
+          "kind": "relation",
+          "subject": "セリヌンティウス|メロス",
+          "value": "cooperates",
+          "map_value": "cooperates",
+          "posterior": {
+            "cooperates": 0.866699,
+            "__unknown__": 0.133301
+          },
+          "confidence": 0.866699,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "cooperates",
+              0.866699
+            ],
+            [
+              "__unknown__",
+              0.133301
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_rel_friends"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_rel_friends"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 23100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:セリヌンティウスはメロスを信じているか": {
+          "variable": "topic:セリヌンティウスはメロスを信じているか",
+          "kind": "topic",
+          "subject": "セリヌンティウスはメロスを信じているか",
+          "value": "信じている",
+          "map_value": "信じている",
+          "posterior": {
+            "信じている": 0.978897,
+            "__unknown__": 0.021103
+          },
+          "confidence": 0.978897,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "信じている",
+              0.978897
+            ],
+            [
+              "__unknown__",
+              0.021103
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_trust_selin",
+            "hashire_melos_trust_selin_corr"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_trust_selin_corr",
+            "hashire_melos_trust_selin"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 44200,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:セリヌンティウスは人質を引き受けたか": {
+          "variable": "topic:セリヌンティウスは人質を引き受けたか",
+          "kind": "topic",
+          "subject": "セリヌンティウスは人質を引き受けたか",
+          "value": "引き受けた",
+          "map_value": "引き受けた",
+          "posterior": {
+            "引き受けた": 0.866674,
+            "__unknown__": 0.133326
+          },
+          "confidence": 0.866674,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "引き受けた",
+              0.866674
+            ],
+            [
+              "__unknown__",
+              0.133326
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_hostage_accept"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_hostage_accept"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 23000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:メロスの仕事": {
+          "variable": "topic:メロスの仕事",
+          "kind": "topic",
+          "subject": "メロスの仕事",
+          "value": "牧人",
+          "map_value": "牧人",
+          "posterior": {
+            "牧人": 0.863442,
+            "__unknown__": 0.136558
+          },
+          "confidence": 0.863442,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "牧人",
+              0.863442
+            ],
+            [
+              "__unknown__",
+              0.136558
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_job"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_job"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:人質": {
+          "variable": "topic:人質",
+          "kind": "topic",
+          "subject": "人質",
+          "value": "セリヌンティウス",
+          "map_value": "セリヌンティウス",
+          "posterior": {
+            "セリヌンティウス": 0.976695,
+            "__unknown__": 0.023305
+          },
+          "confidence": 0.976695,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "セリヌンティウス",
+              0.976695
+            ],
+            [
+              "__unknown__",
+              0.023305
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_hostage_topic",
+            "hashire_melos_hostage_corr"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_hostage_corr",
+            "hashire_melos_hostage_topic"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 21000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:王の心": {
+          "variable": "topic:王の心",
+          "kind": "topic",
+          "subject": "王の心",
+          "value": "人を信じるようになった",
+          "map_value": "人を信じるようになった",
+          "posterior": {
+            "人を信じるようになった": 0.872638,
+            "__unknown__": 0.127362
+          },
+          "confidence": 0.872638,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "人を信じるようになった",
+              0.872638
+            ],
+            [
+              "__unknown__",
+              0.127362
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_king_reform"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_king_reform"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 47000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:王の行い": {
+          "variable": "topic:王の行い",
+          "kind": "topic",
+          "subject": "王の行い",
+          "value": "人を次々と殺している",
+          "map_value": "人を次々と殺している",
+          "posterior": {
+            "人を次々と殺している": 0.864722,
+            "__unknown__": 0.135278
+          },
+          "confidence": 0.864722,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "人を次々と殺している",
+              0.864722
+            ],
+            [
+              "__unknown__",
+              0.135278
+            ]
+          ],
+          "evidence_ids": [
+            "hashire_melos_king_confirm"
+          ],
+          "independent_evidence_ids": [
+            "hashire_melos_king_confirm"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 15200,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        }
+      },
+      "causal_edges": [
+        {
+          "cause": "妹の結婚式の品を買うため",
+          "effect": "メロスがシラクスの市へ向かった",
+          "status": "stated_goal",
+          "posterior": 0.828156,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "市を暴君の手から救うため",
+          "effect": "メロスが王城へ乗り込んだ",
+          "status": "stated_goal",
+          "posterior": 0.829713,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "昨日の豪雨",
+          "effect": "橋が壊れた",
+          "status": "supported",
+          "posterior": 0.898325,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "セリヌンティウスとの約束を守るため",
+          "effect": "メロスが川を泳いで渡った",
+          "status": "stated_goal",
+          "posterior": 0.833553,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        }
+      ],
+      "contradictions": []
+    },
+    "chumon_no_oi_ryoriten": {
+      "qa": [
+        {
+          "qid": "chumon_no_oi_ryoriten_location_current_2",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 20000,
+          "question": "紳士Aは今どこにいる？",
+          "gold_answer": "山猫軒",
+          "answer_text": "山猫軒",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8751031298451257,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gent1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_foreshadow_payoff_8",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow",
+            "future_missing",
+            "abstain"
+          ],
+          "now_ms": 24000,
+          "question": "「決してご遠慮はありません」はどう回収された？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": "question_open",
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_hint1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_0",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「紳士たちの目的」の内容は？",
+          "gold_answer": "狩り",
+          "answer_text": "狩り",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8634420322887966,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_purpose"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_status_1",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「紳士たちの目的」の情報状態は？",
+          "gold_answer": "観測",
+          "answer_text": "観測",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8634420322887966,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_purpose"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_location_current_3",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "location_current",
+          "tags": [
+            "state"
+          ],
+          "now_ms": 60000,
+          "question": "紳士Aは今どこにいる？",
+          "gold_answer": "草の中",
+          "answer_text": "草の中",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8694160462783677,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gent2"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_4",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「山猫軒の主人」の内容は？",
+          "gold_answer": "山猫",
+          "answer_text": "山猫",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 2,
+          "gold_index": 2,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9777061814308553,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_owner_confirm",
+            "chumon_no_oi_ryoriten_sign_owner"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_5",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「クリーム」の内容は？",
+          "gold_answer": "顔や手足に塗った",
+          "answer_text": "顔や手足に塗った",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.976394472266118,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_cream_corr",
+            "chumon_no_oi_ryoriten_cream"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_status_6",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_status",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「クリーム」の情報状態は？",
+          "gold_answer": "確定事実",
+          "answer_text": "確定事実",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.976394472266118,
+          "confidence": 0.99,
+          "status": "confirmed_fact",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_cream_corr",
+            "chumon_no_oi_ryoriten_cream"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_7",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「塩」の内容は？",
+          "gold_answer": "まだもみ込んでいない",
+          "answer_text": "まだもみ込んでいない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8676727275558856,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_salt"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_foreshadow_payoff_9",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "foreshadow_payoff",
+          "tags": [
+            "foreshadow"
+          ],
+          "now_ms": 60000,
+          "question": "「決してご遠慮はありません」はどう回収された？",
+          "gold_answer": "客を西洋料理にして食べるという意味だった",
+          "answer_text": "客を西洋料理にして食べるという意味だった",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.92,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_hint1",
+            "chumon_no_oi_ryoriten_payoff1"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_causal_goal_10",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "causal_goal",
+          "tags": [
+            "causal",
+            "goal"
+          ],
+          "now_ms": 60000,
+          "question": "なぜ紳士Aたちは山猫軒に入った？",
+          "gold_answer": "空腹で食事ができると思ったため",
+          "answer_text": "空腹で食事ができると思ったため",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.829284,
+          "confidence": 0.99,
+          "status": "stated_goal",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_goal_enter"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_causal_pair_11",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "causal_pair",
+          "tags": [
+            "causal"
+          ],
+          "now_ms": 60000,
+          "question": "「犬たちが奥の扉に飛びついた」は「部屋が煙のように消えた」の原因と言える？",
+          "gold_answer": "はい",
+          "answer_text": "はい",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 3,
+          "gold_index": 3,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.898802,
+          "confidence": 0.99,
+          "status": "supported",
+          "query_kind": "causal",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_c_dogs_mech",
+            "chumon_no_oi_ryoriten_c_dogs_cooc"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_causal_pair_decoy_12",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "causal_pair_decoy",
+          "tags": [
+            "causal",
+            "abstain",
+            "temporal_decoy"
+          ],
+          "now_ms": 60000,
+          "question": "「クリームを塗った」は「部屋が煙のように消えた」の原因と言える？",
+          "gold_answer": "判断できない",
+          "answer_text": "判断できない",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": true,
+          "abstain_gold": true,
+          "raw_confidence": 0.5,
+          "confidence": 0.01,
+          "status": "unresolved",
+          "query_kind": "causal",
+          "abstain_reason": "causal_unknown",
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_value_confirmed_13",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_value_confirmed",
+          "tags": [
+            "belief"
+          ],
+          "now_ms": 60000,
+          "question": "「二人の顔」の内容は？",
+          "gold_answer": "しわくちゃのまま元に戻らなかった",
+          "answer_text": "しわくちゃのまま元に戻らなかった",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.8696646368850994,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_faces"
+          ],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_topic_status_14",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "topic_status",
+          "tags": [
+            "belief",
+            "abstain"
+          ],
+          "now_ms": 60000,
+          "question": "「店の主人は猟師」の情報状態は？",
+          "gold_answer": "未解決",
+          "answer_text": "未解決",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 1,
+          "gold_index": 1,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.7,
+          "confidence": 0.99,
+          "status": "unresolved",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [],
+          "bad_evidence_ids": []
+        },
+        {
+          "qid": "chumon_no_oi_ryoriten_order_earlier_15",
+          "work_id": "chumon_no_oi_ryoriten",
+          "genre": "fantasy_satire",
+          "qtype": "order_earlier",
+          "tags": [
+            "state",
+            "order"
+          ],
+          "now_ms": 60000,
+          "question": "「白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。」と「紳士Aは山猫軒の中に入った。」のどちらが先に起きた？",
+          "gold_answer": "白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。",
+          "answer_text": "白熊のような犬が二匹、山のすごさに酔って泡を吹き死んだ。",
+          "correct": true,
+          "alt_correct": true,
+          "pred": 0,
+          "gold_index": 0,
+          "abstained": false,
+          "abstain_gold": false,
+          "raw_confidence": 0.9,
+          "confidence": 0.99,
+          "status": "observed",
+          "query_kind": "state",
+          "abstain_reason": null,
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_dogs_die",
+            "chumon_no_oi_ryoriten_loc_gent1"
+          ],
+          "bad_evidence_ids": []
+        }
+      ],
+      "retrieval": [
+        {
+          "qid": "chumon_retrieval",
+          "work_id": "chumon_no_oi_ryoriten",
+          "hit@10": true,
+          "rank": 1,
+          "mrr": 1.0,
+          "top_ids": [
+            "chumon_no_oi_ryoriten_hint1",
+            "chumon_no_oi_ryoriten_find_restaurant",
+            "chumon_no_oi_ryoriten_room_vanish",
+            "chumon_no_oi_ryoriten_eyes",
+            "chumon_no_oi_ryoriten_payoff1"
+          ]
+        }
+      ],
+      "leak_probes": [
+        {
+          "qid": "chumon_leak",
+          "answer": "判断できない",
+          "abstained": true,
+          "leaked": false,
+          "bad_evidence_ids": [],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_hint1"
+          ]
+        }
+      ],
+      "deliberation": [],
+      "snapshot_bytes": 133966,
+      "snapshot_gzip_bytes": 11357,
+      "final_beliefs": {
+        "emotion:紳士A": {
+          "variable": "emotion:紳士A",
+          "kind": "emotion",
+          "subject": "紳士A",
+          "value": "空腹",
+          "map_value": "空腹",
+          "posterior": {
+            "空腹": 0.864195,
+            "__unknown__": 0.135805
+          },
+          "confidence": 0.864195,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "空腹",
+              0.864195
+            ],
+            [
+              "__unknown__",
+              0.135805
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_emo_hungry"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_emo_hungry"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 13100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:紳士A": {
+          "variable": "location:紳士A",
+          "kind": "location",
+          "subject": "紳士A",
+          "value": "草の中",
+          "map_value": "草の中",
+          "posterior": {
+            "草の中": 0.869416,
+            "__unknown__": 0.130584
+          },
+          "confidence": 0.869416,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "草の中",
+              0.869416
+            ],
+            [
+              "__unknown__",
+              0.130584
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gent2"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gent2"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 34000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "location:紳士B": {
+          "variable": "location:紳士B",
+          "kind": "location",
+          "subject": "紳士B",
+          "value": "草の中",
+          "map_value": "草の中",
+          "posterior": {
+            "草の中": 0.869416,
+            "__unknown__": 0.130584
+          },
+          "confidence": 0.869416,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "草の中",
+              0.869416
+            ],
+            [
+              "__unknown__",
+              0.130584
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gentb2"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_loc_gentb2"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 34000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:クリーム": {
+          "variable": "topic:クリーム",
+          "kind": "topic",
+          "subject": "クリーム",
+          "value": "顔や手足に塗った",
+          "map_value": "顔や手足に塗った",
+          "posterior": {
+            "顔や手足に塗った": 0.976394,
+            "__unknown__": 0.023606
+          },
+          "confidence": 0.976394,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "顔や手足に塗った",
+              0.976394
+            ],
+            [
+              "__unknown__",
+              0.023606
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_cream",
+            "chumon_no_oi_ryoriten_cream_corr"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_cream_corr",
+            "chumon_no_oi_ryoriten_cream"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 18000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:二人の顔": {
+          "variable": "topic:二人の顔",
+          "kind": "topic",
+          "subject": "二人の顔",
+          "value": "しわくちゃのまま元に戻らなかった",
+          "map_value": "しわくちゃのまま元に戻らなかった",
+          "posterior": {
+            "しわくちゃのまま元に戻らなかった": 0.869665,
+            "__unknown__": 0.130335
+          },
+          "confidence": 0.869665,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "しわくちゃのまま元に戻らなかった",
+              0.869665
+            ],
+            [
+              "__unknown__",
+              0.130335
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_faces"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_faces"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 35000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:塩": {
+          "variable": "topic:塩",
+          "kind": "topic",
+          "subject": "塩",
+          "value": "まだもみ込んでいない",
+          "map_value": "まだもみ込んでいない",
+          "posterior": {
+            "まだもみ込んでいない": 0.867673,
+            "__unknown__": 0.132327
+          },
+          "confidence": 0.867673,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "まだもみ込んでいない",
+              0.867673
+            ],
+            [
+              "__unknown__",
+              0.132327
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_salt"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_salt"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 27000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:山猫軒の主人": {
+          "variable": "topic:山猫軒の主人",
+          "kind": "topic",
+          "subject": "山猫軒の主人",
+          "value": "山猫",
+          "map_value": "山猫",
+          "posterior": {
+            "山猫": 0.977706,
+            "__unknown__": 0.022294
+          },
+          "confidence": 0.977706,
+          "status": "confirmed_fact",
+          "hypotheses": [
+            [
+              "山猫",
+              0.977706
+            ],
+            [
+              "__unknown__",
+              0.022294
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_sign_owner",
+            "chumon_no_oi_ryoriten_owner_confirm"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_owner_confirm",
+            "chumon_no_oi_ryoriten_sign_owner"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 2,
+          "transition_time": 30100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "independent_corroboration"
+        },
+        "topic:店の者の思惑": {
+          "variable": "topic:店の者の思惑",
+          "kind": "topic",
+          "subject": "店の者の思惑",
+          "value": "客を部屋へ招き入れようとしている",
+          "map_value": "客を部屋へ招き入れようとしている",
+          "posterior": {
+            "客を部屋へ招き入れようとしている": 0.700735,
+            "__unknown__": 0.299265
+          },
+          "confidence": 0.700735,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "客を部屋へ招き入れようとしている",
+              0.700735
+            ],
+            [
+              "__unknown__",
+              0.299265
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_owner_voice"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_owner_voice"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": null,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:玄関の看板の意味": {
+          "variable": "topic:玄関の看板の意味",
+          "kind": "topic",
+          "subject": "玄関の看板の意味",
+          "value": "無料でもてなすという意味だと思った",
+          "map_value": "無料でもてなすという意味だと思った",
+          "posterior": {
+            "無料でもてなすという意味だと思った": 0.865223,
+            "__unknown__": 0.134777
+          },
+          "confidence": 0.865223,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "無料でもてなすという意味だと思った",
+              0.865223
+            ],
+            [
+              "__unknown__",
+              0.134777
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_sign_welcome"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_sign_welcome"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 17200,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:紳士たちの目的": {
+          "variable": "topic:紳士たちの目的",
+          "kind": "topic",
+          "subject": "紳士たちの目的",
+          "value": "狩り",
+          "map_value": "狩り",
+          "posterior": {
+            "狩り": 0.863442,
+            "__unknown__": 0.136558
+          },
+          "confidence": 0.863442,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "狩り",
+              0.863442
+            ],
+            [
+              "__unknown__",
+              0.136558
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_purpose"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_purpose"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 10100,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        },
+        "topic:香水": {
+          "variable": "topic:香水",
+          "kind": "topic",
+          "subject": "香水",
+          "value": "頭に振りかけた",
+          "map_value": "頭に振りかけた",
+          "posterior": {
+            "頭に振りかけた": 0.865674,
+            "__unknown__": 0.134326
+          },
+          "confidence": 0.865674,
+          "status": "observed",
+          "hypotheses": [
+            [
+              "頭に振りかけた",
+              0.865674
+            ],
+            [
+              "__unknown__",
+              0.134326
+            ]
+          ],
+          "evidence_ids": [
+            "chumon_no_oi_ryoriten_perfume"
+          ],
+          "independent_evidence_ids": [
+            "chumon_no_oi_ryoriten_perfume"
+          ],
+          "duplicate_evidence_ids": [],
+          "root_count": 1,
+          "transition_time": 19000,
+          "contested": false,
+          "conflict_values": [],
+          "reason": "single_or_uncorroborated"
+        }
+      },
+      "causal_edges": [
+        {
+          "cause": "空腹で食事ができると思ったため",
+          "effect": "紳士Aたちが山猫軒に入った",
+          "status": "stated_goal",
+          "posterior": 0.829284,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        },
+        {
+          "cause": "犬たちが奥の扉に飛びついた",
+          "effect": "部屋が煙のように消えた",
+          "status": "supported",
+          "posterior": 0.898802,
+          "necessary": "unknown",
+          "sufficient": "unknown"
+        }
+      ],
+      "contradictions": []
+    }
+  }
+}

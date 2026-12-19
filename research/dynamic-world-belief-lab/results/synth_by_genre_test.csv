@@ -1,0 +1,6 @@
+genre,rule_graph,bayes,bayes_decay,multi_hypothesis,evidence_graph,contradiction,calibrated,full,bm25,full_without_causal_guard
+fantasy,0.8889,0.9074,0.9074,0.9444,0.963,1.0,1.0,1.0,0.8889,0.9815
+historical,0.8889,0.9074,0.9074,0.9444,0.963,1.0,1.0,1.0,0.8889,0.9815
+mystery,0.8889,0.9074,0.9074,0.9444,0.963,1.0,1.0,1.0,0.8889,0.9815
+scifi,0.8889,0.9074,0.9074,0.9444,0.963,1.0,1.0,1.0,0.8889,0.9815
+slice_of_life,0.8889,0.9074,0.9074,0.9444,0.963,1.0,1.0,1.0,0.8889,0.9815

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/dwb-causal-edge-v1.json",
+  "title": "Engawa Causal Candidate Edge v1",
+  "description": "Causal relations are never confirmed facts from observation alone. 'supported' / 'stated_goal' are still probabilistic candidates requiring assertion thresholds; 'candidate' and 'unknown' must be held; 'refuted' means counterevidence dominates.",
+  "type": "object",
+  "required": ["candidate_id", "relation_type", "cause_id", "effect_id", "cause_label", "effect_label", "posterior", "status", "evidence_ids", "independent_evidence_ids", "duplicate_evidence_ids", "root_count", "features", "confounded_by", "necessary", "sufficient", "never_confirmed_fact"],
+  "properties": {
+    "candidate_id": {"type": "string"},
+    "relation_type": {"type": "string", "enum": ["causal_candidate", "indirect_causal_candidate"]},
+    "cause_id": {"type": "string"}, "effect_id": {"type": "string"},
+    "cause_label": {"type": "string"}, "effect_label": {"type": "string"},
+    "cause_time": {"type": ["integer", "null"]}, "effect_time": {"type": ["integer", "null"]},
+    "posterior": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"type": "string", "enum": ["supported", "candidate", "refuted", "unknown", "stated_goal"]},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "independent_evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "duplicate_evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "root_count": {"type": "integer", "minimum": 0},
+    "features": {"type": "object", "additionalProperties": {"type": "number"}, "description": "Log-odds contributions by feature: mechanism, claim, claim_implicit, goal, covariation, cooccurrence, counter_sufficiency, counter_cause, absence, temporal_ok, temporal_violation, confounded_discount, indirect_chain."},
+    "feature_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "goal": {"type": "boolean"},
+    "goal_evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "confounded_by": {"type": "array", "items": {"type": "string"}},
+    "necessary": {"type": "string", "enum": ["unknown", "refuted", "supported_candidate"]},
+    "sufficient": {"type": "string", "enum": ["unknown", "refuted", "supported_candidate"]},
+    "never_confirmed_fact": {"const": true},
+    "path": {"type": "array", "items": {"type": "string"}, "description": "For indirect candidates: [cause, ..., effect] node ids."},
+    "available_ms": {"type": "integer"}
+  }
+}

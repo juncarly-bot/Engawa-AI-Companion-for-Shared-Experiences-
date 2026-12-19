@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/dwb-prediction-deliberation-v1.json",
+  "title": "Engawa Prediction, Forecast, Open Question and Deliberation Candidate v1",
+  "$defs": {
+    "prediction": {
+      "type": "object",
+      "required": ["prediction_id", "predictor", "proposition", "proposition_id", "probability", "created_ms", "available_ms", "basis_evidence_ids", "status"],
+      "properties": {
+        "prediction_id": {"type": "string"}, "predictor": {"type": "string"},
+        "proposition": {"type": "string"}, "proposition_id": {"type": "string"},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "created_ms": {"type": "integer"}, "available_ms": {"type": "integer"}, "target_ms": {"type": ["integer", "null"]},
+        "basis_evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "supersedes": {"type": ["string", "null"]},
+        "status": {"type": "string", "enum": ["open", "hit", "miss", "void", "superseded"]},
+        "resolved_ms": {"type": ["integer", "null"]}, "resolution_event_id": {"type": ["string", "null"]},
+        "actual": {"type": ["number", "null"]}, "brier": {"type": ["number", "null"]}
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "required": ["proposition_id", "proposition", "probability", "raw_probability", "prior", "evidence_ids", "independent_evidence_ids", "duplicate_evidence_ids", "revision_count"],
+      "properties": {
+        "proposition_id": {"type": "string"}, "proposition": {"type": "string"},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1, "description": "Calibrated probability when calibration is enabled; raw otherwise."},
+        "raw_probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "prior": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "independent_evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "duplicate_evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "contributions": {"type": "array", "items": {"type": "object"}},
+        "revision_count": {"type": "integer", "minimum": 0},
+        "revisions": {"type": "array", "items": {"type": "object"}},
+        "resolved": {"type": "boolean"}, "actual": {"type": ["number", "null"]}
+      }
+    },
+    "open_question": {
+      "type": "object",
+      "required": ["question_id", "kind", "text", "opened_ms", "available_ms", "opened_event_id", "status"],
+      "properties": {
+        "question_id": {"type": "string"}, "kind": {"type": "string", "enum": ["hint", "issue"]},
+        "text": {"type": "string"}, "opened_ms": {"type": "integer"}, "available_ms": {"type": "integer"},
+        "opened_event_id": {"type": "string"}, "status": {"type": "string", "enum": ["open", "resolved"]},
+        "resolution_text": {"type": ["string", "null"]}, "resolution_event_id": {"type": ["string", "null"]},
+        "resolved_ms": {"type": ["integer", "null"]},
+        "related_event_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "deliberation_candidate": {
+      "type": "object",
+      "required": ["candidate_id", "type", "created_ms", "confidence", "status", "evidence_ids", "conversation", "nonverbal", "memory", "spoiler_safe", "requires_confirmation", "priority", "target_key"],
+      "properties": {
+        "candidate_id": {"type": "string"},
+        "type": {"type": "string", "enum": ["earlier_prediction_wrong", "statement_action_contradiction", "possible_concealment", "related_to_previous_event", "cannot_judge_yet"]},
+        "created_ms": {"type": "integer"}, "subject": {"type": "string"}, "summary": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "status": {"type": "string", "enum": ["hypothesis", "confirmed_error", "open"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "conversation": {"type": "object", "required": ["text", "hedge", "must_not_assert_as_fact"], "properties": {"text": {"type": "string"}, "hedge": {"type": "boolean"}, "tone": {"type": "string"}, "must_not_assert_as_fact": {"type": "boolean"}}},
+        "nonverbal": {"type": "object", "required": ["type", "intensity"], "properties": {"type": {"type": "string", "enum": ["head_tilt", "curious_gaze", "thoughtful_pause", "quiet_nod", "thinking_pause"]}, "intensity": {"type": "number", "minimum": 0, "maximum": 1}, "duration_ms_hint": {"type": "integer"}}},
+        "memory": {"type": "object", "required": ["summary", "importance", "kind", "hedge", "evidence_ids"], "properties": {"summary": {"type": "string"}, "importance": {"type": "integer", "minimum": 0, "maximum": 100}, "kind": {"type": "string"}, "hedge": {"type": "boolean"}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "spoiler_safe": {"type": "boolean"}}},
+        "spoiler_safe": {"type": "boolean"}, "requires_confirmation": {"type": "boolean"},
+        "priority": {"type": "number"}, "target_key": {"type": "string"}
+      }
+    }
+  }
+}

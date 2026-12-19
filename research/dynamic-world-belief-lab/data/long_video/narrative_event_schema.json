@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engawa.local/schemas/narrative-event-v1.json",
+  "title": "Engawa Narrative Event Profile v1 (teacher-model long-video events)",
+  "description": "Long-video teacher output converted into structured narrative events. Reuses the Engawa Common Event v1 envelope (event_id, session_id, event_type, media_ms, available_ms, source, confidence, entity_ids, attributes, evidence_ids, expires_at, model_version, state) with a narrative event_type vocabulary and a required attributes.text payload. A strict Common Event v1 projection is produced alongside (common_event_v1_type in attributes).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id", "session_id", "event_type", "media_ms", "available_ms", "source",
+    "confidence", "entity_ids", "attributes", "evidence_ids", "expires_at",
+    "model_version", "state"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "person_appearance", "scene_state", "action_event", "dialogue_event",
+        "past_reference", "causal_link", "foreshadow_hint", "prediction",
+        "payoff_event", "summary"
+      ]
+    },
+    "media_ms": {"type": "integer", "minimum": 0, "description": "Start timestamp in the media timeline (ms)"},
+    "media_end_ms": {"type": ["integer", "null"], "minimum": 0, "description": "Optional end timestamp in the media timeline (ms)"},
+    "available_ms": {"type": "integer", "minimum": 0, "description": "Replay wall-clock ms when event became knowable (offline replay uses media_ms)"},
+    "source": {"type": "string", "enum": ["teacher_model"]},
+    "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "entity_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "attributes": {
+      "type": "object",
+      "required": ["text", "narrative_type", "common_event_v1_type"],
+      "additionalProperties": true,
+      "properties": {
+        "text": {"type": "string", "minLength": 1, "description": "Self-contained short event description"},
+        "narrative_type": {
+          "type": "string",
+          "enum": [
+            "person_appearance", "scene_state", "action_event", "dialogue_event",
+            "past_reference", "causal_link", "foreshadow_hint", "prediction",
+            "payoff_event", "summary"
+          ]
+        },
+        "common_event_v1_type": {
+          "type": "string",
+          "enum": ["visual_object", "importance_event", "asr_segment", "memory_item", "scene_cut", "screen_change", "speech_segment", "person_track", "person_reentry", "audio_event", "audio_overlap", "speaker_turn", "game_state", "hud_value", "game_event", "contradiction", "retraction", "memory_retrieval", "reaction_candidate"]
+        },
+        "participants": {"type": "array", "items": {"type": "string"}},
+        "location": {"type": ["string", "null"]},
+        "object": {"type": ["string", "null"]},
+        "links": {"type": "object", "additionalProperties": true, "description": "Optional references: cause/effect/clue/predicts/ref array of event_ids or unresolved text"},
+        "evidence_quote": {"type": ["string", "null"]},
+        "raw_type": {"type": ["string", "null"]},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "expires_at": {"type": ["integer", "null"], "minimum": 0},
+    "model_version": {"type": "string", "minLength": 1},
+    "state": {"type": "string", "enum": ["observed", "inferred", "uncertain", "retracted"]},
+    "supersedes_event_id": {"type": ["string", "null"]},
+    "state_reason": {"type": ["string", "null"]}
+  }
+}

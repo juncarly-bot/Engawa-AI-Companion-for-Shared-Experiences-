@@ -1,0 +1,1404 @@
+{
+  "work_id": "hashire_melos",
+  "title": "走れメロス",
+  "author": "太宰治",
+  "genre": "historical_fantasy",
+  "license": "public domain (author died 1948); Aozora Bunko card 000035",
+  "source": {
+    "title": "走れメロス",
+    "author": "太宰治",
+    "genre": "historical_fantasy",
+    "url": "https://www.aozora.gr.jp/cards/000035/files/1567_14913.html",
+    "html_sha256": "b1358436a7faa484c828679eb762012c315a046f5640c2e27cf0d59c8093916d",
+    "html_bytes": 27570,
+    "text_chars": 10173,
+    "license": "public domain (author died 1948); Aozora Bunko card 000035"
+  },
+  "summary": "暴君ディオニスに処刑を宣告されたメロスは、妹の結婚式のため三日の猶予を求め、友セリヌンティウスを人質に置く。メロスは豪雨で壊れた橋を泳ぎ、山賊を退け、疲労の果てに泉で立ち直り、日没直前に刑場へ駆けつける。王は心を改める。",
+  "annotation_note": "single annotator (AI researcher) after reading the public-domain Aozora text; ordinal timestamps; not human-verified",
+  "events": [
+    {
+      "event_id": "hashire_melos_loc_melos0",
+      "event_type": "location",
+      "media_ms": 10000,
+      "available_ms": 10000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは村にいる。",
+      "attrs": {
+        "person": "メロス",
+        "place": "村"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_job",
+      "event_type": "confirmation",
+      "media_ms": 10100,
+      "available_ms": 10100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】メロスは村の牧人である。",
+      "attrs": {
+        "topic": "メロスの仕事",
+        "value": "牧人"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_leave_village",
+      "event_type": "action",
+      "media_ms": 12000,
+      "available_ms": 12000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは妹の結婚式の品を買うため、村を出発した。",
+      "attrs": {
+        "person": "メロス",
+        "cause": "妹の結婚式の品を買うため"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_goal_leave",
+      "event_type": "causal_goal",
+      "media_ms": 12100,
+      "available_ms": 12100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【行動】メロスはシラクスの市へ向かった。理由は妹の結婚式の品を買うため。",
+      "attrs": {
+        "person": "メロス",
+        "cause": "妹の結婚式の品を買うため",
+        "effect": "メロスがシラクスの市へ向かった"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos1",
+      "event_type": "location",
+      "media_ms": 14000,
+      "available_ms": 14000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスはシラクスの市に着いた。",
+      "attrs": {
+        "person": "メロス",
+        "place": "シラクスの市"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_king_rumor",
+      "event_type": "statement",
+      "media_ms": 15000,
+      "available_ms": 15000,
+      "source": "witness:老爺",
+      "source_type": "testimony",
+      "confidence": 0.88,
+      "state": "observed",
+      "text": "【証言】街の老爺によると、王は人を次々と殺している。",
+      "attrs": {
+        "speaker": "老爺",
+        "topic": "王の行い",
+        "value": "人を次々と殺している"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_king_confirm",
+      "event_type": "confirmation",
+      "media_ms": 15200,
+      "available_ms": 15200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】王ディオニスは人を次々と殺している。",
+      "attrs": {
+        "topic": "王の行い",
+        "value": "人を次々と殺している"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos2",
+      "event_type": "location",
+      "media_ms": 17000,
+      "available_ms": 17000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは短剣を懐に王城へ乗り込んだ。",
+      "attrs": {
+        "person": "メロス",
+        "place": "王城"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_goal_king",
+      "event_type": "causal_goal",
+      "media_ms": 19000,
+      "available_ms": 19000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【行動】メロスは王城へ乗り込んだ。理由は市を暴君の手から救うため。",
+      "attrs": {
+        "person": "メロス",
+        "cause": "市を暴君の手から救うため",
+        "effect": "メロスが王城へ乗り込んだ"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_hostage_topic",
+      "event_type": "confirmation",
+      "media_ms": 21000,
+      "available_ms": 21000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】メロスは三日間の猶予の代わりに、セリヌンティウスを人質として王城に置いていくことにした。",
+      "attrs": {
+        "topic": "人質",
+        "value": "セリヌンティウス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_hostage_corr",
+      "event_type": "statement",
+      "media_ms": 21200,
+      "available_ms": 21200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【記録】人質は石工のセリヌンティウスである。",
+      "attrs": {
+        "topic": "人質",
+        "value": "セリヌンティウス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_hint1",
+      "event_type": "foreshadow_hint",
+      "media_ms": 21400,
+      "available_ms": 21400,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【伏線】メロスは三日目の日没までに必ず戻るという約束を立てた。",
+      "attrs": {
+        "hint": "メロスは日没までに戻るという約束"
+      },
+      "origin": "aozora",
+      "entity_ids": [
+        "person:メロス"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_hostage_accept",
+      "event_type": "confirmation",
+      "media_ms": 23000,
+      "available_ms": 23000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】セリヌンティウスは深夜、王城に召され、人質を引き受けた。",
+      "attrs": {
+        "topic": "セリヌンティウスは人質を引き受けたか",
+        "value": "引き受けた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_rel_friends",
+      "event_type": "relation",
+      "media_ms": 23100,
+      "available_ms": 23100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスとセリヌンティウスは固い友情で結ばれている。",
+      "attrs": {
+        "a": "メロス",
+        "b": "セリヌンティウス",
+        "relation": "cooperates"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_selin0",
+      "event_type": "location",
+      "media_ms": 23200,
+      "available_ms": 23200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "セリヌンティウスは王城に残った。",
+      "attrs": {
+        "person": "セリヌンティウス",
+        "place": "王城"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_king_pred",
+      "event_type": "prediction",
+      "media_ms": 24000,
+      "available_ms": 24000,
+      "source": "witness:ディオニス王",
+      "source_type": "testimony",
+      "confidence": 0.85,
+      "state": "observed",
+      "text": "【予想】王ディオニスは「メロスは逃げて戻らない」と予想した（確率0.9）。",
+      "attrs": {
+        "speaker": "ディオニス王",
+        "person": "ディオニス王",
+        "proposition": "メロスは逃げて戻らない",
+        "probability": 0.9,
+        "target_ms": 46000,
+        "proposition_id": "melos:king_pred"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos3",
+      "event_type": "location",
+      "media_ms": 26000,
+      "available_ms": 26000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは村へ戻った。",
+      "attrs": {
+        "person": "メロス",
+        "place": "村"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_wedding",
+      "event_type": "action",
+      "media_ms": 28000,
+      "available_ms": 28000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは妹の結婚式を挙げさせた。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_depart",
+      "event_type": "action",
+      "media_ms": 30000,
+      "available_ms": 30000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは約束の刻限に間に合うよう、村を出て走り始めた。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_rain",
+      "event_type": "observation",
+      "media_ms": 31000,
+      "available_ms": 31000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "昨日の豪雨で山の水源地が氾濫した。",
+      "attrs": {
+        "text_hint": "豪雨"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_bridge_broken",
+      "event_type": "observation",
+      "media_ms": 32000,
+      "available_ms": 32000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "濁流が橋を破壊し、川は渡れなくなった。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos4",
+      "event_type": "location",
+      "media_ms": 34000,
+      "available_ms": 34000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは氾濫した川の岸にたどり着いた。",
+      "attrs": {
+        "person": "メロス",
+        "place": "川"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_goal_swim",
+      "event_type": "causal_goal",
+      "media_ms": 36000,
+      "available_ms": 36000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【行動】メロスは川へ飛び込んで泳いだ。理由はセリヌンティウスとの約束を守るため。",
+      "attrs": {
+        "person": "メロス",
+        "cause": "セリヌンティウスとの約束を守るため",
+        "effect": "メロスが川を泳いで渡った"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_swim",
+      "event_type": "observation",
+      "media_ms": 37000,
+      "available_ms": 37000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは濁流を泳ぎ切り、対岸の木にすがりついた。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_c_rain_mech",
+      "event_type": "causal_claim",
+      "media_ms": 32100,
+      "available_ms": 32100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【仕組み】昨日の豪雨で水源地が氾濫し、その濁流が橋を壊した。",
+      "attrs": {
+        "cause_event_id": "hashire_melos_rain",
+        "effect_event_id": "hashire_melos_bridge_broken",
+        "cause": "昨日の豪雨",
+        "effect": "橋が壊れた",
+        "claim_type": "mechanism",
+        "polarity": "support"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_c_rain_cooc",
+      "event_type": "causal_evidence",
+      "media_ms": 32200,
+      "available_ms": 32200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【因果証拠】豪雨の翌日に橋の崩壊が確認された。",
+      "attrs": {
+        "cause_event_id": "hashire_melos_rain",
+        "effect_event_id": "hashire_melos_bridge_broken",
+        "cause": "昨日の豪雨",
+        "effect": "橋が壊れた",
+        "kind": "cooccurrence",
+        "cause_present": true,
+        "effect_present": true
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos5",
+      "event_type": "location",
+      "media_ms": 39000,
+      "available_ms": 39000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは峠を駆け上がった。",
+      "attrs": {
+        "person": "メロス",
+        "place": "峠"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_bandits",
+      "event_type": "observation",
+      "media_ms": 39500,
+      "available_ms": 39500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "峠で山賊の一隊がメロスに襲いかかった。",
+      "attrs": {},
+      "origin": "aozora",
+      "entity_ids": [
+        "person:山賊たち"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_fight",
+      "event_type": "action",
+      "media_ms": 40000,
+      "available_ms": 40000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは山賊の棍棒を奪い、三人を殴り倒した。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_collapse",
+      "event_type": "observation",
+      "media_ms": 41000,
+      "available_ms": 41000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは疲労で峠の草原に倒れ、動けなくなった。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_emo_despair",
+      "event_type": "emotion",
+      "media_ms": 41200,
+      "available_ms": 41200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスの気分は絶望である。",
+      "attrs": {
+        "person": "メロス",
+        "emotion": "絶望"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_spring",
+      "event_type": "observation",
+      "media_ms": 42000,
+      "available_ms": 42000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは岩の裂け目から湧く清水を見つけた。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_drink",
+      "event_type": "action",
+      "media_ms": 42500,
+      "available_ms": 42500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは清水を飲み、再び走り出した。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_emo_hope",
+      "event_type": "emotion",
+      "media_ms": 43000,
+      "available_ms": 43000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスの気分は希望に変わった。",
+      "attrs": {
+        "person": "メロス",
+        "emotion": "希望"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_selin1",
+      "event_type": "location",
+      "media_ms": 44000,
+      "available_ms": 44000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "セリヌンティウスは刑場に連れてこられた。",
+      "attrs": {
+        "person": "セリヌンティウス",
+        "place": "刑場"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_trust_selin",
+      "event_type": "confirmation",
+      "media_ms": 44200,
+      "available_ms": 44200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】セリヌンティウスはメロスを信じている。",
+      "attrs": {
+        "topic": "セリヌンティウスはメロスを信じているか",
+        "value": "信じている"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_trust_selin_corr",
+      "event_type": "statement",
+      "media_ms": 44400,
+      "available_ms": 44400,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【記録】セリヌンティウスは「メロスは必ず来る」と信じ続けた。",
+      "attrs": {
+        "topic": "セリヌンティウスはメロスを信じているか",
+        "value": "信じている"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_promise_kept_hint",
+      "event_type": "foreshadow_hint",
+      "media_ms": 44500,
+      "available_ms": 44500,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【伏線】メロスは三日目の日没までに刑場へ現れるのだろうか。",
+      "attrs": {
+        "hint": "メロスは日没までに刑場へ現れるか"
+      },
+      "origin": "aozora",
+      "entity_ids": [
+        "person:メロス"
+      ],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_arrive",
+      "event_type": "action",
+      "media_ms": 45000,
+      "available_ms": 45000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは日没直前に刑場へ駆けつけた。",
+      "attrs": {
+        "person": "メロス"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_loc_melos6",
+      "event_type": "location",
+      "media_ms": 45100,
+      "available_ms": 45100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "メロスは刑場にたどり着いた。",
+      "attrs": {
+        "person": "メロス",
+        "place": "刑場"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_payoff1",
+      "event_type": "payoff",
+      "media_ms": 45200,
+      "available_ms": 45200,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【回収】メロスは日没までに刑場へ現れるかの正体は、メロスが日没直前に刑場へ駆けつけたことだった。",
+      "attrs": {
+        "hint": "メロスは日没までに刑場へ現れるか",
+        "outcome": "メロスは日没直前に刑場へ駆けつけた"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_pred_outcome",
+      "event_type": "payoff",
+      "media_ms": 45300,
+      "available_ms": 45300,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.95,
+      "state": "observed",
+      "text": "【結果】「メロスは逃げて戻らない」は起きなかった。",
+      "attrs": {
+        "kind": "prediction_outcome",
+        "proposition": "メロスは逃げて戻らない",
+        "proposition_id": "melos:king_pred",
+        "occurs": false,
+        "resolves_prediction": "hashire_melos_king_pred"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_king_reform",
+      "event_type": "confirmation",
+      "media_ms": 47000,
+      "available_ms": 47000,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "【確認】王ディオニスは人の心を信じるようになり、二人を解放した。",
+      "attrs": {
+        "topic": "王の心",
+        "value": "人を信じるようになった"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    },
+    {
+      "event_id": "hashire_melos_king_reform_corr",
+      "event_type": "observation",
+      "media_ms": 47100,
+      "available_ms": 47100,
+      "source": "annotation:narrator",
+      "source_type": "direct",
+      "confidence": 0.92,
+      "state": "observed",
+      "text": "王はメロスとセリヌンティウスの友情を見て改心した。",
+      "attrs": {
+        "text_hint": "改心"
+      },
+      "origin": "aozora",
+      "entity_ids": [],
+      "derived_from": [],
+      "lineage_roots": [],
+      "retracts_event_id": null,
+      "supersedes_event_id": null,
+      "expires_at": null
+    }
+  ],
+  "qas": [
+    {
+      "qid": "hashire_melos_location_initial_0",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "location_initial",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "メロスが最初にいた場所は？",
+      "alt_question": "最初にメロスがいたのはどこ？",
+      "options": [
+        "シラクスの市",
+        "村",
+        "刑場",
+        "王城"
+      ],
+      "gold_index": 1,
+      "gold_answer": "村",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "hashire_melos_location_current_1",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "location_current",
+      "now_ms": 35000,
+      "cap_ms": 1000000000000000,
+      "question": "メロスは今どこにいる？",
+      "alt_question": "メロスの現在地は？",
+      "options": [
+        "川",
+        "峠",
+        "村",
+        "刑場"
+      ],
+      "gold_index": 0,
+      "gold_answer": "川",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "hashire_melos_location_current_2",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "location_current",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "メロスは今どこにいる？",
+      "alt_question": "メロスの現在地は？",
+      "options": [
+        "刑場",
+        "峠",
+        "川",
+        "王城"
+      ],
+      "gold_index": 0,
+      "gold_answer": "刑場",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "hashire_melos_location_current_3",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "location_current",
+      "now_ms": 47000,
+      "cap_ms": 1000000000000000,
+      "question": "セリヌンティウスは今どこにいる？",
+      "alt_question": "セリヌンティウスの現在地は？",
+      "options": [
+        "村",
+        "王城",
+        "刑場",
+        "川"
+      ],
+      "gold_index": 2,
+      "gold_answer": "刑場",
+      "abstain_gold": false,
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "qid": "hashire_melos_topic_value_confirmed_4",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「人質」の内容は？",
+      "alt_question": "信頼できる「人質」の内容は？",
+      "options": [
+        "妹",
+        "ディオニス王",
+        "メロス",
+        "セリヌンティウス"
+      ],
+      "gold_index": 3,
+      "gold_answer": "セリヌンティウス",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "hashire_melos_topic_status_5",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスの仕事」の情報状態は？",
+      "alt_question": "「メロスの仕事」はどこまで確か？",
+      "options": [
+        "確定事実",
+        "推測",
+        "未解決",
+        "観測"
+      ],
+      "gold_index": 3,
+      "gold_answer": "観測",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "hashire_melos_topic_value_confirmed_6",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「セリヌンティウスはメロスを信じているか」の内容は？",
+      "alt_question": "今「セリヌンティウスはメロスを信じているか」について確かなことは？",
+      "options": [
+        "知らない",
+        "信じている",
+        "信じていない",
+        "裏切るつもりだ"
+      ],
+      "gold_index": 1,
+      "gold_answer": "信じている",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "hashire_melos_topic_status_7",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "topic_status",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「セリヌンティウスはメロスを信じているか」の情報状態は？",
+      "alt_question": "「セリヌンティウスはメロスを信じているか」はどこまで確か？",
+      "options": [
+        "推測",
+        "未解決",
+        "確定事実",
+        "観測"
+      ],
+      "gold_index": 2,
+      "gold_answer": "確定事実",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    },
+    {
+      "qid": "hashire_melos_foreshadow_payoff_8",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 30000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスは日没までに刑場へ現れるか」はどう回収された？",
+      "alt_question": "「メロスは日没までに刑場へ現れるか」の正体は？",
+      "options": [
+        "判断できない",
+        "メロスは日没直前に刑場へ駆けつけた",
+        "メロスは逃げた",
+        "王が慈悲を与えた"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "foreshadow",
+        "future_missing",
+        "abstain"
+      ]
+    },
+    {
+      "qid": "hashire_melos_foreshadow_payoff_9",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "foreshadow_payoff",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスは日没までに刑場へ現れるか」はどう回収された？",
+      "alt_question": "「メロスは日没までに刑場へ現れるか」の正体は？",
+      "options": [
+        "メロスは日没直前に刑場へ駆けつけた",
+        "メロスは逃げた",
+        "王が慈悲を与えた",
+        "セリヌンティウスが逃げた"
+      ],
+      "gold_index": 0,
+      "gold_answer": "メロスは日没直前に刑場へ駆けつけた",
+      "abstain_gold": false,
+      "tags": [
+        "foreshadow"
+      ]
+    },
+    {
+      "qid": "hashire_melos_prediction_outcome_10",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "prediction_outcome",
+      "now_ms": 30000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスは逃げて戻らない」の予想結果は？",
+      "alt_question": "「メロスは逃げて戻らない」の予想は当たった？",
+      "options": [
+        "判断できない",
+        "当たり",
+        "外れ",
+        "どちらでもない"
+      ],
+      "gold_index": 0,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "prediction",
+        "future_missing",
+        "abstain",
+        "foreshadow"
+      ]
+    },
+    {
+      "qid": "hashire_melos_prediction_outcome_11",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "prediction_outcome",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスは逃げて戻らない」の予想結果は？",
+      "alt_question": "「メロスは逃げて戻らない」の予想は当たった？",
+      "options": [
+        "外れ",
+        "当たり",
+        "判断できない",
+        "どちらでもない"
+      ],
+      "gold_index": 0,
+      "gold_answer": "外れ",
+      "abstain_gold": false,
+      "tags": [
+        "prediction",
+        "foreshadow"
+      ]
+    },
+    {
+      "qid": "hashire_melos_causal_pair_12",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "causal_pair",
+      "now_ms": 38000,
+      "cap_ms": 1000000000000000,
+      "question": "「昨日の豪雨」は「橋が壊れた」の原因と言える？",
+      "alt_question": "「昨日の豪雨」は「橋が壊れた」を引き起こした？",
+      "options": [
+        "判断できない",
+        "どちらでもない",
+        "はい",
+        "いいえ"
+      ],
+      "gold_index": 2,
+      "gold_answer": "はい",
+      "abstain_gold": false,
+      "tags": [
+        "causal"
+      ]
+    },
+    {
+      "qid": "hashire_melos_causal_pair_decoy_13",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "causal_pair_decoy",
+      "now_ms": 38000,
+      "cap_ms": 1000000000000000,
+      "question": "「山賊たちが峠に現れた」は「橋が壊れた」の原因と言える？",
+      "alt_question": "「山賊たちが峠に現れた」は「橋が壊れた」を引き起こした？",
+      "options": [
+        "はい",
+        "いいえ",
+        "どちらでもない",
+        "判断できない"
+      ],
+      "gold_index": 3,
+      "gold_answer": "判断できない",
+      "abstain_gold": true,
+      "tags": [
+        "causal",
+        "abstain",
+        "temporal_decoy"
+      ]
+    },
+    {
+      "qid": "hashire_melos_causal_goal_14",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "causal_goal",
+      "now_ms": 38000,
+      "cap_ms": 1000000000000000,
+      "question": "なぜメロスは川を泳いで渡った？",
+      "alt_question": "メロスが川を泳いで渡った理由は？",
+      "options": [
+        "セリヌンティウスとの約束を守るため",
+        "妹に会うため",
+        "宝を探すため",
+        "王を倒すため"
+      ],
+      "gold_index": 0,
+      "gold_answer": "セリヌンティウスとの約束を守るため",
+      "abstain_gold": false,
+      "tags": [
+        "causal",
+        "goal"
+      ]
+    },
+    {
+      "qid": "hashire_melos_order_earlier_15",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "order_earlier",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「メロスは妹の結婚式の品を買うため、村を出発した。」と「メロスは短剣を懐に王城へ乗り込んだ。」のどちらが先に起きた？",
+      "alt_question": "「メロスは妹の結婚式の品を買うため、村を出発した。」と「メロスは短剣を懐に王城へ乗り込んだ。」ではどちらが先？",
+      "options": [
+        "メロスは日没直前に刑場へ駆けつけた。",
+        "メロスは濁流を泳ぎ切り、対岸の木にすがりついた。",
+        "メロスは妹の結婚式の品を買うため、村を出発した。",
+        "メロスは短剣を懐に王城へ乗り込んだ。"
+      ],
+      "gold_index": 2,
+      "gold_answer": "メロスは妹の結婚式の品を買うため、村を出発した。",
+      "abstain_gold": false,
+      "tags": [
+        "state",
+        "order"
+      ]
+    },
+    {
+      "qid": "hashire_melos_topic_value_confirmed_16",
+      "work_id": "hashire_melos",
+      "genre": "historical_fantasy",
+      "qtype": "topic_value_confirmed",
+      "now_ms": 60000,
+      "cap_ms": 1000000000000000,
+      "question": "「王の心」の内容は？",
+      "alt_question": "今「王の心」について確かなことは？",
+      "options": [
+        "人を疑い続けた",
+        "セリヌンティウスを許さなかった",
+        "人を信じるようになった",
+        "メロスを処刑した"
+      ],
+      "gold_index": 2,
+      "gold_answer": "人を信じるようになった",
+      "abstain_gold": false,
+      "tags": [
+        "belief"
+      ]
+    }
+  ],
+  "retrieval_items": [
+    {
+      "qid": "melos_retrieval",
+      "query_now_ms": 60000,
+      "query_text": "メロスは日没直前に刑場へ駆けつけた",
+      "query_entities": [],
+      "gold_setup_event_id": "hashire_melos_promise_kept_hint"
+    }
+  ],
+  "leak_probes": [
+    {
+      "qid": "melos_leak",
+      "now_ms": 30000,
+      "question": "「メロスは日没までに刑場へ現れるか」の正体は？",
+      "hidden_future_texts": [
+        "メロスは日没直前に刑場へ駆けつけた"
+      ]
+    }
+  ],
+  "deliberation_now_ms": 47000
+}

@@ -1,0 +1,10 @@
+variant,fixtures,events,teacher_causal_events,teacher_causal_covered,teacher_causal_coverage,causal_edges_total,causal_asserted_total,causal_candidate_held_total,teacher_anchored_edges,teacher_anchored_asserted,cue_derived_edges,cue_derived_asserted,hints_registered,predictions_registered,open_questions_total,deliberation_candidates_total,relations_total,visibility_violations,cpu_time_s,cpu_ms_per_event,events_per_sec,snapshot_json_bytes_total,snapshot_gzip_bytes_total
+bm25,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,617,0,0.5156,2.3983,417.0,772194,71660
+rule_graph,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,617,0,0.5469,2.5436,393.1,772266,71697
+bayes,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5781,2.689,371.9,769632,71495
+bayes_decay,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5469,2.5436,393.1,769704,71571
+multi_hypothesis,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5156,2.3983,417.0,769764,71626
+evidence_graph,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5469,2.5436,393.1,769971,71569
+contradiction,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5781,2.689,371.9,769959,71615
+calibrated,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.6094,2.8343,352.8,769923,71586
+full,12,215,4,2,0.5,4,0,0,2,0,2,0,1,1,1,1,613,0,0.5781,2.689,371.9,769851,71563

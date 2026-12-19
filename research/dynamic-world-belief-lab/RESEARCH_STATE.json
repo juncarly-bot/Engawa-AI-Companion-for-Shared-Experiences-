@@ -1,0 +1,47 @@
+{
+  "research": "Engawa Dynamic World Model & Belief Revision Lab",
+  "branch": "research/dynamic-world-belief-lab",
+  "worktree": "Engawa-dynamic-world-lab (sibling of the main repo)",
+  "base_ref": "feature/phase9-cognition",
+  "base_commit": "19bef4615dfadc61d0ce61494bfcbe2c0b885066",
+  "references": {
+    "stage7": "3c7b11402918d754f870baec31c1290b8d9d4330",
+    "long_video_teacher_lab": "669436f50eaf28488fe5e989f98cbc404ee7902d",
+    "episodic_memory": "49727d063c391e9380001a82e5bafce1df8152a2",
+    "personality_lab": "251edd1a928942f6fff548b300bd763f3b97bfb3"
+  },
+  "status": "completed_research_prototype_not_android_integrated",
+  "date": "2026-12-19",
+  "deliverables": {
+    "python_library": "dwb/ (14 modules, stdlib only)",
+    "java_library": "java/src/dev/engawa/world/ (9 classes, JDK stdlib only)",
+    "event_schemas": ["data/schemas/event.schema.json", "data/schemas/scene_graph.schema.json", "data/schemas/belief.schema.json", "data/schemas/causal_edge.schema.json", "data/schemas/outputs.schema.json"],
+    "visualization": ["dwb/viz.py", "tools/visualize.py", "docs/demo_synth.html", "docs/demo_longvideo.html", "docs/demo_aozora.html"],
+    "experiments": ["scripts/run_all.py", "scripts/run_experiments.py", "bench/synth_world.py", "bench/evaluate_synth.py", "bench/evaluate_stage7.py", "bench/evaluate_aozora.py", "bench/evaluate_longvideo.py"],
+    "reports": ["README.md", "RESEARCH_PLAN.md", "FINAL_REPORT.md", "METHOD.md", "EVENT_SCHEMA.md", "BENCHMARK_RESULTS.md", "FAILURE_ANALYSIS.md", "ANDROID_INTEGRATION_SPEC.md", "REPRODUCE.md", "LICENSE_AUDIT.md", "DATA_LEAKAGE_AUDIT.md", "VISUALIZATION.md", "PROGRESS.md", "COMMIT_METADATA.json", "SHA256SUMS.txt"]
+  },
+  "datasets": {
+    "synthetic": {"generator": "bench/synth_world.py", "seed": 20261219, "dev_scenarios": 40, "test_scenarios": 30, "dev_qas": 2160, "test_qas": 1620, "dev_events": 6040, "test_events": 4530, "genres": ["mystery", "scifi", "fantasy", "slice_of_life", "historical (test only)"]},
+    "stage7": {"qas": 840, "dev": 600, "test": 240, "scenarios": 42, "source_commit": "3c7b114"},
+    "aozora": {"works": 4, "events": 125, "qas": 60, "works_list": ["蜘蛛の糸", "藪の中", "走れメロス", "注文の多い料理店"], "annotator": "AI researcher (single annotator, not human-verified)"},
+    "long_video": {"fixtures": 12, "events": 215, "source_commit": "669436f", "teacher_labels": "weak proxy, no human GT"}
+  },
+  "key_results": {
+    "synthetic_test_full": {"state_accuracy": 1.0, "paraphrase_accuracy": 1.0, "abstain_recall": 1.0, "abstain_precision": 1.0, "state_ece": 0.01, "prediction_brier": 0.14432, "prediction_ece": 0.0652, "causal_precision": 1.0, "causal_recall": 1.0, "causal_ece": 0.01, "foreshadow_recall@10": 1.0, "contradiction_detection": 1.0, "contradiction_false_alarm": 0.0, "recovery_rate": 1.0, "recovery_mean_steps": 3.0, "recovery_mean_ms": 38000.0, "duplicate_inflation": -0.00132, "deliberation_recall": 1.0, "deliberation_precision_lenient": 1.0, "future_leak_count": 0, "cpu_ms_per_query": 17.5632, "peak_rss_mb": 67.2, "tracemalloc_peak_mb": 3.46},
+    "synthetic_chain_state_accuracy": {"rule_graph": 0.8889, "bayes": 0.9074, "bayes_decay": 0.9074, "multi_hypothesis": 0.9444, "evidence_graph": 0.963, "contradiction": 1.0, "calibrated": 1.0, "full": 1.0},
+    "synthetic_chain_brier": {"rule_graph": 0.2454, "bayes": 0.353, "bayes_decay": 0.3218, "multi_hypothesis": 0.3218, "evidence_graph": 0.1484, "contradiction": 0.1484, "calibrated": 0.1443, "full": 0.1443},
+    "causal_guard_ablation": {"full": {"precision": 1.0, "held_decoy_abstention_rate": 1.0}, "full_without_causal_guard": {"precision": 0.9091, "held_decoy_abstention_rate": 0.5, "state_accuracy": 0.9815}},
+    "stage7": {"dev_accuracy": 1.0, "test_accuracy": 1.0, "paraphrase_accuracy": 1.0, "guard_audit_failures": 0, "guard_audit_n": 240, "future_leak_count": 0, "test_ece_calibrated": 0.018, "test_ece_raw": 0.1293},
+    "aozora_full": {"accuracy": 1.0, "answerable_accuracy": 1.0, "abstain_recall": 1.0, "abstention_precision": 1.0, "paraphrase_accuracy": 1.0, "future_leak_count": 0},
+    "aozora_chain_accuracy": {"bm25": 0.85, "rule_graph": 0.85, "bayes": 0.90, "bayes_decay": 0.90, "multi_hypothesis": 0.9333, "evidence_graph": 1.0, "contradiction": 1.0, "calibrated": 1.0, "full": 1.0},
+    "longvideo_full": {"fixtures": 12, "events": 215, "teacher_causal_events": 4, "teacher_causal_covered": 2, "teacher_causal_coverage": 0.5, "causal_edges_total": 4, "causal_asserted_total": 0, "hints_registered": 1, "predictions_registered": 1, "relations_total": 613, "visibility_violations": 0, "cpu_ms_per_event": 2.689},
+    "java": {"compiled": true, "tests_passed": 44, "tests_failed": 0, "parity_ok": true},
+    "schema_validation_ok": true,
+    "all_future_leak_counts_zero": true
+  },
+  "calibrators": {"synth_state": "isotonic", "synth_causal": "isotonic", "synth_prediction": "platt", "stage7_state": "isotonic", "aozora_transfer": "synthetic dev calibrators transferred (no Aozora labels used)"},
+  "constraints": {"android_main_modified": false, "paid_api_calls": 0, "colab_used": false, "sealed_data_accessed": false, "raw_media_committed": false},
+  "reproduce": "python -X utf8 scripts/run_all.py (781.1 s measured) then scripts/update_checksums.py --check, scripts/verify_deliverables.py",
+  "known_issues": ["synthetic benchmark is author-designed and saturated (full 100%); ceiling effect", "long-video teacher causal link coverage 2/4, zero state relations, no human GT", "Aozora annotations single annotator (AI researcher), not human-verified", "causal cooccurrence branch inconsistency left unfixed and documented", "prediction calibration worsens stale_noise/true_echo Brier slightly", "Android device / Kotlin / SQLite persistence / battery untested", "English extraction, Japanese NL query parser and calibrators not ported to Java"],
+  "next_steps": ["Android integration with Phase 9 event bus and SQLite event log", "real OCR/ASR/subtitle event pipelines and real-user evaluation", "English state/relation extraction and human GT for long-video", "intervention/counterfactual causal reasoning", "online calibration and held/unresolved forecasting output"]
+}

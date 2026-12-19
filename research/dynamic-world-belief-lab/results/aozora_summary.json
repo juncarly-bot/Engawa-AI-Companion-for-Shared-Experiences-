@@ -1,0 +1,2505 @@
+{
+  "calibrator_source": "results/calibrators_synth.json (dev-fitted, transferred to Aozora for calibrated/full)",
+  "variants": {
+    "bm25": {
+      "variant": "bm25",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 51,
+        "accuracy": 0.85,
+        "answerable_n": 50,
+        "answerable_accuracy": 0.88,
+        "answered_n": 50,
+        "answered_accuracy": 0.88,
+        "abstain_gold_n": 10,
+        "abstain_recall": 0.7,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 0.85,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 0.9375
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 0.9412
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 0.9333
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 0.5
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 0.5
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 0.5385
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 0.7857,
+          "belief": 0.7308,
+          "causal": 0.8333,
+          "contradiction": 0.2,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 0.3333,
+        "mrr": 0.1111
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.125,
+        "cpu_ms_per_qa": 2.0833,
+        "snapshot_json_bytes_total": 502483,
+        "snapshot_gzip_bytes_total": 42089,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実",
+            "topic_status:観測!=確定事実",
+            "topic_value_conflict:武弘(自害)!=判断できない",
+            "topic_status:観測!=未解決",
+            "causal_why:多襄丸の太刀!=判断できない",
+            "causal_pair_held:はい!=判断できない"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "多襄丸の太刀",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "真砂の小刀",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "武弘の自害",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|夫を殺したのは誰|多襄丸|武弘(自害)",
+              "conversation": "多襄丸は夫を殺したのは誰について「多襄丸」と言っていたけど、別の観測では武弘(自害)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|真砂が多襄丸に求めたこと|どちらか一人を殺してほしいと頼んだ|夫を殺してほしいと叫んだ",
+              "conversation": "多襄丸は真砂が多襄丸に求めたことについて「どちらか一人を殺してほしいと頼んだ」と言っていたけど、別の観測では夫を殺してほしいと叫んだみたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|真砂|夫を殺したのは誰|真砂|武弘(自害)",
+              "conversation": "真砂は夫を殺したのは誰について「真砂」と言っていたけど、別の観測では武弘(自害)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "rule_graph": {
+      "variant": "rule_graph",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 51,
+        "accuracy": 0.85,
+        "answerable_n": 50,
+        "answerable_accuracy": 0.88,
+        "answered_n": 50,
+        "answered_accuracy": 0.88,
+        "abstain_gold_n": 10,
+        "abstain_recall": 0.7,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 0.85,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 0.9375
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 0.9412
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 0.9333
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 0.5
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 0.5
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 0.5385
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 0.7857,
+          "belief": 0.7308,
+          "causal": 0.8333,
+          "contradiction": 0.2,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1406,
+        "cpu_ms_per_qa": 2.3438,
+        "snapshot_json_bytes_total": 504623,
+        "snapshot_gzip_bytes_total": 42472,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実",
+            "topic_status:観測!=確定事実",
+            "topic_value_conflict:武弘(自害)!=判断できない",
+            "topic_status:観測!=未解決",
+            "causal_why:多襄丸の太刀!=判断できない",
+            "causal_pair_held:はい!=判断できない"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "多襄丸の太刀",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "真砂の小刀",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "武弘の自害",
+              "effect": "武弘の死",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|夫を殺したのは誰|多襄丸|武弘(自害)",
+              "conversation": "多襄丸は夫を殺したのは誰について「多襄丸」と言っていたけど、別の観測では武弘(自害)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|真砂が多襄丸に求めたこと|どちらか一人を殺してほしいと頼んだ|夫を殺してほしいと叫んだ",
+              "conversation": "多襄丸は真砂が多襄丸に求めたことについて「どちらか一人を殺してほしいと頼んだ」と言っていたけど、別の観測では夫を殺してほしいと叫んだみたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "possible_concealment",
+              "target": "conceal|真砂|夫を殺したのは誰|真砂|武弘(自害)",
+              "conversation": "真砂は夫を殺したのは誰について「真砂」と言っていたけど、別の観測では武弘(自害)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.85
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [
+            "topic_status:観測!=確定事実"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.85
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.85
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "bayes": {
+      "variant": "bayes",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 54,
+        "accuracy": 0.9,
+        "answerable_n": 50,
+        "answerable_accuracy": 0.9,
+        "answered_n": 46,
+        "answered_accuracy": 0.9783,
+        "abstain_gold_n": 10,
+        "abstain_recall": 0.9,
+        "abstention_precision": 0.6923,
+        "false_abstention_rate": 0.08,
+        "paraphrase_accuracy": 0.9,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 0.9375
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 0.9412
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 0.8667
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 0.8333
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 0.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 0.5
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 0.9231
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 0.9286,
+          "belief": 0.9231,
+          "causal": 0.6667,
+          "contradiction": 0.6,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1094,
+        "cpu_ms_per_qa": 1.8229,
+        "snapshot_json_bytes_total": 517148,
+        "snapshot_gzip_bytes_total": 44925,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [
+            "causal_why:判断できない!=陀多が罪人を下りろと怒鳴った",
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.838982
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "candidate",
+              "posterior": 0.702837
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "candidate",
+              "posterior": 0.702837
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-a5d55682af65",
+              "conversation": "『御釈迦様が蜘蛛の糸を地獄へ下ろした』が『陀多は蜘蛛の糸を見つけた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            }
+          ]
+        },
+        "yabu_no_naka": {
+          "qa_errors": [
+            "topic_value_conflict:多襄丸!=判断できない",
+            "topic_status:観測!=未解決"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.838982
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.838982
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "candidate",
+              "posterior": 0.702837
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.838982
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-47531eb00ae9",
+              "conversation": "『昨日の豪雨』が『橋が壊れた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.838982
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "candidate",
+              "posterior": 0.702837
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "bayes_decay": {
+      "variant": "bayes_decay",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 54,
+        "accuracy": 0.9,
+        "answerable_n": 50,
+        "answerable_accuracy": 0.9,
+        "answered_n": 46,
+        "answered_accuracy": 0.9783,
+        "abstain_gold_n": 10,
+        "abstain_recall": 0.9,
+        "abstention_precision": 0.6923,
+        "false_abstention_rate": 0.08,
+        "paraphrase_accuracy": 0.9,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 0.9375
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 0.9412
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 0.8667
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 0.8333
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 0.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 0.5
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 0.9231
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 0.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 0.9286,
+          "belief": 0.9231,
+          "causal": 0.6667,
+          "contradiction": 0.6,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1406,
+        "cpu_ms_per_qa": 2.3438,
+        "snapshot_json_bytes_total": 519007,
+        "snapshot_gzip_bytes_total": 45884,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [
+            "causal_why:判断できない!=陀多が罪人を下りろと怒鳴った",
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "candidate",
+              "posterior": 0.673127
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "candidate",
+              "posterior": 0.676707
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-afcbe9514038",
+              "conversation": "『陀多が罪人を下りろと怒鳴った』が『蜘蛛の糸が切れた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            }
+          ]
+        },
+        "yabu_no_naka": {
+          "qa_errors": [
+            "topic_value_conflict:武弘(自害)!=判断できない",
+            "topic_status:観測!=未解決"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "candidate",
+              "posterior": 0.684487
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-47531eb00ae9",
+              "conversation": "『昨日の豪雨』が『橋が壊れた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "candidate",
+              "posterior": 0.685222
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "multi_hypothesis": {
+      "variant": "multi_hypothesis",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 56,
+        "accuracy": 0.9333,
+        "answerable_n": 50,
+        "answerable_accuracy": 0.92,
+        "answered_n": 46,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 0.7143,
+        "false_abstention_rate": 0.08,
+        "paraphrase_accuracy": 0.9333,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 0.9375
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 0.9412
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 0.8667
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 0.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 0.5
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 0.6667,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1406,
+        "cpu_ms_per_qa": 2.3438,
+        "snapshot_json_bytes_total": 517209,
+        "snapshot_gzip_bytes_total": 45819,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [
+            "causal_why:判断できない!=陀多が罪人を下りろと怒鳴った",
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "candidate",
+              "posterior": 0.673127
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "candidate",
+              "posterior": 0.676707
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-afcbe9514038",
+              "conversation": "『陀多が罪人を下りろと怒鳴った』が『蜘蛛の糸が切れた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            }
+          ]
+        },
+        "yabu_no_naka": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "candidate",
+              "posterior": 0.684487
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_causal|causal-47531eb00ae9",
+              "conversation": "『昨日の豪雨』が『橋が壊れた』の原因かどうかは、まだ判断できないね。時間的前後はあるけど、それだけでは原因とは言えないから。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 55
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [
+            "causal_pair:判断できない!=はい"
+          ],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "candidate",
+              "posterior": 0.685222
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "evidence_graph": {
+      "variant": "evidence_graph",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "answerable_n": 50,
+        "answerable_accuracy": 1.0,
+        "answered_n": 50,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 1.0,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 1.0
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 1.0
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 1.0
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1094,
+        "cpu_ms_per_qa": 1.8229,
+        "snapshot_json_bytes_total": 510775,
+        "snapshot_gzip_bytes_total": 44594,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.890823
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.89319
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.898325
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.898802
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "contradiction": {
+      "variant": "contradiction",
+      "calibrators_used": false,
+      "qa": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "answerable_n": 50,
+        "answerable_accuracy": 1.0,
+        "answered_n": 50,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 1.0,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 1.0
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 1.0
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 1.0
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1094,
+        "cpu_ms_per_qa": 1.8229,
+        "snapshot_json_bytes_total": 512723,
+        "snapshot_gzip_bytes_total": 44806,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.890823
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.89319
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 3,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.898325
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.898802
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "calibrated": {
+      "variant": "calibrated",
+      "calibrators_used": true,
+      "qa": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "answerable_n": 50,
+        "answerable_accuracy": 1.0,
+        "answered_n": 50,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 1.0,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 1.0
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 1.0
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 1.0
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.125,
+        "cpu_ms_per_qa": 2.0833,
+        "snapshot_json_bytes_total": 512711,
+        "snapshot_gzip_bytes_total": 44796,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.890823
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.89319
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 3,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.898325
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.898802
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    },
+    "full": {
+      "variant": "full",
+      "calibrators_used": true,
+      "qa": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "answerable_n": 50,
+        "answerable_accuracy": 1.0,
+        "answered_n": 50,
+        "answered_accuracy": 1.0,
+        "abstain_gold_n": 10,
+        "abstain_recall": 1.0,
+        "abstention_precision": 1.0,
+        "false_abstention_rate": 0.0,
+        "paraphrase_accuracy": 1.0,
+        "by_work": {
+          "chumon_no_oi_ryoriten": {
+            "title": "注文の多い料理店",
+            "n": 16,
+            "accuracy": 1.0
+          },
+          "hashire_melos": {
+            "title": "走れメロス",
+            "n": 17,
+            "accuracy": 1.0
+          },
+          "kumo_no_ito": {
+            "title": "蜘蛛の糸",
+            "n": 15,
+            "accuracy": 1.0
+          },
+          "yabu_no_naka": {
+            "title": "藪の中",
+            "n": 12,
+            "accuracy": 1.0
+          }
+        },
+        "by_qtype": {
+          "causal_goal": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_decoy": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "causal_pair_held": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "causal_why": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "emotion_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "foreshadow_payoff": {
+            "n": 6,
+            "accuracy": 1.0
+          },
+          "location_current": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "location_initial": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "order_earlier": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "possession_owner_current": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "prediction_outcome": {
+            "n": 2,
+            "accuracy": 1.0
+          },
+          "topic_status": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "topic_value_confirmed": {
+            "n": 11,
+            "accuracy": 1.0
+          },
+          "topic_value_conflict": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "topic_value_weighted": {
+            "n": 1,
+            "accuracy": 1.0
+          }
+        },
+        "by_tag": {
+          "abstain": 1.0,
+          "belief": 1.0,
+          "causal": 1.0,
+          "contradiction": 1.0,
+          "foreshadow": 1.0,
+          "future_missing": 1.0,
+          "goal": 1.0,
+          "order": 1.0,
+          "prediction": 1.0,
+          "state": 1.0,
+          "temporal_decoy": 1.0
+        }
+      },
+      "retrieval": {
+        "n": 3,
+        "recall@10": 1.0,
+        "mrr": 0.5556
+      },
+      "future_leak": {
+        "leak_count": 0,
+        "probe_count": 4,
+        "probe_leaks": 0,
+        "invalid_evidence_citations": 0
+      },
+      "resources": {
+        "cpu_time_s": 0.1719,
+        "cpu_ms_per_qa": 2.8646,
+        "snapshot_json_bytes_total": 514450,
+        "snapshot_gzip_bytes_total": 45077,
+        "peak_rss_mb": 51.1
+      },
+      "per_work_details": {
+        "kumo_no_ito": {
+          "qa_errors": [],
+          "final_beliefs_n": 5,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "陀多を救うため",
+              "effect": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "status": "stated_goal",
+              "posterior": 0.828607
+            },
+            {
+              "cause": "御釈迦様が蜘蛛の糸を地獄へ下ろした",
+              "effect": "陀多は蜘蛛の糸を見つけた",
+              "status": "supported",
+              "posterior": 0.890823
+            },
+            {
+              "cause": "陀多が罪人を下りろと怒鳴った",
+              "effect": "蜘蛛の糸が切れた",
+              "status": "supported",
+              "posterior": 0.89319
+            }
+          ],
+          "deliberation_candidates": []
+        },
+        "yabu_no_naka": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 3,
+          "causal_edges": [],
+          "deliberation_candidates": [
+            {
+              "type": "possible_concealment",
+              "target": "conceal|多襄丸|武弘を刺した凶器|太刀|小刀(さすが)",
+              "conversation": "多襄丸は武弘を刺した凶器について「太刀」と言っていたけど、別の観測では小刀(さすが)みたい。何か隠しているのかな？",
+              "nonverbal": "curious_gaze",
+              "memory_importance": 58
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:夫を殺したのは誰",
+              "conversation": "話題『夫を殺したのは誰』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge|topic:真砂が多襄丸に求めたこと",
+              "conversation": "話題『真砂が多襄丸に求めたこと』のこと、今のところ情報が割れていて判断できないみたい。もう少し様子を見よう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 50
+            }
+          ]
+        },
+        "hashire_melos": {
+          "qa_errors": [],
+          "final_beliefs_n": 10,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "妹の結婚式の品を買うため",
+              "effect": "メロスがシラクスの市へ向かった",
+              "status": "stated_goal",
+              "posterior": 0.828156
+            },
+            {
+              "cause": "市を暴君の手から救うため",
+              "effect": "メロスが王城へ乗り込んだ",
+              "status": "stated_goal",
+              "posterior": 0.829713
+            },
+            {
+              "cause": "昨日の豪雨",
+              "effect": "橋が壊れた",
+              "status": "supported",
+              "posterior": 0.898325
+            },
+            {
+              "cause": "セリヌンティウスとの約束を守るため",
+              "effect": "メロスが川を泳いで渡った",
+              "status": "stated_goal",
+              "posterior": 0.833553
+            }
+          ],
+          "deliberation_candidates": [
+            {
+              "type": "earlier_prediction_wrong",
+              "target": "prediction_error|hashire_melos_king_pred",
+              "conversation": "さっきの『メロスは逃げて戻らない』の予想、外れちゃったね。起きなかったってことみたい。次の予想は少し慎重にしよう。",
+              "nonverbal": "thoughtful_pause",
+              "memory_importance": 65
+            },
+            {
+              "type": "related_to_previous_event",
+              "target": "related|hashire_melos_hint1|hashire_melos_depart",
+              "conversation": "さっきの『メロスは日没までに戻るという約束』の話、今の『メロスは約束の刻限に間に合うよう、村を出て走り始めた。』とどこか繋がっている気がするよ。",
+              "nonverbal": "quiet_nod",
+              "memory_importance": 55
+            },
+            {
+              "type": "cannot_judge_yet",
+              "target": "cannot_judge_hint|q:hashire_melos_hint1",
+              "conversation": "『メロスは日没までに戻るという約束』が何を意味するのかは、まだ判断できないね。覚えておいて、後で答え合わせしよう。",
+              "nonverbal": "thinking_pause",
+              "memory_importance": 52
+            }
+          ]
+        },
+        "chumon_no_oi_ryoriten": {
+          "qa_errors": [],
+          "final_beliefs_n": 11,
+          "contradictions": 0,
+          "causal_edges": [
+            {
+              "cause": "空腹で食事ができると思ったため",
+              "effect": "紳士Aたちが山猫軒に入った",
+              "status": "stated_goal",
+              "posterior": 0.829284
+            },
+            {
+              "cause": "犬たちが奥の扉に飛びついた",
+              "effect": "部屋が煙のように消えた",
+              "status": "supported",
+              "posterior": 0.898802
+            }
+          ],
+          "deliberation_candidates": []
+        }
+      }
+    }
+  },
+  "note": "Single annotator (AI researcher) authored structured events/QA from four public-domain Aozora Bunko texts; not human-verified."
+}

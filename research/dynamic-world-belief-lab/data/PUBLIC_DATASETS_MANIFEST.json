@@ -1,0 +1,186 @@
+{
+  "research": "Engawa Dynamic World Model & Belief Revision Lab",
+  "note": "All committed data are research-generated or public-domain derived annotations. No raw media, personal data, paid API output or sealed data is included.",
+  "sources": {
+    "stage7_world_model": {
+      "commit": "3c7b11402918d754f870baec31c1290b8d9d4330",
+      "origin": "research/real-world-cognition-lab/stage7/results",
+      "files": [
+        "data/stage7/world_model_s7_qa.jsonl",
+        "data/stage7/world_model_s7_scenarios.json",
+        "data/stage7/world_model_s7.json"
+      ],
+      "qas": 840,
+      "scenarios": 42
+    },
+    "long_video_events": {
+      "commit": "669436f50eaf28488fe5e989f98cbc404ee7902d",
+      "origin": "research/long-video-teacher-lab/event_fixtures",
+      "files": [
+        "51dUUxFOjDE__chunked.narrative.jsonl",
+        "51dUUxFOjDE__single.narrative.jsonl",
+        "9m4wi5gPdHg__chunked.narrative.jsonl",
+        "9m4wi5gPdHg__single.narrative.jsonl",
+        "GuEptwLiAvs__chunked.narrative.jsonl",
+        "GuEptwLiAvs__single.narrative.jsonl",
+        "dev_15min_sintel__chunked.narrative.jsonl",
+        "dev_15min_sintel__single.narrative.jsonl",
+        "dev_30min_night_of_the_living_dead__chunked.narrative.jsonl",
+        "dev_30min_night_of_the_living_dead__single.narrative.jsonl",
+        "dev_5min_tears_of_steel__chunked.narrative.jsonl",
+        "dev_5min_tears_of_steel__single.narrative.jsonl"
+      ],
+      "fixtures": 12,
+      "events": 215,
+      "license_note": "teacher VLM (Qwen3-VL-4B) outputs converted deterministically; no raw media; weak proxy labels"
+    },
+    "aozora_bunko": {
+      "manifest": "data/aozora/aozora_manifest.json",
+      "works": 4,
+      "events": 125,
+      "qas": 60,
+      "license_note": "public domain texts (authors died >70 years ago); raw text not committed, only researcher-authored structured annotations"
+    },
+    "synthetic": {
+      "generator": "bench/synth_world.py",
+      "seed": 20261219,
+      "dev_scenarios": 40,
+      "test_scenarios": 30,
+      "dev_qas": 2160,
+      "test_qas": 1620,
+      "genres": [
+        "mystery",
+        "scifi",
+        "fantasy",
+        "slice_of_life",
+        "historical (test only)"
+      ]
+    }
+  },
+  "files": {
+    "data/stage7\\world_model_s7.json": {
+      "sha256": "36d49ee47d65be2bd4eb5e1198168d0b7079517b6d7d64a9653bbf8c0b6c9567",
+      "bytes": 11932
+    },
+    "data/stage7\\world_model_s7_qa.jsonl": {
+      "sha256": "41ed02b545c73797b94a71abef3b47e903206e7967b499a461d307d0f8f3ab2b",
+      "bytes": 321618
+    },
+    "data/stage7\\world_model_s7_scenarios.json": {
+      "sha256": "b308d2b374fb2c9c937beb6091ae8afea0ef1f5ce257d34bc1654a711b383563",
+      "bytes": 695944
+    },
+    "data/long_video\\51dUUxFOjDE__chunked.narrative.jsonl": {
+      "sha256": "89316ab2a40bfffd00ba17c88951907c534f37bedcb17b199c234ca3f42841fd",
+      "bytes": 35782
+    },
+    "data/long_video\\51dUUxFOjDE__single.narrative.jsonl": {
+      "sha256": "4f15530e9456d63fdd91bbb98b8c8c371dde85cac28116451db330944b4a4a8d",
+      "bytes": 12637
+    },
+    "data/long_video\\9m4wi5gPdHg__chunked.narrative.jsonl": {
+      "sha256": "99ad1c04e4908071163f12920f85294192f8d805d2fdd4016521f47a43b121b2",
+      "bytes": 9529
+    },
+    "data/long_video\\9m4wi5gPdHg__single.narrative.jsonl": {
+      "sha256": "66fb82a32dcf8c0fd92ffaffa8e13620c2a962f0f4757e0f90530a1900d9eb83",
+      "bytes": 11534
+    },
+    "data/long_video\\GuEptwLiAvs__chunked.narrative.jsonl": {
+      "sha256": "2b1a1adda7b3c761c48c36f754c7a5d8c8bd00a2afa3f7d195b3f66d4fb342ad",
+      "bytes": 24965
+    },
+    "data/long_video\\GuEptwLiAvs__single.narrative.jsonl": {
+      "sha256": "b124ba76de6a6e14eb58c7de641ee0bb5d8d70fea2a6d11ac894b742c73da452",
+      "bytes": 11882
+    },
+    "data/long_video\\conversion_summary.json": {
+      "sha256": "f2e2cc79b461a8c57d1ce45faa23b0bf4204bf0edcd50633b619134e91227e3c",
+      "bytes": 23002
+    },
+    "data/long_video\\dev_15min_sintel__chunked.narrative.jsonl": {
+      "sha256": "0961d838e2f02aebceab9be996886c943e80801a964873cca473e4c8d9a3ac9b",
+      "bytes": 19645
+    },
+    "data/long_video\\dev_15min_sintel__single.narrative.jsonl": {
+      "sha256": "4383479bd2e952b1460f2e00d5347a35d531054eed0bb4a835fa3398dbdfcb85",
+      "bytes": 12136
+    },
+    "data/long_video\\dev_30min_night_of_the_living_dead__chunked.narrative.jsonl": {
+      "sha256": "c1afa01dac3e20ff49b06a344a7eea6f0ca4b5262c8f21c5e8c17256018ccd18",
+      "bytes": 37411
+    },
+    "data/long_video\\dev_30min_night_of_the_living_dead__single.narrative.jsonl": {
+      "sha256": "18740a3313a30a19feba27510daddaf71533a87ddfe92eee0468810438193a6d",
+      "bytes": 11802
+    },
+    "data/long_video\\dev_5min_tears_of_steel__chunked.narrative.jsonl": {
+      "sha256": "8920ad6c98327df15e5a7eb66a923b44a7ede3a340a23bf7805a6e2192e69f94",
+      "bytes": 5872
+    },
+    "data/long_video\\dev_5min_tears_of_steel__single.narrative.jsonl": {
+      "sha256": "ce112daa2ce87647cca14d516f5a434efc988322160f6784ac0741b28379beeb",
+      "bytes": 11961
+    },
+    "data/long_video\\narrative_event_schema.json": {
+      "sha256": "9aed6d28a419969208c3131097142dfc786dc663b453e9fbf5ed063ebe7ca6c7",
+      "bytes": 3848
+    },
+    "data/aozora\\aozora_manifest.json": {
+      "sha256": "24c4c9c4a73349cd83aa149276285d56b2e1151057a04f9c941f702bb9346924",
+      "bytes": 3696
+    },
+    "data/aozora\\chumon_no_oi_ryoriten.json": {
+      "sha256": "b07878a60f94b89c190e57809948ddb2e39b1dc337c1d8fb50bfe3cd67633265",
+      "bytes": 35364
+    },
+    "data/aozora\\hashire_melos.json": {
+      "sha256": "b4197711330554fb9a0bad63a556fb5151a1f5acf4109c26c2af20d780ec281f",
+      "bytes": 42885
+    },
+    "data/aozora\\kumo_no_ito.json": {
+      "sha256": "61ac3acbbfd221ecd17359b1840ef4da4abb1ccb8cd91ab245a11b45e4aa5b0f",
+      "bytes": 25617
+    },
+    "data/aozora\\yabu_no_naka.json": {
+      "sha256": "5d51956e930a585d246469c3dfbc51602350f728f5c2ceb85d976639b39b77ab",
+      "bytes": 28211
+    },
+    "data/schemas\\belief.schema.json": {
+      "sha256": "28cfc2dddf7c94d6b213845b88fd38280c8d3513b2d2ebc0c17bf536d55569b0",
+      "bytes": 3930
+    },
+    "data/schemas\\causal_edge.schema.json": {
+      "sha256": "efccb428a21ca9226de6b8ffeac7eac82139a87271e14593762d276152128873",
+      "bytes": 2586
+    },
+    "data/schemas\\event.schema.json": {
+      "sha256": "06d070aad6a7bd4b1f0f22d2166713414ed0c4b3f85df469f075e2c57aad4b0b",
+      "bytes": 4592
+    },
+    "data/schemas\\outputs.schema.json": {
+      "sha256": "6fa685958c9593c55ac0954eccd97a66affdca8454ff8e4cd98fbd11a659309e",
+      "bytes": 5129
+    },
+    "data/schemas\\scene_graph.schema.json": {
+      "sha256": "884a5ea74ef7485d321b9ad9f24c1fbf8e71e2e08795915f403577b9a09ed207",
+      "bytes": 2602
+    },
+    "data/synth/synth_dev.jsonl": {
+      "sha256": "f7fa91b050e7da09326aed7cc092bfc4825d418af5ac4fc2de6e12b19618902b",
+      "bytes": 4850334
+    },
+    "data/synth/synth_test.jsonl": {
+      "sha256": "e84056ff50eeb9c544f06e5bceccea26df3a8c4b2be903d729fb9d57ff687dc8",
+      "bytes": 3628777
+    },
+    "data/synth/synth_stats.json": {
+      "sha256": "e69a3a26ff8105d22fe9a52a2253adaa403f589dde5d2384bd06928565c90b02",
+      "bytes": 3372
+    },
+    "data/parity_case.json": {
+      "sha256": "5a14aad075af4f44bb1feb0198f70f4b46de2776db2991205df9b683768ffe46",
+      "bytes": 96391
+    }
+  }
+}
