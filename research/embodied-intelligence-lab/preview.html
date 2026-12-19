@@ -62,8 +62,17 @@ function draw(el,i,s){
  c.translate(x*.45,y*8);c.rotate(k*mix(7)*.014)
  box(-5,-211,10,36,4,snow);oval(0,-211,10,10,a[9]?'#ffbf7c':mint)
  box(-83,-192,166,99,41,snow);box(-72+x*.34,-181,144,77,32,ink)
- for(let d of [-1,1])oval(x*.78+29*d,-148+y*10,8,a[10]?1:10+h*6,mint)
- oval(x*.78,-126,9,2+mix(11)*9,'#ffb590')
+ let down=/lose|sad|silence|nervous/.test(a[1]),joy=/win|victory|laugh|clap/.test(a[1]),shock=/surprise|startled|scared/.test(a[1])
+ for(let d of [-1,1]){
+ c.save();c.translate(x*.78+29*d,-148+y*10);c.rotate(d*(down?.32:/angry/.test(a[1])?-.36:0))
+ if(joy&&!a[10]){c.beginPath();c.arc(0,4,10,Math.PI,2*Math.PI);c.strokeStyle=mint;c.lineWidth=5;c.stroke()}
+ else oval(0,0,shock?12:8,a[10]||a[16]=='sleep'?1:down?4:10+h*6,mint)
+ if(down||/angry/.test(a[1]))box(-12,-16,24,4,2,mint)
+ c.restore()}
+ if((joy||down)&&!mix(11)){
+ c.strokeStyle='#ffb590';c.lineWidth=4;c.beginPath();c.moveTo(x*.78-12,-126);c.quadraticCurveTo(x*.78,-126+(joy?14:-11),x*.78+12,-126);c.stroke()
+ }else
+ oval(x*.78,-126,9,(shock?8:2)+mix(11)*9,'#ffb590')
  }
  c.restore()
  el.querySelector('b').textContent=pair?(i?'右':'左'):'　'+(a[1]||a[16]||'待機')+'　'+a[12]
