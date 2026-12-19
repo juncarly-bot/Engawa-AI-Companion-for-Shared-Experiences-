@@ -24,3 +24,7 @@
 睡眠	睡眠	300:unknown:::0:0:empty;2100:sound:startled:surprise:1:0:empty
 休息	休息	500:unknown:::0:0:empty
 停止と復帰	鑑賞	900:reunion:moved:moved:1:0:-;1800:stop:::0:0:empty;3500:flash:curious_lean:interesting:1:0:empty;5000:resume:::0:0:empty
+警報直後の敗北	ゲーム	900:sound:startled:surprise:-1:0:startled;1350:loss:lose:loss:-1:0:lose
+連続して別の勝利	ゲーム	1300:win:win:win:1:0:win;4300:win:win:win:1:0:win|victory
+短い質問の割込み	映画	1700:line:nod:talk:-1:0:nod;1900:user:::0:0:user;2400:prepare:::0:0:-;2700:speak:::0:0:mouth;3600:return:::1:0:-
+未知語の保留	勉強	1200:unknown:::0:0:empty;1600:unknown:::0:0:empty

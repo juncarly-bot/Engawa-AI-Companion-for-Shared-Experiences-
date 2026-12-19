@@ -1,0 +1,5 @@
+model,matched,probes,rate,reversal,overlapRequests,sameEvidenceClipReplay,earlyCut,invalidId,repeatInsideCooldown,lipConflictTicks,proxyOverflowTicks,drawRequests,starts,rejected,matchLatencyN,p95MatchMs
+A,49,56,0.875,0,42,6,1,0,8,156,0,7385,71,37,30,0
+B,54,56,0.964,0,0,0,2,0,0,0,0,7376,63,2,33,0
+C,54,56,0.964,0,0,0,2,0,0,0,0,7860,83,2,33,633
+D,54,56,0.964,0,0,0,2,0,0,0,0,8166,92,2,33,633

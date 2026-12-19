@@ -14,17 +14,18 @@ class Replay {
         long[] times=new long[count/30+10];
         int n=0,maxSeen=0,maxQueue=0,overlap=0,lost=0,measured=0;
         long before=used(),mem=allocated(),cpu=bean.getCurrentThreadCpuTime(),start=System.nanoTime(),decisions=0;
-        long next=0;int cursor=0,row=0,cycle=0;
+        String lastOutcome="";long next=0;int cursor=0,row=0,cycle=0;
         for(int f=0;f<count;f++){
             long t=f*1000L/60;
             if(t>=next){
                 var seq=Lab.scenes.get(cursor).inputs();var o=seq.get(row).e();
                 var e=new Event(t,cycle+"/"+cursor+"/"+o.evidence(),o.kind(),o.activity(),o.semantic(),o.emotion(),o.side(),o.vertical(),o.thermal(),o.userSpeaking(),o.speaking(),o.powerSave());
-                boolean valid=(o.kind().equals("win")||o.kind().equals("loss"))&&!s.seen.containsKey(e.evidence())&&!s.paused;
+                boolean valid=(o.kind().equals("win")||o.kind().equals("loss"))&&!lastOutcome.equals(e.evidence())&&!s.paused;
+                if(valid)lastOutcome=e.evidence();
                 if(s.active!=null)overlap++;
                 long a=System.nanoTime();s.event(e);long dt=System.nanoTime()-a;
                 times[n++]=dt;decisions+=dt;
-                if(valid){measured++;if(!s.source.equals(e.evidence())||s.active==null)lost++;}
+                if(valid){measured++;if((!s.source.equals(e.evidence())||s.active==null)&&s.queue.stream().noneMatch(c->c.source().equals(e.evidence())))lost++;}
                 maxSeen=Math.max(maxSeen,s.seen.size());maxQueue=Math.max(maxQueue,s.queue.size());
                 row++;
                 if(row<seq.size())next=t+seq.get(row).e().ms()-o.ms();
@@ -45,7 +46,7 @@ class Replay {
     }
     static void run()throws Exception{
         try(PrintWriter p=new PrintWriter("performance.csv")){
-            p.println("variant,hours,frequency,ticks,decisions,p50ns,p95ns,p99ns,threadCPUms,wallms,allocatedPerTickB,allocatedB,retainedDeltaB,nonDecisionWallNsPerTick,maxRecent,maxQueue,starts,drawRequests,lipConflictTicks,proxyOverflowTicks,arrivalDuringClip,missedFreshOutcomes,eligibleOutcomes,earlyCuts");
+            p.println("variant,hours,frequency,ticks,decisions,p50ns,p95ns,p99ns,threadCPUms,wallms,allocatedPerTickB,allocatedB,retainedDeltaB,nonDecisionWallNsPerTick,maxRecent,maxQueue,starts,drawRequests,lipConflictTicks,proxyOverflowTicks,arrivalDuringClip,unacceptedFreshOutcomes,eligibleOutcomes,earlyCuts");
             for(char m:"ABCD".toCharArray()){
                 bench(m,0,Lab.NORMAL);
                 for(int h:new int[]{1,8,24}){String r=bench(m,h,Lab.NORMAL);p.println(r);p.flush();System.out.println(r);}

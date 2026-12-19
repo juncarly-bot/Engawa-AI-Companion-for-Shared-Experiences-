@@ -54,6 +54,7 @@ final class Scheduler {
     String previous="",source="",activity="鑑賞",target="正面",stage="",lastKind="",reason="待機",owner="";
     boolean talk,user,hot,paused,blink,stopped;
     long gazeUntil;
+    int deferred;
     Scheduler(char m,Preference p,boolean trace)throws Exception{
         mode=m;pref=p;record=trace;track=new MascotTrack(light);track.expansion=new Expansion(extra);
     }
@@ -74,6 +75,7 @@ final class Scheduler {
         now=e.ms();String k=e.kind();
         if(k.equals("stop")){clear();stopped=true;return;}
         if(k.equals("prepare")&&mode=='D'){lookUntil=now+650;reason="発話準備";return;}
+        if(stopped&&!k.equals("resume"))return;
         if(k.equals("switch")||k.equals("resume")){clear();stopped=false;}
         if(stopped)return;
         if(!activity.equals(e.activity())){cancel();nextIdle=now+7000;}
@@ -85,7 +87,7 @@ final class Scheduler {
         if((talk||user)&&!e.speaking()&&!e.userSpeaking())talkEnded=now;
         user=e.userSpeaking();talk=e.speaking();
         side=Integer.signum(e.side());vertical=Integer.signum(e.vertical());gazeUntil=now+2600;
-        if(paused||stage.equals("sleep")){cancel();blinkEnd=0;return;}
+        if(paused||stage.equals("sleep")){cancel();blinkEnd=0;glowUntil=0;return;}
         if(mode!='A'&&(talk||user||hot)){if(active!=null)lipBlocks++;cancel();blinkEnd=0;}
         if(k.equals("prepare")&&mode=='D'){lookUntil=now+650;reason="発話準備";return;}
         if(k.equals("prepare")||k.equals("switch")||k.equals("resume")||k.equals("unknown")||k.equals("budget"))return;
@@ -119,17 +121,29 @@ final class Scheduler {
         String id=!e.semantic().isEmpty()?e.semantic():reaction!=null?reaction.animation():ambient!=null?ambient.animation():"";
         if(id.isEmpty()||!library.containsKey(id)){if(!id.isEmpty())failed++;return;}
         int pri=loss||win?90:sound?85:listening?30:65;
-        if(now-last.getOrDefault(id,-100000L)<library.get(id).cool()&&!k.equals("correct")){blocked++;return;}
+        boolean alternative=false;
+        if(now-last.getOrDefault(id,-100000L)<library.get(id).cool()&&!k.equals("correct")){
+            if(mode!='D'||!(win||loss)){blocked++;return;}
+            id=win?"victory":"sad";alternative=true;
+            if(now-last.getOrDefault(id,-100000L)<library.get(id).cool()){blocked++;return;}
+        }
+        double amp=Math.min(1,(.42+.48*state.intensity())*pref.safe(pref.intensity())*pref.safe(pref.expressiveness()));
+        if(amp<=0)return;
         if(active!=null&&now<end){
             if(pri<active.priority()||!active.interruptible()||now-active.start()<active.min()){
+                if(mode=='D'&&(win||loss)&&pri>=active.priority()&&end-now<=3200){
+                    queue.clear();
+                    Meta meta=library.get(id);
+                    queue.add(clip(id,e.evidence(),end,meta.length(),pri,amp));
+                    deferred++;lastKind=k;glowUntil=end+meta.length()+2800;
+                    return;
+                }
                 blocked++;return;
             }
             cancel();
         }
-        double amp=Math.min(1,(.42+.48*state.intensity())*pref.safe(pref.intensity())*pref.safe(pref.expressiveness()));
-        if(amp<=0)return;
         if(activity.equals("読書")||activity.equals("勉強"))amp*=.5;
-        String[] seq=mode=='B'?new String[]{id}:switch(k){
+        String[] seq=mode=='B'||alternative?new String[]{id}:switch(k){
             case "win" -> hard?new String[]{"surprise","victory_comeback","clap","nod"}:new String[]{"win","nod"};
             case "reveal" -> new String[]{"interesting","surprise","realization","nod"};
             case "wrong" -> new String[]{"surprise","head_shake","curious_lean"};
@@ -190,7 +204,7 @@ final class Scheduler {
         if(now<nextIdle||talk||user||hot||active!=null||!queue.isEmpty())return;
         double rate=mode=='D'?pref.safe(pref.frequency()):1;
         nextIdle=now+Math.round((7300+(idleStep*1949L%5200))/Math.max(.2,rate));idleStep++;
-        if(rate==0||pref.safe(pref.expressiveness())==0)return;
+        if(rate==0||pref.safe(pref.expressiveness())==0||pref.safe(pref.intensity())==0)return;
         var motion=presence.tick(new BodyPresence.Inputs(now,activity,"",false,false,false,true,true,false,false,false,false,false,false,false,false));
         String id=motion==null?"":motion.animation();
         if(mode=='D'){
@@ -198,7 +212,7 @@ final class Scheduler {
             else if(activity.equals("音楽"))id=idleStep%2==0?"nod":"head_bob";
             else if(now<glowUntil&&lastKind.equals("sad"))return;
             else if(id.isEmpty())id=idleStep%2==0?"look_around":"head_bob";
-            if(history.contains(id)&&history.size()<4)return;
+            if(history.contains(id)&&history.size()<4&&rate<=1)return;
             if(id.equals(previous)||now-last.getOrDefault(id,-100000L)<6500)return;
         }
         if(!id.isEmpty())direct(id,"idle-"+idleStep,.32*pref.safe(pref.expressiveness()),10);

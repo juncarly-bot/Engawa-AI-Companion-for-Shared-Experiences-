@@ -102,7 +102,17 @@ class Lab {
         }
         Files.writeString(Path.of("preview-data.js"),"const scenes="+rows+";\n");
     }
+    static void staticRun()throws Exception{
+        try(PrintWriter p=new PrintWriter("static.csv")){
+            p.println("frequency,seconds,starts,blinks,drawRequests");
+            for(double rate:new double[]{.45,1,1.45}){
+                var s=new Scheduler('D',new Preference(true,rate,rate,rate),false);
+                for(int i=0;i<216000;i++)s.frame(i*1000L/60);
+                p.println(rate+",3600,"+s.starts+","+s.blinks+","+s.draws);
+            }
+        }
+    }
     public static void main(String[] args)throws Exception{
-        load();read();Checks.run();evaluate();if(args.length>0)Replay.run();
+        load();read();Checks.run();evaluate();staticRun();if(args.length>0)Replay.run();
     }
 }

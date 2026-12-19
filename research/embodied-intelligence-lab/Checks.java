@@ -24,6 +24,8 @@ class Checks {
             s.track.clear();assert s.track.perform(id,0,1);
             assert s.track.choose(0,"idle","",0,false,false,"").path()!=null;
         }
+        assert sim(26).log.stream().anyMatch(x->x.id().equals("lose"));
+        assert sim(27).log.stream().anyMatch(x->x.id().equals("victory"));
         var easy=sim(0);var hard=sim(1);
         assert hard.log.stream().anyMatch(x->x.id().equals("victory_comeback"));
         assert easy.log.stream().noneMatch(x->x.id().equals("victory_comeback"));
