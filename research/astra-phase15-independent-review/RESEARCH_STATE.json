@@ -1,0 +1,13 @@
+{
+ "branch":"research/astra-phase15-independent-review",
+ "base":"9b9745e96f0a9539ba8987e569b0092eb11f888f",
+ "freeze":"a08bdbf",
+ "evaluation":"19836f9",
+ "phase":"review_complete",
+ "adoption":"blocked_pending_PS01_PS02_PS03",
+ "synthetic_conditions":{"humor":96,"memory":96,"reflection":64,"personality":48},
+ "paid_calls":0,"gpu_used":false,"sealed_data":false,"human_ratings":0,
+ "device_tested":false,"full_model_reproduction":false,
+ "original_parity_failures":{"memory_reranker":4},
+ "next_experiment_started":false
+}
