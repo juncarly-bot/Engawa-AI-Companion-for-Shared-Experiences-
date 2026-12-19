@@ -423,3 +423,17 @@ Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,audio_eve
 Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,audio_event_precision_window,0.0,integrated_s8.json,
 Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,v4_answerable_answered_correct,0.4167,integrated_s8.json,
 Integrated-realtime,integrated_pipeline,15min_sintel_realtime,realtime,v4_unanswerable_abstained,0.3333,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,visual_event_recall,0.375,integrated_s8.json,RTF=1.0 wall=1800.0s
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,visual_event_precision,0.12,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,ocr_subtitle_recall,0.875,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,audio_event_recall,0.25,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,audio_event_precision_window,0.0099,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,v4_answerable_answered_correct,0.25,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,30min_hgf_realtime,realtime,v4_unanswerable_abstained,0.3333,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,visual_event_recall,0.4375,integrated_s8.json,RTF=1.0 wall=3600.0s
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,visual_event_precision,0.1022,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,ocr_subtitle_recall,1.0,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,audio_event_recall,0.0833,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,audio_event_precision_window,0.011,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,v4_answerable_answered_correct,0.4167,integrated_s8.json,
+Integrated-realtime,integrated_pipeline,60min_night_realtime,realtime,v4_unanswerable_abstained,0.6667,integrated_s8.json,
