@@ -51,6 +51,8 @@ for r in bg_rows:
 C.log(f"speech wavs {len(speech_wavs)}, bg wavs {len(bg_wavs)}")
 
 def vad_segments(x):
+    try: vad_model.reset_states()
+    except Exception: pass
     ts = get_speech_timestamps(torch.from_numpy(x), vad_model, sampling_rate=SR, threshold=0.5, min_speech_duration_ms=200, min_silence_duration_ms=250, return_seconds=True)
     return [(float(t["start"]), float(t["end"])) for t in ts]
 

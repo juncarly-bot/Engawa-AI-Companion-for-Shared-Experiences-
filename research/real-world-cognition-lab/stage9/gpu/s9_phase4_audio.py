@@ -351,7 +351,7 @@ def sample_train_mtl(rng, esc_train_items, fsd_pool):
                 f0 = min(OUT_FRAMES - 1, int(round(onset * FPS_OUT))); f1 = min(OUT_FRAMES - 1, int(round((onset + dur) * FPS_OUT))); soft[f0:f1 + 1] = np.maximum(soft[f0:f1 + 1], tp[None, :])
         w, fl, cl = make_buffer(srcs)
         # Stage-9 FSD background mixing (p=0.35): add a real FSD recording at -10..-18 dB relative to mix RMS
-        if rng.random() < 0.35 and len(fsd_train_wavs) > 0:
+        if rng.random() < BG_P and len(fsd_train_wavs) > 0:
             bw = fsd_train_wavs[rng.randrange(len(fsd_train_wavs))]
             g = 10 ** (-rng.uniform(10, 18) / 20.0) * (np.sqrt(np.mean(w ** 2)) / (np.sqrt(np.mean(bw ** 2)) + 1e-6) + 1e-6)
             off = rng.randint(0, 20000); w = w.copy(); e = min(80000, off + len(bw)); w[off:e] += bw[:e - off] * g
@@ -370,7 +370,7 @@ def sample_train_mtl(rng, esc_train_items, fsd_pool):
         active = np.ones(OUT_FRAMES, dtype=np.float32)
         return w, hard, softf, active, "fsd"
 
-STEPS = int(os.environ.get("S9_AUDIO_STEPS", "8000")); BATCH = 16; MIXUP_P = 0.3; TAG = os.environ.get("S9_AUDIO_TAG", "improved")
+STEPS = int(os.environ.get("S9_AUDIO_STEPS", "8000")); BATCH = 16; MIXUP_P = float(os.environ.get("S9_AUDIO_MIXUP", "0.3")); BG_P = float(os.environ.get("S9_AUDIO_BG", "0.35")); TAG = os.environ.get("S9_AUDIO_TAG", "improved")
 C.seed_all(SEED); rng_s = random.Random(SEED)
 model = ConformerLite(50 + NC200).to(device); nparams = int(sum(p.numel() for p in model.parameters())); C.log(f"student params {nparams}")
 opt = torch.optim.AdamW(model.parameters(), lr=2.0e-3, weight_decay=1e-4); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=STEPS)
@@ -433,7 +433,7 @@ ck = torch.load(ckpt, map_location="cpu", weights_only=False); model.load_state_
 ptc = predict_batch(test_clean_wavs, 32, slice(0, 50)); ptm = predict_batch(test_mix_wavs, 32, slice(0, 50)); pvm = predict_batch(val_mix_wavs, 32, slice(0, 50)); pvc = predict_batch(val_clean_wavs, 32, slice(0, 50))
 pfsd_val = predict_batch(fsd_val_wavs, 32, slice(50, 250)); pfsd_test = predict_batch(fsd_test_wavs, 32, slice(50, 250)); pfsd_mix = predict_batch(fsd_mix_wavs, 32, slice(50, 250))
 student_res = {"tag": TAG, "n_params": nparams, "train_steps": STEPS, "train_seconds": round(train_seconds, 1), "best_val": best_val, "eval_curve": eval_curve,
-               "recipe": {"mixup_p": MIXUP_P, "fsd_background_p": 0.35, "spec_augment": True, "teacher_distill": "ast+clap_ensemble_frame_soft" if esc_soft is not None else "none", "steps": STEPS},
+               "recipe": {"mixup_p": MIXUP_P, "fsd_background_p": BG_P, "spec_augment": True, "teacher_distill": "ast+clap_ensemble_frame_soft" if esc_soft is not None else "none", "steps": STEPS},
                "esc": {"clean_default": {**multilabel_metrics(y_test_clean, ptc.max(axis=1), nc=NC50), "top1_clip": round(float(np.mean(ptc.max(axis=1).argmax(1) == np.array([lab for _, lab, _ in test_esc]))), 4)},
                        "mix_default": multilabel_metrics(y_test_mix, ptm.max(axis=1), nc=NC50), "two_source_by_snr": top1_by_snr(ptm.max(axis=1), test_cases),
                        "events_default": event_metrics_from_events(events_from_trace(ptm, 0.4, 2), test_cases)},

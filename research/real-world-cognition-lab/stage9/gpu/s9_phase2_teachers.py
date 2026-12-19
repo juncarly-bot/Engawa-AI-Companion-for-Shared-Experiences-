@@ -145,7 +145,11 @@ def parse_json(raw):
 def run_vlm(name, hf_id):
     t0 = time.time()
     from transformers import AutoProcessor
-    proc = AutoProcessor.from_pretrained(hf_id)
+    try:
+        proc = AutoProcessor.from_pretrained(hf_id)
+    except Exception:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "num2words"], check=False, timeout=240)
+        proc = AutoProcessor.from_pretrained(hf_id)
     cls = None; errs = []
     for cname in ["Qwen3VLForConditionalGeneration", "Qwen2_5_VLForConditionalGeneration", "AutoModelForImageTextToText"]:
         try:
