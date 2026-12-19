@@ -25,6 +25,10 @@ SEED = 808; random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 W, H, FPS = 640, 360, 2.0; FW, FH = 160, 90; SR = 16000
 results = {"schema": "engawa-stage8-integrated-v1", "note": "Controlled events injected over real film timelines (instrumented benchmark; not human natural-event GT). Latencies measured on Colab T4 VM (GPU stages on T4) — NOT Android device. Input frames via ffmpeg pipe & audio via pre-extracted mixed buffer (simulated capture).", "runs": {}, "errors": {}}
+if (OUT / "integrated_s8.json").exists():
+    try:
+        _old = json.loads((OUT / "integrated_s8.json").read_text(encoding="utf-8")); results["runs"] = _old.get("runs", {}) or {}; results["errors"] = _old.get("errors", {}) or {}; log(f"resume integrated runs {sorted(results['runs'])}")
+    except Exception as _e: log("resume read failed " + repr(_e)[:100])
 sj("integrated_s8.json", results)
 
 # ---------------- load Stage8 models ----------------

@@ -12,6 +12,8 @@ wsl -d Ubuntu -- /home/sou/.local/bin/colab --auth adc sessions
 wsl -d Ubuntu -- /home/sou/.local/bin/colab --auth adc new -s engawa-s8 --gpu T4
 ```
 （開始時: balance 112.42 CU / Active 0 / sessions 空。終了時に `colab stop -s engawa-s8` と `usage`/`sessions` 再確認。）
+- **引継ぎ注記（2026-12-19 14:47–15:00 JST）**: 旧GPUセッション `engawa-s8` がカーネルOOM再起動後に停止されたため、後続作業は T4 セッション **`engawa-s8-lead`** で実施した。`s8_outputs/`・`lvb_frames`(212)・`vmme_frames`(15)・`vmme`(wav/srt)・`s8_prev/`・保存済み予測132件を移行し、新VMで `gpu/s8_restore_data.py`（映画4本・ESC-50・SenseVoiceSmall・yolo11s・pip/aptパッケージ）と `gpu/s8_restore_games.py`（ゲーム13動画、HTTP 429対策で逐次取得）を実行して復元した。Qwen3-VL-4B-Instruct は `device_map={"": "cuda"}, low_cpu_mem_usage=True` でロード（CPU RAM 8.9GBコピー＋bf16→fp16キャストのOOMを回避、VRAM 8.89GB）。
+- **データ修正**: (1) LongVideoBench字幕JSONは `{"start","end","line"}` 形式のため `gpu/s8_fix_lvb_subs.py` で212/212動画の字幕を復旧（`s8_media_prep.py` の `fmt_lvb_subs` も修正済み）。(2) VMME音声タグは `gpu/s8_fix_vmme_tags.py` でフレーム出力→クリップ最大に修正（15動画）。(3) VMME fusionサブセットの実取得数は **15動画・45問**（当初計画の24動画72問から）。
 
 ## 1. Phase 0（ローカル CPU）
 ```powershell
@@ -72,12 +74,14 @@ colab --auth adc exec -s engawa-s8 -f gpu/s8_tracking.py --timeout 7200
 
 ## 9. Phase 6/7 長編動画 QA（`gpu/s8_longvideo_prep.py` → `gpu/s8_media_prep.py` → `gpu/s8_longvideo_eval.py` → `gpu/s8_teacher_events.py`）
 ```bash
-colab --auth adc exec -s engawa-s8 -f gpu/s8_longvideo_prep.py --timeout 10800   # QA-520 動画 13.98GB + VMME 24動画
-colab --auth adc exec -s engawa-s8 -f gpu/s8_media_prep.py --timeout 7200       # 64 frames/subtitles + VMME ASR/OCR/audio tags
-colab --auth adc exec -s engawa-s8 -f gpu/s8_longvideo_eval.py --timeout 0      # Qwen3-VL-4B fp16 (resumable)
-colab --auth adc exec -s engawa-s8 -f gpu/s8_teacher_events.py --timeout 0      # event extraction + narrative suite
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_longvideo_prep.py --timeout 10800   # QA-520 動画 13.98GB + VMME 15動画/45問
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_media_prep.py --timeout 7200       # 64 frames/subtitles + VMME ASR/OCR/audio tags
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_fix_lvb_subs.py --timeout 180      # 字幕スキーマ修正（既存メタへの適用）
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_fix_vmme_tags.py --timeout 420    # VMME音声タグ修正
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_longvideo_eval.py --timeout 0      # Qwen3-VL-4B fp16 (resumable)
+colab --auth adc exec -s engawa-s8-lead -f gpu/s8_teacher_events.py --timeout 0      # event extraction + narrative suite
 ```
-- `s8_longvideo_eval.py`: LVB QA-520 全問 [frames32, subs_only, frames32_subs] + 100問サブセット [frames16, frames64, frames32_time, adaptive32, question_only] + VMME fusion 8条件（frames32, subs_only_ideal, frames32_subs_ideal, asr_only, frames32_subs_asr, +audio_raw, +audio_gated, +audio_random）。`S8_LV_JOBS` / `S8_LV_LIMIT` で部分実行可能。結果は `/content/s8_outputs/longvideo/eval_predictions.json` に逐次保存。
+- `s8_longvideo_eval.py`: LVB QA-520 全問 [frames32, subs_only, frames32_subs] + 100問サブセット [frames16, frames64, frames32_time, adaptive32, question_only] + VMME fusion 8条件×45問（frames32, subs_only_ideal, frames32_subs_ideal, asr_only, frames32_subs_asr, +audio_raw, +audio_gated, +audio_random）。`S8_LV_JOBS` / `S8_LV_LIMIT` で部分実行可能。結果は `/content/s8_outputs/longvideo/eval_predictions.json` に逐次保存。モデルは `device_map={"": "cuda"}, low_cpu_mem_usage=True` でGPU直接ロード。
 - `s8_teacher_events.py`: 6動画（LVB 4 + TOS + Night 0-30min）を5分チャンクで構造化イベント抽出（数値秒、max 8 events, 650 tokens）。スキーマ検証（Common Event v1投影）、根拠プロキシ、レビュー候補CSV。ナラティブ評価（AI作問16 MC+4自由記述、question_only対照）。
 - ローカル集計: `python -X utf8 scripts\analyze_longvideo_s8.py` → `results/longvideo/longvideo_summary.json`。
 

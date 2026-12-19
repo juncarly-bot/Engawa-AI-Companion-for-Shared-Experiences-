@@ -47,11 +47,8 @@ jobs = []
 for k in ["tos", "night", "hgf", "sintel"]:
     v = vm.get(k, {})
     if v.get("url"): jobs.append((v["url"], MEDIA / f"{k}.mp4", v.get("sha256")))
-# 3) games
-gm = json.loads((DATA / "games_meta.json").read_text(encoding="utf-8"))["videos"]
-for k, v in gm.items():
-    if v.get("url"): jobs.append((v["url"], GAMES / f"{k}.webm", v.get("sha256")))
-log(f"downloading {len(jobs)} media files (films+games) ...")
+# 3) games are downloaded separately (sequential, Wikimedia rate-limit friendly): see s8_restore_games.py / s8_restore_games2.py
+log(f"downloading {len(jobs)} film files ...")
 with cf.ThreadPoolExecutor(max_workers=4) as ex:
     futs = {ex.submit(download, u, d, s): d.name for (u, d, s) in jobs}
     for fu in cf.as_completed(futs):
