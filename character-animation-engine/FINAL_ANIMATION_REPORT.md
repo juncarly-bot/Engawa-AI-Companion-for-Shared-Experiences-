@@ -1,7 +1,7 @@
 # 最終報告 — Engawa Character Animation Engine Phase 2（Continuous Embodiment & Expressive Behavior）
 
 - ブランチ: `feature/character-animation-engine-v2`
-- 実装コミット: `PENDING_COMMIT_A`（本節のコミット表記は後続のメタデータ更新コミットで確定。最新の履歴は `git log --oneline -3` を参照）
+- 実装コミット: `a4b33345bb8e263e05a59de922586097d1a6e72b`（本節のコミット表記は後続のメタデータ更新コミットで確定。最新の履歴は `git log --oneline -3` を参照）
 - プッシュ先: `origin/feature/character-animation-engine-v2`（force push なし）
 - 土台: `integration/phase14-unified-companion` (`9b9745e96f0a9539ba8987e569b0092eb11f888f`) + Phase 1 (`6cfc0c42fe89d6d7e3efa8c6038bbd023006fd2e`, merge `e81ea0e`)
 - 実施日: 2026-12-19〜2026-12-20
@@ -108,7 +108,7 @@ release APK のサイズ・署名は未検証。
 
 ## 8. コミット・プッシュ
 
-- 実装コミット: `PENDING_COMMIT_A`（コード・デモ・計測・ドキュメント一式）
+- 実装コミット: `a4b33345bb8e263e05a59de922586097d1a6e72b`（コード・デモ・計測・ドキュメント一式）
 - メタデータ更新コミット: 本ファイルと `RESEARCH_STATE.json` に実装コミットを記録した小コミット（ブランチ先頭、`git log -1` で確認可能）
 - プッシュ先: `origin` の `feature/character-animation-engine-v2`（通常 push、force push なし）
 - 変更していないもの: `main`、`integration/phase14-unified-companion`（`9b9745e`）、他の研究ブランチ、既存タグ、製品既定レンダラー、Phase 14 ブランチのファイル。
